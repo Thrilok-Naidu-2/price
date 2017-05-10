@@ -1,0 +1,13 @@
+{
+  "host": "api-template-dev.eu-gb.mybluemix.net",
+  "isEnabled": true,
+  "name": "api-template",
+  "port": 443,
+  "sSLInfo": {
+    "ciphers": [],
+    "clientAuthEnabled": false,
+    "enabled": true,
+    "ignoreValidationErrors": false,
+    "protocols": []
+  }
+}

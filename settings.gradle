@@ -1,0 +1,6 @@
+include 'extractor'
+include 'webservice'
+include 'dataextract'
+rootProject.name = 'price-service'
+
+

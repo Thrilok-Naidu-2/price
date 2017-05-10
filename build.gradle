@@ -1,0 +1,36 @@
+subprojects {
+    apply plugin: 'checkstyle'
+    apply plugin: 'application'
+
+    repositories {
+        mavenCentral()
+        flatDir {
+            dirs "$rootDir/gradle/dependencies"
+        }
+        // We currently are having issues connecting to nexus from concourse so this is jar is held here for now
+//    maven{
+//        credentials {
+//            username nexusUser
+//            password nexusPassword
+//        }
+//        url "http://nexus.devops.mnscorp.net/content/repositories/enterprise-services-releases"
+//    }
+    }
+
+    checkstyle {
+        configFile = rootProject.file('config/checkstyle/checkstyle.xml')
+        // Change this boolean to see or not see violations in the console
+        showViolations true
+        // Change this to true to ignore warnings and continue the build, default:false
+        ignoreFailures false
+        // version of checkstyle to use. Gradle uses older version
+        toolVersion "7.5.1"
+        // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
+    }
+
+    checkstyleMain.enabled = true
+    checkstyleTest.enabled = true
+
+    check.dependsOn checkstyleMain, checkstyleTest
+    test.dependsOn checkstyleMain, checkstyleTest
+}
