@@ -17,16 +17,16 @@ import javax.xml.bind.annotation.XmlType;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "pricetId",
+        "priceId",
         "priceType",
         "priceDescription"
 		})
 @XmlType(propOrder = {
-        "pricetId",
+        "priceId",
         "priceType",
         "priceDescription"
 		})
-@XmlRootElement(name = "product")
+@XmlRootElement(name = "price")
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
@@ -37,7 +37,7 @@ public class Price {
 	@JsonProperty
 	@Id
     @Field(value = "_id")
-	private String pricetId;
+	private String priceId;
 
 	@JsonProperty
     @Field(value = "priceType")
@@ -47,12 +47,12 @@ public class Price {
     @Field(value = "priceDescription")
     private String priceDescription;
 
-    public String getPricetId() {
-        return pricetId;
+    public String getPriceId() {
+        return priceId;
     }
 
-    public void setPricetId(String pricetId) {
-        this.pricetId = pricetId;
+    public void setPriceId(String priceId) {
+        this.priceId = priceId;
     }
 
     public String getPriceType() {
@@ -72,20 +72,20 @@ public class Price {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        Price price = (Price) o;
+        final  Price price = (Price) o;
 
-        if (getPricetId() != null ? !getPricetId().equals(price.getPricetId()) : price.getPricetId() != null) return false;
+        if (getPriceId() != null ? !getPriceId().equals(price.getPriceId()) : price.getPriceId() != null) return false;
         if (getPriceType() != null ? !getPriceType().equals(price.getPriceType()) : price.getPriceType() != null) return false;
         return getPriceDescription() != null ? getPriceDescription().equals(price.getPriceDescription()) : price.getPriceDescription() == null;
     }
 
     @Override
     public int hashCode() {
-        int result = getPricetId() != null ? getPricetId().hashCode() : 0;
+        int result = getPriceId() != null ? getPriceId().hashCode() : 0;
         result = 31 * result + (getPriceType() != null ? getPriceType().hashCode() : 0);
         result = 31 * result + (getPriceDescription() != null ? getPriceDescription().hashCode() : 0);
         return result;
@@ -93,10 +93,10 @@ public class Price {
 
     @Override
     public String toString() {
-        return "Price{" +
-                "pricetId='" + pricetId + '\'' +
-                ", priceType='" + priceType + '\'' +
-                ", priceDescription='" + priceDescription + '\'' +
-                '}';
+        return "Price{"
+                + "priceId='" + priceId + '\''
+                + ", priceType='" + priceType + '\''
+                + ", priceDescription='" + priceDescription + '\''
+                + '}';
     }
 }

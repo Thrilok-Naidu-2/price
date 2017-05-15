@@ -69,7 +69,7 @@ public class PriceFactory {
 
 	public static Price getPrice(final String priceId) {
 	    Price price = new Price();
-        price.setPricetId(priceId);
+        price.setPriceId(priceId);
 	    price.setPriceType("price-type");
 	    price.setPriceDescription("price description");
 		return price;
@@ -78,9 +78,9 @@ public class PriceFactory {
 	public static Price createPrice(final PriceForm priceForm) {
         Price price = new Price();
         if (StringUtils.isNotEmpty(priceForm.getPriceId())) {
-            price.setPricetId(priceForm.getPriceId());
+            price.setPriceId(priceForm.getPriceId());
         } else {
-            price.setPricetId("ID : " + UUID.randomUUID());
+            price.setPriceId("ID : " + UUID.randomUUID());
         }
         price.setPriceType(priceForm.getPriceType());
         price.setPriceDescription(priceForm.getPriceDescription());
