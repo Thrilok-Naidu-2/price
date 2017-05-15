@@ -1,7 +1,5 @@
 package com.marksandspencer.price;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.github.fge.jackson.JsonLoader;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
@@ -10,7 +8,6 @@ import com.marksandspencer.price.repository.PriceRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
-import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -20,7 +17,6 @@ import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -101,6 +97,6 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + testService.getPricetId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/get-prices-priceId-200.schema.json"));
 	}
 }

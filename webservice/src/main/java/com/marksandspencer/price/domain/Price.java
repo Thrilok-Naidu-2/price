@@ -17,12 +17,12 @@ import javax.xml.bind.annotation.XmlType;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "productId",
+        "pricetId",
         "priceType",
         "priceDescription"
 		})
 @XmlType(propOrder = {
-        "productId",
+        "pricetId",
         "priceType",
         "priceDescription"
 		})

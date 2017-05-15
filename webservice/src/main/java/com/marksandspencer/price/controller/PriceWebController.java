@@ -24,7 +24,7 @@ public class PriceWebController {
 	public ModelAndView getAllProducts(final ModelAndView mv, final Pageable pageable) {
 		mv.addObject("listing", priceService.getPricesListings(pageable));
 		mv.addObject("price", new PriceForm());
-		mv.setViewName("priceRegistry");
+		mv.setViewName("price");
 
 		return mv;
 	}
