@@ -1,0 +1,169 @@
+#%RAML 1.0
+title: product-service
+version: v1
+baseUri: http://api.marksandspencer.com/api/products/{apiversion}
+#baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/product/{apiversion}
+description: This is the parent resource for all enterprise services on the product
+baseUriParameters:
+ apiversion:
+   displayName: ApiVersion
+   type: string
+   enum: [ "1" ]
+mediaType: application/json
+securitySchemes:
+  basic:
+    description: |
+      This API supports Basic Authentication.
+    type: Basic Authentication
+securedBy: [basic]
+schemas: 
+  common-error-response-json: !include common-error-response.schema.json
+  common-error-response-xml: !include common-error-response.schema.xsd
+documentation:
+  - title: Home
+    content: This is the **product service Frontend RESTful web service API**.
+resourceTypes: 
+  general-types: !include header-resourcetypes-trait.yaml
+traits: !include common-traits.yaml
+/listing:
+  description: listing of products
+  type: general-types
+  get:
+    displayName: GET_products_listing
+    description: This will return a collection list of all the products and the hypermedia
+    queryParameters:
+      page:
+        displayName: Page number
+        description: Page to be retrieved
+        type: number
+        required: false
+        example: 0
+      size:
+        displayName: Page size
+        description: Page size of page to be retrieved
+        type: number
+        required: false
+        example: 7
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include get-products-200.schema.json
+            example: !include get-products-200.example.json
+/{productId}:
+  description: Interact with a specific product
+  type: general-types
+  displayName: product details
+  uriParameters:
+    productId:
+      displayName: productId
+      description: unique ID of the product
+      example: "1234"
+      required: true
+  get:
+    displayName: GET_product_details_id
+    description: This will return an object of the product details and the hypermedia
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include get-products-productId-200.schema.json
+            example: !include get-products-productId-200.example.json
+          application/xml:
+            schema: !include get-products-productId-200.schema.xsd
+            example: !include get-products-productId-200.example.xml
+/details:
+  description: Get product based on barcode and status
+  type: general-types
+  get:
+    displayName: GET_product_barcode_status
+    description: Get a product from searching barcode or status
+    securedBy: basic
+    queryParameters:
+      barcode:
+        displayName: barcode parameter
+        description: Also known as UPC, EAN
+        type: string
+        required: false
+        example: "865724"
+      status:
+        displayName: SAP status
+        description: Status of product set in SAP
+        type: string
+        required: false
+        example: "Active"
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include get-products-productId-200.schema.json
+            example: !include get-products-productId-200.example.json
+          application/xml:
+            schema: !include get-products-productId-200.schema.xsd
+            example: !include get-products-productId-200.example.xml
+  post:
+    displayName: POST_product_details_list
+    description: Post a list of product Ids and get a list of products back
+    securedBy: basic
+    body:
+      application/json:
+        schema: !include details-products-productIds.schema.json
+        example: !include details-products-productIds.example.json
+      application/xml:
+        schema: !include details-products-productIds.schema.xsd
+        example: !include details-products-productIds.example.xml
+    is: [with-common-error-responses-json, with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include get-products-productIds.schema.json
+            example: !include get-products-productIds.example.json
+          application/xml:
+            schema: !include get-products-productIds.schema.xsd
+            example: !include get-products-productIds.example.xml
+
+/search:
+  description: listing of products matching regex from query parameters
+  type: general-types
+  get:
+    displayName: GET_products_search_regex
+    description: This will return a collection list of all the products that contain a match from the regex
+    queryParameters:
+        productDescription:
+          displayName: Product name
+          description: Partial/Full name of product set in SAP
+          type: string
+          required: false
+          example: "cake"
+        productId:
+          displayName: Product Id
+          description: Unique Product Id
+          type: string
+          required: false
+          example: "234"
+        page:
+          displayName: Page number
+          description: Page to be retrieved
+          type: number
+          required: false
+          example: 0
+        size:
+          displayName: Page size
+          description: Page size of page to be retrieved
+          type: number
+          required: false
+          example: 7
+    securedBy: basic
+    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include get-products-200.schema.json
+            example: !include get-products-200.example.json

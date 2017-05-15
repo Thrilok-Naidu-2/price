@@ -1,0 +1,11 @@
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified"
+           xmlns:mns="http://www.marks-and-spencer.com/Schemas/Product" targetNamespace="http://www.marks-and-spencer.com/Schemas/ProductList">
+    <xs:import schemaLocation="get-products-productId-200.schema.xsd" namespace="http://www.marks-and-spencer.com/Schemas/Product"/>
+    <xs:element name="products">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="listing" type="mns:Product" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

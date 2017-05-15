@@ -1,0 +1,106 @@
+package com.marksandspencer.price;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.github.fge.jackson.JsonLoader;
+import com.marksandspencer.price.configuration.PriceConfig;
+import com.marksandspencer.price.configuration.SecurityConfig;
+import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.factory.PriceFactory;
+import com.marksandspencer.price.repository.PriceRepository;
+import io.restassured.RestAssured;
+import io.restassured.config.RestAssuredConfig;
+import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.embedded.LocalServerPort;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+import static io.restassured.RestAssured.basic;
+import static io.restassured.RestAssured.given;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.core.IsEqual.equalTo;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
+/**
+ * These tests are to check the whole pipeline, from populating the database to what the API returns.
+ */
+@RunWith(SpringRunner.class)
+@SpringBootTest(webEnvironment = RANDOM_PORT)
+public class DownstreamIntegrationTest {
+
+	public static final String V1 = "v1/";
+
+	@Autowired
+	private PriceRepository priceRepository;
+
+	@Autowired
+	private PriceConfig priceConfig;
+
+	@Autowired
+	private SecurityConfig securityConfig;
+
+	@LocalServerPort
+	private int port;
+
+	private String path;
+
+	private int initialData;
+
+	private List<Price> newlyCreatedPrices;
+
+	private Price testService = buildTestService();
+
+	private Price buildTestService() {
+		return PriceFactory.getPrice();
+	}
+
+	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
+
+	/**
+	 * Pre-test method to prepare the database for the tests.
+	 */
+	@Before
+	public void setup() {
+		path = priceConfig.getEndpoint() + ":" + port + "/api/prices/";
+		final SecurityConfig.User user = securityConfig.getUser();
+		RestAssured.authentication = basic(user.getName(), user.getPassword());
+		newlyCreatedPrices = new ArrayList<>();
+
+		initialData = (int) priceRepository.count();
+		priceRepository.save(testService);
+		newlyCreatedPrices.add(testService);
+	}
+
+	@After
+	public void tearDown() {
+		if (newlyCreatedPrices != null && newlyCreatedPrices.size() > 0) {
+			priceRepository.delete(newlyCreatedPrices);
+		}
+	}
+
+	@Test
+	public void getsPrices() {
+		given().config(relaxedValidationConfig).get(path + V1 + "listing")
+				.then()
+				.statusCode(200)
+				.body("prices.listing.content.size()", equalTo(initialData + newlyCreatedPrices.size()));
+	}
+
+	@Test
+	public void getsPriceById() {
+		given().config(relaxedValidationConfig).get(path + V1 + testService.getPricetId())
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/get-products-productId-200.schema.json"));
+	}
+}
