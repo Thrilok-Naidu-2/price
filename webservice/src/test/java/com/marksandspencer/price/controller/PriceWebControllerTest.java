@@ -1,8 +1,11 @@
 package com.marksandspencer.price.controller;
 
+import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceForm;
+import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -40,8 +43,45 @@ public class PriceWebControllerTest {
 		this.mockMvc = MockMvcBuilders.standaloneSetup(productWebController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).build();
 	}
 
-	@Ignore
     @Test
     public void shouldGetPriceListing() throws Exception {
+        final Page<PriceListing> listing = PriceFactory.getPriceList();
+        final PageRequest pageRequest = new PageRequest(0, 7);
+        given(priceServiceMock.getPricesListings(any())).willReturn(PriceFactory.getPriceList());
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(forwardedUrl("price"))
+                .andExpect(model().attribute("listing", is(listing)))
+                .andExpect(model().attributeExists("listing"));
+
     }
+
+    @Test
+    public void shouldAddPrice() throws Exception {
+        final PriceForm priceForm = getPriceForm();
+        final Price price = PriceFactory.createPrice(priceForm);
+        given(priceServiceMock.addPrice(any())).willReturn(price);
+        mockMvc.perform(post("/save/").param("priceId", priceForm.getPriceId())
+                .param("priceType", priceForm.getPriceType())
+                .param("priceDescription", priceForm.getPriceDescription()))
+                .andExpect(status().is3xxRedirection());
+        verify(priceServiceMock, atLeastOnce()).addPrice(any());
+    }
+
+    @Test
+    public void shouldDeletePrice() throws Exception {
+        mockMvc.perform(post("/delete/{priceId}", "8A9B001"))
+                .andExpect(status().is3xxRedirection());
+        verify(priceServiceMock, atLeastOnce()).deleteByPriceId("8A9B001");
+    }
+
+    private PriceForm getPriceForm() {
+        final PriceForm priceForm = new PriceForm();
+        priceForm.setPriceId("8A9B001");
+        priceForm.setPriceDescription("price desc");
+        priceForm.setPriceType("price type");
+        return priceForm;
+    }
+
+
 }

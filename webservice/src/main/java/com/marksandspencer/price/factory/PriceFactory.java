@@ -70,7 +70,7 @@ public class PriceFactory {
 	public static Price getPrice(final String priceId) {
 	    Price price = new Price();
         price.setPriceId(priceId);
-	    price.setPriceType("price-type");
+	    price.setPriceType("price type");
 	    price.setPriceDescription("price description");
 		return price;
 	}

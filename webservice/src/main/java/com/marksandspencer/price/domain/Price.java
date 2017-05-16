@@ -3,6 +3,8 @@ package com.marksandspencer.price.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -18,13 +20,13 @@ import javax.xml.bind.annotation.XmlType;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "priceId",
-        "priceType",
-        "priceDescription"
+        "priceDescription",
+        "priceType"
 		})
 @XmlType(propOrder = {
         "priceId",
-        "priceType",
-        "priceDescription"
+        "priceDescription",
+        "priceType"
 		})
 @XmlRootElement(name = "price")
 /*
@@ -74,21 +76,25 @@ public class Price {
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
+
         if (o == null || getClass() != o.getClass()) return false;
 
-        final  Price price = (Price) o;
+       final Price price = (Price) o;
 
-        if (getPriceId() != null ? !getPriceId().equals(price.getPriceId()) : price.getPriceId() != null) return false;
-        if (getPriceType() != null ? !getPriceType().equals(price.getPriceType()) : price.getPriceType() != null) return false;
-        return getPriceDescription() != null ? getPriceDescription().equals(price.getPriceDescription()) : price.getPriceDescription() == null;
+        return new EqualsBuilder()
+                .append(priceId, price.priceId)
+                .append(priceType, price.priceType)
+                .append(priceDescription, price.priceDescription)
+                .isEquals();
     }
 
     @Override
     public int hashCode() {
-        int result = getPriceId() != null ? getPriceId().hashCode() : 0;
-        result = 31 * result + (getPriceType() != null ? getPriceType().hashCode() : 0);
-        result = 31 * result + (getPriceDescription() != null ? getPriceDescription().hashCode() : 0);
-        return result;
+        return new HashCodeBuilder(17, 37)
+                .append(priceId)
+                .append(priceType)
+                .append(priceDescription)
+                .toHashCode();
     }
 
     @Override

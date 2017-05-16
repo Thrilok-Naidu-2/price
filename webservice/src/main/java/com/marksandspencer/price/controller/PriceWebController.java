@@ -35,7 +35,7 @@ public class PriceWebController {
 		return "redirect:/";
 	}
 
-	@RequestMapping(value = "/delete/{productId}", method = RequestMethod.POST)
+	@RequestMapping(value = "/delete/{priceId}", method = RequestMethod.POST)
 	public String deleteProduct(@PathVariable final String priceId) {
 		priceService.deleteByPriceId(priceId);
 		return "redirect:/";

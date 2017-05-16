@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import javax.xml.bind.annotation.XmlType;
 
@@ -70,21 +72,25 @@ public class PriceListing {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
+
         if (o == null || getClass() != o.getClass()) return false;
 
         PriceListing that = (PriceListing) o;
 
-        if (getPriceId() != null ? !getPriceId().equals(that.getPriceId()) : that.getPriceId() != null) return false;
-        if (getPriceDescription() != null ? !getPriceDescription().equals(that.getPriceDescription()) : that.getPriceDescription() != null) return false;
-        return getPriceType() != null ? getPriceType().equals(that.getPriceType()) : that.getPriceType() == null;
+        return new EqualsBuilder()
+                .append(priceId, that.priceId)
+                .append(priceDescription, that.priceDescription)
+                .append(priceType, that.priceType)
+                .isEquals();
     }
 
     @Override
     public int hashCode() {
-        int result = getPriceId() != null ? getPriceId().hashCode() : 0;
-        result = 31 * result + (getPriceDescription() != null ? getPriceDescription().hashCode() : 0);
-        result = 31 * result + (getPriceType() != null ? getPriceType().hashCode() : 0);
-        return result;
+        return new HashCodeBuilder(17, 37)
+                .append(priceId)
+                .append(priceDescription)
+                .append(priceType)
+                .toHashCode();
     }
 
     @Override

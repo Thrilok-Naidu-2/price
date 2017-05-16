@@ -6,6 +6,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.domain.PageImpl;
 
 import javax.xml.bind.annotation.XmlRootElement;
@@ -42,12 +44,11 @@ public class PriceList {
 		return this.listing;
 	}
 
-
 	public void setListing(final PageImpl<PriceListing> listing) {
 		this.listing = listing;
 	}
 
-	@Override
+    @Override
 	public String toString() {
 		return "ProductList{"
 				+ "listing=" + listing.toString() + this.getListing()

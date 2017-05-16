@@ -3,6 +3,8 @@ package com.marksandspencer.price.controller;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceList;
 import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.response.MessageResponse;
+import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.service.PriceService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -10,10 +12,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json", "application/xml"})
@@ -53,4 +52,10 @@ public class PriceController {
 	public ResponseEntity<Price> getPriceByPriceId(@PathVariable final String priceId) {
 		return new ResponseEntity<>(priceService.getPriceByPriceId(priceId), HttpStatus.OK);
 	}
+
+    @ExceptionHandler(NoPriceFoundException.class)
+    public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoPriceFoundException ex) {
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
+    }
+
 }
