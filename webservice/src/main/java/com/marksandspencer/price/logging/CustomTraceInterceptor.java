@@ -25,7 +25,7 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
 	@Bean
 	public CustomizableTraceInterceptor customizableTraceInterceptor() {
 		final CustomizableTraceInterceptor cti = new CustomTraceInterceptor();
-		cti.setLoggerName("product-service-webservice-aop");
+		cti.setLoggerName("price-service-webservice-aop");
 		cti.setEnterMessage("Entering method: '" + PLACEHOLDER_METHOD_NAME + "(" + PLACEHOLDER_ARGUMENTS + ")' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "]");
 		cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + " = " + PLACEHOLDER_RETURN_VALUE + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");
 		cti.setExceptionMessage("Exception thrown in method: '" + PLACEHOLDER_METHOD_NAME + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] gave: " + PLACEHOLDER_EXCEPTION);
@@ -40,7 +40,7 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
 	@Bean
 	public Advisor traceAdvisor() {
 		final AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
-		pointcut.setExpression("execution(* com.marksandspencer.product.controller..*.*(..)) || execution(* com.marksandspencer.product.domain..*.*(..)) || execution(* com.marksandspencer.product.repository..*.*(..)) || execution(* com.marksandspencer.product.service..*.*(..))");
+		pointcut.setExpression("execution(* com.marksandspencer.price.controller..*.*(..)) || execution(* com.marksandspencer.price.domain..*.*(..)) || execution(* com.marksandspencer.price.repository..*.*(..)) || execution(* com.marksandspencer.price.service..*.*(..))");
 		return new DefaultPointcutAdvisor(pointcut, customizableTraceInterceptor());
 	}
 

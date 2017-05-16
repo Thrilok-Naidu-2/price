@@ -52,7 +52,7 @@ public class ExceptionControllerTest {
     @Test()
     public void throwsUnauthorisedJson() {
 		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/products/v1/listing")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/prices/v1/listing")
                 .then()
                 .statusCode(HttpStatus.UNAUTHORIZED.value())
                 .body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
@@ -61,7 +61,7 @@ public class ExceptionControllerTest {
     @Test()
     public void throwsUnauthorisedXml() {
 		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/products/v1/listing")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/prices/v1/listing")
                 .then()
                 .statusCode(HttpStatus.UNAUTHORIZED.value())
                 .body(matchesXsdInClasspath("contract/raml/common-error-response.schema.xsd"));

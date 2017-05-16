@@ -20,17 +20,17 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceByPriceId(String productId) {
+	public Price getPriceByPriceId(String priceId) {
 		return PriceFactory.getPrice();
 	}
 
 	@Override
-	public Price addPrice(Price product) {
+	public Price addPrice(Price price) {
 		return PriceFactory.getPrice();
 	}
 
 	@Override
-	public Price updatePrice(Price product) {
+	public Price updatePrice(Price price) {
 		return PriceFactory.getPrice();
 	}
 

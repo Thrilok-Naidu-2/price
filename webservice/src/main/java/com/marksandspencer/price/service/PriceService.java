@@ -9,11 +9,11 @@ public interface PriceService {
 
 	Page<PriceListing> getPricesListings(final Pageable pageable);
 
-	Price getPriceByPriceId(final String productId);
+	Price getPriceByPriceId(final String priceId);
 
-	Price addPrice(final Price product);
+	Price addPrice(final Price price);
 
-	Price updatePrice(final Price product);
+	Price updatePrice(final Price price);
 
 	boolean existsByPriceId(final String priceId);
 

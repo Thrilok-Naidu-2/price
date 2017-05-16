@@ -33,14 +33,14 @@ public class PriceWebControllerTest {
 	private PriceService priceServiceMock;
 
 	@InjectMocks
-	private PriceWebController productWebController;
+	private PriceWebController priceWebController;
 
 	private MockMvc mockMvc;
 
 	@Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
-		this.mockMvc = MockMvcBuilders.standaloneSetup(productWebController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).build();
+		this.mockMvc = MockMvcBuilders.standaloneSetup(priceWebController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).build();
 	}
 
     @Test

@@ -12,7 +12,7 @@ import java.util.UUID;
 
 public class PriceFactory {
 
-	static final String DEFAULT_PRODUCT_ID = "1234";
+	static final String DEFAULT_PRICE_ID = "1234";
 	/**
 	 * Create a mock list of prices.
 	 * @return list of mocked prices
@@ -42,24 +42,24 @@ public class PriceFactory {
 
 	public static List<Price> getPricesList() {
 		final List list = new ArrayList();
-		list.add(PriceFactory.getPrice(DEFAULT_PRODUCT_ID));
+		list.add(PriceFactory.getPrice(DEFAULT_PRICE_ID));
 		list.add(PriceFactory.getPrice("5678"));
 		return list;
 	}
 
 	public static PageImpl<Price> getPagePricesList() {
 		final List list = new ArrayList();
-		list.add(PriceFactory.getPrice(DEFAULT_PRODUCT_ID));
+		list.add(PriceFactory.getPrice(DEFAULT_PRICE_ID));
 		list.add(PriceFactory.getPrice("5678"));
 		return new PageImpl<>(list);
 	}
 
 	/**
 	 * Default Price.
-	 * @return default mock product object
+	 * @return default mock price object
 	 */
 	public static Price getPrice() {
-		return PriceFactory.getPrice(DEFAULT_PRODUCT_ID);
+		return PriceFactory.getPrice(DEFAULT_PRICE_ID);
 	}
 
 	/**

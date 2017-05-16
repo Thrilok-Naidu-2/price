@@ -26,8 +26,8 @@ public class PriceServiceImpl implements PriceService {
 
 	@Override
 	public Page<PriceListing> getPricesListings(final Pageable pageable) {
-		final Page<Price> pageProduct = priceRepository.findAll(pageable);
-		final Page<PriceListing> pagePriceListing = pageProduct.map(r -> new PriceListing(r.getPriceId(), r.getPriceDescription(), r.getPriceType()));
+		final Page<Price> pagePrice = priceRepository.findAll(pageable);
+		final Page<PriceListing> pagePriceListing = pagePrice.map(r -> new PriceListing(r.getPriceId(), r.getPriceDescription(), r.getPriceType()));
 		return pagePriceListing;
 	}
 

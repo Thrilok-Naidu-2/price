@@ -10,7 +10,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import javax.xml.bind.annotation.XmlType;
 
 /**
- * This class creates the product summary objects to go into the products list.
+ * This class creates the price summary objects to go into the prices list.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
