@@ -1,0 +1,104 @@
+package com.marksandspencer.price.domain;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonRootName;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
+import javax.xml.bind.annotation.XmlType;
+
+/**
+ * This class creates the price summary objects to go into the prices list.
+ */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder({
+		"priceId",
+		"priceDescription",
+        "priceType"
+		})
+@XmlType(propOrder = {
+        "priceId",
+        "priceDescription",
+        "priceType"
+		})
+@JsonRootName(value = "listing")
+//@XmlRootElement(name = "listing")
+public class PriceListing {
+
+	@JsonProperty
+	private String priceId;
+
+	@JsonProperty
+	private String priceDescription;
+
+    @JsonProperty
+    private String priceType;
+
+	public PriceListing() {
+	}
+
+    public PriceListing(String priceId, String priceDescription, String priceType) {
+        this.priceId = priceId;
+        this.priceDescription = priceDescription;
+        this.priceType = priceType;
+    }
+
+    public String getPriceId() {
+        return priceId;
+    }
+
+    public void setPriceId(String priceId) {
+        this.priceId = priceId;
+    }
+
+    public String getPriceDescription() {
+        return priceDescription;
+    }
+
+    public void setPriceDescription(String priceDescription) {
+        this.priceDescription = priceDescription;
+    }
+
+    public String getPriceType() {
+        return priceType;
+    }
+
+    public void setPriceType(String priceType) {
+        this.priceType = priceType;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
+        PriceListing that = (PriceListing) o;
+
+        return new EqualsBuilder()
+                .append(priceId, that.priceId)
+                .append(priceDescription, that.priceDescription)
+                .append(priceType, that.priceType)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(priceId)
+                .append(priceDescription)
+                .append(priceType)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "PriceListing{"
+                + "priceId='" + priceId + '\''
+                + ", priceDescription='" + priceDescription + '\''
+                + ", priceType='" + priceType + '\''
+                + '}';
+    }
+}
