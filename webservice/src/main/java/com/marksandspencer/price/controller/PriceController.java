@@ -45,7 +45,7 @@ public class PriceController {
 
     /**
      * Get Price based on priceId.
-     * @param priceId is id of product.
+     * @param priceId is id of price.
      * @return {@link Price}
      */
 	@RequestMapping(value = "/v1/{priceId}", method = RequestMethod.GET)
@@ -54,7 +54,7 @@ public class PriceController {
 	}
 
     @ExceptionHandler(NoPriceFoundException.class)
-    public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoPriceFoundException ex) {
+    public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {
         return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
     }
 

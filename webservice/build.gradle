@@ -1,4 +1,4 @@
-//Product-Service-gradle
+//Price-Service-gradle
 plugins {
     id "com.marksandspencer.spring-boot" version "1.0"
     id "com.marksandspencer.acceptance-test" version "1.0.2"
@@ -13,19 +13,19 @@ apply plugin: "com.bmuschko.docker-java-application"
 import java.nio.file.Files
 
 group = "services"
-mainClassName = "com.marksandspencer.product.Application"
+mainClassName = "com.marksandspencer.price.Application"
 project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
 def registry = "registry.pulp.devops.mnscorp.net"
 
 springBoot {
-    mainClass = "com.marksandspencer.product.Application"
+    mainClass = "com.marksandspencer.price.Application"
 }
 
 jar {
-    baseName = 'product-service-webservice'
+    baseName = 'price-service-webservice'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Product-Service-Webservice',
+        attributes 'Implementation-Title': 'Price-Service-Webservice',
                 'Implementation-Version': version
     }
 }

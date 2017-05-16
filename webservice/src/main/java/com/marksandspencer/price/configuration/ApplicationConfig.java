@@ -32,7 +32,7 @@ import java.util.List;
 @EnableWebMvc
 @EnableCaching
 @EnableSpringDataWebSupport
-@PropertySource(value = "classpath:/product.properties", ignoreResourceNotFound = true)
+@PropertySource(value = "classpath:/price.properties", ignoreResourceNotFound = true)
 @Order(0)
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
@@ -69,7 +69,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public static Jaxb2Marshaller jaxb2Marshaller() throws Exception {
 		final Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-		marshaller.setPackagesToScan("com.marksandspencer.product.domain");
+		marshaller.setPackagesToScan("com.marksandspencer.price.domain");
 		return marshaller;
 	}
 

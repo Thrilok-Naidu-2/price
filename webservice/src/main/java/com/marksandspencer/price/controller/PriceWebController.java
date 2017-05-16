@@ -21,7 +21,7 @@ public class PriceWebController {
 	}
 
 	@RequestMapping(value = "/", method = RequestMethod.GET)
-	public ModelAndView getAllProducts(final ModelAndView mv, final Pageable pageable) {
+	public ModelAndView getAllPrices(final ModelAndView mv, final Pageable pageable) {
 		mv.addObject("listing", priceService.getPricesListings(pageable));
 		mv.addObject("price", new PriceForm());
 		mv.setViewName("price");
@@ -30,13 +30,13 @@ public class PriceWebController {
 	}
 
 	@RequestMapping(value = "/save", method = RequestMethod.POST)
-	public String addProduct(@ModelAttribute(value = "price") final PriceForm priceForm) {
+	public String addPrice(@ModelAttribute(value = "price") final PriceForm priceForm) {
 		priceService.addPrice(PriceFactory.createPrice(priceForm));
 		return "redirect:/";
 	}
 
 	@RequestMapping(value = "/delete/{priceId}", method = RequestMethod.POST)
-	public String deleteProduct(@PathVariable final String priceId) {
+	public String deletePrice(@PathVariable final String priceId) {
 		priceService.deleteByPriceId(priceId);
 		return "redirect:/";
 	}
