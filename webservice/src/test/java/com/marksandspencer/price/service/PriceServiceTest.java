@@ -95,7 +95,7 @@ public class PriceServiceTest {
     }
 
     @Test
-    public void shouldCheckIfPriceExistsByProductId_IsTrue() {
+    public void shouldCheckIfPriceExistsByPriceId_IsTrue() {
         final PriceRepository priceRepository = mock(PriceRepository.class);
         final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository);
         when(priceRepository.findByPriceId(priceId)).thenReturn(PriceFactory.getPrice());
@@ -106,7 +106,7 @@ public class PriceServiceTest {
     }
 
     @Test
-    public void shouldCheckIfPriceExistsByProductId_IsFalse() {
+    public void shouldCheckIfPriceExistsByPriceId_IsFalse() {
         final PriceRepository priceRepository = mock(PriceRepository.class);
         final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository);
         when(priceRepository.findByPriceId(priceId)).thenReturn(null);

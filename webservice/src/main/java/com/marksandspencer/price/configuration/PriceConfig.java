@@ -7,8 +7,8 @@ import org.springframework.context.annotation.Configuration;
 import javax.validation.constraints.NotNull;
 import java.net.URI;
 
-@Configuration("ProductConfig")
-@ConfigurationProperties(prefix = "product")
+@Configuration("PriceConfig")
+@ConfigurationProperties(prefix = "price")
 public class PriceConfig {
     @NotNull
     private String endpoint;
