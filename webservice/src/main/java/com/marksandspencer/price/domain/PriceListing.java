@@ -95,10 +95,10 @@ public class PriceListing {
 
     @Override
     public String toString() {
-        return "PriceListing{" +
-                "priceId='" + priceId + '\'' +
-                ", priceDescription='" + priceDescription + '\'' +
-                ", priceType='" + priceType + '\'' +
-                '}';
+        return "PriceListing{"
+                + "priceId='" + priceId + '\''
+                + ", priceDescription='" + priceDescription + '\''
+                + ", priceType='" + priceType + '\''
+                + '}';
     }
 }
