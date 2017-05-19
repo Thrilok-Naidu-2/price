@@ -1,0 +1,100 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: producthierarchy-service-live
+  labels:
+      app: producthierarchy-service
+    annotations:
+      kubernetes.io/tls-acme: "true"
+spec:
+  tls:
+    - hosts:
+      - producthierarchy-service.k8s.mnsdigital.io
+      secretName: producthierarchy-service-tls
+  rules:
+  - host:  producthierarchy-service.k8s.mnsdigital.io
+    http:
+      paths:
+      - path: /
+        backend:
+          serviceName: producthierarchy-service
+          servicePort: http
+---
+
+apiVersion: v1
+kind: Secret
+metadata:
+  name: producthierarchypullsecret
+  labels:
+    app: producthierarchy-service
+data:
+  .dockerconfigjson: eyJhdXRocyI6eyJyZWdpc3RyeS5wdWxwLmRldm9wcy5tbnNjb3JwLm5ldCI6eyJhdXRoIjoiWVdSdGFXNDZaREJqYTJWeWN6QmphM009In19fQ==
+type: kubernetes.io/dockerconfigjson
+
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: producthierarchy-service
+  labels:
+    app: producthierarchy-service
+spec:
+  ports:
+    # the port that this service should serve on
+  - name: http
+    # the target port of the service
+    port: 80
+    # the pod port that the service should point to.
+    targetPort: 8080
+  selector:
+    app: producthierarchy-service
+status: {}
+---
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: producthierarchy-deployment
+  # these labels can be applied automatically
+  # from the labels in the pod template if not set
+  # labels:
+  #   app: redis
+  #   role: master
+  #   tier: backend
+  labels:
+    app: producthierarchy-service
+spec:
+  # this replicas value is default
+  # modify it according to your case
+  replicas: 1
+  # selector can be applied automatically
+  # from the labels in the pod template if not set
+  # selector:
+  #   matchLabels:
+  #     app: producthierarchy
+  template:
+    metadata:
+      name: producthierarchy-service-app
+      labels:
+        app: producthierarchy-service
+    spec:
+      containers:
+      - name: producthierarchy-service
+        image: registry.pulp.devops.mnscorp.net/services/producthierarchy-service:{{version}}
+        env:
+          - name: JAVA_OPTS
+            value: "-Dspring.profiles.active=prod"
+# Settings if we want to limit request and limit the resources for the container
+#         resources:
+#              requests:
+#                memory: "64Mi"
+#                cpu: "250m"
+#              limits:
+#                memory: "128Mi"
+#                cpu: "1"
+        ports:
+        - containerPort: 8080
+      imagePullSecrets:
+          - name: producthierarchypullsecret
+      restartPolicy: Always
+status: {}
