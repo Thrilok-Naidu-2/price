@@ -1,7 +1,7 @@
 dockerImage: registry.pulp.devops.mnscorp.net/services/price-service-extractor
 replicas: 0
 ingress:
-  name: producthierarchy-service
+  name: price-service
   domain: devk8s.mnsdigital.io
   ssl: true
 namespace: centralservices
