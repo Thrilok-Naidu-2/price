@@ -28,7 +28,7 @@ fly --target dachs sync
 
 ```bash
 ### from vars on command line for your laptop ; This will take your private key - so dont use this - only for test purposeß
-# fly set-pipeline --target dachs --config pipeline-webservice.yml --pipeline price-service-webservice --var "GIT_PRIVATE_KEY=$(cat ~/.ssh/id_rsa)" --var "producthierarchy" --non-interactive
+# fly set-pipeline --target dachs --config pipeline-webservice.yml --pipeline price-service-webservice --var "GIT_PRIVATE_KEY=$(cat ~/.ssh/id_rsa)" --var "price" --non-interactive
 
 
 ## set webservice pipeline using credentials.yml - navigate to concourse directory

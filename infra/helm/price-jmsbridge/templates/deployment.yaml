@@ -21,7 +21,7 @@ spec:
         chart: {{.Chart.Name}}-{{.Chart.Version}}
     spec:
       containers:
-      - name: producthierarchy-flume
+      - name: price-flume
         image: {{ template "docker-image" . }}
         imagePullPolicy: IfNotPresent
         ports:

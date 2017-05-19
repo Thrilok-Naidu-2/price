@@ -1,32 +1,32 @@
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
-  name: producthierarchy-service-live
+  name: price-service-live
   labels:
-      app: producthierarchy-service
+      app: price-service
     annotations:
       kubernetes.io/tls-acme: "true"
 spec:
   tls:
     - hosts:
-      - producthierarchy-service.k8s.mnsdigital.io
-      secretName: producthierarchy-service-tls
+      - price-service.k8s.mnsdigital.io
+      secretName: price-service-tls
   rules:
-  - host:  producthierarchy-service.k8s.mnsdigital.io
+  - host:  price-service.k8s.mnsdigital.io
     http:
       paths:
       - path: /
         backend:
-          serviceName: producthierarchy-service
+          serviceName: price-service
           servicePort: http
 ---
 
 apiVersion: v1
 kind: Secret
 metadata:
-  name: producthierarchypullsecret
+  name: pricepullsecret
   labels:
-    app: producthierarchy-service
+    app: price-service
 data:
   .dockerconfigjson: eyJhdXRocyI6eyJyZWdpc3RyeS5wdWxwLmRldm9wcy5tbnNjb3JwLm5ldCI6eyJhdXRoIjoiWVdSdGFXNDZaREJqYTJWeWN6QmphM009In19fQ==
 type: kubernetes.io/dockerconfigjson
@@ -36,9 +36,9 @@ type: kubernetes.io/dockerconfigjson
 apiVersion: v1
 kind: Service
 metadata:
-  name: producthierarchy-service
+  name: price-service
   labels:
-    app: producthierarchy-service
+    app: price-service
 spec:
   ports:
     # the port that this service should serve on
@@ -48,13 +48,13 @@ spec:
     # the pod port that the service should point to.
     targetPort: 8080
   selector:
-    app: producthierarchy-service
+    app: price-service
 status: {}
 ---
 apiVersion: extensions/v1beta1
 kind: Deployment
 metadata:
-  name: producthierarchy-deployment
+  name: price-deployment
   # these labels can be applied automatically
   # from the labels in the pod template if not set
   # labels:
@@ -62,7 +62,7 @@ metadata:
   #   role: master
   #   tier: backend
   labels:
-    app: producthierarchy-service
+    app: price-service
 spec:
   # this replicas value is default
   # modify it according to your case
@@ -71,16 +71,16 @@ spec:
   # from the labels in the pod template if not set
   # selector:
   #   matchLabels:
-  #     app: producthierarchy
+  #     app: price
   template:
     metadata:
-      name: producthierarchy-service-app
+      name: price-service-app
       labels:
-        app: producthierarchy-service
+        app: price-service
     spec:
       containers:
-      - name: producthierarchy-service
-        image: registry.pulp.devops.mnscorp.net/services/producthierarchy-service:{{version}}
+      - name: price-service
+        image: registry.pulp.devops.mnscorp.net/services/price-service:{{version}}
         env:
           - name: JAVA_OPTS
             value: "-Dspring.profiles.active=prod"
@@ -95,6 +95,6 @@ spec:
         ports:
         - containerPort: 8080
       imagePullSecrets:
-          - name: producthierarchypullsecret
+          - name: pricepullsecret
       restartPolicy: Always
 status: {}

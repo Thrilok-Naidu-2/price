@@ -1,4 +1,4 @@
-GIT_REPO: git@github.com:DigitalInnovation/producthierarchy-service.git
+GIT_REPO: git@github.com:DigitalInnovation/price-service.git
 SLACK_HOOK: https://hooks.slack.com/services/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
 TEAMS_HOOK: https://outlook.office.com/webhook/0a2d2b5b-b674-4c36-ac86-d52282efdc2a@bd5c6713-7399-4b31-be79-78f2d078e543/IncomingWebhook/55085f11d72b44488b1947103add5a37/b7ed8980-defd-4d20-9817-dc4cb544f3c5
 SPRING_PROFILE: prod
