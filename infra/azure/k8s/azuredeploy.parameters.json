@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "linuxAdminUsername": {
+      "value": "sgonsalvez"
+    },
+    "agentCount": {
+      "value": 3
+    },
+    "dnsNamePrefix": {
+      "value": "mf"
+    },
+    "agentVMSize": {
+      "value": "Standard_D2_v2"
+    },
+    "masterCount": {
+      "value": 1
+    },
+    "orchestratorType": {
+      "value": "Kubernetes"
+    },
+    "sshRSAPublicKey": {
+      "value": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDCNkpwXX0GYPHg74FzOIh6N76PuHQJj63b2sCsmnuD+9Pq9ljPvxMff01zO6J6zlHGULXGWF/tj+VZ8KEtFaXLVsQiUFpNTKOfwHwuGIAyfxxblGtp9TEwxqjRmyQlPCpqa1RHSR8huAjT9xCiEwZNllJBUYD8xv6pQhrwhdN63ScKxSaLRgbHsUuUlHEsaaDY7Y61A8TPMmyfJImqN7DGAqo+eo1shqtc6JfOZaW+iqoiUikNenUmir2McgLHuHev36yI5mT1G8OR4GX3ElmvhQ6pasa7fVW3/ljxgDDuZZ9xOs8xM9nfsSqlFH3YB25R3CnB8EGnljBINVW48KN9"
+    },
+    "servicePrincipalClientId": {
+      "value": "null"
+    },
+    "servicePrincipalClientSecret": {
+      "value": "null"
+    }
+  }
+}

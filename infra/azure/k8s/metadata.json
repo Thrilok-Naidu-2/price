@@ -1,0 +1,7 @@
+{
+  "itemDisplayName": "Azure Container Service - Kubernetes",
+  "description": "k8s cluster for mf-services",
+  "summary": "Azure Container Service optimizes the configuration of open source container management solutions that offer portability for both your containers and your application configuration.",
+  "githubUsername": "stevengonsalvez",
+  "dateUpdated": "2017-02-15"
+}
