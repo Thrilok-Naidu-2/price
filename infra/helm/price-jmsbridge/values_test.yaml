@@ -1,0 +1,9 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/price-flume
+replicas: 0
+namespace: mf-services-test
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 512Mi
+    cpu: 500m

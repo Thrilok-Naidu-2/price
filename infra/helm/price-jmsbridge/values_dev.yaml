@@ -1,0 +1,9 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/price-flume
+replicas: 0
+namespace: centralservices
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 1Gi
+    cpu: 1

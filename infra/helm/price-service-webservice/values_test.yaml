@@ -1,0 +1,13 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/price-service-webservice
+replicas: 0
+ingress:
+  name: producthierarchy-service
+  domain: k8s.mnsdigital.io
+  ssl: true
+namespace: mf-services-test
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 1Gi
+    cpu: 1
