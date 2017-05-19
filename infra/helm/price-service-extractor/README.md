@@ -29,7 +29,7 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 ###### To run a deployment to a specific environment
 
-`helm upgrade price-service-extractor --install ./infra/helm/price-service-extractor --values=./infra/helm/producthierarchy-service-extractor/values_dev.yaml --set dockerTag=1.0.29 --debug`
+`helm upgrade price-service-extractor --install ./infra/helm/price-service-extractor --values=./infra/helm/price-service-extractor/values_dev.yaml --set dockerTag=1.0.29 --debug`
 
 
 ###### To delete and purge

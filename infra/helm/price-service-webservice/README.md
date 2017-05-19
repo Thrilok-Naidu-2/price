@@ -4,16 +4,16 @@ To deploy the app using Helm, simply run the following:
 
 
 ```
-git clone https://github.com/DigitalInnovation/producthierarchy-service.git
-cd producthierarchy-service
-helm upgrade producthierarchy-service --install .infra/helm
+git clone https://github.com/DigitalInnovation/price-service.git
+cd price-service
+helm upgrade price-service --install .infra/helm
 
 ```
 
 
 If you want to see what Helm is going to deploy, before committing to actually actioning it, you can supply the `--debug` and `--dry-run` flags.  This will print the interpolated templates to the terminal.
 
-`helm upgrade producthierarchy-service --install .infra/helm --debug --dry-run`
+`helm upgrade price-service --install .infra/helm --debug --dry-run`
 
 ###### set the Kube config file and namespace
 
@@ -29,12 +29,12 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 ###### To run a deployment to a specific environment
 
-`helm upgrade producthierarchy-service-webservice --install ./infra/helm/producthierarchy-service-webservice --values=./infra/helm/producthierarchy-service-webservice/values_dev.yaml --set dockerTag=1.0.29 --debug`
+`helm upgrade price-service-webservice --install ./infra/helm/price-service-webservice --values=./infra/helm/price-service-webservice/values_dev.yaml --set dockerTag=1.0.29 --debug`
 
 
 ###### To delete and purge
 
-`helm delete producthierarchy-service-webservice purge`
+`helm delete price-service-webservice purge`
 
 
 ### To run the deploy script. 
@@ -42,4 +42,4 @@ If you want to see what Helm is going to deploy, before committing to actually a
 >This will run the script from the directory above the repo directry, a folder called version , with a file number containing the docker tag
 needs to be present - This is to emulate the concourse pipeline of fetching the dockerTag
 
-    `producthierarchy-service/infra/helm/helm_deploy.sh -i version/number -r producthierarchy-service -c product-service -v values_test.yaml -e test`
+    `price-service/infra/helm/helm_deploy.sh -i version/number -r price-service -c price -v values_test.yaml -e test`
