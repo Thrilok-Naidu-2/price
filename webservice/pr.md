@@ -4,4 +4,4 @@
 * Concourse test 07
 * Fixed price service deployment
 
-* Update 1
+* Update 2
