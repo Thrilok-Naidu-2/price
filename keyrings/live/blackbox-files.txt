@@ -1,5 +1,4 @@
 infra/concourse/credentials.yml
-infra/concourse/gpg-private.key
 infra/concourse/gpg-public.key
 infra/concourse/gpg_private.key
 infra/k8s/dev-kubeconfig.yaml
