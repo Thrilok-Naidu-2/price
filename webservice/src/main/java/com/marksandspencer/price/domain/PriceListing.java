@@ -39,7 +39,7 @@ public class PriceListing {
 	public PriceListing() {
 	}
 
-    public PriceListing(String priceId, String priceDescription, String priceType) {
+    public PriceListing(final String priceId, final String priceDescription, final String priceType) {
         this.priceId = priceId;
         this.priceDescription = priceDescription;
         this.priceType = priceType;

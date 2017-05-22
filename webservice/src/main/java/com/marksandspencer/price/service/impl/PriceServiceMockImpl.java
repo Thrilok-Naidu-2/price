@@ -8,7 +8,6 @@ import com.marksandspencer.price.service.PriceService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-;
 
 @Service
 public class PriceServiceMockImpl implements PriceService {

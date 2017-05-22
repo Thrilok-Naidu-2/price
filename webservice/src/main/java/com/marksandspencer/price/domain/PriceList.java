@@ -41,7 +41,7 @@ public class PriceList {
         return listing;
     }
 
-    public void setListing(PageImpl<PriceListing> listing) {
+    public void setListing(final PageImpl<PriceListing> listing) {
         this.listing = listing;
     }
 

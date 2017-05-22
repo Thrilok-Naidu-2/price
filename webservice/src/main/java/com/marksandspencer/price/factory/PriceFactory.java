@@ -13,6 +13,7 @@ import java.util.UUID;
 public class PriceFactory {
 
 	static final String DEFAULT_PRICE_ID = "1234";
+
 	/**
 	 * Create a mock list of prices.
 	 * @return list of mocked prices
@@ -68,7 +69,7 @@ public class PriceFactory {
 	 */
 
 	public static Price getPrice(final String priceId) {
-	    Price price = new Price();
+	    final Price price = new Price();
         price.setPriceId(priceId);
 	    price.setPriceType("price type");
 	    price.setPriceDescription("price description");
@@ -76,7 +77,7 @@ public class PriceFactory {
 	}
 
 	public static Price createPrice(final PriceForm priceForm) {
-        Price price = new Price();
+      final Price price = new Price();
         if (StringUtils.isNotEmpty(priceForm.getPriceId())) {
             price.setPriceId(priceForm.getPriceId());
         } else {

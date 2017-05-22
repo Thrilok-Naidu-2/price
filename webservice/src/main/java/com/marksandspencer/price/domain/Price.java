@@ -79,9 +79,9 @@ public class Price {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-       final Price price = (Price) o;
+        final Price price = (Price) o;
 
-       return new EqualsBuilder()
+        return new EqualsBuilder()
                 .append(priceId, price.priceId)
                 .append(priceType, price.priceType)
                 .append(priceDescription, price.priceDescription)
