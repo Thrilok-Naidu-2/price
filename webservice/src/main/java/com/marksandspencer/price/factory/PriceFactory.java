@@ -77,7 +77,7 @@ public class PriceFactory {
 	}
 
 	public static Price createPrice(final PriceForm priceForm) {
-      final Price price = new Price();
+        final Price price = new Price();
         if (StringUtils.isNotEmpty(priceForm.getPriceId())) {
             price.setPriceId(priceForm.getPriceId());
         } else {
