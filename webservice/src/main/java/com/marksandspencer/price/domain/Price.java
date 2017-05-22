@@ -53,7 +53,7 @@ public class Price {
         return priceId;
     }
 
-    public void setPriceId(String priceId) {
+    public void setPriceId(final String priceId) {
         this.priceId = priceId;
     }
 
@@ -61,7 +61,7 @@ public class Price {
         return priceType;
     }
 
-    public void setPriceType(String priceType) {
+    public void setPriceType(final String priceType) {
         this.priceType = priceType;
     }
 
@@ -69,7 +69,7 @@ public class Price {
         return priceDescription;
     }
 
-    public void setPriceDescription(String priceDescription) {
+    public void setPriceDescription(final String priceDescription) {
         this.priceDescription = priceDescription;
     }
 
@@ -81,7 +81,7 @@ public class Price {
 
        final Price price = (Price) o;
 
-        return new EqualsBuilder()
+       return new EqualsBuilder()
                 .append(priceId, price.priceId)
                 .append(priceType, price.priceType)
                 .append(priceDescription, price.priceDescription)

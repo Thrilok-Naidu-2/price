@@ -8,8 +8,7 @@ import com.marksandspencer.price.service.PriceService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
+;
 
 @Service
 public class PriceServiceMockImpl implements PriceService {
@@ -20,26 +19,26 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceByPriceId(String priceId) {
+	public Price getPriceByPriceId(final String priceId) {
 		return PriceFactory.getPrice();
 	}
 
 	@Override
-	public Price addPrice(Price price) {
+	public Price addPrice(final Price price) {
 		return PriceFactory.getPrice();
 	}
 
 	@Override
-	public Price updatePrice(Price price) {
+	public Price updatePrice(final Price price) {
 		return PriceFactory.getPrice();
 	}
 
 	@Override
-	public boolean existsByPriceId(String priceId) {
+	public boolean existsByPriceId(final String priceId) {
 		return false;
 	}
 
 	@Override
-	public void deleteByPriceId(String priceId) {
+	public void deleteByPriceId(final String priceId) {
 	}
 }

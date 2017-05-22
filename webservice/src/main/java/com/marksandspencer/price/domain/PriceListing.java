@@ -49,7 +49,7 @@ public class PriceListing {
         return priceId;
     }
 
-    public void setPriceId(String priceId) {
+    public void setPriceId(final String priceId) {
         this.priceId = priceId;
     }
 
@@ -57,7 +57,7 @@ public class PriceListing {
         return priceDescription;
     }
 
-    public void setPriceDescription(String priceDescription) {
+    public void setPriceDescription(final String priceDescription) {
         this.priceDescription = priceDescription;
     }
 
@@ -65,17 +65,17 @@ public class PriceListing {
         return priceType;
     }
 
-    public void setPriceType(String priceType) {
+    public void setPriceType(final String priceType) {
         this.priceType = priceType;
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        PriceListing that = (PriceListing) o;
+        final PriceListing that = (PriceListing) o;
 
         return new EqualsBuilder()
                 .append(priceId, that.priceId)

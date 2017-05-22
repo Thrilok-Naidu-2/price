@@ -38,7 +38,7 @@ public class PriceController {
 					value = "Sorting criteria in the format: property(,asc|desc). "
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")
-	})
+						})
 	public ResponseEntity<PriceList> getAllPrices(final Pageable pageable) {
 		return new ResponseEntity(new PriceList((PageImpl<PriceListing>) priceService.getPricesListings(pageable)),  HttpStatus.OK);
 	}
