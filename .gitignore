@@ -4,7 +4,7 @@
 /webservice/src/main/resources/application.yml
 /infra/concourse/credentials.yml
 /infra/concourse/gpg-private.key
-/infra/concourse/gpg-public.key
+/infra/concourse/gpg_public.key
 /infra/k8s/dev-kubeconfig.yaml
 /infra/k8s/platform-kubeconfig.yaml
 /infra/k8s/test-kubeconfig.yaml
