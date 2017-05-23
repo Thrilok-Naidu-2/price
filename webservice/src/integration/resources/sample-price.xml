@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Product>
+	<ProductId>1234</ProductId>
+	<Name>Black Dress</Name>
+	<Description>Lovely black dress</Description>
+	<Department>Womenswear</Department>
+</Product>
