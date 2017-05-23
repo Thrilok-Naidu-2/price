@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "products" : {
+      "type": "object",
+      "properties": {
+        "listing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "priceId": {
+                "type": "string"
+              },
+              "priceDescription": {
+                "type": "string"
+              },
+              "priceType": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "priceId",
+              "priceDescription",
+              "priceType"
+            ]
+          }
+        },
+        "totalPages": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

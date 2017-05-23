@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "products": {
+      "type": "object",
+      "properties": {
+        "listing": {
+          "type": "object",
+          "properties": {
+            "content": {
+              "type": "array",
+              "items": {
+                "$ref": "product.schema.json"
+              }
+            },
+            "totalElements": {
+              "type": "integer"
+            },
+            "totalPages": {
+              "type": "integer"
+            },
+            "last": {
+              "type": "boolean"
+            },
+            "sort": {
+              "type": "string"
+            },
+            "first": {
+              "type": "boolean"
+            },
+            "numberOfElements": {
+              "type": "integer"
+            },
+            "size": {
+              "type": "integer"
+            },
+            "number": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "content",
+            "totalElements",
+            "totalPages",
+            "last",
+            "sort",
+            "first",
+            "numberOfElements",
+            "size",
+            "number"
+          ]
+        }
+      },
+      "required": [
+        "listing"
+      ]
+    }
+  },
+  "required": [
+    "products"
+  ]
+}
