@@ -4,4 +4,4 @@
 * Concourse test 07
 * Fixed price service deployment
 
-* Update Roger Moore RIP
+* Update stuff & stuff
