@@ -89,6 +89,7 @@ resources:
       private_key: {{GIT_PRIVATE_KEY}}
       paths:
         - infra/**
+        - webservice/**
 
 #  - name: git-repo-cache
 #    type: gradle-cache
