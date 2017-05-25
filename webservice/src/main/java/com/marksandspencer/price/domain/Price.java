@@ -7,11 +7,13 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 
+import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;
+import java.util.List;
 
 
 /**
@@ -40,6 +42,15 @@ public class Price {
 	@Id
     @Field(value = "_id")
 	private String priceId;
+
+    @JsonProperty
+    private String articleNo;
+
+    @Transient
+    public String siteNo;
+
+    @JsonProperty
+    private List<PriceInfo> priceInfoList;
 
 	@JsonProperty
     @Field(value = "priceType")
@@ -73,6 +84,30 @@ public class Price {
         this.priceDescription = priceDescription;
     }
 
+    public String getArticleNo() {
+        return articleNo;
+    }
+
+    public void setArticleNo(String articleNo) {
+        this.articleNo = articleNo;
+    }
+
+    public String getSiteNo() {
+        return siteNo;
+    }
+
+    public void setSiteNo(String siteNo) {
+        this.siteNo = siteNo;
+    }
+
+    public List<PriceInfo> getPriceInfoList() {
+        return priceInfoList;
+    }
+
+    public void setPriceInfoList(List<PriceInfo> priceInfoList) {
+        this.priceInfoList = priceInfoList;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -83,6 +118,9 @@ public class Price {
 
         return new EqualsBuilder()
                 .append(priceId, price.priceId)
+                .append(articleNo, price.articleNo)
+                .append(siteNo, price.siteNo)
+                .append(priceInfoList, price.priceInfoList)
                 .append(priceType, price.priceType)
                 .append(priceDescription, price.priceDescription)
                 .isEquals();
@@ -92,6 +130,9 @@ public class Price {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(priceId)
+                .append(articleNo)
+                .append(siteNo)
+                .append(priceInfoList)
                 .append(priceType)
                 .append(priceDescription)
                 .toHashCode();
@@ -101,6 +142,9 @@ public class Price {
     public String toString() {
         return "Price{"
                 + "priceId='" + priceId + '\''
+                + ", articleNo='" + articleNo + '\''
+                + ", siteNo='" + siteNo + '\''
+                + ", priceInfoList=" + priceInfoList
                 + ", priceType='" + priceType + '\''
                 + ", priceDescription='" + priceDescription + '\''
                 + '}';
