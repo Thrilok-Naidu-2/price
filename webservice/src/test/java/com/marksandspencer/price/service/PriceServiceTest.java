@@ -115,4 +115,10 @@ public class PriceServiceTest {
 
         assertThat(exists, is(false));
     }
+
+    @Ignore
+    @Test
+    public void shouldGetPriceByPriceIdAndPriceHierarchy(){
+
+    }
 }

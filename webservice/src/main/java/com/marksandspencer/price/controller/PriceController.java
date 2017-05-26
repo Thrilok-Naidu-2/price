@@ -12,11 +12,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json", "application/xml"})
@@ -57,9 +53,19 @@ public class PriceController {
 		return new ResponseEntity<>(priceService.getPriceByPriceId(priceId), HttpStatus.OK);
 	}
 
+    /**
+     * Get price based on price hierarchy and priceId
+     * @param articleNo is id of price.
+     * @param priceHierarchy
+     * @return {@link Price}
+     */
+    @RequestMapping(value = "/v1/retailPrice/{priceId}/{priceHierarchy}", method = RequestMethod.GET)
+    public ResponseEntity<Price> getPriceByIdAndPriceHierarchy(@PathVariable final String articleNo, final String priceHierarchy) {
+	    return new ResponseEntity<>(priceService.getPriceByIdAndPriceHierarchy(articleNo, priceHierarchy), HttpStatus.OK);
+    }
+
     @ExceptionHandler(NoPriceFoundException.class)
     public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {
         return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
     }
-
 }

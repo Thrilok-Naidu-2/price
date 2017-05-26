@@ -21,14 +21,18 @@ import java.util.List;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "priceId",
+        "articleNo",
         "priceDescription",
-        "priceType"
+        "priceType",
+        "priceInfoList",
+        "priceHierarchy"
 		})
 @XmlType(propOrder = {
-        "priceId",
+        "articleNo",
         "priceDescription",
-        "priceType"
+        "priceType",
+        "priceInfoList",
+        "priceHierarchy"
 		})
 @XmlRootElement(name = "price")
 /*
@@ -41,16 +45,19 @@ public class Price {
 	@JsonProperty
 	@Id
     @Field(value = "_id")
-	private String priceId;
-
-    @JsonProperty
     private String articleNo;
 
     @Transient
+    @Field(value = "siteNo")
     public String siteNo;
 
     @JsonProperty
+    @Field(value = "priceInfoList")
     private List<PriceInfo> priceInfoList;
+
+    @JsonProperty
+    @Field(value = "priceHierarchy")
+    private PriceHierarchy priceHierarchy;
 
 	@JsonProperty
     @Field(value = "priceType")
@@ -59,30 +66,6 @@ public class Price {
     @JsonProperty
     @Field(value = "priceDescription")
     private String priceDescription;
-
-    public String getPriceId() {
-        return priceId;
-    }
-
-    public void setPriceId(final String priceId) {
-        this.priceId = priceId;
-    }
-
-    public String getPriceType() {
-        return priceType;
-    }
-
-    public void setPriceType(final String priceType) {
-        this.priceType = priceType;
-    }
-
-    public String getPriceDescription() {
-        return priceDescription;
-    }
-
-    public void setPriceDescription(final String priceDescription) {
-        this.priceDescription = priceDescription;
-    }
 
     public String getArticleNo() {
         return articleNo;
@@ -108,6 +91,30 @@ public class Price {
         this.priceInfoList = priceInfoList;
     }
 
+    public String getPriceType() {
+        return priceType;
+    }
+
+    public void setPriceType(String priceType) {
+        this.priceType = priceType;
+    }
+
+    public String getPriceDescription() {
+        return priceDescription;
+    }
+
+    public void setPriceDescription(String priceDescription) {
+        this.priceDescription = priceDescription;
+    }
+
+    public PriceHierarchy getPriceHierarchy() {
+        return priceHierarchy;
+    }
+
+    public void setPriceHierarchy(PriceHierarchy priceHierarchy) {
+        this.priceHierarchy = priceHierarchy;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -117,10 +124,10 @@ public class Price {
         final Price price = (Price) o;
 
         return new EqualsBuilder()
-                .append(priceId, price.priceId)
                 .append(articleNo, price.articleNo)
                 .append(siteNo, price.siteNo)
                 .append(priceInfoList, price.priceInfoList)
+                .append(priceHierarchy, price.priceHierarchy)
                 .append(priceType, price.priceType)
                 .append(priceDescription, price.priceDescription)
                 .isEquals();
@@ -129,10 +136,10 @@ public class Price {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(priceId)
                 .append(articleNo)
                 .append(siteNo)
                 .append(priceInfoList)
+                .append(priceHierarchy)
                 .append(priceType)
                 .append(priceDescription)
                 .toHashCode();
@@ -140,11 +147,11 @@ public class Price {
 
     @Override
     public String toString() {
-        return "Price{"
-                + "priceId='" + priceId + '\''
-                + ", articleNo='" + articleNo + '\''
+        return "Price{" +
+                "articleNo='" + articleNo + '\''
                 + ", siteNo='" + siteNo + '\''
                 + ", priceInfoList=" + priceInfoList
+                + ", priceHierarchy=" + priceHierarchy
                 + ", priceType='" + priceType + '\''
                 + ", priceDescription='" + priceDescription + '\''
                 + '}';

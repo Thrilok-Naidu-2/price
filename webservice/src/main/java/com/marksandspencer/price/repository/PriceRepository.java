@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface PriceRepository extends PagingAndSortingRepository<Price, String> {
 
 	Price findByPriceId(String priceId);
+
+//	Price findByPriceIdAndPriceHierarchy(String priceId, String priceHierarchy);
 }

@@ -40,4 +40,9 @@ public class PriceServiceMockImpl implements PriceService {
 	@Override
 	public void deleteByPriceId(final String priceId) {
 	}
+
+	@Override
+	public Price getPriceByIdAndPriceHierarchy(String priceId, String priceHierarchy) {
+		return PriceFactory.getPrice();
+	}
 }

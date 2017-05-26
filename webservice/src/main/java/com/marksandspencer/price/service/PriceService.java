@@ -18,4 +18,6 @@ public interface PriceService {
 	boolean existsByPriceId(final String priceId);
 
 	void deleteByPriceId(final String priceId);
+
+	Price getPriceByIdAndPriceHierarchy(final String articleNo, final String priceHierarchy);
 }
