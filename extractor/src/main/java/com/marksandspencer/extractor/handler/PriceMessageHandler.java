@@ -26,8 +26,5 @@ public class PriceMessageHandler {
 		final I0020Message i0020Message = i0020Parser.parse(xmlMessage);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		pricePersister.persistPrice(priceList);
-		//pricePersister.persistPriceWith(priceList);
 	}
-
-
 }

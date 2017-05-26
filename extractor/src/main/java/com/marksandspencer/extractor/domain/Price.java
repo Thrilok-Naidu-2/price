@@ -9,9 +9,7 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 
-public class Price {
-
-
+public class Price implements Cloneable {
 
 	@JsonProperty
 	private String articleNo;
@@ -55,6 +53,15 @@ public class Price {
 				+ "articleNo='" + articleNo + '\''
 				+ ", priceInfoList='" + priceInfoList.toString() + '\''
 				+ '}';
+	}
+
+	@Override
+	public Price clone(){
+		Price p = new Price();
+		p.setPriceInfoList(this.getPriceInfoList());
+		p.setSiteNo(this.getSiteNo());
+		p.setArticleNo(this.getArticleNo());
+		return p;
 	}
 
 }
