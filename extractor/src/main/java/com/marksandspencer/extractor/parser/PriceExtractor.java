@@ -15,7 +15,7 @@ import java.util.List;
 public class PriceExtractor {
 
 	public List<Price> parse(final I0020Message i0020Message) {
-		final List<Price> priceList = new ArrayList<>();
+		final List <Price> priceList = new ArrayList<>();
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
@@ -35,6 +35,7 @@ public class PriceExtractor {
 							priceInfoList.add(priceInfo);
 						}
 					}
+
 					price.setPriceInfoList(priceInfoList);
 				}
 			}
@@ -47,4 +48,6 @@ public class PriceExtractor {
 		final LocalDate formatted = LocalDate.parse(timestamp, DateTimeFormatter.BASIC_ISO_DATE);
 		return formatted;
 	}
+
+
 }

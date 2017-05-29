@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.parser;
+package com.marksandspencer.extractor;
 
 
 import com.marksandspencer.extractor.domain.Price;
@@ -47,4 +47,6 @@ public class PricePersister {
 			}
 		}
 	}
+
+
 }

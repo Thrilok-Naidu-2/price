@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class I0020Parser {
 
-	public I0020Message parse(String xmlMessage){
+	public I0020Message parse(final String xmlMessage) {
 		final XStream xStream = new XStream(new StaxDriver());
 		xStream.processAnnotations(I0020Message.class);
 		xStream.ignoreUnknownElements();
@@ -19,6 +19,6 @@ public class I0020Parser {
 		xStream.registerConverter(dateConverter);
 		final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
 		xStream.registerConverter(dateTimeConverter);
-		return (I0020Message)xStream.fromXML(xmlMessage);
+		return (I0020Message) xStream.fromXML(xmlMessage);
 	}
 }
