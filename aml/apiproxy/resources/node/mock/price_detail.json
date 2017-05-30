@@ -1,0 +1,57 @@
+{
+  "name": "test-service1",
+  "description": "enterprise service to provide current prices: planned, selling, FoB, Landed Cost Price, Wholesale and Temporary Price Reductions",
+  "state": "live",
+  "currentVersion": "v2",
+  "versions": [
+    {
+      "versionName": "v1",
+      "versionLocation": "http://github.com/DigitalInnovation/v1/test-service/test-service1-swagger.yaml"
+    },
+    {
+      "versionName": "v2",
+      "versionLocation": "http://github.com/DigitalInnovation/v2/test-service/test-service2-swagger.yaml"
+    },
+    {
+      "versionName": "v3",
+      "versionLocation": "http://github.com/DigitalInnovation/v3/test-service/test-service3-swagger.yaml"
+    }
+  ],
+  "maturity": {
+    "hosting": 3,
+    "composition": 2,
+    "security": 1,
+    "operations": 2,
+    "technology": 2,
+    "developmentProcess": 2,
+    "contextBoundData": 2,
+    "metering": 2
+  },
+  "providers": [
+    {
+      "system": "SAP",
+      "state": "live",
+      "description": "primary provider of all price information",
+      "systemApi": "queueing"
+    },
+    {
+      "system": "SAP",
+      "state": "requested",
+      "description": "landed cost price",
+      "systemApi": "http://api.marksandspencer.com/intapi/landed-cost-price-service"
+    }
+  ],
+  "consumers": [
+    {
+      "system": "FrontRange",
+      "state": "live",
+      "description": "Consumption of current selling price for customer services "
+    },
+    {
+      "system": "BPFranchise",
+      "state": "live",
+      "description": "Price information for franchise partners"
+    }
+  ],
+  "id": "58ab0f962fba42260be1f547"
+}

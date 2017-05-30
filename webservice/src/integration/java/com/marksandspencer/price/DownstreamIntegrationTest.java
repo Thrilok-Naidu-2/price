@@ -93,7 +93,7 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getsPriceById() {
-		given().config(relaxedValidationConfig).get(path + V1 + testService.getPriceId())
+		given().config(relaxedValidationConfig).get(path + V1 + testService.getArticleNo())
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/get-prices-priceId-200.schema.json"));

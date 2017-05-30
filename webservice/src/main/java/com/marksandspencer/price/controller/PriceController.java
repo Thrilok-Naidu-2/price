@@ -45,12 +45,12 @@ public class PriceController {
 
     /**
      * Get Price based on priceId.
-     * @param priceId is id of price.
+     * @param articleNo is id of price.
      * @return {@link Price}
      */
-	@RequestMapping(value = "/v1/{priceId}", method = RequestMethod.GET)
-	public ResponseEntity<Price> getPriceByPriceId(@PathVariable final String priceId) {
-		return new ResponseEntity<>(priceService.getPriceByPriceId(priceId), HttpStatus.OK);
+	@RequestMapping(value = "/v1/{articleNo}", method = RequestMethod.GET)
+	public ResponseEntity<Price> getPriceByPriceId(@PathVariable final String articleNo) {
+		return new ResponseEntity<>(priceService.getPriceByArticleNo(articleNo), HttpStatus.OK);
 	}
 
     /**
@@ -59,9 +59,21 @@ public class PriceController {
      * @param priceHierarchy
      * @return {@link Price}
      */
-    @RequestMapping(value = "/v1/retailPrice/{priceId}/{priceHierarchy}", method = RequestMethod.GET)
-    public ResponseEntity<Price> getPriceByIdAndPriceHierarchy(@PathVariable final String articleNo, final String priceHierarchy) {
-	    return new ResponseEntity<>(priceService.getPriceByIdAndPriceHierarchy(articleNo, priceHierarchy), HttpStatus.OK);
+    @RequestMapping(value = "/v1/retailPrice/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)
+    public ResponseEntity<Price> getPriceByArticleNoAndPriceHierarchy(@PathVariable final String articleNo, final String priceHierarchy) {
+	    return new ResponseEntity<>(priceService.getPriceByArticleNoAndPriceHierarchy(articleNo, priceHierarchy), HttpStatus.OK);
+    }
+
+    /**
+     * Get price based on price hierarchy and articleNo
+     * @param articleNo is id of price.
+     * @param startDate
+     * @param endDate
+     * @param priceHierarchy
+     * @return {@link Price}
+     */
+    public ResponseEntity<Price> getPriceByArticleNoAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String articleNo, final String startDate, final String endDate, final String priceHierarchy) {
+        return new ResponseEntity<>(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(articleNo, startDate, endDate, priceHierarchy), HttpStatus.OK);
     }
 
     @ExceptionHandler(NoPriceFoundException.class)

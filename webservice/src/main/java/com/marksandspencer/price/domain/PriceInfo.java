@@ -1,22 +1,47 @@
 package com.marksandspencer.price.domain;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.math.BigDecimal;
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
 
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder({
+        "validFrom",
+        "validTo",
+        "amount"
+})
+@XmlType(propOrder = {
+        "validFrom",
+        "validTo",
+        "amount"
+})
+@XmlRootElement(name = "priceInfo")
+/*
+ The @Field annotations are the field names in the Mongo database we want to interact with.
+ */
+// This is the annotation for MongoDB
+@Document(collection = "PriceInfo")
 public class PriceInfo {
 
     @JsonProperty
+    @Field(value = "validFrom")
     private String validFrom;
 
     @JsonProperty
+    @Field(value = "validTo")
     private String validTo;
 
     @JsonProperty
-    private BigDecimal amount;
-
+    @Field(value = "amount")
+    private String amount;
 
     public String getValidFrom() {
         return validFrom;
@@ -34,12 +59,12 @@ public class PriceInfo {
         this.validTo = validTo;
     }
 
-    public BigDecimal getAmount() {
-            return amount;
+    public String getAmount() {
+        return amount;
     }
 
-    public void setAmount(final BigDecimal amount) {
-            this.amount = amount;
+    public void setAmount(String amount) {
+        this.amount = amount;
     }
 
     @Override

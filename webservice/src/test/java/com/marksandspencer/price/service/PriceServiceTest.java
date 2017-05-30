@@ -50,11 +50,11 @@ public class PriceServiceTest {
     public void shouldGetPriceByPriceId() {
         final PriceRepository priceRepository = mock(PriceRepository.class);
         final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository);
-        when(priceRepository.findByPriceId(priceId)).thenReturn(PriceFactory.getPrice());
-        final Price price = priceService.getPriceByPriceId(priceId);
+        when(priceRepository.findByArticleNo(priceId)).thenReturn(PriceFactory.getPrice());
+        final Price price = priceService.getPriceByArticleNo(priceId);
 
         assertNotNull(price);
-        assertThat(price.getPriceId(), is(priceId));
+        assertThat(price.getArticleNo(), is(priceId));
         assertThat(price.getPriceType(), is(priceType));
         assertThat(price.getPriceDescription(), is(priceDescription));
     }
@@ -68,7 +68,7 @@ public class PriceServiceTest {
         final Price price = priceService.addPrice(PriceFactory.getPrice());
 
         assertNotNull(price);
-        assertThat(price.getPriceId(), is(priceId));
+        assertThat(price.getArticleNo(), is(priceId));
         assertThat(price.getPriceType(), is(priceType));
         assertThat(price.getPriceDescription(), is(priceDescription));
     }
@@ -78,7 +78,7 @@ public class PriceServiceTest {
         final PriceRepository priceRepository = mock(PriceRepository.class);
         final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository);
         final Price price = PriceFactory.getPrice();
-        when(priceRepository.findByPriceId(priceId)).thenReturn(price);
+        when(priceRepository.findByArticleNo(priceId)).thenReturn(price);
 
         priceService.updatePrice(price);
         verify(priceRepository, times(1)).save(price);
@@ -88,9 +88,9 @@ public class PriceServiceTest {
     public void shouldDeletePriceByPriceId() {
         final PriceRepository priceRepository = mock(PriceRepository.class);
         final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository);
-        when(priceRepository.findByPriceId(priceId)).thenReturn(PriceFactory.getPrice());
+        when(priceRepository.findByArticleNo(priceId)).thenReturn(PriceFactory.getPrice());
 
-        priceService.deleteByPriceId(priceId);
+        priceService.deleteByArticleNo(priceId);
         verify(priceRepository, atLeastOnce()).delete(priceId);
     }
 
@@ -98,9 +98,9 @@ public class PriceServiceTest {
     public void shouldCheckIfPriceExistsByPriceId_IsTrue() {
         final PriceRepository priceRepository = mock(PriceRepository.class);
         final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository);
-        when(priceRepository.findByPriceId(priceId)).thenReturn(PriceFactory.getPrice());
+        when(priceRepository.findByArticleNo(priceId)).thenReturn(PriceFactory.getPrice());
 
-        final boolean exists = priceService.existsByPriceId(priceId);
+        final boolean exists = priceService.existsByArticleNo(priceId);
 
         assertThat(exists, is(true));
     }
@@ -109,9 +109,9 @@ public class PriceServiceTest {
     public void shouldCheckIfPriceExistsByPriceId_IsFalse() {
         final PriceRepository priceRepository = mock(PriceRepository.class);
         final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository);
-        when(priceRepository.findByPriceId(priceId)).thenReturn(null);
+        when(priceRepository.findByArticleNo(priceId)).thenReturn(null);
 
-        final boolean exists = priceService.existsByPriceId(priceId);
+        final boolean exists = priceService.existsByArticleNo(priceId);
 
         assertThat(exists, is(false));
     }
@@ -119,6 +119,12 @@ public class PriceServiceTest {
     @Ignore
     @Test
     public void shouldGetPriceByPriceIdAndPriceHierarchy(){
+
+    }
+
+    @Ignore
+    @Test
+    public void shouldGetPriceByPriceIdAndStartdateAndEndDatePriceHierarchy(){
 
     }
 }

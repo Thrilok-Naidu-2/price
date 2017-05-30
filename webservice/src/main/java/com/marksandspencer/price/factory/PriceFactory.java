@@ -4,7 +4,6 @@ import com.marksandspencer.price.domain.*;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
-import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -79,10 +78,10 @@ public class PriceFactory {
 	    price.setPriceDescription("price description");
 	    price.setArticleNo(priceId);
 	    price.setPriceHierarchy(PriceHierarchy.OUTLET);
-	    price.setSiteNo("SiteNo");
+	  //  price.setSiteNo("SiteNo");
 
         PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount(BigDecimal.TEN);
+        priceInfo.setAmount("10000");
         priceInfo.setValidFrom(getFormattedDate());
         priceInfo.setValidTo(getFormattedDate());
         ArrayList<PriceInfo> priceInfoList = new ArrayList();
@@ -93,8 +92,8 @@ public class PriceFactory {
 
 	public static Price createPrice(final PriceForm priceForm) {
         final Price price = new Price();
-        if (StringUtils.isNotEmpty(priceForm.getPriceId())) {
-            price.setArticleNo(priceForm.getPriceId());
+        if (StringUtils.isNotEmpty(priceForm.getArticleNo())) {
+            price.setArticleNo(priceForm.getArticleNo());
         } else {
             price.setArticleNo("ID : " + UUID.randomUUID());
         }
@@ -102,10 +101,10 @@ public class PriceFactory {
         price.setPriceDescription(priceForm.getPriceDescription());
         price.setArticleNo(DEFAULT_PRICE_ID);
         price.setPriceHierarchy(PriceHierarchy.OUTLET);
-        price.setSiteNo("SiteNo");
+    //    price.setSiteNo("SiteNo");
 
         PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount(BigDecimal.TEN);
+        priceInfo.setAmount("10090");
         priceInfo.setValidFrom(getFormattedDate());
         priceInfo.setValidTo(getFormattedDate());
         ArrayList<PriceInfo> priceInfoList = new ArrayList();

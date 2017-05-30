@@ -29,13 +29,13 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceByPriceId(final String priceId) {
-		return priceRepository.findByPriceId(priceId);
+	public Price getPriceByArticleNo(final String articleNo) {
+		return priceRepository.findByArticleNo(articleNo);
 	}
 
 	@Override
 	public Price addPrice(final Price price) {
-		if (this.existsByPriceId(price.getArticleNo())) {
+		if (this.existsByArticleNo(price.getArticleNo())) {
 			throw new PriceAlreadyExistsException("The given price already exists");
 		}
 		save(price);
@@ -44,8 +44,8 @@ public class PriceServiceImpl implements PriceService {
 
 	@Override
 	public Price updatePrice(final Price price) {
-		if (this.existsByPriceId(price.getArticleNo())) {
-			price.setArticleNo(this.getPriceByPriceId(price.getArticleNo()).getArticleNo());
+		if (this.existsByArticleNo(price.getArticleNo())) {
+			price.setArticleNo(this.getPriceByArticleNo(price.getArticleNo()).getArticleNo());
 			save(price);
 		} else {
 			throw new NoPriceFoundException("Unable to find the given Price:" + price.getArticleNo());
@@ -54,13 +54,13 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public boolean existsByPriceId(final String priceId) {
-		return priceRepository.findByPriceId(priceId) != null && StringUtils.isNotEmpty(priceRepository.findByPriceId(priceId).getArticleNo());
+	public boolean existsByArticleNo(final String articleNo) {
+		return priceRepository.findByArticleNo(articleNo) != null && StringUtils.isNotEmpty(priceRepository.findByArticleNo(articleNo).getArticleNo());
 	}
 
 	@Override
-	public void deleteByPriceId(final String priceId) {
-		priceRepository.delete(priceRepository.findByPriceId(priceId).getArticleNo());
+	public void deleteByArticleNo(final String priceId) {
+		priceRepository.delete(priceRepository.findByArticleNo(priceId).getArticleNo());
 	}
 
 	private void save(final Price price) {
@@ -68,7 +68,12 @@ public class PriceServiceImpl implements PriceService {
     }
 
 	@Override
-	public Price getPriceByIdAndPriceHierarchy(String articleNo, String priceHierarchy) {
+	public Price getPriceByArticleNoAndPriceHierarchy(String articleNo, String priceHierarchy) {
+		return PriceFactory.getPrice();
+	}
+
+	@Override
+	public Price getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(String articleNo, String startDate, String endDate, String priceHierarchy) {
 		return PriceFactory.getPrice();
 	}
 }

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="default">
+    <Description/>
+    <PreFlow name="PreFlow">
+        <Request>
+            <Step>
+                <Name>AssignMessage_SetCacheTTL</Name>
+            </Step>
+            <Step>
+                <Name>LookupCache_ProxySettings</Name>
+            </Step>
+            <Step>
+                <!-- Fetch settings if nothing found in cache -->
+                <Name>KeyValueMapOperations_FetchProxySettings</Name>
+                <Condition>
+                    lookupcache.LookupCache_ProxySettings.cachehit = "false"
+                </Condition>
+            </Step>
+            <Step>
+                <!-- Populate cache with settings if necessary and available -->
+                <Name>PopulateCache_ProxySettings</Name>
+                <Condition>
+                    lookupcache.LookupCache_ProxySettings.cachehit = "false" and \
+                    net.mnscorp.settings != null
+                </Condition>
+            </Step>
+            <Step>
+                <Name>JavaScript_SettingExpansion</Name>
+            </Step>
+            <Step>
+                <Name>JavaScript_CheckApiHeader</Name>
+            </Step>
+            <Step>
+                <Name>VerifyAPIKey_Alternate</Name>
+            </Step>
+            <Step>
+                <Name>Quota_LimitTraffic</Name>
+            </Step>
+            <Step>
+                <Name>JavaScript_SetCacheKey</Name>
+            </Step>
+            <Step>
+                <Condition>(request.header.ms_cacheDisabled == null OR request.header.ms_cacheDisabled != true)</Condition>
+                <Name>ResponseCache_SetCache</Name>
+            </Step>
+            <Step>
+                <Name>BasicAuthentication_SetHeaders</Name>
+            </Step>
+        </Request>
+        <Response/>
+    </PreFlow>
+    <Flows>
+    </Flows>
+    <PostFlow name="PostFlow">
+        <Response>
+            <Step>
+                <Condition>(request.header.ms_cacheDisabled == null OR request.header.ms_cacheDisabled != true)</Condition>
+                <Name>JavaScript_SetResponseCacheValues</Name>
+            </Step>
+            <Step>
+                <Condition>(request.header.ms_cacheDisabled == null OR request.header.ms_cacheDisabled != true)</Condition>
+                <Name>JavaScript_SetExpiresInHeaderBeforeCache</Name>
+            </Step>
+            <Step>
+                <Condition>((flow.mscache.cacheValueInSeconds != null) AND (request.header.ms_cacheDisabled == null OR request.header.ms_cacheDisabled != true))</Condition>
+                <Name>ResponseCache_SetCache</Name>
+            </Step>
+            <Step>
+                <Name>JavaScript_SetQuotaHeaders</Name>
+            </Step>
+            <Step>
+                <Name>JavaScript_SetMaxAgeInHeaderAfterCache</Name>
+            </Step>
+            <Step>
+                <Name>JavaScript_WrapAsJSONPIfNeeded</Name>
+            </Step>
+            <Step>
+                <Name>JavaScript_LogCompletion</Name>
+            </Step>
+        </Response>
+    </PostFlow>
+    <HTTPProxyConnection>
+        <BasePath>v1/product/</BasePath>
+        <VirtualHost>secure</VirtualHost>
+    </HTTPProxyConnection>
+    <FaultRules>
+        <!-- Handle Verify API Key Errors -->
+        <FaultRule name="InvalidAPIKey">
+            <Condition>
+                fault.name = "InvalidApiKey" or \
+                fault.name = "ApiKeyNotAproved" or \
+                fault.name = "InvalidApiKeyForGivenResource" or \
+                fault.name = "invalid_client-app_not_approved" or \
+                fault.name = "DeveloperStatusNotActive" or \
+                fault.name = "CompanyStatusNotActive"
+            </Condition>
+            <Step>
+                <Name>AssignMessage_FaultInvalidAPIKey</Name>
+            </Step>
+        </FaultRule>
+        <FaultRule name="MissingAPIKey">
+            <Condition>
+                fault.name = "FailedToResolveAPIKey"
+            </Condition>
+            <Step>
+                <Name>AssignMessage_FaultMissingAPIKey</Name>
+            </Step>
+        </FaultRule>
+
+        <!-- Handle Quota Errors -->
+        <FaultRule name="QuotaConfigurationError">
+            <Condition>
+                fault.name = "InvalidMessageWeight" or \
+                fault.name = "ErrorLoadingProperties" or \
+                fault.name = "FailedToResolveQuotaIntervalReference" or \
+                fault.name = "InvalidQuotaInterval" or \
+                fault.name = "FailedToResolveQuotaIntervalTimeUnitReference" or \
+                fault.name = "InvalidQuotaTimeUnit" or \
+                fault.name = "InvalidTimeUnitForDistributedQuota" or \
+                fault.name = "InvalidSynchronizeIntervalForAsyncConfiguration" or \
+                fault.name = "InvalidSynchronizeMessageCountForAsyncConfiguration" or \
+                fault.name = "InvalidAsynchronizeConfigurationForSynchronousQuota" or \
+                fault.name = "InvalidQuotaType" or \
+                fault.name = "InvalidStartTime" or \
+                fault.name = "StartTimeNotSupported"
+            </Condition>
+            <Step>
+                <Name>AssignMessage_FaultQuotaConfigurationError</Name>
+            </Step>
+        </FaultRule>
+        <FaultRule name="QuotaLimitReached">
+            <Condition>
+                fault.name = "QuotaViolation"
+            </Condition>
+            <Step>
+                <Name>AssignMessage_FaultQuotaLimitReached</Name>
+            </Step>
+        </FaultRule>
+        <!-- Handle LookupCache Errors -->
+        <FaultRule name="CacheConfigurationError">
+            <Condition>
+                fault.name = "CacheNotFound" or \
+                fault.name = "EntryCannotBeCached" or \
+                fault.name = "CannotDeleteStepDefinition" or \
+                fault.name = "InvalidTimeout"
+            </Condition>
+            <Step>
+                <Name>AssignMessage_FaultCacheConfigurationError</Name>
+            </Step>
+        </FaultRule>
+        <!-- Handle KeyValueMapOperations Errors -->
+        <FaultRule name="KeyValueOperationFailed">
+            <Condition>
+                fault.name = "SetVariableFailed" or \
+                fault.name = "RemoveVariableFailed"
+            </Condition>
+            <Step>
+                <Name>AssignMessage_FaultKeyValueOperationFailed</Name>
+            </Step>
+        </FaultRule>
+        <FaultRule name="KeyValueUnavailable">
+            <Condition>
+                fault.name = "KeyIsMissing" or \
+                fault.name = "ValueIsMissing"
+            </Condition>
+            <Step>
+                <Name>AssignMessage_FaultKeyValueUnavailable</Name>
+            </Step>
+        </FaultRule>
+        <FaultRule name="KeyValueConfigurationError">
+            <Condition>
+                fault.name = "InvalidIndex"
+            </Condition>
+            <Step>
+                <Name>AssignMessage_FaultKeyValueConfigurationError</Name>
+            </Step>
+        </FaultRule>
+        <!-- Handle JavaScript Errors -->
+        <FaultRule name="JavaScriptPolicyError">
+            <Condition>
+                fault.name = "ScriptExecutionFailed" or \
+                fault.name = "ScriptCompilationFailed" or \
+                fault.name = "NoResourceForURL" or \
+                fault.name = "WrongResourceType"
+            </Condition>
+            <Step>
+                <Name>AssignMessage_FaultJavaScriptPolicyError</Name>
+            </Step>
+        </FaultRule>
+    </FaultRules>
+    <DefaultFaultRule name="FaultHandler">
+        <Step>
+            <Name>AssignMessage_ResponseLengthToLog</Name>
+        </Step>
+        <Step>
+            <Name>JavaScript_LogError</Name>
+        </Step>
+        <Step>
+            <Name>FaultRule_GenericFaultResponse</Name>
+        </Step>
+        <AlwaysEnforce>true</AlwaysEnforce>
+    </DefaultFaultRule>
+    <RouteRule name="mock">
+        <Condition>(proxy.pathsuffix MatchesPath "/mock/*") or (proxy.pathsuffix MatchesPath "/mock")</Condition>
+        <TargetEndpoint>node</TargetEndpoint>
+    </RouteRule>
+    <RouteRule name="default">
+        <TargetEndpoint>default</TargetEndpoint>
+    </RouteRule>
+
+</ProxyEndpoint>
