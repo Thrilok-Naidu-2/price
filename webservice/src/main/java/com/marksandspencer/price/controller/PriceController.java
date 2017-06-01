@@ -12,7 +12,12 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json", "application/xml"})
@@ -54,9 +59,9 @@ public class PriceController {
 	}
 
     /**
-     * Get price based on price hierarchy and priceId
+     * Get price based on price hierarchy and priceId.
      * @param articleNo is id of price.
-     * @param priceHierarchy
+     * @param priceHierarchy hierarchy of pricing.
      * @return {@link Price}
      */
     @RequestMapping(value = "/v1/retailPrice/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)
@@ -65,11 +70,11 @@ public class PriceController {
     }
 
     /**
-     * Get price based on price hierarchy and articleNo
+     * Get price based on price hierarchy and articleNo.
      * @param articleNo is id of price.
-     * @param startDate
-     * @param endDate
-     * @param priceHierarchy
+     * @param startDate date valid from.
+     * @param endDate date valid to.
+     * @param priceHierarchy hierarchy of pricing.
      * @return {@link Price}
      */
     @RequestMapping(value = "/v1/retailPrice/current/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)

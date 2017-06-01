@@ -15,9 +15,10 @@ public class PriceForm {
         return articleNo;
     }
 
-    public void setArticleNo(String articleNo) {
+    public void setArticleNo(final String articleNo) {
         this.articleNo = articleNo;
     }
+
     public String getPriceDescription() {
         return priceDescription;
     }
@@ -63,7 +64,7 @@ public class PriceForm {
         return "PriceForm{"
                 + "articleNo='" + articleNo + '\''
                 + ", priceDescription='" + priceDescription + '\''
-                + ", priceType='" + priceType + '\'' +
-                '}';
+                + ", priceType='" + priceType + '\''
+                + '}';
     }
 }

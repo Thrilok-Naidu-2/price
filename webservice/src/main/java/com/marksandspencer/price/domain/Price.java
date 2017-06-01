@@ -71,7 +71,7 @@ public class Price {
         return articleNo;
     }
 
-    public void setArticleNo(String articleNo) {
+    public void setArticleNo(final String articleNo) {
         this.articleNo = articleNo;
     }
 
@@ -79,7 +79,7 @@ public class Price {
         return siteNo;
     }
 
-    public void setSiteNo(String siteNo) {
+    public void setSiteNo(final String siteNo) {
         this.siteNo = siteNo;
     }
 
@@ -87,7 +87,7 @@ public class Price {
         return priceInfoList;
     }
 
-    public void setPriceInfoList(List<PriceInfo> priceInfoList) {
+    public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
         this.priceInfoList = priceInfoList;
     }
 
@@ -95,7 +95,7 @@ public class Price {
         return priceType;
     }
 
-    public void setPriceType(String priceType) {
+    public void setPriceType(final String priceType) {
         this.priceType = priceType;
     }
 
@@ -103,7 +103,7 @@ public class Price {
         return priceDescription;
     }
 
-    public void setPriceDescription(String priceDescription) {
+    public void setPriceDescription(final String priceDescription) {
         this.priceDescription = priceDescription;
     }
 
@@ -111,7 +111,7 @@ public class Price {
         return priceHierarchy;
     }
 
-    public void setPriceHierarchy(PriceHierarchy priceHierarchy) {
+    public void setPriceHierarchy(final PriceHierarchy priceHierarchy) {
         this.priceHierarchy = priceHierarchy;
     }
 

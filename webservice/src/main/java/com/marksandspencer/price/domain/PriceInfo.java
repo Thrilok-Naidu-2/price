@@ -17,12 +17,12 @@ import javax.xml.bind.annotation.XmlType;
         "validFrom",
         "validTo",
         "amount"
-})
+        })
 @XmlType(propOrder = {
         "validFrom",
         "validTo",
         "amount"
-})
+        })
 @XmlRootElement(name = "priceInfo")
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -47,7 +47,7 @@ public class PriceInfo {
         return validFrom;
     }
 
-    public void setValidFrom(String validFrom) {
+    public void setValidFrom(final String validFrom) {
         this.validFrom = validFrom;
     }
 
@@ -55,7 +55,7 @@ public class PriceInfo {
         return validTo;
     }
 
-    public void setValidTo(String validTo) {
+    public void setValidTo(final String validTo) {
         this.validTo = validTo;
     }
 
@@ -63,17 +63,17 @@ public class PriceInfo {
         return amount;
     }
 
-    public void setAmount(String amount) {
+    public void setAmount(final String amount) {
         this.amount = amount;
     }
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(final Object o) {
         if (this == o) return true;
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        PriceInfo priceInfo = (PriceInfo) o;
+        final PriceInfo priceInfo = (PriceInfo) o;
 
         return new EqualsBuilder()
                 .append(validFrom, priceInfo.validFrom)

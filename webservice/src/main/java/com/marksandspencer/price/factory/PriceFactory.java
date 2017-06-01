@@ -1,6 +1,10 @@
 package com.marksandspencer.price.factory;
 
-import com.marksandspencer.price.domain.*;
+import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceForm;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
@@ -79,11 +83,11 @@ public class PriceFactory {
 	    price.setPriceHierarchy(PriceHierarchy.OUTLET);
 	    price.setSiteNo("SiteNo");
 
-        PriceInfo priceInfo = new PriceInfo();
+        final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
         priceInfo.setValidFrom(getFormattedDate());
         priceInfo.setValidTo(getFormattedDate());
-        ArrayList<PriceInfo> priceInfoList = new ArrayList();
+        final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
 	    price.setPriceInfoList(priceInfoList);
 		return price;
@@ -101,11 +105,11 @@ public class PriceFactory {
         price.setPriceHierarchy(PriceHierarchy.OUTLET);
         price.setSiteNo("SiteNo");
 
-        PriceInfo priceInfo = new PriceInfo();
+        final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10090");
         priceInfo.setValidFrom(getFormattedDate());
         priceInfo.setValidTo(getFormattedDate());
-        ArrayList<PriceInfo> priceInfoList = new ArrayList();
+        final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
         price.setPriceInfoList(priceInfoList);
 		return price;
