@@ -67,7 +67,7 @@ public class PriceController {
     @RequestMapping(value = "/v1/retailPrice/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)
     public ResponseEntity<Price> getPriceByArticleNoAndPriceHierarchy(@PathVariable final String articleNo,
                                                                       @PathVariable final String priceHierarchy) {
-	      return new ResponseEntity<>(priceService.getPriceByArticleNoAndPriceHierarchy(articleNo, priceHierarchy), HttpStatus.OK);
+        return new ResponseEntity<>(priceService.getPriceByArticleNoAndPriceHierarchy(articleNo, priceHierarchy), HttpStatus.OK);
     }
 
     /**
