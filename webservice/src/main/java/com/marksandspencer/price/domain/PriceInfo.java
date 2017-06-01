@@ -96,7 +96,7 @@ public class PriceInfo {
         return "PriceInfo{"
                 + "validFrom='" + validFrom + '\''
                 + ", validTo='" + validTo + '\''
-                + ", amount=" + amount +
-                '}';
+                + ", amount=" + amount
+                + '}';
     }
 }

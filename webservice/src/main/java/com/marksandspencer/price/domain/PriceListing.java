@@ -49,7 +49,7 @@ public class PriceListing {
         return articleNo;
     }
 
-    public void setArticleNo(String articleNo) {
+    public void setArticleNo(final String articleNo) {
         this.articleNo = articleNo;
     }
 
