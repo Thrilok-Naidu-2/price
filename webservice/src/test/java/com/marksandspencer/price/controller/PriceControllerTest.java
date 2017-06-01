@@ -7,7 +7,6 @@ import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.HttpStatus;
@@ -30,11 +29,11 @@ public class PriceControllerTest {
 
     private static final String ARTICLE_NO = "123400";
 
-    private static final String priceHierarchy = "OUTLET";
+    private static final String PRICE_HIERARCHY = "OUTLET";
 
-    private static final String startDate = "2017-11-01";
+    private static final String START_DATE = "2017-11-01";
 
-    private static final String endDate = "2017-11-23";
+    private static final String END_DATE = "2017-11-23";
 
     private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/OUTLET";
 
@@ -84,7 +83,7 @@ public class PriceControllerTest {
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON));
-}
+    }
 
     @Test
     public void shouldGetPriceByArticleNoForXml() {
@@ -113,8 +112,8 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceByArticleNoAndPriceHierarchyForJson(){
-        when(priceService.getPriceByArticleNoAndPriceHierarchy(ARTICLE_NO, priceHierarchy)).thenReturn(defaultPrice);
+    public void shouldGetPriceByArticleNoAndPriceHierarchyForJson() {
+        when(priceService.getPriceByArticleNoAndPriceHierarchy(ARTICLE_NO, PRICE_HIERARCHY)).thenReturn(defaultPrice);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -126,8 +125,8 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceByArticleNoAndPriceHierarchyForXML(){
-        when(priceService.getPriceByArticleNoAndPriceHierarchy(ARTICLE_NO, priceHierarchy)).thenReturn(defaultPrice);
+    public void shouldGetPriceByArticleNoAndPriceHierarchyForXml()  {
+        when(priceService.getPriceByArticleNoAndPriceHierarchy(ARTICLE_NO, PRICE_HIERARCHY)).thenReturn(defaultPrice);
 
         given()
                 .accept(MediaType.APPLICATION_XML_VALUE)
@@ -139,8 +138,8 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceByArticleNoAndStartdateAndEnddatePriceHierarchyForJson(){
-        when(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(ARTICLE_NO, priceHierarchy, startDate, endDate)).thenReturn(defaultPrice);
+    public void shouldGetPriceByArticleNoAndStartdateAndEnddatePriceHierarchyForJson() {
+        when(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(ARTICLE_NO, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(defaultPrice);
 
         System.out.println(RETAIL_PRICE_PATH_DATES);
 
@@ -154,8 +153,8 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceByArticleNoAndStartdateAndEnddatePriceHierarchyForXml(){
-        when(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(ARTICLE_NO, priceHierarchy, startDate, endDate)).thenReturn(defaultPrice);
+    public void shouldGetPriceByArticleNoAndStartdateAndEnddatePriceHierarchyForXml() {
+        when(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(ARTICLE_NO, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(defaultPrice);
 
         given()
                 .accept(MediaType.APPLICATION_XML_VALUE)

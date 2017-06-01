@@ -123,7 +123,7 @@ public class PriceServiceTest {
     }
 
     @Test
-    public void shouldGetPriceByPriceIdAndPriceHierarchy(){
+    public void shouldGetPriceByPriceIdAndPriceHierarchy() {
 
         final Price price = priceService.getPriceByArticleNoAndPriceHierarchy(articleNo, priceHierarchy);
 
@@ -131,7 +131,7 @@ public class PriceServiceTest {
     }
 
     @Test
-    public void shouldGetPriceByPriceIdAndStartdateAndEndDatePriceHierarchy(){
+    public void shouldGetPriceByPriceIdAndStartdateAndEndDatePriceHierarchy() {
 
         final Price price = priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(articleNo, priceHierarchy, startDate, endDate);
 
