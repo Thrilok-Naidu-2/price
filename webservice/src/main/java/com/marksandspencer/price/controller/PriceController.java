@@ -60,8 +60,8 @@ public class PriceController {
      * @return {@link Price}
      */
     @RequestMapping(value = "/v1/retailPrice/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)
-    public ResponseEntity<Price> getPriceByArticleNoAndPriceHierarchy(@PathVariable final String articleNo, final String priceHierarchy) {
-	    return new ResponseEntity<>(priceService.getPriceByArticleNoAndPriceHierarchy(articleNo, priceHierarchy), HttpStatus.OK);
+    public ResponseEntity<Price> getPriceByArticleNoAndPriceHierarchy(@PathVariable final String articleNo, @PathVariable  final String priceHierarchy) {
+	      return new ResponseEntity<>(priceService.getPriceByArticleNoAndPriceHierarchy(articleNo, priceHierarchy), HttpStatus.OK);
     }
 
     /**
@@ -72,9 +72,12 @@ public class PriceController {
      * @param priceHierarchy
      * @return {@link Price}
      */
-    @RequestMapping(value = "/v1/retailPrice/{articleNo}/{startDate}/{endDate}/{priceHierarchy}", method = RequestMethod.GET)
-    public ResponseEntity<Price> getPriceByArticleNoAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String articleNo, final String startDate, final String endDate, final String priceHierarchy) {
-        return new ResponseEntity<>(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(articleNo, startDate, endDate, priceHierarchy), HttpStatus.OK);
+    @RequestMapping(value = "/v1/retailPrice/current/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)
+    public ResponseEntity<Price> getPriceByArticleNoAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String articleNo,
+																							@PathVariable final String priceHierarchy,
+																							@RequestParam(value = "startDate", required = false) final String startDate,
+																							@RequestParam(value = "endDate", required = false) final String endDate) {
+        return new ResponseEntity<>(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(articleNo, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
 
     @ExceptionHandler(NoPriceFoundException.class)

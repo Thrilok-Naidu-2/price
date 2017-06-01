@@ -68,12 +68,12 @@ public class PriceServiceImpl implements PriceService {
     }
 
 	@Override
-	public Price getPriceByArticleNoAndPriceHierarchy(String articleNo, String priceHierarchy) {
+	public Price getPriceByArticleNoAndPriceHierarchy(final String articleNo, final String priceHierarchy) {
 		return PriceFactory.getPrice();
 	}
 
 	@Override
-	public Price getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(String articleNo, String startDate, String endDate, String priceHierarchy) {
+	public Price getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(final String articleNo, final String priceHierarchy, final String startDate, final String endDate) {
 		return PriceFactory.getPrice();
 	}
 }
