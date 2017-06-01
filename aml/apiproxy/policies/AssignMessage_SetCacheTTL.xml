@@ -1,0 +1,10 @@
+<AssignMessage async="false" continueOnError="false" enabled="true" name="AssignMessage_SetCacheTTL">
+    <DisplayName>AssignMessage_SetCacheTTL</DisplayName>
+    <FaultRules/>
+    <Properties/>
+    <AssignVariable>
+        <Name>flow.mscache.cacheValueInSeconds</Name>
+        <Value>300</Value>
+    </AssignVariable>
+    <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+</AssignMessage>

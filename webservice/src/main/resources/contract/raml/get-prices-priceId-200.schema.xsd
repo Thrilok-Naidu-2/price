@@ -4,9 +4,20 @@
     <xs:element name="price">
         <xs:complexType>
             <xs:sequence>
-                <xs:element name="priceId" type="xs:string" minOccurs="1"/>
+                <xs:element name="articleNo" type="xs:string" minOccurs="1"/>
+                <xs:element name="siteNo" type="xs:string" minOccurs="1"/>
                 <xs:element name="priceDescription" type="xs:string" minOccurs="1"/>
                 <xs:element name="priceType" type="xs:string" minOccurs="1"/>
+                <xs:element name="priceHierarchy" maxOccurs="unbounded"/>
+                <xs:element name="priceInfoList" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="validFrom" type="xs:string" minOccurs="1"/>
+                          <xs:element name="validTo" type="xs:string" minOccurs="1"/>
+                          <xs:element name="amount" type="xs:string" minOccurs="1"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
             </xs:sequence>
         </xs:complexType>
     </xs:element>

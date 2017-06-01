@@ -18,7 +18,7 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceByPriceId(final String priceId) {
+	public Price getPriceByArticleNo(final String articleNo) {
 		return PriceFactory.getPrice();
 	}
 
@@ -33,11 +33,21 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public boolean existsByPriceId(final String priceId) {
+	public boolean existsByArticleNo(final String articleNo) {
 		return false;
 	}
 
 	@Override
-	public void deleteByPriceId(final String priceId) {
+	public void deleteByArticleNo(final String articleNo) {
 	}
+
+	@Override
+	public Price getPriceByArticleNoAndPriceHierarchy(final String priceId, final String priceHierarchy) {
+		return PriceFactory.getPrice();
+	}
+
+    @Override
+    public Price getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(final String articleNo, final String startDate, final String endDate, final String priceHierarchy) {
+        return PriceFactory.getPrice();
+    }
 }

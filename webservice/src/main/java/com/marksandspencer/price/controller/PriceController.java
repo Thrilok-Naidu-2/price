@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @RestController
@@ -49,17 +50,44 @@ public class PriceController {
 
     /**
      * Get Price based on priceId.
-     * @param priceId is id of price.
+     * @param articleNo is id of price.
      * @return {@link Price}
      */
-	@RequestMapping(value = "/v1/{priceId}", method = RequestMethod.GET)
-	public ResponseEntity<Price> getPriceByPriceId(@PathVariable final String priceId) {
-		return new ResponseEntity<>(priceService.getPriceByPriceId(priceId), HttpStatus.OK);
+	@RequestMapping(value = "/v1/{articleNo}", method = RequestMethod.GET)
+	public ResponseEntity<Price> getPriceByArticleNo(@PathVariable final String articleNo) {
+		return new ResponseEntity<>(priceService.getPriceByArticleNo(articleNo), HttpStatus.OK);
 	}
+
+    /**
+     * Get price based on price hierarchy and priceId.
+     * @param articleNo is id of price.
+     * @param priceHierarchy hierarchy of pricing.
+     * @return {@link Price}
+     */
+    @RequestMapping(value = "/v1/retailPrice/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)
+    public ResponseEntity<Price> getPriceByArticleNoAndPriceHierarchy(@PathVariable final String articleNo,
+                                                                      @PathVariable final String priceHierarchy) {
+        return new ResponseEntity<>(priceService.getPriceByArticleNoAndPriceHierarchy(articleNo, priceHierarchy), HttpStatus.OK);
+    }
+
+    /**
+     * Get price based on price hierarchy and articleNo.
+     * @param articleNo is id of price.
+     * @param startDate date valid from.
+     * @param endDate date valid to.
+     * @param priceHierarchy hierarchy of pricing.
+     * @return {@link Price}
+     */
+    @RequestMapping(value = "/v1/retailPrice/current/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)
+    public ResponseEntity<Price> getPriceByArticleNoAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String articleNo,
+																							@PathVariable final String priceHierarchy,
+																							@RequestParam(value = "startDate", required = false) final String startDate,
+																							@RequestParam(value = "endDate", required = false) final String endDate) {
+        return new ResponseEntity<>(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(articleNo, priceHierarchy, startDate, endDate), HttpStatus.OK);
+    }
 
     @ExceptionHandler(NoPriceFoundException.class)
     public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {
         return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
     }
-
 }

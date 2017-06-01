@@ -52,6 +52,7 @@ fly -t dachs expose-pipeline --pipeline price-service-dataextract
 fly -t dachs expose-pipeline --pipeline price-service-flume
 
 # extractor, flume, dataextract pipeline creation
+fly set-pipeline --target dachs --config pipeline-webservice.yml --pipeline registry-service-webservice --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
 fly set-pipeline --target dachs --config pipeline-extractor.yml --pipeline price-service-extractor --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
 fly set-pipeline --target dachs --config pipeline-dataextract.yml --pipeline price-service-dataextract --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive
 fly set-pipeline --target dachs --config pipeline-flume.yml --pipeline price-service-flume --load-vars-from credentials.yml --load-vars-from params.yml --non-interactive

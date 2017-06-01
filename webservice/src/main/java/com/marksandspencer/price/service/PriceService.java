@@ -9,13 +9,17 @@ public interface PriceService {
 
 	Page<PriceListing> getPricesListings(final Pageable pageable);
 
-	Price getPriceByPriceId(final String priceId);
+	Price getPriceByArticleNo(final String articleNo);
 
 	Price addPrice(final Price price);
 
 	Price updatePrice(final Price price);
 
-	boolean existsByPriceId(final String priceId);
+	boolean existsByArticleNo(final String articleNo);
 
-	void deleteByPriceId(final String priceId);
+	void deleteByArticleNo(final String articleNo);
+
+	Price getPriceByArticleNoAndPriceHierarchy(final String articleNo, final String priceHierarchy);
+
+    Price getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(final String articleNo, final String startDate, final String endDate, final String priceHierarchy);
 }

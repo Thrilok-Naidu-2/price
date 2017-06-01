@@ -1,0 +1,102 @@
+package com.marksandspencer.price.domain;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
+
+import javax.xml.bind.annotation.XmlRootElement;
+import javax.xml.bind.annotation.XmlType;
+
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder({
+        "validFrom",
+        "validTo",
+        "amount"
+        })
+@XmlType(propOrder = {
+        "validFrom",
+        "validTo",
+        "amount"
+        })
+@XmlRootElement(name = "priceInfo")
+/*
+ The @Field annotations are the field names in the Mongo database we want to interact with.
+ */
+// This is the annotation for MongoDB
+@Document(collection = "PriceInfo")
+public class PriceInfo {
+
+    @JsonProperty
+    @Field(value = "validFrom")
+    private String validFrom;
+
+    @JsonProperty
+    @Field(value = "validTo")
+    private String validTo;
+
+    @JsonProperty
+    @Field(value = "amount")
+    private String amount;
+
+    public String getValidFrom() {
+        return validFrom;
+    }
+
+    public void setValidFrom(final String validFrom) {
+        this.validFrom = validFrom;
+    }
+
+    public String getValidTo() {
+        return validTo;
+    }
+
+    public void setValidTo(final String validTo) {
+        this.validTo = validTo;
+    }
+
+    public String getAmount() {
+        return amount;
+    }
+
+    public void setAmount(final String amount) {
+        this.amount = amount;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
+        final PriceInfo priceInfo = (PriceInfo) o;
+
+        return new EqualsBuilder()
+                .append(validFrom, priceInfo.validFrom)
+                .append(validTo, priceInfo.validTo)
+                .append(amount, priceInfo.amount)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(validFrom)
+                .append(validTo)
+                .append(amount)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "PriceInfo{"
+                + "validFrom='" + validFrom + '\''
+                + ", validTo='" + validTo + '\''
+                + ", amount=" + amount
+                + '}';
+    }
+}

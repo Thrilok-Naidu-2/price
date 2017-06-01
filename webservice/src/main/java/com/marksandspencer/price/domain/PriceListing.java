@@ -14,12 +14,12 @@ import javax.xml.bind.annotation.XmlType;
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-		"priceId",
+		"articleNo",
 		"priceDescription",
         "priceType"
 		})
 @XmlType(propOrder = {
-        "priceId",
+        "articleNo",
         "priceDescription",
         "priceType"
 		})
@@ -28,7 +28,7 @@ import javax.xml.bind.annotation.XmlType;
 public class PriceListing {
 
 	@JsonProperty
-	private String priceId;
+	private String articleNo;
 
 	@JsonProperty
 	private String priceDescription;
@@ -39,18 +39,18 @@ public class PriceListing {
 	public PriceListing() {
 	}
 
-    public PriceListing(final String priceId, final String priceDescription, final String priceType) {
-        this.priceId = priceId;
+    public PriceListing(final String articleNo, final String priceDescription, final String priceType) {
+        this.articleNo = articleNo;
         this.priceDescription = priceDescription;
         this.priceType = priceType;
     }
 
-    public String getPriceId() {
-        return priceId;
+    public String getArticleNo() {
+        return articleNo;
     }
 
-    public void setPriceId(final String priceId) {
-        this.priceId = priceId;
+    public void setArticleNo(final String articleNo) {
+        this.articleNo = articleNo;
     }
 
     public String getPriceDescription() {
@@ -78,7 +78,7 @@ public class PriceListing {
         final PriceListing that = (PriceListing) o;
 
         return new EqualsBuilder()
-                .append(priceId, that.priceId)
+                .append(articleNo, that.articleNo)
                 .append(priceDescription, that.priceDescription)
                 .append(priceType, that.priceType)
                 .isEquals();
@@ -87,7 +87,7 @@ public class PriceListing {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(priceId)
+                .append(articleNo)
                 .append(priceDescription)
                 .append(priceType)
                 .toHashCode();
@@ -96,7 +96,7 @@ public class PriceListing {
     @Override
     public String toString() {
         return "PriceListing{"
-                + "priceId='" + priceId + '\''
+                + "priceId='" + articleNo + '\''
                 + ", priceDescription='" + priceDescription + '\''
                 + ", priceType='" + priceType + '\''
                 + '}';

@@ -2,7 +2,10 @@
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
   "properties": {
-    "priceId": {
+    "articleNo": {
+      "type": "string"
+    },
+    "siteNo": {
       "type": "string"
     },
     "priceDescription": {
@@ -10,11 +13,39 @@
     },
     "priceType": {
       "type": "string"
+    },
+    "priceHierarchy": {
+      "type": "string"
+    },
+    "priceInfoList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "validFrom": {
+            "type": "string"
+          },
+          "validTo": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "validFrom",
+          "validTo",
+          "amount"
+        ]
+      }
     }
   },
   "required": [
-    "priceId",
+    "articleNo",
+    "siteNo",
     "priceDescription",
-    "priceType"
+    "priceType",
+    "priceHierarchy",
+    "priceInfoList"
   ]
 }

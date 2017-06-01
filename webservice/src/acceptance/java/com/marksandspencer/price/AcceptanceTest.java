@@ -2,11 +2,13 @@ package com.marksandspencer.price;
 
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
+import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
+import org.junit.AfterClass;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.context.embedded.LocalServerPort;
@@ -32,6 +34,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 public class AcceptanceTest {
 
+
 	@LocalServerPort
 	private int port;
 
@@ -42,17 +45,22 @@ public class AcceptanceTest {
 	@MockBean(name = "priceService")
 	private PriceService mockPriceService;
 
-	private final String priceId = "1234";
+	private final String articleNo = "123400";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
+	}
+
 	@Test
 	public void shouldGetPrice() {
-		final String path = baseUrl + port + priceServiceUri + priceId;
-		when(mockPriceService.getPriceByPriceId(priceId)).thenReturn(PriceFactory.getPrice());
+		final String path = baseUrl + port + priceServiceUri + articleNo;
+		when(mockPriceService.getPriceByArticleNo(articleNo)).thenReturn(PriceFactory.getPrice());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("priceId", equalTo(priceId));
-		verify(mockPriceService, times(1)).getPriceByPriceId(anyString());
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("articleNo", equalTo(articleNo));
+		verify(mockPriceService, times(1)).getPriceByArticleNo(anyString());
 	}
 }
