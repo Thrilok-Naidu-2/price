@@ -49,7 +49,7 @@ public class PriceController {
      * @return {@link Price}
      */
 	@RequestMapping(value = "/v1/{articleNo}", method = RequestMethod.GET)
-	public ResponseEntity<Price> getPriceByPriceId(@PathVariable final String articleNo) {
+	public ResponseEntity<Price> getPriceByArticleNo(@PathVariable final String articleNo) {
 		return new ResponseEntity<>(priceService.getPriceByArticleNo(articleNo), HttpStatus.OK);
 	}
 
@@ -72,6 +72,7 @@ public class PriceController {
      * @param priceHierarchy
      * @return {@link Price}
      */
+    @RequestMapping(value = "/v1/retailPrice/{articleNo}/{startDate}/{endDate}/{priceHierarchy}", method = RequestMethod.GET)
     public ResponseEntity<Price> getPriceByArticleNoAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String articleNo, final String startDate, final String endDate, final String priceHierarchy) {
         return new ResponseEntity<>(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(articleNo, startDate, endDate, priceHierarchy), HttpStatus.OK);
     }

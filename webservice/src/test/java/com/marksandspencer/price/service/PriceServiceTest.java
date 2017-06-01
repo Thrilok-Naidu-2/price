@@ -41,7 +41,7 @@ public class PriceServiceTest {
         final PageImpl<PriceListing> listing = (PageImpl<PriceListing>) priceService.getPricesListings(pageable);
 
         assertThat(listing.getSize(), is(1));
-        assertThat(listing.getContent().get(0).getPriceId(), is(priceId));
+        assertThat(listing.getContent().get(0).getArticleNo(), is(priceId));
         assertThat(listing.getContent().get(0).getPriceType(), is(priceType));
         assertThat(listing.getContent().get(0).getPriceDescription(), is(priceDescription));
     }

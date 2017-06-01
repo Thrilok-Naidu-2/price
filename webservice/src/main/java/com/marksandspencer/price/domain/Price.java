@@ -20,6 +20,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "articleNo",
+        "siteNo",
         "priceDescription",
         "priceType",
         "priceHierarchy",
@@ -27,6 +28,7 @@ import java.util.List;
 		})
 @XmlType(propOrder = {
         "articleNo",
+        "siteNo",
         "priceDescription",
         "priceType",
         "priceHierarchy",
@@ -44,6 +46,10 @@ public class Price {
 	@Id
     @Field(value = "_id")
     private String articleNo;
+
+    @JsonProperty
+    @Field(value = "siteNo")
+    private String siteNo;
 
     @JsonProperty
     @Field(value = "priceInfoList")
@@ -67,6 +73,14 @@ public class Price {
 
     public void setArticleNo(String articleNo) {
         this.articleNo = articleNo;
+    }
+
+    public String getSiteNo() {
+        return siteNo;
+    }
+
+    public void setSiteNo(String siteNo) {
+        this.siteNo = siteNo;
     }
 
     public List<PriceInfo> getPriceInfoList() {
@@ -111,6 +125,7 @@ public class Price {
 
         return new EqualsBuilder()
                 .append(articleNo, price.articleNo)
+                .append(siteNo, price.siteNo)
                 .append(priceInfoList, price.priceInfoList)
                 .append(priceHierarchy, price.priceHierarchy)
                 .append(priceType, price.priceType)
@@ -122,6 +137,7 @@ public class Price {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(articleNo)
+                .append(siteNo)
                 .append(priceInfoList)
                 .append(priceHierarchy)
                 .append(priceType)
@@ -131,8 +147,9 @@ public class Price {
 
     @Override
     public String toString() {
-        return "Price{" +
-                "articleNo='" + articleNo + '\''
+        return "Price{"
+                + "articleNo='" + articleNo + '\''
+                + ", siteNo='" + siteNo + '\''
                 + ", priceInfoList=" + priceInfoList
                 + ", priceHierarchy=" + priceHierarchy
                 + ", priceType='" + priceType + '\''

@@ -5,6 +5,7 @@
         <xs:complexType>
             <xs:sequence>
                 <xs:element name="articleNo" type="xs:string" minOccurs="1"/>
+                <xs:element name="siteNo" type="xs:string" minOccurs="1"/>
                 <xs:element name="priceDescription" type="xs:string" minOccurs="1"/>
                 <xs:element name="priceType" type="xs:string" minOccurs="1"/>
                 <xs:element name="priceHierarchy" maxOccurs="unbounded"/>

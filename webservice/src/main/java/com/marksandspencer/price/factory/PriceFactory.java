@@ -13,7 +13,7 @@ import java.util.UUID;
 
 public class PriceFactory {
 
-	static final String DEFAULT_PRICE_ID = "1234";
+	static final String DEFAULT_PRICE_ID = "123400";
 
     private static final String DATE_FORMAT = "yyyy-mm-dd";
 
@@ -26,12 +26,12 @@ public class PriceFactory {
 		final List<PriceListing> priceListings  = new ArrayList<>();
 
 		final PriceListing list_one = new PriceListing();
-		list_one.setPriceId("1234");
+		list_one.setArticleNo("1234");
 		list_one.setPriceDescription("Cost price");
 		list_one.setPriceType("price type");
 
 		final PriceListing list_two = new PriceListing();
-		list_one.setPriceId("5678");
+		list_one.setArticleNo("5678");
 		list_one.setPriceDescription("Cost price 2");
 		list_one.setPriceType("price type 2");
 
@@ -70,7 +70,6 @@ public class PriceFactory {
 	 * The fields of Price with mock data added in.
 	 * @return mocked price object
 	 */
-
 	public static Price getPrice(final String priceId) {
 	    final Price price = new Price();
         price.setArticleNo(priceId);
@@ -78,7 +77,7 @@ public class PriceFactory {
 	    price.setPriceDescription("price description");
 	    price.setArticleNo(priceId);
 	    price.setPriceHierarchy(PriceHierarchy.OUTLET);
-	  //  price.setSiteNo("SiteNo");
+	    price.setSiteNo("SiteNo");
 
         PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
@@ -99,9 +98,8 @@ public class PriceFactory {
         }
         price.setPriceType(priceForm.getPriceType());
         price.setPriceDescription(priceForm.getPriceDescription());
-        price.setArticleNo(DEFAULT_PRICE_ID);
         price.setPriceHierarchy(PriceHierarchy.OUTLET);
-    //    price.setSiteNo("SiteNo");
+        price.setSiteNo("SiteNo");
 
         PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10090");
