@@ -4,4 +4,8 @@
 * Concourse test 07
 * Fixed price service deployment
 
+========================================
+
 * Kick off deploy .. looking for success
+
+========================================

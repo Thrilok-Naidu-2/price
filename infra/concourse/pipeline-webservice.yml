@@ -64,6 +64,8 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
       base: {{GIT_BRANCH}}
+      paths:
+        - webservice/**
 
   - name: merge-pull-requests
     type: pull-request-test
@@ -88,7 +90,6 @@ resources:
       branch: {{GIT_BRANCH}}
       private_key: {{GIT_PRIVATE_KEY}}
       paths:
-        - infra/**
         - webservice/**
 
 #  - name: git-repo-cache

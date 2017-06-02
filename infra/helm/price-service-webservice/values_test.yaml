@@ -3,7 +3,8 @@ replicas: 0
 ingress:
   name: price-service
   domain: platform.mnscorp.net
-  ssl: true
+  ssl: false
+  access_policy: 'public'
 namespace: mf-services-test
 pullsecret: servicesimagepullsecret
 svcPort: http
