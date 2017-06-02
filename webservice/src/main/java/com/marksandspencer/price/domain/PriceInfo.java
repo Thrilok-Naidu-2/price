@@ -16,12 +16,16 @@ import javax.xml.bind.annotation.XmlType;
 @JsonPropertyOrder({
         "validFrom",
         "validTo",
-        "amount"
+        "amount",
+        "priceTypeIndicator",
+        "currency"
         })
 @XmlType(propOrder = {
         "validFrom",
         "validTo",
-        "amount"
+        "amount",
+        "priceTypeIndicator",
+        "currency"
         })
 @XmlRootElement(name = "priceInfo")
 /*
@@ -42,6 +46,14 @@ public class PriceInfo {
     @JsonProperty
     @Field(value = "amount")
     private String amount;
+
+    @JsonProperty
+    @Field(value = "priceTypeIndicator")
+    private String priceTypeIndicator;
+
+    @JsonProperty
+    @Field(value = "currency")
+    private String currency;
 
     public String getValidFrom() {
         return validFrom;
@@ -67,6 +79,22 @@ public class PriceInfo {
         this.amount = amount;
     }
 
+    public String getPriceTypeIndicator() {
+        return priceTypeIndicator;
+    }
+
+    public void setPriceTypeIndicator(String priceTypeIndicator) {
+        this.priceTypeIndicator = priceTypeIndicator;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -79,6 +107,8 @@ public class PriceInfo {
                 .append(validFrom, priceInfo.validFrom)
                 .append(validTo, priceInfo.validTo)
                 .append(amount, priceInfo.amount)
+                .append(priceTypeIndicator, priceInfo.priceTypeIndicator)
+                .append(currency, priceInfo.currency)
                 .isEquals();
     }
 
@@ -88,15 +118,19 @@ public class PriceInfo {
                 .append(validFrom)
                 .append(validTo)
                 .append(amount)
+                .append(priceTypeIndicator)
+                .append(currency)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "PriceInfo{"
-                + "validFrom='" + validFrom + '\''
+        return "PriceInfo{" +
+                "validFrom='" + validFrom + '\''
                 + ", validTo='" + validTo + '\''
-                + ", amount=" + amount
+                + ", amount='" + amount + '\''
+                + ", priceTypeIndicator='" + priceTypeIndicator + '\''
+                + ", currency='" + currency + '\''
                 + '}';
     }
 }

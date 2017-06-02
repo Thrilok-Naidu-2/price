@@ -30,12 +30,19 @@
           },
           "amount": {
             "type": "string"
-          }
-        },
+          },
+          "priceTypeIndicator": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
         "required": [
           "validFrom",
           "validTo",
-          "amount"
+          "amount",
+          "priceTypeIndicator",
+          "currency"
         ]
       }
     }
