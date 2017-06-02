@@ -83,7 +83,7 @@ public class PriceInfo {
         return priceTypeIndicator;
     }
 
-    public void setPriceTypeIndicator(String priceTypeIndicator) {
+    public void setPriceTypeIndicator(final String priceTypeIndicator) {
         this.priceTypeIndicator = priceTypeIndicator;
     }
 
@@ -91,7 +91,7 @@ public class PriceInfo {
         return currency;
     }
 
-    public void setCurrency(String currency) {
+    public void setCurrency(final String currency) {
         this.currency = currency;
     }
 
@@ -125,8 +125,8 @@ public class PriceInfo {
 
     @Override
     public String toString() {
-        return "PriceInfo{" +
-                "validFrom='" + validFrom + '\''
+        return "PriceInfo{"
+                + "validFrom='" + validFrom + '\''
                 + ", validTo='" + validTo + '\''
                 + ", amount='" + amount + '\''
                 + ", priceTypeIndicator='" + priceTypeIndicator + '\''
