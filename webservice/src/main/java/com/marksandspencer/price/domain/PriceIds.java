@@ -27,7 +27,7 @@ public class PriceIds {
         return priceId;
     }
 
-    public void setPriceId(List<String> priceId) {
+    public void setPriceId(final List<String> priceId) {
         this.priceId = priceId;
     }
 
@@ -53,8 +53,8 @@ public class PriceIds {
 
     @Override
     public String toString() {
-        return "PriceIds{" +
-                "priceId=" + priceId
+        return "PriceIds{"
+                + "priceId=" + priceId
                 + '}';
     }
 }
