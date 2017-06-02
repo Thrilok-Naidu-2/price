@@ -36,7 +36,8 @@
           },
           "currency": {
             "type": "string"
-          },
+          }
+        },
         "required": [
           "validFrom",
           "validTo",
