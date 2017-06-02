@@ -4,5 +4,8 @@
 * Concourse test 07
 * Fixed price service deployment
 
-* Update stuff & stuff
-* Trigger concourse deployment
+========================================
+
+* Kick off deploy .. looking for success
+
+========================================
