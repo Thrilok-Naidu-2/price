@@ -87,6 +87,8 @@ public class PriceFactory {
         priceInfo.setAmount("10000");
         priceInfo.setValidFrom(getFormattedDate());
         priceInfo.setValidTo(getFormattedDate());
+        priceInfo.setCurrency("Euro");
+        priceInfo.setPriceTypeIndicator("priceTypeIndicator");
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
 	    price.setPriceInfoList(priceInfoList);
@@ -109,6 +111,8 @@ public class PriceFactory {
         priceInfo.setAmount("10090");
         priceInfo.setValidFrom(getFormattedDate());
         priceInfo.setValidTo(getFormattedDate());
+		priceInfo.setCurrency("Euro");
+		priceInfo.setPriceTypeIndicator("priceTypeIndicator");
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
         price.setPriceInfoList(priceInfoList);
