@@ -122,7 +122,7 @@ jobs:
               - git-repo-prepared/infra/helm/helm_deploy.sh
               - -i version/number
               - -r price-jmsbridge
-              - -c propriceduct-jmsbridge
+              - -c price-jmsbridge
               - -v values_dev.yaml
               - -e dev
         timeout: 5m

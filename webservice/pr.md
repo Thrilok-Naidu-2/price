@@ -5,3 +5,4 @@
 * Fixed price service deployment
 
 * Update stuff & stuff
+* Trigger concourse deployment

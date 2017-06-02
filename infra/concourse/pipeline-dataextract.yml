@@ -64,6 +64,8 @@ resources:
       repo: {{GIT_PROJECT}}
       uri: {{GIT_REPO}}
       base: {{GIT_BRANCH}}
+      paths:
+        - dataextract/**
 
   - name: merge-pull-requests
     type: pull-request-test
@@ -643,7 +645,7 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
-              - -Phost=price-service-service.ev.platform.mnscorp.net
+              - -Phost=price-service.dev.platform.mnscorp.net
         on_failure:
           try:
             do:
@@ -868,7 +870,7 @@ jobs:
             path: ../gradlew
             args:
               - soaptest
-              - -Phost=price-service-service.test.platform.mnscorp.net
+              - -Phost=price-service.test.platform.mnscorp.net
         on_failure:
           try:
             do:
