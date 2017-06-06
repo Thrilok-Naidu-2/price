@@ -1,5 +1,6 @@
 blackbox-registry-ci@mainframe-services.marks-and-spencer.com
 elizabeth.colgate@marksandspencer.com
+john.harvey@mnscorp.net
 oluwagbemileke.afariogun@mnscorp.net
 renganayaki.k.parathalwar@mnscorp.net
 robert.mcsorley@marks-and-spencer.com
