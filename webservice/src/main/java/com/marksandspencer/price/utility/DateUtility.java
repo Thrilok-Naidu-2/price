@@ -1,4 +1,4 @@
-package com.marksandspencer.price.Utility;
+package com.marksandspencer.price.utility;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;

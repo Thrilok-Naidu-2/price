@@ -1,6 +1,6 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.Utility.DateUtility;
+import com.marksandspencer.price.utility.DateUtility;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.PriceList;
