@@ -85,6 +85,9 @@ public class PriceServiceImpl implements PriceService {
 		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())){
 			return priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndate(productIds, priceHierarchy, startDate, endDate);
 			} else {
+
+			List<Price> prices =priceRepository.findByProductIdInAndPriceHierarchy(productIds, priceHierarchy);
+
 			return priceRepository.findByProductIdInAndPriceHierarchy(productIds, priceHierarchy);
 		}
 	}

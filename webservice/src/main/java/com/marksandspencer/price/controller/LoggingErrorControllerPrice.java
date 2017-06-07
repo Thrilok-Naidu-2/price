@@ -37,7 +37,7 @@ public class LoggingErrorControllerPrice implements ErrorController {
 		return serverProperties.getError().getPath();
 	}
 
-	@RequestMapping(produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE})
+	@RequestMapping(produces = {MediaType.APPLICATION_JSON_VALUE})
 	public @ResponseBody MessageResponse handleException(final HttpServletRequest request) {
 		final RequestAttributes requestAttributes = new ServletRequestAttributes(request);
 		final Map<String, Object> props = this.errorAttributes.getErrorAttributes(requestAttributes, false);

@@ -5,7 +5,7 @@
           description: |
              This will specify the format of the response that the client wants as the response to the invocation. The supported types now are json, xml, csv.
           required: false
-          enum: [ application/xml, application/json, text/csv]
+          enum: [application/json, text/csv]
           default: application/json
         x-callback-url?:
           description: |
