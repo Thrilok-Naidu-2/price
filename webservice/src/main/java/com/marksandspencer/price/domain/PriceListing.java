@@ -7,7 +7,6 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import javax.xml.bind.annotation.XmlType;
 
 /**
  * This class creates the price summary objects to go into the prices list.
@@ -18,13 +17,7 @@ import javax.xml.bind.annotation.XmlType;
 		"priceDescription",
         "priceType"
 		})
-@XmlType(propOrder = {
-        "articleNo",
-        "priceDescription",
-        "priceType"
-		})
 @JsonRootName(value = "listing")
-//@XmlRootElement(name = "listing")
 public class PriceListing {
 
 	@JsonProperty

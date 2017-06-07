@@ -1,0 +1,14 @@
+{
+  "articleNo":"101",
+  "siteNo":"101",
+  "priceDescription":"Description",
+  "priceType":"Type",
+  "priceHierarchy":"08",
+  "priceInfoList": [{
+    "validFrom":"date",
+    "validTo":"date",
+    "amount":"200",
+    "priceTypeIndicator":"something",
+    "currency":"GBP"
+  }]
+}

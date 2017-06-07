@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping(value = "/api/prices", produces = {"application/json", "application/xml"})
+@RequestMapping(value = "/api/prices", produces = {"application/json"})
 public class PriceController {
 
 	private final PriceService priceService;
@@ -53,7 +53,7 @@ public class PriceController {
 		return new ResponseEntity<>(priceService.getPriceByArticleNo(articleNo), HttpStatus.OK);
 	}
 
-    @RequestMapping(value = "/v1/retailPrice", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
+    @RequestMapping(value = "/v1/retailPrice", method = RequestMethod.POST , consumes = {"application/json"})
     public String getPrices(@Valid @RequestBody final PriceIds priceIds,
                                @PathVariable final String priceHierarchy,
                                @RequestParam(value = "startDate", required = false) final String startDate,

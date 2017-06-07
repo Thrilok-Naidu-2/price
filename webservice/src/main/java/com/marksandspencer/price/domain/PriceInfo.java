@@ -8,8 +8,6 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -20,14 +18,6 @@ import javax.xml.bind.annotation.XmlType;
         "priceTypeIndicator",
         "currency"
         })
-@XmlType(propOrder = {
-        "validFrom",
-        "validTo",
-        "amount",
-        "priceTypeIndicator",
-        "currency"
-        })
-@XmlRootElement(name = "priceInfo")
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */

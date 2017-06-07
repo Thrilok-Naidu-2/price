@@ -10,8 +10,6 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 /**
@@ -26,15 +24,6 @@ import java.util.List;
         "priceHierarchy",
         "priceInfoList",
 		})
-@XmlType(propOrder = {
-        "articleNo",
-        "siteNo",
-        "priceDescription",
-        "priceType",
-        "priceHierarchy",
-        "priceInfoList"
-		})
-@XmlRootElement(name = "price")
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */

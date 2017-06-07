@@ -16,7 +16,7 @@
       "totalElements": 2,
       "totalPages": 1,
       "last": true,
-      "sort": null,
+      "sort": "null",
       "first": true,
       "numberOfElements": 2,
       "size": 7,

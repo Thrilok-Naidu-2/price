@@ -6,18 +6,12 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "priceId"
         })
-@XmlType(propOrder = {
-        "priceId"
-        })
-@XmlRootElement(name = "prices")
 public class PriceIds {
 
     @JsonProperty("priceId")
