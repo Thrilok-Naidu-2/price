@@ -36,9 +36,9 @@ public class ExceptionControllerTest {
 
     private static final String WRONG = "wrong";
 
-    private  static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common-error-response.schema.json";
+    private  static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 
-    private  static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_XSD = "contract/raml/common-error-response.schema.xsd";
+    private  static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_XSD = "contract/raml/common/common-error-response.schema.xsd";
 
     private  static final String LISTINGS_PATH = "/prices/v1/listing";
 

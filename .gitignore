@@ -9,3 +9,9 @@
 /infra/k8s/platform-kubeconfig.yaml
 /infra/k8s/test-kubeconfig.yaml
 /infra/concourse/gpg_private.key
+.gradle/
+price-service.iml
+.idea
+keyrings/live/private-keys-v1.d/
+webservice/build/
+infra/concourse/gpg-public.key

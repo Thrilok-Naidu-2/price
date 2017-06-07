@@ -17,14 +17,14 @@ securitySchemes:
     type: Basic Authentication
 securedBy: [basic]
 schemas: 
-  common-error-response-json: !include common-error-response.schema.json
-  common-error-response-xml: !include common-error-response.schema.xsd
+  common-error-response-json: !include common/common-error-response.schema.json
+  common-error-response-xml: !include common/common-error-response.schema.xsd
 documentation:
   - title: Home
     content: This is the **price service Frontend RESTful web service API**.
 resourceTypes: 
-  general-types: !include header-resourcetypes-trait.yaml
-traits: !include common-traits.yaml
+  general-types: !include common/header-resourcetypes-trait.yaml
+traits: !include common/common-traits.yaml
 /listing:
   description: listing of prices
   type: general-types
@@ -50,8 +50,8 @@ traits: !include common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include get-prices-200.schema.json
-            example: !include get-prices-200.example.json
+            schema: !include responses/get-prices-200.schema.json
+            example: !include responses/get-prices-200.example.json
 /{priceId}:
   description: Interact with a specific price
   type: general-types
@@ -71,8 +71,8 @@ traits: !include common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include get-prices-priceId-200.schema.json
-            example: !include get-prices-priceId-200.example.json
+            schema: !include responses/get-prices-priceId-200.schema.json
+            example: !include responses/get-prices-priceId-200.example.json
           application/xml:
-            schema: !include get-prices-priceId-200.schema.xsd
-            example: !include get-prices-priceId-200.example.xml
+            schema: !include responses/get-prices-priceId-200.schema.xsd
+            example: !include responses/get-prices-priceId-200.example.xml

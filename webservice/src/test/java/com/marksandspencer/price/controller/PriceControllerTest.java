@@ -41,13 +41,13 @@ public class PriceControllerTest {
 
     private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + ARTICLE_NO +  "found.";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_XSD = "contract/raml/get-prices-priceId-200.schema.xsd";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_XSD = "contract/raml/responses/get-prices-priceId-200.schema.xsd";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON = "contract/raml/get-prices-priceId-200.schema.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON = "contract/raml/responses/get-prices-priceId-200.schema.json";
 
-    private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common-error-response.schema.json";
+    private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_200_EXAMPLE_JSON = "contract/raml/get-prices-200.example.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-200.example.json";
 
     private static final Price defaultPrice = PriceFactory.getPrice();
 
