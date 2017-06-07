@@ -5,34 +5,24 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 public class PriceForm {
 
-    private String articleNo;
+    private String productId;
 
-    private String priceDescription;
+    private String siteNo;
 
-    private String priceType;
-
-    public String getArticleNo() {
-        return articleNo;
+    public String getProductId() {
+        return productId;
     }
 
-    public void setArticleNo(final String articleNo) {
-        this.articleNo = articleNo;
+    public void setProductId(String productId) {
+        this.productId = productId;
     }
 
-    public String getPriceDescription() {
-        return priceDescription;
+    public String getSiteNo() {
+        return siteNo;
     }
 
-    public void setPriceDescription(final String priceDescription) {
-        this.priceDescription = priceDescription;
-    }
-
-    public String getPriceType() {
-        return priceType;
-    }
-
-    public void setPriceType(final String priceType) {
-        this.priceType = priceType;
+    public void setSiteNo(String siteNo) {
+        this.siteNo = siteNo;
     }
 
     @Override
@@ -44,27 +34,24 @@ public class PriceForm {
         final PriceForm priceForm = (PriceForm) o;
 
         return new EqualsBuilder()
-                .append(articleNo, priceForm.articleNo)
-                .append(priceDescription, priceForm.priceDescription)
-                .append(priceType, priceForm.priceType)
+                .append(productId, priceForm.productId)
+                .append(siteNo, priceForm.siteNo)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(articleNo)
-                .append(priceDescription)
-                .append(priceType)
+                .append(productId)
+                .append(siteNo)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
         return "PriceForm{"
-                + "articleNo='" + articleNo + '\''
-                + ", priceDescription='" + priceDescription + '\''
-                + ", priceType='" + priceType + '\''
+                + "productId='" + productId + '\''
+                + ", siteNo='" + siteNo + '\''
                 + '}';
     }
 }

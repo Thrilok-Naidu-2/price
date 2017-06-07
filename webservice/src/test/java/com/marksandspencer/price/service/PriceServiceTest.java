@@ -11,7 +11,9 @@ import org.junit.Test;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
@@ -24,17 +26,21 @@ import static org.mockito.Mockito.when;
 
 public class PriceServiceTest {
 	
-    private static final String articleNo = "123400";
+    private static final String PRODUCT_ID = "123400";
 
-    private static final String priceType = "price type";
+    private static final String PRODUCT_ID_2 = "5678";
 
-    private static final String priceDescription = "price description";
+    private final List<String> PRODUCT_IDS =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
-    private static final String priceHierarchy = "OUTLET";
+    private static final String CURRENCY = "Euro";
 
-    private static final String startDate = "2017-11-01";
+    private static final String PRICE_HIERARCHY = "OUTLET";
 
-    private static final String endDate = "2017-11-23";
+    private static final String SITE_NO = "SiteNo";
+
+    private static final String START_DATE = "2017-11-01";
+
+    private static final String END_DATE = "2017-11-23";
 
     private static final Pageable pageable = null;
 
@@ -52,21 +58,20 @@ public class PriceServiceTest {
         final PageImpl<PriceListing> listing = (PageImpl<PriceListing>) priceService.getPricesListings(pageable);
 
         assertThat(listing.getSize(), is(1));
-        assertThat(listing.getContent().get(0).getArticleNo(), is(articleNo));
-        assertThat(listing.getContent().get(0).getPriceType(), is(priceType));
-        assertThat(listing.getContent().get(0).getPriceDescription(), is(priceDescription));
+        assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
+        assertThat(listing.getContent().get(0).getSiteNo(), is(SITE_NO));
+        assertThat(listing.getContent().get(0).getCurrency(), is(CURRENCY));
     }
 
     @Test
-    public void shouldGetPriceByArticleNo() {
-        when(priceRepository.findByArticleNo(articleNo)).thenReturn(defaultPrice);
-        final Price price = priceService.getPriceByArticleNo(articleNo);
+    public void shouldGetPriceByProductId() {
+        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultPrice);
+        final Price price = priceService.getPriceByProductId(PRODUCT_ID);
 
         assertNotNull(price);
-        assertThat(price.getArticleNo(), is(articleNo));
-        assertThat(price.getPriceType(), is(priceType));
-        assertThat(price.getPriceDescription(), is(priceDescription));
-        assertThat(price.getPriceHierarchy(), is(PriceHierarchy.OUTLET));
+        assertThat(price.getProductId(), is(PRODUCT_ID));
+        assertThat(price.getSiteNo(), is(SITE_NO));
+        assertThat(price.getPriceInfoList().get(0).getCurrency(), is(CURRENCY));
         assertThat(price.getPriceInfoList().get(0).getValidFrom(), is(defaultPrice.getPriceInfoList().get(0).getValidFrom()));
         assertThat(price.getPriceInfoList().get(0).getValidTo(), is(defaultPrice.getPriceInfoList().get(0).getValidTo()));
         assertThat(price.getPriceInfoList().get(0).getAmount(), is(defaultPrice.getPriceInfoList().get(0).getAmount()));
@@ -79,10 +84,9 @@ public class PriceServiceTest {
         final Price price = priceService.addPrice(PriceFactory.getPrice());
 
         assertNotNull(price);
-        assertThat(price.getArticleNo(), is(articleNo));
-        assertThat(price.getPriceType(), is(priceType));
-        assertThat(price.getPriceDescription(), is(priceDescription));
-        assertThat(price.getPriceHierarchy(), is(PriceHierarchy.OUTLET));
+        assertThat(price.getProductId(), is(PRODUCT_ID));
+        assertThat(price.getSiteNo(), is(SITE_NO));
+        assertThat(price.getPriceInfoList().get(0).getCurrency(), is(CURRENCY));
         assertThat(price.getPriceInfoList().get(0).getValidFrom(), is(defaultPrice.getPriceInfoList().get(0).getValidFrom()));
         assertThat(price.getPriceInfoList().get(0).getValidTo(), is(defaultPrice.getPriceInfoList().get(0).getValidTo()));
         assertThat(price.getPriceInfoList().get(0).getAmount(), is(defaultPrice.getPriceInfoList().get(0).getAmount()));
@@ -90,7 +94,7 @@ public class PriceServiceTest {
 
     @Test
     public void shouldUpdatePrice() {
-        when(priceRepository.findByArticleNo(articleNo)).thenReturn(defaultPrice);
+        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultPrice);
 
         priceService.updatePrice(defaultPrice);
         verify(priceRepository, times(1)).save(defaultPrice);
@@ -98,43 +102,44 @@ public class PriceServiceTest {
 
     @Test
     public void shouldDeletePriceByPriceId() {
-        when(priceRepository.findByArticleNo(articleNo)).thenReturn(defaultPrice);
+        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultPrice);
 
-        priceService.deleteByArticleNo(articleNo);
-        verify(priceRepository, atLeastOnce()).delete(articleNo);
+        priceService.deleteByProductId(PRODUCT_ID);
+        verify(priceRepository, atLeastOnce()).delete(PRODUCT_ID);
     }
 
     @Test
     public void shouldCheckIfPriceExistsByPriceId_IsTrue() {
-        when(priceRepository.findByArticleNo(articleNo)).thenReturn(defaultPrice);
+        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(defaultPrice);
 
-        final boolean exists = priceService.existsByArticleNo(articleNo);
+        final boolean exists = priceService.existsByProductId(PRODUCT_ID);
 
         assertThat(exists, is(true));
     }
 
     @Test
     public void shouldCheckIfPriceExistsByPriceId_IsFalse() {
-        when(priceRepository.findByArticleNo(articleNo)).thenReturn(null);
+        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(null);
 
-        final boolean exists = priceService.existsByArticleNo(articleNo);
+        final boolean exists = priceService.existsByProductId(PRODUCT_ID);
 
         assertThat(exists, is(false));
     }
 
     @Test
-    public void shouldGetPriceByPriceIdAndPriceHierarchy() {
+    public void shouldGetPriceByProductIdAndStartdateAndEndDatePriceHierarchy() {
 
-        final Price price = priceService.getPriceByArticleNoAndPriceHierarchy(articleNo, priceHierarchy);
+        final Price price = priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE);
 
         assertNotNull(price);
     }
 
+    @Ignore
     @Test
-    public void shouldGetPriceByPriceIdAndStartdateAndEndDatePriceHierarchy() {
+    public void shouldGetPricesByProductIdsIdAndStartdateAndEndDatePriceHierarchy() {
 
-        final Price price = priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(articleNo, priceHierarchy, startDate, endDate);
+    //    final List<Price> price = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCT_IDS, PRICE_HIERARCHY, START_DATE, END_DATE);
 
-        assertNotNull(price);
+      //  assertNotNull(price);
     }
 }

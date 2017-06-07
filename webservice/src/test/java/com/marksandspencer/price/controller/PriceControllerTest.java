@@ -27,7 +27,7 @@ public class PriceControllerTest {
 
     private static final String PRICE_LISTING_PATH = PRICE_PATH + "listing?page=0&size=2";
 
-    private static final String ARTICLE_NO = "123400";
+    private static final String PRODUCT_ID = "123400";
 
     private static final String PRICE_HIERARCHY = "OUTLET";
 
@@ -39,7 +39,7 @@ public class PriceControllerTest {
 
     private static final String RETAIL_PRICE_PATH_DATES = "/api/prices/v1/retailPrice/current/123400/OUTLET?startDate=2017-11-01&endDate=2017-11-23";
 
-    private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + ARTICLE_NO +  "found.";
+    private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID +  "found.";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_XSD = "contract/raml/get-prices-priceId-200.schema.xsd";
 
@@ -74,12 +74,12 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceByArticleNoForJson() {
-        when(priceService.getPriceByArticleNo(ARTICLE_NO)).thenReturn(defaultPrice);
+        when(priceService.getPriceByProductId(PRODUCT_ID)).thenReturn(defaultPrice);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
         .when()
-                .get(PRICE_PATH + ARTICLE_NO)
+                .get(PRICE_PATH + PRODUCT_ID)
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON));
@@ -87,12 +87,12 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceByArticleNoForXml() {
-        when(priceService.getPriceByArticleNo(ARTICLE_NO)).thenReturn(defaultPrice);
+        when(priceService.getPriceByProductId(PRODUCT_ID)).thenReturn(defaultPrice);
 
         given()
                 .accept(MediaType.APPLICATION_XML_VALUE)
         .when()
-                .get(PRICE_PATH + ARTICLE_NO)
+                .get(PRICE_PATH + PRODUCT_ID)
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_XSD));
@@ -100,46 +100,20 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGet404ForUnavailablePriceByArticleNo() {
-        when(priceService.getPriceByArticleNo(ARTICLE_NO)).thenThrow(new NoPriceFoundException(NO_PRICE_WITH_PRICE_1234_FOUND));
+        when(priceService.getPriceByProductId(PRODUCT_ID)).thenThrow(new NoPriceFoundException(NO_PRICE_WITH_PRICE_1234_FOUND));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
         .when()
-                .get(PRICE_PATH + ARTICLE_NO)
+                .get(PRICE_PATH + PRODUCT_ID)
         .then()
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
     @Test
-    public void shouldGetPriceByArticleNoAndPriceHierarchyForJson() {
-        when(priceService.getPriceByArticleNoAndPriceHierarchy(ARTICLE_NO, PRICE_HIERARCHY)).thenReturn(defaultPrice);
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-        .when()
-                .get(RETAIL_PRICE_PATH)
-        .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON));
-    }
-
-    @Test
-    public void shouldGetPriceByArticleNoAndPriceHierarchyForXml()  {
-        when(priceService.getPriceByArticleNoAndPriceHierarchy(ARTICLE_NO, PRICE_HIERARCHY)).thenReturn(defaultPrice);
-
-        given()
-                .accept(MediaType.APPLICATION_XML_VALUE)
-        .when()
-                .get(RETAIL_PRICE_PATH)
-        .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_XSD));
-    }
-
-    @Test
     public void shouldGetPriceByArticleNoAndStartdateAndEnddatePriceHierarchyForJson() {
-        when(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(ARTICLE_NO, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(defaultPrice);
+        when(priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(defaultPrice);
 
         System.out.println(RETAIL_PRICE_PATH_DATES);
 
@@ -154,7 +128,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceByArticleNoAndStartdateAndEnddatePriceHierarchyForXml() {
-        when(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(ARTICLE_NO, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(defaultPrice);
+        when(priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(defaultPrice);
 
         given()
                 .accept(MediaType.APPLICATION_XML_VALUE)

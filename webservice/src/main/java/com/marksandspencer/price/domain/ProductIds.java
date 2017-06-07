@@ -12,23 +12,23 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "priceId"
-        })
+        "productIds"
+         })
 @XmlType(propOrder = {
-        "priceId"
-        })
+        "productIds"
+         })
 @XmlRootElement(name = "prices")
-public class PriceIds {
+public class ProductIds {
 
-    @JsonProperty("priceId")
-    private List<String> priceId;
+    @JsonProperty("productIds")
+    private List<String> productIds;
 
-    public List<String> getPriceId() {
-        return priceId;
+    public List<String> getProductIds() {
+        return productIds;
     }
 
-    public void setPriceId(final List<String> priceId) {
-        this.priceId = priceId;
+    public void setProductIds(List<String> productIds) {
+        this.productIds = productIds;
     }
 
     @Override
@@ -37,24 +37,24 @@ public class PriceIds {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        final PriceIds priceIds = (PriceIds) o;
+        final ProductIds that = (ProductIds) o;
 
         return new EqualsBuilder()
-                .append(priceId, priceIds.priceId)
+                .append(productIds, that.productIds)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(priceId)
+                .append(productIds)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "PriceIds{"
-                + "priceId=" + priceId
+        return "ProductIds{"
+                + "productIds=" + productIds
                 + '}';
     }
 }

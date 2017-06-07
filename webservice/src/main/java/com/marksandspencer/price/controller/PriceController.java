@@ -1,7 +1,8 @@
 package com.marksandspencer.price.controller;
 
+import com.marksandspencer.price.Utility.DateUtility;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceIds;
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.PriceList;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.response.MessageResponse;
@@ -27,7 +28,9 @@ import javax.validation.Valid;
 @RequestMapping(value = "/api/prices", produces = {"application/json", "application/xml"})
 public class PriceController {
 
-	private final PriceService priceService;
+    private static final String INVALID_FORMAT = "invalid Date Format";
+
+    private final PriceService priceService;
 
 	PriceController(final PriceService priceService) {
 		this.priceService = priceService;
@@ -48,31 +51,37 @@ public class PriceController {
 		return new ResponseEntity(new PriceList((PageImpl<PriceListing>) priceService.getPricesListings(pageable)),  HttpStatus.OK);
 	}
 
-	@RequestMapping(value = "/v1/{articleNo}", method = RequestMethod.GET)
-	public ResponseEntity<Price> getPriceByArticleNo(@PathVariable final String articleNo) {
-		return new ResponseEntity<>(priceService.getPriceByArticleNo(articleNo), HttpStatus.OK);
+	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
+	public ResponseEntity<Price> getPriceByProductId(@PathVariable final String productId) {
+		return new ResponseEntity<>(priceService.getPriceByProductId(productId), HttpStatus.OK);
 	}
 
-    @RequestMapping(value = "/v1/retailPrice", method = RequestMethod.POST , consumes = {"application/json", "application/xml"})
-    public String getPrices(@Valid @RequestBody final PriceIds priceIds,
-                               @PathVariable final String priceHierarchy,
-                               @RequestParam(value = "startDate", required = false) final String startDate,
-                               @RequestParam(value = "endDate", required = false) final String endDate)  {
-        return "Test";
+    @RequestMapping(value = "/v1/retailPrice/{priceHierarchy}", method = RequestMethod.POST, consumes = {"application/json", "application/xml"})
+    public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String priceHierarchy,
+                                                                                       @Valid @RequestBody final ProductIds productIds,
+                                                                                       @RequestParam(value = "startDate", required = false) final String startDate,
+                                                                                       @RequestParam(value = "endDate", required = false) final String endDate) {
+        String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
+        if (!validateMsg.isEmpty()) {
+            final MessageResponse msg = new MessageResponse();
+            msg.setMessage(validateMsg +  INVALID_FORMAT);
+            return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+        }
+        return new ResponseEntity<> ((priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
-    @RequestMapping(value = "/v1/retailPrice/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)
-    public ResponseEntity<Price> getPriceByArticleNoAndPriceHierarchy(@PathVariable final String articleNo,
-                                                                      @PathVariable final String priceHierarchy) {
-        return new ResponseEntity<>(priceService.getPriceByArticleNoAndPriceHierarchy(articleNo, priceHierarchy), HttpStatus.OK);
-    }
-
-    @RequestMapping(value = "/v1/retailPrice/current/{articleNo}/{priceHierarchy}", method = RequestMethod.GET)
-    public ResponseEntity<Price> getPriceByArticleNoAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String articleNo,
-																							@PathVariable final String priceHierarchy,
-																							@RequestParam(value = "startDate", required = false) final String startDate,
-																							@RequestParam(value = "endDate", required = false) final String endDate) {
-        return new ResponseEntity<>(priceService.getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(articleNo, priceHierarchy, startDate, endDate), HttpStatus.OK);
+    @RequestMapping(value = "/v1/retailPrice/{productId}/{priceHierarchy}", method = RequestMethod.GET)
+    public ResponseEntity getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
+                                                                                     @PathVariable final String priceHierarchy,
+                                                                                     @RequestParam(value = "startDate", required = false) final String startDate,
+                                                                                     @RequestParam(value = "endDate", required = false) final String endDate) {
+        String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
+        if (!validateMsg.isEmpty()) {
+            final MessageResponse msg = new MessageResponse();
+            msg.setMessage(validateMsg +  INVALID_FORMAT);
+            return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+        }
+	    return new ResponseEntity<> (priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
 
     @ExceptionHandler(NoPriceFoundException.class)
