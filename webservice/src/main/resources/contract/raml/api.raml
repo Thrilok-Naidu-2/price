@@ -18,7 +18,6 @@ securitySchemes:
 securedBy: [basic]
 schemas: 
   common-error-response-json: !include common/common-error-response.schema.json
-  common-error-response-xml: !include common/common-error-response.schema.xsd
 documentation:
   - title: Home
     content: This is the **price service Frontend RESTful web service API**.
@@ -45,7 +44,7 @@ traits: !include common/common-traits.yaml
         required: false
         example: 7
     securedBy: basic
-    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    is: [with-common-error-responses-json]
     responses:
       200:
         body:
@@ -66,13 +65,10 @@ traits: !include common/common-traits.yaml
     displayName: GET_price_details_id
     description: This will return an object of the price details and the hypermedia
     securedBy: basic
-    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    is: [with-common-error-responses-json]
     responses:
       200:
         body:
           application/json:
             schema: !include responses/get-prices-priceId-200.schema.json
             example: !include responses/get-prices-priceId-200.example.json
-          application/xml:
-            schema: !include responses/get-prices-priceId-200.schema.xsd
-            example: !include responses/get-prices-priceId-200.example.xml

@@ -17,7 +17,6 @@ import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
-import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -57,20 +56,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Profile( {"prod"})
 	public MongoClientOptions mongoClientOptions() {
 		return MongoClientOptions.builder().sslEnabled(true).build();
-	}
-
-	/**
-	 * In order to correctly return the XML from requests, the Jaxb2Marshaller needs to read the classes that have XML notation, that are creating objects.
-	 *
-	 * @return customised Jaxb2Marshaller
-	 * @throws Exception
-	 * 		if the XML is faulty
-	 */
-	@Bean
-	public static Jaxb2Marshaller jaxb2Marshaller() throws Exception {
-		final Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-		marshaller.setPackagesToScan("com.marksandspencer.price.domain");
-		return marshaller;
 	}
 
 	@Bean(name = "templateResolver")

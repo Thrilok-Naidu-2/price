@@ -6,12 +6,9 @@ import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
-
-import java.util.Collections;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNotNull;
@@ -44,14 +41,13 @@ public class PriceServiceTest {
 
     private static final Price defaultPrice = PriceFactory.getPrice();
 
-    @Ignore
     @Test
     public void shouldGetPriceListing() {
-        when(priceRepository.findAll()).thenReturn(Collections.singletonList(PriceFactory.getPrice()));
+        when(priceRepository.findAll(pageable)).thenReturn(PriceFactory.getPagePricesList());
 
         final PageImpl<PriceListing> listing = (PageImpl<PriceListing>) priceService.getPricesListings(pageable);
 
-        assertThat(listing.getSize(), is(1));
+        assertThat(listing.getContent().size(), is(2));
         assertThat(listing.getContent().get(0).getArticleNo(), is(articleNo));
         assertThat(listing.getContent().get(0).getPriceType(), is(priceType));
         assertThat(listing.getContent().get(0).getPriceDescription(), is(priceDescription));

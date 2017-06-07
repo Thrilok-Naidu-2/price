@@ -17,7 +17,6 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
-import static io.restassured.matcher.RestAssuredMatchers.matchesXsdInClasspath;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -37,8 +36,6 @@ public class ExceptionControllerTest {
     private static final String WRONG = "wrong";
 
     private  static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
-
-    private  static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_XSD = "contract/raml/common/common-error-response.schema.xsd";
 
     private  static final String LISTINGS_PATH = "/prices/v1/listing";
 
@@ -70,15 +67,6 @@ public class ExceptionControllerTest {
     }
 
     @Test()
-    public void throwsUnauthorisedXml() {
-		RestAssured.authentication = basic(WRONG, WRONG);
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + LISTINGS_PATH)
-                .then()
-                .statusCode(HttpStatus.UNAUTHORIZED.value())
-                .body(matchesXsdInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_XSD));
-    }
-
-    @Test()
     public void testNoResourceFoundJson() {
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + WRONG_PATH)
                 .then()
@@ -86,11 +74,4 @@ public class ExceptionControllerTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
-    @Test()
-    public void testNoResourceFoundXml() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + WRONG_PATH)
-                .then()
-                .statusCode(HttpStatus.NOT_FOUND.value())
-                .body(matchesXsdInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_XSD));
-    }
 }
