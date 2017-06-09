@@ -18,7 +18,7 @@ public class PriceFactory {
 
 	static final String DEFAULT_PRICE_ID = "123400";
 
-    private static final String DATE_FORMAT = "yyyy-mm-dd";
+    private static final String DATE_FORMAT = "dd/M/yyyy";
 
 	/**
 	 * Create a mock list of prices.

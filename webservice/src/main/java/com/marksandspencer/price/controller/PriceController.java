@@ -28,8 +28,6 @@ import javax.validation.Valid;
 @RequestMapping(value = "/api/prices", produces = {"application/json", "application/xml"})
 public class PriceController {
 
-    private static final String INVALID_FORMAT = "invalid Date Format";
-
     private final PriceService priceService;
 
 	PriceController(final PriceService priceService) {
@@ -64,7 +62,7 @@ public class PriceController {
         String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
         if (!validateMsg.isEmpty()) {
             final MessageResponse msg = new MessageResponse();
-            msg.setMessage(validateMsg +  INVALID_FORMAT);
+            msg.setMessage(validateMsg);
             return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
         }
         return new ResponseEntity<> ((priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
@@ -78,11 +76,14 @@ public class PriceController {
         String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
         if (!validateMsg.isEmpty()) {
             final MessageResponse msg = new MessageResponse();
-            msg.setMessage(validateMsg +  INVALID_FORMAT);
+            msg.setMessage(validateMsg);
             return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
         }
 	    return new ResponseEntity<> (priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
+
+
+
 
     @ExceptionHandler(NoPriceFoundException.class)
     public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {

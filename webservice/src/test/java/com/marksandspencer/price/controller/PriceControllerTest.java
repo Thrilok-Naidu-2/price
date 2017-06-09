@@ -5,14 +5,19 @@ import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
+import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import java.util.Arrays;
+import java.util.List;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
@@ -29,27 +34,35 @@ public class PriceControllerTest {
 
     private static final String PRODUCT_ID = "123400";
 
+    private static final String PRODUCT_ID_2 = "5678";
+
+    private final List<String> PRODUCT_IDS =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+
     private static final String PRICE_HIERARCHY = "OUTLET";
-
-    private static final String START_DATE = "2017-11-01";
-
-    private static final String END_DATE = "2017-11-23";
-
-    private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/OUTLET";
-
-    private static final String RETAIL_PRICE_PATH_DATES = "/api/prices/v1/retailPrice/current/123400/OUTLET?startDate=2017-11-01&endDate=2017-11-23";
 
     private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID +  "found.";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_XSD = "contract/raml/get-prices-priceId-200.schema.xsd";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON = "contract/raml/responses/get-prices-priceId-200.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON = "contract/raml/get-prices-priceId-200.schema.json";
+    private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 
-    private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common-error-response.schema.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-200.example.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_200_EXAMPLE_JSON = "contract/raml/get-prices-200.example.json";
+    private static final Price PRICE = PriceFactory.getPrice();
 
-    private static final Price defaultPrice = PriceFactory.getPrice();
+    private static final Price PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
+
+    private static final String START_DATE = PRICE.getPriceInfoList().get(0).getValidFrom();
+
+    private static final String END_DATE = PRICE.getPriceInfoList().get(0).getValidTo();
+
+    private static final String RETAIL_PRICE_PATH_DATES = "/api/prices/v1/retailPrice/123400/OUTLET?startDate=" + START_DATE + "&endDate=" + END_DATE;
+
+    private static final String RETAIL_PRICE_PATH_BAD_DATES = "/api/prices/v1/retailPrice/123400/OUTLET?startDate=12-22-11&endDate=89-090-1";
+
+    private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/OUTLET?startDate=" + START_DATE + "&endDate=" + END_DATE;
+
+    private static final String RETAIL_PRICES_PATH_BAD_DATES = "/api/prices/v1/retailPrice/OUTLET?startDate=12-22-11&endDate=89-090-1";
 
     private final PriceService priceService = mock(PriceServiceImpl.class);
 
@@ -60,7 +73,7 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceListingForJson() throws Exception {
+    public void shouldGetPriceListing() throws Exception {
         when(priceService.getPricesListings(any())).thenReturn(PriceFactory.getPriceList());
 
         given()
@@ -73,8 +86,8 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceByArticleNoForJson() {
-        when(priceService.getPriceByProductId(PRODUCT_ID)).thenReturn(defaultPrice);
+    public void shouldGetPriceByProductId() {
+        when(priceService.getPriceByProductId(PRODUCT_ID)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -86,20 +99,7 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceByArticleNoForXml() {
-        when(priceService.getPriceByProductId(PRODUCT_ID)).thenReturn(defaultPrice);
-
-        given()
-                .accept(MediaType.APPLICATION_XML_VALUE)
-        .when()
-                .get(PRICE_PATH + PRODUCT_ID)
-        .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_XSD));
-    }
-
-    @Test
-    public void shouldGet404ForUnavailablePriceByArticleNo() {
+    public void shouldGet404ForUnavailablePriceByProductId() {
         when(priceService.getPriceByProductId(PRODUCT_ID)).thenThrow(new NoPriceFoundException(NO_PRICE_WITH_PRICE_1234_FOUND));
 
         given()
@@ -112,10 +112,8 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceByArticleNoAndStartdateAndEnddatePriceHierarchyForJson() {
-        when(priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(defaultPrice);
-
-        System.out.println(RETAIL_PRICE_PATH_DATES);
+    public void shouldGetPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
+        when(priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -127,15 +125,39 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceByArticleNoAndStartdateAndEnddatePriceHierarchyForXml() {
-        when(priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(defaultPrice);
+    public void shouldNotGetPriceBecuseOfMalFormedDates() {
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+        .when()
+                .get(RETAIL_PRICE_PATH_BAD_DATES)
+        .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGetPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
+        when(priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCT_IDS, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
-                .accept(MediaType.APPLICATION_XML_VALUE)
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON).body("{ \"productIds\": [\"123400\", \"5678\"]}")
         .when()
-                .get(RETAIL_PRICE_PATH_DATES)
+                .post(RETAIL_PRICES_PATH)
         .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesXsdInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_XSD));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON));
+    }
+
+    @Test
+    public void shouldNotGetPricesBecauseOfMalformedDates() {
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON).body("{ \"productIds\": [\"1234\", \"5678\"]}")
+        .when()
+                .post(RETAIL_PRICES_PATH_BAD_DATES)
+        .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 }
