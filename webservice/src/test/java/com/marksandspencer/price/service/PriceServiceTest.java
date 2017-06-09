@@ -1,17 +1,14 @@
 package com.marksandspencer.price.service;
 
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -32,7 +29,7 @@ public class PriceServiceTest {
 
     private static final String PRODUCT_ID_2 = "5678";
 
-    private final List<String> PRODUCT_IDS =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+    private final List<String> PRODUCTIDS =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
     private static final String CURRENCY = "Euro";
 
@@ -155,9 +152,9 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPricesByProductIdsIdAndStartdateAndEndDatePriceHierarchy() {
-        when(priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndate(PRODUCT_IDS, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndate(PRODUCTIDS, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCT_IDS, PRICE_HIERARCHY, START_DATE, END_DATE);
+        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCTIDS, PRICE_HIERARCHY, START_DATE, END_DATE);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -165,9 +162,9 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPricesByProductIdsIdAndPricehierarchyAndNoDates() {
-        when(priceRepository.findByProductIdInAndPriceHierarchy(PRODUCT_IDS, PRICE_HIERARCHY)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRepository.findByProductIdInAndPriceHierarchy(PRODUCTIDS, PRICE_HIERARCHY)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCT_IDS, PRICE_HIERARCHY, null, null);
+        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCTIDS, PRICE_HIERARCHY, null, null);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));

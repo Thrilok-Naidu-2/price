@@ -21,10 +21,11 @@ import java.util.List;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static org.apache.http.HttpStatus.SC_OK;
 import static org.mockito.Matchers.any;
-import static org.mockito.Mockito.*;
-import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.times;
 
 public class PriceControllerTest {
 
@@ -36,7 +37,7 @@ public class PriceControllerTest {
 
     private static final String PRODUCT_ID_2 = "5678";
 
-    private final List<String> PRODUCT_IDS =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+    private final List<String> PRODUCTIDS =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
     private static final String PRICE_HIERARCHY = "OUTLET";
 
@@ -151,7 +152,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCT_IDS, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCTIDS, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
