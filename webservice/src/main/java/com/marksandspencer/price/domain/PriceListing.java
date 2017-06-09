@@ -9,22 +9,13 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import javax.xml.bind.annotation.XmlType;
 
-/**
- * This class creates the price summary objects to go into the prices list.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"productId",
 		"siteNo",
         "currency"
 		})
-@XmlType(propOrder = {
-        "productId",
-        "siteNo",
-        "currency"
-		})
 @JsonRootName(value = "listing")
-//@XmlRootElement(name = "listing")
 public class PriceListing {
 
 	@JsonProperty
