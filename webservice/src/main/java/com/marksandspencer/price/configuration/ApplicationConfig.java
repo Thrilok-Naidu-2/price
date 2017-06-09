@@ -58,8 +58,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
 		//if (securityConfig.getAzureConn()) {
 	//		return MongoClientOptions.builder().sslEnabled(true).build();
-	//	} else {
-			return MongoClientOptions.builder().sslEnabled(false).build();
+	//	} else
+        return MongoClientOptions.builder().sslEnabled(false).build();
 	//	}
 	}
 

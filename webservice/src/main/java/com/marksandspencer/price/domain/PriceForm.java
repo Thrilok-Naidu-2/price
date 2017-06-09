@@ -13,7 +13,7 @@ public class PriceForm {
         return productId;
     }
 
-    public void setProductId(String productId) {
+    public void setProductId(final String productId) {
         this.productId = productId;
     }
 
@@ -21,7 +21,7 @@ public class PriceForm {
         return siteNo;
     }
 
-    public void setSiteNo(String siteNo) {
+    public void setSiteNo(final String siteNo) {
         this.siteNo = siteNo;
     }
 

@@ -59,13 +59,13 @@ public class PriceController {
                                                                                        @Valid @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                        @RequestParam(value = "endDate", required = false) final String endDate) {
-        String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
+        final String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
         if (!validateMsg.isEmpty()) {
             final MessageResponse msg = new MessageResponse();
             msg.setMessage(validateMsg);
             return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
         }
-        return new ResponseEntity<> ((priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
+        return new ResponseEntity<>((priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
     @RequestMapping(value = "/v1/retailPrice/{productId}/{priceHierarchy}", method = RequestMethod.GET)
@@ -73,13 +73,13 @@ public class PriceController {
                                                                                      @PathVariable final String priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                      @RequestParam(value = "endDate", required = false) final String endDate) {
-        String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
+        final String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
         if (!validateMsg.isEmpty()) {
             final MessageResponse msg = new MessageResponse();
             msg.setMessage(validateMsg);
             return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
         }
-	    return new ResponseEntity<> (priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+	    return new ResponseEntity<>(priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
 
 

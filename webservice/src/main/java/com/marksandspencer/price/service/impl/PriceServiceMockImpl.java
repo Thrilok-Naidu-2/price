@@ -2,7 +2,6 @@ package com.marksandspencer.price.service.impl;
 
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
 

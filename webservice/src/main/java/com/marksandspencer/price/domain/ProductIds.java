@@ -21,7 +21,7 @@ public class ProductIds {
         return productIds;
     }
 
-    public void setProductIds(List<String> productIds) {
+    public void setProductIds(final List<String> productIds) {
         this.productIds = productIds;
     }
 

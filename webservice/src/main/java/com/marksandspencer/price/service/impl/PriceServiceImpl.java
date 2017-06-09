@@ -2,10 +2,8 @@ package com.marksandspencer.price.service.impl;
 
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.PriceAlreadyExistsException;
-import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
 import org.apache.commons.lang.StringUtils;
@@ -13,7 +11,6 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.List;
 
 @Service
@@ -73,19 +70,19 @@ public class PriceServiceImpl implements PriceService {
 
 	@Override
 	public Price getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(final String productId, final String priceHierarchy, final String startDate, final String endDate) {
-		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())){
+		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
 			return priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndate(productId, priceHierarchy, startDate, endDate);
 		} else {
-			return priceRepository.findByProductIdAndPriceHierarchy(productId, priceHierarchy);
+            return priceRepository.findByProductIdAndPriceHierarchy(productId, priceHierarchy);
 		}
 	}
 
 	@Override
 	public List<Price> getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(final List<String> productIds, final String priceHierarchy, final String startDate, final String endDate) {
-		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())){
+		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
 			return priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndate(productIds, priceHierarchy, startDate, endDate);
-			} else {
-			return priceRepository.findByProductIdInAndPriceHierarchy(productIds, priceHierarchy);
+		} else {
+            return priceRepository.findByProductIdInAndPriceHierarchy(productIds, priceHierarchy);
 		}
 	}
 }
