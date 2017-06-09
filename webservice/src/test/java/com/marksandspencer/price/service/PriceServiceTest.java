@@ -8,7 +8,9 @@ import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import org.junit.Ignore;
 import org.junit.Test;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.Arrays;
@@ -38,7 +40,11 @@ public class PriceServiceTest {
 
     private static final String SITE_NO = "SiteNo";
 
-    private static final Pageable pageable = null;
+    private static final int PAGE_NO = 0;
+
+    private static final int PAGE_SIZE = 2;
+
+    private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
     final PriceRepository priceRepository = mock(PriceRepository.class);
 
@@ -52,14 +58,15 @@ public class PriceServiceTest {
 
     private static final String END_DATE = PRICE_1.getPriceInfoList().get(0).getValidTo();
 
-    @Ignore
+
     @Test
     public void shouldGetPriceListing() {
-        when(priceRepository.findAll()).thenReturn(Collections.singletonList(PriceFactory.getPrice()));
+        final Page<Price> pagePrice = new PageImpl<>(Collections.singletonList(PRICE_1));
+        when(priceRepository.findAll(defaultPageRequest)).thenReturn(pagePrice);
 
-        final PageImpl<PriceListing> listing = (PageImpl<PriceListing>) priceService.getPricesListings(pageable);
+        final Page<PriceListing> listing = priceService.getPricesListings(defaultPageRequest);
 
-        assertThat(listing.getSize(), is(1));
+        assertThat(listing.getContent().size(), is(1));
         assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
         assertThat(listing.getContent().get(0).getSiteNo(), is(SITE_NO));
         assertThat(listing.getContent().get(0).getCurrency(), is(CURRENCY));

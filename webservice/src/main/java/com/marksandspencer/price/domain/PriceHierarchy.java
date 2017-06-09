@@ -8,7 +8,9 @@ import java.util.Map;
 
 public enum PriceHierarchy {
 
-    OUTLET("M&S/Outlet");
+    OUTLET("OUTLET"),
+    MAINCHAIN("MAINCHAIN");
+
 
     private String value;
 

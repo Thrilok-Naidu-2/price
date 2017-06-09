@@ -8,8 +8,8 @@ import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -21,10 +21,10 @@ import java.util.List;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static io.restassured.module.mockmvc.matcher.RestAssuredMockMvcMatchers.matchesXsdInClasspath;
+import static org.apache.http.HttpStatus.SC_OK;
 import static org.mockito.Matchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 public class PriceControllerTest {
 
@@ -42,7 +42,17 @@ public class PriceControllerTest {
 
     private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID +  "found.";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON = "contract/raml/responses/get-prices-priceId-200.schema.json";
+    private static final int PAGE_NO = 0;
+
+    private static final int PAGE_SIZE = 2;
+
+    private static final String PARAMETER_PAGE_NO = "page";
+
+    private static final String PARAMETER_PAGE_SIZE = "size";
+
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_PRODUCTID_200_JSON = "contract/raml/responses/get-prices-productId-200.schema.json";
+
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON = "contract/raml/responses/get-prices-productIds-200.schema.json";
 
     private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 
@@ -74,15 +84,19 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceListing() throws Exception {
-        when(priceService.getPricesListings(any())).thenReturn(PriceFactory.getPriceList());
+        when(priceService.getPricesListings(any(Pageable.class))).thenReturn(PriceFactory.getPriceList());
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+                .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
         .when()
                 .get(PRICE_LISTING_PATH)
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_200_EXAMPLE_JSON));
+
+        verify(priceService, times(1)).getPricesListings(any(Pageable.class));
     }
 
     @Test
@@ -95,7 +109,7 @@ public class PriceControllerTest {
                 .get(PRICE_PATH + PRODUCT_ID)
         .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_PRODUCTID_200_JSON));
     }
 
     @Test
@@ -121,7 +135,7 @@ public class PriceControllerTest {
                 .get(RETAIL_PRICE_PATH_DATES)
         .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_PRODUCTID_200_JSON));
     }
 
     @Test
@@ -146,7 +160,7 @@ public class PriceControllerTest {
                 .post(RETAIL_PRICES_PATH)
         .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRICEID_200_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }
 
     @Test

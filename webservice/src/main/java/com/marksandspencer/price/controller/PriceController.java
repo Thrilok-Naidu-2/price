@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping(value = "/api/prices", produces = {"application/json", "application/xml"})
+@RequestMapping(value = "/api/prices", produces = {"application/json"})
 public class PriceController {
 
     private final PriceService priceService;
