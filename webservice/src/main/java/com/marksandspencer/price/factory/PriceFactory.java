@@ -1,5 +1,6 @@
 package com.marksandspencer.price.factory;
 
+import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceForm;
@@ -124,4 +125,11 @@ public class PriceFactory {
         final SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
         return formatter.format(date);
     }
+
+	public static AdminPrice getAdminPrice() {
+		final AdminPrice adminPrice = new AdminPrice();
+		adminPrice.setProductId("87654321");
+		adminPrice.setLabelType("J");
+		return adminPrice;
+	}
 }
