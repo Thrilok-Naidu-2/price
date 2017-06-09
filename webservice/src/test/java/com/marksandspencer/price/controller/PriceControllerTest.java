@@ -37,7 +37,7 @@ public class PriceControllerTest {
 
     private static final String PRODUCT_ID_2 = "5678";
 
-    private final List<String> PRODUCTIDS =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+    private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
     private static final String PRICE_HIERARCHY = "OUTLET";
 
@@ -152,7 +152,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCTIDS, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)

@@ -29,7 +29,7 @@ public class PriceServiceTest {
 
     private static final String PRODUCT_ID_2 = "5678";
 
-    private final List<String> PRODUCTIDS =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+    private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
     private static final String CURRENCY = "Euro";
 
@@ -152,9 +152,9 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPricesByProductIdsIdAndStartdateAndEndDatePriceHierarchy() {
-        when(priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndate(PRODUCTIDS, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndate(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCTIDS, PRICE_HIERARCHY, START_DATE, END_DATE);
+        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -162,9 +162,9 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPricesByProductIdsIdAndPricehierarchyAndNoDates() {
-        when(priceRepository.findByProductIdInAndPriceHierarchy(PRODUCTIDS, PRICE_HIERARCHY)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRepository.findByProductIdInAndPriceHierarchy(productsIds, PRICE_HIERARCHY)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(PRODUCTIDS, PRICE_HIERARCHY, null, null);
+        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, null, null);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
