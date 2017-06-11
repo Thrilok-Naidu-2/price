@@ -7,59 +7,55 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-
-/**
- * This class creates the price summary objects to go into the prices list.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-		"articleNo",
-		"priceDescription",
-        "priceType"
+		"productId",
+		"siteNo",
+        "currency"
 		})
 @JsonRootName(value = "listing")
 public class PriceListing {
 
 	@JsonProperty
-	private String articleNo;
-
-	@JsonProperty
-	private String priceDescription;
+	private String productId;
 
     @JsonProperty
-    private String priceType;
+    private String siteNo;
 
-	public PriceListing() {
-	}
+    @JsonProperty
+    private String currency;
 
-    public PriceListing(final String articleNo, final String priceDescription, final String priceType) {
-        this.articleNo = articleNo;
-        this.priceDescription = priceDescription;
-        this.priceType = priceType;
+    public PriceListing() {
     }
 
-    public String getArticleNo() {
-        return articleNo;
+    public PriceListing(final String productId, final String siteNo, final String currency) {
+        this.productId = productId;
+        this.siteNo = siteNo;
+        this.currency = currency;
     }
 
-    public void setArticleNo(final String articleNo) {
-        this.articleNo = articleNo;
+    public String getProductId() {
+        return productId;
     }
 
-    public String getPriceDescription() {
-        return priceDescription;
+    public void setProductId(final String productId) {
+        this.productId = productId;
     }
 
-    public void setPriceDescription(final String priceDescription) {
-        this.priceDescription = priceDescription;
+    public String getSiteNo() {
+        return siteNo;
     }
 
-    public String getPriceType() {
-        return priceType;
+    public void setSiteNo(final String siteNo) {
+        this.siteNo = siteNo;
     }
 
-    public void setPriceType(final String priceType) {
-        this.priceType = priceType;
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(final String currency) {
+        this.currency = currency;
     }
 
     @Override
@@ -71,27 +67,27 @@ public class PriceListing {
         final PriceListing that = (PriceListing) o;
 
         return new EqualsBuilder()
-                .append(articleNo, that.articleNo)
-                .append(priceDescription, that.priceDescription)
-                .append(priceType, that.priceType)
+                .append(productId, that.productId)
+                .append(siteNo, that.siteNo)
+                .append(currency, that.currency)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(articleNo)
-                .append(priceDescription)
-                .append(priceType)
+                .append(productId)
+                .append(siteNo)
+                .append(currency)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
         return "PriceListing{"
-                + "priceId='" + articleNo + '\''
-                + ", priceDescription='" + priceDescription + '\''
-                + ", priceType='" + priceType + '\''
+                + "productId='" + productId + '\''
+                + ", siteNo='" + siteNo + '\''
+                + ", currency='" + currency + '\''
                 + '}';
     }
 }

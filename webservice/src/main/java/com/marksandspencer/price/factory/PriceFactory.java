@@ -5,7 +5,6 @@ import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceForm;
 import com.marksandspencer.price.domain.PriceInfo;
-import com.marksandspencer.price.domain.PriceHierarchy;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
@@ -20,7 +19,7 @@ public class PriceFactory {
 
 	static final String DEFAULT_PRICE_ID = "123400";
 
-    private static final String DATE_FORMAT = "yyyy-mm-dd";
+    private static final String DATE_FORMAT = "dd/M/yyyy";
 
 	/**
 	 * Create a mock list of prices.
@@ -31,14 +30,14 @@ public class PriceFactory {
 		final List<PriceListing> priceListings  = new ArrayList<>();
 
 		final PriceListing list_one = new PriceListing();
-		list_one.setArticleNo("1234");
-		list_one.setPriceDescription("Cost price");
-		list_one.setPriceType("price type");
+		list_one.setProductId("1234");
+		list_one.setSiteNo("Site No 1");
+		list_one.setCurrency("Sterling");
 
 		final PriceListing list_two = new PriceListing();
-		list_one.setArticleNo("5678");
-		list_one.setPriceDescription("Cost price 2");
-		list_one.setPriceType("price type 2");
+		list_two.setProductId("5678");
+		list_two.setSiteNo("Site No 2");
+		list_two.setCurrency("Euro");
 
         priceListings.add(list_one);
         priceListings.add(list_two);
@@ -47,20 +46,6 @@ public class PriceFactory {
         pagePriceListings = new PageImpl<>(priceListings);
 
 		return pagePriceListings;
-	}
-
-	public static List<Price> getPricesList() {
-		final List list = new ArrayList();
-		list.add(PriceFactory.getPrice(DEFAULT_PRICE_ID));
-		list.add(PriceFactory.getPrice("5678"));
-		return list;
-	}
-
-	public static PageImpl<Price> getPagePricesList() {
-		final List list = new ArrayList();
-		list.add(PriceFactory.getPrice(DEFAULT_PRICE_ID));
-		list.add(PriceFactory.getPrice("5678"));
-		return new PageImpl<>(list);
 	}
 
 	/**
@@ -77,13 +62,8 @@ public class PriceFactory {
 	 */
 	public static Price getPrice(final String priceId) {
 	    final Price price = new Price();
-        price.setArticleNo(priceId);
-	    price.setPriceType("price type");
-	    price.setPriceDescription("price description");
-	    price.setArticleNo(priceId);
-	    price.setPriceHierarchy(PriceHierarchy.OUTLET);
+        price.setProductId(priceId);
 	    price.setSiteNo("SiteNo");
-
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
         priceInfo.setValidFrom(getFormattedDate());
@@ -98,14 +78,11 @@ public class PriceFactory {
 
 	public static Price createPrice(final PriceForm priceForm) {
         final Price price = new Price();
-        if (StringUtils.isNotEmpty(priceForm.getArticleNo())) {
-            price.setArticleNo(priceForm.getArticleNo());
+        if (StringUtils.isNotEmpty(priceForm.getProductId())) {
+            price.setProductId(priceForm.getProductId());
         } else {
-            price.setArticleNo("ID : " + UUID.randomUUID());
+            price.setProductId("ID : " + UUID.randomUUID());
         }
-        price.setPriceType(priceForm.getPriceType());
-        price.setPriceDescription(priceForm.getPriceDescription());
-        price.setPriceHierarchy(PriceHierarchy.OUTLET);
         price.setSiteNo("SiteNo");
 
         final PriceInfo priceInfo = new PriceInfo();

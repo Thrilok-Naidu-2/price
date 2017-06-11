@@ -45,7 +45,7 @@ public class AcceptanceTest {
 	@MockBean(name = "priceService")
 	private PriceService mockPriceService;
 
-	private final String articleNo = "123400";
+	private final String productId = "123400";
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -56,11 +56,11 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetPrice() {
-		final String path = baseUrl + port + priceServiceUri + articleNo;
-		when(mockPriceService.getPriceByArticleNo(articleNo)).thenReturn(PriceFactory.getPrice());
+		final String path = baseUrl + port + priceServiceUri + productId;
+		when(mockPriceService.getPriceByProductId(productId)).thenReturn(PriceFactory.getPrice());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("articleNo", equalTo(articleNo));
-		verify(mockPriceService, times(1)).getPriceByArticleNo(anyString());
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockPriceService, times(1)).getPriceByProductId(anyString());
 	}
 }

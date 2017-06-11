@@ -9,6 +9,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.Arrays;
+import java.util.List;
+
 @Service
 public class PriceServiceMockImpl implements PriceService {
 
@@ -18,7 +21,7 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceByArticleNo(final String articleNo) {
+	public Price getPriceByProductId(final String productId) {
 		return PriceFactory.getPrice();
 	}
 
@@ -33,21 +36,22 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public boolean existsByArticleNo(final String articleNo) {
+	public boolean existsByProductId(final String productId) {
 		return false;
 	}
 
 	@Override
-	public void deleteByArticleNo(final String articleNo) {
-	}
-
-	@Override
-	public Price getPriceByArticleNoAndPriceHierarchy(final String priceId, final String priceHierarchy) {
-		return PriceFactory.getPrice();
+	public void deleteByProductId(final String productId) {
 	}
 
     @Override
-    public Price getPriceByArticleNoAndStartDateAndEndateAndPriceHierarchy(final String articleNo, final String startDate, final String endDate, final String priceHierarchy) {
+    public Price getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(final String articleNo, final String startDate, final String endDate, final String priceHierarchy) {
         return PriceFactory.getPrice();
     }
+
+
+	@Override
+	public List<Price> getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(final List<String> productIds, final String priceHierarchy, final String startDate, final String endDate) {
+		return Arrays.asList(PriceFactory.getPrice());
+	}
 }
