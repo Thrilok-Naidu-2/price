@@ -56,11 +56,11 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	@Bean
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		//if (securityConfig.getAzureConn()) {
-	//		return MongoClientOptions.builder().sslEnabled(true).build();
-	//	} else
-        return MongoClientOptions.builder().sslEnabled(false).build();
-	//	}
+		if (securityConfig.getAzureConn()) {
+			return MongoClientOptions.builder().sslEnabled(true).build();
+		} else {
+            return MongoClientOptions.builder().sslEnabled(false).build();
+		}
 	}
 
 	@Bean(name = "templateResolver")
