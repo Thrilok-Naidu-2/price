@@ -57,7 +57,7 @@ public class PriceControllerTest {
 
     private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-200.example.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-listing-200.example.json";
 
     private static final Price PRICE = PriceFactory.getPrice();
 
