@@ -1,6 +1,7 @@
 package com.marksandspencer.price.service;
 
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceListing;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,7 +22,7 @@ public interface PriceService {
 
 	void deleteByProductId(final String productId);
 
-	List<Price> getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(final List<String> productIds, final String priceHierarchy, final String startDate, final String endDate);
+	List<Price> getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(final List<String> productIds, final String priceHierarchy, final String startDate, final String endDate);
 
-    Price getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(final String productId, final String startDate, final String endDate, final String priceHierarchy);
+    Price getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate);
 }

@@ -1,5 +1,6 @@
 package com.marksandspencer.price.controller;
 
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.utility.DateUtility;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.ProductIds;
@@ -65,12 +66,12 @@ public class PriceController {
             msg.setMessage(validateMsg);
             return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
         }
-        return new ResponseEntity<>((priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
+        return new ResponseEntity<>((priceService.getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
     @RequestMapping(value = "/v1/retailPrice/{productId}/{priceHierarchy}", method = RequestMethod.GET)
     public ResponseEntity getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
-                                                                                     @PathVariable final String priceHierarchy,
+                                                                                     @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                      @RequestParam(value = "endDate", required = false) final String endDate) {
         final String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
@@ -79,11 +80,8 @@ public class PriceController {
             msg.setMessage(validateMsg);
             return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
         }
-	    return new ResponseEntity<>(priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+	    return new ResponseEntity<>(priceService.getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
-
-
-
 
     @ExceptionHandler(NoPriceFoundException.class)
     public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {

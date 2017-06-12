@@ -1,6 +1,7 @@
 package com.marksandspencer.price.factory;
 
 import com.marksandspencer.price.domain.AdminPrice;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceForm;
@@ -31,13 +32,9 @@ public class PriceFactory {
 
 		final PriceListing list_one = new PriceListing();
 		list_one.setProductId("1234");
-		list_one.setSiteNo("Site No 1");
-		list_one.setCurrency("Sterling");
 
 		final PriceListing list_two = new PriceListing();
 		list_two.setProductId("5678");
-		list_two.setSiteNo("Site No 2");
-		list_two.setCurrency("Euro");
 
         priceListings.add(list_one);
         priceListings.add(list_two);
@@ -61,18 +58,26 @@ public class PriceFactory {
 	 * @return mocked price object
 	 */
 	public static Price getPrice(final String priceId) {
-	    final Price price = new Price();
-        price.setProductId(priceId);
-	    price.setSiteNo("SiteNo");
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
         priceInfo.setValidFrom(getFormattedDate());
         priceInfo.setValidTo(getFormattedDate());
         priceInfo.setCurrency("Euro");
         priceInfo.setPriceTypeIndicator("priceTypeIndicator");
+
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
-	    price.setPriceInfoList(priceInfoList);
+
+        final PriceHierarchy priceHierarchy = new PriceHierarchy();
+        priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
+        priceHierarchy.setPriceInfoList(priceInfoList);
+
+        final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        priceHierarchies.add(priceHierarchy);
+
+	    final Price price = new Price();
+        price.setProductId(priceId);
+        price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
 
@@ -83,7 +88,6 @@ public class PriceFactory {
         } else {
             price.setProductId("ID : " + UUID.randomUUID());
         }
-        price.setSiteNo("SiteNo");
 
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10090");
@@ -93,7 +97,14 @@ public class PriceFactory {
 		priceInfo.setPriceTypeIndicator("priceTypeIndicator");
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
-        price.setPriceInfoList(priceInfoList);
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+        price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
 

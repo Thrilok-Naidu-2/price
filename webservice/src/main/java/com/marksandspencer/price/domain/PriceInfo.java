@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 
@@ -22,7 +21,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
  The @Field annotations are the field names in the Mongo database we want to interact with.
  */
 // This is the annotation for MongoDB
-@Document(collection = "PriceInfo")
+//@Document(collection = "PriceInfo")
 public class PriceInfo {
 
     @JsonProperty

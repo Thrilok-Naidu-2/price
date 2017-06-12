@@ -51,9 +51,9 @@ public class PriceServiceTest {
 
     private static final Price PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
 
-    private static final String START_DATE = PRICE_1.getPriceInfoList().get(0).getValidFrom();
+    private static final String START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom();
 
-    private static final String END_DATE = PRICE_1.getPriceInfoList().get(0).getValidTo();
+    private static final String END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo();
 
 
     @Test
@@ -65,8 +65,6 @@ public class PriceServiceTest {
 
         assertThat(listing.getContent().size(), is(1));
         assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
-        assertThat(listing.getContent().get(0).getSiteNo(), is(SITE_NO));
-        assertThat(listing.getContent().get(0).getCurrency(), is(CURRENCY));
     }
 
     @Test
@@ -76,11 +74,10 @@ public class PriceServiceTest {
 
         assertNotNull(price);
         assertThat(price.getProductId(), is(PRODUCT_ID));
-        assertThat(price.getSiteNo(), is(SITE_NO));
-        assertThat(price.getPriceInfoList().get(0).getCurrency(), is(CURRENCY));
-        assertThat(price.getPriceInfoList().get(0).getValidFrom(), is(PRICE_1.getPriceInfoList().get(0).getValidFrom()));
-        assertThat(price.getPriceInfoList().get(0).getValidTo(), is(PRICE_1.getPriceInfoList().get(0).getValidTo()));
-        assertThat(price.getPriceInfoList().get(0).getAmount(), is(PRICE_1.getPriceInfoList().get(0).getAmount()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getCurrency(), is(CURRENCY));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), is(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), is(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), is(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount()));
     }
 
     @Test
@@ -91,11 +88,10 @@ public class PriceServiceTest {
 
         assertNotNull(price);
         assertThat(price.getProductId(), is(PRODUCT_ID));
-        assertThat(price.getSiteNo(), is(SITE_NO));
-        assertThat(price.getPriceInfoList().get(0).getCurrency(), is(CURRENCY));
-        assertThat(price.getPriceInfoList().get(0).getValidFrom(), is(PRICE_1.getPriceInfoList().get(0).getValidFrom()));
-        assertThat(price.getPriceInfoList().get(0).getValidTo(), is(PRICE_1.getPriceInfoList().get(0).getValidTo()));
-        assertThat(price.getPriceInfoList().get(0).getAmount(), is(PRICE_1.getPriceInfoList().get(0).getAmount()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getCurrency(), is(CURRENCY));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), is(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), is(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), is(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount()));
     }
 
     @Test
@@ -134,9 +130,9 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPriceByProductIdAndStartdateAndEndDatePriceHierarchy() {
-        when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndate(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(PRICE_1);
+        when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(PRICE_1);
 
-        final Price price = priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE);
+        final Price price = priceService.getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE);
 
         assertNotNull(price);
     }
@@ -145,16 +141,16 @@ public class PriceServiceTest {
     public void shouldGetPriceByProductIdAndPriceHierarchyAndNoDates() {
         when(priceRepository.findByProductIdAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY)).thenReturn(PRICE_1);
 
-        final Price price = priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, null, null);
+        final Price price = priceService.getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, null, null);
 
         assertNotNull(price);
     }
 
     @Test
     public void shouldGetPricesByProductIdsIdAndStartdateAndEndDatePriceHierarchy() {
-        when(priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndate(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE);
+        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -164,7 +160,7 @@ public class PriceServiceTest {
     public void shouldGetPricesByProductIdsIdAndPricehierarchyAndNoDates() {
         when(priceRepository.findByProductIdInAndPriceHierarchy(productsIds, PRICE_HIERARCHY)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, null, null);
+        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, null, null);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
