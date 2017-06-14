@@ -22,7 +22,7 @@ public interface PriceService {
 
 	void deleteByProductId(final String productId);
 
-	List<Price> getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(final List<String> productIds, final String priceHierarchy, final String startDate, final String endDate);
+	List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate);
 
-    Price getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate);
+    Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate);
 }

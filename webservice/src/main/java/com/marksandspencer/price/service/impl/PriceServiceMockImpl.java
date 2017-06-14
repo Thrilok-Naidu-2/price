@@ -45,12 +45,12 @@ public class PriceServiceMockImpl implements PriceService {
 	public void deleteByProductId(final String productId) {
 	}
 
-    public Price getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate) {
+    public Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate) {
         return PriceFactory.getPrice();
     }
 
 	@Override
-	public List<Price> getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(final List<String> productIds, final String priceHierarchy, final String startDate, final String endDate) {
+	public List<Price> getPrices(final List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		return Arrays.asList(PriceFactory.getPrice());
 	}
 }

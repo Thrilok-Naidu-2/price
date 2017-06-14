@@ -71,16 +71,17 @@ public class PriceServiceImpl implements PriceService {
     }
 
 	@Override
-	public Price getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
+	public Price getPrice(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
-			return priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(productId, priceHierarchy, startDate, endDate);
+			return filterPriceListByHierarchyType(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(productId, priceHierarchy, startDate, endDate), priceHierarchy);
+
 		} else {
             return filterPriceListByHierarchyType(priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy), priceHierarchy);
 		}
 	}
 
 	@Override
-	public List<Price> getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(final List<String> productIds, final String priceHierarchy, final String startDate, final String endDate) {
+	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
 			return priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(productIds, priceHierarchy, startDate, endDate);
 		} else {

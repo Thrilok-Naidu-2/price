@@ -18,16 +18,17 @@ public interface PriceRepository extends PagingAndSortingRepository<Price, Strin
 	// This query will return a price object that matches the ID and contains a hierarchyType of the given parameter.
 	// However we want it to return only the price lists that match the hierarchy.
 	// Azure has no support for this type of query and therefore we must do it in Java 8 for now.
+
 	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
 	Price findByProductIdAndHierarchyType(String productId, PriceHierarchy.HierarchyType priceHierarchy);
 
-    @Query("{ productId : { $eq: ?0 }, priceHierarchies.hierarchyType : { $eq: ?1 } , priceInfoList.validFrom : { $eq: ?2 }, priceInfoList.validTo : { $eq: ?3 } }")
+    @Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1, priceInfoList : { $elemMatch : { validTo : ?2, validFrom : ?3 } } } } }")
 	Price findByProductIdAndPriceHierarchyAndStartDateAndEndDate(String productId, PriceHierarchy.HierarchyType priceHierarchy, String startDate, String endDate);
 
-	@Query("{ productId : { $in: ?0 }, priceHierarchies.hierarchyType : { $eq: ?1 } }")
-	List<Price> findByProductIdInAndHierarchyType(List<String> productIds, String priceHierarchy);
+	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
+	List<Price> findByProductIdInAndHierarchyType(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy);
 
-    @Query("{ productId : { $in: ?0 }, priceHierarchies.hierarchyType : { $eq: ?1 },  priceInfoList.validFrom : {  $eq: ?2 }, priceInfoList.validTo : { $eq: ?3 } }")
-    List<Price> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, String priceHierarchy, String startDate, String endDate);
+    @Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1, priceInfoList : { $elemMatch : { validTo : ?2, validFrom : ?3 } } } } }")
+    List<Price> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy, String startDate, String endDate);
 }
 

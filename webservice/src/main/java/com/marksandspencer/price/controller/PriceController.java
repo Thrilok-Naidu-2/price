@@ -1,6 +1,7 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.utility.DateUtility;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.ProductIds;
@@ -56,17 +57,13 @@ public class PriceController {
 	}
 
     @RequestMapping(value = "/v1/retailPrice/{priceHierarchy}", method = RequestMethod.POST, consumes = {"application/json", "application/xml"})
-    public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String priceHierarchy,
-                                                                                       @Valid @RequestBody final ProductIds productIds,
+    public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
+                                                                                       @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                        @RequestParam(value = "endDate", required = false) final String endDate) {
-        final String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
-        if (!validateMsg.isEmpty()) {
-            final MessageResponse msg = new MessageResponse();
-            msg.setMessage(validateMsg);
-            return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
-        }
-        return new ResponseEntity<>((priceService.getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
+        validateDate(startDate);
+        validateDate(endDate);
+        return new ResponseEntity<>((priceService.getPrices(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
     @RequestMapping(value = "/v1/retailPrice/{productId}/{priceHierarchy}", method = RequestMethod.GET)
@@ -74,13 +71,20 @@ public class PriceController {
                                                                                      @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                      @RequestParam(value = "endDate", required = false) final String endDate) {
-        final String validateMsg = DateUtility.isDateValidFormat(startDate, endDate);
-        if (!validateMsg.isEmpty()) {
-            final MessageResponse msg = new MessageResponse();
-            msg.setMessage(validateMsg);
-            return new ResponseEntity<>(msg, HttpStatus.BAD_REQUEST);
+        validateDate(startDate);
+        validateDate(endDate);
+	    return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+    }
+
+    private void validateDate(String date){
+        if (!DateUtility.isDateValidFormat(date)) {
+            throw new DateFormatException("Date '" + date + "' is in invalid format");
         }
-	    return new ResponseEntity<>(priceService.getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+    }
+
+    @ExceptionHandler(DateFormatException.class)
+    public ResponseEntity<MessageResponse> dateFormatExceptionhandler(final DateFormatException ex) {
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(NoPriceFoundException.class)

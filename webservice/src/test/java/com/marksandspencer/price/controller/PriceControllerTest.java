@@ -1,6 +1,7 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
@@ -26,6 +27,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.never;
 
 public class PriceControllerTest {
 
@@ -127,8 +129,22 @@ public class PriceControllerTest {
     }
 
     @Test
+    public void shouldGet400ForInvalidDateFormat() {
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+        .when()
+                .get(RETAIL_PRICE_PATH_BAD_DATES)
+        .then()
+                .statusCode(400)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+
+        verify(priceService, never()).getPricesListings(any(Pageable.class));
+
+    }
+
+    @Test
     public void shouldGetPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -140,19 +156,8 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldNotGetPriceBecuseOfMalFormedDates() {
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-        .when()
-                .get(RETAIL_PRICE_PATH_BAD_DATES)
-        .then()
-                .statusCode(HttpStatus.BAD_REQUEST.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
-    }
-
-    @Test
     public void shouldGetPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -162,17 +167,5 @@ public class PriceControllerTest {
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
-    }
-
-    @Test
-    public void shouldNotGetPricesBecauseOfMalformedDates() {
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .contentType(ContentType.JSON).body("{ \"productIds\": [\"1234\", \"5678\"]}")
-        .when()
-                .post(RETAIL_PRICES_PATH_BAD_DATES)
-        .then()
-                .statusCode(HttpStatus.BAD_REQUEST.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 }

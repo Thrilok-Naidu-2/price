@@ -1,6 +1,7 @@
 package com.marksandspencer.price.service;
 
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -130,27 +131,27 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPriceByProductIdAndStartdateAndEndDatePriceHierarchy() {
-        when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(PRICE_1);
+        when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE_1);
 
-        final Price price = priceService.getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE);
+        final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
 
         assertNotNull(price);
     }
 
     @Test
     public void shouldGetPriceByProductIdAndPriceHierarchyAndNoDates() {
-        when(priceRepository.findByProductIdAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY)).thenReturn(PRICE_1);
+        when(priceRepository.findByProductIdAndHierarchyType(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(PRICE_1);
 
-        final Price price = priceService.getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, null, null);
+        final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, null);
 
         assertNotNull(price);
     }
 
     @Test
-    public void shouldGetPricesByProductIdsIdAndStartdateAndEndDatePriceHierarchy() {
-        when(priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+    public void shouldGetPricesByProductIdsIdAndStartdateAndEndDateAndPriceHierarchy() {
+        when(priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE);
+        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -158,9 +159,9 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPricesByProductIdsIdAndPricehierarchyAndNoDates() {
-        when(priceRepository.findByProductIdInAndPriceHierarchy(productsIds, PRICE_HIERARCHY)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRepository.findByProductIdInAndHierarchyType(productsIds, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, null, null);
+        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, null);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
