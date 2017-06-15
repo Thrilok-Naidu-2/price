@@ -125,6 +125,7 @@ jobs:
               - -c price-jmsbridge
               - -v values_dev.yaml
               - -e dev
+              - -n centralservices
         timeout: 5m
         on_failure:
           do:

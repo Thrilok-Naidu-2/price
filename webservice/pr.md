@@ -7,5 +7,6 @@
 ========================================
 
 * Kick off deploy .. looking for success
+* Changing namespace config
 
 ========================================

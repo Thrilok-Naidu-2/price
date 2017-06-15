@@ -542,6 +542,7 @@ jobs:
               - -c price-service-extractor
               - -v values_dev.yaml
               - -e dev
+              - -n centralservices
         timeout: 5m
         on_failure:
           do:
@@ -579,90 +580,6 @@ jobs:
                     - -c
                     - |
                       sh scripts/jira-add-comment.sh "Success in deploying to kubernetes DEV cluster - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
-                params:
-                  JIRA_USER: {{JIRA_USER}}
-                  JIRA_PWD: {{JIRA_PWD}}
-                  JIRA_URL: {{JIRA_URL}}
-                  ID_PATH: JIRA_ID.txt
-
-  - name: test-api-test
-    plan:
-      - get: git-repo
-        passed: [deploy-to-kube-dev]
-        trigger: true
-#      - get: soapui-dependencies-cache
-      - get: metadata
-      - get: docker-java-builder
-      - task: decrypt-files
-        image: docker-java-builder
-        file: git-repo/infra/concourse/decrypt-files.yml
-        params:
-          GPG_PRIVATE_KEY: {{GPG_PRIVATE_KEY}}
-      - task: dumb-task
-        file: git-repo/pipeline/dummy-task.yml
-        on_failure:
-          try:
-            do:
-            - put: slack-pipeline-alert
-              params:
-                silent: true
-                text: test for extractor - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. <$ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME|Click here> for details!
-                username: mf
-                icon_emoji: ":facepalm:"
-            - put: teams-alert
-              params:
-                title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-                text: test for extractor - $BUILD_PIPELINE_NAME on $BUILD_JOB_NAME job. [Click here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME) for details!
-            - task: add-jira-comment
-              config:
-                platform: linux
-                image_resource:
-                  type: docker-image
-                  source:
-                    repository: >-
-                            registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
-                    username: {{DOCKER_REGISTRY_USERNAME}}
-                    password: {{DOCKER_REGISTRY_PASSWORD}}
-                    tag: 1.0.37
-                inputs:
-                - name: git-repo-prepared
-                - name: metadata
-                run:
-                  dir: git-repo-prepared
-                  path: sh
-                  args:
-                    - -c
-                    - |
-                      sh scripts/jira-add-comment.sh "Test for extractor - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
-                params:
-                  JIRA_USER: {{JIRA_USER}}
-                  JIRA_PWD: {{JIRA_PWD}}
-                  JIRA_URL: {{JIRA_URL}}
-                  ID_PATH: JIRA_ID.txt
-        on_success:
-          try:
-            do:
-            - task: add-jira-comment
-              config:
-                platform: linux
-                image_resource:
-                  type: docker-image
-                  source:
-                    repository: >-
-                            registry.pulp.devops.mnscorp.net/build-infra/build-using-java-docker
-                    username: {{DOCKER_REGISTRY_USERNAME}}
-                    password: {{DOCKER_REGISTRY_PASSWORD}}
-                    tag: 1.0.37
-                inputs:
-                - name: git-repo-prepared
-                - name: metadata
-                run:
-                  dir: git-repo-prepared
-                  path: sh
-                  args:
-                    - -c
-                    - |
-                      sh scripts/jira-add-comment.sh "test for extractor - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!"
                 params:
                   JIRA_USER: {{JIRA_USER}}
                   JIRA_PWD: {{JIRA_PWD}}
