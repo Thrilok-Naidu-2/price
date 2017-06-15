@@ -89,7 +89,7 @@ public class PriceServiceImpl implements PriceService {
 		}
 	}
 
-	private Price filterPriceListByHierarchyType(Price price, PriceHierarchy.HierarchyType priceHierarchyType) {
+	private Price filterPriceListByHierarchyType(final Price price, final PriceHierarchy.HierarchyType priceHierarchyType) {
 		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> priceHierarchyType.equals(priceHierarchy.getHierarchyType())).collect(Collectors.toList()));
 		return price;
 	}

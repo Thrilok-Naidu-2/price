@@ -12,6 +12,7 @@ import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.service.PriceService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import org.apache.commons.lang.StringUtils;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -23,8 +24,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-
-import javax.validation.Valid;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json"})
@@ -76,9 +75,11 @@ public class PriceController {
 	    return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
 
-    private void validateDate(String date){
-        if (!DateUtility.isDateValidFormat(date)) {
-            throw new DateFormatException("Date '" + date + "' is in invalid format");
+    private void validateDate(final String date) {
+	    if (date != null & StringUtils.isNotEmpty(date)) {
+            if (!DateUtility.isDateValidFormat(date)) {
+                throw new DateFormatException("Date " + date + " is in invalid format");
+            }
         }
     }
 

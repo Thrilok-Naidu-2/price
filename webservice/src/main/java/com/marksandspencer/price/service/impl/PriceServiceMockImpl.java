@@ -50,7 +50,7 @@ public class PriceServiceMockImpl implements PriceService {
     }
 
 	@Override
-	public List<Price> getPrices(final List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
+	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		return Arrays.asList(PriceFactory.getPrice());
 	}
 }

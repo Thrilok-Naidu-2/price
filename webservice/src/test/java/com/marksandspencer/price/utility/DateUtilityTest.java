@@ -14,15 +14,8 @@ public class DateUtilityTest {
     }
 
     @Test
-    public void shouldGetBadDateFormatIsNotValid() {
+    public void shouldGetDateFormatIsNotValid() {
         final boolean valid = DateUtility.isDateValidFormat("30-12-1200");
         assertFalse(valid);
     }
-
-    @Test
-    public void shouldGetValidBecauseEmpty() {
-        final boolean valid = DateUtility.isDateValidFormat(null);
-        assertTrue(valid);
-    }
-
 }
