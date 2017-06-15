@@ -1,6 +1,7 @@
 package com.marksandspencer.price.service.impl;
 
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.PriceAlreadyExistsException;
@@ -12,6 +13,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class PriceServiceImpl implements PriceService {
@@ -25,7 +27,7 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public Page<PriceListing> getPricesListings(final Pageable pageable) {
 		final Page<Price> pagePrice = priceRepository.findAll(pageable);
-		final Page<PriceListing> pagePriceListing = pagePrice.map(r -> new PriceListing(r.getProductId(), r.getSiteNo(), r.getPriceInfoList().get(0).getCurrency()));
+		final Page<PriceListing> pagePriceListing = pagePrice.map(r -> new PriceListing(r.getProductId()));
 		return pagePriceListing;
 	}
 
@@ -69,20 +71,26 @@ public class PriceServiceImpl implements PriceService {
     }
 
 	@Override
-	public Price getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(final String productId, final String priceHierarchy, final String startDate, final String endDate) {
+	public Price getPrice(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
-			return priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndate(productId, priceHierarchy, startDate, endDate);
+			return filterPriceListByHierarchyType(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(productId, priceHierarchy, startDate, endDate), priceHierarchy);
+
 		} else {
-            return priceRepository.findByProductIdAndPriceHierarchy(productId, priceHierarchy);
+            return filterPriceListByHierarchyType(priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy), priceHierarchy);
 		}
 	}
 
 	@Override
-	public List<Price> getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(final List<String> productIds, final String priceHierarchy, final String startDate, final String endDate) {
+	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
-			return priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndate(productIds, priceHierarchy, startDate, endDate);
+			return priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(productIds, priceHierarchy, startDate, endDate);
 		} else {
-            return priceRepository.findByProductIdInAndPriceHierarchy(productIds, priceHierarchy);
+            return priceRepository.findByProductIdInAndHierarchyType(productIds, priceHierarchy);
 		}
+	}
+
+	private Price filterPriceListByHierarchyType(final Price price, final PriceHierarchy.HierarchyType priceHierarchyType) {
+		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> priceHierarchyType.equals(priceHierarchy.getHierarchyType())).collect(Collectors.toList()));
+		return price;
 	}
 }

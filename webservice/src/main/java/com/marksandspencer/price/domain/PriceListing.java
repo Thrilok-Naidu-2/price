@@ -9,9 +9,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-		"productId",
-		"siteNo",
-        "currency"
+		"productId"
 		})
 @JsonRootName(value = "listing")
 public class PriceListing {
@@ -19,19 +17,11 @@ public class PriceListing {
 	@JsonProperty
 	private String productId;
 
-    @JsonProperty
-    private String siteNo;
-
-    @JsonProperty
-    private String currency;
-
     public PriceListing() {
     }
 
-    public PriceListing(final String productId, final String siteNo, final String currency) {
+    public PriceListing(final String productId) {
         this.productId = productId;
-        this.siteNo = siteNo;
-        this.currency = currency;
     }
 
     public String getProductId() {
@@ -40,22 +30,6 @@ public class PriceListing {
 
     public void setProductId(final String productId) {
         this.productId = productId;
-    }
-
-    public String getSiteNo() {
-        return siteNo;
-    }
-
-    public void setSiteNo(final String siteNo) {
-        this.siteNo = siteNo;
-    }
-
-    public String getCurrency() {
-        return currency;
-    }
-
-    public void setCurrency(final String currency) {
-        this.currency = currency;
     }
 
     @Override
@@ -68,8 +42,6 @@ public class PriceListing {
 
         return new EqualsBuilder()
                 .append(productId, that.productId)
-                .append(siteNo, that.siteNo)
-                .append(currency, that.currency)
                 .isEquals();
     }
 
@@ -77,8 +49,6 @@ public class PriceListing {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
-                .append(siteNo)
-                .append(currency)
                 .toHashCode();
     }
 
@@ -86,8 +56,6 @@ public class PriceListing {
     public String toString() {
         return "PriceListing{"
                 + "productId='" + productId + '\''
-                + ", siteNo='" + siteNo + '\''
-                + ", currency='" + currency + '\''
                 + '}';
     }
 }

@@ -15,8 +15,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "productId",
-        "siteNo",
-        "priceInfoList",
+        "priceHierarchies",
 		})
 @Document(collection = "Price")
 public class Price {
@@ -27,16 +26,8 @@ public class Price {
     private String productId;
 
     @JsonProperty
-    @Field(value = "siteNo")
-    private String siteNo;
-
-    @JsonProperty
-    @Field(value = "priceHierarchy")
-    private PriceHierarchy priceHierarchy;
-
-    @JsonProperty
-    @Field(value = "priceInfoList")
-    private List<PriceInfo> priceInfoList;
+    @Field(value = "priceHierarchies")
+    private List<PriceHierarchy> priceHierarchies;
 
     public String getProductId() {
         return productId;
@@ -46,20 +37,12 @@ public class Price {
         this.productId = productId;
     }
 
-    public String getSiteNo() {
-        return siteNo;
+    public List<PriceHierarchy> getPriceHierarchies() {
+        return priceHierarchies;
     }
 
-    public void setSiteNo(final String siteNo) {
-        this.siteNo = siteNo;
-    }
-
-    public List<PriceInfo> getPriceInfoList() {
-        return priceInfoList;
-    }
-
-    public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
-        this.priceInfoList = priceInfoList;
+    public void setPriceHierarchies(final List<PriceHierarchy> priceHierarchies) {
+        this.priceHierarchies = priceHierarchies;
     }
 
     @Override
@@ -72,8 +55,7 @@ public class Price {
 
         return new EqualsBuilder()
                 .append(productId, price.productId)
-                .append(siteNo, price.siteNo)
-                .append(priceInfoList, price.priceInfoList)
+                .append(priceHierarchies, price.priceHierarchies)
                 .isEquals();
     }
 
@@ -81,8 +63,7 @@ public class Price {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
-                .append(siteNo)
-                .append(priceInfoList)
+                .append(priceHierarchies)
                 .toHashCode();
     }
 
@@ -90,8 +71,7 @@ public class Price {
     public String toString() {
         return "Price{"
                 + "productId='" + productId + '\''
-                + ", siteNo='" + siteNo + '\''
-                + ", priceInfoList=" + priceInfoList
+                + ", priceHierarchies=" + priceHierarchies.toString()
                 + '}';
     }
 }

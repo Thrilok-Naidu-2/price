@@ -49,29 +49,69 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/get-prices-200.schema.json
-            example: !include responses/get-prices-200.example.json
-/{priceId}:
-  description: Interact with a specific price
-  type: general-types
-  displayName: price details
-  uriParameters:
-    priceId:
-      displayName: priceId
-      description: unique ID of the price
-      example: "1234"
-      required: true
-  get:
-    displayName: GET_price_details_id
-    description: This will return an object of the price details and the hypermedia
-    securedBy: basic
-    is: [with-common-error-responses-json]
-    responses:
-      200:
+            schema: !include responses/get-prices-listing-200.schema.json
+            example: !include responses/get-prices-listing-200.example.json
+/retailPrice:
+  /{productId}:
+    uriParameters:
+      productId:
+        displayName: Product Id
+        required: true
+        example: "000000060000717004"
+    /{priceHierarchy}:
+      uriParameters:
+        priceHierarchy:
+          enum: ["MAINCHAIN", "OUTLET"]
+          displayName: priceHierarchy
+          required: true
+          description: The type of prices to fetch
+      get:
+        queryParameters:
+          startDate:
+            displayName: Start Date of prices to check
+            required: false
+            example: "12/05/1991"
+          endDate:
+            displayName: End Date of prices to check
+            required: false
+            example: "22/08/2016"
+        securedBy: basic
+        is: [with-common-error-responses-json,with-common-error-responses-xml]
+        responses:
+          200:
+            body:
+              application/json:
+                schema: !include responses/get-price-200.schema.json
+                example: !include responses/get-price-200.example.json
+  /{priceHierarchy}:
+      uriParameters:
+        priceHierarchy:
+          enum: ["MAINCHAIN", "OUTLET"]
+          displayName: priceHierarchy
+          required: true
+          description: The type of prices to fetch
+      post:
+        queryParameters:
+          startDate:
+            displayName: Start Date of prices to check
+            required: false
+            example: "12/05/1991"
+          endDate:
+            displayName: End Date of prices to check
+            required: false
+            example: "22/08/2016"
         body:
           application/json:
-            schema: !include responses/get-prices-priceId-200.schema.json
-            example: !include responses/get-prices-priceId-200.example.json
+            schema: !include requests/request-productIds.schema.json
+            example: !include requests/request-productIds.example.json
+        securedBy: basic
+        is: [with-common-error-responses-json,with-common-error-responses-xml]
+        responses:
+          200:
+            body:
+              application/json:
+                schema: !include responses/get-price-200.schema.json
+                example: !include responses/get-price-200.example.json
 /admin:
   /{productId}:
     displayName: GetAdminProduct

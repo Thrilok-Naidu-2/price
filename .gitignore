@@ -10,3 +10,4 @@
 /infra/k8s/test-kubeconfig.yaml
 /infra/concourse/gpg_private.key
 webservice/build
+.gradle

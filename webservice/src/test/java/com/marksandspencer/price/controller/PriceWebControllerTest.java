@@ -41,8 +41,6 @@ public class PriceWebControllerTest {
 
     private static final String  PRODUCT_ID = "8A9B001";
 
-    private static final String SITE_NO = "Site No";
-
 	@Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
@@ -67,9 +65,8 @@ public class PriceWebControllerTest {
         final PriceForm priceForm = getPriceForm();
         final Price price = PriceFactory.createPrice(priceForm);
         given(priceServiceMock.addPrice(any())).willReturn(price);
-        mockMvc.perform(post("/save/").param("productId", priceForm.getProductId())
-                .param(SITE_NO, priceForm.getSiteNo()))
-                .andExpect(status().is3xxRedirection());
+        mockMvc.perform(post("/save/").param("productId", priceForm.getProductId()))
+		        .andExpect(status().is3xxRedirection());
         verify(priceServiceMock, atLeastOnce()).addPrice(any());
     }
 
@@ -83,7 +80,6 @@ public class PriceWebControllerTest {
     private PriceForm getPriceForm() {
         final PriceForm priceForm = new PriceForm();
         priceForm.setProductId(PRODUCT_ID);
-        priceForm.setSiteNo(SITE_NO);
         return priceForm;
     }
 }

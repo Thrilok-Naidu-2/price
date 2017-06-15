@@ -1,6 +1,7 @@
 package com.marksandspencer.price.service.impl;
 
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
@@ -44,14 +45,12 @@ public class PriceServiceMockImpl implements PriceService {
 	public void deleteByProductId(final String productId) {
 	}
 
-    @Override
-    public Price getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(final String articleNo, final String startDate, final String endDate, final String priceHierarchy) {
+    public Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate) {
         return PriceFactory.getPrice();
     }
 
-
 	@Override
-	public List<Price> getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(final List<String> productIds, final String priceHierarchy, final String startDate, final String endDate) {
+	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		return Arrays.asList(PriceFactory.getPrice());
 	}
 }

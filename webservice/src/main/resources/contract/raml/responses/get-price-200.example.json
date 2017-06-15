@@ -1,0 +1,52 @@
+{
+  "product": {
+    "productId": "000000060121084016",
+    "priceHierarchies": [
+      {
+        "hierarchyType": "OUTLET",
+        "priceInfoList": [
+          {
+            "validFrom": "2017-05-08T23:00:00.000Z",
+            "validTo": "2017-05-27T23:00:00.000Z",
+            "amount": "13.00",
+            "priceTypeIndicator": "M",
+            "currency": "GBP"
+          },
+          {
+            "validFrom": "2017-05-28T23:00:00.000Z",
+            "validTo": "2017-06-27T23:00:00.000Z",
+            "amount": "23.00",
+            "priceTypeIndicator": "F",
+            "currency": "GBP"
+          },
+          {
+            "validFrom": "2017-06-28T23:00:00.000Z",
+            "validTo": "2017-07-28T23:00:00.000Z",
+            "amount": "13.00",
+            "priceTypeIndicator": "M",
+            "currency": "GBP"
+          }
+        ]
+      },
+      {
+        "hierarchyType": "MAINCHAIN",
+        "priceInfoList": [
+          {
+            "validFrom": "2017-05-08T23:00:00.000Z",
+            "validTo": "2017-05-27T23:00:00.000Z",
+            "amount": "23.00",
+            "priceTypeIndicator": "M",
+            "currency": "GBP"
+          },
+          {
+            "validFrom": "2017-05-28T23:00:00.000Z",
+            "validTo": "2017-06-27T23:00:00.000Z",
+            "amount": "25.00",
+            "priceTypeIndicator": "F",
+            "currency": "GBP"
+          }
+        ]
+      }
+    ]
+  }
+}

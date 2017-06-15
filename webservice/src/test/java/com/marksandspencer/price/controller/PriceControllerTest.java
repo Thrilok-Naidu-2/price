@@ -1,6 +1,7 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
@@ -26,6 +27,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.never;
 
 public class PriceControllerTest {
 
@@ -51,21 +53,21 @@ public class PriceControllerTest {
 
     private static final String PARAMETER_PAGE_SIZE = "size";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_PRODUCTID_200_JSON = "contract/raml/responses/get-prices-productId-200.schema.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON = "contract/raml/responses/get-prices-productIds-200.schema.json";
 
     private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-200.example.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_LISTING_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-listing-200.example.json";
 
     private static final Price PRICE = PriceFactory.getPrice();
 
     private static final Price PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
 
-    private static final String START_DATE = PRICE.getPriceInfoList().get(0).getValidFrom();
+    private static final String START_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom();
 
-    private static final String END_DATE = PRICE.getPriceInfoList().get(0).getValidTo();
+    private static final String END_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo();
 
     private static final String RETAIL_PRICE_PATH_DATES = "/api/prices/v1/retailPrice/123400/OUTLET?startDate=" + START_DATE + "&endDate=" + END_DATE;
 
@@ -95,7 +97,7 @@ public class PriceControllerTest {
                 .get(PRICE_LISTING_PATH)
         .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_200_EXAMPLE_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_LISTING_200_EXAMPLE_JSON));
 
         verify(priceService, times(1)).getPricesListings(any(Pageable.class));
     }
@@ -110,7 +112,7 @@ public class PriceControllerTest {
                 .get(PRICE_PATH + PRODUCT_ID)
         .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_PRODUCTID_200_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
     @Test
@@ -127,8 +129,22 @@ public class PriceControllerTest {
     }
 
     @Test
+    public void shouldGet400ForInvalidDateFormat() {
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+        .when()
+                .get(RETAIL_PRICE_PATH_BAD_DATES)
+        .then()
+                .statusCode(400)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+
+        verify(priceService, never()).getPricesListings(any(Pageable.class));
+
+    }
+
+    @Test
     public void shouldGetPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPriceByProductIdAndStartDateAndEndateAndPriceHierarchy(PRODUCT_ID, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -136,23 +152,12 @@ public class PriceControllerTest {
                 .get(RETAIL_PRICE_PATH_DATES)
         .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_PRODUCTID_200_JSON));
-    }
-
-    @Test
-    public void shouldNotGetPriceBecuseOfMalFormedDates() {
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-        .when()
-                .get(RETAIL_PRICE_PATH_BAD_DATES)
-        .then()
-                .statusCode(HttpStatus.BAD_REQUEST.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
     @Test
     public void shouldGetPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPricesByProductIdsAndStartDateAndEndateAndPriceHierarchy(productsIds, PRICE_HIERARCHY, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -162,17 +167,5 @@ public class PriceControllerTest {
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
-    }
-
-    @Test
-    public void shouldNotGetPricesBecauseOfMalformedDates() {
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .contentType(ContentType.JSON).body("{ \"productIds\": [\"1234\", \"5678\"]}")
-        .when()
-                .post(RETAIL_PRICES_PATH_BAD_DATES)
-        .then()
-                .statusCode(HttpStatus.BAD_REQUEST.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 }
