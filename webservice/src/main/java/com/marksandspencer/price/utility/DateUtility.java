@@ -1,19 +1,21 @@
 package com.marksandspencer.price.utility;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
+import java.time.DateTimeException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class DateUtility {
 
-    private static final String DATE_FORMAT = "dd/M/yyyy";
-
     public static boolean isDateValidFormat(final String date) {
         boolean valid = true;
-        final SimpleDateFormat sdf = new SimpleDateFormat(DATE_FORMAT);
-        sdf.setLenient(false);
+        final DateTimeFormatter formatter = DateTimeFormatter.ofPattern(""
+                + "[yyyy/MM/dd HH:mm:ss.SSSSSS]"
+                + "[dd/M/yyyy HH:mm:ss.SSSSSS]"
+                + "[yyyy-MM-dd'T'HH:mm:ss'Z']"
+                + "[yyyy-MM-dd'T'HH:mm:ss.SSS[ Z]]");
         try {
-            sdf.parse(date);
-        } catch (ParseException e) {
+            LocalDateTime.parse(date, formatter);
+        } catch (DateTimeException e) {
             valid = false;
         }
         return valid;

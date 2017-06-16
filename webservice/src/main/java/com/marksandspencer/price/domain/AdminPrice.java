@@ -1,21 +1,18 @@
 package com.marksandspencer.price.domain;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonRootName;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.annotation.JsonTypeName;
-import com.fasterxml.jackson.annotation.JsonValue;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.util.HashMap;
-import java.util.Map;
+import static java.util.Arrays.stream;
 
 /**
  * This class holds the full details of the price objects.
@@ -98,18 +95,14 @@ public class AdminPrice {
 		N("N"),
 		EMPTY("");
 
-		private static final Map<String, LabelType> CONSTANTS = new HashMap<String, LabelType>();
-
 		private final String value;
 
-		static {
-			for (AdminPrice.LabelType c: values()) {
-				CONSTANTS.put(c.value, c);
-			}
+		LabelType(final String value) {
+			this.value = value;
 		}
 
-		private LabelType(final String value) {
-			this.value = value;
+		public String getValue() {
+			return value;
 		}
 
 		@Override
@@ -117,20 +110,12 @@ public class AdminPrice {
 			return this.value;
 		}
 
-		@JsonValue
-		public String value() {
-			return this.value;
-		}
-
-		@JsonCreator
 		public static AdminPrice.LabelType fromValue(final String value) {
-			final AdminPrice.LabelType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
+			return stream(AdminPrice.LabelType.values()).filter(type -> type.getValue().equals(value)).findFirst().orElse(null);
 		}
 
+		public static boolean isValid(final String value) {
+			return fromValue(value) != null;
+		}
 	}
 }

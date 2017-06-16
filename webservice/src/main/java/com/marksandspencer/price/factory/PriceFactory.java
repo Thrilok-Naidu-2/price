@@ -9,10 +9,7 @@ import com.marksandspencer.price.domain.PriceInfo;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
-import java.text.SimpleDateFormat;
-import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.UUID;
 
@@ -60,8 +57,8 @@ public class PriceFactory {
 	public static Price getPrice(final String priceId) {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
-        priceInfo.setValidFrom(getFormattedDate());
-        priceInfo.setValidTo(getFormattedDate());
+        priceInfo.setValidFrom("2017-05-08T23:00:00Z");
+        priceInfo.setValidTo("2017-05-08T23:00:00Z");
         priceInfo.setCurrency("Euro");
         priceInfo.setPriceTypeIndicator("priceTypeIndicator");
 
@@ -91,8 +88,8 @@ public class PriceFactory {
 
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10090");
-        priceInfo.setValidFrom(getFormattedDate());
-        priceInfo.setValidTo(getFormattedDate());
+        priceInfo.setValidFrom("2017-05-08T23:00:00Z");
+        priceInfo.setValidTo("2017-05-08T23:00:00Z");
 		priceInfo.setCurrency("Euro");
 		priceInfo.setPriceTypeIndicator("priceTypeIndicator");
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
@@ -107,12 +104,6 @@ public class PriceFactory {
         price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
-
-    public static String getFormattedDate() {
-        final Date date = Date.from(Instant.now());
-        final SimpleDateFormat formatter = new SimpleDateFormat(DATE_FORMAT);
-        return formatter.format(date);
-    }
 
 	public static AdminPrice getAdminPrice() {
 		final AdminPrice adminPrice = new AdminPrice();

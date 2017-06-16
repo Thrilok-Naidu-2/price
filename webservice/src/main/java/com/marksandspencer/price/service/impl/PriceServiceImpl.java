@@ -83,9 +83,9 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
-			return priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(productIds, priceHierarchy, startDate, endDate);
+			return priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(productIds, priceHierarchy, startDate, endDate).stream().map(price -> filterPriceListByHierarchyType(price, priceHierarchy)).collect(Collectors.toList());
 		} else {
-            return priceRepository.findByProductIdInAndHierarchyType(productIds, priceHierarchy);
+            return priceRepository.findByProductIdInAndHierarchyType(productIds, priceHierarchy).stream().map(price -> filterPriceListByHierarchyType(price, priceHierarchy)).collect(Collectors.toList());
 		}
 	}
 

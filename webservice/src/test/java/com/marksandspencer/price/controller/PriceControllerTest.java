@@ -75,8 +75,6 @@ public class PriceControllerTest {
 
     private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/OUTLET?startDate=" + START_DATE + "&endDate=" + END_DATE;
 
-    private static final String RETAIL_PRICES_PATH_BAD_DATES = "/api/prices/v1/retailPrice/OUTLET?startDate=12-22-11&endDate=89-090-1";
-
     private final PriceService priceService = mock(PriceServiceImpl.class);
 
     @Before

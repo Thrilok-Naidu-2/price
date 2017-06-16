@@ -1,17 +1,15 @@
 package com.marksandspencer.price.domain;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.annotation.JsonValue;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+
+import static java.util.Arrays.stream;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -79,46 +77,27 @@ public class PriceHierarchy {
         OUTLET("OUTLET"),
         MAINCHAIN("MAINCHAIN");
 
-
-        private String value;
-
-        private static final Map<String, HierarchyType> CONSTANTS = new HashMap<String, HierarchyType>();
-
-        static {
-            for (HierarchyType c : values()) {
-                CONSTANTS.put(c.value, c);
-            }
-        }
+        private final String value;
 
         HierarchyType(final String value) {
-            this.value = value.toUpperCase();
+            this.value = value;
         }
 
-        /**
-         * Map the string values of PriceHierarchy to the enum.
-         *
-         * @param value
-         * 		string name of the state
-         * @return State enum matching the price hierarchy
-         */
-        @JsonCreator
-        public static HierarchyType fromValue(final String value) {
-            final HierarchyType constant = CONSTANTS.get(value.toUpperCase());
-            if (constant == null) {
-                throw new IllegalArgumentException(value);
-            } else {
-                return constant;
-            }
+        public String getValue() {
+            return value;
         }
 
         @Override
         public String toString() {
-            return this.value.toUpperCase();
+            return this.value;
         }
 
-        @JsonValue
-        public String value() {
-            return this.value.toUpperCase();
+        public static HierarchyType fromValue(final String value) {
+            return stream(HierarchyType.values()).filter(type -> type.getValue().equals(value)).findFirst().orElse(null);
+        }
+
+        public static boolean isValid(final String value) {
+            return fromValue(value) != null;
         }
     }
 }
