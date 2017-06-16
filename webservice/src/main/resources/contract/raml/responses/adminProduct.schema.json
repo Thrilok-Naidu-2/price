@@ -5,13 +5,7 @@
     "adminProduct" : {
       "type" : "object",
       "properties" : {
-        "labelType" : {
-          "enum" : [
-            "J",
-            "N",
-            ""
-          ]
-        }
+        "ref": "../common/label-type.schema.json"
       },
       "required": [
         "labelType"
