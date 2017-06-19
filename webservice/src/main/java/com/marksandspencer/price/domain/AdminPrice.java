@@ -55,7 +55,14 @@ public class AdminPrice {
 	}
 
 	public void setLabelType(final String labelType) {
-		this.labelType = labelType;
+		if (labelTypeIsValid(labelType)) {
+			this.labelType = labelType;
+		}
+	}
+
+	private boolean labelTypeIsValid(final String labelType) {
+		LabelType.fromValue(labelType);
+		return true;
 	}
 
 	@Override
@@ -90,7 +97,6 @@ public class AdminPrice {
 	}
 
 	public enum LabelType {
-
 		J("J"),
 		N("N"),
 		EMPTY("");
