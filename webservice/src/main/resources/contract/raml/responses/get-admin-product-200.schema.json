@@ -1,5 +1,13 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
-  "ref": "adminProduct.schema.json"
+  "properties": {
+    "adminProduct" : {
+      "type" : "object",
+      "ref": "../requests/label-type.schema.json"
+    }
+  },
+  "required": [
+    "adminProduct"
+  ]
 }
