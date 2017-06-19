@@ -18,6 +18,7 @@ securitySchemes:
 securedBy: [basic]
 schemas: 
   common-error-response-json: !include common/common-error-response.schema.json
+  common-error-response-xml: !include common/common-error-response.schema.xsd
 documentation:
   - title: Home
     content: This is the **price service Frontend RESTful web service API**.
@@ -128,7 +129,7 @@ traits: !include common/common-traits.yaml
       displayName: GET_AdminProduct_By_ProdId
       description: This will return the admin view of a product when called with a Product Id
       securedBy: basic
-      is: with-common-error-responses-json
+      is: [with-common-error-responses-json]
       responses:
         200:
           body:
@@ -155,10 +156,10 @@ traits: !include common/common-traits.yaml
     post:
       displayName: POST_AdminProduct_By_ProdId_LabelType
       securedBy: basic
-      is: with-common-error-responses-json
+      is: [with-common-error-responses-json]
       body:
         application/json:
-          schema: !include common/label-type.schema.json
+          schema: !include requests/label-type.schema.json
           example: !include requests/label-type.example.json
       responses:
         200:
