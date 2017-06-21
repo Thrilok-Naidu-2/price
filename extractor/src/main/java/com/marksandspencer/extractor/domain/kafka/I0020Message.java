@@ -1,9 +1,10 @@
-package com.marksandspencer.extractor.domain;
+package com.marksandspencer.extractor.domain.kafka;
 
 
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @XStreamAlias("MnSDocument")
@@ -139,7 +140,6 @@ public class I0020Message {
 			this.conditionValue = conditionValue;
 		}
 
-
 	}
 
 	public static class ConditionValue {
@@ -182,18 +182,17 @@ public class I0020Message {
 			this.assortmentList = assortmentList;
 		}
 
-
 	}
 
 	public static class Header {
 		@XStreamAlias("CreatedTimestamp")
-		public String createdAt;
+		public LocalDateTime createdAt;
 
-		public String getCreatedAt() {
+		public LocalDateTime getCreatedAt() {
 			return createdAt;
 		}
 
-		public void setCreatedAt(final String createdAt) {
+		public void setCreatedAt(final LocalDateTime createdAt) {
 			this.createdAt = createdAt;
 		}
 

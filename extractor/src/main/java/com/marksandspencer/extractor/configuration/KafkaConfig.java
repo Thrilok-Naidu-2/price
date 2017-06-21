@@ -19,6 +19,7 @@ import java.util.Map;
 @Configuration
 @EnableKafka
 public class KafkaConfig {
+
     @Value("${kafka.bootstrap-server}")
     private String bootstrapServers;
 

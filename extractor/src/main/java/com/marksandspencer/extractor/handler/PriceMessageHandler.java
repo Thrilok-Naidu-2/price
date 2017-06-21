@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.I0020Message;
-import com.marksandspencer.extractor.domain.Price;
+import com.marksandspencer.extractor.domain.kafka.I0020Message;
+import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.parser.I0020Parser;
 import com.marksandspencer.extractor.parser.PriceExtractor;
 import com.marksandspencer.extractor.parser.PricePersister;
@@ -25,6 +25,6 @@ public class PriceMessageHandler {
 	public void processMessage(final String xmlMessage) {
 		final I0020Message i0020Message = i0020Parser.parse(xmlMessage);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
-		pricePersister.persistPrice(priceList);
+		pricePersister.savePrice(priceList);
 	}
 }

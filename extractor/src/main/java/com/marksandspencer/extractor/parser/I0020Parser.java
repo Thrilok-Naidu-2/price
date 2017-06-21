@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.domain.I0020Message;
+import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.helper.date.LocalDateConverter;
 import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.thoughtworks.xstream.XStream;
