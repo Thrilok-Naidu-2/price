@@ -1,0 +1,125 @@
+package com.marksandspencer.price.domain;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.springframework.data.mongodb.core.mapping.Field;
+
+
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder({
+        "validFrom",
+        "validTo",
+        "amount",
+        "priceTypeIndicator",
+        "currency"
+        })
+/*
+ The @Field annotations are the field names in the Mongo database we want to interact with.
+ */
+// This is the annotation for MongoDB
+//@Document(collection = "PriceInfo")
+public class PriceInfo {
+
+    @JsonProperty
+    @Field(value = "validFrom")
+    private String validFrom;
+
+    @JsonProperty
+    @Field(value = "validTo")
+    private String validTo;
+
+    @JsonProperty
+    @Field(value = "amount")
+    private String amount;
+
+    @JsonProperty
+    @Field(value = "priceTypeIndicator")
+    private String priceTypeIndicator;
+
+    @JsonProperty
+    @Field(value = "currency")
+    private String currency;
+
+    public String getValidFrom() {
+        return validFrom;
+    }
+
+    public void setValidFrom(final String validFrom) {
+        this.validFrom = validFrom;
+    }
+
+    public String getValidTo() {
+        return validTo;
+    }
+
+    public void setValidTo(final String validTo) {
+        this.validTo = validTo;
+    }
+
+    public String getAmount() {
+        return amount;
+    }
+
+    public void setAmount(final String amount) {
+        this.amount = amount;
+    }
+
+    public String getPriceTypeIndicator() {
+        return priceTypeIndicator;
+    }
+
+    public void setPriceTypeIndicator(final String priceTypeIndicator) {
+        this.priceTypeIndicator = priceTypeIndicator;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(final String currency) {
+        this.currency = currency;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
+        final PriceInfo priceInfo = (PriceInfo) o;
+
+        return new EqualsBuilder()
+                .append(validFrom, priceInfo.validFrom)
+                .append(validTo, priceInfo.validTo)
+                .append(amount, priceInfo.amount)
+                .append(priceTypeIndicator, priceInfo.priceTypeIndicator)
+                .append(currency, priceInfo.currency)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(validFrom)
+                .append(validTo)
+                .append(amount)
+                .append(priceTypeIndicator)
+                .append(currency)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "PriceInfo{"
+                + "validFrom='" + validFrom + '\''
+                + ", validTo='" + validTo + '\''
+                + ", amount='" + amount + '\''
+                + ", priceTypeIndicator='" + priceTypeIndicator + '\''
+                + ", currency='" + currency + '\''
+                + '}';
+    }
+}

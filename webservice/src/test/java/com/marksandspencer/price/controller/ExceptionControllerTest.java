@@ -17,7 +17,6 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
-import static io.restassured.matcher.RestAssuredMatchers.matchesXsdInClasspath;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -34,52 +33,45 @@ public class ExceptionControllerTest {
     @LocalServerPort
     private int port;
 
+    private static final String WRONG = "wrong";
+
+    private  static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
+
+    private  static final String LISTINGS_PATH = "/prices/v1/listing";
+
+    private  static final String WRONG_PATH = "/wrong";
+
+    private  static final String API_PATH = "/api";
+
     private String path;
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
-
 
     /**
      * Pre-test method to prepare the database for the tests.
      */
     @Before
     public void setup() {
-        path = priceConfig.getEndpoint() + ":" + port + "/api";
+        path = priceConfig.getEndpoint() + ":" + port + API_PATH;
         final SecurityConfig.User user = securityConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
     @Test()
     public void throwsUnauthorisedJson() {
-		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/prices/v1/listing")
+		RestAssured.authentication = basic(WRONG, WRONG);
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + LISTINGS_PATH)
                 .then()
                 .statusCode(HttpStatus.UNAUTHORIZED.value())
-                .body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
-    }
-
-    @Test()
-    public void throwsUnauthorisedXml() {
-		RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/prices/v1/listing")
-                .then()
-                .statusCode(HttpStatus.UNAUTHORIZED.value())
-                .body(matchesXsdInClasspath("contract/raml/common-error-response.schema.xsd"));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
     @Test()
     public void testNoResourceFoundJson() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/wrong")
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + WRONG_PATH)
                 .then()
                 .statusCode(HttpStatus.NOT_FOUND.value())
-                .body(matchesJsonSchemaInClasspath("contract/raml/common-error-response.schema.json"));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
-    @Test()
-    public void testNoResourceFoundXml() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_XML_VALUE).get(path + "/wrong")
-                .then()
-                .statusCode(HttpStatus.NOT_FOUND.value())
-                .body(matchesXsdInClasspath("contract/raml/common-error-response.schema.xsd"));
-    }
 }

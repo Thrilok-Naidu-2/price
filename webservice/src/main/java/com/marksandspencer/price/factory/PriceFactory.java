@@ -1,8 +1,11 @@
 package com.marksandspencer.price.factory;
 
+import com.marksandspencer.price.domain.AdminPrice;
+import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceForm;
-import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceInfo;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
@@ -12,7 +15,9 @@ import java.util.UUID;
 
 public class PriceFactory {
 
-	static final String DEFAULT_PRICE_ID = "1234";
+	static final String DEFAULT_PRICE_ID = "123400";
+
+    private static final String DATE_FORMAT = "dd/M/yyyy";
 
 	/**
 	 * Create a mock list of prices.
@@ -23,14 +28,10 @@ public class PriceFactory {
 		final List<PriceListing> priceListings  = new ArrayList<>();
 
 		final PriceListing list_one = new PriceListing();
-		list_one.setPriceId("1234");
-		list_one.setPriceDescription("Cost price");
-		list_one.setPriceType("price type");
+		list_one.setProductId("1234");
 
 		final PriceListing list_two = new PriceListing();
-		list_one.setPriceId("5678");
-		list_one.setPriceDescription("Cost price 2");
-		list_one.setPriceType("price type 2");
+		list_two.setProductId("5678");
 
         priceListings.add(list_one);
         priceListings.add(list_two);
@@ -39,20 +40,6 @@ public class PriceFactory {
         pagePriceListings = new PageImpl<>(priceListings);
 
 		return pagePriceListings;
-	}
-
-	public static List<Price> getPricesList() {
-		final List list = new ArrayList();
-		list.add(PriceFactory.getPrice(DEFAULT_PRICE_ID));
-		list.add(PriceFactory.getPrice("5678"));
-		return list;
-	}
-
-	public static PageImpl<Price> getPagePricesList() {
-		final List list = new ArrayList();
-		list.add(PriceFactory.getPrice(DEFAULT_PRICE_ID));
-		list.add(PriceFactory.getPrice("5678"));
-		return new PageImpl<>(list);
 	}
 
 	/**
@@ -67,24 +54,61 @@ public class PriceFactory {
 	 * The fields of Price with mock data added in.
 	 * @return mocked price object
 	 */
-
 	public static Price getPrice(final String priceId) {
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount("10000");
+        priceInfo.setValidFrom("2017-05-08T23:00:00Z");
+        priceInfo.setValidTo("2017-05-08T23:00:00Z");
+        priceInfo.setCurrency("Euro");
+        priceInfo.setPriceTypeIndicator("priceTypeIndicator");
+
+        final ArrayList<PriceInfo> priceInfoList = new ArrayList();
+        priceInfoList.add(priceInfo);
+
+        final PriceHierarchy priceHierarchy = new PriceHierarchy();
+        priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
+        priceHierarchy.setPriceInfoList(priceInfoList);
+
+        final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        priceHierarchies.add(priceHierarchy);
+
 	    final Price price = new Price();
-        price.setPriceId(priceId);
-	    price.setPriceType("price type");
-	    price.setPriceDescription("price description");
+        price.setProductId(priceId);
+        price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
 
 	public static Price createPrice(final PriceForm priceForm) {
         final Price price = new Price();
-        if (StringUtils.isNotEmpty(priceForm.getPriceId())) {
-            price.setPriceId(priceForm.getPriceId());
+        if (StringUtils.isNotEmpty(priceForm.getProductId())) {
+            price.setProductId(priceForm.getProductId());
         } else {
-            price.setPriceId("ID : " + UUID.randomUUID());
+            price.setProductId("ID : " + UUID.randomUUID());
         }
-        price.setPriceType(priceForm.getPriceType());
-        price.setPriceDescription(priceForm.getPriceDescription());
+
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount("10090");
+        priceInfo.setValidFrom("2017-05-08T23:00:00Z");
+        priceInfo.setValidTo("2017-05-08T23:00:00Z");
+		priceInfo.setCurrency("Euro");
+		priceInfo.setPriceTypeIndicator("priceTypeIndicator");
+        final ArrayList<PriceInfo> priceInfoList = new ArrayList();
+        priceInfoList.add(priceInfo);
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+        price.setPriceHierarchies(priceHierarchies);
 		return price;
+	}
+
+	public static AdminPrice getAdminPrice() {
+		final AdminPrice adminPrice = new AdminPrice();
+		adminPrice.setProductId("87654321");
+		adminPrice.setLabelType("J");
+		return adminPrice;
 	}
 }

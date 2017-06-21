@@ -1,8 +1,12 @@
 package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.price.repository.AdminPriceRepository;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
+import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
+import com.marksandspencer.price.service.impl.AdminPriceServiceMockImpl;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import com.marksandspencer.price.service.impl.PriceServiceMockImpl;
 import com.mongodb.MongoClientOptions;
@@ -11,13 +15,11 @@ import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletCon
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
-import org.springframework.oxm.jaxb.Jaxb2Marshaller;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -52,25 +54,13 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		argumentResolvers.add(resolver);
 	}
 
-
 	@Bean
-	@Profile( {"prod"})
-	public MongoClientOptions mongoClientOptions() {
-		return MongoClientOptions.builder().sslEnabled(true).build();
-	}
-
-	/**
-	 * In order to correctly return the XML from requests, the Jaxb2Marshaller needs to read the classes that have XML notation, that are creating objects.
-	 *
-	 * @return customised Jaxb2Marshaller
-	 * @throws Exception
-	 * 		if the XML is faulty
-	 */
-	@Bean
-	public static Jaxb2Marshaller jaxb2Marshaller() throws Exception {
-		final Jaxb2Marshaller marshaller = new Jaxb2Marshaller();
-		marshaller.setPackagesToScan("com.marksandspencer.price.domain");
-		return marshaller;
+	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+		if (securityConfig.getAzureConn()) {
+			return MongoClientOptions.builder().sslEnabled(true).build();
+		} else {
+            return MongoClientOptions.builder().sslEnabled(false).build();
+		}
 	}
 
 	@Bean(name = "templateResolver")
@@ -111,6 +101,15 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 			return new PriceServiceImpl(repo);
 		} else {
 			return new PriceServiceMockImpl();
+		}
+	}
+
+	@Bean
+	public AdminPriceService adminPriceService(final MockConfig mockConfig, final AdminPriceRepository repo) {
+		if (!mockConfig.getData()) {
+			return new AdminPriceServiceImpl(repo);
+		} else {
+			return new AdminPriceServiceMockImpl();
 		}
 	}
 }

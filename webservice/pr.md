@@ -4,4 +4,9 @@
 * Concourse test 07
 * Fixed price service deployment
 
-* Update stuff & stuff
+========================================
+
+* Kick off deploy .. looking for success
+* Changing namespace config
+
+========================================

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -eux -o pipefail
 
-usage() { echo "Usage: $0 -i <path of file containing version number> -r <releaseName> -c <chart> -v <valuesFile> -e <env>" 1>&2; exit 1; }
+usage() { echo "Usage: $0 -i <path of file containing version number> -r <releaseName> -c <chart> -v <valuesFile> -e <env> -n <namespace>" 1>&2; exit 1; }
 
 declare version=""
 declare chart=""
@@ -14,7 +14,7 @@ echo "$SCRIPT_PATH"
 
 
 # Initialize parameters specified from command line
-while getopts ":i:r:c:v:e:" arg; do
+while getopts ":i:r:c:v:e:n:" arg; do
 	case "${arg}" in
 		i)
 			version=${OPTARG}
@@ -30,6 +30,9 @@ while getopts ":i:r:c:v:e:" arg; do
 			;;
 		e)
 			kubeenv=${OPTARG}
+			;;
+		n)
+			namespace=${OPTARG}
 			;;
 		esac
 done
@@ -65,6 +68,13 @@ if [[ -z "$kubeenv" ]]; then
 	[[ "${kubeenv:?}" ]]
 fi
 
+if [[ -z "$namespace" ]]; then
+	echo "namespace:centralservices "
+	read namespace
+	[[ "${namespace:?}" ]]
+fi
+
+
 echo "path of the script" $SCRIPT_PATH
 tkubenv=${kubeenv// }
 eVersion=`cat ${version}`
@@ -72,7 +82,7 @@ eVersion=`cat ${version}`
 echo "the kubeenv is" $tkubenv
 echo "the releaseName is " $releaseName
 echo "the version number is" $eVersion
-echo "the chart price is " $SCRIPT_PATH/$chart
+echo "the chart location is " $SCRIPT_PATH/$chart
 echo "The values file is" $SCRIPT_PATH/$valuesFile
 
 
@@ -82,8 +92,7 @@ export KUBECONFIG=$SCRIPT_PATH/../k8s/${tkubenv}-kubeconfig.yaml
 
 echo "Starting deployment..."
 (
-
-	helm upgrade ${releaseName} --install $SCRIPT_PATH/${chart// } --values=${SCRIPT_PATH}/${chart// }/${valuesFile// } --set dockerTag=${eVersion}  --debug
+	helm upgrade ${releaseName} --install $SCRIPT_PATH/${chart// } --values=${SCRIPT_PATH}/${chart// }/${valuesFile// } --set dockerTag=${eVersion}  --debug --tiller-namespace ${namespace// }
 
 )
 

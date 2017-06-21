@@ -1,8 +1,8 @@
 package com.marksandspencer.price.domain;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -10,67 +10,39 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
+import java.util.List;
 
-
-/**
- * This class holds the full details of the price objects.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "priceId",
-        "priceDescription",
-        "priceType"
+        "productId",
+        "priceHierarchies",
 		})
-@XmlType(propOrder = {
-        "priceId",
-        "priceDescription",
-        "priceType"
-		})
-@XmlRootElement(name = "price")
-/*
- The @Field annotations are the field names in the Mongo database we want to interact with.
- */
-// This is the annotation for MongoDB
 @Document(collection = "Price")
 public class Price {
 
 	@JsonProperty
 	@Id
     @Field(value = "_id")
-	private String priceId;
-
-	@JsonProperty
-    @Field(value = "priceType")
-	private String priceType;
+    private String productId;
 
     @JsonProperty
-    @Field(value = "priceDescription")
-    private String priceDescription;
+    @Field(value = "priceHierarchies")
+    private List<PriceHierarchy> priceHierarchies;
 
-    public String getPriceId() {
-        return priceId;
+    public String getProductId() {
+        return productId;
     }
 
-    public void setPriceId(final String priceId) {
-        this.priceId = priceId;
+    public void setProductId(final String productId) {
+        this.productId = productId;
     }
 
-    public String getPriceType() {
-        return priceType;
+    public List<PriceHierarchy> getPriceHierarchies() {
+        return priceHierarchies;
     }
 
-    public void setPriceType(final String priceType) {
-        this.priceType = priceType;
-    }
-
-    public String getPriceDescription() {
-        return priceDescription;
-    }
-
-    public void setPriceDescription(final String priceDescription) {
-        this.priceDescription = priceDescription;
+    public void setPriceHierarchies(final List<PriceHierarchy> priceHierarchies) {
+        this.priceHierarchies = priceHierarchies;
     }
 
     @Override
@@ -82,27 +54,24 @@ public class Price {
         final Price price = (Price) o;
 
         return new EqualsBuilder()
-                .append(priceId, price.priceId)
-                .append(priceType, price.priceType)
-                .append(priceDescription, price.priceDescription)
+                .append(productId, price.productId)
+                .append(priceHierarchies, price.priceHierarchies)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(priceId)
-                .append(priceType)
-                .append(priceDescription)
+                .append(productId)
+                .append(priceHierarchies)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
         return "Price{"
-                + "priceId='" + priceId + '\''
-                + ", priceType='" + priceType + '\''
-                + ", priceDescription='" + priceDescription + '\''
+                + "productId='" + productId + '\''
+                + ", priceHierarchies=" + priceHierarchies.toString()
                 + '}';
     }
 }

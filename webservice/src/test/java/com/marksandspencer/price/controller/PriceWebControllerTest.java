@@ -37,6 +37,10 @@ public class PriceWebControllerTest {
 
 	private MockMvc mockMvc;
 
+    private static final String LISTING = "listing";
+
+    private static final String  PRODUCT_ID = "8A9B001";
+
 	@Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
@@ -51,8 +55,8 @@ public class PriceWebControllerTest {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(forwardedUrl("price"))
-                .andExpect(model().attribute("listing", is(listing)))
-                .andExpect(model().attributeExists("listing"));
+                .andExpect(model().attribute(LISTING, is(listing)))
+                .andExpect(model().attributeExists(LISTING));
 
     }
 
@@ -61,27 +65,21 @@ public class PriceWebControllerTest {
         final PriceForm priceForm = getPriceForm();
         final Price price = PriceFactory.createPrice(priceForm);
         given(priceServiceMock.addPrice(any())).willReturn(price);
-        mockMvc.perform(post("/save/").param("priceId", priceForm.getPriceId())
-                .param("priceType", priceForm.getPriceType())
-                .param("priceDescription", priceForm.getPriceDescription()))
-                .andExpect(status().is3xxRedirection());
+        mockMvc.perform(post("/save/").param("productId", priceForm.getProductId()))
+		        .andExpect(status().is3xxRedirection());
         verify(priceServiceMock, atLeastOnce()).addPrice(any());
     }
 
     @Test
     public void shouldDeletePrice() throws Exception {
-        mockMvc.perform(post("/delete/{priceId}", "8A9B001"))
+        mockMvc.perform(post("/delete/{productId}", PRODUCT_ID))
                 .andExpect(status().is3xxRedirection());
-        verify(priceServiceMock, atLeastOnce()).deleteByPriceId("8A9B001");
+        verify(priceServiceMock, atLeastOnce()).deleteByProductId(PRODUCT_ID);
     }
 
     private PriceForm getPriceForm() {
         final PriceForm priceForm = new PriceForm();
-        priceForm.setPriceId("8A9B001");
-        priceForm.setPriceDescription("price desc");
-        priceForm.setPriceType("price type");
+        priceForm.setProductId(PRODUCT_ID);
         return priceForm;
     }
-
-
 }

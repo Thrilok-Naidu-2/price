@@ -79,24 +79,23 @@
         <div class="rTable">
             <div class="rTableRow">
                 <div class="rTableHead">
-                    <strong>Price Id</strong>
+                    <strong>Product Id</strong>
                 </div>
                 <div class="rTableHead" align="center">
-                    <span style="font-weight: bold;">Price Description</span>
+                    <span style="font-weight: bold;">Site No</span>
                 </div>
                 <div class="rTableHead" align="center">
-                    <span style="font-weight: bold;">Price Type</span>
+                    <span style="font-weight: bold;"></span>
                 </div>
                 <div class="rTableHead" align="center">
                     <span style="font-weight: bold;"></span>
                 </div>
             </div>
             <div class="rTableRow1"  th:each="price : ${listing}">
-                <div class="rTableCell" th:text="${price.priceId}"></div>
-                <div class="rTableCell" align="center" th:text="${price.priceDescription}"></div>
-                <div class="rTableCell" align="center" th:text="${price.priceType}"></div>
+                <div class="rTableCell" th:text="${price.productId}"></div>
+                <div class="rTableCell" align="center"></div>
                 <div align="center" class="rTableCell">
-                    <form th:action="@{/delete/{priceId}(priceId=${price.priceId})}" method="post">
+                    <form th:action="@{/delete/{productId}(productId=${price.productId})}" method="post">
                         <button class="btn btn-large btn-success">Delete</button>
                     </form>
                 </div>
@@ -111,9 +110,8 @@
         <div class="rTableRow1">
             <form th:action="@{/save}" th:object="${price}" method="post">
                 <div align="center" class="rTableCell1">
-                    Price Id: <input type="text" th:field="*{priceId}" th:maxlength="25"/>
-                    Price Description: <input pattern=".{3,50}" type="text" th:field="*{priceDescription}"/>
-                    Price Type: <input pattern=".{3,150}"  type="text" th:field="*{priceType}"/>
+                    Article No: <input type="text" th:field="*{productId}" th:maxlength="25"/>
+
                     <button class="btn btn-large btn-success">Add Price</button>
                 </div>
             </form>

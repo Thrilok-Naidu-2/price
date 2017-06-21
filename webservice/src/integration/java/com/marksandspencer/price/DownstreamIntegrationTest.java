@@ -8,6 +8,7 @@ import com.marksandspencer.price.repository.PriceRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -48,6 +49,12 @@ public class DownstreamIntegrationTest {
 	private int port;
 
 	private String path;
+
+	private static final String PATH_POST_LABEL_TYPE = "admin/labelType/";
+
+	private static final String BODY_POST_LABEL_TYPE_JSON = "{\"labelType\": \"J\"}";
+
+	private static final String CONTRACT_RAML_RESPONSES_SUCCESS_JSON = "contract/raml/common/common-success-response.schema.json";
 
 	private int initialData;
 
@@ -93,9 +100,22 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getsPriceById() {
-		given().config(relaxedValidationConfig).get(path + V1 + testService.getPriceId())
+		given().config(relaxedValidationConfig).get(path + V1 + testService.getProductId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/get-prices-priceId-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-prices-productId-200.schema.json"));
+	}
+
+	@Test
+	public void postsLabelTypeById() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(BODY_POST_LABEL_TYPE_JSON)
+		.when()
+				.post(path + V1 + PATH_POST_LABEL_TYPE + testService.getProductId())
+		.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_SUCCESS_JSON));
 	}
 }

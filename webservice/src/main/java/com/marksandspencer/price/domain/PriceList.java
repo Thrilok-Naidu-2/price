@@ -10,21 +10,15 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.domain.PageImpl;
 
-import javax.xml.bind.annotation.XmlRootElement;
-import javax.xml.bind.annotation.XmlType;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
-		"listing"
-		})
-@XmlType(propOrder = {
 		"listing"
 		})
 @JsonRootName(value = "prices")
 // the below two lines put a wrapper around the json
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
 @JsonTypeName("prices")
-@XmlRootElement(name = "prices")
 public class PriceList {
 
 	@JsonProperty("listing")

@@ -11,6 +11,6 @@
 /infra/k8s/test-kubeconfig.yaml
 /infra/concourse/gpg_private.key
 /extractor/build
-.gradle/
 .idea/
-
+webservice/build
+.gradle

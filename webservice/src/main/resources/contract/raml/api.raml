@@ -17,14 +17,14 @@ securitySchemes:
     type: Basic Authentication
 securedBy: [basic]
 schemas: 
-  common-error-response-json: !include common-error-response.schema.json
-  common-error-response-xml: !include common-error-response.schema.xsd
+  common-error-response-json: !include common/common-error-response.schema.json
+  common-error-response-xml: !include common/common-error-response.schema.xsd
 documentation:
   - title: Home
     content: This is the **price service Frontend RESTful web service API**.
 resourceTypes: 
-  general-types: !include header-resourcetypes-trait.yaml
-traits: !include common-traits.yaml
+  general-types: !include common/header-resourcetypes-trait.yaml
+traits: !include common/common-traits.yaml
 /listing:
   description: listing of prices
   type: general-types
@@ -45,34 +45,126 @@ traits: !include common-traits.yaml
         required: false
         example: 7
     securedBy: basic
-    is: [with-common-error-responses-json,with-common-error-responses-xml]
+    is: [with-common-error-responses-json]
     responses:
       200:
         body:
           application/json:
-            schema: !include get-prices-200.schema.json
-            example: !include get-prices-200.example.json
-/{priceId}:
-  description: Interact with a specific price
-  type: general-types
-  displayName: price details
-  uriParameters:
-    priceId:
-      displayName: priceId
-      description: unique ID of the price
-      example: "1234"
-      required: true
-  get:
-    displayName: GET_price_details_id
-    description: This will return an object of the price details and the hypermedia
-    securedBy: basic
-    is: [with-common-error-responses-json,with-common-error-responses-xml]
-    responses:
-      200:
+            schema: !include responses/get-prices-listing-200.schema.json
+            example: !include responses/get-prices-listing-200.example.json
+/retailPrice:
+  /{productId}:
+    uriParameters:
+      productId:
+        displayName: Product Id
+        required: true
+        example: "000000060000717004"
+    /{priceHierarchy}:
+      uriParameters:
+        priceHierarchy:
+          enum: ["MAINCHAIN", "OUTLET"]
+          displayName: priceHierarchy
+          required: true
+          description: The type of prices to fetch
+      get:
+        queryParameters:
+          startDate:
+            displayName: Start Date of prices to check
+            required: false
+            example: "12/05/1991"
+          endDate:
+            displayName: End Date of prices to check
+            required: false
+            example: "22/08/2016"
+        securedBy: basic
+        is: [with-common-error-responses-json,with-common-error-responses-xml]
+        responses:
+          200:
+            body:
+              application/json:
+                schema: !include responses/get-price-200.schema.json
+                example: !include responses/get-price-200.example.json
+  /{priceHierarchy}:
+      uriParameters:
+        priceHierarchy:
+          enum: ["MAINCHAIN", "OUTLET"]
+          displayName: priceHierarchy
+          required: true
+          description: The type of prices to fetch
+      post:
+        queryParameters:
+          startDate:
+            displayName: Start Date of prices to check
+            required: false
+            example: "12/05/1991"
+          endDate:
+            displayName: End Date of prices to check
+            required: false
+            example: "22/08/2016"
         body:
           application/json:
-            schema: !include get-prices-priceId-200.schema.json
-            example: !include get-prices-priceId-200.example.json
-          application/xml:
-            schema: !include get-prices-priceId-200.schema.xsd
-            example: !include get-prices-priceId-200.example.xml
+            schema: !include requests/request-productIds.schema.json
+            example: !include requests/request-productIds.example.json
+        securedBy: basic
+        is: [with-common-error-responses-json,with-common-error-responses-xml]
+        responses:
+          200:
+            body:
+              application/json:
+                schema: !include responses/get-price-200.schema.json
+                example: !include responses/get-price-200.example.json
+/admin:
+  /{productId}:
+    displayName: GetAdminProduct
+    description: Get admin view of product by productId
+    type: general-types
+    uriParameters:
+      productId:
+        displayName: ProductId
+        description: Unique product Id code
+        required: true
+        type: string
+        example: "000000020093870003"
+    get:
+      displayName: GET_AdminProduct_By_ProdId
+      description: This will return the admin view of a product when called with a Product Id
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        200:
+          body:
+            application/json:
+              schema: !include responses/get-admin-product-200.schema.json
+              example: !include responses/get-admin-product-200.example.json
+        404:
+          body:
+            application/json:
+              schema: common-error-response-json
+              example: |
+                { "message" : "No price with product Id found" }
+  /labelType/{productId}:
+    displayName: PostLabelType
+    description: Update label type of product by productId
+    type: general-types
+    uriParameters:
+      productId:
+        displayName: ProductId
+        description: Unique product Id code
+        required: true
+        type: string
+        example: "000000020093870003"
+    post:
+      displayName: POST_AdminProduct_By_ProdId_LabelType
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      body:
+        application/json:
+          schema: !include requests/label-type.schema.json
+          example: !include requests/label-type.example.json
+      responses:
+        200:
+          body:
+            application/json:
+              schema: !include common/common-success-response.schema.json
+              example: |
+                { "message" : "The label type of product with ID 000000000000011211 has successfully been updated to J" }
