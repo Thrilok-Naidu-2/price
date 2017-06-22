@@ -11,10 +11,45 @@ plugins {
 apply plugin: "application"
 apply plugin: "com.bmuschko.docker-java-application"
 
+import java.nio.file.Files
 
 group = "services"
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+
+springBoot {
+    mainClass = "com.marksandspencer.price.ExtractorApplication"
+}
+
+jar {
+    baseName = 'price-service-extractor'
+    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'Price-Service-Extractor',
+                'Implementation-Version': version
+    }
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+//    systemProperty "spring.profiles.active", "prod"
+}
+
+test{
+    systemProperties = System.properties
+
+}
+
+acceptanceTest{
+    systemProperties = System.properties
+
+}
+
+integrationTest {
+    systemProperties = System.properties
+
+}
 
 dependencies {
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
@@ -35,6 +70,64 @@ integrationTest {
     runWithMongoDb = true
 }
 
-mongo {
-    logging 'console'
+def lookupDockerHost() {
+    System.getenv("DOCKER_HOST") ?: "unix:///var/run/docker.sock"
 }
+
+def lookupDockerRegistryUser() {
+    System.getenv("DOCKER_REGISTRY_USERNAME") ?: "DOCKER_REGISTRY_USERNAME not set"
+}
+
+def lookupDockerRegistryPassword() {
+    System.getenv("DOCKER_REGISTRY_PASSWORD") ?: "DOCKER_REGISTRY_PASSWORD not set"
+}
+
+def lookupSslKeysDirectory() {
+    if (!(System.getenv("DOCKER_SUPPORT_KEY") ||
+            System.getenv("DOCKER_SUPPORT_CERT") ||
+            System.getenv("DOCKER_SUPPORT_CA"))) {
+        return null
+    }
+
+    def tempDir = Files.createTempDirectory("ssl-keys").toFile()
+    new File(tempDir, "ca.pem").with {
+        write(lookupEnvVar("DOCKER_SUPPORT_CA"))
+    }
+    new File(tempDir, "key.pem").with {
+        write(lookupEnvVar("DOCKER_SUPPORT_KEY"))
+    }
+    new File(tempDir, "cert.pem").with {
+        write(lookupEnvVar("DOCKER_SUPPORT_CERT"))
+    }
+    return tempDir
+}
+
+private String lookupEnvVar(String envVarKey) {
+    def envVar = System.getenv(envVarKey)
+    if (!envVar) {
+        throw new RuntimeException("$envVarKey env var was not set.")
+    }
+    return envVar
+}
+
+
+docker {
+    url = lookupDockerHost()
+    certPath = lookupSslKeysDirectory()
+    registryCredentials {
+        url = "https://registry.pulp.devops.mnscorp.net/v2"
+        username = lookupDockerRegistryUser()
+        password = lookupDockerRegistryPassword()
+    }
+
+    javaApplication {
+        baseImage = "openjdk:8u121-jdk"
+        maintainer = "Mainframe Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
+        ports = [8080]
+        tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
+    }
+}
+
+check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest, checkstyleIntegrationTest
+acceptanceTest.dependsOn checkstyleAcceptanceTest
+integrationTest.dependsOn checkstyleIntegrationTest
