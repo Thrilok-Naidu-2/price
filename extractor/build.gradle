@@ -16,6 +16,8 @@ import java.nio.file.Files
 group = "services"
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+def registry = "registry.pulp.devops.mnscorp.net"
+
 
 springBoot {
     mainClass = "com.marksandspencer.price.ExtractorApplication"
