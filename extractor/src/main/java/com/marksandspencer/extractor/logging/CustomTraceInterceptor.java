@@ -1,4 +1,4 @@
-package com.marksandspencer.logging;
+package com.marksandspencer.extractor.logging;
 
 import org.apache.commons.logging.Log;
 import org.springframework.aop.Advisor;
