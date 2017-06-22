@@ -9,7 +9,6 @@ import org.junit.Before;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 import org.mockito.MockitoAnnotations;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -65,73 +64,73 @@ public class PriceExtractorTest {
 
 	@Test
 	public void shouldReturnFullPriceForMainChainSite() {
-		I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain();
-		List<Price> priceList = priceExtractor.parse(i0020Message);
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain();
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForMainChainSite(priceList);
 	}
 
 
 	@Test
 	public void shouldReturnPriceListWithFullPriceAndMarkDownPrice() {
-		I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown();
-		List<Price> priceList = priceExtractor.parse(i0020Message);
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown();
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertPriceListResponseForPromotionalPrice(priceList);
 	}
 
 	@Test
 	public void shouldReturnFullPriceForOutletSite() {
-		I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet();
-		List<Price> priceList = priceExtractor.parse(i0020Message);
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet();
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForOutletSite(priceList);
 	}
 
-	private void assertResponseForMainChainSite(List<Price> priceList) {
+	private void assertResponseForMainChainSite(final List<Price> priceList) {
 		for (Price price: priceList) {
 			assertThat(price.getProductId(), is(articleNo));
-			List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
-			assertThat(priceHierarchies.get(0).getHierarchyType(),is(mainchain));
-			List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			assertPriceInfoResponse(priceInfos.get(0),fullPriceInfo);
+			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
+			assertThat(priceHierarchies.get(0).getHierarchyType(), is(mainchain));
+			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
+			assertPriceInfoResponse(priceInfos.get(0), fullPriceInfo);
 		}
 	}
 
-	private void assertPriceListResponseForPromotionalPrice(List<Price> priceList) {
+	private void assertPriceListResponseForPromotionalPrice(final List<Price> priceList) {
 		for (Price price: priceList) {
 			assertThat(price.getProductId(), is(articleNo));
-			List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
-			assertThat(priceHierarchies.get(0).getHierarchyType(),is(mainchain));
-			List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
+			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
+			assertThat(priceHierarchies.get(0).getHierarchyType(), is(mainchain));
+			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
 			for (PriceInfo priceInfo: priceInfos) {
 				if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(fullPrice)) {
-					assertPriceInfoResponse(priceInfo,fullPriceInfo);
+					assertPriceInfoResponse(priceInfo, fullPriceInfo);
 				}
 				else if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(markdownPrice)) {
-					assertPriceInfoResponse(priceInfo,markdownPriceInfo);
+					assertPriceInfoResponse(priceInfo, markdownPriceInfo);
 				}
 			}
 		}
 	}
 
-	private void assertResponseForOutletSite(List<Price> priceList) {
+	private void assertResponseForOutletSite(final List<Price> priceList) {
 		for (Price price: priceList) {
 			assertThat(price.getProductId(), is(articleNo));
-			List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
-			assertThat(priceHierarchies.get(0).getHierarchyType(),is(outlet));
-			List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			assertPriceInfoResponse(priceInfos.get(0),fullPriceInfo);
+			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
+			assertThat(priceHierarchies.get(0).getHierarchyType(), is(outlet));
+			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
+			assertPriceInfoResponse(priceInfos.get(0), fullPriceInfo);
 		}
 	}
 
-	private void assertPriceInfoResponse(PriceInfo actualPriceInfo,PriceInfo expectedPriceInfo) {
-		assertThat(actualPriceInfo.getPriceTypeIndicator(),is(expectedPriceInfo.getPriceTypeIndicator()));
-		assertThat(actualPriceInfo.getAmount(),is(expectedPriceInfo.getAmount()));
-		assertThat(actualPriceInfo.getValidFrom(),is(expectedPriceInfo.getValidFrom()));
-		assertThat(actualPriceInfo.getValidTo(),is(expectedPriceInfo.getValidTo()));
-		assertThat(actualPriceInfo.getCurrency(),is(expectedPriceInfo.getCurrency()));
+	private void assertPriceInfoResponse(final PriceInfo actualPriceInfo, final PriceInfo expectedPriceInfo) {
+		assertThat(actualPriceInfo.getPriceTypeIndicator(), is(expectedPriceInfo.getPriceTypeIndicator()));
+		assertThat(actualPriceInfo.getAmount(), is(expectedPriceInfo.getAmount()));
+		assertThat(actualPriceInfo.getValidFrom(), is(expectedPriceInfo.getValidFrom()));
+		assertThat(actualPriceInfo.getValidTo(), is(expectedPriceInfo.getValidTo()));
+		assertThat(actualPriceInfo.getCurrency(), is(expectedPriceInfo.getCurrency()));
 	}
 
 	private PriceInfo createFullPriceInfoForAssertion() {
-		PriceInfo priceInfo = new PriceInfo();
+		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setPriceTypeIndicator(fullPrice);
 		priceInfo.setAmount(new BigDecimal(fullpriceAmount));
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
@@ -141,7 +140,7 @@ public class PriceExtractorTest {
 	}
 
 	private PriceInfo createMarkDownPriceInfoForAssertion() {
-		PriceInfo priceInfo = new PriceInfo();
+		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setPriceTypeIndicator(markdownPrice);
 		priceInfo.setAmount(new BigDecimal(markdownAmount));
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));

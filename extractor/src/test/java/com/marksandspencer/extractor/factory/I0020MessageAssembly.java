@@ -35,71 +35,71 @@ public class I0020MessageAssembly {
 	I0020MessageCreation i0020MessageCreation = new I0020MessageCreation();
 
 	public I0020Message assembleDataForMainChain() {
-		List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice());
-		List<I0020Message.Uom> uomList = i0020MessageCreation.createUOM("EA",conditionList);
-		List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo,mainchain_siteNo,baseUom,uomList);
+		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice());
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUOM("EA", conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
 
-		I0020Message i0020Message = new I0020Message();
-		I0020Message.Payload payload = new I0020Message.Payload();
+		final I0020Message i0020Message = new I0020Message();
+		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 		i0020Message.setPayload(payload);
 		return i0020Message;
 	}
 
 	public I0020Message assembleDataForPriceMarkDown() {
-		List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
-		List<I0020Message.Uom> uomList = i0020MessageCreation.createUOM("EA",conditionList);
-		List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo,mainchain_siteNo,baseUom,uomList);
+		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUOM("EA", conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
 
-		I0020Message i0020Message = new I0020Message();
-		I0020Message.Payload payload = new I0020Message.Payload();
+		final I0020Message i0020Message = new I0020Message();
+		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 		i0020Message.setPayload(payload);
 		return i0020Message;
 	}
 
 	public I0020Message assembleDataForOutlet() {
-		List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
-		List<I0020Message.Uom> uomList = i0020MessageCreation.createUOM("EA",conditionList);
-		List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo,outlet_siteNo,baseUom,uomList);
+		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUOM("EA", conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList);
 
-		I0020Message i0020Message = new I0020Message();
-		I0020Message.Payload payload = new I0020Message.Payload();
+		final I0020Message i0020Message = new I0020Message();
+		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 		i0020Message.setPayload(payload);
 		return i0020Message;
 	}
 
-	private List<Map<String,String>> createConditionDataForSinglePriceListwithFullPrice() {
-		Map<String,String> conditionData = new HashMap();
-		conditionData.put("conditionType",fullPriceConditionType);
-		conditionData.put("fromDate",fromDate);
-		conditionData.put("toDate",todate);
-		conditionData.put("amount",fullpriceAmount);
-		conditionData.put("currencyKey",currencyKey);
+	private List<Map<String, String>> createConditionDataForSinglePriceListwithFullPrice() {
+		final Map<String, String> conditionData = new HashMap();
+		conditionData.put("conditionType", fullPriceConditionType);
+		conditionData.put("fromDate", fromDate);
+		conditionData.put("toDate", todate);
+		conditionData.put("amount", fullpriceAmount);
+		conditionData.put("currencyKey", currencyKey);
 
-		List<Map<String,String>> conditionDataList = new ArrayList<>();
+		final List<Map<String, String>> conditionDataList = new ArrayList<>();
 		conditionDataList.add(conditionData);
 
 		return conditionDataList;
 	}
 
-	private List<Map<String,String>>  createConditionDataWithFullPriceAndMarkDownPrice() {
-		Map<String,String> fullPriceConditionData = new HashMap();
-		fullPriceConditionData.put("conditionType",fullPriceConditionType);
-		fullPriceConditionData.put("fromDate",fromDate);
-		fullPriceConditionData.put("toDate",todate);
-		fullPriceConditionData.put("amount",fullpriceAmount);
-		fullPriceConditionData.put("currencyKey",currencyKey);
+	private List<Map<String, String>>  createConditionDataWithFullPriceAndMarkDownPrice() {
+		final Map<String, String> fullPriceConditionData = new HashMap();
+		fullPriceConditionData.put("conditionType", fullPriceConditionType);
+		fullPriceConditionData.put("fromDate", fromDate);
+		fullPriceConditionData.put("toDate", todate);
+		fullPriceConditionData.put("amount", fullpriceAmount);
+		fullPriceConditionData.put("currencyKey", currencyKey);
 
-		Map<String,String> markdownPriceConditionData = new HashMap();
-		markdownPriceConditionData.put("conditionType",markdownPriceConditionType);
-		markdownPriceConditionData.put("fromDate",fromDate);
-		markdownPriceConditionData.put("toDate",todate);
-		markdownPriceConditionData.put("amount",markdownAmount);
-		markdownPriceConditionData.put("currencyKey",currencyKey);
+		final Map<String, String> markdownPriceConditionData = new HashMap();
+		markdownPriceConditionData.put("conditionType", markdownPriceConditionType);
+		markdownPriceConditionData.put("fromDate", fromDate);
+		markdownPriceConditionData.put("toDate", todate);
+		markdownPriceConditionData.put("amount", markdownAmount);
+		markdownPriceConditionData.put("currencyKey", currencyKey);
 
-		List<Map<String,String>> conditionDataList = new ArrayList<>();
+		final List<Map<String, String>> conditionDataList = new ArrayList<>();
 		conditionDataList.add(fullPriceConditionData);
 		conditionDataList.add(markdownPriceConditionData);
 
