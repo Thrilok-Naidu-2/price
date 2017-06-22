@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.handler.PriceMessageHandler;
-import com.marksandspencer.extractor.parser.I0020Parser;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
