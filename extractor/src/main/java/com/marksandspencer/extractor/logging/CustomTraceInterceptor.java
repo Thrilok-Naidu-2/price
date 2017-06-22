@@ -40,7 +40,9 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
 	@Bean
 	public Advisor traceAdvisor() {
 		final AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
-		pointcut.setExpression("execution(* com.marksandspencer.extractor.parser..*.*(..)) || execution(* com.marksandspencer.extractor.kafka..*.*(..)) || execution(* com.marksandspencer.extractor.domain..*.*(..)) || execution(* com.marksandspencer.extractor.repository..*.*(..)) || execution(* com.marksandspencer.extractor.service..*.*(..))");
+		pointcut.setExpression("execution(* com.marksandspencer.extractor.parser..*.*(..)) ||"
+				+ " execution(* com.marksandspencer.extractor.kafka..*.*(..)) || execution(* com.marksandspencer.extractor.domain..*.*(..)) ||"
+				+ " execution(* com.marksandspencer.extractor.repository..*.*(..)) || execution(* com.marksandspencer.extractor.service..*.*(..))");
 		return new DefaultPointcutAdvisor(pointcut, customizableTraceInterceptor());
 	}
 
