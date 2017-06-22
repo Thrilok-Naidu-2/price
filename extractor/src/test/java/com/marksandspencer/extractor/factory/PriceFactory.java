@@ -64,7 +64,7 @@ public class PriceFactory {
 		return newPrice;
 	}
 
-	public static Price getExistingPriceWithSameHierarchyType() {
+		public static Price getExistingPriceWithSameHierarchyType() {
 		PriceInfo newPriceInfo = new PriceInfo();
 		newPriceInfo.setValidFrom(LocalDate.now().minus(10, ChronoUnit.DAYS));
 		newPriceInfo.setValidTo(LocalDate.now().plus(20,ChronoUnit.DAYS));

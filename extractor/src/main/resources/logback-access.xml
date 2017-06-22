@@ -21,7 +21,7 @@
                 <fieldsContentLength>[ignore]</fieldsContentLength>
                 <fieldsElapsedTime>duration</fieldsElapsedTime>
             </fieldNames>
-            <customFields>{"app": "price-service"}</customFields>
+            <customFields>{"app": "price-service-extractor-app"}</customFields>
         </encoder>
     </appender>
 

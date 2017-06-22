@@ -24,9 +24,6 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     @Value("${spring.data.mongodb.database}")
     private String databaseName;
 
-
-
-
     @Bean
     @Profile( {"prod"})
     public MongoClientOptions mongoClientOptions() {
@@ -34,12 +31,12 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     }
 
 
-    @Bean
+  /*  @Bean
     public MongoOperations mongoTemplate(){
         MongoOperations mongoOperations =
                 new MongoTemplate(new MongoClient("127.0.0.1"),"regDB");
         return mongoOperations;
-    }
+    }*/
 
     @Bean
     public DBCollection mongoCollection() {
@@ -47,4 +44,6 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
                 new MongoTemplate(new MongoClient(databaseUrl), databaseName);
         return mongoOperations.getCollection(Constant.collectionName);
     }
+
+
 }
