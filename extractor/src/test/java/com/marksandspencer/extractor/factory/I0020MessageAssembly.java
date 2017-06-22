@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -39,9 +40,14 @@ public class I0020MessageAssembly {
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom("EA", conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
 
-		final I0020Message i0020Message = new I0020Message();
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
+
+		final I0020Message.Header header = new I0020Message.Header();
+		header.setCreatedAt(LocalDateTime.now());
+
+		final I0020Message i0020Message = new I0020Message();
+		i0020Message.setHeader(header);
 		i0020Message.setPayload(payload);
 		return i0020Message;
 	}
@@ -51,9 +57,13 @@ public class I0020MessageAssembly {
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom("EA", conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
 
-		final I0020Message i0020Message = new I0020Message();
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
+		final I0020Message.Header header = new I0020Message.Header();
+		header.setCreatedAt(LocalDateTime.now());
+
+		final I0020Message i0020Message = new I0020Message();
+		i0020Message.setHeader(header);
 		i0020Message.setPayload(payload);
 		return i0020Message;
 	}
@@ -63,9 +73,13 @@ public class I0020MessageAssembly {
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom("EA", conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList);
 
-		final I0020Message i0020Message = new I0020Message();
+		final I0020Message.Header header = new I0020Message.Header();
+		header.setCreatedAt(LocalDateTime.now());
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
+
+		final I0020Message i0020Message = new I0020Message();
+		i0020Message.setHeader(header);
 		i0020Message.setPayload(payload);
 		return i0020Message;
 	}
