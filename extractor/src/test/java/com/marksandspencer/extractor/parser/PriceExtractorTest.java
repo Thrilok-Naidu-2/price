@@ -103,8 +103,7 @@ public class PriceExtractorTest {
 			for (PriceInfo priceInfo: priceInfos) {
 				if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(fullPrice)) {
 					assertPriceInfoResponse(priceInfo, fullPriceInfo);
-				}
-				else if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(markdownPrice)) {
+				} else if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(markdownPrice)) {
 					assertPriceInfoResponse(priceInfo, markdownPriceInfo);
 				}
 			}

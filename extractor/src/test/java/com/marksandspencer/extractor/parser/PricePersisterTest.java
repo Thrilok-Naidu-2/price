@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
 
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -11,7 +10,6 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
-import org.springframework.data.mongodb.core.MongoOperations;
 
 import java.util.List;
 
