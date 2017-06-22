@@ -96,7 +96,7 @@ public class PriceAcceptanceTest {
 	public void addKafkaMessageSuccess() throws Exception {
 		putMessageOnKafka(topic, locationMessage);
 		listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-		Thread.sleep(400);
+		//Thread.sleep(400);
 		assertResponseForFullPrice();
 	}
 
@@ -115,7 +115,7 @@ public class PriceAcceptanceTest {
 	}
 
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
-		Thread.sleep(2000);
+	//	Thread.sleep(2000);
 		template.send(topic, message);
 	}
 
