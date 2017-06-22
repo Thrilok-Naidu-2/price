@@ -29,7 +29,7 @@ public class I0020MessageCreation {
 		return conditionValue;
 	}
 
-	public List<I0020Message.Uom>  createUOM(final String uom, final List<I0020Message.Condition> conditionList) {
+	public List<I0020Message.Uom>  createUom(final String uom, final List<I0020Message.Condition> conditionList) {
 		final List<I0020Message.Uom> uomList = new ArrayList<>();
 		final I0020Message.Uom uoms = new I0020Message.Uom();
 		uoms.setUom(uom);

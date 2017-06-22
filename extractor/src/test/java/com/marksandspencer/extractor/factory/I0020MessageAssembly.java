@@ -36,7 +36,7 @@ public class I0020MessageAssembly {
 
 	public I0020Message assembleDataForMainChain() {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice());
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUOM("EA", conditionList);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom("EA", conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
 
 		final I0020Message i0020Message = new I0020Message();
@@ -48,7 +48,7 @@ public class I0020MessageAssembly {
 
 	public I0020Message assembleDataForPriceMarkDown() {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUOM("EA", conditionList);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom("EA", conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
 
 		final I0020Message i0020Message = new I0020Message();
@@ -60,7 +60,7 @@ public class I0020MessageAssembly {
 
 	public I0020Message assembleDataForOutlet() {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUOM("EA", conditionList);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom("EA", conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList);
 
 		final I0020Message i0020Message = new I0020Message();
@@ -102,7 +102,6 @@ public class I0020MessageAssembly {
 		final List<Map<String, String>> conditionDataList = new ArrayList<>();
 		conditionDataList.add(fullPriceConditionData);
 		conditionDataList.add(markdownPriceConditionData);
-
 		return conditionDataList;
 	}
 
