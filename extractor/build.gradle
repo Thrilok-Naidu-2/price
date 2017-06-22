@@ -65,6 +65,8 @@ dependencies {
     compile "org.apache.commons:commons-lang3:3.6"
 
     testCompile "org.javers:javers-core:3.1.0"
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:1.50.0"
+
 }
 
 integrationTest {

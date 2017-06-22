@@ -6,7 +6,7 @@ public class Constant {
 
 	public static final String outlet = "OUTLET";
 
-	public static final String collectionName = "price";
+	public static final String collectionName = "Price";
 
 	public static final String mainchainSiteNo = "Z200";
 
