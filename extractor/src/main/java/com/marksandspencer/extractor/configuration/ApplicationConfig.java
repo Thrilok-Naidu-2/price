@@ -44,7 +44,7 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     public DBCollection getMongoCollection() {
         final MongoClient mongoClient = new MongoClient(databaseUrl);
         final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, database);
-        final DBCollection dbCollection =  mongoTemplate.getCollection("price");
+        final DBCollection dbCollection =  mongoTemplate.getCollection("Price");
         return dbCollection;
     }
 

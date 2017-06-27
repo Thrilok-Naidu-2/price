@@ -124,7 +124,7 @@ public class PriceAcceptanceTest {
 			putMessageOnKafka(topic, messageFromFile);
 			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 			listener.resetLatch();
-			Thread.sleep(2000);
+			Thread.sleep(5000);
 		}
 	}
 
@@ -137,10 +137,6 @@ public class PriceAcceptanceTest {
 	private void assertResponseForFullPriceWithMainChainSite() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainSite();
 		final Price actualPrice = findByArticleNo(articleNo);
-		System.out.println("Expected Price" + expectedPrice.toString());
-		System.out.println("---------------------------------");
-		System.out.println("Actual Price" + actualPrice.toString());
-		System.out.println("---------------------------------");
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
