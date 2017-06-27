@@ -1,0 +1,217 @@
+package com.marksandspencer.extractor.factory;
+
+
+import com.marksandspencer.extractor.configuration.Constant;
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PriceFactory {
+
+	private static final LocalDate validFrom = LocalDate.parse("2017-05-12");
+
+	private static final LocalDate validTo = LocalDate.parse("9999-12-31");
+
+	private static final String amount = "30.00";
+
+	private static final String currency = "GBP";
+
+	private static final String fullPriceTypeIndicator = "F";
+
+	private static final String productId = "000000060121084006";
+
+	private static final LocalDate firstValidFrom = LocalDate.parse("2017-02-24");
+
+	private static final LocalDate firstValidTo = LocalDate.parse("2017-07-29");
+
+	private static final String firstAmount = "13.00";
+
+	private static final String secondAmount = "23.00";
+
+	private static final LocalDate secondValidFrom = LocalDate.parse("2017-07-30");
+
+	private static final LocalDate secondValidTo = LocalDate.parse("2017-08-29");
+
+	private static final LocalDate thirdValidFrom = LocalDate.parse("2017-08-30");
+
+	private static final LocalDate thirdValidTo = LocalDate.parse("2017-09-29");
+
+	private static final LocalDate fourthValidFrom = LocalDate.parse("2017-09-30");
+
+	private static final LocalDate fourthValidTo = LocalDate.parse("9999-12-31");
+
+	private static final LocalDateTime createdTimestamp = LocalDateTime.parse("2017-05-12T08:39:13");
+
+	public static Price getPriceWithMainChainSite() {
+		final PriceInfo newPriceInfo = new PriceInfo();
+		newPriceInfo.setValidFrom(validFrom);
+		newPriceInfo.setValidTo(validTo);
+		newPriceInfo.setAmount(new BigDecimal(amount));
+		newPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		newPriceInfo.setCurrency(currency);
+
+		final List<PriceInfo> priceInfoList = new ArrayList<>();
+		priceInfoList.add(newPriceInfo);
+
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
+		priceHierarchyList.add(priceHierarchy);
+
+		final Price newPrice  = new Price();
+		newPrice.setProductId(productId);
+		newPrice.setCreatedTimeStamp(LocalDateTime.parse("2017-05-12T06:01:13"));
+		newPrice.setPriceHierarchies(priceHierarchyList);
+
+		return newPrice;
+	}
+
+	public static Price getPriceWithMainChainAndOutletSite() {
+		final PriceInfo newPriceInfo = new PriceInfo();
+		newPriceInfo.setValidFrom(validFrom);
+		newPriceInfo.setValidTo(validTo);
+		newPriceInfo.setAmount(new BigDecimal(amount));
+		newPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		newPriceInfo.setCurrency(currency);
+
+		final List<PriceInfo> priceInfoList = new ArrayList<>();
+		priceInfoList.add(newPriceInfo);
+
+		final PriceHierarchy mainchainHierarchy = new PriceHierarchy();
+		mainchainHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		mainchainHierarchy.setPriceInfoList(priceInfoList);
+
+		final PriceHierarchy outletHierarchy = new PriceHierarchy();
+		outletHierarchy.setHierarchyType(Constant.OUTLET);
+		outletHierarchy.setPriceInfoList(priceInfoList);
+
+		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
+		priceHierarchyList.add(mainchainHierarchy);
+		priceHierarchyList.add(outletHierarchy);
+
+
+		final Price newPrice  = new Price();
+		newPrice.setProductId(productId);
+		newPrice.setCreatedTimeStamp(LocalDateTime.parse("2017-05-12T07:01:13"));
+		newPrice.setPriceHierarchies(priceHierarchyList);
+
+		return newPrice;
+	}
+
+	public static Price getExistingPrice() {
+		final PriceInfo newPriceInfo = new PriceInfo();
+		newPriceInfo.setValidFrom(LocalDate.now().minus(10, ChronoUnit.DAYS));
+		newPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
+		newPriceInfo.setAmount(new BigDecimal("33.00"));
+		newPriceInfo.setPriceTypeIndicator("F");
+		newPriceInfo.setCurrency("GBP");
+
+		final List<PriceInfo> priceInfoList = new ArrayList<>();
+		priceInfoList.add(newPriceInfo);
+
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(Constant.OUTLET);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
+		priceHierarchyList.add(priceHierarchy);
+
+		final Price newPrice  = new Price();
+		newPrice.setProductId("1001");
+		newPrice.setPriceHierarchies(priceHierarchyList);
+
+		return newPrice;
+	}
+
+	public static Price getExistingPriceWithSameHierarchyType() {
+		final PriceInfo newPriceInfo = new PriceInfo();
+		newPriceInfo.setValidFrom(LocalDate.now().minus(10, ChronoUnit.DAYS));
+		newPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
+		newPriceInfo.setAmount(new BigDecimal("33.00"));
+		newPriceInfo.setPriceTypeIndicator("F");
+		newPriceInfo.setCurrency("GBP");
+
+		final List<PriceInfo> priceInfoList = new ArrayList<>();
+		priceInfoList.add(newPriceInfo);
+
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
+		priceHierarchyList.add(priceHierarchy);
+
+		final Price newPrice  = new Price();
+		newPrice.setProductId("1001");
+		newPrice.setPriceHierarchies(priceHierarchyList);
+
+		return newPrice;
+	}
+
+	//Factory to Test Date Split
+	public static Price getPriceWithMainChainHierarchyTypeAndPastAndFutureDates() {
+		final PriceInfo firstPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(firstValidFrom);
+		firstPriceInfo.setValidTo(firstValidTo);
+		firstPriceInfo.setAmount(new BigDecimal(firstAmount));
+		firstPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		firstPriceInfo.setCurrency(currency);
+
+		final PriceInfo secondPriceInfo = new PriceInfo();
+		secondPriceInfo.setValidFrom(secondValidFrom);
+		secondPriceInfo.setValidTo(secondValidTo);
+		secondPriceInfo.setAmount(new BigDecimal(secondAmount));
+		secondPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		secondPriceInfo.setCurrency(currency);
+
+		final PriceInfo thirdPriceInfo = new PriceInfo();
+		thirdPriceInfo.setValidFrom(thirdValidFrom);
+		thirdPriceInfo.setValidTo(thirdValidTo);
+		thirdPriceInfo.setAmount(new BigDecimal(firstAmount));
+		thirdPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		thirdPriceInfo.setCurrency(currency);
+
+		final PriceInfo fourthPriceInfo = new PriceInfo();
+		fourthPriceInfo.setValidFrom(fourthValidFrom);
+		fourthPriceInfo.setValidTo(fourthValidTo);
+		fourthPriceInfo.setAmount(new BigDecimal(secondAmount));
+		fourthPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		fourthPriceInfo.setCurrency(currency);
+
+		final List<PriceInfo> priceInfoList = new ArrayList<>();
+		priceInfoList.add(firstPriceInfo);
+		priceInfoList.add(secondPriceInfo);
+		priceInfoList.add(thirdPriceInfo);
+		priceInfoList.add(fourthPriceInfo);
+
+
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
+		priceHierarchyList.add(priceHierarchy);
+
+		final Price newPrice  = new Price();
+		newPrice.setProductId(productId);
+		newPrice.setCreatedTimeStamp(createdTimestamp);
+		newPrice.setPriceHierarchies(priceHierarchyList);
+
+		return newPrice;
+	}
+
+	public static List<Price> getPriceList(final Price newPrice) {
+		final List<Price> newPriceList = new ArrayList<>();
+		newPriceList.add(newPrice);
+		return  newPriceList;
+	}
+}
