@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.exception.DataAccessException;
-import com.marksandspencer.extractor.repository.ProductRepositoryCustom;
+import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,13 +13,14 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
 @Component
-public class PriceRepositoryImpl implements ProductRepositoryCustom {
+public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	@Autowired
 	private DBCollection priceCollection;
@@ -48,18 +49,19 @@ public class PriceRepositoryImpl implements ProductRepositoryCustom {
 				priceInfoDboList.add(priceInfoDbo);
 			}
 
-			hierarchyDbo.put("priceInfo", priceInfoDboList);
+			hierarchyDbo.put("priceInfoList", priceInfoDboList);
 
-			final BasicDBObject updateDbo = new BasicDBObject();
-			updateDbo.put("$push", new BasicDBObject("priceHierarchies", hierarchyDbo));
+			final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertLocalDateTimeToMongoDate(price.getCreatedTimeStamp())));
+			updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
 
 			try {
-				priceCollection.update(queryDbo, updateDbo, true, true);
+				priceCollection.update(queryDbo, updateDbo, false, true);
 			} catch (Throwable e) {
 				throw new DataAccessException(e.getMessage());
 			}
 		}
 	}
+
 
 	public void removePriceHierarchy(final String productId, final String hierarchyType) {
 		final BasicDBObject queryDbo = new BasicDBObject();
@@ -81,6 +83,11 @@ public class PriceRepositoryImpl implements ProductRepositoryCustom {
 	private Date convertLocalDateToMongoDate(final LocalDate localDate) {
 		final Instant instant = localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant();
 		final Date date = Date.from(instant);
+		return date;
+	}
+
+	private Date convertLocalDateTimeToMongoDate(final LocalDateTime localDateTime) {
+		final Date date = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
 		return date;
 	}
 }

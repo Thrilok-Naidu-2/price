@@ -7,6 +7,8 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
+import static java.util.Arrays.stream;
+
 public class PriceHierarchy {
 
 	@JsonProperty
@@ -59,6 +61,35 @@ public class PriceHierarchy {
 				.append(hierarchyType)
 				.append(priceInfoList)
 				.toHashCode();
+	}
+
+	public enum HierarchyType {
+
+		OUTLET("OUTLET"),
+		MAINCHAIN("MAINCHAIN");
+
+		private final String value;
+
+		HierarchyType(final String value) {
+			this.value = value;
+		}
+
+		public String getValue() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return this.value;
+		}
+
+		public static HierarchyType fromValue(final String value) {
+			return stream(HierarchyType.values()).filter(type -> type.getValue().equals(value)).findFirst().orElse(null);
+		}
+
+		public static boolean isValid(final String value) {
+			return fromValue(value) != null;
+		}
 	}
 
 }

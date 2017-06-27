@@ -64,7 +64,7 @@ public class PricePersister {
 		LocalDate tempValidFrom = null;
 		LocalDate tempValidTo = null;
 		for (PriceInfo priceInfo : priceInfoList) {
-			if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(Constant.markdownPriceIndicator)) {
+			if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(Constant.MARKDOWNPRICEINDICATOR)) {
 				tempValidFrom = priceInfo.getValidFrom();
 				tempValidTo = priceInfo.getValidTo();
 			} else {

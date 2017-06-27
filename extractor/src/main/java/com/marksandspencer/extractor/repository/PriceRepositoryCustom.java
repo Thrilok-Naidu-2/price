@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.repository;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 
-public interface ProductRepositoryCustom {
+public interface PriceRepositoryCustom {
 
 	void updateHierarchy(final Price price);
 

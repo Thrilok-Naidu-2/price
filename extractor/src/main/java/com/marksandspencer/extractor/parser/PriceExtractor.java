@@ -22,32 +22,35 @@ public class PriceExtractor {
 		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
-			final Price price = new Price();
-			final PriceHierarchy priceHierarchy = new PriceHierarchy();
-			priceHierarchy.setHierarchyType(getSiteType(assortmentList.getSiteNo()));
-			price.setProductId(assortmentList.getArticleNo());
-			price.setCreatedTimeStamp(i0020Message.getHeader().getCreatedAt());
-			final List<I0020Message.Uom> uoms = assortmentList.getUoms();
-			for (I0020Message.Uom uom :uoms) {
-				if (uom.uom.equalsIgnoreCase("EA")) {
-					final List<I0020Message.Condition> uomConditions = uom.getConditions();
-					for (I0020Message.Condition condition : uomConditions) {
-						final PriceInfo priceInfo = new PriceInfo();
-						final String priceIndicatorType = condition.conditionType.equalsIgnoreCase(Constant.fullPriceConditionType) ? Constant.fullPriceIndicator : Constant.markdownPriceIndicator ;
-						priceInfo.setPriceTypeIndicator(priceIndicatorType);
-						priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
-						priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
-						priceInfo.setValidFrom(formatDate(condition.getValidFromDate()));
-						priceInfo.setValidTo(formatDate(condition.getValidToDate()));
-						priceInfoList.add(priceInfo);
+			final String hierarchyType = getSiteType(assortmentList.getSiteNo());
+			if (hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.MAINCHAIN.toString()) || hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.OUTLET.toString())) {
+				final PriceHierarchy priceHierarchy = new PriceHierarchy();
+				priceHierarchy.setHierarchyType(hierarchyType);
+				final List<I0020Message.Uom> uoms = assortmentList.getUoms();
+				for (I0020Message.Uom uom : uoms) {
+					if (uom.uom.equalsIgnoreCase("EA")) {
+						final List<I0020Message.Condition> uomConditions = uom.getConditions();
+						for (I0020Message.Condition condition : uomConditions) {
+							final PriceInfo priceInfo = new PriceInfo();
+							final String priceIndicatorType = condition.conditionType.equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.FULLPRICEINDICATOR : Constant.MARKDOWNPRICEINDICATOR;
+							priceInfo.setPriceTypeIndicator(priceIndicatorType);
+							priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
+							priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
+							priceInfo.setValidFrom(formatDate(condition.getValidFromDate()));
+							priceInfo.setValidTo(formatDate(condition.getValidToDate()));
+							priceInfoList.add(priceInfo);
+						}
+						priceHierarchy.setPriceInfoList(priceInfoList);
+						priceHierarchies.add(priceHierarchy);
 					}
-					priceHierarchy.setPriceInfoList(priceInfoList);
-					priceHierarchies.add(priceHierarchy);
-				}
 
+				}
+				final Price price = new Price();
+				price.setProductId(assortmentList.getArticleNo());
+				price.setCreatedTimeStamp(i0020Message.getHeader().getCreatedAt());
+				price.setPriceHierarchies(priceHierarchies);
+				priceList.add(price);
 			}
-			price.setPriceHierarchies(priceHierarchies);
-			priceList.add(price);
 		}
 		return priceList;
 	}
@@ -57,11 +60,11 @@ public class PriceExtractor {
 	}
 
 	private String getSiteType(final String siteNo) {
-		String siteType = "";
-		if (siteNo.equalsIgnoreCase(Constant.mainchainSiteNo)) {
-			siteType =  Constant.mainchain;
-		} else if (siteNo.equalsIgnoreCase(Constant.outletSiteNo)) {
-			siteType =  Constant.outlet;
+		String siteType = null;
+		if (siteNo.equalsIgnoreCase(Constant.MAINCHAIN_SITENO)) {
+			siteType =  Constant.MAINCHAIN;
+		} else if (siteNo.equalsIgnoreCase(Constant.OUTELT_SITENO)) {
+			siteType =  Constant.OUTLET;
 		}
 		return siteType;
 	}
