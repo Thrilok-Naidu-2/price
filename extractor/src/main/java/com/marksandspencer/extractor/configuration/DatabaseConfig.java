@@ -29,7 +29,7 @@ public class DatabaseConfig {
 	private String databasePort;
 
 	public DBCollection getDocumentDbCollection() {
-		final String connectionString = "mongoDB://" + username + ":" + password + "@" + databaseUrl + ":" + databasePort + "/ssl=true";
+		final String connectionString = "mongodb://" + username + ":" + password + "@" + databaseUrl + ":" + databasePort + "/ssl=true";
 		final MongoClient mongoClient = new MongoClient(new MongoClientURI(connectionString));
 		final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, database);
 		final DBCollection dbCollection =  mongoTemplate.getCollection("Price");
