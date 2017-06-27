@@ -143,10 +143,6 @@ public class PriceAcceptanceTest {
 	private void assertResponseForFullPriceWithMainChainSiteAndPastAndFutureRecords() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainHierarchyTypeAndPastAndFutureDates();
 		final Price actualPrice = findByArticleNo(articleNo);
-		System.out.println("Expected Price" + expectedPrice.toString());
-		System.out.println("---------------------------------");
-		System.out.println("Actual Price" + actualPrice.toString());
-		System.out.println("---------------------------------");
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
@@ -164,7 +160,6 @@ public class PriceAcceptanceTest {
 		Thread.sleep(2000);
 		template.send(topic, message);
 	}
-
 
 	private String retrieveArticleNo() {
 		final String articleNo = i0020Message.getPayload().getAssortmentList().get(0).getArticleNo();
