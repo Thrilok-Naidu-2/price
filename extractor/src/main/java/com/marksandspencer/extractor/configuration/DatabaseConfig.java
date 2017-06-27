@@ -28,7 +28,7 @@ public class DatabaseConfig {
 	@Value("${spring.data.mongodb.port}")
 	private String databasePort;
 
-	public DBCollection getDocumentDBCollection() {
+	public DBCollection getDocumentDbCollection() {
 		final String connectionString = "mongoDB://"+ username + ":" + password + "@" + databaseUrl + ":" + databasePort + "/ssl=true";
 		final MongoClient mongoClient = new MongoClient(new MongoClientURI(connectionString));
 		final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, database);

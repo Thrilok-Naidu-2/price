@@ -35,7 +35,7 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     @Bean
     public DBCollection getCollection(final SecurityConfig securityConfig) {
         if (securityConfig.getAzureConn()) {
-            return new DatabaseConfig().getDocumentDBCollection();
+            return new DatabaseConfig().getDocumentDbCollection();
         } else {
             return getMongoCollection();
         }
