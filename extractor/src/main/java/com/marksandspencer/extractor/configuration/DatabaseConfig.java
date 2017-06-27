@@ -1,39 +1,60 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.mongodb.DBCollection;
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientURI;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
-import org.springframework.data.mongodb.core.MongoOperations;
-import org.springframework.data.mongodb.core.MongoTemplate;
 
 @Configuration("DatabaseConfig")
-@Profile( {"prod"})
+@ConfigurationProperties(prefix = "spring.data.mongodb")
 public class DatabaseConfig {
 
-	@Value("${spring.data.mongodb.host}")
-	private String databaseUrl;
+	private  String host;
 
-	@Value("${spring.data.mongodb.database}")
 	private String database;
 
-	@Value("${spring.data.mongodb.username}")
-	private String username;
+	private  String port;
 
-	@Value("${spring.data.mongodb.password}")
-	private String password;
+	private  String username;
 
-	@Value("${spring.data.mongodb.port}")
-	private String databasePort;
+	private  String password;
 
-	public DBCollection getDocumentDbCollection() {
-		final String connectionString = "mongodb://" + username + ":" + password + "@" + databaseUrl + ":" + databasePort + "/ssl=true";
-		final MongoClient mongoClient = new MongoClient(new MongoClientURI(connectionString));
-		final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, database);
-		final DBCollection dbCollection =  mongoTemplate.getCollection("Price");
-		return dbCollection;
+	public  String getDatabase() {
+		return database;
+	}
+
+	public  void setDatabase(final String database) {
+		this.database = database;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public void setUsername(final String username) {
+		this.username = username;
+	}
+
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(final String password) {
+		this.password = password;
+	}
+
+	public String getHost() {
+		return host;
+	}
+
+	public void setHost(final String host) {
+		this.host = host;
+	}
+
+	public String getPort() {
+		return port;
+	}
+
+	public void setPort(final String port) {
+		this.port = port;
 	}
 
 }
