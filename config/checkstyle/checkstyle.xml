@@ -26,8 +26,6 @@
     <!--</module>-->
     <module name="TreeWalker">
         <property name="tabWidth" value="4"/>
-        <module name="FinalLocalVariable"/>
-        <module name="FinalParameters"/>
         <module name="OuterTypeFilename"/>
         <module name="IllegalTokenText">
             <property name="tokens" value="STRING_LITERAL, CHAR_LITERAL"/>
