@@ -22,16 +22,6 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     @Value("${spring.data.mongodb.database}")
     private String database;
 
-    /* @Bean
-    @Profile( {"prod"})
-    public DBCollection mongoConnection() {
-        final String connectionString = "mongodb://registry-account-01:quGeJ3hRa9hlzInxRhogMU2G8dTe4T53NWJMuIQsrC8h7rLgVS7HljuGL7i56eeetyps6fQ1IzAeaQ7U6sdq4A==@registry-account-01.documents.azure.com:10255/?ssl=true&replicaSet=globaldb";
-        final MongoClient mongoClient = new MongoClient(new MongoClientURI(connectionString));
-        final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, "regDB");
-        final DBCollection dbCollection =  mongoTemplate.getCollection("price");
-        return dbCollection;
-    }*/
-
     @Bean
     public DBCollection getCollection(final SecurityConfig securityConfig) {
         if (securityConfig.getAzureConn()) {
