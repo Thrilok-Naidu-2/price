@@ -1,4 +1,3 @@
-
 extractor/src/main/resources/application.yml
 infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
