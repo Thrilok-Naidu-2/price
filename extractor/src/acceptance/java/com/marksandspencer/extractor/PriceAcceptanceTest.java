@@ -128,6 +128,11 @@ public class PriceAcceptanceTest {
 		}
 	}
 
+	private void putMessageOnKafka(final String topic, final String message) throws Exception {
+		Thread.sleep(2000);
+		template.send(topic, message);
+	}
+
 	private void assertResponseForFullPriceWithMainChainAndOutlet() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndOutletSite();
 		final Price actualPrice = findByArticleNo(articleNo);
@@ -154,11 +159,6 @@ public class PriceAcceptanceTest {
 
 	private Price findByArticleNo(final String productId) {
 		return priceRepository.findByProductId(productId);
-	}
-
-	private void putMessageOnKafka(final String topic, final String message) throws Exception {
-		Thread.sleep(2000);
-		template.send(topic, message);
 	}
 
 	private String retrieveArticleNo() {

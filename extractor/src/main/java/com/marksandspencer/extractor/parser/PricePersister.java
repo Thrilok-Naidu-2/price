@@ -69,7 +69,7 @@ public class PricePersister {
 				tempValidTo = priceInfo.getValidTo();
 			} else {
 				if (tempValidFrom != null & tempValidTo != null) {
-					if (priceInfo.getValidFrom().isAfter(tempValidFrom) && priceInfo.getValidFrom().isBefore(tempValidTo)) {
+					if (priceInfo.getValidFrom().isBefore(tempValidTo)) {
 						priceInfo.setValidFrom(tempValidTo);
 					}
 				}

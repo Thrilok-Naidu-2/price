@@ -23,7 +23,8 @@ public class PriceExtractor {
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
 			final String hierarchyType = getSiteType(assortmentList.getSiteNo());
-			if (hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.MAINCHAIN.toString()) || hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.OUTLET.toString())) {
+			if (hierarchyType != null && (hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.MAINCHAIN.toString())
+					|| hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.OUTLET.toString()))) {
 				final PriceHierarchy priceHierarchy = new PriceHierarchy();
 				priceHierarchy.setHierarchyType(hierarchyType);
 				final List<I0020Message.Uom> uoms = assortmentList.getUoms();
