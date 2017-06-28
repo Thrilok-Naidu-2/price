@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.configuration;
 
 import com.mongodb.DBCollection;
 import com.mongodb.MongoClient;
+import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
@@ -15,6 +16,15 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter
 @EnableCaching
 @Configuration
 public class ApplicationConfig  extends WebMvcConfigurerAdapter {
+
+    @Bean
+    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+        if (securityConfig.getAzureConn()) {
+            return MongoClientOptions.builder().sslEnabled(true).build();
+        } else {
+            return MongoClientOptions.builder().sslEnabled(false).build();
+        }
+    }
 
     @Bean
     public DBCollection getCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
