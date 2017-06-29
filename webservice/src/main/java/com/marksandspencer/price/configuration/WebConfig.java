@@ -7,7 +7,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter
 @Configuration("WebConfig")
 public class WebConfig extends WebMvcConfigurerAdapter {
 
-    public static final String ALLOWED_ORIGINS = "http://localhost:3000"; // @TODO Move this to config file later
+    public static final String ALLOWED_ORIGINS = "*"; // @TODO Move this to config file later
 
     @Override
     public void addCorsMappings(final CorsRegistry registry) {
