@@ -18,10 +18,14 @@ public class PriceExtractor {
 
 	public List<Price> parse(final I0020Message i0020Message) {
 		final List<Price> priceList = new ArrayList<>();
-		final List<PriceInfo> priceInfoList = new ArrayList<>();
-		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
+			final List<PriceInfo> priceInfoList = new ArrayList<>();
+			final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+			final Price price = new Price();
+			price.setProductId(assortmentList.getArticleNo());
+			price.setCreatedTimeStamp(i0020Message.getHeader().getCreatedAt());
 			final String hierarchyType = getSiteType(assortmentList.getSiteNo());
 			if (hierarchyType != null && (hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.MAINCHAIN.toString())
 					|| hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.OUTLET.toString()))) {
@@ -43,13 +47,9 @@ public class PriceExtractor {
 						}
 						priceHierarchy.setPriceInfoList(priceInfoList);
 						priceHierarchies.add(priceHierarchy);
+						price.setPriceHierarchies(priceHierarchies);
 					}
-
 				}
-				final Price price = new Price();
-				price.setProductId(assortmentList.getArticleNo());
-				price.setCreatedTimeStamp(i0020Message.getHeader().getCreatedAt());
-				price.setPriceHierarchies(priceHierarchies);
 				priceList.add(price);
 			}
 		}
