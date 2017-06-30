@@ -31,7 +31,7 @@ public class PriceMessageHandler {
 		I0020Message i0020Message = null;
 		try {
 			logger.info("Reading message from Kafka at offset " + record.offset());
-			String xmlMessage = (String)record.value();
+			String xmlMessage = (String) record.value();
 			i0020Message = i0020Parser.parse(xmlMessage);
 			logger.info("Message successfully read from Kafka at offset " + record.offset());
 		} catch (Exception e) {
@@ -60,7 +60,7 @@ public class PriceMessageHandler {
 
 		final int priceSize = ( priceList != null ? priceList.size() : 0 );
 
-		logger.info( priceSize + " prices found. Now attempting to save all "+priceSize+" prices found");
+		logger.info( priceSize + " prices found. Now attempting to save all " + priceSize + " prices found");
 
 		pricePersister.savePrice(priceList);
 	}
