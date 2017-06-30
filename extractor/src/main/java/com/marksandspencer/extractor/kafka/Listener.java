@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.handler.PriceMessageHandler;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 
@@ -25,7 +27,7 @@ public class Listener {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void consume(final ConsumerRecord<?, ?> record) {
-        priceMessageHandler.processMessage((String) record.value());
+        priceMessageHandler.processMessage(record);
         latch.countDown();
     }
 
