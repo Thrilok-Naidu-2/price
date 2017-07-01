@@ -188,6 +188,9 @@ public class I0020Message {
 		@XStreamAlias("CreatedTimestamp")
 		public LocalDateTime createdAt;
 
+		@XStreamAlias("MessageId")
+		private String messageId;
+
 		public LocalDateTime getCreatedAt() {
 			return createdAt;
 		}
@@ -196,6 +199,13 @@ public class I0020Message {
 			this.createdAt = createdAt;
 		}
 
+		public String getMessageId() {
+			return messageId;
+		}
+
+		public void setMessageId(String messageId) {
+			this.messageId = messageId;
+		}
 	}
 
 

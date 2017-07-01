@@ -7,6 +7,8 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.repository.PriceRepository;
 
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -19,6 +21,8 @@ import java.util.stream.Collectors;
 @Component
 public class PricePersister {
 
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
 	@Autowired
 	private PriceRepository priceRepository;
 
@@ -27,7 +31,10 @@ public class PricePersister {
 
 	public void savePrice(final List<Price> priceList) {
 		boolean status = true;
+		final int priceSize = ( priceList != null ? priceList.size() : 0 );
+		int index = 1;
 		for (Price newPrice: priceList) {
+			logger.info("Storing Price " + index + " of " + priceSize + " prices found. The current price's productID is: " + newPrice.getProductId());
 			final List<PriceHierarchy> newPriceHierarchies = newPrice.getPriceHierarchies();
 			final PriceHierarchy priceHierarchy = newPriceHierarchies.get(0);
 			final List<PriceInfo> newPriceInfoList = priceHierarchy.getPriceInfoList();
@@ -36,7 +43,9 @@ public class PricePersister {
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (existingPrice == null) {
 				priceRepository.save(newPrice);
+				logger.info("Price with product ID: " + newPrice.getProductId() + " saved successfully");
 			} else if (existingPrice != null)  {
+				logger.info("Price with product ID: " + newPrice.getProductId() + " already exists");
 				final List<PriceHierarchy> existingPriceHierarchies = filterByHierarchyType(existingPrice, priceHierarchy.getHierarchyType());
 				if (existingPriceHierarchies != null && existingPriceHierarchies.size() > 0) {
 					final PriceHierarchy existingPriceHierarchy = existingPriceHierarchies.get(0);
@@ -55,7 +64,9 @@ public class PricePersister {
 					priceRepositoryImpl.removePriceHierarchy(existingPrice.getProductId(), existingPriceHierarchy.getHierarchyType());
 				}
 				priceRepositoryImpl.updateHierarchy(newPrice);
+				logger.info("Price with product ID: " + newPrice.getProductId() + " updated successfully");
 			}
+			index++;
 		}
 	}
 
