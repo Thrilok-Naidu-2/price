@@ -12,3 +12,4 @@ resources:
     memory: 1Gi
     cpu: 300m
 profile: stage
+jvm: 2400m
