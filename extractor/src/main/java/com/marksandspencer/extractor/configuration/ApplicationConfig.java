@@ -29,25 +29,26 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     @Bean
     public DBCollection getCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
         if (securityConfig.getAzureConn()) {
-            return getDocumentDbCollection(dbConfig);
+            return getDocumentDbCollection(securityConfig, dbConfig);
         } else {
-            return getMongoCollection(dbConfig);
+            return getMongoCollection(securityConfig, dbConfig);
         }
     }
 
-    public DBCollection getMongoCollection(final DatabaseConfig dbConfig) {
-        final MongoClient mongoClient = new MongoClient(dbConfig.getHost());
+    public DBCollection getMongoCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
+        final MongoClient mongoClient = new MongoClient(dbConfig.getHost(), mongoClientOptions(securityConfig));
         final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, dbConfig.getDatabase());
         final DBCollection dbCollection =  mongoTemplate.getCollection("Price");
         return dbCollection;
     }
 
-    public DBCollection getDocumentDbCollection(final DatabaseConfig dbConfig) {
+    public DBCollection getDocumentDbCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
         final String connectionString = "mongodb://" + dbConfig.getUsername() + ":"
                 + dbConfig.getPassword() + "@" + dbConfig.getHost() + ":"
                 + dbConfig.getPort() + "/ssl=true";
 
-        final MongoClient mongoClient = new MongoClient(new MongoClientURI(connectionString));
+        final MongoClientURI uri = new MongoClientURI(connectionString, new MongoClientOptions.Builder(mongoClientOptions(securityConfig)));
+        final MongoClient mongoClient = new MongoClient(uri);
         final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, dbConfig.getDatabase());
         final DBCollection dbCollection =  mongoTemplate.getCollection("Price");
         return dbCollection;
