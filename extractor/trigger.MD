@@ -1,6 +1,7 @@
-+### File to facilitate manual trigger of extractor deployment
- +
- +* trigger redeployment to new cluster
+### File to facilitate manual trigger of extractor deployment
+ 
+ * trigger redeployment to new cluster
  * trigger with a altered helm
  * trigger a new build
  * trigger for helm and concourse changes
+ * mem/cpu values

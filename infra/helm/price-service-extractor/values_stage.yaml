@@ -9,7 +9,7 @@ pullsecret: servicesimagepullsecret
 svcPort: http
 resources:
   requests:
-    memory: 1Gi
+    memory: 3Gi
     cpu: 300m
 profile: stage
 jvm: 2400m
