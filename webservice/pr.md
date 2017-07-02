@@ -9,5 +9,6 @@
 * Kick off deploy .. looking for success
 * Changing namespace config
 * Trying to deploy to stage
+* cpu/mem changes
 
 ========================================
