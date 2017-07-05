@@ -2,6 +2,7 @@ package com.marksandspencer.price.service;
 
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -15,7 +16,10 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import static junit.framework.TestCase.assertTrue;
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.mockito.Mockito.atLeastOnce;
@@ -52,9 +56,9 @@ public class PriceServiceTest {
 
     private static final Price PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
 
-    private static final String START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom();
+    private static final String START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom();
 
-    private static final String END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo();
+    private static final String END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo();
 
 
     @Test
@@ -130,16 +134,52 @@ public class PriceServiceTest {
     }
 
     @Test
-    public void shouldGetPriceByProductIdAndStartdateAndEndDatePriceHierarchy() {
-        when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE_1);
+    public void shouldGetPriceByProductIdAndExactStartDateAndExactEndDatePriceHierarchy() {
+        when(priceRepository.findByProductIdAndHierarchyType(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(PRICE_1);
+
+        final List<PriceInfo> ORIG_PRICE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList();
+
+        // need to expect certain number of price lists
+        assertTrue("Test is not good enough since not filtering multiple lists", PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().size() > 1);
 
         final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
 
         assertNotNull(price);
+        assertThat(price.getPriceHierarchies().get(0).getHierarchyType(), is(PriceHierarchy.HierarchyType.OUTLET));
+        assertNotEquals("Filtering the list so expect a different number of prices than original product", ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceInfoList().size());
+        assertEquals("We know how many price lists we are expecting", 1, price.getPriceHierarchies().get(0).getPriceInfoList().size());
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), is(ORIG_PRICE.get(1).getAmount()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), is(ORIG_PRICE.get(1).getValidFrom()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), is(ORIG_PRICE.get(1).getValidTo()));
     }
 
     @Test
-    public void shouldGetPriceByProductIdAndPriceHierarchyAndNoDates() {
+    public void shouldGetAllPriceListByProductIdAndEarlierStartDateAndLaterEndDatePriceHierarchy() {
+        String earlierStartDate = "2017-04-18T23:00:00Z";
+        String laterEndDate = "2021-05-08T23:00:00Z";
+        when(priceRepository.findByProductIdAndHierarchyType(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(PRICE_1);
+
+        final List<PriceInfo> ORIG_PRICE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList();
+
+        // need to expect certain number of price lists
+        assertTrue("Test is not good enough since not filtering multiple lists", PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().size() > 1);
+
+        final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, earlierStartDate, laterEndDate);
+
+        assertNotNull(price);
+        assertThat(price.getPriceHierarchies().get(0).getHierarchyType(), is(PriceHierarchy.HierarchyType.OUTLET));
+        assertEquals("Not filtering the list so expect the same number of prices to the original product", ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceInfoList().size());
+        assertEquals("We know how many price lists we are expecting", 2, price.getPriceHierarchies().get(0).getPriceInfoList().size());
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), is(ORIG_PRICE.get(0).getAmount()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), is(ORIG_PRICE.get(0).getValidFrom()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), is(ORIG_PRICE.get(0).getValidTo()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(1).getAmount(), is(ORIG_PRICE.get(1).getAmount()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom(), is(ORIG_PRICE.get(1).getValidFrom()));
+        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo(), is(ORIG_PRICE.get(1).getValidTo()));
+    }
+
+    @Test
+    public void shouldGetCurrentPriceByProductIdAndPriceHierarchyAndNoDates() {
         when(priceRepository.findByProductIdAndHierarchyType(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(PRICE_1);
 
         final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, null);
@@ -149,7 +189,7 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPricesByProductIdsIdAndStartdateAndEndDateAndPriceHierarchy() {
-        when(priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRepository.findByProductIdInAndHierarchyType(productsIds, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
         final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
 

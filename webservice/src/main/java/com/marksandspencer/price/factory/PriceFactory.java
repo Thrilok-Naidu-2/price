@@ -57,13 +57,21 @@ public class PriceFactory {
 	public static Price getPrice(final String priceId) {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
-        priceInfo.setValidFrom("2017-05-08T23:00:00Z");
+        priceInfo.setValidFrom("2017-04-08T23:00:00Z");
         priceInfo.setValidTo("2017-05-08T23:00:00Z");
         priceInfo.setCurrency("Euro");
         priceInfo.setPriceTypeIndicator("priceTypeIndicator");
 
-        final ArrayList<PriceInfo> priceInfoList = new ArrayList();
+		final PriceInfo priceInfo2 = new PriceInfo();
+		priceInfo2.setAmount("10030");
+		priceInfo2.setValidFrom("2017-05-08T23:01:00Z");
+		priceInfo2.setValidTo("2020-05-08T23:00:00Z");
+		priceInfo2.setCurrency("Euro");
+		priceInfo2.setPriceTypeIndicator("priceTypeIndicator");
+
+        final ArrayList<PriceInfo> priceInfoList = new ArrayList<PriceInfo>();
         priceInfoList.add(priceInfo);
+        priceInfoList.add(priceInfo2);
 
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
@@ -88,7 +96,7 @@ public class PriceFactory {
 
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10090");
-        priceInfo.setValidFrom("2017-05-08T23:00:00Z");
+        priceInfo.setValidFrom("2017-04-08T23:00:00Z");
         priceInfo.setValidTo("2017-05-08T23:00:00Z");
 		priceInfo.setCurrency("Euro");
 		priceInfo.setPriceTypeIndicator("priceTypeIndicator");

@@ -6,18 +6,35 @@ import java.time.format.DateTimeFormatter;
 
 public class DateUtility {
 
-    public static boolean isDateValidFormat(final String date) {
-        boolean valid = true;
-        final DateTimeFormatter formatter = DateTimeFormatter.ofPattern(""
-                + "[yyyy/MM/dd HH:mm:ss.SSSSSS]"
-                + "[dd/M/yyyy HH:mm:ss.SSSSSS]"
-                + "[yyyy-MM-dd'T'HH:mm:ss'Z']"
-                + "[yyyy-MM-dd'T'HH:mm:ss.SSS[ Z]]");
-        try {
-            LocalDateTime.parse(date, formatter);
-        } catch (DateTimeException e) {
-            valid = false;
-        }
-        return valid;
-    }
+	private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern(""
+			+ "[yyyy/MM/dd HH:mm:ss.SSSSSS]"
+			+ "[dd/M/yyyy HH:mm:ss.SSSSSS]"
+			+ "[yyyy-MM-dd'T'HH:mm:ss'Z']"
+			+ "[yyyy-MM-dd'T'HH:mm:ss.SSS[ Z]]"
+			+ "[E MMM dd HH:mm:ss z yyyy]");
+
+	public static boolean isDateValidFormat(final String date) {
+		boolean valid = true;
+		try {
+			LocalDateTime.parse(date, formatter);
+		} catch (DateTimeException e) {
+			valid = false;
+		}
+		return valid;
+	}
+
+	/**
+	 * Return true if the price valid from date is after the given date and therefore has prices that are relevant.
+	 *
+	 * @param firstDate
+	 * 		the date from the price object
+	 * @param secondDate
+	 * 		the date from the user
+	 * @return true if price valid from date is after or equals the start date
+	 */
+	public static boolean dateIsAfterOrEqualsGivenDate(final String firstDate, final String secondDate) {
+		final LocalDateTime firstDateFormatted = LocalDateTime.parse(firstDate, formatter);
+		final LocalDateTime secondDateFormatted = LocalDateTime.parse(secondDate, formatter);
+		return firstDateFormatted.isEqual(secondDateFormatted) || firstDateFormatted.isAfter(secondDateFormatted);
+	}
 }
