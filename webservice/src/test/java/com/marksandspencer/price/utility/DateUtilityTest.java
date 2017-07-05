@@ -36,4 +36,30 @@ public class DateUtilityTest {
         final boolean valid = DateUtility.isDateValidFormat("30-12-1200");
         assertFalse(valid);
     }
+
+    @Test
+    public void shouldGetDateFormatIsValid() {
+        final boolean valid = DateUtility.isDateValidFormat("Sat Apr 02 01:00:00 BST 2011");
+        assertTrue(valid);
+    }
+
+    @Test
+    public void shouldGetTrueDateIsAfter() {
+        final String DATE_EARLY = "2017-05-08T23:00:00Z";
+        final String DATE_LATER = "2020-05-08T23:00:00Z";
+        assertTrue(DateUtility.dateIsAfterOrEqualsGivenDate(DATE_LATER, DATE_EARLY));
+    }
+
+    @Test
+    public void shouldGetTrueDateIsSame() {
+        final String DATE = "2017-05-08T23:00:00Z";
+        assertTrue(DateUtility.dateIsAfterOrEqualsGivenDate(DATE, DATE));
+    }
+
+    @Test
+    public void shouldGetFalseDateIsNotAfter() {
+        final String DATE = "2020-05-08T23:00:00Z";
+        final String DATE_NOT_LATER = "2017-05-08T23:00:00Z";
+        assertFalse(DateUtility.dateIsAfterOrEqualsGivenDate(DATE_NOT_LATER, DATE));
+    }
 }

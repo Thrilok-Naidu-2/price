@@ -52,7 +52,7 @@
             <property name="tokens" value="LITERAL_TRY, LITERAL_CATCH, LITERAL_FINALLY, LITERAL_IF, LITERAL_ELSE, LITERAL_SWITCH"/>
         </module>
         <module name="NeedBraces">
-            <property name="tokens" value="LITERAL_DO, LITERAL_ELSE, LITERAL_FOR, LITERAL_IF, LITERAL_WHILE, LITERAL_CASE, LITERAL_DEFAULT"/>
+            <property name="tokens" value="LITERAL_DO, LITERAL_ELSE, LITERAL_FOR, LITERAL_IF, LITERAL_WHILE"/>
             <property name="allowSingleLineStatement" value="true"/>
         </module>
         <module name="LeftCurly">
@@ -149,12 +149,12 @@
             <property name="arrayInitIndent" value="4"/>
         </module>
         <module name="AbbreviationAsWordInName">
-            <property name="ignoreFinal" value="false"/>
+            <property name="ignoreFinal" value="true"/>
             <property name="allowedAbbreviationLength" value="1"/>
         </module>
         <module name="OverloadMethodsDeclarationOrder"/>
         <!--<module name="CustomImportOrder">-->
-            <!--<property name="sortImportsInGroupAlphabetically" value="false"/>-->
+        <!--<property name="sortImportsInGroupAlphabetically" value="false"/>-->
         <!--</module>-->
         <module name="MethodParamPad"/>
         <module name="OperatorWrap">
