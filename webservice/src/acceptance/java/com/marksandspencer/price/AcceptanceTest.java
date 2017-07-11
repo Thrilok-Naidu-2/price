@@ -38,7 +38,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 public class AcceptanceTest {
 
-
 	@LocalServerPort
 	private int port;
 

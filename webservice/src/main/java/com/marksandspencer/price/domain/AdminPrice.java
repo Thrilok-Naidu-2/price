@@ -3,52 +3,21 @@ package com.marksandspencer.price.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.annotation.JsonRootName;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.annotation.JsonTypeName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import static java.util.Arrays.stream;
 
-/**
- * This class holds the full details of the price objects.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-		"productId",
 		"labelType"
 		})
-/*
- The @Field annotations are the field names in the Mongo database we want to interact with.
- */
-// These Json fields create a wrapper to send back the expected object
-@JsonRootName(value = "adminProduct")
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.WRAPPER_OBJECT)
-@JsonTypeName("adminProduct")
-// This is the annotation for MongoDB
-@Document(collection = "Price")
 public class AdminPrice {
-
-	@JsonProperty(value = "productId")
-	@Id
-	@Field(value = "_id")
-	private String productId;
 
 	@JsonProperty(defaultValue = "")
 	@Field(value = "labelType")
 	private String labelType;
-
-	public String getProductId() {
-		return productId;
-	}
-
-	public void setProductId(final String productId) {
-		this.productId = productId;
-	}
 
 	public String getLabelType() {
 		return labelType;
@@ -74,7 +43,6 @@ public class AdminPrice {
 		final AdminPrice adminPrice = (AdminPrice) o;
 
 		return new EqualsBuilder()
-				.append(productId, adminPrice.productId)
 				.append(labelType, adminPrice.labelType)
 				.isEquals();
 	}
@@ -82,7 +50,6 @@ public class AdminPrice {
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
-				.append(productId)
 				.append(labelType)
 				.toHashCode();
 	}
@@ -90,9 +57,7 @@ public class AdminPrice {
 	@Override
 	public String toString() {
 		return "adminProduct{"
-				+ "productId=" + productId
-				+ ", labelType="
-				+ labelType
+				+ "labelType=" + labelType
 				+ "}";
 	}
 

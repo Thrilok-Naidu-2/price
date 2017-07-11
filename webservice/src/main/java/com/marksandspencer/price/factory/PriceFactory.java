@@ -80,9 +80,12 @@ public class PriceFactory {
         final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
         priceHierarchies.add(priceHierarchy);
 
+        final AdminPrice adminPrice = getAdminPrice();
+
 	    final Price price = new Price();
         price.setProductId(priceId);
         price.setPriceHierarchies(priceHierarchies);
+        price.setAdminPrice(adminPrice);
 		return price;
 	}
 
@@ -110,12 +113,15 @@ public class PriceFactory {
 		priceHierarchies.add(priceHierarchy);
 
         price.setPriceHierarchies(priceHierarchies);
+
+        final AdminPrice adminPrice = getAdminPrice();
+        price.setAdminPrice(adminPrice);
+
 		return price;
 	}
 
 	public static AdminPrice getAdminPrice() {
 		final AdminPrice adminPrice = new AdminPrice();
-		adminPrice.setProductId("87654321");
 		adminPrice.setLabelType("J");
 		return adminPrice;
 	}

@@ -29,6 +29,10 @@ public class Price {
     @Field(value = "priceHierarchies")
     private List<PriceHierarchy> priceHierarchies;
 
+    @JsonProperty
+    @Field(value = "adminPrice")
+    private AdminPrice adminPrice;
+
     public String getProductId() {
         return productId;
     }
@@ -45,6 +49,14 @@ public class Price {
         this.priceHierarchies = priceHierarchies;
     }
 
+    public AdminPrice getAdminPrice() {
+        return adminPrice;
+    }
+
+    public void setAdminPrice(AdminPrice adminPrice) {
+        this.adminPrice = adminPrice;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -56,6 +68,7 @@ public class Price {
         return new EqualsBuilder()
                 .append(productId, price.productId)
                 .append(priceHierarchies, price.priceHierarchies)
+                .append(adminPrice, price.adminPrice)
                 .isEquals();
     }
 
@@ -64,6 +77,7 @@ public class Price {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
                 .append(priceHierarchies)
+                .append(adminPrice)
                 .toHashCode();
     }
 
@@ -72,6 +86,7 @@ public class Price {
         return "Price{"
                 + "productId='" + productId + '\''
                 + ", priceHierarchies=" + priceHierarchies.toString()
+                + ", adminPrice=" + adminPrice.toString()
                 + '}';
     }
 }
