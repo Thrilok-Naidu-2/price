@@ -1,7 +1,6 @@
 package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.price.repository.AdminPriceRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
@@ -105,7 +104,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public AdminPriceService adminPriceService(final MockConfig mockConfig, final AdminPriceRepository repo) {
+	public AdminPriceService adminPriceService(final MockConfig mockConfig, final PriceRepository repo) {
 		if (!mockConfig.getData()) {
 			return new AdminPriceServiceImpl(repo);
 		} else {
