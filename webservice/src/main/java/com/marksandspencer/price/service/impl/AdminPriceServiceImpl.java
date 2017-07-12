@@ -26,7 +26,8 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 	@Override
 	public MessageResponse updateLabelType(final String productId, final String labelType) {
 		final Price price = getPriceByProductId(productId);
-		final AdminPrice adminPrice = price.getAdminPrice();
+		initializeAdminPriceToPrice(price);
+		AdminPrice adminPrice = price.getAdminPrice();
 		if (AdminPrice.LabelType.fromValue(labelType) == null) {
 			throw new IllegalArgumentException(labelType + " is not a supported label type.");
 		}
@@ -43,5 +44,14 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		}
 		return price;
 	}
+
+	private void initializeAdminPriceToPrice(final Price price) {
+		AdminPrice adminPrice = price.getAdminPrice();
+		if (adminPrice == null) {
+			adminPrice = new AdminPrice();
+		}
+		price.setAdminPrice(adminPrice);
+	}
+
 
 }

@@ -16,6 +16,7 @@ import java.util.List;
 @JsonPropertyOrder({
         "productId",
         "priceHierarchies",
+        "adminPrice"
 		})
 @Document(collection = "Price")
 public class Price {
@@ -28,6 +29,14 @@ public class Price {
     @JsonProperty
     @Field(value = "priceHierarchies")
     private List<PriceHierarchy> priceHierarchies;
+
+    public AdminPrice getAdminPrice() {
+        return adminPrice;
+    }
+
+    public void setAdminPrice(AdminPrice testprice) {
+        this.adminPrice = testprice;
+    }
 
     @JsonProperty
     @Field(value = "adminPrice")
@@ -47,14 +56,6 @@ public class Price {
 
     public void setPriceHierarchies(final List<PriceHierarchy> priceHierarchies) {
         this.priceHierarchies = priceHierarchies;
-    }
-
-    public AdminPrice getAdminPrice() {
-        return adminPrice;
-    }
-
-    public void setAdminPrice(AdminPrice adminPrice) {
-        this.adminPrice = adminPrice;
     }
 
     @Override
@@ -83,10 +84,13 @@ public class Price {
 
     @Override
     public String toString() {
-        return "Price{"
+        String str = "Price{"
                 + "productId='" + productId + '\''
-                + ", priceHierarchies=" + priceHierarchies.toString()
-                + ", adminPrice=" + adminPrice.toString()
-                + '}';
+                + ", priceHierarchies=" + priceHierarchies.toString();
+        if (adminPrice != null) {
+            str += ", adminPrice=" + adminPrice.toString();
+        }
+        str += '}';
+        return str;
     }
 }
