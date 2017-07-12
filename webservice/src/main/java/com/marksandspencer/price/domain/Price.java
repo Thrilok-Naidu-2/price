@@ -30,14 +30,6 @@ public class Price {
     @Field(value = "priceHierarchies")
     private List<PriceHierarchy> priceHierarchies;
 
-    public AdminPrice getAdminPrice() {
-        return adminPrice;
-    }
-
-    public void setAdminPrice(AdminPrice testprice) {
-        this.adminPrice = testprice;
-    }
-
     @JsonProperty
     @Field(value = "adminPrice")
     private AdminPrice adminPrice;
@@ -56,6 +48,15 @@ public class Price {
 
     public void setPriceHierarchies(final List<PriceHierarchy> priceHierarchies) {
         this.priceHierarchies = priceHierarchies;
+    }
+
+
+    public AdminPrice getAdminPrice() {
+        return adminPrice;
+    }
+
+    public void setAdminPrice(AdminPrice testprice) {
+        this.adminPrice = testprice;
     }
 
     @Override
@@ -86,11 +87,9 @@ public class Price {
     public String toString() {
         String str = "Price{"
                 + "productId='" + productId + '\''
-                + ", priceHierarchies=" + priceHierarchies.toString();
-        if (adminPrice != null) {
-            str += ", adminPrice=" + adminPrice.toString();
-        }
-        str += '}';
+                + ", priceHierarchies=" + priceHierarchies
+                + ", adminPrice=" + adminPrice
+                + '}';
         return str;
     }
 }

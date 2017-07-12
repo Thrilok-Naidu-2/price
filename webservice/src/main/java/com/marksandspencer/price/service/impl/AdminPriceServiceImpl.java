@@ -49,9 +49,9 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		AdminPrice adminPrice = price.getAdminPrice();
 		if (adminPrice == null) {
 			adminPrice = new AdminPrice();
-		}
-		price.setAdminPrice(adminPrice);
-	}
+			price.setAdminPrice(adminPrice);
 
+		}
+	}
 
 }
