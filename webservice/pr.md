@@ -12,3 +12,5 @@
 * cpu/mem changes
 
 ========================================
+
+* redeploying to a new cluster
