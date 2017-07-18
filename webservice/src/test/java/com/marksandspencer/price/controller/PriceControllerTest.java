@@ -142,7 +142,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
+        when(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -155,7 +155,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)

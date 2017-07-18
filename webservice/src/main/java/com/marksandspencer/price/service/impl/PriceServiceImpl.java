@@ -16,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 public class PriceServiceImpl implements PriceService {
@@ -73,22 +74,22 @@ public class PriceServiceImpl implements PriceService {
     }
 
 	@Override
-	public Price getPrice(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
-		Price price = filterPriceListByHierarchyType(priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy), priceHierarchy);
-		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
-			return filterPriceListByDate(price, startDate, endDate);
-		} else {
-            return price;
+	public Price getPriceByProductIdAndHierarchyTypeAndValidityDates(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
+		Price price = priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy);
+		if (price == null) {
+			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
+		Price priceFilteredByHierarchyType = filterPriceListByHierarchyType(priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy), priceHierarchy);
+		return stringsContainEmptyString(startDate, endDate) ? price : filterPriceListByDate(priceFilteredByHierarchyType, startDate, endDate);
 	}
 
 	@Override
-	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
+	public List<Price> getPricesByProductIdsAndHierarchyTypeAndValidityDates(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		List<Price> prices = priceRepository.findByProductIdInAndHierarchyType(productIds, priceHierarchy).stream().map(price -> filterPriceListByHierarchyType(price, priceHierarchy)).collect(Collectors.toList());
-		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
-			return prices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+		if (stringsContainEmptyString(startDate, endDate)) {
+			return prices;
 		} else {
-            return prices;
+			return prices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
 	}
 
@@ -112,6 +113,10 @@ public class PriceServiceImpl implements PriceService {
 			return true;
 		}
 		return false;
+	}
+
+	private boolean stringsContainEmptyString(final String... strings) {
+		return Stream.of(strings).anyMatch(string -> string == null || string.isEmpty());
 	}
 
 }

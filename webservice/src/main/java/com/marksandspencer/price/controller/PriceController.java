@@ -62,7 +62,7 @@ public class PriceController {
                                                                                        @RequestParam(value = "endDate", required = false) final String endDate) {
         validateDate(startDate);
         validateDate(endDate);
-        return new ResponseEntity<>((priceService.getPrices(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
+        return new ResponseEntity<>((priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
     @RequestMapping(value = "/v1/retailPrice/{productId}/{priceHierarchy}", method = RequestMethod.GET)
@@ -72,7 +72,7 @@ public class PriceController {
                                                                                      @RequestParam(value = "endDate", required = false) final String endDate) {
 	    validateDate(startDate);
         validateDate(endDate);
-	    return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+	    return new ResponseEntity<>(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
 
     private void validateDate(final String date) {
