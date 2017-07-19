@@ -176,14 +176,11 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
+    public void shouldGetRetailPriceByProductIdAndPriceHierarchy() {
+        when(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, null)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE)
-                .queryParam(PARAMETER_END_DATE, END_DATE)
-                .contentType(ContentType.JSON).body("{ \"productIds\": [\"123400\", \"5678\"]}")
         .when()
                 .get(RETAIL_PRICE_PATH)
         .then()
@@ -192,7 +189,36 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGetPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
+    public void shouldGetRetailPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
+        when(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE)
+                .queryParam(PARAMETER_END_DATE, END_DATE)
+        .when()
+                .get(RETAIL_PRICE_PATH)
+        .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+    }
+
+    @Test
+    public void shouldGetRetailPricesByProductIdsAndPriceHierarchy() {
+        when(priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, null)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON).body("{ \"productIds\": [\"123400\", \"5678\"]}")
+        .when()
+                .post(RETAIL_PRICES_PATH)
+        .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGetRetailPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
         when(priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()

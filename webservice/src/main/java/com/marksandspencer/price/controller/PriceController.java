@@ -25,6 +25,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import java.util.stream.Stream;
+
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json"})
 public class PriceController {
@@ -74,9 +76,11 @@ public class PriceController {
     }
 
     private void validateDateRange(final String startDate, final String endDate) {
-	    validateDate(startDate);
-	    validateDate(endDate);
-	    validateDateIsBeforeDate(startDate, endDate);
+	    if (!stringsContainEmptyString(startDate, endDate)) {
+            validateDate(startDate);
+            validateDate(endDate);
+            validateDateIsBeforeDate(startDate, endDate);
+        }
     }
 
     private void validateDate(final String date) {
@@ -91,6 +95,10 @@ public class PriceController {
         if (!DateUtility.dateIsAfterOrEqualsGivenDate(endDate, startDate)) {
             throw new IllegalArgumentException("Start date of " + startDate + " must be after end date of " + endDate);
         }
+    }
+
+    private boolean stringsContainEmptyString(final String... strings) {
+        return Stream.of(strings).anyMatch(string -> string == null || string.isEmpty());
     }
 
     @ExceptionHandler(DateFormatException.class)
