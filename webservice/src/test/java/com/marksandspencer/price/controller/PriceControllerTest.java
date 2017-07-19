@@ -75,6 +75,8 @@ public class PriceControllerTest {
 
     private static final String END_DATE_INVALID_FORMAT = "89-090-1";
 
+    private static final String POST_PRODUCT_IDS = "{ \"productIds\": [\"" + PRODUCT_ID + "\", \"" + PRODUCT_ID_2 + "\"]}";
+
     private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/OUTLET";
 
     private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/OUTLET";
@@ -166,7 +168,7 @@ public class PriceControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, END_DATE)
                 .queryParam(PARAMETER_END_DATE, START_DATE)
-                .contentType(ContentType.JSON).body("{ \"productIds\": [\"123400\", \"5678\"]}")
+                .contentType(ContentType.JSON).body(POST_PRODUCT_IDS)
         .when()
                 .post(RETAIL_PRICES_PATH)
         .then()
@@ -209,7 +211,8 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .contentType(ContentType.JSON).body("{ \"productIds\": [\"123400\", \"5678\"]}")
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
         .when()
                 .post(RETAIL_PRICES_PATH)
         .then()
@@ -225,7 +228,8 @@ public class PriceControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, START_DATE)
                 .queryParam(PARAMETER_END_DATE, END_DATE)
-                .contentType(ContentType.JSON).body("{ \"productIds\": [\"123400\", \"5678\"]}")
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
         .when()
                 .post(RETAIL_PRICES_PATH)
         .then()
