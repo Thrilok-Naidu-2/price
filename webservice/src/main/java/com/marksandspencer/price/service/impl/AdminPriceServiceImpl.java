@@ -16,7 +16,11 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 	@Override
 	public AdminPrice getAdminPriceByProductId(final String productId) {
 		final Price price = getPriceByProductId(productId);
-		return price.getAdminPrice();
+		final AdminPrice adminPrice = price.getAdminPrice();
+		if (adminPrice == null) {
+			throw new NoPriceFoundException("Admin price for product with ID " + productId + " could not be found.");
+		}
+		return adminPrice;
 	}
 
 	public AdminPriceServiceImpl(final PriceRepository priceRepository) {
@@ -50,7 +54,6 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		if (adminPrice == null) {
 			adminPrice = new AdminPrice();
 			price.setAdminPrice(adminPrice);
-
 		}
 	}
 

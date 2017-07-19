@@ -42,10 +42,6 @@ public class PriceServiceTest {
 
     private static final String CURRENCY = "Euro";
 
-    private static final String PRICE_HIERARCHY = "OUTLET";
-
-    private static final String SITE_NO = "SiteNo";
-
     private static final int PAGE_NO = 0;
 
     private static final int PAGE_SIZE = 2;

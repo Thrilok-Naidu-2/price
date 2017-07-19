@@ -60,8 +60,7 @@ public class PriceController {
                                                                                        @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                        @RequestParam(value = "endDate", required = false) final String endDate) {
-        validateDate(startDate);
-        validateDate(endDate);
+        validateDateRange(startDate, endDate);
         return new ResponseEntity<>((priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
@@ -70,9 +69,14 @@ public class PriceController {
                                                                                      @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                      @RequestParam(value = "endDate", required = false) final String endDate) {
-	    validateDate(startDate);
-        validateDate(endDate);
+	    validateDateRange(startDate, endDate);
 	    return new ResponseEntity<>(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+    }
+
+    private void validateDateRange(final String startDate, final String endDate) {
+	    validateDate(startDate);
+	    validateDate(endDate);
+	    validateDateIsBeforeDate(startDate, endDate);
     }
 
     private void validateDate(final String date) {
@@ -80,6 +84,12 @@ public class PriceController {
             if (!DateUtility.isDateValidFormat(date)) {
                 throw new DateFormatException("Date " + date + " is in invalid format");
             }
+        }
+    }
+
+    private void validateDateIsBeforeDate(final String startDate, final String endDate) {
+        if (!DateUtility.dateIsAfterOrEqualsGivenDate(endDate, startDate)) {
+            throw new IllegalArgumentException("Start date of " + startDate + " must be after end date of " + endDate);
         }
     }
 
@@ -91,5 +101,10 @@ public class PriceController {
     @ExceptionHandler(NoPriceFoundException.class)
     public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {
         return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<MessageResponse> illegalArgumentExceptionHandler(final IllegalArgumentException ex) {
+	    return new ResponseEntity<MessageResponse>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
     }
 }

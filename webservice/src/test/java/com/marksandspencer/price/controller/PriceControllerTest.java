@@ -41,8 +41,6 @@ public class PriceControllerTest {
 
     private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
-    private static final String PRICE_HIERARCHY = "OUTLET";
-
     private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID +  "found.";
 
     private static final int PAGE_NO = 0;
@@ -52,6 +50,10 @@ public class PriceControllerTest {
     private static final String PARAMETER_PAGE_NO = "page";
 
     private static final String PARAMETER_PAGE_SIZE = "size";
+
+    private static final String PARAMETER_START_DATE = "startDate";
+
+    private static final String PARAMETER_END_DATE = "endDate";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
@@ -67,13 +69,15 @@ public class PriceControllerTest {
 
     private static final String START_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom();
 
+    private static final String START_DATE_INVALID_FORMAT = "12-22-11";
+
     private static final String END_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo();
 
-    private static final String RETAIL_PRICE_PATH_DATES = "/api/prices/v1/retailPrice/123400/OUTLET?startDate=" + START_DATE + "&endDate=" + END_DATE;
+    private static final String END_DATE_INVALID_FORMAT = "89-090-1";
 
-    private static final String RETAIL_PRICE_PATH_BAD_DATES = "/api/prices/v1/retailPrice/123400/OUTLET?startDate=12-22-11&endDate=89-090-1";
+    private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/OUTLET";
 
-    private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/OUTLET?startDate=" + START_DATE + "&endDate=" + END_DATE;
+    private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/OUTLET";
 
     private final PriceService priceService = mock(PriceServiceImpl.class);
 
@@ -130,8 +134,10 @@ public class PriceControllerTest {
     public void shouldGet400ForInvalidDateFormat() {
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE_INVALID_FORMAT)
+                .queryParam(PARAMETER_END_DATE, END_DATE_INVALID_FORMAT)
         .when()
-                .get(RETAIL_PRICE_PATH_BAD_DATES)
+                .get(RETAIL_PRICE_PATH)
         .then()
                 .statusCode(400)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
@@ -141,13 +147,45 @@ public class PriceControllerTest {
     }
 
     @Test
+    public void shouldGet400ForStartDateLaterThanEndDateForGetPrice() {
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, END_DATE)
+                .queryParam(PARAMETER_END_DATE, START_DATE)
+        .when()
+                .get(RETAIL_PRICE_PATH)
+        .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+
+    }
+
+    @Test
+    public void shouldGet400ForStartDateLaterThanEndDateForGetPrices() {
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, END_DATE)
+                .queryParam(PARAMETER_END_DATE, START_DATE)
+                .contentType(ContentType.JSON).body("{ \"productIds\": [\"123400\", \"5678\"]}")
+        .when()
+                .post(RETAIL_PRICES_PATH)
+        .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+
+    }
+
+    @Test
     public void shouldGetPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
         when(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE)
+                .queryParam(PARAMETER_END_DATE, END_DATE)
+                .contentType(ContentType.JSON).body("{ \"productIds\": [\"123400\", \"5678\"]}")
         .when()
-                .get(RETAIL_PRICE_PATH_DATES)
+                .get(RETAIL_PRICE_PATH)
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
@@ -159,6 +197,8 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE)
+                .queryParam(PARAMETER_END_DATE, END_DATE)
                 .contentType(ContentType.JSON).body("{ \"productIds\": [\"123400\", \"5678\"]}")
         .when()
                 .post(RETAIL_PRICES_PATH)
