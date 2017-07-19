@@ -41,11 +41,9 @@ public class DateUtility {
 	}
 
 	public static void validateDateRange(final String startDate, final String endDate) {
-		if (!CommonUtils.hasEmptyString(startDate, endDate)) {
-			validateDate(startDate);
-			validateDate(endDate);
-			validateDateIsBeforeDate(startDate, endDate);
-		}
+		validateDate(startDate);
+		validateDate(endDate);
+		validateDateIsBeforeDate(startDate, endDate);
 	}
 
 	private static void validateDate(final String date) {

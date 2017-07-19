@@ -35,11 +35,6 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceByProductId(final String productId) {
-		return priceRepository.findByProductId(productId);
-	}
-
-	@Override
 	public Price addPrice(final Price price) {
 		if (this.existsByProductId(price.getProductId())) {
 			throw new PriceAlreadyExistsException("The given price already exists");
@@ -51,7 +46,7 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public Price updatePrice(final Price price) {
 		if (this.existsByProductId(price.getProductId())) {
-			price.setProductId(this.getPriceByProductId(price.getProductId()).getProductId());
+			price.setProductId(this.getPrice(price.getProductId()).getProductId());
 			save(price);
 		} else {
 			throw new NoPriceFoundException("Unable to find the given Price:" + price.getProductId());
@@ -74,7 +69,12 @@ public class PriceServiceImpl implements PriceService {
     }
 
 	@Override
-	public Price getPriceByProductIdAndHierarchyTypeAndValidityDates(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
+	public Price getPrice(final String productId) {
+		return priceRepository.findByProductId(productId);
+	}
+
+	@Override
+	public Price getPrice(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		Price price = priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy);
 		if (price == null) {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
@@ -84,7 +84,7 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public List<Price> getPricesByProductIdsAndHierarchyTypeAndValidityDates(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
+	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
 		List<Price> prices = priceRepository.findByProductIdInAndHierarchyType(productIds, priceHierarchy).stream().map(price -> filterPriceListByHierarchyType(price, priceHierarchy)).collect(Collectors.toList());
 		if (CommonUtils.hasEmptyString(startDate, endDate)) {
 			return prices;

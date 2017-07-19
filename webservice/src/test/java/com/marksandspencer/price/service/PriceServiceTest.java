@@ -83,7 +83,7 @@ public class PriceServiceTest {
     @Test
     public void shouldGetPriceByProductId() {
         when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(PRICE_1);
-        final Price price = priceService.getPriceByProductId(PRODUCT_ID);
+        final Price price = priceService.getPrice(PRODUCT_ID);
 
         assertNotNull(price);
         assertThat(price.getProductId(), is(PRODUCT_ID));
@@ -150,7 +150,7 @@ public class PriceServiceTest {
         // need to expect certain number of price lists
         assertTrue("Test is not good enough since not filtering multiple lists", ORIG_PRICE.size() > 1);
 
-        final Price price = priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
+        final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
 
         assertNotNull(price);
         assertThat(price.getPriceHierarchies().get(0).getHierarchyType(), is(PriceHierarchy.HierarchyType.OUTLET));
@@ -173,7 +173,7 @@ public class PriceServiceTest {
         // need to expect certain number of price lists
         assertTrue("Test is not good enough since not filtering multiple lists", ORIG_PRICE.size() > 1);
 
-        final Price price = priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, earlierStartDate, laterEndDate);
+        final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, earlierStartDate, laterEndDate);
 
         assertNotNull(price);
         assertThat(price.getPriceHierarchies().get(0).getHierarchyType(), is(PriceHierarchy.HierarchyType.OUTLET));
@@ -191,7 +191,7 @@ public class PriceServiceTest {
     public void shouldGetCurrentPriceByProductIdAndPriceHierarchyAndNoDates() {
         when(priceRepository.findByProductIdAndHierarchyType(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(PRICE_1);
 
-        final Price price = priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, null);
+        final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, null);
 
         assertNotNull(price);
     }
@@ -200,7 +200,7 @@ public class PriceServiceTest {
     public void shouldGetPricesByProductIdsIdAndStartdateAndEndDateAndPriceHierarchy() {
         when(priceRepository.findByProductIdInAndHierarchyType(productsIds, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
+        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -210,7 +210,7 @@ public class PriceServiceTest {
     public void shouldGetPricesByProductIdsIdAndPricehierarchyAndNoDates() {
         when(priceRepository.findByProductIdInAndHierarchyType(productsIds, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, null);
+        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, null);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -221,7 +221,7 @@ public class PriceServiceTest {
         when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(null);
 
         try {
-            priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
+            priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
             fail("Expected an exception to be thrown as price does not exist");
         } catch (NoPriceFoundException e) {
             assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));

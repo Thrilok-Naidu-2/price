@@ -108,7 +108,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceByProductId() {
-        when(priceService.getPriceByProductId(PRODUCT_ID)).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -121,7 +121,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGet404ForUnavailablePriceByProductId() {
-        when(priceService.getPriceByProductId(PRODUCT_ID)).thenThrow(new NoPriceFoundException(NO_PRICE_WITH_PRICE_1234_FOUND));
+        when(priceService.getPrice(PRODUCT_ID)).thenThrow(new NoPriceFoundException(NO_PRICE_WITH_PRICE_1234_FOUND));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -179,7 +179,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndPriceHierarchy() {
-        when(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, null)).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, null)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -192,7 +192,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -207,7 +207,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndPriceHierarchy() {
-        when(priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, null)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, null)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -222,7 +222,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
