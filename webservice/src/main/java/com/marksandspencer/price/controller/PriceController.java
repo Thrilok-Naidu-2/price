@@ -1,31 +1,28 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.domain.PriceHierarchy;
-import com.marksandspencer.price.exception.DateFormatException;
-import com.marksandspencer.price.utility.DateUtility;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.ProductIds;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceList;
 import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.response.MessageResponse;
+import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.service.PriceService;
+import com.marksandspencer.price.utility.DateUtility;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
-import org.apache.commons.lang.StringUtils;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-
-import java.util.stream.Stream;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json"})
@@ -62,7 +59,7 @@ public class PriceController {
                                                                                        @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                        @RequestParam(value = "endDate", required = false) final String endDate) {
-        validateDateRange(startDate, endDate);
+        DateUtility.validateDateRange(startDate, endDate);
         return new ResponseEntity<>((priceService.getPricesByProductIdsAndHierarchyTypeAndValidityDates(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
@@ -71,34 +68,8 @@ public class PriceController {
                                                                                      @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                      @RequestParam(value = "endDate", required = false) final String endDate) {
-	    validateDateRange(startDate, endDate);
+	    DateUtility.validateDateRange(startDate, endDate);
 	    return new ResponseEntity<>(priceService.getPriceByProductIdAndHierarchyTypeAndValidityDates(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
-    }
-
-    private void validateDateRange(final String startDate, final String endDate) {
-	    if (!stringsContainEmptyString(startDate, endDate)) {
-            validateDate(startDate);
-            validateDate(endDate);
-            validateDateIsBeforeDate(startDate, endDate);
-        }
-    }
-
-    private void validateDate(final String date) {
-	    if (date != null & StringUtils.isNotEmpty(date)) {
-            if (!DateUtility.isDateValidFormat(date)) {
-                throw new DateFormatException("Date " + date + " is in invalid format");
-            }
-        }
-    }
-
-    private void validateDateIsBeforeDate(final String startDate, final String endDate) {
-        if (!DateUtility.dateIsAfterOrEqualsGivenDate(endDate, startDate)) {
-            throw new IllegalArgumentException("Start date of " + startDate + " must be after end date of " + endDate);
-        }
-    }
-
-    private boolean stringsContainEmptyString(final String... strings) {
-        return Stream.of(strings).anyMatch(string -> string == null || string.isEmpty());
     }
 
     @ExceptionHandler(DateFormatException.class)
