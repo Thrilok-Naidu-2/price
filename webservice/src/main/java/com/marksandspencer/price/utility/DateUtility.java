@@ -40,15 +40,15 @@ public class DateUtility {
 		return firstDateFormatted.isEqual(secondDateFormatted) || firstDateFormatted.isAfter(secondDateFormatted);
 	}
 
-	public static void validateDateRange(final String startDate, final String endDate) {
-		validateDate(startDate);
-		validateDate(endDate);
-		validateDateIsBeforeDate(startDate, endDate);
+	public static void validateDate(final String date) {
+		if (!CommonUtils.isEmptyString(date) && !isDateValidFormat(date)) {
+			throw new DateFormatException("Date " + date + " is in invalid format");
+		}
 	}
 
-	private static void validateDate(final String date) {
-		if (!CommonUtils.isEmptyString(date) && !DateUtility.isDateValidFormat(date)) {
-			throw new DateFormatException("Date " + date + " is in invalid format");
+	public static void validateDateRange(final String startDate, final String endDate) {
+		if (!CommonUtils.hasEmptyString(startDate, endDate)) {
+			validateDateIsBeforeDate(startDate, endDate);
 		}
 	}
 

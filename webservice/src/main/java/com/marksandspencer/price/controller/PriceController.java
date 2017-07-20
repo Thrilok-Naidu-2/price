@@ -9,7 +9,6 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.service.PriceService;
-import com.marksandspencer.price.utility.CommonUtils;
 import com.marksandspencer.price.utility.DateUtility;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -60,9 +59,9 @@ public class PriceController {
                                                                                        @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                        @RequestParam(value = "endDate", required = false) final String endDate) {
-        if (!CommonUtils.hasEmptyString(startDate, endDate)) {
-            DateUtility.validateDateRange(startDate, endDate);
-        }
+        DateUtility.validateDate(startDate);
+        DateUtility.validateDate(endDate);
+        DateUtility.validateDateRange(startDate, endDate);
         return new ResponseEntity<>((priceService.getPrices(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
@@ -71,9 +70,9 @@ public class PriceController {
                                                                                      @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                      @RequestParam(value = "endDate", required = false) final String endDate) {
-        if (!CommonUtils.hasEmptyString(startDate, endDate)) {
-            DateUtility.validateDateRange(startDate, endDate);
-        }
+        DateUtility.validateDate(startDate);
+        DateUtility.validateDate(endDate);
+        DateUtility.validateDateRange(startDate, endDate);
 	    return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
 
