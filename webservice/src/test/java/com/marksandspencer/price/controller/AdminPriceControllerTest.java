@@ -4,6 +4,7 @@ import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
+import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
@@ -75,7 +76,7 @@ public class AdminPriceControllerTest {
 
     @Before
     public void setup() {
-        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new AdminPriceController(adminPriceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver());
+        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new AdminPriceController(adminPriceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
     }
 

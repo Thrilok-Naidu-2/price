@@ -78,4 +78,14 @@ public class AcceptanceTest {
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockPriceService, times(1)).getPriceByProductId(anyString());
 	}
+
+	@Test
+	public void shouldThrowDateFormatException(){
+
+	}
+
+	@Test
+	public void shouldThrowNoPriceFoundException(){
+
+	}
 }

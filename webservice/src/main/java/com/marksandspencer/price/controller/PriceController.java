@@ -7,8 +7,6 @@ import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.PriceList;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.response.MessageResponse;
-import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.service.PriceService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -23,7 +21,6 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json"})
@@ -83,13 +80,4 @@ public class PriceController {
         }
     }
 
-    @ExceptionHandler(DateFormatException.class)
-    public ResponseEntity<MessageResponse> dateFormatExceptionhandler(final DateFormatException ex) {
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
-    }
-
-    @ExceptionHandler(NoPriceFoundException.class)
-    public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
-    }
 }
