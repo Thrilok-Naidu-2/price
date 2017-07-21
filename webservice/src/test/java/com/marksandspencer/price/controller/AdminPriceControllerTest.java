@@ -63,10 +63,6 @@ public class AdminPriceControllerTest {
 
 	private static final String POST_LABEL_TYPE_BODY_JSON = "{\"labelType\": \"J\"}";
 
-	private static final String POST_LABEL_TYPE_BODY_XML = "<labelType>"
-            + "<labelType>J</labelType>"
-            + "</labelType>";
-
     private final AdminPriceService adminPriceService = mock(AdminPriceServiceImpl.class);
 
     private final Map<String, String> request = new HashMap<>();

@@ -22,11 +22,6 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceByProductId(final String productId) {
-		return PriceFactory.getPrice();
-	}
-
-	@Override
 	public Price addPrice(final Price price) {
 		return PriceFactory.getPrice();
 	}
@@ -43,6 +38,11 @@ public class PriceServiceMockImpl implements PriceService {
 
 	@Override
 	public void deleteByProductId(final String productId) {
+	}
+
+	@Override
+	public Price getPrice(final String productId) {
+		return PriceFactory.getPrice();
 	}
 
     public Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate) {

@@ -1,5 +1,7 @@
 package com.marksandspencer.price.utility;
 
+import com.marksandspencer.price.exception.DateFormatException;
+
 import java.time.DateTimeException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -36,5 +38,23 @@ public class DateUtility {
 		final LocalDateTime firstDateFormatted = LocalDateTime.parse(firstDate, formatter);
 		final LocalDateTime secondDateFormatted = LocalDateTime.parse(secondDate, formatter);
 		return firstDateFormatted.isEqual(secondDateFormatted) || firstDateFormatted.isAfter(secondDateFormatted);
+	}
+
+	public static void validateDate(final String date) {
+		if (!CommonUtils.isEmptyString(date) && !isDateValidFormat(date)) {
+			throw new DateFormatException("Date " + date + " is in invalid format");
+		}
+	}
+
+	public static void validateDateRange(final String startDate, final String endDate) {
+		if (!CommonUtils.hasEmptyString(startDate, endDate)) {
+			validateDateIsBeforeDate(startDate, endDate);
+		}
+	}
+
+	private static void validateDateIsBeforeDate(final String startDate, final String endDate) {
+		if (!DateUtility.dateIsAfterOrEqualsGivenDate(endDate, startDate)) {
+			throw new IllegalArgumentException("Start date of " + startDate + " must be after end date of " + endDate);
+		}
 	}
 }
