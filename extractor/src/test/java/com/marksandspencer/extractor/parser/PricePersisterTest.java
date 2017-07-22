@@ -34,19 +34,19 @@ public class PricePersisterTest {
 	@Test
 	public void shouldSaveNewPrice() {
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
-		final List<Price> newPriceList = PriceFactory.getPriceList(newPrice);
+		//final List<Price> newPriceList = PriceFactory.getPriceList(newPrice);
 		when(mockPriceRepository.findByProductId(any())).thenReturn(null);
-		pricePersister.savePrice(newPriceList);
+		pricePersister.savePrice(newPrice);
 		verify(mockPriceRepository, times(1)).save(newPrice);
 	}
 
 	@Test
 	public void shouldUpdatePriceWithNewHierarchyType() {
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
-		final List<Price> newPriceList = PriceFactory.getPriceList(newPrice);
+		//final List<Price> newPriceList = PriceFactory.getPriceList(newPrice);
 		final Price existingPrice = PriceFactory.getExistingPrice();
 		when(mockPriceRepository.findByProductId(any())).thenReturn(existingPrice);
-		pricePersister.savePrice(newPriceList);
+		pricePersister.savePrice(newPrice);
 		verify(mockPriceRepositoryImpl, times(1)).updateHierarchy(newPrice);
 		verify(mockPriceRepositoryImpl, times(0)).removePriceHierarchy(any(), any());
 	}
@@ -54,10 +54,10 @@ public class PricePersisterTest {
 	@Test
 	public void shouldUpdatePriceHierarchyWithLatestPriceDetails() {
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
-		final List<Price> newPriceList = PriceFactory.getPriceList(newPrice);
+		//final List<Price> newPriceList = PriceFactory.getPriceList(newPrice);
 		final Price existingPrice = PriceFactory.getExistingPriceWithSameHierarchyType();
 		when(mockPriceRepository.findByProductId(any())).thenReturn(existingPrice);
-		pricePersister.savePrice(newPriceList);
+		pricePersister.savePrice(newPrice);
 		verify(mockPriceRepositoryImpl, times(1)).removePriceHierarchy(any(), any());
 		verify(mockPriceRepositoryImpl, times(1)).updateHierarchy(newPrice);
 	}

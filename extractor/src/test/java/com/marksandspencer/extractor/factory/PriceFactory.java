@@ -47,7 +47,7 @@ public class PriceFactory {
 
 	private static final LocalDate fourthValidTo = LocalDate.parse("9999-12-31");
 
-	private static final LocalDateTime createdTimestamp = LocalDateTime.parse("2017-05-12T08:39:13");
+	private static final LocalDateTime createdTimestamp = LocalDateTime.parse("2017-05-12T08:40:13");
 
 	public static Price getPriceWithMainChainSite() {
 		final PriceInfo newPriceInfo = new PriceInfo();

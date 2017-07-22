@@ -48,6 +48,8 @@ public class PriceAcceptanceTest {
 
 	private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
+	private final String outOfSequencePriceFile = "sample-price-out-of-sequence.xml";
+
 	private final String priceFileWithMainChainSiteTypeAndMultipleUom = "sample-price-mainchain.xml";
 
 	private final String priceFileWithOutletType = "sample-price-with-outlet-sitetype.xml";
@@ -112,6 +114,14 @@ public class PriceAcceptanceTest {
 		assertResponseForFullPriceWithMainChainSiteAndPastAndFutureRecords();
 	}
 
+	@Test
+	public void shouldNotSaveOutofSequencePriceMessage() throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteType);
+		addMessageFromFile(outOfSequencePriceFile);
+		processMessage();
+		assertResponseForOutofSequenceMessage();
+	}
+
 
 
 	private void addMessageFromFile(final String message) throws Exception {
@@ -127,6 +137,7 @@ public class PriceAcceptanceTest {
 			Thread.sleep(5000);
 		}
 	}
+
 
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
 		Thread.sleep(2000);
@@ -151,6 +162,10 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
+	private void assertResponseForOutofSequenceMessage() {
+		assertResponseForFullPriceWithMainChainSite();
+	}
+
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
@@ -165,4 +180,14 @@ public class PriceAcceptanceTest {
 		final String articleNo = i0020Message.getPayload().getAssortmentList().get(0).getArticleNo();
 		return articleNo;
 	}
+
+/*	private void buildPriceMessageFromFile(String fileName) {
+		final I0020Message i0020Message = (I0020Message) FileUtils.convertXmlFileToObject(fileName, I0020Message.class);
+		List<String> productIds = i0020Message.getPayload().getAssortmentList().stream().map(assortmentList -> assortmentList.getArticleNo()).collect(Collectors.toList());
+
+	}
+
+	private List<Price> findPriceInRepository(List<String> productIds)  {
+		return productIds.stream().map(productId -> priceRepository.findByProductId(productId)).collect(Collectors.toList());
+	}*/
 }
