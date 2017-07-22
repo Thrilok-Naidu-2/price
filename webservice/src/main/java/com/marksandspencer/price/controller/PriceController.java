@@ -1,29 +1,28 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.domain.PriceHierarchy;
-import com.marksandspencer.price.exception.DateFormatException;
-import com.marksandspencer.price.utility.DateUtility;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.ProductIds;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceList;
 import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.response.MessageResponse;
+import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.service.PriceService;
+import com.marksandspencer.price.utility.DateUtility;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
-import org.apache.commons.lang.StringUtils;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json"})
@@ -52,7 +51,7 @@ public class PriceController {
 
 	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<Price> getPriceByProductId(@PathVariable final String productId) {
-		return new ResponseEntity<>(priceService.getPriceByProductId(productId), HttpStatus.OK);
+		return new ResponseEntity<>(priceService.getPrice(productId), HttpStatus.OK);
 	}
 
     @RequestMapping(value = "/v1/retailPrice/{priceHierarchy}", method = RequestMethod.POST, consumes = {"application/json", "application/xml"})
@@ -60,8 +59,9 @@ public class PriceController {
                                                                                        @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                        @RequestParam(value = "endDate", required = false) final String endDate) {
-        validateDate(startDate);
-        validateDate(endDate);
+        DateUtility.validateDate(startDate);
+        DateUtility.validateDate(endDate);
+        DateUtility.validateDateRange(startDate, endDate);
         return new ResponseEntity<>((priceService.getPrices(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
@@ -70,17 +70,10 @@ public class PriceController {
                                                                                      @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) final String startDate,
                                                                                      @RequestParam(value = "endDate", required = false) final String endDate) {
-	    validateDate(startDate);
-        validateDate(endDate);
+        DateUtility.validateDate(startDate);
+        DateUtility.validateDate(endDate);
+        DateUtility.validateDateRange(startDate, endDate);
 	    return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
-    }
-
-    private void validateDate(final String date) {
-	    if (date != null & StringUtils.isNotEmpty(date)) {
-            if (!DateUtility.isDateValidFormat(date)) {
-                throw new DateFormatException("Date " + date + " is in invalid format");
-            }
-        }
     }
 
     @ExceptionHandler(DateFormatException.class)
@@ -91,5 +84,10 @@ public class PriceController {
     @ExceptionHandler(NoPriceFoundException.class)
     public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {
         return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<MessageResponse> illegalArgumentExceptionHandler(final IllegalArgumentException ex) {
+	    return new ResponseEntity<MessageResponse>(new MessageResponse(ex.getMessage()), HttpStatus.BAD_REQUEST);
     }
 }

@@ -72,10 +72,10 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetPrice() {
 		final String path = baseUrl + port + priceServiceUri + productId;
-		when(mockPriceService.getPriceByProductId(productId)).thenReturn(PriceFactory.getPrice());
+		when(mockPriceService.getPrice(productId)).thenReturn(PriceFactory.getPrice());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
-		verify(mockPriceService, times(1)).getPriceByProductId(anyString());
+		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 }
