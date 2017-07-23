@@ -82,9 +82,8 @@ public class PriceMessageHandler {
 		final Price existingPrice = priceRepository.findByProductId(latestPrice.getProductId());
 		if (checkPriceIsLatest( latestPrice, existingPrice)) {
 			pricePersister.savePrice(latestPrice);
-		}
-		else {
-			logger.info("ProductId : " + latestPrice.getProductId()+ " at Offset :" + offset + " out of sequence");
+		} else {
+			logger.info("ProductId : " + latestPrice.getProductId() + " at Offset :" + offset + " out of sequence");
 		}
 
 	}
