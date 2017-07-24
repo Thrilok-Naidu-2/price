@@ -29,44 +29,38 @@ public class PricePersister {
 	@Autowired
 	private PriceRepositoryImpl priceRepositoryImpl;
 
-	public void savePrice(final List<Price> priceList) {
+	public void savePrice(final Price price) {
 		boolean status = true;
-		final int priceSize = ( priceList != null ? priceList.size() : 0 );
-		int index = 1;
-		for (Price newPrice: priceList) {
-			logger.info("Storing Price " + index + " of " + priceSize + " prices found. The current price's productID is: " + newPrice.getProductId());
-			final List<PriceHierarchy> newPriceHierarchies = newPrice.getPriceHierarchies();
-			final PriceHierarchy priceHierarchy = newPriceHierarchies.get(0);
-			final List<PriceInfo> newPriceInfoList = priceHierarchy.getPriceInfoList();
-			arrangeDatesInSequence(newPriceInfoList);
-			//TODO can be improved by using hierarchytype in the query. need to be looked when moved to pure mongo
-			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
-			if (existingPrice == null) {
-				priceRepository.save(newPrice);
-				logger.info("Price with product ID: " + newPrice.getProductId() + " saved successfully");
-			} else if (existingPrice != null)  {
-				logger.info("Price with product ID: " + newPrice.getProductId() + " already exists");
-				final List<PriceHierarchy> existingPriceHierarchies = filterByHierarchyType(existingPrice, priceHierarchy.getHierarchyType());
-				if (existingPriceHierarchies != null && existingPriceHierarchies.size() > 0) {
-					final PriceHierarchy existingPriceHierarchy = existingPriceHierarchies.get(0);
-					final List<PriceInfo> existingPricePriceInfoList = existingPriceHierarchy.getPriceInfoList();
-					final PriceInfo newPriceInfo = newPriceInfoList.get(0);
-					for (PriceInfo existingPriceInfo: existingPricePriceInfoList) {
-						if (status) {
-							if (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo())) {
-								existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-								status = false;
-							}
-							newPriceInfoList.add(existingPriceInfo);
+		final List<PriceHierarchy> newPriceHierarchies = price.getPriceHierarchies();
+		final PriceHierarchy priceHierarchy = newPriceHierarchies.get(0);
+		final List<PriceInfo> newPriceInfoList = priceHierarchy.getPriceInfoList();
+		arrangeDatesInSequence(newPriceInfoList);
+		//TODO can be improved by using hierarchytype in the query. need to be looked when moved to pure mongo
+		final Price existingPrice = priceRepository.findByProductId(price.getProductId());
+		if (existingPrice == null) {
+			priceRepository.save(price);
+			logger.info("Price with product ID: " + price.getProductId() + " saved successfully");
+		} else if (existingPrice != null)  {
+			logger.info("Price with product ID: " + price.getProductId() + " already exists");
+			final List<PriceHierarchy> existingPriceHierarchies = filterByHierarchyType(existingPrice, priceHierarchy.getHierarchyType());
+			if (existingPriceHierarchies != null && existingPriceHierarchies.size() > 0) {
+				final PriceHierarchy existingPriceHierarchy = existingPriceHierarchies.get(0);
+				final List<PriceInfo> existingPricePriceInfoList = existingPriceHierarchy.getPriceInfoList();
+				final PriceInfo newPriceInfo = newPriceInfoList.get(0);
+				for (PriceInfo existingPriceInfo: existingPricePriceInfoList) {
+					if (status) {
+						if (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo())) {
+							existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+							status = false;
 						}
+						newPriceInfoList.add(existingPriceInfo);
 					}
-					Collections.sort(priceHierarchy.getPriceInfoList(), (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
-					priceRepositoryImpl.removePriceHierarchy(existingPrice.getProductId(), existingPriceHierarchy.getHierarchyType());
 				}
-				priceRepositoryImpl.updateHierarchy(newPrice);
-				logger.info("Price with product ID: " + newPrice.getProductId() + " updated successfully");
+				Collections.sort(priceHierarchy.getPriceInfoList(), (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+				priceRepositoryImpl.removePriceHierarchy(existingPrice.getProductId(), existingPriceHierarchy.getHierarchyType());
 			}
-			index++;
+			priceRepositoryImpl.updateHierarchy(price);
+			logger.info("Price with product ID: " + price.getProductId() + " updated successfully");
 		}
 	}
 
