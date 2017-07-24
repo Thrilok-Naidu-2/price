@@ -1,8 +1,10 @@
 package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.SecurityConfig;
+import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
+import com.mongodb.MongoException;
 import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -22,6 +24,8 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.CoreMatchers.containsString;
+import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.times;
@@ -85,7 +89,26 @@ public class AcceptanceTest {
 	}
 
 	@Test
-	public void shouldThrowNoPriceFoundException(){
+	public void shouldThrowNoPriceFoundException() {
+		String errorMessage = "test error message that should be output in response body";
+		final String path = baseUrl + port + priceServiceUri + productId;
+		when(mockPriceService.getPriceByProductId(productId)).thenThrow(new NoPriceFoundException(errorMessage));
 
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_NOT_FOUND)
+				.body("message", containsString(errorMessage));
+		verify(mockPriceService, times(1)).getPriceByProductId(anyString());
+	}
+
+	@Test
+	public void shouldThrowInternalServerErrorForDbDownException() {
+		String errorMessage = "test error message that should not be output in response body";
+		final String path = baseUrl + port + priceServiceUri + productId;
+		when(mockPriceService.getPriceByProductId(productId)).thenThrow(new MongoException(errorMessage));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
+				.body("message", not( containsString(errorMessage)));
+		verify(mockPriceService, times(1)).getPriceByProductId(anyString());
 	}
 }

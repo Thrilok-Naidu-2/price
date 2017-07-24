@@ -27,22 +27,8 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public Price addPrice(final Price price) {
-		return PriceFactory.getPrice();
-	}
-
-	@Override
-	public Price updatePrice(final Price price) {
-		return PriceFactory.getPrice();
-	}
-
-	@Override
 	public boolean existsByProductId(final String productId) {
 		return false;
-	}
-
-	@Override
-	public void deleteByProductId(final String productId) {
 	}
 
     public Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate) {

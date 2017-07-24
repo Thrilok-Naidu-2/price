@@ -4,8 +4,6 @@ import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.exception.NoPriceFoundException;
-import com.marksandspencer.price.exception.PriceAlreadyExistsException;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.DateUtility;
@@ -39,38 +37,10 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public Price addPrice(final Price price) {
-		if (this.existsByProductId(price.getProductId())) {
-			throw new PriceAlreadyExistsException("The given price already exists");
-		}
-		save(price);
-		return price;
-	}
-
-	@Override
-	public Price updatePrice(final Price price) {
-		if (this.existsByProductId(price.getProductId())) {
-			price.setProductId(this.getPriceByProductId(price.getProductId()).getProductId());
-			save(price);
-		} else {
-			throw new NoPriceFoundException("Unable to find the given Price:" + price.getProductId());
-		}
-		return price;
-	}
-
-	@Override
 	public boolean existsByProductId(final String productId) {
 		return priceRepository.findByProductId(productId) != null && StringUtils.isNotEmpty(priceRepository.findByProductId(productId).getProductId());
 	}
 
-	@Override
-	public void deleteByProductId(final String productId) {
-		priceRepository.delete(priceRepository.findByProductId(productId).getProductId());
-	}
-
-	private void save(final Price price) {
-		priceRepository.save(price);
-    }
 
 	@Override
 	public Price getPrice(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
