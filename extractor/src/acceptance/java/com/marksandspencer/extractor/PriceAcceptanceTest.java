@@ -56,6 +56,9 @@ public class PriceAcceptanceTest {
 
 	private final String priceFileWithMainChainSiteTypeTypeAndMultiplePrices = "sample-price-with-mainchain-site-future-records.xml";
 
+	private final String duplicatePriceFileWithMainChainSiteType = "sample-price.xml";
+
+
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
@@ -122,6 +125,13 @@ public class PriceAcceptanceTest {
 		assertResponseForOutofSequenceMessage();
 	}
 
+	@Test
+	public void shouldNotSaveDuplicatePriceMessage() throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteType);
+		addMessageFromFile(duplicatePriceFileWithMainChainSiteType);
+		processMessage();
+		assertResponseForDuplicateMessage();
+	}
 
 
 	private void addMessageFromFile(final String message) throws Exception {
@@ -165,6 +175,11 @@ public class PriceAcceptanceTest {
 	private void assertResponseForOutofSequenceMessage() {
 		assertResponseForFullPriceWithMainChainSite();
 	}
+
+	private void assertResponseForDuplicateMessage() {
+		assertResponseForFullPriceWithMainChainSite();
+	}
+
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();

@@ -83,7 +83,7 @@ public class PriceMessageHandler {
 		if (checkPriceIsLatest( latestPrice, existingPrice)) {
 			pricePersister.savePrice(latestPrice);
 		} else {
-			logger.info("ProductId : " + latestPrice.getProductId() + " at Offset :" + offset + " out of sequence");
+			logger.info("ProductId : " + latestPrice.getProductId() + " at Offset " + offset + " out of sequence");
 		}
 
 	}
