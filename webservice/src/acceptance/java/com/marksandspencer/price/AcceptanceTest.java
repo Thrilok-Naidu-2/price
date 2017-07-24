@@ -76,11 +76,11 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetPrice() {
 		final String path = baseUrl + port + priceServiceUri + productId;
-		when(mockPriceService.getPriceByProductId(productId)).thenReturn(PriceFactory.getPrice());
+		when(mockPriceService.getPrice(productId)).thenReturn(PriceFactory.getPrice());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
-		verify(mockPriceService, times(1)).getPriceByProductId(anyString());
+		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
 	@Test
@@ -92,23 +92,23 @@ public class AcceptanceTest {
 	public void shouldThrowNoPriceFoundException() {
 		String errorMessage = "test error message that should be output in response body";
 		final String path = baseUrl + port + priceServiceUri + productId;
-		when(mockPriceService.getPriceByProductId(productId)).thenThrow(new NoPriceFoundException(errorMessage));
+		when(mockPriceService.getPrice(productId)).thenThrow(new NoPriceFoundException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_NOT_FOUND)
 				.body("message", containsString(errorMessage));
-		verify(mockPriceService, times(1)).getPriceByProductId(anyString());
+		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
 	@Test
 	public void shouldThrowInternalServerErrorForDbDownException() {
 		String errorMessage = "test error message that should not be output in response body";
 		final String path = baseUrl + port + priceServiceUri + productId;
-		when(mockPriceService.getPriceByProductId(productId)).thenThrow(new MongoException(errorMessage));
+		when(mockPriceService.getPrice(productId)).thenThrow(new MongoException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
 				.body("message", not( containsString(errorMessage)));
-		verify(mockPriceService, times(1)).getPriceByProductId(anyString());
+		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 }

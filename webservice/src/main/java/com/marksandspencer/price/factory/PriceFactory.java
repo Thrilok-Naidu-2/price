@@ -55,12 +55,25 @@ public class PriceFactory {
 	 * @return mocked price object
 	 */
 	public static Price getPrice(final String priceId) {
-        final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount("10000");
-        priceInfo.setValidFrom("2017-04-08T23:00:00Z");
-        priceInfo.setValidTo("2017-05-08T23:00:00Z");
-        priceInfo.setCurrency("Euro");
-        priceInfo.setPriceTypeIndicator("priceTypeIndicator");
+		final Price price = getBasicPrice(priceId);
+
+        final AdminPrice adminPrice = getAdminPrice();
+        price.setAdminPrice(adminPrice);
+
+		return price;
+	}
+
+	public static Price getBasicPrice() {
+		return PriceFactory.getBasicPrice(DEFAULT_PRICE_ID);
+	}
+
+	public static Price getBasicPrice(final String priceId) {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setAmount("10000");
+		priceInfo.setValidFrom("2017-04-08T23:00:00Z");
+		priceInfo.setValidTo("2017-05-08T23:00:00Z");
+		priceInfo.setCurrency("Euro");
+		priceInfo.setPriceTypeIndicator("priceTypeIndicator");
 
 		final PriceInfo priceInfo2 = new PriceInfo();
 		priceInfo2.setAmount("10030");
@@ -69,23 +82,21 @@ public class PriceFactory {
 		priceInfo2.setCurrency("Euro");
 		priceInfo2.setPriceTypeIndicator("priceTypeIndicator");
 
-        final ArrayList<PriceInfo> priceInfoList = new ArrayList<PriceInfo>();
-        priceInfoList.add(priceInfo);
-        priceInfoList.add(priceInfo2);
+		final ArrayList<PriceInfo> priceInfoList = new ArrayList<PriceInfo>();
+		priceInfoList.add(priceInfo);
+		priceInfoList.add(priceInfo2);
 
-        final PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
-        priceHierarchy.setPriceInfoList(priceInfoList);
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
+		priceHierarchy.setPriceInfoList(priceInfoList);
 
-        final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
-        priceHierarchies.add(priceHierarchy);
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
 
-        final AdminPrice adminPrice = getAdminPrice();
+		final Price price = new Price();
+		price.setProductId(priceId);
+		price.setPriceHierarchies(priceHierarchies);
 
-	    final Price price = new Price();
-        price.setProductId(priceId);
-        price.setPriceHierarchies(priceHierarchies);
-        price.setAdminPrice(adminPrice);
 		return price;
 	}
 

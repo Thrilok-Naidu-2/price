@@ -22,13 +22,13 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceByProductId(final String productId) {
-		return PriceFactory.getPrice();
+	public boolean existsByProductId(final String productId) {
+		return false;
 	}
 
 	@Override
-	public boolean existsByProductId(final String productId) {
-		return false;
+	public Price getPrice(final String productId) {
+		return PriceFactory.getPrice();
 	}
 
     public Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate) {

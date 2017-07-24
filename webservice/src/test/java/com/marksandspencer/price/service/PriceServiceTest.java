@@ -4,6 +4,7 @@ import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
@@ -24,6 +25,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.fail;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -36,10 +38,6 @@ public class PriceServiceTest {
     private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
     private static final String CURRENCY = "Euro";
-
-    private static final String PRICE_HIERARCHY = "OUTLET";
-
-    private static final String SITE_NO = "SiteNo";
 
     private static final int PAGE_NO = 0;
 
@@ -82,7 +80,7 @@ public class PriceServiceTest {
     @Test
     public void shouldGetPriceByProductId() {
         when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(PRICE_1);
-        final Price price = priceService.getPriceByProductId(PRODUCT_ID);
+        final Price price = priceService.getPrice(PRODUCT_ID);
 
         assertNotNull(price);
         assertThat(price.getProductId(), is(PRODUCT_ID));
@@ -183,5 +181,37 @@ public class PriceServiceTest {
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
+    }
+
+    @Test
+    public void shouldGetPricesByProductIdsIdAndPricehierarchyAndStartDate() {
+        when(priceRepository.findByProductIdInAndHierarchyType(productsIds, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+
+        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, null);
+
+        assertNotNull(prices);
+        assertThat(prices.size() , is(2));
+    }
+
+    @Test
+    public void shouldGetPricesByProductIdsIdAndPricehierarchyAndEndDate() {
+        when(priceRepository.findByProductIdInAndHierarchyType(productsIds, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+
+        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, END_DATE);
+
+        assertNotNull(prices);
+        assertThat(prices.size() , is(2));
+    }
+
+    @Test
+    public void shouldGetPriceNotFoundForUnavailablePrice() {
+        when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(null);
+
+        try {
+            priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
+            fail("Expected an exception to be thrown as price does not exist");
+        } catch (NoPriceFoundException e) {
+            assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));
+        }
     }
 }
