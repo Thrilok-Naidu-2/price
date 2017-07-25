@@ -77,7 +77,8 @@ public class PriceMessageHandler {
 			if (priceSize > 0) {
 				int index = 1;
 				for (Price price: priceList) {
-					logger.info("Storing Price " + index + " of " + priceSize + " prices found. The current price's productID is: " + price.getProductId());
+					MDC.put("productID", price.getProductId());
+					logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
 					processLatestPrices(price, record.offset());
 					index++;
 				}
@@ -92,7 +93,7 @@ public class PriceMessageHandler {
 		if (checkPriceIsLatest( latestPrice, existingPrice)) {
 			pricePersister.savePrice(latestPrice);
 		} else {
-			logger.info("ProductId : " + latestPrice.getProductId() + " at Offset " + offset + " out of sequence");
+			logger.info("ProductId out of sequence");
 		}
 
 	}
