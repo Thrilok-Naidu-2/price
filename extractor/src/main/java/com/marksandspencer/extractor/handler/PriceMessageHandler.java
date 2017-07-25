@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.parser.I0020Parser;
 import com.marksandspencer.extractor.parser.PriceExtractor;
 import com.marksandspencer.extractor.parser.PricePersister;
+import com.marksandspencer.extractor.repository.PriceRepository;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +13,8 @@ import org.jboss.logging.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -28,6 +31,9 @@ public class PriceMessageHandler {
 
 	@Autowired
 	private PriceExtractor priceExtractor;
+
+	@Autowired
+	private PriceRepository priceRepository;
 
 	public void processMessage(final ConsumerRecord<?, ?> record) {
 		try {
@@ -54,7 +60,7 @@ public class PriceMessageHandler {
 				logger.info("Parsing message. No Message ID found");
 			}
 
-			List<Price> priceList = null;
+			List<Price> priceList = Collections.emptyList();
 
 			try {
 				priceList = priceExtractor.parse(i0020Message);
@@ -68,8 +74,32 @@ public class PriceMessageHandler {
 
 			logger.info(priceSize + " prices found. Now attempting to save all " + priceSize + " prices found");
 
-			pricePersister.savePrice(priceList);
-		} finally {
+		if (priceSize > 0) {
+			int index = 1;
+			for (Price price: priceList) {
+				logger.info("Storing Price " + index + " of " + priceSize + " prices found. The current price's productID is: " + price.getProductId());
+				processLatestPrices(price, record.offset());
+				index++;
+			}
+		}
+	}
+
+	private void processLatestPrices(final Price latestPrice, final long offset) {
+		final Price existingPrice = priceRepository.findByProductId(latestPrice.getProductId());
+		if (checkPriceIsLatest( latestPrice, existingPrice)) {pricePersister.savePrice(latestPrice);
+		} else {
+			logger.info("ProductId : " + latestPrice.getProductId() + " at Offset " + offset + " out of sequence");
+		}
+
+	}
+
+	private boolean checkPriceIsLatest(final Price latestPrice, final Price existingPrice) {
+		if (existingPrice == null) {
+			return true;
+		}
+		final LocalDateTime latestPriceCreatedTimeStamp = latestPrice.getCreatedTimeStamp();
+		final LocalDateTime existingPriceCreationTimestamp = existingPrice.getCreatedTimeStamp();
+		return existingPriceCreationTimestamp == null || (latestPriceCreatedTimeStamp != null && latestPriceCreatedTimeStamp.isAfter(existingPriceCreationTimestamp));} finally {
 			MDC.clear();
 		}
 	}
