@@ -1,9 +1,9 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceForm;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.factory.PriceFactory;
+import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
 import com.marksandspencer.price.service.PriceService;
 import org.junit.Before;
 import org.junit.Test;
@@ -19,10 +19,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Matchers.any;
-import static org.mockito.Mockito.atLeastOnce;
-import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -44,7 +41,7 @@ public class PriceWebControllerTest {
 	@Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
-		this.mockMvc = MockMvcBuilders.standaloneSetup(priceWebController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).build();
+		this.mockMvc = MockMvcBuilders.standaloneSetup(priceWebController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler()).build();
 	}
 
     @Test
@@ -60,22 +57,6 @@ public class PriceWebControllerTest {
 
     }
 
-    @Test
-    public void shouldAddPrice() throws Exception {
-        final PriceForm priceForm = getPriceForm();
-        final Price price = PriceFactory.createPrice(priceForm);
-        given(priceServiceMock.addPrice(any())).willReturn(price);
-        mockMvc.perform(post("/save/").param("productId", priceForm.getProductId()))
-		        .andExpect(status().is3xxRedirection());
-        verify(priceServiceMock, atLeastOnce()).addPrice(any());
-    }
-
-    @Test
-    public void shouldDeletePrice() throws Exception {
-        mockMvc.perform(post("/delete/{productId}", PRODUCT_ID))
-                .andExpect(status().is3xxRedirection());
-        verify(priceServiceMock, atLeastOnce()).deleteByProductId(PRODUCT_ID);
-    }
 
     private PriceForm getPriceForm() {
         final PriceForm priceForm = new PriceForm();

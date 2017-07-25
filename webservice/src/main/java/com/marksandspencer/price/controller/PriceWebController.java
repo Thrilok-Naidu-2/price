@@ -1,12 +1,9 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.domain.PriceForm;
-import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.servlet.ModelAndView;
@@ -27,17 +24,5 @@ public class PriceWebController {
 		mv.setViewName("price");
 
 		return mv;
-	}
-
-	@RequestMapping(value = "/save", method = RequestMethod.POST)
-	public String addPrice(@ModelAttribute(value = "price") final PriceForm priceForm) {
-		priceService.addPrice(PriceFactory.createPrice(priceForm));
-		return "redirect:/";
-	}
-
-	@RequestMapping(value = "/delete/{productId}", method = RequestMethod.POST)
-	public String deletePrice(@PathVariable final String productId) {
-		priceService.deleteByProductId(productId);
-		return "redirect:/";
 	}
 }

@@ -89,10 +89,10 @@ public class DownstreamIntegrationTest {
 			priceRepository.delete(newlyCreatedPrices);
 		}
 	}
-
+	
 	@Test
 	public void getsPrices() {
-		given().config(relaxedValidationConfig).get(path + V1 + "listing")
+		given().config(relaxedValidationConfig).get(path + V1 + "listing?page=0&size=99")
 				.then()
 				.statusCode(200)
 				.body("prices.listing.content.size()", equalTo(initialData + newlyCreatedPrices.size()));

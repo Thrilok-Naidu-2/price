@@ -26,10 +26,7 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
-import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class PriceServiceTest {
@@ -91,36 +88,6 @@ public class PriceServiceTest {
         assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom()));
         assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo()));
         assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getAmount()));
-    }
-
-    @Test
-    public void shouldAddPriceToRepository() {
-        when(priceRepository.save(PriceFactory.getPrice())).thenReturn(PRICE_1);
-
-        final Price price = priceService.addPrice(PriceFactory.getPrice());
-
-        assertNotNull(price);
-        assertThat(price.getProductId(), is(PRODUCT_ID));
-        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getCurrency(), is(CURRENCY));
-        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom()));
-        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo()));
-        assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getAmount()));
-    }
-
-    @Test
-    public void shouldUpdatePrice() {
-        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(PRICE_1);
-
-        priceService.updatePrice(PRICE_1);
-        verify(priceRepository, times(1)).save(PRICE_1);
-    }
-
-    @Test
-    public void shouldDeletePriceByPriceId() {
-        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(PRICE_1);
-
-        priceService.deleteByProductId(PRODUCT_ID);
-        verify(priceRepository, atLeastOnce()).delete(PRODUCT_ID);
     }
 
     @Test
