@@ -51,6 +51,10 @@ public class AcceptanceTest {
 
 	private String priceServiceUri = "/api/prices/v1/";
 
+	private String path = "";
+
+
+
 	@MockBean(name = "priceService")
 	private PriceService mockPriceService;
 
@@ -65,6 +69,11 @@ public class AcceptanceTest {
 
 	private static final String message = "message";
 
+	private static final String errorMessage = "test error message that should be output in response body";
+
+	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
+
+
 	@Autowired
 	private SecurityConfig securityConfig;
 
@@ -75,6 +84,7 @@ public class AcceptanceTest {
 	public void setup() {
 		final SecurityConfig.User user = securityConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
+		path = baseUrl + port + priceServiceUri + productId;
 	}
 
 	@AfterClass
@@ -84,7 +94,6 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetPrice() {
-		final String path = baseUrl + port + priceServiceUri + productId;
 		when(mockPriceService.getPrice(productId)).thenReturn(PriceFactory.getPrice());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -94,8 +103,6 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowDateFormatException() {
-		String errorMessage = "test error message that should be output in response body";
-		final String path = baseUrl + port + priceServiceUri + productId;
 		when(mockPriceService.getPrice(productId)).thenThrow(new NoPriceFoundException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -107,8 +114,6 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowNoPriceFoundException() {
-		String errorMessage = "test error message that should be output in response body";
-		final String path = baseUrl + port + priceServiceUri + productId;
 		when(mockPriceService.getPrice(productId)).thenThrow(new NoPriceFoundException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -119,9 +124,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowInternalServerErrorForDbDownException() {
-		String errorMessage = "test error message that should not be output in response body";
-		final String path = baseUrl + port + priceServiceUri + productId;
-		when(mockPriceService.getPrice(productId)).thenThrow(new MongoException(errorMessage));
+		when(mockPriceService.getPrice(productId)).thenThrow(new MongoException(hiddenErrorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
@@ -131,20 +134,17 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowInternalServerErrorForErrorHandledByResponseEntityExceptionHandler() {
-		String errorMessage = "test error message that should not be output in response body";
-		final String path = baseUrl + port + priceServiceUri + productId;
 		when(mockPriceService.getPrice(productId)).thenThrow(new AsyncRequestTimeoutException());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
-				.body(message, not( containsString(errorMessage)))
+				.body(message, not( containsString(hiddenErrorMessage)))
 				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
 	@Test
 	public void shouldThrowBadRequestException() {
-		String errorMessage = "test error message that should be output in response body";
 		final String path = baseUrl + port + priceServiceUri + "admin/labelType/" + productId;
 		when(mockAdminPriceService.updateLabelType(anyString(), anyString())).thenThrow(new IllegalArgumentException(errorMessage));
 
