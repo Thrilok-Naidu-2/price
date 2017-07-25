@@ -1,6 +1,7 @@
 package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.price.logging.LoggingFilter;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
@@ -11,6 +12,7 @@ import com.marksandspencer.price.service.impl.PriceServiceMockImpl;
 import com.mongodb.MongoClientOptions;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -83,6 +85,16 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		final ThymeleafViewResolver viewResolver = new ThymeleafViewResolver();
 		viewResolver.setTemplateEngine(getTemplateEngine());
 		return viewResolver;
+	}
+
+	@Bean
+	public FilterRegistrationBean filterBean() {
+		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+		filterRegBean.setFilter(new LoggingFilter());
+		filterRegBean.addUrlPatterns("/api/prices/v1/*");
+		filterRegBean.setEnabled(Boolean.TRUE);
+		filterRegBean.setName("Requestloggingfilter");
+		return filterRegBean;
 	}
 
 	@Bean

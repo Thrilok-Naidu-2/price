@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.repository.PriceRepository;
 
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
+import org.jboss.logging.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,11 +38,12 @@ public class PricePersister {
 		arrangeDatesInSequence(newPriceInfoList);
 		//TODO can be improved by using hierarchytype in the query. need to be looked when moved to pure mongo
 		final Price existingPrice = priceRepository.findByProductId(price.getProductId());
+        MDC.put("productID", price.getProductId());
 		if (existingPrice == null) {
 			priceRepository.save(price);
-			logger.info("Price with product ID: " + price.getProductId() + " saved successfully");
+			logger.info("Price saved successfully");
 		} else if (existingPrice != null)  {
-			logger.info("Price with product ID: " + price.getProductId() + " already exists");
+			logger.info("Price already exists");
 			final List<PriceHierarchy> existingPriceHierarchies = filterByHierarchyType(existingPrice, priceHierarchy.getHierarchyType());
 			if (existingPriceHierarchies != null && existingPriceHierarchies.size() > 0) {
 				final PriceHierarchy existingPriceHierarchy = existingPriceHierarchies.get(0);
@@ -60,7 +62,7 @@ public class PricePersister {
 				priceRepositoryImpl.removePriceHierarchy(existingPrice.getProductId(), existingPriceHierarchy.getHierarchyType());
 			}
 			priceRepositoryImpl.updateHierarchy(price);
-			logger.info("Price with product ID: " + price.getProductId() + " updated successfully");
+			logger.info("Price updated successfully");
 		}
 	}
 
