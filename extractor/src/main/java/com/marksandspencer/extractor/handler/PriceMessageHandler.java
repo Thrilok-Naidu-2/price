@@ -74,19 +74,23 @@ public class PriceMessageHandler {
 
 			logger.info(priceSize + " prices found. Now attempting to save all " + priceSize + " prices found");
 
-		if (priceSize > 0) {
-			int index = 1;
-			for (Price price: priceList) {
-				logger.info("Storing Price " + index + " of " + priceSize + " prices found. The current price's productID is: " + price.getProductId());
-				processLatestPrices(price, record.offset());
-				index++;
+			if (priceSize > 0) {
+				int index = 1;
+				for (Price price: priceList) {
+					logger.info("Storing Price " + index + " of " + priceSize + " prices found. The current price's productID is: " + price.getProductId());
+					processLatestPrices(price, record.offset());
+					index++;
+				}
 			}
+		} finally {
+			MDC.clear();
 		}
 	}
 
 	private void processLatestPrices(final Price latestPrice, final long offset) {
 		final Price existingPrice = priceRepository.findByProductId(latestPrice.getProductId());
-		if (checkPriceIsLatest( latestPrice, existingPrice)) {pricePersister.savePrice(latestPrice);
+		if (checkPriceIsLatest( latestPrice, existingPrice)) {
+			pricePersister.savePrice(latestPrice);
 		} else {
 			logger.info("ProductId : " + latestPrice.getProductId() + " at Offset " + offset + " out of sequence");
 		}
@@ -99,8 +103,6 @@ public class PriceMessageHandler {
 		}
 		final LocalDateTime latestPriceCreatedTimeStamp = latestPrice.getCreatedTimeStamp();
 		final LocalDateTime existingPriceCreationTimestamp = existingPrice.getCreatedTimeStamp();
-		return existingPriceCreationTimestamp == null || (latestPriceCreatedTimeStamp != null && latestPriceCreatedTimeStamp.isAfter(existingPriceCreationTimestamp));} finally {
-			MDC.clear();
-		}
+		return existingPriceCreationTimestamp == null || (latestPriceCreatedTimeStamp != null && latestPriceCreatedTimeStamp.isAfter(existingPriceCreationTimestamp));
 	}
 }
