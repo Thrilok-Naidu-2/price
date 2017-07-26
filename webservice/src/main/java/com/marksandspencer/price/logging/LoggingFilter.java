@@ -17,21 +17,21 @@ public class LoggingFilter implements Filter {
 
     Logger logger = LoggerFactory.getLogger(LoggingFilter.class);
 
-    public void init(final FilterConfig filterConfig) throws ServletException {
-        //Do nothing
-    }
+    public void init(final FilterConfig filterConfig) throws ServletException { }
 
     public void doFilter(final ServletRequest servletRequest, final ServletResponse servletResponse,
                          final FilterChain filterChain) throws IOException, ServletException {
-        final HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
-        MDC.put("transactionId", UUID.randomUUID().toString());
-        logger.info("request Uri: " + httpServletRequest.getRequestURI()
-                + (httpServletRequest.getQueryString() != null ? "?" + httpServletRequest.getQueryString() : ""));
-        filterChain.doFilter(servletRequest, servletResponse);
+        try {
+            final HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
+            MDC.put("transactionId", UUID.randomUUID().toString());
+            logger.info("request Uri: " + httpServletRequest.getRequestURI()
+                    + (httpServletRequest.getQueryString() != null ? "?" + httpServletRequest.getQueryString() : ""));
+            filterChain.doFilter(servletRequest, servletResponse);
+        } finally {
+            MDC.clear();
+        }
     }
 
-    public void destroy() {
-        MDC.clear();
-    }
+    public void destroy() { }
 
 }
