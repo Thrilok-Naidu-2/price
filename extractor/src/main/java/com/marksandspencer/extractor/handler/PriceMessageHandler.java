@@ -45,9 +45,8 @@ public class PriceMessageHandler {
 				String xmlMessage = (String) record.value();
 				i0020Message = i0020Parser.parse(xmlMessage);
 				logger.info("Message successfully read from Kafka");
-			} catch (Exception e) {
-				logger.info("Message unsuccessfully read from Kafka");
-				logger.info(e.getMessage());
+			} catch (Exception exception) {
+				logger.error("Message unsuccessfully read from Kafka", exception);
 			}
 
 			String messageId = "";
@@ -65,9 +64,8 @@ public class PriceMessageHandler {
 			try {
 				priceList = priceExtractor.parse(i0020Message);
 				logger.info("Successfully parsed record");
-			} catch (Exception e) {
-				logger.info("Unsuccessfully parsed record");
-				logger.info(e.getMessage());
+			} catch (Exception exception) {
+				logger.error("Unsuccessfully parsed record", exception);
 			}
 
 			final int priceSize = (priceList != null ? priceList.size() : 0);
@@ -91,9 +89,13 @@ public class PriceMessageHandler {
 	private void processLatestPrices(final Price latestPrice, final long offset) {
 		final Price existingPrice = priceRepository.findByProductId(latestPrice.getProductId());
 		if (checkPriceIsLatest( latestPrice, existingPrice)) {
-			pricePersister.savePrice(latestPrice);
+			try {
+				pricePersister.savePrice(latestPrice);
+			} catch ( Exception  exception) {
+				logger.error("Exception while saving or updating Price", exception);
+			}
 		} else {
-			logger.info("ProductId out of sequence");
+			logger.warn("ProductId out of sequence");
 		}
 
 	}
