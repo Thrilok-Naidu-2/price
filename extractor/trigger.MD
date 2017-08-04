@@ -5,4 +5,4 @@
  * trigger a new build
  * trigger for helm and concourse changes
  * mem/cpu values
- * triggering redpeloyment for new cluster
+ * triggering redpeloyment for new cluster 
