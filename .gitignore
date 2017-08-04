@@ -15,3 +15,4 @@
 webservice/build
 .gradle
 /infra/k8s/staging-kubeconfig.yaml
+/infra/k8s/prod-kubeconfig.yaml
