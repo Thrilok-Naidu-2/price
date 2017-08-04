@@ -60,7 +60,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 			try {
 				priceCollection.update(queryDbo, updateDbo, false, true);
-			} catch (DataAccessException e) {
+			} catch (Exception e) {
 				throw new DataAccessException(e.getMessage());
 			}
 		}
