@@ -9,13 +9,14 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.jboss.logging.MDC;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Component
@@ -40,7 +41,7 @@ public class PriceMessageHandler {
 			I0020Message i0020Message = null;
 			try {
 				MDC.put("transactionId", UUID.randomUUID().toString());
-				MDC.put("offset", record.offset());
+				MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
 				logger.info("Reading message from Kafka");
 				String xmlMessage = (String) record.value();
 				i0020Message = i0020Parser.parse(xmlMessage);
