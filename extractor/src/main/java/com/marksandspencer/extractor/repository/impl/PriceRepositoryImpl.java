@@ -60,8 +60,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 			try {
 				priceCollection.update(queryDbo, updateDbo, false, true);
-			} catch (Exception e) {
-				throw new DataAccessException(e.getMessage());
+			} catch (Exception exception) {
+				throw new DataAccessException("Exception while updating price", exception);
 			}
 		}
 	}
@@ -78,8 +78,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		removeDbo.put("$pull", new BasicDBObject("priceHierarchies", hierarchyDbo));
 		try {
 			priceCollection.update(queryDbo, removeDbo, true, true);
-		} catch (Exception e) {
-			throw new DataAccessException(e.getMessage());
+		} catch (Exception exception) {
+			throw new DataAccessException("Exception while removing price", exception);
 		}
 
 	}

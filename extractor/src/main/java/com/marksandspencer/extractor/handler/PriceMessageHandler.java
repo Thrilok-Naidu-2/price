@@ -36,7 +36,7 @@ public class PriceMessageHandler {
 	@Autowired
 	private PriceRepository priceRepository;
 
-	public void processMessage(final ConsumerRecord<?, ?> record) {
+	public void processMessage(final ConsumerRecord<?, ?> record) throws Exception {
 		try {
 			I0020Message i0020Message = null;
 			try {
@@ -48,6 +48,7 @@ public class PriceMessageHandler {
 				logger.info("Message successfully read from Kafka");
 			} catch (Exception exception) {
 				logger.error("Message unsuccessfully read from Kafka", exception);
+				throw new Exception("Message unsuccessfully read from Kafka", exception);
 			}
 
 			String messageId = "";
@@ -67,6 +68,7 @@ public class PriceMessageHandler {
 				logger.info("Successfully parsed record");
 			} catch (Exception exception) {
 				logger.error("Unsuccessfully parsed record", exception);
+				throw new Exception("Unsuccessfully parsed record", exception);
 			}
 
 			final int priceSize = (priceList != null ? priceList.size() : 0);
@@ -78,7 +80,7 @@ public class PriceMessageHandler {
 				for (Price price: priceList) {
 					MDC.put("productID", price.getProductId());
 					logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
-					processLatestPrices(price, record.offset());
+					processLatestPrices(price);
 					index++;
 				}
 			}
@@ -87,18 +89,17 @@ public class PriceMessageHandler {
 		}
 	}
 
-	private void processLatestPrices(final Price latestPrice, final long offset) {
-		final Price existingPrice = priceRepository.findByProductId(latestPrice.getProductId());
-		if (checkPriceIsLatest( latestPrice, existingPrice)) {
-			try {
+	private void processLatestPrices(final Price latestPrice) {
+		try {
+			final Price existingPrice = priceRepository.findByProductId(latestPrice.getProductId());
+			if (checkPriceIsLatest(latestPrice, existingPrice)) {
 				pricePersister.savePrice(latestPrice);
-			} catch ( Exception  exception) {
-				logger.error("Exception while saving or updating Price", exception);
+			} else {
+				logger.warn("ProductId out of sequence");
 			}
-		} else {
-			logger.warn("ProductId out of sequence");
+		} catch ( Exception  exception) {
+			logger.error("Exception while saving or updating Price", exception);
 		}
-
 	}
 
 	private boolean checkPriceIsLatest(final Price latestPrice, final Price existingPrice) {
