@@ -20,4 +20,6 @@ public class Constant {
 
 	public static final String MARKDOWNPRICEINDICATOR = "M";
 
+	public static final String EA = "EA";
+
 }

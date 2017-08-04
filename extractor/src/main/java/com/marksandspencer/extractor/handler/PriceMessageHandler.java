@@ -4,8 +4,6 @@ import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.parser.I0020Parser;
 import com.marksandspencer.extractor.parser.PriceExtractor;
-import com.marksandspencer.extractor.parser.PricePersister;
-import com.marksandspencer.extractor.repository.PriceRepository;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -13,7 +11,6 @@ import org.jboss.logging.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -27,83 +24,66 @@ public class PriceMessageHandler {
 	private I0020Parser i0020Parser;
 
 	@Autowired
-	private PricePersister pricePersister;
-
-	@Autowired
 	private PriceExtractor priceExtractor;
 
 	@Autowired
-	private PriceRepository priceRepository;
+	private PriceMessageUpdateHandler priceMessageUpdateHandler;
 
 	public void processMessage(final ConsumerRecord<?, ?> record) {
 		try {
-			I0020Message i0020Message = null;
-			try {
-				MDC.put("transactionId", UUID.randomUUID().toString());
-				MDC.put("offset", record.offset());
-				logger.info("Reading message from Kafka");
-				String xmlMessage = (String) record.value();
-				i0020Message = i0020Parser.parse(xmlMessage);
-				logger.info("Message successfully read from Kafka");
-			} catch (Exception e) {
-				logger.info("Message unsuccessfully read from Kafka");
-				logger.info(e.getMessage());
-			}
+			I0020Message i0020Message = returnI0020Message(record);
 
-			String messageId = "";
+			logMessageId(i0020Message);
 
-			if (i0020Message != null && i0020Message.getHeader() != null) {
-				messageId = i0020Message.getHeader().getMessageId();
-				MDC.put("messageId", messageId);
-				logger.info("Parsing message");
-			} else {
-				logger.info("Parsing message. No Message ID found");
-			}
+			List<Price> priceList = generatePriceFromI0020Message(i0020Message);
 
-			List<Price> priceList = Collections.emptyList();
+			priceMessageUpdateHandler.processPrice(priceList);
 
-			try {
-				priceList = priceExtractor.parse(i0020Message);
-				logger.info("Successfully parsed record");
-			} catch (Exception e) {
-				logger.info("Unsuccessfully parsed record");
-				logger.info(e.getMessage());
-			}
-
-			final int priceSize = (priceList != null ? priceList.size() : 0);
-
-			logger.info(priceSize + " prices found. Now attempting to save all " + priceSize + " prices found");
-
-			if (priceSize > 0) {
-				int index = 1;
-				for (Price price: priceList) {
-					MDC.put("productID", price.getProductId());
-					logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
-					processLatestPrices(price, record.offset());
-					index++;
-				}
-			}
 		} finally {
 			MDC.clear();
 		}
 	}
 
-	private void processLatestPrices(final Price latestPrice, final long offset) {
-		final Price existingPrice = priceRepository.findByProductId(latestPrice.getProductId());
-		if (checkPriceIsLatest( latestPrice, existingPrice)) {
-			pricePersister.savePrice(latestPrice);
+	private I0020Message returnI0020Message(final ConsumerRecord<?, ?> record) {
+		I0020Message i0020Message = null;
+		try {
+			MDC.put("transactionId", UUID.randomUUID().toString());
+			MDC.put("offset", record.offset());
+			logger.info("Reading message from Kafka");
+			String xmlMessage = (String) record.value();
+			i0020Message = i0020Parser.parse(xmlMessage);
+			logger.info("Message successfully read from Kafka");
+		} catch (Exception e) {
+			logger.info("Message unsuccessfully read from Kafka");
+			logger.info(e.getMessage());
+		}
+		return i0020Message;
+	}
+
+	private void logMessageId(I0020Message i0020Message) {
+		String messageId = "";
+
+		if (i0020Message != null && i0020Message.getHeader() != null) {
+			messageId = i0020Message.getHeader().getMessageId();
+			MDC.put("messageId", messageId);
+			logger.info("Parsing message");
 		} else {
-			logger.info("ProductId out of sequence");
+			logger.info("Parsing message. No Message ID found");
 		}
-
 	}
 
-	private boolean checkPriceIsLatest(final Price latestPrice, final Price existingPrice) {
-		if (existingPrice == null) {
-			return true;
+	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {
+		List<Price> priceList = Collections.emptyList();
+
+		try {
+			priceList = priceExtractor.parse(i0020Message);
+			logger.info("Successfully parsed record");
+		} catch (Exception e) {
+			logger.info("Unsuccessfully parsed record");
+			logger.info(e.getMessage());
 		}
-		final LocalDateTime latestPriceCreatedTimeStamp = latestPrice.getCreatedTimeStamp();
-		final LocalDateTime existingPriceCreationTimestamp = existingPrice.getCreatedTimeStamp();
-		return existingPriceCreationTimestamp == null || (latestPriceCreatedTimeStamp != null && latestPriceCreatedTimeStamp.isAfter(existingPriceCreationTimestamp));
+		return priceList;
 	}
+
+
 }
