@@ -9,13 +9,14 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.jboss.logging.MDC;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Component
@@ -40,14 +41,14 @@ public class PriceMessageHandler {
 			I0020Message i0020Message = null;
 			try {
 				MDC.put("transactionId", UUID.randomUUID().toString());
-				MDC.put("offset", record.offset());
+				MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
 				logger.info("Reading message from Kafka");
 				String xmlMessage = (String) record.value();
 				i0020Message = i0020Parser.parse(xmlMessage);
 				logger.info("Message successfully read from Kafka");
-			} catch (Exception e) {
-				logger.info("Message unsuccessfully read from Kafka");
-				logger.info(e.getMessage());
+			} catch (Exception exception) {
+				logger.error("Message unsuccessfully read from Kafka", exception);
+				throw new RuntimeException("Message unsuccessfully read from Kafka", exception);
 			}
 
 			String messageId = "";
@@ -65,9 +66,9 @@ public class PriceMessageHandler {
 			try {
 				priceList = priceExtractor.parse(i0020Message);
 				logger.info("Successfully parsed record");
-			} catch (Exception e) {
-				logger.info("Unsuccessfully parsed record");
-				logger.info(e.getMessage());
+			} catch (Exception exception) {
+				logger.error("Unsuccessfully parsed record", exception);
+				throw new RuntimeException("Unsuccessfully parsed record", exception);
 			}
 
 			final int priceSize = (priceList != null ? priceList.size() : 0);
@@ -79,7 +80,7 @@ public class PriceMessageHandler {
 				for (Price price: priceList) {
 					MDC.put("productID", price.getProductId());
 					logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
-					processLatestPrices(price, record.offset());
+					processLatestPrices(price);
 					index++;
 				}
 			}
@@ -88,14 +89,17 @@ public class PriceMessageHandler {
 		}
 	}
 
-	private void processLatestPrices(final Price latestPrice, final long offset) {
-		final Price existingPrice = priceRepository.findByProductId(latestPrice.getProductId());
-		if (checkPriceIsLatest( latestPrice, existingPrice)) {
-			pricePersister.savePrice(latestPrice);
-		} else {
-			logger.info("ProductId out of sequence");
+	private void processLatestPrices(final Price latestPrice) {
+		try {
+			final Price existingPrice = priceRepository.findByProductId(latestPrice.getProductId());
+			if (checkPriceIsLatest(latestPrice, existingPrice)) {
+				pricePersister.savePrice(latestPrice);
+			} else {
+				logger.warn("ProductId out of sequence");
+			}
+		} catch ( Exception  exception) {
+			logger.error("Exception while saving or updating Price", exception);
 		}
-
 	}
 
 	private boolean checkPriceIsLatest(final Price latestPrice, final Price existingPrice) {
