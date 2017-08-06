@@ -24,7 +24,7 @@ public class Listener {
     private CountDownLatch latch = new CountDownLatch(1);
 
     @KafkaListener(topics = "${kafka.topic}")
-    public void consume(final ConsumerRecord<?, ?> record) throws Exception {
+    public void consume(final ConsumerRecord<?, ?> record) {
         priceMessageHandler.processMessage(record);
         latch.countDown();
     }

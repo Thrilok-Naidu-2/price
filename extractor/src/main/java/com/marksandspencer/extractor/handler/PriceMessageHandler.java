@@ -36,7 +36,7 @@ public class PriceMessageHandler {
 	@Autowired
 	private PriceRepository priceRepository;
 
-	public void processMessage(final ConsumerRecord<?, ?> record) throws Exception {
+	public void processMessage(final ConsumerRecord<?, ?> record) {
 		try {
 			I0020Message i0020Message = null;
 			try {
@@ -48,7 +48,7 @@ public class PriceMessageHandler {
 				logger.info("Message successfully read from Kafka");
 			} catch (Exception exception) {
 				logger.error("Message unsuccessfully read from Kafka", exception);
-				throw new Exception("Message unsuccessfully read from Kafka", exception);
+				throw new RuntimeException("Message unsuccessfully read from Kafka", exception);
 			}
 
 			String messageId = "";
@@ -68,7 +68,7 @@ public class PriceMessageHandler {
 				logger.info("Successfully parsed record");
 			} catch (Exception exception) {
 				logger.error("Unsuccessfully parsed record", exception);
-				throw new Exception("Unsuccessfully parsed record", exception);
+				throw new RuntimeException("Unsuccessfully parsed record", exception);
 			}
 
 			final int priceSize = (priceList != null ? priceList.size() : 0);
