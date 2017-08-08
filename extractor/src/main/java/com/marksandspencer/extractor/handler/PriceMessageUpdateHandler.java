@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import org.jboss.logging.MDC;
@@ -19,21 +20,25 @@ public class PriceMessageUpdateHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	@Autowired
 	private PriceRepository priceRepository;
 
+	@Autowired
 	private PriceRepositoryImpl priceRepositoryImpl;
 
+	@Autowired
 	private PriceHelper priceHelper;
 
+	@Autowired
 	private PriceAssembler priceAssembler;
 
-	@Autowired
+	/*@Autowired
 	public PriceMessageUpdateHandler(PriceRepository priceRepository, PriceRepositoryImpl priceRepositoryImpl, PriceHelper priceHelper, PriceAssembler priceAssembler) {
 		this.priceRepository = priceRepository;
 		this.priceRepositoryImpl = priceRepositoryImpl;
 		this.priceHelper = priceHelper;
 		this.priceAssembler = priceAssembler;
-	}
+	}*/
 
 	public void processPrice(List<Price> priceList) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
@@ -62,13 +67,14 @@ public class PriceMessageUpdateHandler {
 				updateExistingPrice(updatedPrice, existingPrice);
 			}
 		} else {
-			logger.info("ProductId out of sequence");
+			logger.warn("ProductId out of sequence");
 		}
 	}
 
 	private void updateExistingPrice(final Price updatedPrice, final Price existingPrice) {
 		this.priceAssembler.setNewAndExistingPrice(updatedPrice, existingPrice);
-		if (priceHelper.filterByHierarchyType(existingPrice, this.priceAssembler.getNewPriceHierarchyType()).size() > 0) {
+		List<PriceHierarchy> priceHierarchies =  priceHelper.filterByHierarchyType(existingPrice, this.priceAssembler.getNewPriceHierarchyType());
+		if (priceHierarchies.size() > 0) {
 			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged();
 			priceRepositoryImpl.removePriceHierarchy(existingPrice.getProductId(), priceAssembler.getExistingPriceHierarchyType());
 			priceRepositoryImpl.updateHierarchy(priceWithMergedDates);

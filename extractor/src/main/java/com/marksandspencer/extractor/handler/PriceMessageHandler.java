@@ -37,7 +37,9 @@ public class PriceMessageHandler {
 
 			List<Price> priceList = generatePriceFromI0020Message(i0020Message);
 
-			priceMessageUpdateHandler.processPrice(priceList);
+			if (priceList != null && priceList.size() > 0) {
+				priceMessageUpdateHandler.processPrice(priceList);
+			}
 
 		} finally {
 			MDC.clear();
