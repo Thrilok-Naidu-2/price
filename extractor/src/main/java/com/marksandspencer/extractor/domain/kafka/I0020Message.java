@@ -5,7 +5,6 @@ import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
 import java.time.Instant;
-import java.time.LocalDate;
 import java.util.List;
 
 @XStreamAlias("MnSDocument")
@@ -100,10 +99,10 @@ public class I0020Message {
 		public String conditionType;
 
 		@XStreamAlias("ValidFromDate")
-		public LocalDate validFromDate;
+		public String validFromDate;
 
 		@XStreamAlias("ValidToDate")
-		public LocalDate validToDate;
+		public String validToDate;
 
 
 		@XStreamAlias("UoMConditionValue")
@@ -117,19 +116,19 @@ public class I0020Message {
 			this.conditionType = conditionType;
 		}
 
-		public LocalDate getValidFromDate() {
+		public String getValidFromDate() {
 			return validFromDate;
 		}
 
-		public void setValidFromDate(final LocalDate validFromDate) {
+		public void setValidFromDate(final String validFromDate) {
 			this.validFromDate = validFromDate;
 		}
 
-		public LocalDate getValidToDate() {
+		public String getValidToDate() {
 			return validToDate;
 		}
 
-		public void setValidToDate(final LocalDate validToDate) {
+		public void setValidToDate(final String validToDate) {
 			this.validToDate = validToDate;
 		}
 

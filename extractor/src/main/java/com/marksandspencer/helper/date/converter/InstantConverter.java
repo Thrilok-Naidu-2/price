@@ -1,4 +1,4 @@
-package com.marksandspencer.helper.date;
+package com.marksandspencer.helper.date.converter;
 
 import com.thoughtworks.xstream.converters.basic.AbstractSingleValueConverter;
 

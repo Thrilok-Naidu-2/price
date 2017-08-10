@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.helper.date.DateUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -72,13 +73,12 @@ public class PriceExtractor {
 			priceInfo.setPriceTypeIndicator(priceIndicatorType);
 			priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
 			priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
-			priceInfo.setValidFrom(condition.getValidFromDate());
-			priceInfo.setValidTo(condition.getValidToDate());
+			priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
+			priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
 			priceInfoList.add(priceInfo);
 		}
 		return priceInfoList;
 	}
-
 
 	private String getSiteType(final String siteNo) {
 		String siteType = null;
