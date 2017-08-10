@@ -71,11 +71,11 @@ traits: !include common/common-traits.yaml
           startDate:
             displayName: Start Date of prices to check
             required: false
-            example: "Sat Apr 29 01:00:00 BST 2017"
+            example: "2017-08-20"
           endDate:
             displayName: End Date of prices to check
             required: false
-            example: "Sun Apr 30 01:00:00 BST 2017"
+            example: "2017-08-31"
         securedBy: basic
         is: [with-common-error-responses-json,with-common-error-responses-xml]
         responses:
@@ -96,11 +96,11 @@ traits: !include common/common-traits.yaml
           startDate:
             displayName: Start Date of prices to check
             required: false
-            example: "Sat Apr 29 01:00:00 BST 2017"
+            example: "2017-08-20"
           endDate:
             displayName: End Date of prices to check
             required: false
-            example: "Sun Apr 30 01:00:00 BST 2017"
+            example: "2017-08-31"
         body:
           application/json:
             schema: !include requests/request-productIds.schema.json
