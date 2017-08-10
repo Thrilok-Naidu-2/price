@@ -4,7 +4,8 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 
 @XStreamAlias("MnSDocument")
@@ -99,10 +100,10 @@ public class I0020Message {
 		public String conditionType;
 
 		@XStreamAlias("ValidFromDate")
-		public String validFromDate;
+		public LocalDate validFromDate;
 
 		@XStreamAlias("ValidToDate")
-		public String validToDate;
+		public LocalDate validToDate;
 
 
 		@XStreamAlias("UoMConditionValue")
@@ -116,19 +117,19 @@ public class I0020Message {
 			this.conditionType = conditionType;
 		}
 
-		public String getValidFromDate() {
+		public LocalDate getValidFromDate() {
 			return validFromDate;
 		}
 
-		public void setValidFromDate(final String validFromDate) {
+		public void setValidFromDate(final LocalDate validFromDate) {
 			this.validFromDate = validFromDate;
 		}
 
-		public String getValidToDate() {
+		public LocalDate getValidToDate() {
 			return validToDate;
 		}
 
-		public void setValidToDate(final String validToDate) {
+		public void setValidToDate(final LocalDate validToDate) {
 			this.validToDate = validToDate;
 		}
 
@@ -186,16 +187,16 @@ public class I0020Message {
 
 	public static class Header {
 		@XStreamAlias("CreatedTimestamp")
-		public LocalDateTime createdAt;
+		public Instant createdAt;
 
 		@XStreamAlias("MessageId")
 		private String messageId;
 
-		public LocalDateTime getCreatedAt() {
+		public Instant getCreatedAt() {
 			return createdAt;
 		}
 
-		public void setCreatedAt(final LocalDateTime createdAt) {
+		public void setCreatedAt(final Instant createdAt) {
 			this.createdAt = createdAt;
 		}
 

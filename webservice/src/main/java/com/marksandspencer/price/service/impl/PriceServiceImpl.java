@@ -14,6 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -45,19 +46,19 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPrice(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
+	public Price getPrice(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
 		Price price = priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy);
 		if (price == null) {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
 		Price priceFilteredByHierarchyType = filterPriceListByHierarchyType(priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy), priceHierarchy);
-		return CommonUtils.hasEmptyString(startDate, endDate) ? price : filterPriceListByDate(priceFilteredByHierarchyType, startDate, endDate);
+		return CommonUtils.hasEmptyObjects(startDate, endDate) ? price : filterPriceListByDate(priceFilteredByHierarchyType, startDate, endDate);
 	}
 
 	@Override
-	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
+	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
 		List<Price> prices = priceRepository.findByProductIdInAndHierarchyType(productIds, priceHierarchy).stream().map(price -> filterPriceListByHierarchyType(price, priceHierarchy)).collect(Collectors.toList());
-		if (CommonUtils.hasEmptyString(startDate, endDate)) {
+		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
 			return prices;
 		} else {
 			return prices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
@@ -69,21 +70,25 @@ public class PriceServiceImpl implements PriceService {
 		return price;
 	}
 
-	private Price filterPriceListByDate(final Price price, final String startDate, final String endDate) {
+	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {
 		price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
 		return price;
 	}
 
-	private boolean isPriceDatingValid(final PriceInfo priceInfo, String startDate, String endDate) {
+	private boolean isPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
 		return isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate) || isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
 	}
 
-	private boolean isPriceInfoStartingAfterDateAndEndingAfterDate(final PriceInfo priceInfo, final String startDate, final String endDate) {
-		final String validFrom = priceInfo.getValidFrom();
-		return DateUtility.dateIsAfterOrEqualsGivenDate(validFrom, startDate) && DateUtility.dateIsAfterOrEqualsGivenDate(endDate, validFrom);
+	private boolean isPriceInfoStartingAfterDateAndEndingAfterDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
+		final LocalDate validFrom = priceInfo.getValidFrom();
+		boolean startDateIsAfterOrEqualsValidFrom = DateUtility.dateIsAfterOrEqualsGivenDate(validFrom, startDate);
+		boolean validFromIsAfterEndDate = DateUtility.dateIsAfterGivenDate(endDate, validFrom);
+		return startDateIsAfterOrEqualsValidFrom && validFromIsAfterEndDate;
 	}
 
-	private boolean isPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final String startDate, final String endDate) {
-		return DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom()) && DateUtility.dateIsAfterOrEqualsGivenDate(priceInfo.getValidTo(), startDate);
+	private boolean isPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
+		boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
+		boolean startDateIsAfterValidTo = DateUtility.dateIsAfterGivenDate(priceInfo.getValidTo(), startDate);
+		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
 	}
 }

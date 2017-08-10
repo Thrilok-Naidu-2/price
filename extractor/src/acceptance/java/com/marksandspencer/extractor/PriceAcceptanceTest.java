@@ -19,12 +19,10 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -62,7 +60,7 @@ public class PriceAcceptanceTest {
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-	private final I0020Message i0020Message = (I0020Message) FileUtils.convertXmlFileToObject(priceFileWithMainChainSiteType, I0020Message.class);
+	private final I0020Message i0020Message = (I0020Message) FileUtils.unmarshalFile(priceFileWithMainChainSiteType, I0020Message.class);
 
 	@Value("${kafka.topic}")
 	private String topic;
@@ -197,7 +195,7 @@ public class PriceAcceptanceTest {
 	}
 
 /*	private void buildPriceMessageFromFile(String fileName) {
-		final I0020Message i0020Message = (I0020Message) FileUtils.convertXmlFileToObject(fileName, I0020Message.class);
+		final I0020Message i0020Message = (I0020Message) FileUtils.unmarshalFile(fileName, I0020Message.class);
 		List<String> productIds = i0020Message.getPayload().getAssortmentList().stream().map(assortmentList -> assortmentList.getArticleNo()).collect(Collectors.toList());
 
 	}

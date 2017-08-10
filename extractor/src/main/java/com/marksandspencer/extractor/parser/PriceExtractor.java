@@ -10,9 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,7 +23,7 @@ public class PriceExtractor {
 		final List<Price> priceList = new ArrayList<>();
 
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
-		LocalDateTime createdTimeStamp = i0020Message.getHeader().getCreatedAt();
+		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
 			final String hierarchyType = getSiteType(assortmentList.getSiteNo());
 			if (hierarchyType != null && (hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.MAINCHAIN.toString())
@@ -39,7 +37,7 @@ public class PriceExtractor {
 		return priceList;
 	}
 
-	private Price createPrice(I0020Message.AssortmentList assortmentList, final LocalDateTime createdTimeStamp, String hierarchyType) {
+	private Price createPrice(I0020Message.AssortmentList assortmentList, final Instant createdTimeStamp, String hierarchyType) {
 		final Price price = new Price();
 		price.setProductId(assortmentList.getArticleNo());
 		price.setCreatedTimeStamp(createdTimeStamp);
@@ -74,16 +72,13 @@ public class PriceExtractor {
 			priceInfo.setPriceTypeIndicator(priceIndicatorType);
 			priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
 			priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
-			priceInfo.setValidFrom(formatDate(condition.getValidFromDate()));
-			priceInfo.setValidTo(formatDate(condition.getValidToDate()));
+			priceInfo.setValidFrom(condition.getValidFromDate());
+			priceInfo.setValidTo(condition.getValidToDate());
 			priceInfoList.add(priceInfo);
 		}
 		return priceInfoList;
 	}
 
-	private static LocalDate formatDate(final String timestamp) {
-		return LocalDate.parse(timestamp, DateTimeFormatter.BASIC_ISO_DATE);
-	}
 
 	private String getSiteType(final String siteNo) {
 		String siteType = null;

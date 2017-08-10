@@ -12,4 +12,12 @@ public class CommonUtils {
         return string == null || string.isEmpty();
     }
 
+    public static boolean hasEmptyObjects(final Object... objects) {
+        return Stream.of(objects).anyMatch(CommonUtils::isEmptyObject);
+    }
+
+    public static boolean isEmptyObject(final Object object) {
+        return object == null;
+    }
+
 }

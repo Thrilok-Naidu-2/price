@@ -2,12 +2,14 @@ package com.marksandspencer.helper.date;
 
 import com.thoughtworks.xstream.converters.basic.AbstractSingleValueConverter;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
-public class LocalDateTimeConverter extends AbstractSingleValueConverter {
+public class InstantConverter extends AbstractSingleValueConverter {
     public boolean canConvert(final Class type) {
-        return (type != null) && type.equals(LocalDateTime.class);
+        return (type != null) && type.equals(Instant.class);
     }
 
     public String toString(final Object source) {
@@ -15,6 +17,6 @@ public class LocalDateTimeConverter extends AbstractSingleValueConverter {
     }
 
     public Object fromString(final String str) {
-        return LocalDateTime.parse(str, DateTimeFormatter.ISO_LOCAL_DATE_TIME);
+        return LocalDateTime.parse(str, DateTimeFormatter.ISO_LOCAL_DATE_TIME).toInstant(ZoneOffset.UTC);
     }
 }

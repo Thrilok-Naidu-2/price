@@ -6,6 +6,7 @@ import com.marksandspencer.price.domain.PriceListing;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface PriceService {
@@ -14,9 +15,9 @@ public interface PriceService {
 
 	boolean existsByProductId(final String productId);
 
-	List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate);
+	List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate);
 
 	Price getPrice(final String productId);
 
-	Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate);
+	Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate);
 }

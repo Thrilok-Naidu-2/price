@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Component
@@ -87,8 +87,8 @@ public class PriceMessageUpdateHandler {
 		if (existingPrice == null) {
 			return true;
 		}
-		final LocalDateTime latestPriceCreatedTimeStamp = newPrice.getCreatedTimeStamp();
-		final LocalDateTime existingPriceCreationTimestamp = existingPrice.getCreatedTimeStamp();
+		final Instant latestPriceCreatedTimeStamp = newPrice.getCreatedTimeStamp();
+		final Instant existingPriceCreationTimestamp = existingPrice.getCreatedTimeStamp();
 		return existingPriceCreationTimestamp == null || (latestPriceCreatedTimeStamp != null && latestPriceCreatedTimeStamp.isAfter(existingPriceCreationTimestamp));
 	}
 }

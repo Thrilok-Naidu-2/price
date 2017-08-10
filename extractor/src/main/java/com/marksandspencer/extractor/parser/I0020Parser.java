@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
+import com.marksandspencer.helper.date.InstantConverter;
 import com.marksandspencer.helper.date.LocalDateConverter;
-import com.marksandspencer.helper.date.LocalDateTimeConverter;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.io.xml.StaxDriver;
 import org.springframework.stereotype.Component;
@@ -17,8 +17,8 @@ public class I0020Parser {
 
 		final LocalDateConverter dateConverter = new LocalDateConverter();
 		xStream.registerConverter(dateConverter);
-		final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
-		xStream.registerConverter(dateTimeConverter);
+		final InstantConverter instantConverter = new InstantConverter();
+		xStream.registerConverter(instantConverter);
 		return (I0020Message) xStream.fromXML(xmlMessage);
 	}
 }

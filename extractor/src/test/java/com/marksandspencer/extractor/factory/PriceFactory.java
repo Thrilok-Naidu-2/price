@@ -5,10 +5,11 @@ import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.utils.time.InstantUtils;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,7 +48,7 @@ public class PriceFactory {
 
 	private static final LocalDate endOfDate = LocalDate.parse("9999-12-31");
 
-	private static final LocalDateTime createdTimestamp = LocalDateTime.parse("2017-05-12T08:40:13");
+	private static final Instant createdTimestamp = InstantUtils.fromIsoDateTime("2017-05-12T08:40:13");
 
 	public static Price getPriceWithMainChainSite() {
 		final PriceInfo newPriceInfo = new PriceInfo();
@@ -69,7 +70,7 @@ public class PriceFactory {
 
 		final Price newPrice  = new Price();
 		newPrice.setProductId(productId);
-		newPrice.setCreatedTimeStamp(LocalDateTime.parse("2017-05-12T06:01:13"));
+		newPrice.setCreatedTimeStamp(InstantUtils.fromIsoDateTime("2017-05-12T06:01:13"));
 		newPrice.setPriceHierarchies(priceHierarchyList);
 
 		return newPrice;
@@ -101,7 +102,7 @@ public class PriceFactory {
 
 		final Price newPrice  = new Price();
 		newPrice.setProductId(productId);
-		newPrice.setCreatedTimeStamp(LocalDateTime.parse("2017-05-12T07:01:13"));
+		newPrice.setCreatedTimeStamp(InstantUtils.fromIsoDateTime("2017-05-12T07:01:13"));
 		newPrice.setPriceHierarchies(priceHierarchyList);
 
 		return newPrice;

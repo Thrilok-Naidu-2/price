@@ -48,7 +48,7 @@ public class PriceIntegrationTest {
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-	private final I0020Message i0020Message = (I0020Message) FileUtils.convertXmlFileToObject(priceFileWithMainChainSiteType, I0020Message.class);
+	private final I0020Message i0020Message = (I0020Message) FileUtils.unmarshalFile(priceFileWithMainChainSiteType, I0020Message.class);
 
 	@Value("${kafka.topic}")
 	private String topic;

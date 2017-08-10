@@ -13,7 +13,6 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
@@ -45,13 +44,13 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				priceInfoDbo.put("amount", priceInfoList.get(j).getAmount().toString());
 				priceInfoDbo.put("priceTypeIndicator", priceInfoList.get(j).getPriceTypeIndicator());
 				priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfoList.get(j).getValidFrom()));
-				priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfoList.get(j).getValidTo()));
+				priceInfoDbo.put("validTo", convertLocalDateToMongoDate(LocalDate.now()));
 				priceInfoDboList.add(priceInfoDbo);
 			}
 
 			hierarchyDbo.put("priceInfoList", priceInfoDboList);
 
-			final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertLocalDateTimeToMongoDate(price.getCreatedTimeStamp())));
+			final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
 			updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
 
 			try {
@@ -82,12 +81,10 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	private Date convertLocalDateToMongoDate(final LocalDate localDate) {
 		final Instant instant = localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant();
-		final Date date = Date.from(instant);
-		return date;
+		return convertInstantToMongoDate(instant);
 	}
 
-	private Date convertLocalDateTimeToMongoDate(final LocalDateTime localDateTime) {
-		final Date date = Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant());
-		return date;
+	private Date convertInstantToMongoDate(final Instant instant) {
+		return Date.from(instant.atZone(ZoneId.systemDefault()).toInstant());
 	}
 }
