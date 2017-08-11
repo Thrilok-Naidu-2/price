@@ -32,7 +32,7 @@ public class PriceExtractor {
 				Price price = createPrice(assortmentList, createdTimeStamp, hierarchyType);
 				priceList.add(price);
 			} else {
-				logger.info("HierarchyType not processed" + hierarchyType);
+				logger.info("HierarchyType not processed", hierarchyType);
 			}
 		}
 		return priceList;
@@ -62,7 +62,7 @@ public class PriceExtractor {
 					priceHierarchy.setPriceInfoList(priceInfoList);
 					priceHierarchies.add(priceHierarchy);
 				} else {
-					logger.info("Unit of Measure not processed" + uom.uom);
+					logger.info("Unit of Measure not processed", uom.uom);
 				}
 			}
 		} catch (Exception exception) {

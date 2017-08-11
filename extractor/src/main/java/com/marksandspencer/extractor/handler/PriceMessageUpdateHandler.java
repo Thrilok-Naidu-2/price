@@ -49,17 +49,23 @@ public class PriceMessageUpdateHandler {
 	}
 
 	private void processLatestPrices(final Price newPrice) {
-		final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
-		if (priceHelper.checkPriceIsLatest( newPrice, existingPrice)) {
-			this.priceAssembler.setNewPrice(newPrice);
-			Price updatedPrice = priceAssembler.returnPriceWithDatesArrangedinSequence();
-			if (existingPrice == null) {
-				priceRepository.save(updatedPrice);
+		try {
+			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
+			if (priceHelper.checkPriceIsLatest(newPrice, existingPrice)) {
+				this.priceAssembler.setNewPrice(newPrice);
+				Price updatedPrice = priceAssembler.returnPriceWithDatesArrangedinSequence();
+				if (existingPrice == null) {
+					priceRepository.save(updatedPrice);
+					logger.info("Price Saved Successfully");
+				} else {
+					updateExistingPrice(updatedPrice, existingPrice);
+				}
 			} else {
-				updateExistingPrice(updatedPrice, existingPrice);
+				logger.warn("ProductId out of sequence");
 			}
-		} else {
-			logger.warn("ProductId out of sequence");
+		} catch (Exception exception) {
+			logger.error("Exception while saving or updating Price", exception);
+
 		}
 	}
 
@@ -73,7 +79,6 @@ public class PriceMessageUpdateHandler {
 		} else {
 			priceRepositoryImpl.updateHierarchy(updatedPrice);
 		}
+		logger.info("Price Updated Successfully");
 	}
-
-
 }

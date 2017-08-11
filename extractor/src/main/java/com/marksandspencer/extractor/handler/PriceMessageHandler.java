@@ -77,10 +77,10 @@ public class PriceMessageHandler {
 		List<Price> priceList = Collections.emptyList();
 		try {
 			priceList = priceExtractor.parse(i0020Message);
-			logger.info("Successfully parsed record");
+			logger.info("Successfully parsed message");
 		} catch (Exception exception) {
-			logger.error("Unsuccessfully parsed record", exception);
-			throw new RuntimeException("Unsuccessfully parsed record", exception);
+			logger.error("Unsuccessfully parsed message", exception);
+			throw new RuntimeException("Unsuccessfully parsed message", exception);
 		}
 		return priceList;
 	}
