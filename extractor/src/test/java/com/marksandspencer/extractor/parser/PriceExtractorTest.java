@@ -30,9 +30,9 @@ public class PriceExtractorTest {
 
 	private static final String baseUom = "EA";
 
-	private static final String fullPrice = "F";
+	private static final String RETAIL = "RETAIL";
 
-	private static final String markdownPrice = "M";
+	private static final String TEMPORARY_PRICE_REDCUTION = "TPR";
 
 	private static final String fromDate = "2017-05-09";
 
@@ -101,9 +101,9 @@ public class PriceExtractorTest {
 			assertThat(priceHierarchies.get(0).getHierarchyType(), is(mainchain));
 			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
 			for (PriceInfo priceInfo: priceInfos) {
-				if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(fullPrice)) {
+				if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
 					assertPriceInfoResponse(priceInfo, fullPriceInfo);
-				} else if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(markdownPrice)) {
+				} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDCUTION)) {
 					assertPriceInfoResponse(priceInfo, markdownPriceInfo);
 				}
 			}
@@ -121,7 +121,7 @@ public class PriceExtractorTest {
 	}
 
 	private void assertPriceInfoResponse(final PriceInfo actualPriceInfo, final PriceInfo expectedPriceInfo) {
-		assertThat(actualPriceInfo.getPriceTypeIndicator(), is(expectedPriceInfo.getPriceTypeIndicator()));
+		assertThat(actualPriceInfo.getPriceTypeCondition(), is(expectedPriceInfo.getPriceTypeCondition()));
 		assertThat(actualPriceInfo.getAmount(), is(expectedPriceInfo.getAmount()));
 		assertThat(actualPriceInfo.getValidFrom(), is(expectedPriceInfo.getValidFrom()));
 		assertThat(actualPriceInfo.getValidTo(), is(expectedPriceInfo.getValidTo()));
@@ -130,7 +130,7 @@ public class PriceExtractorTest {
 
 	private PriceInfo createFullPriceInfoForAssertion() {
 		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setPriceTypeIndicator(fullPrice);
+		priceInfo.setPriceTypeCondition(RETAIL);
 		priceInfo.setAmount(new BigDecimal(fullpriceAmount));
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
@@ -140,7 +140,7 @@ public class PriceExtractorTest {
 
 	private PriceInfo createMarkDownPriceInfoForAssertion() {
 		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setPriceTypeIndicator(markdownPrice);
+		priceInfo.setPriceTypeCondition(TEMPORARY_PRICE_REDCUTION);
 		priceInfo.setAmount(new BigDecimal(markdownAmount));
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));

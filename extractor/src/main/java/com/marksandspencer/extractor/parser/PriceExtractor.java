@@ -91,7 +91,6 @@ public class PriceExtractor {
 		return priceInfoList;
 	}
 
-
 	private String getHierarchyType(final String siteNo) {
 		String hierarchyType = null;
 		if (Constant.MAINCHAIN_SITENO.equalsIgnoreCase(siteNo)) {

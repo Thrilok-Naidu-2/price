@@ -83,7 +83,7 @@ public class PriceInfo {
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo.toString() + '\''
 				+ ", amount='" + amount.toString() + '\''
-				+ ", priceTypeIndicator='" + priceTypeCondition + '\''
+				+ ", priceTypeCondition='" + priceTypeCondition + '\''
 				+ ", currency='" + currency + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
 				+ '}';

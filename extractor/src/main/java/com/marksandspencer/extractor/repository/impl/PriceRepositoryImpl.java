@@ -30,35 +30,35 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		final List<BasicDBObject> priceInfoDboList = new ArrayList<>();
 
-		for (int i = 0; i < price.getPriceHierarchies().size(); i++) {
-			final BasicDBObject hierarchyDbo = new BasicDBObject();
+		final BasicDBObject hierarchyDbo = new BasicDBObject();
 
-			final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
+		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
 
-			hierarchyDbo.put("hierarchyType", priceHierarchyList.get(i).getHierarchyType());
-			final List<PriceInfo> priceInfoList = priceHierarchyList.get(i).getPriceInfoList();
+		hierarchyDbo.put("hierarchyType", priceHierarchyList.get(0).getHierarchyType());
+		final List<PriceInfo> priceInfoList = priceHierarchyList.get(0).getPriceInfoList();
 
-			for (int j = 0; j < priceInfoList.size(); j++) {
-				final BasicDBObject priceInfoDbo = new BasicDBObject();
-				priceInfoDbo.put("currency", priceInfoList.get(j).getCurrency());
-				priceInfoDbo.put("amount", priceInfoList.get(j).getAmount().toString());
-				priceInfoDbo.put("priceTypeIndicator", priceInfoList.get(j).getPriceTypeCondition());
-				priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfoList.get(j).getValidFrom()));
-				priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfoList.get(j).getValidTo()));
-				priceInfoDboList.add(priceInfoDbo);
-			}
-
-			hierarchyDbo.put("priceInfoList", priceInfoDboList);
-
-			final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
-			updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
-
-			try {
-				priceCollection.update(queryDbo, updateDbo, false, true);
-			} catch (Throwable e) {
-				throw new DataAccessException(e.getMessage());
-			}
+		for (int j = 0; j < priceInfoList.size(); j++) {
+			final BasicDBObject priceInfoDbo = new BasicDBObject();
+			priceInfoDbo.put("currency", priceInfoList.get(j).getCurrency());
+			priceInfoDbo.put("amount", priceInfoList.get(j).getAmount().toString());
+			priceInfoDbo.put("priceTypeCondition", priceInfoList.get(j).getPriceTypeCondition());
+			priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfoList.get(j).getValidFrom()));
+			priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfoList.get(j).getValidTo()));
+			priceInfoDbo.put("markdownIndicator", priceInfoList.get(j).getMarkdownIndicator());
+			priceInfoDboList.add(priceInfoDbo);
 		}
+
+		hierarchyDbo.put("priceInfoList", priceInfoDboList);
+
+		final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
+		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
+
+		try {
+			priceCollection.update(queryDbo, updateDbo, false, true);
+		} catch (Throwable e) {
+			throw new DataAccessException(e.getMessage());
+		}
+
 	}
 
 
