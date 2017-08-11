@@ -8,6 +8,8 @@ import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -20,6 +22,8 @@ import java.util.List;
 
 @Component
 public class PriceRepositoryImpl implements PriceRepositoryCustom {
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
 	private DBCollection priceCollection;
@@ -53,12 +57,12 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
 		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
 
+
 		try {
 			priceCollection.update(queryDbo, updateDbo, false, true);
-		} catch (Throwable e) {
-			throw new DataAccessException(e.getMessage());
+		} catch (Exception exception) {
+			throw new DataAccessException("Exception while updating price", exception);
 		}
-
 	}
 
 
@@ -73,8 +77,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		removeDbo.put("$pull", new BasicDBObject("priceHierarchies", hierarchyDbo));
 		try {
 			priceCollection.update(queryDbo, removeDbo, true, true);
-		} catch (Throwable e) {
-			throw new DataAccessException(e.getMessage());
+		} catch (Exception exception) {
+			throw new DataAccessException("Exception while removing price", exception);
 		}
 
 	}
