@@ -20,6 +20,7 @@ import java.util.List;
 
 @Component
 public class PriceRepositoryImpl implements PriceRepositoryCustom {
+	private static String ZONE = "UTC";
 
 	@Autowired
 	private DBCollection priceCollection;
@@ -80,7 +81,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	}
 
 	private Date convertLocalDateToMongoDate(final LocalDate localDate) {
-		final Instant instant = localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant();
+		final Instant instant = localDate.atStartOfDay().atZone(ZoneId.of(ZONE)).toInstant();
 		return convertInstantToMongoDate(instant);
 	}
 
