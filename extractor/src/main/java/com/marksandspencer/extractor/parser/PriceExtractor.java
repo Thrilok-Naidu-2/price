@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -25,9 +26,8 @@ public class PriceExtractor {
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
-			final String hierarchyType = getSiteType(assortmentList.getSiteNo());
-			if (hierarchyType != null && (hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.MAINCHAIN.toString())
-					|| hierarchyType.equalsIgnoreCase(PriceHierarchy.HierarchyType.OUTLET.toString()))) {
+			final String hierarchyType = getHierarchyType(assortmentList.getSiteNo());
+			if (hierarchyType != null) {
 				Price price = createPrice(assortmentList, createdTimeStamp, hierarchyType);
 				priceList.add(price);
 			} else {
@@ -39,6 +39,7 @@ public class PriceExtractor {
 
 	private Price createPrice(I0020Message.AssortmentList assortmentList, final Instant createdTimeStamp, String hierarchyType) {
 		final Price price = new Price();
+		MDC.put("productID", assortmentList.getArticleNo());
 		price.setProductId(assortmentList.getArticleNo());
 		price.setCreatedTimeStamp(createdTimeStamp);
 		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(assortmentList, hierarchyType);
@@ -49,17 +50,24 @@ public class PriceExtractor {
 	private  List<PriceHierarchy> createPriceHierarchy(I0020Message.AssortmentList assortmentList, String hierarchyType) {
 		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		MDC.put("hierarchyType", hierarchyType);
 		priceHierarchy.setHierarchyType(hierarchyType);
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
-		for (I0020Message.Uom uom : uoms) {
-			if (uom.uom.equalsIgnoreCase(Constant.EA)) {
-				final List<I0020Message.Condition> uomConditions = uom.getConditions();
-				final List<PriceInfo> priceInfoList = createPriceInfo(uomConditions);
-				priceHierarchy.setPriceInfoList(priceInfoList);
-				priceHierarchies.add(priceHierarchy);
-			} else {
-				logger.info("Unit of Measure not processed" + uom.uom);
+		try {
+			for (I0020Message.Uom uom : uoms) {
+				if (uom.uom.equalsIgnoreCase(Constant.EA)) {
+					final List<I0020Message.Condition> uomConditions = uom.getConditions();
+					final List<PriceInfo> priceInfoList = createPriceInfo(uomConditions);
+					priceHierarchy.setPriceInfoList(priceInfoList);
+					priceHierarchies.add(priceHierarchy);
+				} else {
+					logger.info("Unit of Measure not processed" + uom.uom);
+				}
 			}
+		} catch (Exception exception) {
+			logger.error("Exception while setting uomCondition", exception);
+		} finally {
+			MDC.remove("hierarchyType");
 		}
 		return priceHierarchies;
 	}
@@ -68,26 +76,29 @@ public class PriceExtractor {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
 		for (I0020Message.Condition condition : uomConditions) {
 			final PriceInfo priceInfo = new PriceInfo();
-			final String priceIndicatorType = condition.conditionType.equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.FULLPRICEINDICATOR : Constant.MARKDOWNPRICEINDICATOR;
-			priceInfo.setPriceTypeIndicator(priceIndicatorType);
+			final String priceTypeCondition = condition.getConditionType().equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.RETAIL : Constant.TPR;
+			final boolean markdownIndicator = condition.getMarkdonwnIndicator().equalsIgnoreCase("Y") ? true : false;
+
+			priceInfo.setPriceTypeCondition(priceTypeCondition);
 			priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
 			priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
 			priceInfo.setValidFrom(condition.getValidFromDate());
 			priceInfo.setValidTo(condition.getValidToDate());
+			priceInfo.setMarkdownIndicator(markdownIndicator);
 			priceInfoList.add(priceInfo);
 		}
 		return priceInfoList;
 	}
 
 
-	private String getSiteType(final String siteNo) {
-		String siteType = null;
-		if (siteNo.equalsIgnoreCase(Constant.MAINCHAIN_SITENO)) {
-			siteType =  Constant.MAINCHAIN;
-		} else if (siteNo.equalsIgnoreCase(Constant.OUTELT_SITENO)) {
-			siteType =  Constant.OUTLET;
+	private String getHierarchyType(final String siteNo) {
+		String hierarchyType = null;
+		if (Constant.MAINCHAIN_SITENO.equalsIgnoreCase(siteNo)) {
+			hierarchyType =  Constant.MAINCHAIN;
+		} else if (Constant.OUTELT_SITENO.equalsIgnoreCase(siteNo)) {
+			hierarchyType =  Constant.OUTLET;
 		}
-		return siteType;
+		return hierarchyType;
 	}
 
 }

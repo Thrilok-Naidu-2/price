@@ -7,12 +7,13 @@ import com.marksandspencer.extractor.parser.PriceExtractor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.jboss.logging.MDC;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Component
@@ -50,14 +51,14 @@ public class PriceMessageHandler {
 		I0020Message i0020Message = null;
 		try {
 			MDC.put("transactionId", UUID.randomUUID().toString());
-			MDC.put("offset", record.offset());
+			MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
 			logger.info("Reading message from Kafka");
 			String xmlMessage = (String) record.value();
 			i0020Message = i0020Parser.parse(xmlMessage);
 			logger.info("Message successfully read from Kafka");
-		} catch (Exception e) {
-			logger.info("Message unsuccessfully read from Kafka");
-			logger.info(e.getMessage());
+		} catch (Exception exception) {
+			logger.error("Message unsuccessfully read from Kafka", exception);
+			throw new RuntimeException("Message unsuccessfully read from Kafka", exception);
 		}
 		return i0020Message;
 	}
@@ -76,13 +77,12 @@ public class PriceMessageHandler {
 
 	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {
 		List<Price> priceList = Collections.emptyList();
-
 		try {
 			priceList = priceExtractor.parse(i0020Message);
 			logger.info("Successfully parsed record");
-		} catch (Exception e) {
-			logger.info("Unsuccessfully parsed record");
-			logger.info(e.getMessage());
+		} catch (Exception exception) {
+			logger.error("Unsuccessfully parsed record", exception);
+			throw new RuntimeException("Unsuccessfully parsed record", exception);
 		}
 		return priceList;
 	}

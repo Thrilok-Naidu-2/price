@@ -24,7 +24,7 @@ public class PriceFactory {
 
 	private static final String currency = "GBP";
 
-	private static final String fullPriceTypeIndicator = "F";
+	private static final String fullPriceTypeIndicator = "RETAIL";
 
 	private static final String productId = "000000060121084006";
 
@@ -55,7 +55,7 @@ public class PriceFactory {
 		newPriceInfo.setValidFrom(validFrom);
 		newPriceInfo.setValidTo(validTo);
 		newPriceInfo.setAmount(new BigDecimal(amount));
-		newPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		newPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		newPriceInfo.setCurrency(currency);
 
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
@@ -81,7 +81,7 @@ public class PriceFactory {
 		newPriceInfo.setValidFrom(validFrom);
 		newPriceInfo.setValidTo(validTo);
 		newPriceInfo.setAmount(new BigDecimal(amount));
-		newPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		newPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		newPriceInfo.setCurrency(currency);
 
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
@@ -113,7 +113,7 @@ public class PriceFactory {
 		newPriceInfo.setValidFrom(LocalDate.now().minus(10, ChronoUnit.DAYS));
 		newPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
 		newPriceInfo.setAmount(new BigDecimal("33.00"));
-		newPriceInfo.setPriceTypeIndicator("F");
+		newPriceInfo.setPriceTypeCondition("RETAIL");
 		newPriceInfo.setCurrency("GBP");
 
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
@@ -138,7 +138,7 @@ public class PriceFactory {
 		newPriceInfo.setValidFrom(LocalDate.now().minus(10, ChronoUnit.DAYS));
 		newPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
 		newPriceInfo.setAmount(new BigDecimal("33.00"));
-		newPriceInfo.setPriceTypeIndicator("F");
+		newPriceInfo.setPriceTypeCondition("RETAIL");
 		newPriceInfo.setCurrency("GBP");
 
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
@@ -164,28 +164,28 @@ public class PriceFactory {
 		firstPriceInfo.setValidFrom(firstValidFrom);
 		firstPriceInfo.setValidTo(firstValidTo);
 		firstPriceInfo.setAmount(new BigDecimal(firstAmount));
-		firstPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		firstPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		firstPriceInfo.setCurrency(currency);
 
 		final PriceInfo secondPriceInfo = new PriceInfo();
 		secondPriceInfo.setValidFrom(secondValidFrom);
 		secondPriceInfo.setValidTo(secondValidTo);
 		secondPriceInfo.setAmount(new BigDecimal(secondAmount));
-		secondPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		secondPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		secondPriceInfo.setCurrency(currency);
 
 		final PriceInfo thirdPriceInfo = new PriceInfo();
 		thirdPriceInfo.setValidFrom(thirdValidFrom);
 		thirdPriceInfo.setValidTo(thirdValidTo);
 		thirdPriceInfo.setAmount(new BigDecimal(firstAmount));
-		thirdPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		thirdPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		thirdPriceInfo.setCurrency(currency);
 
 		final PriceInfo fourthPriceInfo = new PriceInfo();
 		fourthPriceInfo.setValidFrom(fourthValidFrom);
 		fourthPriceInfo.setValidTo(endOfDate);
 		fourthPriceInfo.setAmount(new BigDecimal(secondAmount));
-		fourthPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		fourthPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		fourthPriceInfo.setCurrency(currency);
 
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
@@ -215,7 +215,7 @@ public class PriceFactory {
 		firstPriceInfo.setValidFrom(firstValidFrom);
 		firstPriceInfo.setValidTo(endOfDate);
 		firstPriceInfo.setAmount(new BigDecimal(firstAmount));
-		firstPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		firstPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		firstPriceInfo.setCurrency(currency);
 
 		List<PriceInfo> priceInfos = new ArrayList<>();
@@ -228,7 +228,7 @@ public class PriceFactory {
 		firstPriceInfo.setValidFrom(LocalDate.now().plus(2, ChronoUnit.DAYS));
 		firstPriceInfo.setValidTo(endOfDate);
 		firstPriceInfo.setAmount(new BigDecimal(firstAmount));
-		firstPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		firstPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		firstPriceInfo.setCurrency(currency);
 
 		List<PriceInfo> priceInfos = new ArrayList<>();
@@ -241,14 +241,14 @@ public class PriceFactory {
 		firstPriceInfo.setValidFrom(firstValidFrom);
 		firstPriceInfo.setValidTo(LocalDate.now().plus(1, ChronoUnit.DAYS));
 		firstPriceInfo.setAmount(new BigDecimal(firstAmount));
-		firstPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		firstPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		firstPriceInfo.setCurrency(currency);
 
 		final PriceInfo secondPriceInfo = new PriceInfo();
 		secondPriceInfo.setValidFrom(LocalDate.now().plus(2, ChronoUnit.DAYS));
 		secondPriceInfo.setValidTo(endOfDate);
 		secondPriceInfo.setAmount(new BigDecimal(firstAmount));
-		secondPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		secondPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		secondPriceInfo.setCurrency(currency);
 
 		List<PriceInfo> priceInfos = new ArrayList<>();
@@ -263,7 +263,7 @@ public class PriceFactory {
 		newPriceInfo.setValidFrom(validFrom);
 		newPriceInfo.setValidTo(validTo);
 		newPriceInfo.setAmount(new BigDecimal(amount));
-		newPriceInfo.setPriceTypeIndicator(fullPriceTypeIndicator);
+		newPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
 		newPriceInfo.setCurrency(currency);
 
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
@@ -277,9 +277,6 @@ public class PriceFactory {
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
 		priceHierarchyList.add(outletHierarchy);
-
-
-
 
 		return priceHierarchyList;
 	}

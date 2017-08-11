@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public class PriceHelper {
 		LocalDate tempValidFrom = null;
 		LocalDate tempValidTo = null;
 		for (PriceInfo priceInfo : priceInfoList) {
-			if (priceInfo.getPriceTypeIndicator().equalsIgnoreCase(Constant.MARKDOWNPRICEINDICATOR)) {
+			if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(Constant.TPR)) {
 				tempValidFrom = priceInfo.getValidFrom();
 				tempValidTo = priceInfo.getValidTo();
 			} else {
@@ -55,7 +56,35 @@ public class PriceHelper {
 		return updatedPriceInfo;
 	}
 
+	public boolean isPriceFutureDated(List<PriceInfo> existingPricePriceInfoList, List<PriceInfo> newPriceInfoList) {
+		boolean newprice = false;
+		boolean existingPrice = false;
+		final PriceInfo newPriceInfo = newPriceInfoList.get(0);
+		if (newPriceInfo.getValidFrom().isAfter(LocalDate.now())) {
+			newprice = true;
+		}
+
+		final PriceInfo existingPriceInfo = existingPricePriceInfoList.get(0);
+		if (existingPriceInfo.getValidFrom().isAfter(LocalDate.now())) {
+			existingPrice = true;
+		}
+
+		return (newprice && existingPrice);
+
+	}
+
 	public List<PriceHierarchy> filterByHierarchyType(final Price price, final String hierarchyType) {
 		return price.getPriceHierarchies().stream().filter(t -> t.getHierarchyType().equalsIgnoreCase(hierarchyType)).collect(Collectors.toList());
+	}
+
+	public boolean checkPriceIsLatest(final Price newPrice, final Price existingPrice) {
+		if (existingPrice == null) {
+			return true;
+		}
+		return timestampComparison(existingPrice.getCreatedTimeStamp(), newPrice.getCreatedTimeStamp());
+	}
+
+	private boolean timestampComparison(Instant currentTimestamp, Instant newTimestamp) {
+		return currentTimestamp == null || (newTimestamp != null && newTimestamp.isAfter(currentTimestamp));
 	}
 }

@@ -12,7 +12,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 import java.util.List;
 
 @Component
@@ -32,13 +31,6 @@ public class PriceMessageUpdateHandler {
 	@Autowired
 	private PriceAssembler priceAssembler;
 
-	/*@Autowired
-	public PriceMessageUpdateHandler(PriceRepository priceRepository, PriceRepositoryImpl priceRepositoryImpl, PriceHelper priceHelper, PriceAssembler priceAssembler) {
-		this.priceRepository = priceRepository;
-		this.priceRepositoryImpl = priceRepositoryImpl;
-		this.priceHelper = priceHelper;
-		this.priceAssembler = priceAssembler;
-	}*/
 
 	public void processPrice(List<Price> priceList) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
@@ -58,7 +50,7 @@ public class PriceMessageUpdateHandler {
 
 	private void processLatestPrices(final Price newPrice) {
 		final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
-		if (checkPriceIsLatest( newPrice, existingPrice)) {
+		if (priceHelper.checkPriceIsLatest( newPrice, existingPrice)) {
 			this.priceAssembler.setNewPrice(newPrice);
 			Price updatedPrice = priceAssembler.returnPriceWithDatesArrangedinSequence();
 			if (existingPrice == null) {
@@ -83,12 +75,5 @@ public class PriceMessageUpdateHandler {
 		}
 	}
 
-	private boolean checkPriceIsLatest(final Price newPrice, final Price existingPrice) {
-		if (existingPrice == null) {
-			return true;
-		}
-		final Instant latestPriceCreatedTimeStamp = newPrice.getCreatedTimeStamp();
-		final Instant existingPriceCreationTimestamp = existingPrice.getCreatedTimeStamp();
-		return existingPriceCreationTimestamp == null || (latestPriceCreatedTimeStamp != null && latestPriceCreatedTimeStamp.isAfter(existingPriceCreationTimestamp));
-	}
+
 }

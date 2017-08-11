@@ -105,9 +105,11 @@ public class I0020Message {
 		@XStreamAlias("ValidToDate")
 		public LocalDate validToDate;
 
-
 		@XStreamAlias("UoMConditionValue")
 		public ConditionValue conditionValue;
+
+		@XStreamAlias("MarkDownInd")
+		public String markdonwnIndicator;
 
 		public String getConditionType() {
 			return conditionType;
@@ -139,6 +141,14 @@ public class I0020Message {
 
 		public void setConditionValue(final ConditionValue conditionValue) {
 			this.conditionValue = conditionValue;
+		}
+
+		public String getMarkdonwnIndicator() {
+			return markdonwnIndicator;
+		}
+
+		public void setMarkdonwnIndicator(final String markdonwnIndicator) {
+			this.markdonwnIndicator = markdonwnIndicator;
 		}
 
 	}

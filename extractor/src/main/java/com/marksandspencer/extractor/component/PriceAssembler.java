@@ -67,6 +67,15 @@ public class PriceAssembler {
 		this.existingPriceInfo =  existingPriceHierarchy.getPriceInfoList();
 	}
 
+	private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo) {
+		List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(newPriceHierarchyType);
+		priceHierarchy.setPriceInfoList(updatedPriceInfo);
+		priceHierarchies.add(priceHierarchy);
+		return priceHierarchies;
+	}
+
 	public Price returnPriceWithDatesArrangedinSequence() {
 		Price price = new Price();
 		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
@@ -85,14 +94,7 @@ public class PriceAssembler {
 		return price;
 	}
 
-	private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo) {
-		List<PriceHierarchy> priceHierarchies = new ArrayList<>();
-		PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(newPriceHierarchyType);
-		priceHierarchy.setPriceInfoList(updatedPriceInfo);
-		priceHierarchies.add(priceHierarchy);
-		return priceHierarchies;
-	}
+
 
 	public String getNewPriceHierarchyType() {
 		return newPriceHierarchyType;
