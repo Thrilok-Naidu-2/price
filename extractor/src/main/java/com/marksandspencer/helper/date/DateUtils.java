@@ -1,0 +1,12 @@
+package com.marksandspencer.helper.date;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+public class DateUtils {
+    private static DateTimeFormatter LOCAL_DATE_FORMAT = DateTimeFormatter.BASIC_ISO_DATE;
+
+    public static LocalDate parseStringIntoLocalDate(final String string) {
+        return LocalDate.parse(string, LOCAL_DATE_FORMAT);
+    }
+}

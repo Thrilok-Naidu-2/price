@@ -1,9 +1,7 @@
 package com.marksandspencer.helper;
 
-import com.marksandspencer.helper.date.InstantConverter;
-import com.marksandspencer.helper.date.LocalDateConverter;
+import com.marksandspencer.factory.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.io.xml.StaxDriver;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -37,25 +35,9 @@ public class FileUtils {
         }
     }
 
-
-
     public static Object unmarshal(final String xml, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
-        final XStream xStream = new XStream(new StaxDriver());
-        xStream.processAnnotations(className);
-        xStream.ignoreUnknownElements();
-        if (isClassAliasNeeded) {
-            xStream.alias(classAliasName, className);
-        }
-        final LocalDateConverter dateConverter = new LocalDateConverter();
-        xStream.registerConverter(dateConverter);
-        final InstantConverter instantConverter = new InstantConverter();
-        xStream.registerConverter(instantConverter);
+        final XStream xStream = isClassAliasNeeded ? XStreamFactory.buildXStreamWithClassAlias(className, classAliasName) : XStreamFactory.buildXStream();
         return xStream.fromXML(xml);
-    }
-
-    //Overloaded method
-    public static Object unmarshal(final String xml, final Class className) {
-        return FileUtils.unmarshal(xml, className , false , null);
     }
 
     public static Object unmarshalFile(final String fileName, final Class className) {
@@ -66,6 +48,5 @@ public class FileUtils {
     public static Object unmarshalFile(final String fileName, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
         final String xml = readFile(fileName);
         return FileUtils.unmarshal(xml, className, isClassAliasNeeded, classAliasName);
-
     }
 }

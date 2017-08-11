@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -10,14 +9,14 @@ import java.util.Map;
 
 public class I0020MessageCreation {
 
-	public List<I0020Message.Condition> createCondition(final List<Map<String, Object>> conditionValue) {
+	public List<I0020Message.Condition> createCondition(final List<Map<String, String>> conditionValue) {
 		final List<I0020Message.Condition> conditionList = new ArrayList<>();
-		for (Map<String, Object> values: conditionValue) {
+		for (Map<String, String> values: conditionValue) {
 			final I0020Message.Condition condition = new I0020Message.Condition();
-			condition.setConditionType((String) values.get("conditionType"));
-			condition.setValidFromDate((LocalDate) values.get("fromDate"));
-			condition.setValidToDate((LocalDate) values.get("toDate"));
-			condition.setConditionValue(createConditionValue((String) values.get("amount"), (String) values.get("currencyKey")));
+			condition.setConditionType(values.get("conditionType"));
+			condition.setValidFromDate(values.get("fromDate"));
+			condition.setValidToDate(values.get("toDate"));
+			condition.setConditionValue(createConditionValue(values.get("amount"), values.get("currencyKey")));
 			conditionList.add(condition);
 		}
 		return conditionList;

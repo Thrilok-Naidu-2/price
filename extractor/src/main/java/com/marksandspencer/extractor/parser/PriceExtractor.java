@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.helper.date.DateUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -82,9 +83,9 @@ public class PriceExtractor {
 			priceInfo.setPriceTypeCondition(priceTypeCondition);
 			priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
 			priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
-			priceInfo.setValidFrom(condition.getValidFromDate());
-			priceInfo.setValidTo(condition.getValidToDate());
 			priceInfo.setMarkdownIndicator(markdownIndicator);
+			priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
+			priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
 			priceInfoList.add(priceInfo);
 		}
 		return priceInfoList;
@@ -96,7 +97,7 @@ public class PriceExtractor {
 		if (Constant.MAINCHAIN_SITENO.equalsIgnoreCase(siteNo)) {
 			hierarchyType =  Constant.MAINCHAIN;
 		} else if (Constant.OUTELT_SITENO.equalsIgnoreCase(siteNo)) {
-			hierarchyType =  Constant.OUTLET;
+			hierarchyType = Constant.OUTLET;
 		}
 		return hierarchyType;
 	}
