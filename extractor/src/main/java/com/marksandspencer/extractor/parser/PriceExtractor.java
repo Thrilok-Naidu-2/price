@@ -35,7 +35,7 @@ public class PriceExtractor {
 					logger.error("Exception while creating price or setting price attributes", exception);
 				}
 			} else {
-				logger.info("HierarchyType not processed : ", assortmentList.getSiteNo());
+				logger.info("HierarchyType not processed : " + assortmentList.getSiteNo());
 			}
 		}
 		return priceList;
@@ -57,37 +57,39 @@ public class PriceExtractor {
 		MDC.put("hierarchyType", hierarchyType);
 		priceHierarchy.setHierarchyType(hierarchyType);
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
-		try {
-			for (I0020Message.Uom uom : uoms) {
-				if (uom.uom.equalsIgnoreCase(Constant.EA)) {
-					final List<I0020Message.Condition> uomConditions = uom.getConditions();
-					final List<PriceInfo> priceInfoList = createPriceInfo(uomConditions);
-					priceHierarchy.setPriceInfoList(priceInfoList);
-				} else {
-					logger.info("Unit of Measure not processed : ", uom.uom);
-				}
+
+		for (I0020Message.Uom uom : uoms) {
+			if (uom.uom.equalsIgnoreCase(Constant.EA)) {
+				final List<I0020Message.Condition> uomConditions = uom.getConditions();
+				final List<PriceInfo> priceInfoList = createPriceInfo(uomConditions);
+				priceHierarchy.setPriceInfoList(priceInfoList);
+			} else {
+				logger.info("Unit of Measure not processed : " + uom.uom);
 			}
-		} catch (Exception exception) {
-			throw new RuntimeException("Exception While creating price info from uomCondition", exception);
 		}
+
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
 
 	private List<PriceInfo> createPriceInfo(List<I0020Message.Condition> uomConditions) {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
-		for (I0020Message.Condition condition : uomConditions) {
-			final PriceInfo priceInfo = new PriceInfo();
-			final String priceTypeCondition = condition.getConditionType().equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.RETAIL : Constant.TPR;
-			final boolean markdownIndicator = condition.getMarkdonwnIndicator().equalsIgnoreCase("Y") ? true : false;
+		try {
+			for (I0020Message.Condition condition : uomConditions) {
+				final PriceInfo priceInfo = new PriceInfo();
+				final String priceTypeCondition = condition.getConditionType().equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.RETAIL : Constant.TPR;
+				final boolean markdownIndicator = condition.getMarkdonwnIndicator().equalsIgnoreCase("Y") ? true : false;
 
-			priceInfo.setPriceTypeCondition(priceTypeCondition);
-			priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
-			priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
-			priceInfo.setMarkdownIndicator(markdownIndicator);
-			priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
-			priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
-			priceInfoList.add(priceInfo);
+				priceInfo.setPriceTypeCondition(priceTypeCondition);
+				priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
+				priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
+				priceInfo.setMarkdownIndicator(markdownIndicator);
+				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
+				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
+				priceInfoList.add(priceInfo);
+			}
+		} catch (Exception exception) {
+			throw new RuntimeException("Exception While creating price info from uomCondition", exception);
 		}
 		return priceInfoList;
 	}
