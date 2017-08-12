@@ -23,16 +23,19 @@ public class PriceExtractor {
 
 	public List<Price> parse(final I0020Message i0020Message) {
 		final List<Price> priceList = new ArrayList<>();
-
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
 			final String hierarchyType = getHierarchyType(assortmentList.getSiteNo());
 			if (hierarchyType != null) {
-				Price price = createPrice(assortmentList, createdTimeStamp, hierarchyType);
-				priceList.add(price);
+				try {
+					Price price = createPrice(assortmentList, createdTimeStamp, hierarchyType);
+					priceList.add(price);
+				} catch (Exception exception) {
+					logger.error("Exception while creating price or setting price attributes", exception);
+				}
 			} else {
-				logger.info("HierarchyType not processed", hierarchyType);
+				logger.info("HierarchyType not processed : ", assortmentList.getSiteNo());
 			}
 		}
 		return priceList;
@@ -60,16 +63,14 @@ public class PriceExtractor {
 					final List<I0020Message.Condition> uomConditions = uom.getConditions();
 					final List<PriceInfo> priceInfoList = createPriceInfo(uomConditions);
 					priceHierarchy.setPriceInfoList(priceInfoList);
-					priceHierarchies.add(priceHierarchy);
 				} else {
-					logger.info("Unit of Measure not processed", uom.uom);
+					logger.info("Unit of Measure not processed : ", uom.uom);
 				}
 			}
 		} catch (Exception exception) {
-			logger.error("Exception while setting uomCondition", exception);
-		} finally {
-			MDC.remove("hierarchyType");
+			throw new RuntimeException("Exception While creating price info from uomCondition", exception);
 		}
+		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
 

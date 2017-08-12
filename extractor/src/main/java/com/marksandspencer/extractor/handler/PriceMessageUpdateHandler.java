@@ -35,9 +35,10 @@ public class PriceMessageUpdateHandler {
 	public void processPrice(List<Price> priceList) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
 
-		logger.info(priceSize + " prices found. Now attempting to save all " + priceSize + " prices found");
+		logger.info(priceSize + " prices found.");
 
 		if (priceSize > 0) {
+			logger.info( "Now attempting to save all " + priceSize + " prices found");
 			int index = 1;
 			for (Price price: priceList) {
 				MDC.put("productID", price.getProductId());
