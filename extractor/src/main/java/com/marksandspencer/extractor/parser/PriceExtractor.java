@@ -74,18 +74,21 @@ public class PriceExtractor {
 
 	private List<PriceInfo> createPriceInfo(List<I0020Message.Condition> uomConditions) {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
+		boolean markdownIndicator = false;
 		try {
 			for (I0020Message.Condition condition : uomConditions) {
 				final PriceInfo priceInfo = new PriceInfo();
 				final String priceTypeCondition = condition.getConditionType().equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.RETAIL : Constant.TPR;
-				final boolean markdownIndicator = condition.getMarkdonwnIndicator().equalsIgnoreCase("Y") ? true : false;
-
+				if (condition.getMarkdonwnIndicator() != null) {
+					markdownIndicator = condition.getMarkdonwnIndicator().equalsIgnoreCase("Y") ? true : false;
+				}
 				priceInfo.setPriceTypeCondition(priceTypeCondition);
 				priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
 				priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
-				priceInfo.setMarkdownIndicator(markdownIndicator);
 				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
 				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
+
+				priceInfo.setMarkdownIndicator(markdownIndicator);
 				priceInfoList.add(priceInfo);
 			}
 		} catch (Exception exception) {

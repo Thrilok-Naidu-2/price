@@ -76,6 +76,40 @@ public class PriceFactory {
 		return newPrice;
 	}
 
+	public static Price getPriceWithMainChainSiteAndTpr() {
+		final PriceInfo firstPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(LocalDate.parse("2017-02-24"));
+		firstPriceInfo.setValidTo(LocalDate.parse("2017-09-29"));
+		firstPriceInfo.setAmount(new BigDecimal("13.00"));
+		firstPriceInfo.setPriceTypeCondition("TPR");
+		firstPriceInfo.setCurrency(currency);
+
+		final PriceInfo secondPriceInfo = new PriceInfo();
+		secondPriceInfo.setValidFrom(LocalDate.parse("2017-09-30"));
+		secondPriceInfo.setValidTo(LocalDate.parse("9999-12-31"));
+		secondPriceInfo.setAmount(new BigDecimal("23.00"));
+		secondPriceInfo.setPriceTypeCondition("RETAIL");
+		secondPriceInfo.setCurrency(currency);
+
+		final List<PriceInfo> priceInfoList = new ArrayList<>();
+		priceInfoList.add(firstPriceInfo);
+		priceInfoList.add(secondPriceInfo);
+
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
+		priceHierarchyList.add(priceHierarchy);
+
+		final Price newPrice  = new Price();
+		newPrice.setProductId(productId);
+		newPrice.setCreatedTimeStamp(InstantUtils.fromIsoDateTime("2017-05-12T08:39:13"));
+		newPrice.setPriceHierarchies(priceHierarchyList);
+
+		return newPrice;
+	}
+
 	public static Price getPriceWithMainChainAndOutletSite() {
 		final PriceInfo newPriceInfo = new PriceInfo();
 		newPriceInfo.setValidFrom(validFrom);

@@ -57,6 +57,8 @@ public class PriceAcceptanceTest {
 
 	private final String duplicatePriceFileWithMainChainSiteType = "sample-price.xml";
 
+	private final String priceFileWithMainChainSiteTypeAndTPR = "sample-price-mainchain-TPR.xml";
+
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -132,6 +134,13 @@ public class PriceAcceptanceTest {
 		assertResponseForDuplicateMessage();
 	}
 
+	@Test
+	public void testMessagesWithMainchainSiteTypeAndTpr() throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR);
+		processMessage();
+		assertResponseForFullPriceWithMainChainSiteAndTpr();
+	}
+
 
 	private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
@@ -167,6 +176,12 @@ public class PriceAcceptanceTest {
 
 	private void assertResponseForFullPriceWithMainChainSiteAndPastAndFutureRecords() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainHierarchyTypeAndPastAndFutureDates();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForFullPriceWithMainChainSiteAndTpr() {
+		final Price expectedPrice = PriceFactory.getPriceWithMainChainSiteAndTpr();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
