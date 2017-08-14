@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -84,11 +84,11 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	}
 
 	private Date convertLocalDateToMongoDate(final LocalDate localDate) {
-		final Instant instant = localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant();
+		final Instant instant = localDate.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
 		return convertInstantToMongoDate(instant);
 	}
 
 	private Date convertInstantToMongoDate(final Instant instant) {
-		return Date.from(instant.atZone(ZoneId.systemDefault()).toInstant());
+		return Date.from(instant);
 	}
 }
