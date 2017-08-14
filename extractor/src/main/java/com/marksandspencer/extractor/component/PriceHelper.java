@@ -29,7 +29,7 @@ public class PriceHelper {
 			} else {
 				if (tempValidFrom != null & tempValidTo != null) {
 					if (priceInfo.getValidFrom().isBefore(tempValidTo)) {
-						priceInfo.setValidFrom(tempValidTo);
+						priceInfo.setValidFrom(tempValidTo.plus(1, ChronoUnit.DAYS));
 					}
 				}
 			}
@@ -45,17 +45,20 @@ public class PriceHelper {
 		final PriceInfo newPriceInfo = newPriceInfoList.get(0);
 		for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
 			if (status) {
-				if (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo())) {
-					existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-					status = false;
+				if (!checkDatesAreEqual(existingPriceInfo.getValidFrom(), newPriceInfo.getValidFrom()) && checkDatesAreEqual(existingPriceInfo.getValidTo(), newPriceInfo.getValidTo())) {
+					if (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo())) {
+						existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+						status = false;
+					}
+					updatedPriceInfo.add(existingPriceInfo);
 				}
-				updatedPriceInfo.add(existingPriceInfo);
 			}
 		}
 		Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 		return updatedPriceInfo;
 	}
 
+	//to clarify some scenarios with steve
 	public boolean isPriceFutureDated(List<PriceInfo> existingPricePriceInfoList, List<PriceInfo> newPriceInfoList) {
 		boolean newprice = false;
 		boolean existingPrice = false;
@@ -73,6 +76,29 @@ public class PriceHelper {
 
 	}
 
+	private List<PriceInfo> validateDatesForPriceInfo(PriceInfo existingPriceInfo, PriceInfo newPriceInfo) {
+		List<PriceInfo> updatedPriceInfo = new ArrayList<>();
+		boolean status = true;
+		if (status) {
+			if (!checkDatesAreEqual(existingPriceInfo.getValidFrom(), newPriceInfo.getValidFrom()) && checkDatesAreEqual(existingPriceInfo.getValidTo(), newPriceInfo.getValidTo())) {
+				if (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo())) {
+					existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+					status = false;
+				}
+			}
+			updatedPriceInfo.add(existingPriceInfo);
+		}
+		return updatedPriceInfo;
+
+	}
+
+	private boolean checkDatesAreEqual(LocalDate existingDate, LocalDate newDate) {
+		if (newDate.compareTo(existingDate) == 0) {
+			return true;
+		}
+		return false;
+	}
+
 	public List<PriceHierarchy> filterByHierarchyType(final Price price, final String hierarchyType) {
 		return price.getPriceHierarchies().stream().filter(t -> t.getHierarchyType().equalsIgnoreCase(hierarchyType)).collect(Collectors.toList());
 	}
@@ -87,4 +113,6 @@ public class PriceHelper {
 	private boolean timestampComparison(Instant currentTimestamp, Instant newTimestamp) {
 		return currentTimestamp == null || (newTimestamp != null && newTimestamp.isAfter(currentTimestamp));
 	}
+
+
 }
