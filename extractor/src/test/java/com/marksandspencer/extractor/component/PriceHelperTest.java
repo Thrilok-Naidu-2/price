@@ -39,7 +39,7 @@ public class PriceHelperTest {
 	}
 
 	@Test
-	public void shouldReturnPriceInfoExisitngPriceAndNewPriceHavingSameDates() {
+	public void shouldReturnPriceInfoExistingPriceAndNewPriceHavingSameDates() {
 		List<PriceInfo> existingPriceInfo = PriceInfoFactory.getExpectedPriceInfoWithDatesSameAsNewPriceInfo();
 		List<PriceInfo> newPriceInfo = PriceInfoFactory.getNewPriceInfoWithDatesSameAsExistingPriceInfo();
 		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.getActualPriceInfoWithDatesSameAsNewPriceInfo();
