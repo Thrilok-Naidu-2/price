@@ -10,6 +10,6 @@ svcPort: http
 resources:
   requests:
     memory: 3Gi
-    cpu: 300m
+    cpu: 1G
 jvm: 2400m
 profile: prod
