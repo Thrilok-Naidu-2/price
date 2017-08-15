@@ -5,9 +5,10 @@ import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.helper.date.DateUtils;
+
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -44,9 +45,10 @@ public class PriceHelper {
 		boolean status = true;
 		final PriceInfo newPriceInfo = newPriceInfoList.get(0);
 		for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
+			if (isProductPriceFutureDated(newPriceInfo, existingPriceInfo)) break;
 			if (status) {
 				if (!checkPriceDatesAreEqual(newPriceInfo, existingPriceInfo)) {
-					if (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo())) {
+					if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
 						existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
 						status = false;
 					}
@@ -58,21 +60,12 @@ public class PriceHelper {
 		return updatedPriceInfo;
 	}
 
-	private boolean checkDatesAreEqual(LocalDate existingDate, LocalDate newDate) {
-		if (newDate.compareTo(existingDate) == 0) {
-			return true;
-		}
-		return false;
+	private boolean checkPriceDatesAreEqual(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return (newPriceInfo.getValidFrom().equals(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidTo().equals(existingPriceInfo.getValidTo()));
 	}
 
-	private boolean checkPriceDatesAreEqual(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-		boolean status = false;
-		if (checkDatesAreEqual(newPriceInfo.getValidFrom(), existingPriceInfo.getValidFrom())) {
-			if (checkDatesAreEqual(newPriceInfo.getValidTo(), existingPriceInfo.getValidTo())) {
-				status = true;
-			}
-		}
-		return status;
+	private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo()));
 	}
 
 	public List<PriceHierarchy> filterByHierarchyType(final Price price, final String hierarchyType) {
@@ -83,12 +76,15 @@ public class PriceHelper {
 		if (existingPrice == null) {
 			return true;
 		}
-		return timestampComparison(existingPrice.getCreatedTimeStamp(), newPrice.getCreatedTimeStamp());
+		return DateUtils.comapareTimestamp(existingPrice.getCreatedTimeStamp(), newPrice.getCreatedTimeStamp());
 	}
 
-	private boolean timestampComparison(Instant currentTimestamp, Instant newTimestamp) {
-		return currentTimestamp == null || (newTimestamp != null && newTimestamp.isAfter(currentTimestamp));
+	private boolean isProductPriceFutureDated(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return (checkDateIsAfterGivenDate(newPriceInfo.getValidFrom()) && checkDateIsAfterGivenDate(existingPriceInfo.getValidFrom()));
 	}
 
+	private boolean checkDateIsAfterGivenDate(LocalDate date) {
+		return date.isAfter(LocalDate.now());
+	}
 
 }

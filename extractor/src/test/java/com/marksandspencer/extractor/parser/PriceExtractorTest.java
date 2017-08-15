@@ -32,7 +32,7 @@ public class PriceExtractorTest {
 
 	private static final String RETAIL = "RETAIL";
 
-	private static final String TEMPORARY_PRICE_REDCUTION = "TPR";
+	private static final String TEMPORARY_PRICE_REDUCTION = "TPR";
 
 	private static final String fromDate = "2017-05-09";
 
@@ -103,7 +103,7 @@ public class PriceExtractorTest {
 			for (PriceInfo priceInfo: priceInfos) {
 				if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
 					assertPriceInfoResponse(priceInfo, fullPriceInfo);
-				} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDCUTION)) {
+				} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
 					assertPriceInfoResponse(priceInfo, markdownPriceInfo);
 				}
 			}
@@ -140,7 +140,7 @@ public class PriceExtractorTest {
 
 	private PriceInfo createMarkDownPriceInfoForAssertion() {
 		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setPriceTypeCondition(TEMPORARY_PRICE_REDCUTION);
+		priceInfo.setPriceTypeCondition(TEMPORARY_PRICE_REDUCTION);
 		priceInfo.setAmount(new BigDecimal(markdownAmount));
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
