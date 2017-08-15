@@ -74,14 +74,14 @@ public class PriceFactory {
 		priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
 		priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
 		priceInfo.setCurrency("Euro");
-		priceInfo.setPriceTypeIndicator("priceTypeIndicator");
+		priceInfo.setPriceTypeCondition("priceTypeIndicator");
 
 		final PriceInfo priceInfo2 = new PriceInfo();
 		priceInfo2.setAmount("10030");
 		priceInfo2.setValidFrom(LocalDate.parse("2017-05-08"));
 		priceInfo2.setValidTo(LocalDate.parse("2020-05-08"));
 		priceInfo2.setCurrency("Euro");
-		priceInfo2.setPriceTypeIndicator("priceTypeIndicator");
+		priceInfo2.setPriceTypeCondition("priceTypeIndicator");
 
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList<PriceInfo>();
 		priceInfoList.add(priceInfo);
@@ -114,7 +114,7 @@ public class PriceFactory {
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
 		priceInfo.setCurrency("Euro");
-		priceInfo.setPriceTypeIndicator("priceTypeIndicator");
+		priceInfo.setPriceTypeCondition("priceTypeIndicator");
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();

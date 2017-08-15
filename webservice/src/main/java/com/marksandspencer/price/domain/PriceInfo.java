@@ -42,12 +42,16 @@ public class PriceInfo {
     private String amount;
 
     @JsonProperty
-    @Field(value = "priceTypeIndicator")
-    private String priceTypeIndicator;
+    @Field(value = "priceTypeCondition")
+    private String priceTypeCondition;
 
     @JsonProperty
     @Field(value = "currency")
     private String currency;
+
+    @JsonProperty
+    @Field(value = "priceTypeIndicator")
+    private boolean markdownIndicator;
 
     public LocalDate getValidFrom() {
         return validFrom;
@@ -73,12 +77,12 @@ public class PriceInfo {
         this.amount = amount;
     }
 
-    public String getPriceTypeIndicator() {
-        return priceTypeIndicator;
+    public String getPriceTypeCondition() {
+        return priceTypeCondition;
     }
 
-    public void setPriceTypeIndicator(final String priceTypeIndicator) {
-        this.priceTypeIndicator = priceTypeIndicator;
+    public void setPriceTypeCondition(final String priceTypeIndicator) {
+        this.priceTypeCondition = priceTypeCondition;
     }
 
     public String getCurrency() {
@@ -101,7 +105,7 @@ public class PriceInfo {
                 .append(validFrom, priceInfo.validFrom)
                 .append(validTo, priceInfo.validTo)
                 .append(amount, priceInfo.amount)
-                .append(priceTypeIndicator, priceInfo.priceTypeIndicator)
+                .append(priceTypeCondition, priceInfo.priceTypeCondition)
                 .append(currency, priceInfo.currency)
                 .isEquals();
     }
@@ -112,7 +116,7 @@ public class PriceInfo {
                 .append(validFrom)
                 .append(validTo)
                 .append(amount)
-                .append(priceTypeIndicator)
+                .append(priceTypeCondition)
                 .append(currency)
                 .toHashCode();
     }
@@ -123,7 +127,7 @@ public class PriceInfo {
                 + "validFrom='" + validFrom + '\''
                 + ", validTo='" + validTo + '\''
                 + ", amount='" + amount + '\''
-                + ", priceTypeIndicator='" + priceTypeIndicator + '\''
+                + ", priceTypeCondition='" + priceTypeCondition + '\''
                 + ", currency='" + currency + '\''
                 + '}';
     }
