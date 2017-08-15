@@ -68,7 +68,7 @@ public class PriceHelperTest {
 	public void shouldReturnPriceInfoForFutureExistingAndNewDates() {
 		List<PriceInfo> existingPriceInfo = PriceInfoFactory.getExistingPriceInfoWithFutureDate();
 		List<PriceInfo> newPriceInfo = PriceInfoFactory.getNewPriceInfoWithFutureDate();
-		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.getActualNewPriceInfoWithFutureDates();
+		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.getActualNewPriceInfoWithFutureDate();
 
 		List<PriceInfo> mergedPriceInfoDates = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
 
