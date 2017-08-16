@@ -3,7 +3,7 @@ replicas: 0
 ingress:
   name: price-service
   domain: dev.platform.mnscorp.net
-  ssl: true
+  ssl: false
 namespace: centralservices
 pullsecret: servicesimagepullsecret
 svcPort: http
