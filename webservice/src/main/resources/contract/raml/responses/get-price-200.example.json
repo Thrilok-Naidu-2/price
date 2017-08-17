@@ -11,7 +11,7 @@
             "amount": "13.00",
             "priceTypeCondition": "TPR",
             "currency": "GBP",
-            "markdownIndicator":"fale"
+            "markdownIndicator":"false"
           },
           {
             "validFrom": "2017-05-28",
