@@ -12,5 +12,5 @@ rresources:
    requests:
      memory: 1Gi
      cpu: 300m
- profile: dev
+ profile: test
  jvm: 900m
