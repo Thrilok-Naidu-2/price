@@ -50,7 +50,7 @@ public class PriceInfo {
     private String currency;
 
     @JsonProperty
-    @Field(value = "priceTypeIndicator")
+    @Field(value = "markdownIndicator")
     private boolean markdownIndicator;
 
     public LocalDate getValidFrom() {
@@ -81,7 +81,7 @@ public class PriceInfo {
         return priceTypeCondition;
     }
 
-    public void setPriceTypeCondition(final String priceTypeIndicator) {
+    public void setPriceTypeCondition(final String priceTypeCondition) {
         this.priceTypeCondition = priceTypeCondition;
     }
 
@@ -91,6 +91,14 @@ public class PriceInfo {
 
     public void setCurrency(final String currency) {
         this.currency = currency;
+    }
+
+    public boolean isMarkdownIndicator() {
+        return markdownIndicator;
+    }
+
+    public void setMarkdownIndicator(final boolean markdownIndicator) {
+        this.markdownIndicator = markdownIndicator;
     }
 
     @Override
@@ -107,6 +115,7 @@ public class PriceInfo {
                 .append(amount, priceInfo.amount)
                 .append(priceTypeCondition, priceInfo.priceTypeCondition)
                 .append(currency, priceInfo.currency)
+                .append(markdownIndicator, priceInfo.markdownIndicator)
                 .isEquals();
     }
 
@@ -118,6 +127,7 @@ public class PriceInfo {
                 .append(amount)
                 .append(priceTypeCondition)
                 .append(currency)
+                .append(markdownIndicator)
                 .toHashCode();
     }
 
@@ -129,6 +139,7 @@ public class PriceInfo {
                 + ", amount='" + amount + '\''
                 + ", priceTypeCondition='" + priceTypeCondition + '\''
                 + ", currency='" + currency + '\''
+                + ", markdownIndicator='" + markdownIndicator + '\''
                 + '}';
     }
 }
