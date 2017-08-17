@@ -34,9 +34,9 @@ public class PriceExtractor {
 				} catch (Exception exception) {
 					logger.error("Exception while creating price or setting price attributes", exception);
 				}
-			} else {
+			} /*else {
 				logger.info("HierarchyType not processed : " + assortmentList.getSiteNo());
-			}
+			}*/
 		}
 		return priceList;
 	}
@@ -63,9 +63,9 @@ public class PriceExtractor {
 				final List<I0020Message.Condition> uomConditions = uom.getConditions();
 				final List<PriceInfo> priceInfoList = createPriceInfo(uomConditions);
 				priceHierarchy.setPriceInfoList(priceInfoList);
-			} else {
+			} /*else {
 				logger.info("Unit of Measure not processed : " + uom.uom);
-			}
+			}*/
 		}
 
 		priceHierarchies.add(priceHierarchy);

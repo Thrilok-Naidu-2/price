@@ -14,3 +14,4 @@
 ========================================
 
 * redeploying to a new cluster
+* redeploying to dev cluster

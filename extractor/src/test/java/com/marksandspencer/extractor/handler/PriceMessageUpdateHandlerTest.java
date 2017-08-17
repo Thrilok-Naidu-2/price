@@ -44,7 +44,7 @@ public class PriceMessageUpdateHandlerTest {
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
 		List<Price> priceList = getPrice();
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
-		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
+		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithDatesArrangedinSequence()).thenReturn(newPrice);
 		priceMessageUpdateHandler.processPrice(priceList);
 		verify(priceRepository, times(1)).save(newPrice);
@@ -57,7 +57,7 @@ public class PriceMessageUpdateHandlerTest {
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
-		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
+		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 
 		when(priceAssembler.returnPriceWithDatesArrangedinSequence()).thenReturn(newPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged()).thenReturn(newPrice);
@@ -77,7 +77,7 @@ public class PriceMessageUpdateHandlerTest {
 
 		when(priceAssembler.getNewPriceHierarchyType()).thenReturn(hierarchyType);
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
-		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
+		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 
 		when(priceHelper.filterByHierarchyType(existingPrice, hierarchyType)).thenReturn(priceHierarchies);
 		when(priceAssembler.returnPriceWithDatesArrangedinSequence()).thenReturn(newPrice);

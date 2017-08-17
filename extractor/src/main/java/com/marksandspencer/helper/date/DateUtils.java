@@ -1,5 +1,6 @@
 package com.marksandspencer.helper.date;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -9,4 +10,9 @@ public class DateUtils {
     public static LocalDate parseStringIntoLocalDate(final String string) {
         return LocalDate.parse(string, LOCAL_DATE_FORMAT);
     }
+
+    public static boolean comapareTimestamp(Instant currentTimestamp, Instant newTimestamp) {
+        return currentTimestamp == null || (newTimestamp != null && newTimestamp.isAfter(currentTimestamp));
+    }
+
 }

@@ -218,6 +218,45 @@ public class PriceInfoFactory {
 		return priceInfos;
 	}
 
+	public static List<PriceInfo> getNewPriceInfoWitValidFromhDateSameAsExistingPriceInfo() {
+		final PriceInfo firstPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(LocalDate.now().minus(4, ChronoUnit.DAYS));
+		firstPriceInfo.setValidTo(END_OF_DATE);
+		firstPriceInfo.setAmount(new BigDecimal(20.00));
+		firstPriceInfo.setPriceTypeCondition(RETAIL);
+		firstPriceInfo.setCurrency(CURRENCY);
+
+		List<PriceInfo> priceInfos = new ArrayList<>();
+		priceInfos.add(firstPriceInfo);
+		return priceInfos;
+	}
+
+	public static List<PriceInfo> getExpectedPriceInfoWithValidFromDateSameAsNewPriceInfo() {
+		final PriceInfo firstPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(LocalDate.now().minus(4, ChronoUnit.DAYS));
+		firstPriceInfo.setValidTo(LocalDate.now().minus(3, ChronoUnit.DAYS));
+		firstPriceInfo.setAmount(new BigDecimal(10.00));
+		firstPriceInfo.setPriceTypeCondition(RETAIL);
+		firstPriceInfo.setCurrency(CURRENCY);
+
+		List<PriceInfo> priceInfos = new ArrayList<>();
+		priceInfos.add(firstPriceInfo);
+		return priceInfos;
+	}
+
+	public static List<PriceInfo> getActualPriceInfoWithValidFromDateSameAsNewPriceInfo() {
+		final PriceInfo firstPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(LocalDate.now().minus(4, ChronoUnit.DAYS));
+		firstPriceInfo.setValidTo(END_OF_DATE);
+		firstPriceInfo.setAmount(new BigDecimal(20.00));
+		firstPriceInfo.setPriceTypeCondition(RETAIL);
+		firstPriceInfo.setCurrency(CURRENCY);
+
+		List<PriceInfo> priceInfos = new ArrayList<>();
+		priceInfos.add(firstPriceInfo);
+		return priceInfos;
+	}
+
 	public static List<PriceInfo> getNewPriceInfoWithDatesSameAsExistingPriceInfoAndDifferentAmount() {
 		final PriceInfo firstPriceInfo = new PriceInfo();
 		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
@@ -249,6 +288,65 @@ public class PriceInfoFactory {
 		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
 		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
 		firstPriceInfo.setAmount(new BigDecimal(20.00));
+		firstPriceInfo.setPriceTypeCondition(RETAIL);
+		firstPriceInfo.setCurrency(CURRENCY);
+
+		List<PriceInfo> priceInfos = new ArrayList<>();
+		priceInfos.add(firstPriceInfo);
+		return priceInfos;
+	}
+
+	public static List<PriceInfo> getExistingPriceInfoWithFutureDate() {
+		final PriceInfo firstPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(LocalDate.now().plus(60, ChronoUnit.DAYS));
+		firstPriceInfo.setValidTo(END_OF_DATE);
+		firstPriceInfo.setAmount(new BigDecimal("10"));
+		firstPriceInfo.setPriceTypeCondition(RETAIL);
+		firstPriceInfo.setCurrency(CURRENCY);
+
+		List<PriceInfo> priceInfos = new ArrayList<>();
+		priceInfos.add(firstPriceInfo);
+		return priceInfos;
+	}
+
+	public static List<PriceInfo> getNewPriceInfoWithFutureDate() {
+		final PriceInfo firstPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(LocalDate.now().plus(30, ChronoUnit.DAYS));
+		firstPriceInfo.setValidTo(END_OF_DATE);
+		firstPriceInfo.setAmount(new BigDecimal("20"));
+		firstPriceInfo.setPriceTypeCondition(RETAIL);
+		firstPriceInfo.setCurrency(CURRENCY);
+
+		List<PriceInfo> priceInfos = new ArrayList<>();
+		priceInfos.add(firstPriceInfo);
+		return priceInfos;
+	}
+
+	public static List<PriceInfo> getActualNewPriceInfoWithFutureDate() {
+		final PriceInfo firstPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(LocalDate.now().plus(30, ChronoUnit.DAYS));
+		firstPriceInfo.setValidTo(END_OF_DATE);
+		firstPriceInfo.setAmount(new BigDecimal("20"));
+		firstPriceInfo.setPriceTypeCondition(RETAIL);
+		firstPriceInfo.setCurrency(CURRENCY);
+
+		List<PriceInfo> priceInfos = new ArrayList<>();
+		priceInfos.add(firstPriceInfo);
+		return priceInfos;
+	}
+
+	public static List<PriceInfo> getNewPriceInfoWithMultipleFutureDates() {
+		final PriceInfo firstPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(LocalDate.now().plus(30, ChronoUnit.DAYS));
+		firstPriceInfo.setValidTo(END_OF_DATE);
+		firstPriceInfo.setAmount(new BigDecimal("20"));
+		firstPriceInfo.setPriceTypeCondition(RETAIL);
+		firstPriceInfo.setCurrency(CURRENCY);
+
+		final PriceInfo secondPriceInfo = new PriceInfo();
+		firstPriceInfo.setValidFrom(LocalDate.now().plus(30, ChronoUnit.DAYS));
+		firstPriceInfo.setValidTo(END_OF_DATE);
+		firstPriceInfo.setAmount(new BigDecimal("20"));
 		firstPriceInfo.setPriceTypeCondition(RETAIL);
 		firstPriceInfo.setCurrency(CURRENCY);
 

@@ -142,6 +142,38 @@ public class PriceFactory {
 		return newPrice;
 	}
 
+	public static Price getPriceWithMainChainAndOutOfSequenceOutletSite() {
+		final PriceInfo newPriceInfo = new PriceInfo();
+		newPriceInfo.setValidFrom(validFrom);
+		newPriceInfo.setValidTo(validTo);
+		newPriceInfo.setAmount(new BigDecimal(amount));
+		newPriceInfo.setPriceTypeCondition(fullPriceTypeIndicator);
+		newPriceInfo.setCurrency(currency);
+
+		final List<PriceInfo> priceInfoList = new ArrayList<>();
+		priceInfoList.add(newPriceInfo);
+
+		final PriceHierarchy mainchainHierarchy = new PriceHierarchy();
+		mainchainHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		mainchainHierarchy.setPriceInfoList(priceInfoList);
+
+		final PriceHierarchy outletHierarchy = new PriceHierarchy();
+		outletHierarchy.setHierarchyType(Constant.OUTLET);
+		outletHierarchy.setPriceInfoList(priceInfoList);
+
+		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
+		priceHierarchyList.add(mainchainHierarchy);
+		priceHierarchyList.add(outletHierarchy);
+
+
+		final Price newPrice  = new Price();
+		newPrice.setProductId(productId);
+		newPrice.setCreatedTimeStamp(InstantUtils.fromIsoDateTime("2017-05-12T05:01:13"));
+		newPrice.setPriceHierarchies(priceHierarchyList);
+
+		return newPrice;
+	}
+
 	public static Price getExistingPrice() {
 		final PriceInfo newPriceInfo = new PriceInfo();
 		newPriceInfo.setValidFrom(LocalDate.now().minus(10, ChronoUnit.DAYS));
