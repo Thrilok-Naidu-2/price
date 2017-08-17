@@ -2,12 +2,14 @@ dockerImage: registry.pulp.devops.mnscorp.net/services/price-service-extractor
 replicas: 0
 ingress:
   name: price-service
-  domain: k8s.mnsdigital.io
-  ssl: true
+  domain: test.platform.mnscorp.net
+  ssl: false
 namespace: mf-services-test
 pullsecret: servicesimagepullsecret
 svcPort: http
 resources:
   requests:
-    memory: 1Gi
-    cpu: 1
+    memory: 3000m
+    cpu: 1.5G
+jvm: 2400m
+profile: test
