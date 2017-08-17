@@ -59,6 +59,8 @@ public class PriceAcceptanceTest {
 
 	private final String priceFileWithMainChainSiteTypeAndTPR = "sample-price-mainchain-TPR.xml";
 
+	private final String outofSequencePriceFileWithDifferentSiteType = "out-of-sequence-sample-price-with-outlet-sitetype.xml";
+
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -135,6 +137,14 @@ public class PriceAcceptanceTest {
 	}
 
 	@Test
+	public void shouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType() throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteType);
+		addMessageFromFile(outofSequencePriceFileWithDifferentSiteType);
+		processMessage();
+		assertResponseForOutofSequenceMessageWithDifferentSiteType();
+	}
+
+	@Test
 	public void testMessagesWithMainchainSiteTypeAndTpr() throws Exception {
 		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR);
 		processMessage();
@@ -155,7 +165,6 @@ public class PriceAcceptanceTest {
 			Thread.sleep(5000);
 		}
 	}
-
 
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
 		Thread.sleep(2000);
@@ -186,6 +195,8 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
+
+
 	private void assertResponseForOutofSequenceMessage() {
 		assertResponseForFullPriceWithMainChainSite();
 	}
@@ -193,6 +204,13 @@ public class PriceAcceptanceTest {
 	private void assertResponseForDuplicateMessage() {
 		assertResponseForFullPriceWithMainChainSite();
 	}
+
+	private void assertResponseForOutofSequenceMessageWithDifferentSiteType() {
+		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndOutOfSequenceOutletSite();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
 
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {

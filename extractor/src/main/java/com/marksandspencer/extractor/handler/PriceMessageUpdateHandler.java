@@ -52,7 +52,7 @@ public class PriceMessageUpdateHandler {
 	private void processLatestPrices(final Price newPrice) {
 		try {
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
-			if (priceHelper.checkPriceIsLatest(newPrice, existingPrice)) {
+			if (priceHelper.checkPriceIsLatest(newPrice)) {
 				this.priceAssembler.setNewPrice(newPrice);
 				Price updatedPrice = priceAssembler.returnPriceWithDatesArrangedinSequence();
 				if (existingPrice == null) {

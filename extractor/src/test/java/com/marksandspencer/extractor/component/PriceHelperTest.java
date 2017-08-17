@@ -52,6 +52,19 @@ public class PriceHelperTest {
 	}
 
 	@Test
+	public void shouldReturnPriceInfoExistingPriceAndNewPriceHavingSameValidFromDates() {
+		List<PriceInfo> existingPriceInfo = PriceInfoFactory.getExpectedPriceInfoWithValidFromDateSameAsNewPriceInfo();
+		List<PriceInfo> newPriceInfo = PriceInfoFactory.getNewPriceInfoWitValidFromhDateSameAsExistingPriceInfo();
+		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.getActualPriceInfoWithValidFromDateSameAsNewPriceInfo();
+
+		List<PriceInfo> mergedPriceInfoDates = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
+
+		final Javers javers = JaversBuilder.javers().build();
+		final Diff diff = javers.compare(expectedPriceInfo, mergedPriceInfoDates);
+		assertThat(diff.getChanges()).hasSize(0);
+	}
+
+	@Test
 	public void shouldReturnPriceInfoExistingPriceAndNewPriceHavingSameDatesAndDifferentAmount() {
 		List<PriceInfo> existingPriceInfo = PriceInfoFactory.getExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmount();
 		List<PriceInfo> newPriceInfo = PriceInfoFactory.getNewPriceInfoWithDatesSameAsExistingPriceInfoAndDifferentAmount();

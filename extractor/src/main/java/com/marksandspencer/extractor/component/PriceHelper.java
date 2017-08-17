@@ -5,8 +5,10 @@ import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.helper.date.DateUtils;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -18,6 +20,9 @@ import java.util.stream.Collectors;
 
 @Component
 public class PriceHelper {
+
+	@Autowired
+	private PriceRepository priceRepository;
 
 	public List<PriceInfo> arrangeDatesInSequence(final List<PriceInfo> priceInfoList) {
 		List<PriceInfo> updatedPriceinfo = new ArrayList<>();
@@ -47,7 +52,7 @@ public class PriceHelper {
 		for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
 			if (isProductPriceFutureDated(newPriceInfo, existingPriceInfo)) break;
 			if (status) {
-				if (!checkPriceDatesAreEqual(newPriceInfo, existingPriceInfo)) {
+				if (!checkPriceValidFromDatesAreEqual(newPriceInfo, existingPriceInfo)) {
 					if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
 						existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
 						status = false;
@@ -60,8 +65,8 @@ public class PriceHelper {
 		return updatedPriceInfo;
 	}
 
-	private boolean checkPriceDatesAreEqual(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-		return (newPriceInfo.getValidFrom().equals(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidTo().equals(existingPriceInfo.getValidTo()));
+	private boolean checkPriceValidFromDatesAreEqual(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return newPriceInfo.getValidFrom().equals(existingPriceInfo.getValidFrom());
 	}
 
 	private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
@@ -72,7 +77,8 @@ public class PriceHelper {
 		return price.getPriceHierarchies().stream().filter(t -> t.getHierarchyType().equalsIgnoreCase(hierarchyType)).collect(Collectors.toList());
 	}
 
-	public boolean checkPriceIsLatest(final Price newPrice, final Price existingPrice) {
+	public boolean checkPriceIsLatest(final Price newPrice) {
+		final Price existingPrice = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getHierarchyType());
 		if (existingPrice == null) {
 			return true;
 		}
