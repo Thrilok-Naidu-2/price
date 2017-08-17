@@ -18,6 +18,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
@@ -25,10 +26,10 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 public class PriceControllerTest {
 
@@ -68,11 +69,11 @@ public class PriceControllerTest {
 
     private static final Price PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
 
-    private static final String START_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom();
+    private static final LocalDate START_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom();
 
     private static final String START_DATE_INVALID_FORMAT = "12-22-11";
 
-    private static final String END_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo();
+    private static final LocalDate END_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo();
 
     private static final String END_DATE_INVALID_FORMAT = "89-090-1";
 
@@ -181,8 +182,8 @@ public class PriceControllerTest {
     public void shouldGet400ForStartDateLaterThanEndDateForGetPrice() {
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, END_DATE)
-                .queryParam(PARAMETER_END_DATE, START_DATE)
+                .queryParam(PARAMETER_START_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, START_DATE.toString())
         .when()
                 .get(RETAIL_PRICE_PATH)
         .then()
@@ -195,8 +196,8 @@ public class PriceControllerTest {
     public void shouldGet400ForStartDateLaterThanEndDateForGetPrices() {
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, END_DATE)
-                .queryParam(PARAMETER_END_DATE, START_DATE)
+                .queryParam(PARAMETER_START_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, START_DATE.toString())
                 .contentType(ContentType.JSON).body(POST_PRODUCT_IDS)
         .when()
                 .post(RETAIL_PRICES_PATH)
@@ -225,8 +226,8 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE)
-                .queryParam(PARAMETER_END_DATE, END_DATE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
         .when()
                 .get(RETAIL_PRICE_PATH)
         .then()
@@ -240,7 +241,7 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
         .when()
                 .get(RETAIL_PRICE_PATH)
         .then()
@@ -254,7 +255,7 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_END_DATE, END_DATE)
+                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
         .when()
                 .get(RETAIL_PRICE_PATH)
         .then()
@@ -283,8 +284,8 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE)
-                .queryParam(PARAMETER_END_DATE, END_DATE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
         .when()
@@ -300,7 +301,7 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
         .when()
@@ -316,7 +317,7 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_END_DATE, END_DATE)
+                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
         .when()

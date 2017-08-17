@@ -3,10 +3,13 @@ package com.marksandspencer.price.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import java.time.LocalDate;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -25,12 +28,14 @@ import org.springframework.data.mongodb.core.mapping.Field;
 public class PriceInfo {
 
     @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @Field(value = "validFrom")
-    private String validFrom;
+    private LocalDate validFrom;
 
     @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @Field(value = "validTo")
-    private String validTo;
+    private LocalDate validTo;
 
     @JsonProperty
     @Field(value = "amount")
@@ -44,19 +49,19 @@ public class PriceInfo {
     @Field(value = "currency")
     private String currency;
 
-    public String getValidFrom() {
+    public LocalDate getValidFrom() {
         return validFrom;
     }
 
-    public void setValidFrom(final String validFrom) {
+    public void setValidFrom(final LocalDate validFrom) {
         this.validFrom = validFrom;
     }
 
-    public String getValidTo() {
+    public LocalDate getValidTo() {
         return validTo;
     }
 
-    public void setValidTo(final String validTo) {
+    public void setValidTo(final LocalDate validTo) {
         this.validTo = validTo;
     }
 

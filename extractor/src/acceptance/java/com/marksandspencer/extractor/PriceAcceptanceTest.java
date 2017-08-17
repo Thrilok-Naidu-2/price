@@ -19,7 +19,6 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
@@ -58,11 +57,15 @@ public class PriceAcceptanceTest {
 
 	private final String duplicatePriceFileWithMainChainSiteType = "sample-price.xml";
 
+	private final String priceFileWithMainChainSiteTypeAndTPR = "sample-price-mainchain-TPR.xml";
+
+	private final String outofSequencePriceFileWithDifferentSiteType = "out-of-sequence-sample-price-with-outlet-sitetype.xml";
+
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-	private final I0020Message i0020Message = (I0020Message) FileUtils.convertXmlFileToObject(priceFileWithMainChainSiteType, I0020Message.class);
+	private final I0020Message i0020Message = (I0020Message) FileUtils.unmarshalFile(priceFileWithMainChainSiteType, I0020Message.class);
 
 	@Value("${kafka.topic}")
 	private String topic;
@@ -133,6 +136,21 @@ public class PriceAcceptanceTest {
 		assertResponseForDuplicateMessage();
 	}
 
+	@Test
+	public void shouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType() throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteType);
+		addMessageFromFile(outofSequencePriceFileWithDifferentSiteType);
+		processMessage();
+		assertResponseForOutofSequenceMessageWithDifferentSiteType();
+	}
+
+	@Test
+	public void testMessagesWithMainchainSiteTypeAndTpr() throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR);
+		processMessage();
+		assertResponseForFullPriceWithMainChainSiteAndTpr();
+	}
+
 
 	private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
@@ -147,7 +165,6 @@ public class PriceAcceptanceTest {
 			Thread.sleep(5000);
 		}
 	}
-
 
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
 		Thread.sleep(2000);
@@ -172,6 +189,14 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
+	private void assertResponseForFullPriceWithMainChainSiteAndTpr() {
+		final Price expectedPrice = PriceFactory.getPriceWithMainChainSiteAndTpr();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+
+
 	private void assertResponseForOutofSequenceMessage() {
 		assertResponseForFullPriceWithMainChainSite();
 	}
@@ -179,6 +204,13 @@ public class PriceAcceptanceTest {
 	private void assertResponseForDuplicateMessage() {
 		assertResponseForFullPriceWithMainChainSite();
 	}
+
+	private void assertResponseForOutofSequenceMessageWithDifferentSiteType() {
+		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndOutOfSequenceOutletSite();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
 
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
@@ -197,7 +229,7 @@ public class PriceAcceptanceTest {
 	}
 
 /*	private void buildPriceMessageFromFile(String fileName) {
-		final I0020Message i0020Message = (I0020Message) FileUtils.convertXmlFileToObject(fileName, I0020Message.class);
+		final I0020Message i0020Message = (I0020Message) FileUtils.unmarshalFile(fileName, I0020Message.class);
 		List<String> productIds = i0020Message.getPayload().getAssortmentList().stream().map(assortmentList -> assortmentList.getArticleNo()).collect(Collectors.toList());
 
 	}

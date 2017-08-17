@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -25,7 +25,7 @@ public class I0020MessageAssembly {
 
 	private static final String fromDate = "20170509";
 
-	private static final String todate = "99991231";
+	private static final String toDate = "99991231";
 
 	private static final String fullpriceAmount = "33.00";
 
@@ -44,7 +44,7 @@ public class I0020MessageAssembly {
 		payload.setAssortmentList(assortmentList);
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(LocalDateTime.now());
+		header.setCreatedAt(Instant.now());
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -60,7 +60,7 @@ public class I0020MessageAssembly {
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(LocalDateTime.now());
+		header.setCreatedAt(Instant.now());
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -74,7 +74,7 @@ public class I0020MessageAssembly {
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList);
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(LocalDateTime.now());
+		header.setCreatedAt(Instant.now());
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 
@@ -88,7 +88,7 @@ public class I0020MessageAssembly {
 		final Map<String, String> conditionData = new HashMap();
 		conditionData.put("conditionType", fullPriceConditionType);
 		conditionData.put("fromDate", fromDate);
-		conditionData.put("toDate", todate);
+		conditionData.put("toDate", toDate);
 		conditionData.put("amount", fullpriceAmount);
 		conditionData.put("currencyKey", currencyKey);
 
@@ -102,14 +102,14 @@ public class I0020MessageAssembly {
 		final Map<String, String> fullPriceConditionData = new HashMap();
 		fullPriceConditionData.put("conditionType", fullPriceConditionType);
 		fullPriceConditionData.put("fromDate", fromDate);
-		fullPriceConditionData.put("toDate", todate);
+		fullPriceConditionData.put("toDate", toDate);
 		fullPriceConditionData.put("amount", fullpriceAmount);
 		fullPriceConditionData.put("currencyKey", currencyKey);
 
 		final Map<String, String> markdownPriceConditionData = new HashMap();
 		markdownPriceConditionData.put("conditionType", markdownPriceConditionType);
 		markdownPriceConditionData.put("fromDate", fromDate);
-		markdownPriceConditionData.put("toDate", todate);
+		markdownPriceConditionData.put("toDate", toDate);
 		markdownPriceConditionData.put("amount", markdownAmount);
 		markdownPriceConditionData.put("currencyKey", currencyKey);
 

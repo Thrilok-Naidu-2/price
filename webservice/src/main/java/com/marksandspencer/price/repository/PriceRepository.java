@@ -6,6 +6,7 @@ import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -40,13 +41,13 @@ public interface PriceRepository extends PagingAndSortingRepository<Price, Strin
 		    "}")
 		    */
 	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
-	Price findByProductIdAndPriceHierarchyAndStartDateAndEndDate(String productId, PriceHierarchy.HierarchyType priceHierarchy, String startDate, String endDate);
+	Price findByProductIdAndPriceHierarchyAndStartDateAndEndDate(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate);
 
 	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
 	List<Price> findByProductIdInAndHierarchyType(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy);
 
 //    @Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1, priceInfoList : { $elemMatch : { $or: [{ validTo : { $gte: new Date(?2) }, validFrom : {$lte: new Date(?2)} },{validFrom: {$gte:new Date(?3), $lte: new Date(?2)}} ] } } } }}")
 	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
-    List<Price> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy, String startDate, String endDate);
+    List<Price> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate);
 }
 

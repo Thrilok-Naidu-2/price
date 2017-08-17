@@ -1,9 +1,7 @@
 package com.marksandspencer.helper;
 
-import com.marksandspencer.helper.date.LocalDateConverter;
-import com.marksandspencer.helper.date.LocalDateTimeConverter;
+import com.marksandspencer.factory.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
-import com.thoughtworks.xstream.io.xml.StaxDriver;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -37,35 +35,18 @@ public class FileUtils {
         }
     }
 
-
-
-    public static Object convertXmlStringToObject(final String xml, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
-        final XStream xStream = new XStream(new StaxDriver());
-        xStream.processAnnotations(className);
-        xStream.ignoreUnknownElements();
-        if (isClassAliasNeeded) {
-            xStream.alias(classAliasName, className);
-        }
-        final LocalDateConverter dateConverter = new LocalDateConverter();
-        xStream.registerConverter(dateConverter);
-        final LocalDateTimeConverter dateTimeConverter = new LocalDateTimeConverter();
-        xStream.registerConverter(dateTimeConverter);
+    public static Object unmarshal(final String xml, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
+        final XStream xStream = isClassAliasNeeded ? XStreamFactory.buildXStreamWithClassAlias(className, classAliasName) : XStreamFactory.buildXStream();
         return xStream.fromXML(xml);
     }
 
-    //Overloaded method
-    public static Object convertXmlStringToObject(final String xml, final Class className) {
-        return convertXmlStringToObject(xml, className , false , null);
-    }
-
-    public static Object convertXmlFileToObject(final String fileName, final Class className) {
-        return convertXmlFileToObject(fileName, className , false , null);
+    public static Object unmarshalFile(final String fileName, final Class className) {
+        return unmarshalFile(fileName, className , false , null);
     }
 
     //Overloaded method
-    public static Object convertXmlFileToObject(final String fileName, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
+    public static Object unmarshalFile(final String fileName, final Class className, final boolean isClassAliasNeeded , final String classAliasName) {
         final String xml = readFile(fileName);
-        return convertXmlStringToObject(xml, className, isClassAliasNeeded, classAliasName);
-
+        return FileUtils.unmarshal(xml, className, isClassAliasNeeded, classAliasName);
     }
 }

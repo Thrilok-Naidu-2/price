@@ -8,7 +8,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 
@@ -23,7 +23,7 @@ public class Price {
 	private String productId;
 
 	@JsonProperty
-	private LocalDateTime createdTimeStamp;
+	private Instant createdTimeStamp;
 
 	@JsonProperty
 	private List<PriceHierarchy> priceHierarchies;
@@ -44,11 +44,11 @@ public class Price {
 		this.priceHierarchies = priceHierarchies;
 	}
 
-	public LocalDateTime getCreatedTimeStamp() {
+	public Instant getCreatedTimeStamp() {
 		return createdTimeStamp;
 	}
 
-	public void setCreatedTimeStamp(final LocalDateTime createdTimeStamp) {
+	public void setCreatedTimeStamp(final Instant createdTimeStamp) {
 		this.createdTimeStamp = createdTimeStamp;
 	}
 

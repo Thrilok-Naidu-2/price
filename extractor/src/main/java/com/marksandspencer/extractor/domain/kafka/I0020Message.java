@@ -4,7 +4,7 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @XStreamAlias("MnSDocument")
@@ -104,9 +104,11 @@ public class I0020Message {
 		@XStreamAlias("ValidToDate")
 		public String validToDate;
 
-
 		@XStreamAlias("UoMConditionValue")
 		public ConditionValue conditionValue;
+
+		@XStreamAlias("MarkDownInd")
+		public String markdonwnIndicator;
 
 		public String getConditionType() {
 			return conditionType;
@@ -138,6 +140,14 @@ public class I0020Message {
 
 		public void setConditionValue(final ConditionValue conditionValue) {
 			this.conditionValue = conditionValue;
+		}
+
+		public String getMarkdonwnIndicator() {
+			return markdonwnIndicator;
+		}
+
+		public void setMarkdonwnIndicator(final String markdonwnIndicator) {
+			this.markdonwnIndicator = markdonwnIndicator;
 		}
 
 	}
@@ -186,16 +196,16 @@ public class I0020Message {
 
 	public static class Header {
 		@XStreamAlias("CreatedTimestamp")
-		public LocalDateTime createdAt;
+		public Instant createdAt;
 
 		@XStreamAlias("MessageId")
 		private String messageId;
 
-		public LocalDateTime getCreatedAt() {
+		public Instant getCreatedAt() {
 			return createdAt;
 		}
 
-		public void setCreatedAt(final LocalDateTime createdAt) {
+		public void setCreatedAt(final Instant createdAt) {
 			this.createdAt = createdAt;
 		}
 

@@ -14,6 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -53,9 +54,9 @@ public class PriceServiceTest {
 
     private static Price PRICE_2;
 
-    private static String START_DATE;
+    private static LocalDate START_DATE;
 
-    private static String END_DATE;
+    private static LocalDate END_DATE;
 
 
     @Before
@@ -130,8 +131,8 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetAllPriceListByProductIdAndEarlierStartDateAndLaterEndDatePriceHierarchy() {
-        String earlierStartDate = "2017-04-18T23:00:00Z";
-        String laterEndDate = "2021-05-08T23:00:00Z";
+        LocalDate earlierStartDate = LocalDate.parse("2017-04-18");
+        LocalDate laterEndDate = LocalDate.parse("2021-05-08");
         when(priceRepository.findByProductIdAndHierarchyType(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(PRICE_1);
 
         final List<PriceInfo> ORIG_PRICE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList();

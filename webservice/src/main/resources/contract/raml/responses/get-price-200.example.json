@@ -6,22 +6,22 @@
         "hierarchyType": "OUTLET",
         "priceInfoList": [
           {
-            "validFrom": "2017-05-08T23:00:00.000Z",
-            "validTo": "2017-05-27T23:00:00.000Z",
+            "validFrom": "2017-05-08",
+            "validTo": "2017-05-27",
             "amount": "13.00",
             "priceTypeIndicator": "M",
             "currency": "GBP"
           },
           {
-            "validFrom": "2017-05-28T23:00:00.000Z",
-            "validTo": "2017-06-27T23:00:00.000Z",
+            "validFrom": "2017-05-28",
+            "validTo": "2017-06-27",
             "amount": "23.00",
             "priceTypeIndicator": "F",
             "currency": "GBP"
           },
           {
-            "validFrom": "2017-06-28T23:00:00.000Z",
-            "validTo": "2017-07-28T23:00:00.000Z",
+            "validFrom": "2017-06-28",
+            "validTo": "2017-07-28",
             "amount": "13.00",
             "priceTypeIndicator": "M",
             "currency": "GBP"
@@ -32,15 +32,15 @@
         "hierarchyType": "MAINCHAIN",
         "priceInfoList": [
           {
-            "validFrom": "2017-05-08T23:00:00.000Z",
-            "validTo": "2017-05-27T23:00:00.000Z",
+            "validFrom": "2017-05-08",
+            "validTo": "2017-05-27",
             "amount": "23.00",
             "priceTypeIndicator": "M",
             "currency": "GBP"
           },
           {
-            "validFrom": "2017-05-28T23:00:00.000Z",
-            "validTo": "2017-06-27T23:00:00.000Z",
+            "validFrom": "2017-05-28",
+            "validTo": "2017-06-27",
             "amount": "25.00",
             "priceTypeIndicator": "F",
             "currency": "GBP"
