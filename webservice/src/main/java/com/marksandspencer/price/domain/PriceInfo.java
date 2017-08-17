@@ -42,12 +42,16 @@ public class PriceInfo {
     private String amount;
 
     @JsonProperty
-    @Field(value = "priceTypeIndicator")
-    private String priceTypeIndicator;
+    @Field(value = "priceTypeCondition")
+    private String priceTypeCondition;
 
     @JsonProperty
     @Field(value = "currency")
     private String currency;
+
+    @JsonProperty
+    @Field(value = "markdownIndicator")
+    private boolean markdownIndicator;
 
     public LocalDate getValidFrom() {
         return validFrom;
@@ -73,12 +77,12 @@ public class PriceInfo {
         this.amount = amount;
     }
 
-    public String getPriceTypeIndicator() {
-        return priceTypeIndicator;
+    public String getPriceTypeCondition() {
+        return priceTypeCondition;
     }
 
-    public void setPriceTypeIndicator(final String priceTypeIndicator) {
-        this.priceTypeIndicator = priceTypeIndicator;
+    public void setPriceTypeCondition(final String priceTypeCondition) {
+        this.priceTypeCondition = priceTypeCondition;
     }
 
     public String getCurrency() {
@@ -87,6 +91,14 @@ public class PriceInfo {
 
     public void setCurrency(final String currency) {
         this.currency = currency;
+    }
+
+    public boolean isMarkdownIndicator() {
+        return markdownIndicator;
+    }
+
+    public void setMarkdownIndicator(final boolean markdownIndicator) {
+        this.markdownIndicator = markdownIndicator;
     }
 
     @Override
@@ -101,8 +113,9 @@ public class PriceInfo {
                 .append(validFrom, priceInfo.validFrom)
                 .append(validTo, priceInfo.validTo)
                 .append(amount, priceInfo.amount)
-                .append(priceTypeIndicator, priceInfo.priceTypeIndicator)
+                .append(priceTypeCondition, priceInfo.priceTypeCondition)
                 .append(currency, priceInfo.currency)
+                .append(markdownIndicator, priceInfo.markdownIndicator)
                 .isEquals();
     }
 
@@ -112,8 +125,9 @@ public class PriceInfo {
                 .append(validFrom)
                 .append(validTo)
                 .append(amount)
-                .append(priceTypeIndicator)
+                .append(priceTypeCondition)
                 .append(currency)
+                .append(markdownIndicator)
                 .toHashCode();
     }
 
@@ -123,8 +137,9 @@ public class PriceInfo {
                 + "validFrom='" + validFrom + '\''
                 + ", validTo='" + validTo + '\''
                 + ", amount='" + amount + '\''
-                + ", priceTypeIndicator='" + priceTypeIndicator + '\''
+                + ", priceTypeCondition='" + priceTypeCondition + '\''
                 + ", currency='" + currency + '\''
+                + ", markdownIndicator='" + markdownIndicator + '\''
                 + '}';
     }
 }

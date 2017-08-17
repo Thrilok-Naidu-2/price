@@ -33,19 +33,23 @@
                 "amount": {
                   "type": "string"
                 },
-                "priceTypeIndicator": {
+                "priceTypeCondition": {
                   "type": "string"
                 },
                 "currency": {
                   "type": "string"
+                },
+                "markdownIndicator": {
+                  "type": "boolean"
                 }
               },
               "required": [
                 "validFrom",
                 "validTo",
                 "amount",
-                "priceTypeIndicator",
-                "currency"
+                "priceTypeCondition",
+                "currency",
+                "markdownIndicator"
               ]
             }
           },

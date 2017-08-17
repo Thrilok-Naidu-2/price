@@ -68,7 +68,7 @@ public class PriceInfo {
 		this.priceTypeCondition = priceTypeCondition;
 	}
 
-	public boolean getMarkdownIndicator() {
+	public boolean isMarkdownIndicator() {
 		return markdownIndicator;
 	}
 
