@@ -10,6 +10,6 @@ svcPort: http
 resources:
   requests:
     memory: 3000m
-    cpu: 1.5G
+    cpu: 1500m
 jvm: 2400m
 profile: dev
