@@ -1,2 +1,3 @@
 - File to facilitate manual trigger of jmsbridge deployment
 - new dev cluster
+- triggering a new build
