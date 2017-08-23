@@ -13,3 +13,5 @@ resources:
     cpu: 300m
 profile: stage
 jvm: 900m
+queue:  MS_AZ.PRODPRC_CDF_I020.STAGE.ERQ
+kafkatopic: I0020

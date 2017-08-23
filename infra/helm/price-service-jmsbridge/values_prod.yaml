@@ -13,3 +13,5 @@ resources:
     cpu: 300m
 profile: prod
 jvm: 900m
+queue:  MS_AZ.PRODPRC_CDF_I020.ERQ
+kafkatopic: I0020
