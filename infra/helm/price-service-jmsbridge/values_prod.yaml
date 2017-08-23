@@ -9,7 +9,9 @@ pullsecret: servicesimagepullsecret
 svcPort: http
 resources:
   requests:
-    memory: 1Gi
+    memory: 1000m
     cpu: 300m
 profile: prod
 jvm: 900m
+queue:  MS_AZ.PRODPRC_CDF_I020.ERQ
+kafkatopic: I0020
