@@ -15,3 +15,5 @@
 
 * redeploying to a new cluster
 * redeploying to dev cluster
+
+* triggering a new webservice build
