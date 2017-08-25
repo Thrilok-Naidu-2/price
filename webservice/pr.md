@@ -17,3 +17,5 @@
 * redeploying to dev cluster
 
 * triggering a new webservice build
+* triggering a new build to check the cluster resource values
+
