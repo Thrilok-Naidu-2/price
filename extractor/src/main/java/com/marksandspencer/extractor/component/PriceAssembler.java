@@ -89,6 +89,7 @@ public class PriceAssembler {
 		Price price = new Price();
 		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
 		price.setProductId(newPrice.getProductId());
+		priceHelper.setCreatedTimestamp(newPrice.getCreatedTimeStamp());
 		List<PriceInfo> updatePriceInfo = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
 		price.setPriceHierarchies(createPriceHierarchy(updatePriceInfo));
 		return price;

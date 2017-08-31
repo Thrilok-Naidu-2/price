@@ -11,6 +11,7 @@ import com.marksandspencer.helper.date.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -23,6 +24,12 @@ public class PriceHelper {
 
 	@Autowired
 	private PriceRepository priceRepository;
+
+	private Instant createdTimestamp;
+
+	public void setCreatedTimestamp(Instant createdTimestamp) {
+		this.createdTimestamp = createdTimestamp;
+	}
 
 	public List<PriceInfo> arrangeDatesInSequence(final List<PriceInfo> priceInfoList) {
 		List<PriceInfo> updatedPriceinfo = new ArrayList<>();
@@ -50,23 +57,36 @@ public class PriceHelper {
 		boolean status = true;
 		final PriceInfo newPriceInfo = newPriceInfoList.get(0);
 		for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
+			if (isDateMatchingOrBeforeDate(newPriceInfo, existingPriceInfo))  break;
 			if (isProductPriceFutureDated(newPriceInfo, existingPriceInfo)) break;
 			if (status) {
-				if (!checkPriceValidFromDatesAreEqual(newPriceInfo, existingPriceInfo)) {
+			//	if (isPriceValidForCurrentTimestamp(newPriceInfo)) {
 					if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
 						existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
 						status = false;
 					}
 					updatedPriceInfo.add(existingPriceInfo);
-				}
+			//	}
 			}
 		}
 		Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 		return updatedPriceInfo;
 	}
 
-	private boolean checkPriceValidFromDatesAreEqual(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-		return newPriceInfo.getValidFrom().equals(existingPriceInfo.getValidFrom());
+	private boolean isPriceValidForCurrentTimestamp(PriceInfo newPriceInfo) {
+		boolean isPriceValidForCurrentTimestamp;
+		Instant validFrom = DateUtils.parseLocalDateToInstant(newPriceInfo.getValidFrom());
+		Instant validTo = DateUtils.parseLocalDateToInstant(newPriceInfo.getValidTo());
+		if (validFrom.isAfter(createdTimestamp)) {
+			isPriceValidForCurrentTimestamp = false;
+		}  else {
+			isPriceValidForCurrentTimestamp =  (validFrom.isBefore(createdTimestamp) && validTo.isAfter(createdTimestamp));
+		}
+		return isPriceValidForCurrentTimestamp;
+	}
+
+	private boolean isDateMatchingOrBeforeDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return newPriceInfo.getValidFrom().compareTo(existingPriceInfo.getValidFrom()) <=  0;
 	}
 
 	private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
@@ -86,7 +106,11 @@ public class PriceHelper {
 	}
 
 	private boolean isProductPriceFutureDated(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-		return (checkDateIsAfterGivenDate(newPriceInfo.getValidFrom()) && checkDateIsAfterGivenDate(existingPriceInfo.getValidFrom()));
+		Instant newValidFrom = DateUtils.parseLocalDateToInstant(newPriceInfo.getValidFrom());
+		Instant existingValidFrom = DateUtils.parseLocalDateToInstant(existingPriceInfo.getValidFrom());
+		return (newValidFrom.isBefore(createdTimestamp) && existingValidFrom.isAfter(createdTimestamp));
+
+		//return (checkDateIsAfterGivenDate(newPriceInfo.getValidFrom()) && checkDateIsAfterGivenDate(existingPriceInfo.getValidFrom()));
 	}
 
 	private boolean checkDateIsAfterGivenDate(LocalDate date) {

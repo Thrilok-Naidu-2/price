@@ -2,6 +2,7 @@ package com.marksandspencer.helper.date;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
 public class DateUtils {
@@ -15,4 +16,7 @@ public class DateUtils {
         return currentTimestamp == null || (newTimestamp != null && newTimestamp.isAfter(currentTimestamp));
     }
 
+    public static Instant parseLocalDateToInstant(LocalDate localDate) {
+        return localDate.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
+    }
 }
