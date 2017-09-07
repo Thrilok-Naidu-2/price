@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor;
 
 
-import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -11,7 +10,6 @@ import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.junit.After;
-import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -45,6 +43,8 @@ public class PriceAcceptanceTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
+	private static String articleNo = "000000060121084006";
+
 	private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
 	private final String outOfSequencePriceFile = "sample-price-out-of-sequence.xml";
@@ -61,11 +61,12 @@ public class PriceAcceptanceTest {
 
 	private final String outofSequencePriceFileWithDifferentSiteType = "out-of-sequence-sample-price-with-outlet-sitetype.xml";
 
+	private final String pastCurrentAndFutureDatedMessage = "past-current-and-future-dated-message.xml";
+
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-	private final I0020Message i0020Message = (I0020Message) FileUtils.unmarshalFile(priceFileWithMainChainSiteType, I0020Message.class);
 
 	@Value("${kafka.topic}")
 	private String topic;
@@ -75,14 +76,7 @@ public class PriceAcceptanceTest {
 
 	private static KafkaTemplate<Price, String> template;
 
-	private static String articleNo;
-
 	final List<String> priceMessage = new ArrayList<>();
-
-	@Before
-	public void before() {
-		articleNo = retrieveArticleNo();
-	}
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
@@ -151,6 +145,14 @@ public class PriceAcceptanceTest {
 		assertResponseForFullPriceWithMainChainSiteAndTpr();
 	}
 
+	@Test
+	public void shouldFilterPastDatedRecordsAndSaveCurrentAndFutureRecord() throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteType);
+		addMessageFromFile(pastCurrentAndFutureDatedMessage);
+		processMessage();
+		assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecords();
+	}
+
 
 	private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
@@ -195,6 +197,12 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
+	private void assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecords() {
+		final Price expectedPrice = PriceFactory.getPriceWithCurrentAndFutureDatedRecords();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
 
 
 	private void assertResponseForOutofSequenceMessage() {
@@ -223,18 +231,4 @@ public class PriceAcceptanceTest {
 		return priceRepository.findByProductId(productId);
 	}
 
-	private String retrieveArticleNo() {
-		final String articleNo = i0020Message.getPayload().getAssortmentList().get(0).getArticleNo();
-		return articleNo;
-	}
-
-/*	private void buildPriceMessageFromFile(String fileName) {
-		final I0020Message i0020Message = (I0020Message) FileUtils.unmarshalFile(fileName, I0020Message.class);
-		List<String> productIds = i0020Message.getPayload().getAssortmentList().stream().map(assortmentList -> assortmentList.getArticleNo()).collect(Collectors.toList());
-
-	}
-
-	private List<Price> findPriceInRepository(List<String> productIds)  {
-		return productIds.stream().map(productId -> priceRepository.findByProductId(productId)).collect(Collectors.toList());
-	}*/
 }

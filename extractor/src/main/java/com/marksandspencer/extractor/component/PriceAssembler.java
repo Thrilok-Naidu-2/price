@@ -76,11 +76,12 @@ public class PriceAssembler {
 		return priceHierarchies;
 	}
 
-	public Price returnPriceWithDatesArrangedinSequence() {
+	public Price returnPriceWithValidDatesArrangedinSequence() {
 		Price price = new Price();
 		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
 		price.setProductId(newPrice.getProductId());
-		List<PriceInfo> updatedPriceInfo = priceHelper.arrangeDatesInSequence(newPriceInfo);
+		priceHelper.setCreatedTimestamp(newPrice.getCreatedTimeStamp());
+		List<PriceInfo> updatedPriceInfo = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfo);
 		price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfo));
 		return price;
 	}
