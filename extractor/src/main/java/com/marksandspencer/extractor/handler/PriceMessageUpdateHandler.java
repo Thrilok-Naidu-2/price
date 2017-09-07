@@ -54,7 +54,7 @@ public class PriceMessageUpdateHandler {
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (priceHelper.checkPriceIsLatest(newPrice)) {
 				this.priceAssembler.setNewPrice(newPrice);
-				Price updatedPrice = priceAssembler.returnPriceWithDatesArrangedinSequence();
+				Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence();
 				if (existingPrice == null) {
 					priceRepository.save(updatedPrice);
 					logger.info("Price Saved Successfully");

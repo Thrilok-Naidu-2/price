@@ -15,6 +15,7 @@ import org.mockito.InjectMocks;
 import org.mockito.runners.MockitoJUnitRunner;
 
 
+import java.time.Instant;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -30,7 +31,7 @@ public class PriceHelperTest {
 		List<PriceInfo> existingPriceInfo = PriceFactory.getExistingPriceInfo();
 		List<PriceInfo> newPriceInfo = PriceFactory.getNewPriceInfo();
 		List<PriceInfo> expectedPriceInfo = PriceFactory.getMergedPriceInfoDates();
-
+		priceHelper.setCreatedTimestamp(Instant.now());
 		List<PriceInfo> mergedPriceInfoDates = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
 
 		final Javers javers = JaversBuilder.javers().build();
@@ -77,18 +78,6 @@ public class PriceHelperTest {
 		assertThat(diff.getChanges()).hasSize(0);
 	}
 
-	@Test
-	public void shouldReturnPriceInfoForFutureExistingAndNewDates() {
-		List<PriceInfo> existingPriceInfo = PriceInfoFactory.getExistingPriceInfoWithFutureDate();
-		List<PriceInfo> newPriceInfo = PriceInfoFactory.getNewPriceInfoWithFutureDate();
-		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.getActualNewPriceInfoWithFutureDate();
-
-		List<PriceInfo> mergedPriceInfoDates = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
-
-		final Javers javers = JaversBuilder.javers().build();
-		final Diff diff = javers.compare(expectedPriceInfo, mergedPriceInfoDates);
-		assertThat(diff.getChanges()).hasSize(0);
-	}
 
 	@Test
 	public void shouldReturnPriceFilteredAsPerHierarchy() {
@@ -105,7 +94,8 @@ public class PriceHelperTest {
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsHavingTwoRetailPriceAndOneTemporaryPriceReduction() {
 		List<PriceInfo> newPriceInfoList = PriceInfoFactory.getNewPriceInfo();
-		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList);
+		priceHelper.setCreatedTimestamp(Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfoList);
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.getExpectedArrangedPriceInfo();
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedDatesinSequence, actualDatesInSequence);
@@ -115,7 +105,8 @@ public class PriceHelperTest {
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsHavingOneTemporaryPriceReductionAndOneRetailPrice() {
 		List<PriceInfo> newPriceInfoList = PriceInfoFactory.getNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPrice();
-		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList);
+		priceHelper.setCreatedTimestamp(Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfoList);
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.getExpectedNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPrice();
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedDatesinSequence, actualDatesInSequence);
@@ -125,8 +116,20 @@ public class PriceHelperTest {
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsStartingWithOneTemporaryPriceReductionAndTwoRetailPrice() {
 		List<PriceInfo> newPriceInfoList = PriceInfoFactory.getNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPrice();
-		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList);
+		priceHelper.setCreatedTimestamp(Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfoList);
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.getExpectedNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPrice();
+		final Javers javers = JaversBuilder.javers().build();
+		final Diff diff = javers.compare(expectedDatesinSequence, actualDatesInSequence);
+		assertThat(diff.getChanges()).hasSize(0);
+	}
+
+	@Test
+	public void shouldFilterPastDatesAndArrangeDatesInSequence() {
+		List<PriceInfo> newPriceInfoList = PriceInfoFactory.getNewPriceInfoProductsWithPastCurrentAndFutureRecords();
+		priceHelper.setCreatedTimestamp(Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfoList);
+		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.getExpectedPriceInfoProductsWithPastCurrentAndFutureRecords();
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedDatesinSequence, actualDatesInSequence);
 		assertThat(diff.getChanges()).hasSize(0);
