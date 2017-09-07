@@ -13,8 +13,6 @@ public interface PriceService {
 
 	Page<PriceListing> getPricesListings(final Pageable pageable);
 
-	boolean existsByProductId(final String productId);
-
 	List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate);
 
 	Price getPrice(final String productId);

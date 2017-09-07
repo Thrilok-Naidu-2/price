@@ -91,23 +91,6 @@ public class PriceServiceTest {
         assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getAmount()));
     }
 
-    @Test
-    public void shouldCheckIfPriceExistsByPriceId_IsTrue() {
-        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(PRICE_1);
-
-        final boolean exists = priceService.existsByProductId(PRODUCT_ID);
-
-        assertThat(exists, is(true));
-    }
-
-    @Test
-    public void shouldCheckIfPriceExistsByPriceId_IsFalse() {
-        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(null);
-
-        final boolean exists = priceService.existsByProductId(PRODUCT_ID);
-
-        assertThat(exists, is(false));
-    }
 
     @Test
     public void shouldGetPriceByProductIdAndExactStartDateAndExactEndDatePriceHierarchy() {
@@ -210,6 +193,18 @@ public class PriceServiceTest {
 
         try {
             priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE);
+            fail("Expected an exception to be thrown as price does not exist");
+        } catch (NoPriceFoundException e) {
+            assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));
+        }
+    }
+    
+    @Test
+    public void shouldGetPriceNotFoundForUnavailablePriceByProductId() {
+        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(null);
+
+        try {
+            priceService.getPrice(PRODUCT_ID);
             fail("Expected an exception to be thrown as price does not exist");
         } catch (NoPriceFoundException e) {
             assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));
