@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Component
@@ -44,7 +45,7 @@ public class PriceAssembler {
 
 	private void setNewPriceHierarchyAttributes(final PriceHierarchy newPriceHierarchy) {
 		this.newPriceHierarchyType = newPriceHierarchy.getHierarchyType();
-		this.newPriceInfo =  newPriceHierarchy.getPriceInfoList();
+		this.newPriceInfo =  Collections.unmodifiableList(newPriceHierarchy.getPriceInfoList());
 	}
 
 	public void setNewAndExistingPrice(final Price newPrice, final Price existingPrice) {
@@ -64,7 +65,7 @@ public class PriceAssembler {
 
 	private void setExistingPriceHierarchyAttributes(final PriceHierarchy existingPriceHierarchy) {
 		this.existingPriceHierarchyType = existingPriceHierarchy.getHierarchyType();
-		this.existingPriceInfo =  existingPriceHierarchy.getPriceInfoList();
+		this.existingPriceInfo = Collections.unmodifiableList(existingPriceHierarchy.getPriceInfoList());
 	}
 
 	private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo) {

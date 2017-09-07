@@ -4,6 +4,7 @@ import com.mongodb.DBCollection;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,6 +17,13 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter
 @EnableCaching
 @Configuration
 public class ApplicationConfig  extends WebMvcConfigurerAdapter {
+
+    @Value("${spring.data.mongodb.collectionName}")
+    private String collectionName;
+
+    public String getCollectionName() {
+        return collectionName;
+    }
 
     @Bean
     public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
@@ -38,7 +46,7 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     public DBCollection getMongoCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
         final MongoClient mongoClient = new MongoClient(dbConfig.getHost(), mongoClientOptions(securityConfig));
         final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, dbConfig.getDatabase());
-        final DBCollection dbCollection =  mongoTemplate.getCollection("Price");
+        final DBCollection dbCollection =  mongoTemplate.getCollection(dbConfig.getCollectionName());
         return dbCollection;
     }
 
@@ -50,7 +58,7 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
         final MongoClientURI uri = new MongoClientURI(connectionString, new MongoClientOptions.Builder(mongoClientOptions(securityConfig)));
         final MongoClient mongoClient = new MongoClient(uri);
         final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, dbConfig.getDatabase());
-        final DBCollection dbCollection =  mongoTemplate.getCollection("Price");
+        final DBCollection dbCollection =  mongoTemplate.getCollection(dbConfig.getCollectionName());
         return dbCollection;
     }
 

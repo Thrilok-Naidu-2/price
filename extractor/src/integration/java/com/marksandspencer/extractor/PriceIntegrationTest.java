@@ -43,12 +43,12 @@ public class PriceIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
+	private static String articleNo = "000000060121084006";
+
 	private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
-
-	private final I0020Message i0020Message = (I0020Message) FileUtils.unmarshalFile(priceFileWithMainChainSiteType, I0020Message.class);
 
 	@Value("${kafka.topic}")
 	private String topic;
@@ -58,14 +58,8 @@ public class PriceIntegrationTest {
 
 	private static KafkaTemplate<Price, String> template;
 
-	private static String articleNo;
 
 	final List<String> priceMessage = new ArrayList<>();
-
-	@Before
-	public void before() {
-		articleNo = retrieveArticleNo();
-	}
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
@@ -120,10 +114,5 @@ public class PriceIntegrationTest {
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
 		Thread.sleep(2000);
 		template.send(topic, message);
-	}
-
-	private String retrieveArticleNo() {
-		final String articleNo = i0020Message.getPayload().getAssortmentList().get(0).getArticleNo();
-		return articleNo;
 	}
 }

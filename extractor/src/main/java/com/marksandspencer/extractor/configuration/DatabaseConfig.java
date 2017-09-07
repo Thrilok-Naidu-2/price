@@ -17,6 +17,8 @@ public class DatabaseConfig {
 
 	private  String password;
 
+	private String collectionName;
+
 	public  String getDatabase() {
 		return database;
 	}
@@ -55,6 +57,14 @@ public class DatabaseConfig {
 
 	public void setPort(final String port) {
 		this.port = port;
+	}
+
+	public String getCollectionName() {
+		return collectionName;
+	}
+
+	public void setCollectionName(final String collectionName) {
+		this.collectionName = collectionName;
 	}
 
 }
