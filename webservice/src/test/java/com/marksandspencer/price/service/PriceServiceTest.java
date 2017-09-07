@@ -198,6 +198,7 @@ public class PriceServiceTest {
             assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));
         }
     }
+    
     @Test
     public void shouldGetPriceNotFoundForUnavailablePriceByProductId() {
         when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(null);
