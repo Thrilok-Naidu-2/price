@@ -9,7 +9,6 @@ import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.CommonUtils;
 import com.marksandspencer.price.utility.DateUtility;
-import org.apache.commons.lang.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -34,15 +33,14 @@ public class PriceServiceImpl implements PriceService {
 		return pagePriceListing;
 	}
 
-	@Override
-	public boolean existsByProductId(final String productId) {
-		return priceRepository.findByProductId(productId) != null && StringUtils.isNotEmpty(priceRepository.findByProductId(productId).getProductId());
-	}
-
 
 	@Override
 	public Price getPrice(final String productId) {
-		return priceRepository.findByProductId(productId);
+		Price price = priceRepository.findByProductId(productId);
+		if (price == null) {
+			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
+		}
+		return price;
 	}
 
 	@Override

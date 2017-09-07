@@ -90,24 +90,7 @@ public class PriceServiceTest {
         assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo()));
         assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getAmount()));
     }
-
-    @Test
-    public void shouldCheckIfPriceExistsByPriceId_IsTrue() {
-        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(PRICE_1);
-
-        final boolean exists = priceService.existsByProductId(PRODUCT_ID);
-
-        assertThat(exists, is(true));
-    }
-
-    @Test
-    public void shouldCheckIfPriceExistsByPriceId_IsFalse() {
-        when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(null);
-
-        final boolean exists = priceService.existsByProductId(PRODUCT_ID);
-
-        assertThat(exists, is(false));
-    }
+    
 
     @Test
     public void shouldGetPriceByProductIdAndExactStartDateAndExactEndDatePriceHierarchy() {

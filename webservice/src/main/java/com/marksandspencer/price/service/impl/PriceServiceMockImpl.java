@@ -22,11 +22,6 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public boolean existsByProductId(final String productId) {
-		return false;
-	}
-
-	@Override
 	public Price getPrice(final String productId) {
 		return PriceFactory.getPrice();
 	}
