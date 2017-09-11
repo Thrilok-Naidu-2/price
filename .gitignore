@@ -1,8 +1,6 @@
 /keyrings/live/pubring.gpg~
 /keyrings/live/pubring.kbx~
 /keyrings/live/secring.gpg
-/webservice/src/main/resources/application.yml
-/extractor/src/main/resources/application.yml
 /infra/concourse/credentials.yml
 /infra/concourse/gpg-private.key
 /infra/concourse/gpg-public.key
@@ -16,3 +14,5 @@ webservice/build
 .gradle
 /infra/k8s/staging-kubeconfig.yaml
 /infra/k8s/prod-kubeconfig.yaml
+/extractor/src/main/resources/application-credentials.yml
+/webservice/src/main/resources/application-credentials.yml
