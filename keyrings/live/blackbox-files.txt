@@ -1,4 +1,4 @@
-extractor/src/main/resources/application.yml
+extractor/src/main/resources/application-credentials.yml
 infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
 infra/concourse/gpg_private.key
@@ -7,4 +7,4 @@ infra/k8s/platform-kubeconfig.yaml
 infra/k8s/prod-kubeconfig.yaml
 infra/k8s/staging-kubeconfig.yaml
 infra/k8s/test-kubeconfig.yaml
-webservice/src/main/resources/application.yml
+webservice/src/main/resources/application-credentials.yml

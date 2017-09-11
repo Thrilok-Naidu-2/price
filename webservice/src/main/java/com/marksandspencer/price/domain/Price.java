@@ -18,7 +18,7 @@ import java.util.List;
         "priceHierarchies",
         "adminPrice"
 		})
-@Document(collection = "Price")
+@Document(collection = "#{applicationConfig.getCollectionName()}")
 public class Price {
 
 	@JsonProperty
