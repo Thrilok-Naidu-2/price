@@ -40,8 +40,7 @@ eventhub:
   storageAccountName: centralservices
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
-server:
-  port: 1838
+
 ---
 spring:
   profiles: dev
