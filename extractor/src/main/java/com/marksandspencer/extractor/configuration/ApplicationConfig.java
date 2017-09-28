@@ -1,0 +1,65 @@
+package com.marksandspencer.extractor.configuration;
+
+import com.mongodb.DBCollection;
+import com.mongodb.MongoClient;
+import com.mongodb.MongoClientOptions;
+import com.mongodb.MongoClientURI;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.EnableCaching;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.mongodb.core.MongoOperations;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+
+@EnableWebMvc
+@EnableCaching
+@Configuration
+public class ApplicationConfig  extends WebMvcConfigurerAdapter {
+
+    @Value("${spring.data.mongodb.collectionName}")
+    private String collectionName;
+
+    public String getCollectionName() {
+        return collectionName;
+    }
+
+    @Bean
+    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
+        if (securityConfig.getAzureConn()) {
+            return MongoClientOptions.builder().sslEnabled(true).build();
+        } else {
+            return MongoClientOptions.builder().sslEnabled(false).build();
+        }
+    }
+
+    @Bean
+    public DBCollection getCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
+        if (securityConfig.getAzureConn()) {
+            return getDocumentDbCollection(securityConfig, dbConfig);
+        } else {
+            return getMongoCollection(securityConfig, dbConfig);
+        }
+    }
+
+    public DBCollection getMongoCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
+        final MongoClient mongoClient = new MongoClient(dbConfig.getHost(), mongoClientOptions(securityConfig));
+        final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, dbConfig.getDatabase());
+        final DBCollection dbCollection =  mongoTemplate.getCollection(dbConfig.getCollectionName());
+        return dbCollection;
+    }
+
+    public DBCollection getDocumentDbCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
+        final String connectionString = "mongodb://" + dbConfig.getUsername() + ":"
+                + dbConfig.getPassword() + "@" + dbConfig.getHost() + ":"
+                + dbConfig.getPort() + "/ssl=true";
+
+        final MongoClientURI uri = new MongoClientURI(connectionString, new MongoClientOptions.Builder(mongoClientOptions(securityConfig)));
+        final MongoClient mongoClient = new MongoClient(uri);
+        final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, dbConfig.getDatabase());
+        final DBCollection dbCollection =  mongoTemplate.getCollection(dbConfig.getCollectionName());
+        return dbCollection;
+    }
+
+}

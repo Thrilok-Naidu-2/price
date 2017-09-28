@@ -8,5 +8,14 @@
 
 * Kick off deploy .. looking for success
 * Changing namespace config
+* Trying to deploy to stage
+* cpu/mem changes
 
 ========================================
+
+* redeploying to a new cluster
+* redeploying to dev cluster
+
+* triggering a new webservice build
+* triggering a new build to check the cluster resource values
+

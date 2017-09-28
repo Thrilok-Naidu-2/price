@@ -1,0 +1,85 @@
+package com.marksandspencer.extractor.handler;
+
+import com.marksandspencer.extractor.component.PriceAssembler;
+import com.marksandspencer.extractor.component.PriceHelper;
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.repository.PriceRepository;
+import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
+import org.jboss.logging.MDC;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component
+public class PriceMessageUpdateHandler {
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	@Autowired
+	private PriceRepository priceRepository;
+
+	@Autowired
+	private PriceRepositoryImpl priceRepositoryImpl;
+
+	@Autowired
+	private PriceHelper priceHelper;
+
+	@Autowired
+	private PriceAssembler priceAssembler;
+
+
+	public void processPrice(List<Price> priceList) {
+		final int priceSize = (priceList != null ? priceList.size() : 0);
+
+		logger.info(priceSize + " prices found.");
+
+		if (priceSize > 0) {
+			logger.info( "Now attempting to save all " + priceSize + " prices found");
+			int index = 1;
+			for (Price price: priceList) {
+				MDC.put("productID", price.getProductId());
+				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
+				processLatestPrices(price);
+				index++;
+			}
+		}
+	}
+
+	private void processLatestPrices(final Price newPrice) {
+		try {
+			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
+			if (priceHelper.checkPriceIsLatest(newPrice)) {
+				this.priceAssembler.setNewPrice(newPrice);
+				Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence();
+				if (existingPrice == null) {
+					priceRepository.save(updatedPrice);
+					logger.info("Price Saved Successfully");
+				} else {
+					updateExistingPrice(updatedPrice, existingPrice);
+				}
+			} else {
+				logger.warn("ProductId out of sequence");
+			}
+		} catch (Exception exception) {
+			logger.error("Exception while saving or updating Price", exception);
+
+		}
+	}
+
+	private void updateExistingPrice(final Price updatedPrice, final Price existingPrice) {
+		this.priceAssembler.setNewAndExistingPrice(updatedPrice, existingPrice);
+		List<PriceHierarchy> priceHierarchies =  priceHelper.filterByHierarchyType(existingPrice, this.priceAssembler.getNewPriceHierarchyType());
+		if (priceHierarchies.size() > 0) {
+			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged();
+			priceRepositoryImpl.removePriceHierarchy(existingPrice.getProductId(), priceAssembler.getExistingPriceHierarchyType());
+			priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
+		} else {
+			priceRepositoryImpl.updateHierarchy(updatedPrice);
+		}
+		logger.info("Price Updated Successfully");
+	}
+}

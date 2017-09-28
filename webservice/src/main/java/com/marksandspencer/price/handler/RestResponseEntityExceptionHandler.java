@@ -1,0 +1,69 @@
+package com.marksandspencer.price.handler;
+
+
+
+import com.marksandspencer.price.domain.response.MessageResponse;
+import com.marksandspencer.price.exception.DateFormatException;
+import com.marksandspencer.price.exception.NoPriceFoundException;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import org.springframework.web.util.WebUtils;
+
+import java.util.UUID;
+
+@ControllerAdvice
+public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	private static final String COLON = "  :  ";
+
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<MessageResponse> handleException(final Exception ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
+	@ExceptionHandler(DateFormatException.class)
+	public ResponseEntity<MessageResponse> dateFormatExceptionhandler(final DateFormatException ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(NoPriceFoundException.class)
+	public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef ), HttpStatus.NOT_FOUND);
+	}
+
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<MessageResponse> illegalArgumentExceptionHandler(final IllegalArgumentException ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), HttpStatus.BAD_REQUEST);
+	}
+
+	private String logError(Exception ex) {
+		String errorRef = "Error Reference: " + UUID.randomUUID();
+		logger.error(errorRef, ex);
+		return errorRef;
+	}
+
+	@Override
+	protected ResponseEntity<Object> handleExceptionInternal(Exception ex, Object body,
+															 HttpHeaders headers, HttpStatus status, WebRequest request) {
+		if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
+			request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
+		}
+		String errorRef = logError(ex);
+		return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase() + COLON + errorRef), headers, status);
+	}
+
+}
+

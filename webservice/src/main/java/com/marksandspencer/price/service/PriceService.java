@@ -6,23 +6,16 @@ import com.marksandspencer.price.domain.PriceListing;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public interface PriceService {
 
 	Page<PriceListing> getPricesListings(final Pageable pageable);
 
-	Price getPriceByProductId(final String productId);
+	List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate);
 
-	Price addPrice(final Price price);
+	Price getPrice(final String productId);
 
-	Price updatePrice(final Price price);
-
-	boolean existsByProductId(final String productId);
-
-	void deleteByProductId(final String productId);
-
-	List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate);
-
-    Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate);
+	Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate);
 }

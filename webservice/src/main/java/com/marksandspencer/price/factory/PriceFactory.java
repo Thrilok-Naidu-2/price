@@ -1,14 +1,15 @@
 package com.marksandspencer.price.factory;
 
 import com.marksandspencer.price.domain.AdminPrice;
-import com.marksandspencer.price.domain.PriceHierarchy;
-import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceForm;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.PriceListing;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -55,26 +56,48 @@ public class PriceFactory {
 	 * @return mocked price object
 	 */
 	public static Price getPrice(final String priceId) {
-        final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount("10000");
-        priceInfo.setValidFrom("2017-05-08T23:00:00Z");
-        priceInfo.setValidTo("2017-05-08T23:00:00Z");
-        priceInfo.setCurrency("Euro");
-        priceInfo.setPriceTypeIndicator("priceTypeIndicator");
+		final Price price = getBasicPrice(priceId);
 
-        final ArrayList<PriceInfo> priceInfoList = new ArrayList();
-        priceInfoList.add(priceInfo);
+        final AdminPrice adminPrice = getAdminPrice();
+        price.setAdminPrice(adminPrice);
 
-        final PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
-        priceHierarchy.setPriceInfoList(priceInfoList);
+		return price;
+	}
 
-        final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
-        priceHierarchies.add(priceHierarchy);
+	public static Price getBasicPrice() {
+		return PriceFactory.getBasicPrice(DEFAULT_PRICE_ID);
+	}
 
-	    final Price price = new Price();
-        price.setProductId(priceId);
-        price.setPriceHierarchies(priceHierarchies);
+	public static Price getBasicPrice(final String priceId) {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setAmount("10000");
+		priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
+		priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
+		priceInfo.setCurrency("Euro");
+		priceInfo.setPriceTypeCondition("priceTypeIndicator");
+
+		final PriceInfo priceInfo2 = new PriceInfo();
+		priceInfo2.setAmount("10030");
+		priceInfo2.setValidFrom(LocalDate.parse("2017-05-08"));
+		priceInfo2.setValidTo(LocalDate.parse("2020-05-08"));
+		priceInfo2.setCurrency("Euro");
+		priceInfo2.setPriceTypeCondition("priceTypeIndicator");
+
+		final ArrayList<PriceInfo> priceInfoList = new ArrayList<PriceInfo>();
+		priceInfoList.add(priceInfo);
+		priceInfoList.add(priceInfo2);
+
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final Price price = new Price();
+		price.setProductId(priceId);
+		price.setPriceHierarchies(priceHierarchies);
+
 		return price;
 	}
 
@@ -88,10 +111,10 @@ public class PriceFactory {
 
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10090");
-        priceInfo.setValidFrom("2017-05-08T23:00:00Z");
-        priceInfo.setValidTo("2017-05-08T23:00:00Z");
+        priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
+        priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
 		priceInfo.setCurrency("Euro");
-		priceInfo.setPriceTypeIndicator("priceTypeIndicator");
+		priceInfo.setPriceTypeCondition("priceTypeIndicator");
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
@@ -102,12 +125,15 @@ public class PriceFactory {
 		priceHierarchies.add(priceHierarchy);
 
         price.setPriceHierarchies(priceHierarchies);
+
+        final AdminPrice adminPrice = getAdminPrice();
+        price.setAdminPrice(adminPrice);
+
 		return price;
 	}
 
 	public static AdminPrice getAdminPrice() {
 		final AdminPrice adminPrice = new AdminPrice();
-		adminPrice.setProductId("87654321");
 		adminPrice.setLabelType("J");
 		return adminPrice;
 	}

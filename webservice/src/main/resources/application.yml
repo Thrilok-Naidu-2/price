@@ -1,0 +1,84 @@
+price:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  user.name: mfs
+  azureConn: false
+spring.profiles.include: 'credentials'
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      collectionName: Price_v1
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+mocked:
+  data: false
+logging:
+  level: debug
+logging.level.org.springframework: INFO
+eventhub:
+  sasKeyName: mfs
+  storageAccountName: centralservices
+  nameSpaceName: pot-eventhub
+  eventHubName: central-pot-eventhub
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: registry-account-01.documents.azure.com
+      port: 10250
+      username: registry-account-01
+      collectionName: Price_v1
+
+security:
+  azureConn: true
+
+mocked:
+  data: false
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: staging-account-01.documents.azure.com
+      port: 10255
+      username: staging-account-01
+      collectionName: Price_v1
+
+security:
+  azureConn: true
+
+mocked:
+  data: false
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: es-prod-eun-mongodb-0001.documents.azure.com
+      port: 10255
+      username: es-prod-eun-mongodb-0001
+      database: prodDB
+      collectionName: Price_v1
+
+security:
+  user.name: prod
+  azureConn: true
+
+mocked:
+  data: false
+---

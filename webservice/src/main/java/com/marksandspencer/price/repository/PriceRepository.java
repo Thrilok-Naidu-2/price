@@ -6,6 +6,7 @@ import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Repository
@@ -22,13 +23,31 @@ public interface PriceRepository extends PagingAndSortingRepository<Price, Strin
 	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
 	Price findByProductIdAndHierarchyType(String productId, PriceHierarchy.HierarchyType priceHierarchy);
 
-    @Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1, priceInfoList : { $elemMatch : { validTo : ?2, validFrom : ?3 } } } } }")
-	Price findByProductIdAndPriceHierarchyAndStartDateAndEndDate(String productId, PriceHierarchy.HierarchyType priceHierarchy, String startDate, String endDate);
+	// These are now date objects so need to say new Date(?2)
+	// Logic is more complicated
+	// if from date later than start and end is later than from date is valid
+	// if start later than from date and to date later than start is valid
+	/*
+    @Query(value = "{ productId : { $eq: ?0 }, " +
+			    "priceHierarchies : { $elemMatch : { " +
+			        "hierarchyType : ?1, " +
+			        "priceInfoList : { $elemMatch : " +
+			            "{ $or: [" +
+			                "{ validTo : { $gte: new Date( ?2 ) }, validFrom : { $lte: new Date( ?2 ) } }," +
+			                "{ validFrom : { $gte: new Date( ?3 ), $lte: new Date( ?2 ) } } " +
+		                "] } " +
+			        "}" +
+			    " } }" +
+		    "}")
+		    */
+	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
+	Price findByProductIdAndPriceHierarchyAndStartDateAndEndDate(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate);
 
 	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
 	List<Price> findByProductIdInAndHierarchyType(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy);
 
-    @Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1, priceInfoList : { $elemMatch : { validTo : ?2, validFrom : ?3 } } } } }")
-    List<Price> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy, String startDate, String endDate);
+//    @Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1, priceInfoList : { $elemMatch : { $or: [{ validTo : { $gte: new Date(?2) }, validFrom : {$lte: new Date(?2)} },{validFrom: {$gte:new Date(?3), $lte: new Date(?2)}} ] } } } }}")
+	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
+    List<Price> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate);
 }
 

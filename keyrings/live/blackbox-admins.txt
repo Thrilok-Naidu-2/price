@@ -8,4 +8,5 @@ robert.mcsorley@marks-and-spencer.com
 sachin.shetty@marksandspencer.com
 sean.oneill@marksandspencer.com
 steven.gonsalvez@marksandspencer.com
+vikram.kamath@marks-and-spencer.com
 zak.bowyer@marks-and-spencer.com

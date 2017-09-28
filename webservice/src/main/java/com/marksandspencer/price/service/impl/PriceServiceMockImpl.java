@@ -5,11 +5,11 @@ import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
@@ -22,35 +22,16 @@ public class PriceServiceMockImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceByProductId(final String productId) {
+	public Price getPrice(final String productId) {
 		return PriceFactory.getPrice();
 	}
 
-	@Override
-	public Price addPrice(final Price price) {
-		return PriceFactory.getPrice();
-	}
-
-	@Override
-	public Price updatePrice(final Price price) {
-		return PriceFactory.getPrice();
-	}
-
-	@Override
-	public boolean existsByProductId(final String productId) {
-		return false;
-	}
-
-	@Override
-	public void deleteByProductId(final String productId) {
-	}
-
-    public Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final String startDate, final String endDate) {
+    public Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate) {
         return PriceFactory.getPrice();
     }
 
 	@Override
-	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
+	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
 		return Arrays.asList(PriceFactory.getPrice());
 	}
 }

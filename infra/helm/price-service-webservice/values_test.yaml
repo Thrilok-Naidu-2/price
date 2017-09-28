@@ -2,13 +2,15 @@ dockerImage: registry.pulp.devops.mnscorp.net/services/price-service-webservice
 replicas: 0
 ingress:
   name: price-service
-  domain: platform.mnscorp.net
+  domain: test.platform.mnscorp.net
   ssl: false
   access_policy: 'public'
 namespace: mf-services-test
 pullsecret: servicesimagepullsecret
 svcPort: http
-resources:
-  requests:
-    memory: 1Gi
-    cpu: 1
+rresources:
+   requests:
+     memory: 1000Mi
+     cpu: 300m
+ profile: test
+ jvm: 900m

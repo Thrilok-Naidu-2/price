@@ -2,16 +2,18 @@ package com.marksandspencer.price.service.impl;
 
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.exception.NoPriceFoundException;
-import com.marksandspencer.price.exception.PriceAlreadyExistsException;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
-import org.apache.commons.lang.StringUtils;
+import com.marksandspencer.price.utility.CommonUtils;
+import com.marksandspencer.price.utility.DateUtility;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -31,66 +33,60 @@ public class PriceServiceImpl implements PriceService {
 		return pagePriceListing;
 	}
 
-	@Override
-	public Price getPriceByProductId(final String productId) {
-		return priceRepository.findByProductId(productId);
-	}
 
 	@Override
-	public Price addPrice(final Price price) {
-		if (this.existsByProductId(price.getProductId())) {
-			throw new PriceAlreadyExistsException("The given price already exists");
-		}
-		save(price);
-		return price;
-	}
-
-	@Override
-	public Price updatePrice(final Price price) {
-		if (this.existsByProductId(price.getProductId())) {
-			price.setProductId(this.getPriceByProductId(price.getProductId()).getProductId());
-			save(price);
-		} else {
-			throw new NoPriceFoundException("Unable to find the given Price:" + price.getProductId());
+	public Price getPrice(final String productId) {
+		Price price = priceRepository.findByProductId(productId);
+		if (price == null) {
+			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
 		return price;
 	}
 
 	@Override
-	public boolean existsByProductId(final String productId) {
-		return priceRepository.findByProductId(productId) != null && StringUtils.isNotEmpty(priceRepository.findByProductId(productId).getProductId());
-	}
-
-	@Override
-	public void deleteByProductId(final String productId) {
-		priceRepository.delete(priceRepository.findByProductId(productId).getProductId());
-	}
-
-	private void save(final Price price) {
-		priceRepository.save(price);
-    }
-
-	@Override
-	public Price getPrice(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
-		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
-			return filterPriceListByHierarchyType(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(productId, priceHierarchy, startDate, endDate), priceHierarchy);
-
-		} else {
-            return filterPriceListByHierarchyType(priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy), priceHierarchy);
+	public Price getPrice(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
+		Price price = priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy);
+		if (price == null) {
+			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
+		Price priceFilteredByHierarchyType = filterPriceListByHierarchyType(priceRepository.findByProductIdAndHierarchyType(productId, priceHierarchy), priceHierarchy);
+		return CommonUtils.hasEmptyObjects(startDate, endDate) ? price : filterPriceListByDate(priceFilteredByHierarchyType, startDate, endDate);
 	}
 
 	@Override
-	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final String startDate, final String endDate) {
-		if ((startDate != null && !startDate.isEmpty()) && (endDate != null && !endDate.isEmpty())) {
-			return priceRepository.findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(productIds, priceHierarchy, startDate, endDate).stream().map(price -> filterPriceListByHierarchyType(price, priceHierarchy)).collect(Collectors.toList());
+	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
+		List<Price> prices = priceRepository.findByProductIdInAndHierarchyType(productIds, priceHierarchy).stream().map(price -> filterPriceListByHierarchyType(price, priceHierarchy)).collect(Collectors.toList());
+		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
+			return prices;
 		} else {
-            return priceRepository.findByProductIdInAndHierarchyType(productIds, priceHierarchy).stream().map(price -> filterPriceListByHierarchyType(price, priceHierarchy)).collect(Collectors.toList());
+			return prices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
 	}
 
 	private Price filterPriceListByHierarchyType(final Price price, final PriceHierarchy.HierarchyType priceHierarchyType) {
 		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> priceHierarchyType.equals(priceHierarchy.getHierarchyType())).collect(Collectors.toList()));
 		return price;
+	}
+
+	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {
+		price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
+		return price;
+	}
+
+	private boolean isPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
+		return isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate) || isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
+	}
+
+	private boolean isPriceInfoStartingAfterDateAndEndingAfterDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
+		final LocalDate validFrom = priceInfo.getValidFrom();
+		boolean startDateIsAfterOrEqualsValidFrom = DateUtility.dateIsAfterOrEqualsGivenDate(validFrom, startDate);
+		boolean validFromIsAfterEndDate = DateUtility.dateIsAfterGivenDate(endDate, validFrom);
+		return startDateIsAfterOrEqualsValidFrom && validFromIsAfterEndDate;
+	}
+
+	private boolean isPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
+		boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
+		boolean startDateIsAfterValidTo = DateUtility.dateIsAfterGivenDate(priceInfo.getValidTo(), startDate);
+		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
 	}
 }
