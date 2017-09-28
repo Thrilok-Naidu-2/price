@@ -40,7 +40,7 @@ spring:
       host: registry-account-01.documents.azure.com
       port: 10250
       username: registry-account-01
-      collectionName: Price_v1
+      collectionName: Price
 
 security:
   azureConn: true
