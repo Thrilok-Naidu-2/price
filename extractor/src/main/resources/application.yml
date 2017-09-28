@@ -55,7 +55,7 @@ spring:
 kafka:
   bootstrap-server: 51.140.97.12:9092
   timeout: 10000
-  topic: I0020_Partition_Test1
+  topic: topic1
   group: priceextractor_03
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
