@@ -1,0 +1,43 @@
+spring:
+  profiles:
+    include: credentials
+    active: dev
+  data:
+    mongodb:
+      database: regDB
+      collectionName: Price
+price:
+  apiKey: DummyKey
+mq:
+  broker: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  queueManager: AZMQES01
+  channel: CONNECT.SVRCONN
+security:
+  user:
+    name: mfs
+wait:
+  time: 15
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: registry-account-01.documents.azure.com
+      port: 10250
+      username: registry-account-01
+price:
+  endpoint: http://price-service.dev.platform.mnscorp.net
+mq:
+  queue: MS_AZ.PRODPRC_CDF_I020.ERQ
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: staging-account-01.documents.azure.com
+      port: 10255
+      username: staging-account-01
+price:
+  endpoint: http://price-service-stage.dev.platform.mnscorp.net
+mq:
+  queue: MS_AZ.PRODPRC_CDF_I020.STAGE.ERQ

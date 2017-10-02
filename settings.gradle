@@ -1,6 +1,6 @@
 include 'extractor'
 include 'webservice'
 include 'dataextract'
+include 'stackTest'
+
 rootProject.name = 'price-service'
-
-

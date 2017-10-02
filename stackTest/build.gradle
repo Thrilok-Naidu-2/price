@@ -4,44 +4,38 @@ plugins {
 }
 
 apply plugin: "application"
+apply plugin: 'com.marksandspencer.spring-boot'
+apply plugin: 'java'
+
 
 repositories {
     mavenCentral()
     flatDir {
-        dirs "../gradle/dependencies", "../flume/libs"
+        dirs "../gradle/dependencies",  "./gradle/dependencies/mq"
     }
 }
 
 sourceSets {
     stackTest {
-        compileClasspath += main.output + Test.output
-        runtimeClasspath += main.output + Test.output
+        compileClasspath += main.output + test.output
+        runtimeClasspath += main.output + test.output
     }
 }
-
 configurations {
     stackTestCompile.extendsFrom testCompile
     stackTestRuntime.extendsFrom testRuntime
 }
 
 dependencies {
-    stackTestCompile "org.apache.commons:commons-lang3:3.5"
-    stackTestCompile "net.logstash.logback:logstash-logback-encoder:4.8"
-    stackTestCompile "org.javers:javers-core:3.1.0"
-    stackTestCompile "org.springframework.boot:spring-boot-starter-test"
+    stackTestCompile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.3.RELEASE"
     stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
-    stackTestCompile "io.rest-assured:rest-assured:3.0.2"
-    stackTestCompile "io.rest-assured:json-schema-validator:3.0.2"
     stackTestCompile "junit:junit:4.12"
     stackTestCompile "javax.jms:jms-api:1.1-rev-1"
     stackTestCompile "com.ibm:com.ibm.mqjms"
     stackTestCompile "com.ibm:com.ibm.mq"
-    stackTestCompile "com.ibm:com.ibm.mq.jmqi"
-    stackTestCompile "com.ibm:com.ibm.mq.headers"
-    stackTestCompile "org.springframework.boot:spring-boot-starter-activemq"
 }
 
 task stackTest(type: Test) {
     testClassesDir = sourceSets.stackTest.output.classesDir
-    org.gradle.jvm.Classpath = sourceSets.stackTest.runtimeClasspath
+    classpath = sourceSets.stackTest.runtimeClasspath
 }

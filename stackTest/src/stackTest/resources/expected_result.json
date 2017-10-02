@@ -1,0 +1,18 @@
+{
+  "productId" : "1234000000060121084006",
+  "priceHierarchies" : [
+    {
+      "hierarchyType" : "MAINCHAIN",
+      "priceInfoList" : [
+        {
+          "validFrom" : "2017-05-12",
+          "validTo" : "9999-12-31",
+          "amount" : "30.00",
+          "priceTypeCondition" : "RETAIL",
+          "currency" : "GBP",
+          "markdownIndicator" : false
+        }
+      ]
+    }
+  ]
+}
