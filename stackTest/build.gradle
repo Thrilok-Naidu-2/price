@@ -11,7 +11,7 @@ apply plugin: 'java'
 repositories {
     mavenCentral()
     flatDir {
-        dirs "../gradle/dependencies",  "./gradle/dependencies/mq"
+        dirs "./gradle/dependencies/mq"
     }
 }
 
