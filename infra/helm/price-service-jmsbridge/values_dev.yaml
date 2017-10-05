@@ -1,4 +1,5 @@
 dockerImage: registry.pulp.devops.mnscorp.net/services/price-service-jmsbridge
+blobSinkApp: price-service-jmsbridge-blobsink
 replicas: 0
 ingress:
   name: price-service
@@ -14,4 +15,6 @@ resources:
 jvm: 900m
 profile: dev
 queue:  MS_AZ.PRODPRC_CDF_I020.ERQ
-kafkatopic: topic1
+blobqueue: MS_AZ.FLUME_PRC_BLOB_TEST.ERQ
+kafkatopic: I0020
+containername: I0020
