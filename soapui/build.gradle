@@ -1,0 +1,33 @@
+
+buildscript {
+    repositories {
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+        mavenCentral()
+        maven { url 'http://smartbearsoftware.com/repository/maven2/' }
+        flatDir {
+            dirs 'libs'
+        }
+        jcenter()
+    }
+    dependencies {
+        classpath "gradle.plugin.org.urbanbyte:soapui-gradle-plugin:0.4.3"
+        classpath fileTree(dir: 'libs', include: '*.jar')
+    }
+}
+
+apply plugin: "org.urbanbyte.soapui"
+
+soapui {
+    test {
+        projectFile = 'price-service-soapui-project.xml'
+        testSuite = ['Price-Service-TestSuite']
+        printReport = true
+        junitReport = true
+        outputFolder = 'output'
+        username='mfs'
+        password='demo'
+        host=project.hasProperty("host") ? project["host"] :'price-service.dev.platform.mnscorp.net'
+    }
+}   
