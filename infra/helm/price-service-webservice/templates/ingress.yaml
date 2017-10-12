@@ -9,9 +9,8 @@ metadata:
     heritage: {{.Release.Service | quote }}
     release: {{.Release.Name | quote }}
   annotations:
-  {{- if .Values.ingress.access_policy }}
-    ingress.kubernetes.io/configuration-snippet: |-
-      set $ingress_class '{{ .Values.ingress.access_policy }}';
+  {{- if eq .Values.ingress.access_policy "public" }}
+    ingress.kubernetes.io/whitelist-source-range: 0.0.0.0/0
   {{- end }}
   {{- if .Values.ingress.ssl }}
     kubernetes.io/tls-acme: "true"

@@ -18,6 +18,7 @@ If the chart name is the same as the release name then don't include both
 */}}
 {{- define "fullname" -}}
 {{- $name := default .Chart.Name .Values.nameOverride -}}
+{{- $name -}}
 {{- end -}}
 
 {{/*

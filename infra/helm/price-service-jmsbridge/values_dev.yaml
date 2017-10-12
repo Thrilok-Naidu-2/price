@@ -5,6 +5,7 @@ ingress:
   name: price-service
   domain: dev.platform.mnscorp.net
   ssl: true
+  access_policy: 'public'
 namespace: centralservices
 pullsecret: servicesimagepullsecret
 svcPort: http
