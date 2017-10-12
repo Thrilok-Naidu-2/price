@@ -10,8 +10,10 @@
 /extractor/build
 .idea/
 webservice/build
+stackTest/build
 .gradle
 /infra/k8s/staging-kubeconfig.yaml
 /infra/k8s/prod-kubeconfig.yaml
 /extractor/src/main/resources/application-credentials.yml
 /webservice/src/main/resources/application-credentials.yml
+/stackTest/src/stackTest/resources/application-credentials.yml
