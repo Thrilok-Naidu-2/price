@@ -1,0 +1,41 @@
+plugins {
+    id "com.marksandspencer.spring-boot" version "1.0"
+    id "java"
+}
+
+apply plugin: "application"
+apply plugin: 'com.marksandspencer.spring-boot'
+apply plugin: 'java'
+
+
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs "./gradle/dependencies/mq"
+    }
+}
+
+sourceSets {
+    stackTest {
+        compileClasspath += main.output + test.output
+        runtimeClasspath += main.output + test.output
+    }
+}
+configurations {
+    stackTestCompile.extendsFrom testCompile
+    stackTestRuntime.extendsFrom testRuntime
+}
+
+dependencies {
+    stackTestCompile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.3.RELEASE"
+    stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
+    stackTestCompile "junit:junit:4.12"
+    stackTestCompile "javax.jms:jms-api:1.1-rev-1"
+    stackTestCompile "com.ibm:com.ibm.mqjms"
+    stackTestCompile "com.ibm:com.ibm.mq"
+}
+
+task stackTest(type: Test) {
+    testClassesDir = sourceSets.stackTest.output.classesDir
+    classpath = sourceSets.stackTest.runtimeClasspath
+}
