@@ -8,6 +8,8 @@ metadata:
     heritage: {{.Release.Service | quote }}
     release: {{.Release.Name | quote }}
     chart: {{.Chart.Name}}-{{.Chart.Version}}
+  annotations:
+      prometheus.io/scrape: "true"
 spec:
   ports:
   - name: http
