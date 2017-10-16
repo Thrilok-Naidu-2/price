@@ -13,6 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Price_v1
+      maxConnectionIdleTimeInMs: 1740000
   log4j.category.org.springframework.data.document.mongodb: debug
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -29,7 +30,7 @@ logging:
   level: debug
 logging.level.org.springframework: INFO
 kafka:
-  bootstrap-server: locahost:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
   topic: topic3
   group: priceextractor_12

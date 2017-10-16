@@ -28,6 +28,9 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private int maxConnectionIdleTimeInMs;
+
     public String getCollectionName() {
         return collectionName;
     }
@@ -35,9 +38,9 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     @Bean
     public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
         if (securityConfig.getAzureConn()) {
-            return MongoClientOptions.builder().sslEnabled(true).build();
+            return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
         } else {
-            return MongoClientOptions.builder().sslEnabled(false).build();
+            return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
         }
     }
 
