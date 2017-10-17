@@ -1,9 +1,6 @@
 package com.marksandspencer.price.utility;
 
-import org.joda.time.Instant;
-
 import java.time.LocalDate;
-import java.time.chrono.ChronoLocalDate;
 
 public class DateUtility {
 
@@ -36,7 +33,7 @@ public class DateUtility {
 		}
 	}
 
-	public static boolean validateDateAsHistory(final LocalDate startDate){
+	public static boolean validateDateAsHistory(final LocalDate startDate) {
 		return startDate.isBefore(LocalDate.now().plusYears(2));
 	}
 }

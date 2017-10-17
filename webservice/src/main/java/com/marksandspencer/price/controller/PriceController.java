@@ -1,6 +1,5 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
