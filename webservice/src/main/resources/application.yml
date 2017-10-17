@@ -34,6 +34,10 @@ eventhub:
   eventHubName: central-pot-eventhub
 
 ---
+price:
+  apiKey: DummyKey
+  endpoint: http://price-service.dev.platform.mnscorp.net
+
 spring:
   profiles: dev
   data:

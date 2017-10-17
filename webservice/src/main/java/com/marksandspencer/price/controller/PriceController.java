@@ -99,7 +99,10 @@ public class PriceController {
                                                                                      @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
+
+		System.out.println("**** First ****");
 		if (productId.equals("History")) {
+			System.out.println("**** Second ****");
 			return new ResponseEntity<>(getPriceHistory(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
 		}
 
@@ -108,6 +111,7 @@ public class PriceController {
     }
 
 	private String getPriceHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
+		System.out.println("**** Second ****");
 		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceConfig.getEndpoint() + PATH + productId + "/" + priceHierarchy);
 		builder.queryParam("startDate", startDate);
 		builder.queryParam("endDate", endDate);
