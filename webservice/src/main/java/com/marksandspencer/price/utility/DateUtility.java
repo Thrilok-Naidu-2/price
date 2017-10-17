@@ -1,6 +1,9 @@
 package com.marksandspencer.price.utility;
 
+import org.joda.time.Instant;
+
 import java.time.LocalDate;
+import java.time.chrono.ChronoLocalDate;
 
 public class DateUtility {
 
@@ -31,5 +34,9 @@ public class DateUtility {
 		if (!DateUtility.dateIsAfterOrEqualsGivenDate(endDate, startDate)) {
 			throw new IllegalArgumentException("Start date of " + startDate + " must be after end date of " + endDate);
 		}
+	}
+
+	public static boolean validateDateAsHistory(final LocalDate startDate){
+		return startDate.isBefore(LocalDate.now().plusYears(2));
 	}
 }

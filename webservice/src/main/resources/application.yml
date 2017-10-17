@@ -34,7 +34,7 @@ eventhub:
   eventHubName: central-pot-eventhub
 
 ---
-price:
+priceHistory:
   apiKey: DummyKey
   endpoint: http://price-history-service.dev.platform.mnscorp.net
 
