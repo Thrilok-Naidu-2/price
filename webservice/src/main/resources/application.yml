@@ -1,6 +1,9 @@
 price:
   apiKey: DummyKey
   endpoint: http://localhost
+priceHistory:
+  apiKey: DummyKey
+  endpoint: http://localhost
 security:
   user.name: mfs
   azureConn: false

@@ -100,7 +100,7 @@ public class PriceController {
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
 		System.out.println("**** First ****");
-		if (DateUtility.validateDateAsHistory(startDate)) {
+		if (startDate != null && DateUtility.validateDateAsHistory(startDate)) {
 			System.out.println("**** Second ****");
 			return new ResponseEntity<>(getPriceHistory(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
 		}
