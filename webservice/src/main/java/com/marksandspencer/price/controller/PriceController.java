@@ -47,7 +47,7 @@ public class PriceController {
 	@Autowired
 	private PriceConfig priceConfig;
 
-	static final String PATH = ":8080/api/priceHistories/v1/retailPrice/";
+	static final String PATH = ":80/api/priceHistories/v1/retailPrice/";
 
 	PriceController(final PriceService priceService) {
 		this.priceService = priceService;

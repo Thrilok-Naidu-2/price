@@ -36,7 +36,7 @@ eventhub:
 ---
 price:
   apiKey: DummyKey
-  endpoint: http://price-service.dev.platform.mnscorp.net
+  endpoint: http://price-history-service.dev.platform.mnscorp.net
 
 spring:
   profiles: dev
