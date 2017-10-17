@@ -113,6 +113,7 @@ public class PriceController {
 		builder.queryParam("endDate", endDate);
 		final RestTemplate restTemplate = new RestTemplate();
 		final HttpEntity<?> requestEntity = new HttpEntity<>(createHeaders());
+		System.out.println("*********" + builder.toUriString() + "********");
 		return restTemplate.exchange(builder.toUriString(), HttpMethod.GET, requestEntity, new ParameterizedTypeReference<String>() {}).getBody();
 	}
 }
