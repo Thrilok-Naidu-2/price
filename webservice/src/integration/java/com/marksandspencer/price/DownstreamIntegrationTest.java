@@ -99,6 +99,7 @@ public class DownstreamIntegrationTest {
 				.body("prices.listing.content.size()", equalTo(initialData + newlyCreatedPrices.size()));
 	}
 
+	@Ignore
 	@Test
 	public void getsPriceById() {
 		given().config(relaxedValidationConfig).get(path + V1 + testService.getProductId())
@@ -107,6 +108,7 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-prices-productId-200.schema.json"));
 	}
 
+	@Ignore
 	@Test
 	public void postsLabelTypeById() {
 		given()
