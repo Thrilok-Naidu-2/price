@@ -34,12 +34,16 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import java.nio.charset.Charset;
 import java.time.LocalDate;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json"})
 public class PriceController {
 
     private final PriceService priceService;
+
+	private static final Logger LOGGER = Logger.getLogger( PriceController.class.getName() );
 
 	@Autowired
 	private SecurityConfig securityConfig;
@@ -99,24 +103,22 @@ public class PriceController {
                                                                                      @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-		System.out.println("**** First ****");
-		if (startDate != null && DateUtility.validateDateAsHistory(startDate)) {
-			System.out.println("**** Second ****");
+		DateUtility.validateDateRange(startDate, endDate);
+		if (endDate != null && DateUtility.validateDateAsHistory(endDate)) {
+			LOGGER.log(Level.INFO, "In Price History, endate : " + endDate.toString());
 			return new ResponseEntity<>(getPriceHistory(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
 		}
 
-        DateUtility.validateDateRange(startDate, endDate);
 	    return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
 
 	private String getPriceHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
-		System.out.println("**** Second ****");
 		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceHistoryConfig.getEndpoint() + PATH + productId + "/" + priceHierarchy);
 		builder.queryParam("startDate", startDate);
 		builder.queryParam("endDate", endDate);
 		final RestTemplate restTemplate = new RestTemplate();
 		final HttpEntity<?> requestEntity = new HttpEntity<>(createHeaders());
-		System.out.println("*********" + builder.toUriString() + "********");
+		LOGGER.log(Level.INFO, "Price History URI : " + builder.toUriString());
 		return restTemplate.exchange(builder.toUriString(), HttpMethod.GET, requestEntity, new ParameterizedTypeReference<String>() {}).getBody();
 	}
 }

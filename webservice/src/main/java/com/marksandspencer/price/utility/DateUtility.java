@@ -34,6 +34,6 @@ public class DateUtility {
 	}
 
 	public static boolean validateDateAsHistory(final LocalDate startDate) {
-		return startDate.isBefore(LocalDate.now().plusYears(2));
+		return startDate.isBefore(LocalDate.now().minusMonths(3));
 	}
 }

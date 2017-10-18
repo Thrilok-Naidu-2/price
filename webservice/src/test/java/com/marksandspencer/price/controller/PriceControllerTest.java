@@ -10,7 +10,6 @@ import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -179,7 +178,6 @@ public class PriceControllerTest {
         verify(priceService, never()).getPricesListings(any(Pageable.class));
     }
 
-    @Ignore
     @Test
     public void shouldGet400ForStartDateLaterThanEndDateForGetPrice() {
         given()
@@ -222,7 +220,6 @@ public class PriceControllerTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
-    @Ignore
     @Test
     public void shouldGetRetailPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
@@ -238,7 +235,6 @@ public class PriceControllerTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
-    @Ignore
     @Test
     public void shouldGetRetailPriceByProductIdAndStartDateAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, null)).thenReturn(PRICE);

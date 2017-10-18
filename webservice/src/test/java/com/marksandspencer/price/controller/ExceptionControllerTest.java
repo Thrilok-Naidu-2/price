@@ -6,7 +6,6 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,7 +57,6 @@ public class ExceptionControllerTest {
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
-    @Ignore
     @Test()
     public void throwsUnauthorisedJson() {
 		RestAssured.authentication = basic(WRONG, WRONG);
@@ -68,7 +66,6 @@ public class ExceptionControllerTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
-    @Ignore
     @Test()
     public void testNoResourceFoundJson() {
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + WRONG_PATH)
