@@ -1,0 +1,15 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/price-service-api-console
+replicas: 0
+ingress:
+  name: price-service-console
+  domain: dev.platform.mnscorp.net
+  ssl: false
+  access_policy: 'public'
+namespace: centralservices
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 200Mi
+    cpu: 100m
+profile: dev

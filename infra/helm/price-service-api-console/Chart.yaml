@@ -1,0 +1,10 @@
+apiVersion: v1
+name: price-service-api-console
+version: 1
+description: price-Service Enterprise Service for All prices
+home: https://github.com/DigitalInnovation/price-service
+sources:
+  - https://github.com/DigitalInnovation/price-service
+maintainers:
+  - name: Enterprise-Services
+    email: grp-mainframeservicesteam@mnscorp.onmicrosoft.com
