@@ -34,7 +34,7 @@ public class DateUtility {
 	}
 
 	/**
-	 * Historical Range is defined as date is 3 months in the past from today's date
+	 * Historical Range is defined as date is 3 months in the past from today's date.
 	 * @param date date passed for check against history
 	 * @return true if endDate is within historical range
 	 */
