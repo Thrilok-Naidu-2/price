@@ -71,15 +71,15 @@ public class PriceFactory {
 	public static Price getBasicPrice(final String priceId) {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setAmount("10000");
-		priceInfo.setValidFrom(LocalDate.parse("2020-04-08"));
-		priceInfo.setValidTo(LocalDate.parse("2020-05-08"));
+		priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
+		priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
 		priceInfo.setCurrency("Euro");
 		priceInfo.setPriceTypeCondition("priceTypeIndicator");
 
 		final PriceInfo priceInfo2 = new PriceInfo();
 		priceInfo2.setAmount("10030");
-		priceInfo2.setValidFrom(LocalDate.parse("2018-05-08"));
-		priceInfo2.setValidTo(LocalDate.parse("2021-06-08"));
+		priceInfo2.setValidFrom(LocalDate.parse("2017-05-08"));
+		priceInfo2.setValidTo(LocalDate.parse("2020-05-08"));
 		priceInfo2.setCurrency("Euro");
 		priceInfo2.setPriceTypeCondition("priceTypeIndicator");
 

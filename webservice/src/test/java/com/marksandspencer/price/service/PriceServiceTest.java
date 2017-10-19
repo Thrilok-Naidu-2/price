@@ -92,7 +92,6 @@ public class PriceServiceTest {
         assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getAmount(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getAmount()));
     }
 
-    @Ignore
     @Test
     public void shouldGetPriceByProductIdAndExactStartDateAndExactEndDatePriceHierarchy() {
         when(priceRepository.findByProductIdAndHierarchyType(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET)).thenReturn(PRICE_1);
