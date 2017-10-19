@@ -35,7 +35,7 @@ public class DateUtilityTest {
     }
 
     @Test
-    public void shouldGetFalseForHistoricalDate(){
+    public void shouldGetFalseForHistoricalDate() {
         assertFalse(DateUtility.validateDateAsHistory(LocalDate.now()));
     }
 }
