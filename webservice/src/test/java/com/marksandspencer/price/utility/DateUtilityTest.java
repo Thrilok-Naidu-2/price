@@ -28,4 +28,14 @@ public class DateUtilityTest {
         final LocalDate DATE_NOT_LATER = LocalDate.parse("2017-05-08");
         assertFalse(DateUtility.dateIsAfterOrEqualsGivenDate(DATE_NOT_LATER, DATE));
     }
+
+    @Test
+    public void shouldGetTrueForHistoricalDate(){
+        assertTrue(DateUtility.validateDateAsHistory(LocalDate.now().minusMonths(4)));
+    }
+
+    @Test
+    public void shouldGetFalseForHistoricalDate(){
+        assertFalse(DateUtility.validateDateAsHistory(LocalDate.now()));
+    }
 }

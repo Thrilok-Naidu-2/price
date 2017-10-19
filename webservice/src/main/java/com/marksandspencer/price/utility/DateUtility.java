@@ -33,7 +33,12 @@ public class DateUtility {
 		}
 	}
 
-	public static boolean validateDateAsHistory(final LocalDate startDate) {
-		return startDate.isBefore(LocalDate.now().minusMonths(3));
+	/**
+	 * Historical Range is defined as date is 3 months in the past from today's date
+	 * @param date date passed for check against history
+	 * @return true if endDate is within historical range
+	 */
+	public static boolean validateDateAsHistory(final LocalDate date) {
+		return date.isBefore(LocalDate.now().minusMonths(3));
 	}
 }
