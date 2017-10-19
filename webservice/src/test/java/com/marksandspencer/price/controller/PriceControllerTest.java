@@ -10,7 +10,6 @@ import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -236,7 +235,7 @@ public class PriceControllerTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
-    @Ignore
+    /**
     @Test
     public void shouldGetRetailPriceHistoryByProductIdAndStartdateAndEnddatePriceHierarchy() {
         when(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(PRICE.toString());
@@ -252,7 +251,7 @@ public class PriceControllerTest {
                 .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
-    }
+    } **/
 
     @Test
     public void shouldGetRetailPriceByProductIdAndStartDateAndPriceHierarchy() {
