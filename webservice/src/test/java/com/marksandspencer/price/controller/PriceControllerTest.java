@@ -10,6 +10,7 @@ import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -222,15 +223,33 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now())).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, START_DATE.toString())
-                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
         .when()
                 .get(RETAIL_PRICE_PATH)
         .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+    }
+
+    @Ignore
+    @Test
+    public void shouldGetRetailPriceHistoryByProductIdAndStartdateAndEnddatePriceHierarchy() {
+        when(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(PRICE.toString());
+
+        System.out.print("****" + PRICE.toString());
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().minusMonths(4).toString())
+                .when()
+                .get(RETAIL_PRICE_PATH)
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
@@ -251,11 +270,11 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
-        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, END_DATE)).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, LocalDate.now())).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
         .when()
                 .get(RETAIL_PRICE_PATH)
         .then()
