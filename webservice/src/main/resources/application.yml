@@ -57,6 +57,10 @@ mocked:
   data: false
 
 ---
+priceHistory:
+  apiKey: DummyKey
+  endpoint: http://price-history-service.stage.platform.mnscorp.net
+
 spring:
   profiles: stage
   data:
@@ -73,6 +77,10 @@ mocked:
   data: false
 
 ---
+priceHistory:
+  apiKey: DummyKey
+  endpoint: http://price-history-service.prod.services.mnscorp.net
+
 spring:
   profiles: prod
   data:
