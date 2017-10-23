@@ -46,12 +46,12 @@
 											"type": "string",
 											"format": "date-time"
 										},
-										"priceValue": {
+										"amount": {
 											"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount",
 											"type": "string",
 											"maxLength": 12
 										},
-										"priceUnitQty": {
+										"unitQty": {
 											"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity",
 											"type": "string",
 											"maxLength": 5
@@ -69,7 +69,7 @@
 											"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd",
 											"type": "boolean"
 										},
-										"priceConditionType": {
+										"conditionType": {
 											"description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType and mapped to VKA0 is TPR and VKP0 is Retail",
 											"type": "string",
 											"enum": [
@@ -77,7 +77,7 @@
 												"TPR"
 											]
 										},
-										"priceConditionTypeSAP": {
+										"conditionTypeSAP": {
 											"description": "Price condition type - to support leagcy. To be removed in next major version. VKP0, VKA0. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType",
 											"type": "string",
 											"enum": [
@@ -85,7 +85,7 @@
 												"VKA0"
 											]
 										},
-										"currencyCode": {
+										"currency": {
 											"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
 											"type": "string",
 											"maxLength": 3
@@ -94,12 +94,12 @@
 									"required": [
 										"validFrom",
 										"validTo",
-										"priceValue",
-										"priceUnitQty",
+										"amount",
+										"unitQty",
 										"unitOfPrice",
 										"markdownIndicator",
-										"priceConditionType",
-										"currencyCode"
+										"conditionType",
+										"currency"
 									]
 								}
 							}

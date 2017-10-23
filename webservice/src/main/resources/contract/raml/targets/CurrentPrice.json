@@ -18,7 +18,8 @@
 						"Organisation",
 						"PriceList",
 						"Store"
-					]
+					],
+					"default": "Store"
 				},
 				"nodeID": {
 					"description": "Node within the level (Location) where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table",
@@ -30,17 +31,17 @@
 					"type": "string",
 					"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 				},
-				"priceValue": {
+				"amount": {
 					"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount",
 					"type": "string",
 					"maxLength": 12
 				},
-				"currencyCode": {
+				"currency": {
 					"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
 					"type": "string",
 					"maxLength": 3
 				},
-				"priceUnitQty": {
+				"unitQty": {
 					"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity",
 					"type": "string",
 					"maxLength": 5
@@ -64,9 +65,9 @@
 				"level",
 				"nodeID",
 				"date",
-				"priceValue",
-				"currencyCode",
-				"priceUnitQty",
+				"amount",
+				"currency",
+				"unitQty",
 				"unitOfPrice",
 				"markdownIndicator"
 			],
