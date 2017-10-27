@@ -42,7 +42,7 @@ public class PriceServiceImpl implements PriceService {
 
 	private static final Logger LOGGER = Logger.getLogger( PriceController.class.getName() );
 
-	static final String PATH = ":80/api/priceHistories/v1/retailPrice/";
+	static final String PATH = ":8888/api/priceHistories/v1/retailPrice/";
 
 	public PriceServiceImpl(PriceRepository priceRepository, PriceHistoryConfig priceHistoryConfig, SecurityConfig securityConfig, RestTemplate restTemplate) {
 		this.priceRepository = priceRepository;
@@ -101,7 +101,7 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPriceHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
+	public String getPriceHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
         return getHistory(productId, priceHierarchy, startDate, endDate);
 	}
 
@@ -132,12 +132,14 @@ public class PriceServiceImpl implements PriceService {
 		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
 	}
 
-	private Price getHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
+	private String getHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
 		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceHistoryConfig.getEndpoint() + PATH + productId + "/" + priceHierarchy);
 		builder.queryParam("startDate", startDate);
 		builder.queryParam("endDate", endDate);
 		final HttpEntity<?> requestEntity = new HttpEntity<>(createHeaders());
 		LOGGER.log(Level.INFO, "Price History URI : " + builder.toUriString());
-        return restTemplate.exchange(builder.toUriString(), HttpMethod.GET, requestEntity, Price.class).getBody();
+		return restTemplate.exchange(builder.toUriString(), HttpMethod.GET, requestEntity, String.class).getBody();
  	}
+
+
 }

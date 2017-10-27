@@ -181,11 +181,9 @@ public class PriceServiceTest {
         LocalDate endDate = LocalDate.now().minusMonths(4);
         when(securityConfig.getUser()).thenReturn(user);
         when(priceHistoryConfig.getEndpoint()).thenReturn(URI.create("http://localhost"));
-        Mockito.when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<Price>>any())).thenReturn(new ResponseEntity<Price>(PRICE_1, HttpStatus.OK));
+        Mockito.when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<String>(PRICE_1.toString(), HttpStatus.OK));
 
-        final Price price = priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, startDate, endDate);
-
-        assertNotNull(price);
+        assertNotNull(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, startDate, endDate));
     }
 
     @Test

@@ -19,5 +19,5 @@ public interface PriceService {
 
 	Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate);
 
-	Price getPriceHistory(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate);
+	String getPriceHistory(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate);
 }
