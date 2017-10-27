@@ -110,13 +110,13 @@ spring:
       port: 10255
       username: es-prod-eun-mongodb-0001
       database: prodDB
-      collectionName: Price_seq
+      collectionName: Price_v1
 
 
 kafka:
   bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0020_V1
+  topic: I0020
   group: priceextractor_02
   concurrency: 2
   handler:
