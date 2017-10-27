@@ -4,6 +4,8 @@ price:
 priceHistory:
   apiKey: DummyKey
   endpoint: http://localhost
+  months: 3
+  years: 0
 security:
   user.name: mfs
   azureConn: false
@@ -40,6 +42,8 @@ eventhub:
 priceHistory:
   apiKey: DummyKey
   endpoint: http://price-history-service.dev.platform.mnscorp.net
+  months: 3
+  years: 0
 
 spring:
   profiles: dev
@@ -60,6 +64,8 @@ mocked:
 priceHistory:
   apiKey: DummyKey
   endpoint: http://price-history-service-stage.dev.platform.mnscorp.net
+  months: 3
+  years: 0
 
 spring:
   profiles: stage
@@ -80,6 +86,8 @@ mocked:
 priceHistory:
   apiKey: DummyKey
   endpoint: http://price-history-service.prod.services.mnscorp.net
+  months: 3
+  years: 0
 
 spring:
   profiles: prod

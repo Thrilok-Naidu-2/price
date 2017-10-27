@@ -31,11 +31,11 @@ public class DateUtilityTest {
 
     @Test
     public void shouldGetTrueForHistoricalDate() {
-        assertTrue(DateUtility.validateDateAsHistory(LocalDate.now().minusMonths(4)));
+        assertTrue(DateUtility.validateDateAsHistory(LocalDate.now().minusMonths(4), "3", "0"));
     }
 
     @Test
     public void shouldGetFalseForHistoricalDate() {
-        assertFalse(DateUtility.validateDateAsHistory(LocalDate.now()));
+        assertFalse(DateUtility.validateDateAsHistory(LocalDate.now(), "3", "0"));
     }
 }

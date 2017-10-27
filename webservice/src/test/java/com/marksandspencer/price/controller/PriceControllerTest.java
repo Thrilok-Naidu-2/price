@@ -1,5 +1,6 @@
 package com.marksandspencer.price.controller;
 
+import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.exception.NoPriceFoundException;
@@ -85,9 +86,11 @@ public class PriceControllerTest {
 
     private final PriceService priceService = mock(PriceServiceImpl.class);
 
+    private final PriceHistoryConfig priceHistoryConfig = mock(PriceHistoryConfig.class);
+
     @Before
     public void setup() {
-        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new PriceController(priceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
+        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new PriceController(priceService, priceHistoryConfig)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
     }
 
@@ -222,6 +225,8 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
+        when(priceHistoryConfig.getMonths()).thenReturn("3");
+        when(priceHistoryConfig.getYears()).thenReturn("0");
         when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now())).thenReturn(PRICE);
 
         given()
@@ -235,23 +240,22 @@ public class PriceControllerTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
-    /**
     @Test
     public void shouldGetRetailPriceHistoryByProductIdAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(PRICE.toString());
-
-        System.out.print("****" + PRICE.toString());
+        when(priceHistoryConfig.getMonths()).thenReturn("3");
+        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, START_DATE.toString())
                 .queryParam(PARAMETER_END_DATE, LocalDate.now().minusMonths(4).toString())
-                .when()
+        .when()
                 .get(RETAIL_PRICE_PATH)
-                .then()
+        .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
-    } **/
+    }
 
     @Test
     public void shouldGetRetailPriceByProductIdAndStartDateAndPriceHierarchy() {
@@ -269,6 +273,8 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
+        when(priceHistoryConfig.getMonths()).thenReturn("3");
+        when(priceHistoryConfig.getYears()).thenReturn("0");
         when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, LocalDate.now())).thenReturn(PRICE);
 
         given()

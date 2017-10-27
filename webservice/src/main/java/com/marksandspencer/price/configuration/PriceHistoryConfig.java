@@ -17,6 +17,12 @@ public class PriceHistoryConfig {
     @NotBlank
     private String apiKey;
 
+    @NotNull
+    private String months;
+
+    @NotNull
+    private String years;
+
     public void setEndpoint(final String endpoint) {
         this.endpoint = endpoint;
     }
@@ -31,5 +37,21 @@ public class PriceHistoryConfig {
 
     public String getApiKey() {
         return apiKey;
+    }
+
+    public String getMonths() {
+        return months;
+    }
+
+    public void setMonths(String months) {
+        this.months = months;
+    }
+
+    public String getYears() {
+        return years;
+    }
+
+    public void setYears(String years) {
+        this.years = years;
     }
 }

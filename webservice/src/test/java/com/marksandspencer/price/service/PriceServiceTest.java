@@ -1,5 +1,7 @@
 package com.marksandspencer.price.service;
 
+import com.marksandspencer.price.configuration.PriceHistoryConfig;
+import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -10,10 +12,17 @@ import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import org.junit.Before;
 import org.junit.Test;
+import org.mockito.Mockito;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpEntity;
+import org.springframework.web.client.RestTemplate;
 
+import java.net.URI;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Collections;
@@ -29,6 +38,7 @@ import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+
 
 public class PriceServiceTest {
 	
@@ -46,10 +56,6 @@ public class PriceServiceTest {
 
     private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
-    final PriceRepository priceRepository = mock(PriceRepository.class);
-
-    final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository);
-
     private static Price PRICE_1;
 
     private static Price PRICE_2;
@@ -58,6 +64,15 @@ public class PriceServiceTest {
 
     private static LocalDate END_DATE;
 
+    private final PriceRepository priceRepository = mock(PriceRepository.class);
+
+    private final PriceHistoryConfig priceHistoryConfig = mock(PriceHistoryConfig.class);
+
+    private final SecurityConfig securityConfig = mock(SecurityConfig.class);
+
+    private final RestTemplate mockRestTemplate = mock(RestTemplate.class);
+
+    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, priceHistoryConfig, securityConfig, mockRestTemplate);
 
     @Before
     public void setup() {
@@ -154,6 +169,23 @@ public class PriceServiceTest {
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
+    }
+
+    @Test
+    public void shouldGetPriceHistory() {
+        SecurityConfig localsecurityConfig = new SecurityConfig();
+        SecurityConfig.User user = localsecurityConfig.new User();
+        user.setName("mfs");
+        user.setPassword("demo");
+        LocalDate startDate = LocalDate.parse("2017-04-18");
+        LocalDate endDate = LocalDate.now().minusMonths(4);
+        when(securityConfig.getUser()).thenReturn(user);
+        when(priceHistoryConfig.getEndpoint()).thenReturn(URI.create("http://localhost"));
+        Mockito.when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<Price>>any())).thenReturn(new ResponseEntity<Price>(PRICE_1, HttpStatus.OK));
+
+        final Price price = priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, startDate, endDate);
+
+        assertNotNull(price);
     }
 
     @Test
