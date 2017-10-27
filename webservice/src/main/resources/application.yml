@@ -59,7 +59,7 @@ mocked:
 ---
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://price-history-service.stage.dev.platform.mnscorp.net/
+  endpoint: http://price-history-service-stage.dev.platform.mnscorp.net
 
 spring:
   profiles: stage
