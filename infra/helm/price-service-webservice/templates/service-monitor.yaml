@@ -1,10 +1,10 @@
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: ServiceMonitor
 metadata:
-  name: {{ template "fullname" . }}-manager
+  name: {{ template "fullname" . }}-{{ .Values.profile }}-manager
   namespace: monitoring
   labels:
-    app: {{ template "fullname" . }}-manager
+    app: {{ template "fullname" . }}-{{ .Values.profile }}-manager
     chart: "{{ .Chart.Name }}-{{ .Chart.Version }}"
     release: "{{ .Release.Name }}"
     heritage: "{{ .Release.Service }}"
@@ -15,7 +15,7 @@ spec:
     interval: 30s
   selector:
     matchLabels:
-      app: prometheus-discovery-{{ .Chart.Name }}
+      app: prometheus-{{ .Values.profile }}-{{ template "fullname" . }}
   namespaceSelector:
     matchNames:
     - {{ .Values.namespace }}
