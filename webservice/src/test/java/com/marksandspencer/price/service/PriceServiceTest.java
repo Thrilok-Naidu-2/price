@@ -183,7 +183,9 @@ public class PriceServiceTest {
         when(priceHistoryConfig.getEndpoint()).thenReturn(URI.create("http://localhost"));
         Mockito.when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<String>(PRICE_1.toString(), HttpStatus.OK));
 
-        assertNotNull(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, startDate, endDate));
+        String price = priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, startDate, endDate);
+
+        assertNotNull(price);
     }
 
     @Test

@@ -42,7 +42,7 @@ public class PriceServiceImpl implements PriceService {
 
 	private static final Logger LOGGER = Logger.getLogger( PriceController.class.getName() );
 
-	static final String PATH = ":8888/api/priceHistories/v1/retailPrice/";
+	static final String PATH = ":80/api/priceHistories/v1/retailPrice/";
 
 	public PriceServiceImpl(PriceRepository priceRepository, PriceHistoryConfig priceHistoryConfig, SecurityConfig securityConfig, RestTemplate restTemplate) {
 		this.priceRepository = priceRepository;
