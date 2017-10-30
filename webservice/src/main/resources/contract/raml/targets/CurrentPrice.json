@@ -11,18 +11,8 @@
 					"type": "string",
 					"maxLength": 18
 				},
-				"level": {
-					"description": "Hierarchy level for the price",
-					"type": "string",
-					"enum": [
-						"Organisation",
-						"PriceList",
-						"Store"
-					],
-					"default": "Store"
-				},
 				"nodeID": {
-					"description": "Node within the level (Location) where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table",
+					"description": "Node within the level (Location) where the price is active - store/website, PriceList or Sales Org. Assumptions: node IDs across GLNs, Sales orgs and price lists are unique - i.e GLNs 13 char, sales org 4 char, price list max 3 char",
 					"type": "string",
 					"maxLength": 13
 				},
@@ -62,7 +52,6 @@
 			},
 			"required": [
 				"productId",
-				"level",
 				"nodeID",
 				"date",
 				"amount",
