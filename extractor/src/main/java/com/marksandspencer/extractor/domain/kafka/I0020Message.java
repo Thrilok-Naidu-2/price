@@ -157,6 +157,12 @@ public class I0020Message {
 		@XStreamAlias("Amount")
 		public String amount;
 
+		@XStreamAlias("CurrencyKey")
+		public String currencyKey;
+
+		@XStreamAlias("Quantity")
+		public String quantity;
+
 		public String getAmount() {
 			return amount;
 		}
@@ -173,9 +179,13 @@ public class I0020Message {
 			this.currencyKey = currencyKey;
 		}
 
-		@XStreamAlias("CurrencyKey")
-		public String currencyKey;
+		public String getQuantity() {
+			return quantity;
+		}
 
+		public void setQuantity(String quantity) {
+			this.quantity = quantity;
+		}
 
 	}
 
