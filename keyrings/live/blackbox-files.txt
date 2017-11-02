@@ -3,6 +3,7 @@ infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
 infra/concourse/gpg_private.key
 infra/helm/price-service-jmsbridge/credentials_dev.yaml
+infra/helm/price-service-jmsbridge/credentials_prod.yaml
 infra/k8s/dev-kubeconfig.yaml
 infra/k8s/platform-kubeconfig.yaml
 infra/k8s/prod-kubeconfig.yaml
