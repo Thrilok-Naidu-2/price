@@ -3,7 +3,7 @@ price:
   endpoint: http://localhost
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://localhost
+  endpoint: http://localhost:8080/
   months: 3
   years: 0
 security:
@@ -41,7 +41,7 @@ eventhub:
 ---
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://price-history-service.dev.platform.mnscorp.net
+  endpoint: http://price-history-service.dev.platform.mnscorp.net:80/
   months: 3
   years: 0
 
@@ -63,7 +63,7 @@ mocked:
 ---
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://price-history-service-stage.dev.platform.mnscorp.net
+  endpoint: http://price-history-service-stage.dev.platform.mnscorp.net:80/
   months: 3
   years: 0
 
@@ -85,7 +85,7 @@ mocked:
 ---
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://price-history-service.prod.services.mnscorp.net
+  endpoint: http://price-history-service.prod.services.mnscorp.net:80/
   months: 3
   years: 0
 
