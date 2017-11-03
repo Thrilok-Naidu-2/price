@@ -5,10 +5,12 @@ import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.helper.FileUtils;
+import com.marksandspencer.utils.middleware.service.M031Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.junit.After;
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -41,6 +43,9 @@ public class PriceIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
+	@Autowired
+	private M031Service m031Service;
+
 	private static String articleNo = "000000060121084006";
 
 	private final String priceFileWithMainChainSiteType = "sample-price.xml";
@@ -67,6 +72,12 @@ public class PriceIntegrationTest {
 		template = new KafkaTemplate<>(pf);
 	}
 
+	// Use this when testing in embedded mongo to put values into the lookup collection
+	@Before
+	public void setUpBeforeTest() {
+		m031Service.saveFromLoadedJson();
+	}
+
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
@@ -78,6 +89,7 @@ public class PriceIntegrationTest {
 		processMessage();
 		assertResponseForFullPriceWithMainChainSite();
 	}
+
 
 	private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
