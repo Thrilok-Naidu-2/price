@@ -41,11 +41,12 @@ public class PriceExtractor {
 				} catch (Exception exception) {
 					logger.error("Exception while creating price or setting price attributes", exception);
 				}
-				try {
-					System.out.println(m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo()));
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
+				// Here is some commented out code to show how to use the m031Service.
+//				try {
+//					System.out.println(m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo()));
+//				} catch (Exception e) {
+//					e.printStackTrace();
+//				}
 			} /*else {
 				logger.info("HierarchyType not processed : " + assortmentList.getSiteNo());
 			}*/
@@ -93,7 +94,7 @@ public class PriceExtractor {
 					final PriceInfo priceInfo = new PriceInfo();
 					final String priceTypeCondition = condition.getConditionType().equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.RETAIL : Constant.TPR;
 					if (condition.getMarkdownIndicator() != null) {
-						markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y") ? true : false;
+						markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
 					}
 					priceInfo.setPriceTypeCondition(priceTypeCondition);
 					priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
