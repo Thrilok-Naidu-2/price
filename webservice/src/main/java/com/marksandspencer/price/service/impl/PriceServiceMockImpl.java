@@ -34,4 +34,9 @@ public class PriceServiceMockImpl implements PriceService {
 	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
 		return Arrays.asList(PriceFactory.getPrice());
 	}
+
+	@Override
+	public String getPriceHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
+		return PriceFactory.getPrice().toString();
+	}
 }

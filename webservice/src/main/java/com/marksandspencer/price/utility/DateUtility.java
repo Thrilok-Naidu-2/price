@@ -32,4 +32,15 @@ public class DateUtility {
 			throw new IllegalArgumentException("Start date of " + startDate + " must be after end date of " + endDate);
 		}
 	}
+
+	/**
+	 * Historical Range is defined as date in months and years pulled from config in the past from today's date.
+	 * @param date date passed for check against history range
+	 * @param months months history range value
+	 * @param years years history range value
+	 * @return true if date is within historical range
+	 */
+	public static boolean validateDateAsHistory(final LocalDate date, String months, String years) {
+		return date.isBefore(LocalDate.now().minusYears(Long.parseLong(years)).minusMonths(Long.parseLong(months)));
+	}
 }
