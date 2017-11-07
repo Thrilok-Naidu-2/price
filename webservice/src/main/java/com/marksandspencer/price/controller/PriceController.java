@@ -1,5 +1,6 @@
 package com.marksandspencer.price.controller;
 
+import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceList;
@@ -9,6 +10,7 @@ import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.DateUtility;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -27,10 +29,13 @@ import java.time.LocalDate;
 @RequestMapping(value = "/api/prices", produces = {"application/json"})
 public class PriceController {
 
-    private final PriceService priceService;
+	private final PriceService priceService;
 
-	PriceController(final PriceService priceService) {
+	private final PriceHistoryConfig priceHistoryConfig;
+
+	public PriceController(PriceService priceService, PriceHistoryConfig priceHistoryConfig) {
 		this.priceService = priceService;
+		this.priceHistoryConfig = priceHistoryConfig;
 	}
 
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = {"application/json"})
@@ -67,8 +72,10 @@ public class PriceController {
                                                                                      @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-        DateUtility.validateDateRange(startDate, endDate);
-	    return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+		DateUtility.validateDateRange(startDate, endDate);
+		if (endDate != null && DateUtility.validateDateAsHistory(endDate, priceHistoryConfig.getMonths(), priceHistoryConfig.getYears())) {
+			return new ResponseEntity<>(priceService.getPriceHistory(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+		}
+       	return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
     }
-
 }

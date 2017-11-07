@@ -53,8 +53,6 @@ public class AcceptanceTest {
 
 	private String path = "";
 
-
-
 	@MockBean(name = "priceService")
 	private PriceService mockPriceService;
 

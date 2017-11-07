@@ -108,7 +108,7 @@ public class I0020Message {
 		public ConditionValue conditionValue;
 
 		@XStreamAlias("MarkDownInd")
-		public String markdonwnIndicator;
+		public String markdownIndicator;
 
 		public String getConditionType() {
 			return conditionType;
@@ -142,12 +142,12 @@ public class I0020Message {
 			this.conditionValue = conditionValue;
 		}
 
-		public String getMarkdonwnIndicator() {
-			return markdonwnIndicator;
+		public String getMarkdownIndicator() {
+			return markdownIndicator;
 		}
 
-		public void setMarkdonwnIndicator(final String markdonwnIndicator) {
-			this.markdonwnIndicator = markdonwnIndicator;
+		public void setMarkdownIndicator(final String markdownIndicator) {
+			this.markdownIndicator = markdownIndicator;
 		}
 
 	}

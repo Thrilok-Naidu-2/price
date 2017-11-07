@@ -12,6 +12,7 @@ import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.mongodb.core.MongoOperations;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -23,6 +24,7 @@ import java.util.Collection;
 @EnableWebMvc
 @EnableCaching
 @Configuration
+@ComponentScan
 public class ApplicationConfig  extends WebMvcConfigurerAdapter {
 
     @Value("${spring.data.mongodb.collectionName}")

@@ -27,6 +27,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
+import org.springframework.web.client.RestTemplate;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -127,9 +128,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public PriceService priceService(final MockConfig mockConfig, final PriceRepository repo) {
+	public RestTemplate restTemplate() {
+		return new RestTemplate();
+	}
+
+	@Bean
+	public PriceService priceService(final MockConfig mockConfig, final PriceRepository repo, final PriceHistoryConfig priceHistoryConfig, final SecurityConfig securityConfig, final RestTemplate restTemplate) {
 		if (!mockConfig.getData()) {
-			return new PriceServiceImpl(repo);
+			return new PriceServiceImpl(repo, priceHistoryConfig, securityConfig, restTemplate);
 		} else {
 			return new PriceServiceMockImpl();
 		}

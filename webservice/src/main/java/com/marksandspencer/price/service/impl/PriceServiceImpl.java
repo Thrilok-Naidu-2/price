@@ -1,5 +1,8 @@
 package com.marksandspencer.price.service.impl;
 
+import com.marksandspencer.price.configuration.PriceHistoryConfig;
+import com.marksandspencer.price.configuration.SecurityConfig;
+import com.marksandspencer.price.controller.PriceController;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -9,12 +12,21 @@ import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.CommonUtils;
 import com.marksandspencer.price.utility.DateUtility;
+import org.apache.commons.codec.binary.Base64;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.nio.charset.Charset;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 @Service
@@ -22,8 +34,33 @@ public class PriceServiceImpl implements PriceService {
 
 	private final PriceRepository priceRepository;
 
-	public PriceServiceImpl(final PriceRepository priceRepository) {
+	private final PriceHistoryConfig priceHistoryConfig;
+
+	private final SecurityConfig securityConfig;
+
+	private final RestTemplate restTemplate;
+
+	private static final Logger LOGGER = Logger.getLogger( PriceController.class.getName() );
+
+	static final String PATH = "api/priceHistories/v1/retailPrice/";
+
+	public PriceServiceImpl(PriceRepository priceRepository, PriceHistoryConfig priceHistoryConfig, SecurityConfig securityConfig, RestTemplate restTemplate) {
 		this.priceRepository = priceRepository;
+		this.priceHistoryConfig = priceHistoryConfig;
+		this.securityConfig = securityConfig;
+		this.restTemplate = restTemplate;
+	}
+
+	public HttpHeaders createHeaders() {
+		return new HttpHeaders() {
+			{
+				String auth = securityConfig.getUser().getName() + ":" + securityConfig.getUser().getPassword();
+				byte[] encodedAuth = Base64.encodeBase64(
+						auth.getBytes(Charset.forName("US-ASCII")));
+				String authHeader = "Basic " + new String(encodedAuth);
+				set("Authorization", authHeader);
+			}
+		};
 	}
 
 	@Override
@@ -63,6 +100,11 @@ public class PriceServiceImpl implements PriceService {
 		}
 	}
 
+	@Override
+	public String getPriceHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
+        return getHistory(productId, priceHierarchy, startDate, endDate);
+	}
+
 	private Price filterPriceListByHierarchyType(final Price price, final PriceHierarchy.HierarchyType priceHierarchyType) {
 		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> priceHierarchyType.equals(priceHierarchy.getHierarchyType())).collect(Collectors.toList()));
 		return price;
@@ -89,4 +131,13 @@ public class PriceServiceImpl implements PriceService {
 		boolean startDateIsAfterValidTo = DateUtility.dateIsAfterGivenDate(priceInfo.getValidTo(), startDate);
 		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
 	}
+
+	private String getHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
+		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceHistoryConfig.getEndpoint() + PATH + productId + "/" + priceHierarchy);
+		builder.queryParam("startDate", startDate);
+		builder.queryParam("endDate", endDate);
+		final HttpEntity<?> requestEntity = new HttpEntity<>(createHeaders());
+		LOGGER.log(Level.INFO, "Price History URI : " + builder.toUriString());
+		return restTemplate.exchange(builder.toUriString(), HttpMethod.GET, requestEntity, String.class).getBody();
+ 	}
 }
