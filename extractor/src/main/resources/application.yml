@@ -52,7 +52,7 @@ spring:
       port: 10250
       database: regDB
       username: registry-account-01
-      collectionName: Price
+      collectionName: Price_v1
 
 kafka:
   bootstrap-server: 51.140.97.12:9092
@@ -84,7 +84,7 @@ spring:
       port: 10255
       username: staging-account-01
       database: regDB
-      collectionName: Price
+      collectionName: Price_v1
 
 security:
   azureConn: true
