@@ -17,3 +17,6 @@ stackTest/build
 /extractor/src/main/resources/application-credentials.yml
 /webservice/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/application-credentials.yml
+/infra/helm/price-service-jmsbridge/credentials_dev.yaml
+/infra/helm/price-service-jmsbridge/credentials_prod.yaml
+/infra/helm/price-service-jmsbridge/credentials_stage.yaml

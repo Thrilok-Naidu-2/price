@@ -1,20 +1,21 @@
 #!/usr/bin/env bash
 set -eux -o pipefail
 
-usage() { echo "Usage: $0 -i <path of file containing version number> -r <releaseName> -c <chart> -v <valuesFile> -e <env> -n <namespace>" 1>&2; exit 1; }
+usage() { echo "Usage: $0 -i <path of file containing version number> -r <releaseName> -c <chart> -v <valuesFile> -j <credentialsFile> -e <env> -n <namespace>" 1>&2; exit 1; }
 
 declare version=""
 declare chart=""
 declare kubeenv=""
 declare releaseName=""
 declare valuesFile=""
+declare credentialsFile=""
 
 SCRIPT_PATH="`dirname \"$0\"`"
 echo "$SCRIPT_PATH"
 
 
 # Initialize parameters specified from command line
-while getopts ":i:r:c:v:e:n:" arg; do
+while getopts ":i:r:c:v:j:e:n:" arg; do
 	case "${arg}" in
 		i)
 			version=${OPTARG}
@@ -28,6 +29,9 @@ while getopts ":i:r:c:v:e:n:" arg; do
 		v)
 			valuesFile=${OPTARG}
 			;;
+		j)
+        	credentialsFile=${OPTARG}
+        	;;
 		e)
 			kubeenv=${OPTARG}
 			;;
@@ -54,6 +58,12 @@ if [[ -z "$valuesFile" ]]; then
 	echo "valuesFile:"
 	read valuesFile
 	[[ "${valuesFile:?}" ]]
+fi
+
+if [[ -z "$credentialsFile" ]]; then
+	echo "credentialsFile:"
+	read credentialsFile
+	[[ "${credentialsFile:?}" ]]
 fi
 
 if [[ -z "$releaseName" ]]; then
@@ -84,7 +94,7 @@ echo "the releaseName is " $releaseName
 echo "the version number is" $eVersion
 echo "the chart location is " $SCRIPT_PATH/$chart
 echo "The values file is" $SCRIPT_PATH/$valuesFile
-
+echo "The credentials file is" $SCRIPT_PATH/$credentialsFile
 
 
 #kubectl create namespace $namespace --kubeconfig $SCRIPT_PATH/${tkubenv}-kubeconfig.yaml
@@ -92,7 +102,7 @@ export KUBECONFIG=$SCRIPT_PATH/../k8s/${tkubenv}-kubeconfig.yaml
 
 echo "Starting deployment..."
 (
-	helm upgrade ${releaseName} --install $SCRIPT_PATH/${chart// } --values=${SCRIPT_PATH}/${chart// }/${valuesFile// } --set dockerTag=${eVersion}  --debug --tiller-namespace ${namespace// }
+	helm upgrade ${releaseName} --install $SCRIPT_PATH/${chart// } --values=${SCRIPT_PATH}/${chart// }/${valuesFile// } --values=${SCRIPT_PATH}/${chart// }/${credentialsFile// } --set dockerTag=${eVersion}  --debug --tiller-namespace ${namespace// }
 
 )
 
