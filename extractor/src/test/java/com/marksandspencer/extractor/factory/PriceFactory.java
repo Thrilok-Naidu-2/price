@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.utils.time.InstantUtils;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.math.BigDecimal;
 import java.time.Instant;

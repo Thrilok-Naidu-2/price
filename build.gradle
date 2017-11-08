@@ -7,6 +7,11 @@ subprojects {
         flatDir {
             dirs "$rootDir/gradle/dependencies"
         }
+        // using this maven url means the structure of folders should be group/artifactId/version
+        // however with this method we can include the pom of dependencies that need to be downloaded for the jar
+        maven {
+            url "$rootDir/gradle/dependencies"
+        }
         // We currently are having issues connecting to nexus from concourse so this is jar is held here for now
 //    maven{
 //        credentials {

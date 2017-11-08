@@ -3,7 +3,7 @@ price:
   endpoint: http://localhost
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://localhost
+  endpoint: http://localhost:8080/
   months: 3
   years: 0
 security:
@@ -18,6 +18,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Price_v1
+      maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -41,7 +42,7 @@ eventhub:
 ---
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://price-history-service.dev.platform.mnscorp.net
+  endpoint: http://price-history-service.dev.platform.mnscorp.net:80/
   months: 3
   years: 0
 
@@ -52,7 +53,7 @@ spring:
       host: registry-account-01.documents.azure.com
       port: 10250
       username: registry-account-01
-      collectionName: Price
+      collectionName: Price_v1
 
 security:
   azureConn: true
@@ -63,7 +64,7 @@ mocked:
 ---
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://price-history-service-stage.dev.platform.mnscorp.net
+  endpoint: http://price-history-service-stage.dev.platform.mnscorp.net:80/
   months: 3
   years: 0
 
@@ -85,7 +86,7 @@ mocked:
 ---
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://price-history-service.prod.services.mnscorp.net
+  endpoint: http://price-history-service.prod.services.mnscorp.net:80/
   months: 3
   years: 0
 
