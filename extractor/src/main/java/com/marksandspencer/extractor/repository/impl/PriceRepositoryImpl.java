@@ -43,12 +43,15 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		for (int j = 0; j < priceInfoList.size(); j++) {
 			final BasicDBObject priceInfoDbo = new BasicDBObject();
-			priceInfoDbo.put("currency", priceInfoList.get(j).getCurrency());
-			priceInfoDbo.put("amount", priceInfoList.get(j).getAmount().toString());
-			priceInfoDbo.put("priceTypeCondition", priceInfoList.get(j).getPriceTypeCondition());
-			priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfoList.get(j).getValidFrom()));
-			priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfoList.get(j).getValidTo()));
-			priceInfoDbo.put("markdownIndicator", priceInfoList.get(j).isMarkdownIndicator());
+			final PriceInfo priceInfo = priceInfoList.get(j);
+			priceInfoDbo.put("currency", priceInfo.getCurrency());
+			priceInfoDbo.put("amount", priceInfo.getAmount().toString());
+			priceInfoDbo.put("priceTypeCondition", priceInfo.getPriceTypeCondition());
+			priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfo.getValidFrom()));
+			priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfo.getValidTo()));
+			priceInfoDbo.put("unitOfPrice", priceInfo.getUnitOfPrice());
+			priceInfoDbo.put("unitQty", priceInfo.getUnitQty());
+			priceInfoDbo.put("markdownIndicator", priceInfo.isMarkdownIndicator());
 			priceInfoDboList.add(priceInfoDbo);
 		}
 
