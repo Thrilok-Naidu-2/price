@@ -4,341 +4,219 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class PriceInfoFactory {
 
-	private  static final String RETAIL = "RETAIL";
+	private static final LocalDate VALID_FROM_DATE_1 = LocalDate.parse("2017-05-12");
 
-	private  static final String CURRENCY = "GBP";
+	private static final LocalDate VALID_TO_DATE_1 = LocalDate.parse("2017-07-29");
 
-	private static final LocalDate END_OF_DATE = LocalDate.parse("9999-12-31");
+	private static final String TEMP_PRICE_REDUCTION = "TPR";
 
-	private  static final String TEMP_PRICE_REDUCTION = "TPR";
+	private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
-	private static final String amount = "20.00";
-
-
-	public static List<PriceInfo> getNewPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(10.00));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo secondPriceInfo = new PriceInfo();
-		secondPriceInfo.setValidFrom(LocalDate.now().plus(11, ChronoUnit.DAYS));
-		secondPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
-		secondPriceInfo.setAmount(new BigDecimal(10.00));
-		secondPriceInfo.setPriceTypeCondition(TEMP_PRICE_REDUCTION);
-		secondPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo thirdPriceInfo = new PriceInfo();
-		thirdPriceInfo.setValidFrom(LocalDate.now().plus(11, ChronoUnit.DAYS));
-		thirdPriceInfo.setValidTo(END_OF_DATE);
-		thirdPriceInfo.setAmount(new BigDecimal(10.00));
-		thirdPriceInfo.setPriceTypeCondition(RETAIL);
-		thirdPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		priceInfos.add(secondPriceInfo);
-		priceInfos.add(thirdPriceInfo);
-		return priceInfos;
+	public static List<PriceInfo> buildPriceInfoList() {
+		final PriceInfo priceInfo = buildPriceInfo();
+		return Arrays.asList(priceInfo);
 	}
 
-	public static List<PriceInfo> getExpectedArrangedPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(10.00));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo secondPriceInfo = new PriceInfo();
-		secondPriceInfo.setValidFrom(LocalDate.now().plus(11, ChronoUnit.DAYS));
-		secondPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
-		secondPriceInfo.setAmount(new BigDecimal(10.00));
-		secondPriceInfo.setPriceTypeCondition(TEMP_PRICE_REDUCTION);
-		secondPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo thirdPriceInfo = new PriceInfo();
-		thirdPriceInfo.setValidFrom(LocalDate.now().plus(21, ChronoUnit.DAYS));
-		thirdPriceInfo.setValidTo(END_OF_DATE);
-		thirdPriceInfo.setAmount(new BigDecimal(10.00));
-		thirdPriceInfo.setPriceTypeCondition(RETAIL);
-		thirdPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		priceInfos.add(secondPriceInfo);
-		priceInfos.add(thirdPriceInfo);
-		return priceInfos;
+	public static PriceInfo buildPriceInfo() {
+		return new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_1)
+				.build();
 	}
 
-	public static List<PriceInfo> getNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPrice() {
-		final PriceInfo secondPriceInfo = new PriceInfo();
-		secondPriceInfo.setValidFrom(LocalDate.now().minus(11, ChronoUnit.DAYS));
-		secondPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
-		secondPriceInfo.setAmount(new BigDecimal(10.00));
-		secondPriceInfo.setPriceTypeCondition(TEMP_PRICE_REDUCTION);
-		secondPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo thirdPriceInfo = new PriceInfo();
-		thirdPriceInfo.setValidFrom(LocalDate.now().minus(11, ChronoUnit.DAYS));
-		thirdPriceInfo.setValidTo(END_OF_DATE);
-		thirdPriceInfo.setAmount(new BigDecimal(10.00));
-		thirdPriceInfo.setPriceTypeCondition(RETAIL);
-		thirdPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(secondPriceInfo);
-		priceInfos.add(thirdPriceInfo);
-		return priceInfos;
+	public static List<PriceInfo> buildUpdatedPriceInfoList() {
+		final PriceInfo priceInfo = buildUpdatedPriceInfo();
+		return Arrays.asList(priceInfo);
 	}
 
-	public static List<PriceInfo> getExpectedNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPrice() {
-		final PriceInfo secondPriceInfo = new PriceInfo();
-		secondPriceInfo.setValidFrom(LocalDate.now().minus(11, ChronoUnit.DAYS));
-		secondPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
-		secondPriceInfo.setAmount(new BigDecimal(10.00));
-		secondPriceInfo.setPriceTypeCondition(TEMP_PRICE_REDUCTION);
-		secondPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo thirdPriceInfo = new PriceInfo();
-		thirdPriceInfo.setValidFrom(LocalDate.now().plus(21, ChronoUnit.DAYS));
-		thirdPriceInfo.setValidTo(END_OF_DATE);
-		thirdPriceInfo.setAmount(new BigDecimal(10.00));
-		thirdPriceInfo.setPriceTypeCondition(RETAIL);
-		thirdPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(secondPriceInfo);
-		priceInfos.add(thirdPriceInfo);
-		return priceInfos;
+	private static PriceInfo buildUpdatedPriceInfo() {
+		return new PriceInfoBuilder()
+				.validFrom(LocalDate.now().plusDays(2))
+				.amount(AMOUNT_13)
+				.build();
 	}
 
-	public static List<PriceInfo> getNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPrice() {
+	public static List<PriceInfo> buildMergedPriceInfoList() {
+		final PriceInfo priceInfo1 = buildMergedPriceInfo1();
+		final PriceInfo priceInfo2 = buildMergedPriceInfo2();
 
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(11, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(10.00));
-		firstPriceInfo.setPriceTypeCondition(TEMP_PRICE_REDUCTION);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo secondPriceInfo = new PriceInfo();
-		secondPriceInfo.setValidFrom(LocalDate.now().minus(11, ChronoUnit.DAYS));
-		secondPriceInfo.setValidTo(LocalDate.now().plus(30, ChronoUnit.DAYS));
-		secondPriceInfo.setAmount(new BigDecimal(10.00));
-		secondPriceInfo.setPriceTypeCondition(RETAIL);
-		secondPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo thirdPriceInfo = new PriceInfo();
-		thirdPriceInfo.setValidFrom(LocalDate.now().plus(31, ChronoUnit.DAYS));
-		thirdPriceInfo.setValidTo(END_OF_DATE);
-		thirdPriceInfo.setAmount(new BigDecimal(10.00));
-		thirdPriceInfo.setPriceTypeCondition(RETAIL);
-		thirdPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		priceInfos.add(secondPriceInfo);
-		priceInfos.add(thirdPriceInfo);
-		return priceInfos;
+		return Arrays.asList(priceInfo1, priceInfo2);
 	}
 
-	public static List<PriceInfo> getExpectedNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPrice() {
-
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(11, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(20, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(10.00));
-		firstPriceInfo.setPriceTypeCondition(TEMP_PRICE_REDUCTION);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo secondPriceInfo = new PriceInfo();
-		secondPriceInfo.setValidFrom(LocalDate.now().plus(21, ChronoUnit.DAYS));
-		secondPriceInfo.setValidTo(LocalDate.now().plus(30, ChronoUnit.DAYS));
-		secondPriceInfo.setAmount(new BigDecimal(10.00));
-		secondPriceInfo.setPriceTypeCondition(RETAIL);
-		secondPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo thirdPriceInfo = new PriceInfo();
-		thirdPriceInfo.setValidFrom(LocalDate.now().plus(31, ChronoUnit.DAYS));
-		thirdPriceInfo.setValidTo(END_OF_DATE);
-		thirdPriceInfo.setAmount(new BigDecimal(10.00));
-		thirdPriceInfo.setPriceTypeCondition(RETAIL);
-		thirdPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		priceInfos.add(secondPriceInfo);
-		priceInfos.add(thirdPriceInfo);
-
-		return priceInfos;
+	private static PriceInfo buildMergedPriceInfo1() {
+		return new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_1)
+				.validTo(LocalDate.now().plusDays(1))
+				.build();
 	}
 
-
-
-	public static List<PriceInfo> getNewPriceInfoWithDatesSameAsExistingPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(10.00));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
+	private static PriceInfo buildMergedPriceInfo2() {
+		return new PriceInfoBuilder()
+				.validFrom(LocalDate.now().plusDays(2))
+				.amount(AMOUNT_13)
+				.build();
 	}
 
-	public static List<PriceInfo> getExpectedPriceInfoWithDatesSameAsNewPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(10.00));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
+	public static List<PriceInfo> buildNewPriceInfoList() {
+		return Arrays.asList(
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(-2))
+					.validTo(getDateInDaysFromToday(10))
+					.build(),
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(11))
+					.validTo(getDateInDaysFromToday(20))
+					.priceTypeCondition(TEMP_PRICE_REDUCTION)
+					.build(),
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(11))
+					.build()
+		);
 	}
 
-	public static List<PriceInfo> getActualPriceInfoWithDatesSameAsNewPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(10.00));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
+	public static List<PriceInfo> buildExpectedArrangedPriceInfoList() {
+		return Arrays.asList(
+				new PriceInfoBuilder()
+						.validFrom(getDateInDaysFromToday(-2))
+						.validTo(getDateInDaysFromToday(10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(getDateInDaysFromToday(11))
+						.validTo(getDateInDaysFromToday(20))
+						.priceTypeCondition(TEMP_PRICE_REDUCTION)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(getDateInDaysFromToday(21))
+						.build()
+		);
 	}
 
-	public static List<PriceInfo> getNewPriceInfoWitValidFromhDateSameAsExistingPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(4, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(END_OF_DATE);
-		firstPriceInfo.setAmount(new BigDecimal(amount));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
+	private static LocalDate getDateInDaysFromToday(final int days) {
+		return LocalDate.now().plusDays(days);
 	}
 
-	public static List<PriceInfo> getExpectedPriceInfoWithValidFromDateSameAsNewPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(4, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().minus(3, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(10.00));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
+	public static List<PriceInfo> buildNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPriceList() {
+		return Arrays.asList(
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(-11))
+					.validTo(getDateInDaysFromToday(20))
+					.priceTypeCondition(TEMP_PRICE_REDUCTION)
+					.build(),
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(11))
+					.build()
+		);
 	}
 
-	public static List<PriceInfo> getActualPriceInfoWithValidFromDateSameAsNewPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(4, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(END_OF_DATE);
-		firstPriceInfo.setAmount(new BigDecimal(amount));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
+	public static List<PriceInfo> buildExpectedNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPriceList() {
+		return Arrays.asList(
+				new PriceInfoBuilder()
+						.validFrom(getDateInDaysFromToday(-11))
+						.validTo(getDateInDaysFromToday(20))
+						.priceTypeCondition(TEMP_PRICE_REDUCTION)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(getDateInDaysFromToday(21))
+						.build()
+		);
 	}
 
-	public static List<PriceInfo> getNewPriceInfoWithDatesSameAsExistingPriceInfoAndDifferentAmount() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(amount));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
+	public static List<PriceInfo> buildNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPriceList() {
+		return Arrays.asList(
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(-11))
+					.validTo(getDateInDaysFromToday(20))
+					.priceTypeCondition(TEMP_PRICE_REDUCTION)
+					.build(),
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(-11))
+					.validTo(getDateInDaysFromToday(30))
+					.build(),
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(31))
+					.build()
+		);
 	}
 
-	public static List<PriceInfo> getExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmount() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(10.00));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
+	public static List<PriceInfo> buildExpectedNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPriceList() {
+		return Arrays.asList(
+				new PriceInfoBuilder()
+						.validFrom(getDateInDaysFromToday(-11))
+						.validTo(getDateInDaysFromToday(20))
+						.priceTypeCondition(TEMP_PRICE_REDUCTION)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(getDateInDaysFromToday(21))
+						.validTo(getDateInDaysFromToday(30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(getDateInDaysFromToday(31))
+						.build()
+		);
 	}
 
-	public static List<PriceInfo> getActualPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmount() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(2, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(amount));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
+	public static List<PriceInfo> buildExpectedPriceInfoWithValidFromDateSameAsNewPriceInfoList() {
+		final PriceInfo priceInfo = buildExpectedPriceInfoWithValidFromDateSameAsNewPriceInfo();
+		return Arrays.asList(priceInfo);
 	}
 
-
-	public static List<PriceInfo> getNewPriceInfoProductsWithPastCurrentAndFutureRecords() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(60, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().minus(30, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(amount));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-		final PriceInfo secondPriceInfo = new PriceInfo();
-		secondPriceInfo.setValidFrom(LocalDate.now().minus(29, ChronoUnit.DAYS));
-		secondPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		secondPriceInfo.setAmount(new BigDecimal(amount));
-		secondPriceInfo.setPriceTypeCondition(RETAIL);
-		secondPriceInfo.setCurrency(CURRENCY);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		priceInfos.add(secondPriceInfo);
-
-		return priceInfos;
+	private static PriceInfo buildExpectedPriceInfoWithValidFromDateSameAsNewPriceInfo() {
+		return new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_1)
+				.validTo(VALID_TO_DATE_1)
+				.amount(AMOUNT_13)
+				.build();
 	}
 
-	public static List<PriceInfo> getExpectedPriceInfoProductsWithPastCurrentAndFutureRecords() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().minus(29, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(LocalDate.now().plus(10, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(amount));
-		firstPriceInfo.setPriceTypeCondition(RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY);
-
-
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-
-		return priceInfos;
+	public static List<PriceInfo> buildActualPriceInfoWithValidFromDateSameAsNewPriceInfoList() {
+		final PriceInfo priceInfo = buildActualPriceInfoWithValidFromDateSameAsNewPriceInfo();
+		return Arrays.asList(priceInfo);
 	}
 
+	private static PriceInfo buildActualPriceInfoWithValidFromDateSameAsNewPriceInfo() {
+		return new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_1)
+				.validTo(VALID_TO_DATE_1)
+				.amount(AMOUNT_13)
+				.build();
+	}
+
+	public static List<PriceInfo> buildExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmountList() {
+		final PriceInfo priceInfo = buildExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmount();
+		return Arrays.asList(priceInfo);
+	}
+
+	private static PriceInfo buildExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmount() {
+		return new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_1)
+				.amount(AMOUNT_13)
+				.build();
+	}
+
+	public static List<PriceInfo> buildNewPriceInfoProductsWithPastCurrentAndFutureRecordsList() {
+		return Arrays.asList(
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(-60))
+					.validTo(getDateInDaysFromToday(-30))
+					.build(),
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(-29))
+					.validTo(getDateInDaysFromToday(10))
+					.build()
+		);
+	}
+
+	public static List<PriceInfo> buildExpectedPriceInfoProductsWithPastCurrentAndFutureRecordsList() {
+		return Arrays.asList(
+				new PriceInfoBuilder()
+					.validFrom(getDateInDaysFromToday(-29))
+					.validTo(getDateInDaysFromToday(10))
+					.build()
+		);
+	}
 
 }

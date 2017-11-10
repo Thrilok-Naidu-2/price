@@ -3,14 +3,12 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.utils.time.InstantUtils;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -191,78 +189,6 @@ public class PriceFactory {
 						)
 						.build()
 				).build();
-	}
-
-	public static List<PriceInfo> getExistingPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(VALID_FROM_DATE_1);
-		firstPriceInfo.setValidTo(VALID_TO_DATE_DEFAULT);
-		firstPriceInfo.setAmount(new BigDecimal(AMOUNT_13));
-		firstPriceInfo.setPriceTypeCondition(PRICE_TYPE_INDICATOR_RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY_DEFAULT);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
-	}
-
-	public static List<PriceInfo> getNewPriceInfo() {
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(LocalDate.now().plus(2, ChronoUnit.DAYS));
-		firstPriceInfo.setValidTo(VALID_TO_DATE_DEFAULT);
-		firstPriceInfo.setAmount(new BigDecimal(AMOUNT_13));
-		firstPriceInfo.setPriceTypeCondition(PRICE_TYPE_INDICATOR_RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY_DEFAULT);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		return priceInfos;
-	}
-
-	public static List<PriceInfo> getMergedPriceInfoDates() {
-
-		final PriceInfo firstPriceInfo = new PriceInfo();
-		firstPriceInfo.setValidFrom(VALID_FROM_DATE_1);
-		firstPriceInfo.setValidTo(LocalDate.now().plus(1, ChronoUnit.DAYS));
-		firstPriceInfo.setAmount(new BigDecimal(AMOUNT_13));
-		firstPriceInfo.setPriceTypeCondition(PRICE_TYPE_INDICATOR_RETAIL);
-		firstPriceInfo.setCurrency(CURRENCY_DEFAULT);
-
-		final PriceInfo secondPriceInfo = new PriceInfo();
-		secondPriceInfo.setValidFrom(LocalDate.now().plus(2, ChronoUnit.DAYS));
-		secondPriceInfo.setValidTo(VALID_TO_DATE_DEFAULT);
-		secondPriceInfo.setAmount(new BigDecimal(AMOUNT_13));
-		secondPriceInfo.setPriceTypeCondition(PRICE_TYPE_INDICATOR_RETAIL);
-		secondPriceInfo.setCurrency(CURRENCY_DEFAULT);
-
-		List<PriceInfo> priceInfos = new ArrayList<>();
-		priceInfos.add(firstPriceInfo);
-		priceInfos.add(secondPriceInfo);
-		return priceInfos;
-
-	}
-
-	public static List<PriceHierarchy> getFilteredPriceWithOutletSite() {
-		final PriceInfo newPriceInfo = new PriceInfo();
-		newPriceInfo.setValidFrom(VALID_FROM_DATE_DEFAULT);
-		newPriceInfo.setValidTo(VALID_TO_DATE_DEFAULT);
-		newPriceInfo.setAmount(new BigDecimal(AMOUNT_DEFAULT));
-		newPriceInfo.setPriceTypeCondition(PRICE_TYPE_INDICATOR_RETAIL);
-		newPriceInfo.setCurrency(CURRENCY_DEFAULT);
-
-		final List<PriceInfo> priceInfoList = new ArrayList<>();
-		priceInfoList.add(newPriceInfo);
-
-
-
-		final PriceHierarchy outletHierarchy = new PriceHierarchy();
-		outletHierarchy.setHierarchyType(Constant.OUTLET);
-		outletHierarchy.setPriceInfoList(priceInfoList);
-
-		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
-		priceHierarchyList.add(outletHierarchy);
-
-		return priceHierarchyList;
 	}
 
 	public static List<Price> getPriceList(final Price newPrice) {
