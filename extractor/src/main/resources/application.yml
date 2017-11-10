@@ -114,7 +114,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v2
+      collectionName: Price_v2_prod
 
 
 kafka:
