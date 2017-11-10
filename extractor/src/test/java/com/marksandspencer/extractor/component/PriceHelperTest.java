@@ -17,6 +17,7 @@ import org.mockito.InjectMocks;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import java.time.Instant;
+import java.util.Arrays;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,11 +28,6 @@ public class PriceHelperTest {
 	@InjectMocks
 	private PriceHelper priceHelper;
 
-	public void assertEquals(final Object obj1, final Object obj2) {
-		final Diff diff = ObjectUtils.getDiffOfObjects(obj1, obj2);
-		assertThat(diff.getChanges()).hasSize(0);
-	}
-
 	@Before
 	public void setup() {
 		priceHelper.setCreatedTimestamp(Instant.now());
@@ -39,8 +35,8 @@ public class PriceHelperTest {
 
 	@Test
 	public void shouldReturnPriceInfoWithSplitandMergedDates() {
-		List<PriceInfo> priceInfoList = PriceInfoFactory.buildPriceInfoList();
-		List<PriceInfo> updatedPriceInfoList = PriceInfoFactory.buildUpdatedPriceInfoList();
+		List<PriceInfo> priceInfoList = Arrays.asList(PriceInfoFactory.buildPriceInfo());
+		List<PriceInfo> updatedPriceInfoList = Arrays.asList(PriceInfoFactory.buildUpdatedPriceInfo());
 		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.buildMergedPriceInfoList();
 		List<PriceInfo> mergedPriceInfoDates = priceHelper.splitAndMergeDates(priceInfoList, updatedPriceInfoList);
 
@@ -49,7 +45,7 @@ public class PriceHelperTest {
 
 	@Test
 	public void shouldReturnPriceInfoExistingPriceAndNewPriceHavingSameDates() {
-		List<PriceInfo> priceInfoList = PriceInfoFactory.buildPriceInfoList();
+		List<PriceInfo> priceInfoList = Arrays.asList(PriceInfoFactory.buildPriceInfo());
 		List<PriceInfo> mergedPriceInfoList = priceHelper.splitAndMergeDates(priceInfoList, priceInfoList);
 
 		assertEquals(priceInfoList, mergedPriceInfoList);
@@ -57,9 +53,9 @@ public class PriceHelperTest {
 
 	@Test
 	public void shouldReturnPriceInfoExistingPriceAndNewPriceHavingSameValidFromDates() {
-		List<PriceInfo> existingPriceInfo = PriceInfoFactory.buildPriceInfoList();
-		List<PriceInfo> newPriceInfo = PriceInfoFactory.buildExpectedPriceInfoWithValidFromDateSameAsNewPriceInfoList();
-		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.buildActualPriceInfoWithValidFromDateSameAsNewPriceInfoList();
+		List<PriceInfo> existingPriceInfo = Arrays.asList(PriceInfoFactory.buildPriceInfo());
+		List<PriceInfo> newPriceInfo = Arrays.asList(PriceInfoFactory.buildExpectedPriceInfoWithValidFromDateSameAsNewPriceInfo());
+		List<PriceInfo> expectedPriceInfo = Arrays.asList(PriceInfoFactory.buildActualPriceInfoWithValidFromDateSameAsNewPriceInfo());
 
 		List<PriceInfo> mergedPriceInfoDates = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
 
@@ -68,8 +64,8 @@ public class PriceHelperTest {
 
 	@Test
 	public void shouldReturnPriceInfoExistingPriceAndNewPriceHavingSameDatesAndDifferentAmount() {
-		List<PriceInfo> existingPriceInfo = PriceInfoFactory.buildPriceInfoList();
-		List<PriceInfo> newPriceInfo = PriceInfoFactory.buildExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmountList();
+		List<PriceInfo> existingPriceInfo = Arrays.asList(PriceInfoFactory.buildPriceInfo());
+		List<PriceInfo> newPriceInfo = Arrays.asList(PriceInfoFactory.buildExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmount());
 
 		List<PriceInfo> mergedPriceInfoDates = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
 
@@ -80,12 +76,11 @@ public class PriceHelperTest {
 	@Test
 	public void shouldReturnPriceFilteredAsPerHierarchy() {
 		final Price price = PriceFactory.getPriceWithMainChainAndOutletSite();
-		final List<PriceHierarchy> filteredPriceHierarchy = PriceHierarchyFactory.buildFilteredPriceWithOutletSiteList();
+		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildFilteredPriceWithOutletSite());
 		List<PriceHierarchy> priceHierarchies = priceHelper.filterByHierarchyType(price, Constant.OUTLET);
 
 		assertEquals(filteredPriceHierarchy, priceHierarchies);
 	}
-
 
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsHavingTwoRetailPriceAndOneTemporaryPriceReduction() {
@@ -121,5 +116,10 @@ public class PriceHelperTest {
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.buildExpectedPriceInfoProductsWithPastCurrentAndFutureRecordsList();
 
 		assertEquals(expectedDatesinSequence, actualDatesInSequence);
+	}
+
+	private void assertEquals(final Object obj1, final Object obj2) {
+		final Diff diff = ObjectUtils.getDiffOfObjects(obj1, obj2);
+		assertThat(diff.getChanges()).hasSize(0);
 	}
 }

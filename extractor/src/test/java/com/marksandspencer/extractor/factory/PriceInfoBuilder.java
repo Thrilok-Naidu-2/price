@@ -6,9 +6,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class PriceInfoBuilder {
-    private static String YEAR_START = "%s-01-01";
-
-    private static String YEAR_END = "%s-12-31";
 
     private LocalDate validFrom;
 
@@ -25,12 +22,6 @@ public class PriceInfoBuilder {
     private String unitOfPrice = "EA";
 
     private boolean markdownIndicator;
-
-    public PriceInfoBuilder validIn(final int year) {
-        this.validFrom = LocalDate.parse(String.format(YEAR_START, year));
-        this.validTo = LocalDate.parse(String.format(YEAR_END, year));
-        return this;
-    }
 
     public PriceInfoBuilder validFrom(final LocalDate date) {
         this.validFrom = date;

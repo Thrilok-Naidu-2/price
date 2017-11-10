@@ -17,23 +17,13 @@ public class PriceInfoFactory {
 
 	private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
-	public static List<PriceInfo> buildPriceInfoList() {
-		final PriceInfo priceInfo = buildPriceInfo();
-		return Arrays.asList(priceInfo);
-	}
-
 	public static PriceInfo buildPriceInfo() {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.build();
 	}
 
-	public static List<PriceInfo> buildUpdatedPriceInfoList() {
-		final PriceInfo priceInfo = buildUpdatedPriceInfo();
-		return Arrays.asList(priceInfo);
-	}
-
-	private static PriceInfo buildUpdatedPriceInfo() {
+	public static PriceInfo buildUpdatedPriceInfo() {
 		return new PriceInfoBuilder()
 				.validFrom(LocalDate.now().plusDays(2))
 				.amount(AMOUNT_13)
@@ -63,10 +53,7 @@ public class PriceInfoFactory {
 
 	public static List<PriceInfo> buildNewPriceInfoList() {
 		return Arrays.asList(
-				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(-2))
-					.validTo(getDateInDaysFromToday(10))
-					.build(),
+				buildPriceInfoValidRelativeToToday(-2, 10),
 				new PriceInfoBuilder()
 					.validFrom(getDateInDaysFromToday(11))
 					.validTo(getDateInDaysFromToday(20))
@@ -80,10 +67,7 @@ public class PriceInfoFactory {
 
 	public static List<PriceInfo> buildExpectedArrangedPriceInfoList() {
 		return Arrays.asList(
-				new PriceInfoBuilder()
-						.validFrom(getDateInDaysFromToday(-2))
-						.validTo(getDateInDaysFromToday(10))
-						.build(),
+				buildPriceInfoValidRelativeToToday(-2, 10),
 				new PriceInfoBuilder()
 						.validFrom(getDateInDaysFromToday(11))
 						.validTo(getDateInDaysFromToday(20))
@@ -132,10 +116,7 @@ public class PriceInfoFactory {
 					.validTo(getDateInDaysFromToday(20))
 					.priceTypeCondition(TEMP_PRICE_REDUCTION)
 					.build(),
-				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(-11))
-					.validTo(getDateInDaysFromToday(30))
-					.build(),
+				buildPriceInfoValidRelativeToToday(-11, 30),
 				new PriceInfoBuilder()
 					.validFrom(getDateInDaysFromToday(31))
 					.build()
@@ -149,22 +130,14 @@ public class PriceInfoFactory {
 						.validTo(getDateInDaysFromToday(20))
 						.priceTypeCondition(TEMP_PRICE_REDUCTION)
 						.build(),
-				new PriceInfoBuilder()
-						.validFrom(getDateInDaysFromToday(21))
-						.validTo(getDateInDaysFromToday(30))
-						.build(),
+				buildPriceInfoValidRelativeToToday(21, 30),
 				new PriceInfoBuilder()
 						.validFrom(getDateInDaysFromToday(31))
 						.build()
 		);
 	}
 
-	public static List<PriceInfo> buildExpectedPriceInfoWithValidFromDateSameAsNewPriceInfoList() {
-		final PriceInfo priceInfo = buildExpectedPriceInfoWithValidFromDateSameAsNewPriceInfo();
-		return Arrays.asList(priceInfo);
-	}
-
-	private static PriceInfo buildExpectedPriceInfoWithValidFromDateSameAsNewPriceInfo() {
+	public static PriceInfo buildExpectedPriceInfoWithValidFromDateSameAsNewPriceInfo() {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.validTo(VALID_TO_DATE_1)
@@ -172,12 +145,7 @@ public class PriceInfoFactory {
 				.build();
 	}
 
-	public static List<PriceInfo> buildActualPriceInfoWithValidFromDateSameAsNewPriceInfoList() {
-		final PriceInfo priceInfo = buildActualPriceInfoWithValidFromDateSameAsNewPriceInfo();
-		return Arrays.asList(priceInfo);
-	}
-
-	private static PriceInfo buildActualPriceInfoWithValidFromDateSameAsNewPriceInfo() {
+	public static PriceInfo buildActualPriceInfoWithValidFromDateSameAsNewPriceInfo() {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.validTo(VALID_TO_DATE_1)
@@ -185,12 +153,7 @@ public class PriceInfoFactory {
 				.build();
 	}
 
-	public static List<PriceInfo> buildExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmountList() {
-		final PriceInfo priceInfo = buildExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmount();
-		return Arrays.asList(priceInfo);
-	}
-
-	private static PriceInfo buildExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmount() {
+	public static PriceInfo buildExpectedPriceInfoWithDatesSameAsNewPriceInfoAndDifferentAmount() {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.amount(AMOUNT_13)
@@ -198,25 +161,18 @@ public class PriceInfoFactory {
 	}
 
 	public static List<PriceInfo> buildNewPriceInfoProductsWithPastCurrentAndFutureRecordsList() {
-		return Arrays.asList(
-				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(-60))
-					.validTo(getDateInDaysFromToday(-30))
-					.build(),
-				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(-29))
-					.validTo(getDateInDaysFromToday(10))
-					.build()
-		);
+		return Arrays.asList(buildPriceInfoValidRelativeToToday(-60, -30), buildPriceInfoValidRelativeToToday(-29, 10));
 	}
 
 	public static List<PriceInfo> buildExpectedPriceInfoProductsWithPastCurrentAndFutureRecordsList() {
-		return Arrays.asList(
-				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(-29))
-					.validTo(getDateInDaysFromToday(10))
-					.build()
-		);
+		return Arrays.asList(buildPriceInfoValidRelativeToToday(-29, 10));
+	}
+
+	public static PriceInfo buildPriceInfoValidRelativeToToday(final int validFromDay, final int validToDay) {
+		return new PriceInfoBuilder()
+				.validFrom(getDateInDaysFromToday(validFromDay))
+				.validTo(getDateInDaysFromToday(validToDay))
+				.build();
 	}
 
 }

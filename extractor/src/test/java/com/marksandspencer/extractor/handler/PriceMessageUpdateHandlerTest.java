@@ -12,8 +12,9 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
-import java.util.List;
 
+import java.util.Arrays;
+import java.util.List;
 
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
@@ -39,10 +40,11 @@ public class PriceMessageUpdateHandlerTest {
 	@InjectMocks
 	private PriceMessageUpdateHandler priceMessageUpdateHandler;
 
+	private List<Price> priceList = Arrays.asList(PriceFactory.getPriceWithMainChainSite());
+
 	@Test
 	public void shouldSaveNewPrice() {
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
-		List<Price> priceList = getPrice();
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence()).thenReturn(newPrice);
@@ -53,7 +55,6 @@ public class PriceMessageUpdateHandlerTest {
 	@Test
 	public void shouldUpdateExistingPriceForNewHierarchyType() {
 		final Price existingPrice = PriceFactory.getExistingPrice();
-		List<Price> priceList = getPrice();
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
@@ -70,7 +71,6 @@ public class PriceMessageUpdateHandlerTest {
 	@Test
 	public void shouldUpdateExistingPriceForExistingHierarchyType() {
 		final Price existingPrice = PriceFactory.getExistingPrice();
-		List<Price> priceList = getPrice();
 		List<PriceHierarchy> priceHierarchies = priceList.get(0).getPriceHierarchies();
 		String hierarchyType = priceHierarchies.get(0).getHierarchyType();
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
@@ -87,11 +87,5 @@ public class PriceMessageUpdateHandlerTest {
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(anyString(), anyString());
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(newPrice);
-	}
-
-	private List<Price> getPrice() {
-		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
-		final List<Price> priceList = PriceFactory.getPriceList(newPrice);
-		return priceList;
 	}
 }

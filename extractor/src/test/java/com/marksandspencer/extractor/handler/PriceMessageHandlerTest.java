@@ -1,14 +1,10 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.parser.I0020Parser;
 import com.marksandspencer.extractor.parser.PriceExtractor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.Test;
 import org.mockito.Mock;
-
-import java.util.List;
 
 import static org.mockito.Mockito.mock;
 
@@ -47,9 +43,4 @@ public class PriceMessageHandlerTest {
 		verify(priceMessageUpdateHandler, times(0)).processPrice(any());*/
 	}
 
-	private List<Price> getPrice() {
-		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
-		final List<Price> priceList = PriceFactory.getPriceList(newPrice);
-		return priceList;
-	}
 }
