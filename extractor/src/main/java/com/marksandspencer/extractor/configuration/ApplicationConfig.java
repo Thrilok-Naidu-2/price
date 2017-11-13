@@ -48,7 +48,7 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
 
     @Bean
     public DBCollection getCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
-        if (dbConfig.isNativeMongo()) {
+        if (dbConfig.getNativeMongo()) {
             return getMongoCollection(securityConfig, dbConfig);
         } else {
             return getDocumentDbCollection(securityConfig, dbConfig);
