@@ -16,16 +16,17 @@ public class I0020MessageCreation {
 			condition.setConditionType(values.get("conditionType"));
 			condition.setValidFromDate(values.get("fromDate"));
 			condition.setValidToDate(values.get("toDate"));
-			condition.setConditionValue(createConditionValue(values.get("amount"), values.get("currencyKey")));
+			condition.setConditionValue(createConditionValue(values.get("amount"), values.get("currencyKey"), values.get("quantity")));
 			conditionList.add(condition);
 		}
 		return conditionList;
 	}
 
-	private I0020Message.ConditionValue createConditionValue(final String amount, final String currency) {
+	private I0020Message.ConditionValue createConditionValue(final String amount, final String currency, final String quantity) {
 		final I0020Message.ConditionValue conditionValue = new I0020Message.ConditionValue();
 		conditionValue.setAmount(amount);
 		conditionValue.setCurrencyKey(currency);
+		conditionValue.setQuantity(quantity);
 		return conditionValue;
 	}
 

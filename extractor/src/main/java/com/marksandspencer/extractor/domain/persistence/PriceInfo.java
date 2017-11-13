@@ -26,6 +26,12 @@ public class PriceInfo {
 	private String currency;
 
 	@JsonProperty
+	private int unitQty;
+
+	@JsonProperty
+	private String unitOfPrice;
+
+	@JsonProperty
 	private boolean markdownIndicator;
 
 	public LocalDate getValidFrom() {
@@ -60,6 +66,22 @@ public class PriceInfo {
 		this.currency = currency;
 	}
 
+	public int getUnitQty() {
+		return unitQty;
+	}
+
+	public void setUnitQty(int unitQty) {
+		this.unitQty = unitQty;
+	}
+
+	public String getUnitOfPrice() {
+		return unitOfPrice;
+	}
+
+	public void setUnitOfPrice(String unitOfPrice) {
+		this.unitOfPrice = unitOfPrice;
+	}
+
 	public String getPriceTypeCondition() {
 		return priceTypeCondition;
 	}
@@ -85,6 +107,8 @@ public class PriceInfo {
 				+ ", amount='" + amount.toString() + '\''
 				+ ", priceTypeCondition='" + priceTypeCondition + '\''
 				+ ", currency='" + currency + '\''
+				+ ", unitQty='" + unitQty + '\''
+				+ ", unitOfPrice='" + unitOfPrice + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
 				+ '}';
 	}
@@ -103,6 +127,8 @@ public class PriceInfo {
 				.append(amount, priceInfo.amount)
 				.append(priceTypeCondition, priceInfo.priceTypeCondition)
 				.append(currency, priceInfo.currency)
+				.append(unitQty, priceInfo.unitQty)
+				.append(unitOfPrice, priceInfo.unitOfPrice)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
 				.isEquals();
 	}
@@ -115,6 +141,8 @@ public class PriceInfo {
 				.append(amount)
 				.append(priceTypeCondition)
 				.append(currency)
+				.append(unitQty)
+				.append(unitOfPrice)
 				.append(markdownIndicator)
 				.toHashCode();
 	}
