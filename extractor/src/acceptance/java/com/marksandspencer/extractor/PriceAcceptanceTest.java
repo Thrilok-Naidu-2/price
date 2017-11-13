@@ -60,8 +60,6 @@ public class PriceAcceptanceTest {
 
 	private final String priceFileWithMainChainSiteTypeTypeAndMultiplePrices = "sample-price-with-mainchain-site-future-records.xml";
 
-	private final String duplicatePriceFileWithMainChainSiteType = "sample-price.xml";
-
 	private final String priceFileWithMainChainSiteTypeAndTPR = "sample-price-mainchain-TPR.xml";
 
 	private final String outofSequencePriceFileWithDifferentSiteType = "out-of-sequence-sample-price-with-outlet-sitetype.xml";
@@ -135,7 +133,7 @@ public class PriceAcceptanceTest {
 	@Test
 	public void shouldNotSaveDuplicatePriceMessage() throws Exception {
 		addMessageFromFile(priceFileWithMainChainSiteType);
-		addMessageFromFile(duplicatePriceFileWithMainChainSiteType);
+		addMessageFromFile(priceFileWithMainChainSiteType);
 		processMessage();
 		assertResponseForDuplicateMessage();
 	}
@@ -212,8 +210,6 @@ public class PriceAcceptanceTest {
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
-
-
 
 	private void assertResponseForOutofSequenceMessage() {
 		assertResponseForFullPriceWithMainChainSite();

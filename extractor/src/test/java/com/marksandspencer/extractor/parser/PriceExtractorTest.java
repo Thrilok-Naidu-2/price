@@ -14,6 +14,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
 
@@ -43,6 +44,8 @@ public class PriceExtractorTest {
 	private static final String markdownAmount = "13.00";
 
 	private static final String currencyKey = "GBP";
+
+	private static final int UNIT_QUANTITY = 1;
 
 	@InjectMocks
 	private PriceExtractor priceExtractor;
@@ -90,7 +93,7 @@ public class PriceExtractorTest {
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
 			assertThat(priceHierarchies.get(0).getHierarchyType(), is(mainchain));
 			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			assertPriceInfoResponse(priceInfos.get(0), fullPriceInfo);
+			assertEquals(priceInfos.get(0), fullPriceInfo);
 		}
 	}
 
@@ -102,9 +105,9 @@ public class PriceExtractorTest {
 			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
 			for (PriceInfo priceInfo: priceInfos) {
 				if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
-					assertPriceInfoResponse(priceInfo, fullPriceInfo);
+					assertEquals(priceInfo, fullPriceInfo);
 				} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
-					assertPriceInfoResponse(priceInfo, markdownPriceInfo);
+					assertEquals(priceInfo, markdownPriceInfo);
 				}
 			}
 		}
@@ -116,16 +119,8 @@ public class PriceExtractorTest {
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
 			assertThat(priceHierarchies.get(0).getHierarchyType(), is(outlet));
 			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			assertPriceInfoResponse(priceInfos.get(0), fullPriceInfo);
+			assertEquals(priceInfos.get(0), fullPriceInfo);
 		}
-	}
-
-	private void assertPriceInfoResponse(final PriceInfo actualPriceInfo, final PriceInfo expectedPriceInfo) {
-		assertThat(actualPriceInfo.getPriceTypeCondition(), is(expectedPriceInfo.getPriceTypeCondition()));
-		assertThat(actualPriceInfo.getAmount(), is(expectedPriceInfo.getAmount()));
-		assertThat(actualPriceInfo.getValidFrom(), is(expectedPriceInfo.getValidFrom()));
-		assertThat(actualPriceInfo.getValidTo(), is(expectedPriceInfo.getValidTo()));
-		assertThat(actualPriceInfo.getCurrency(), is(expectedPriceInfo.getCurrency()));
 	}
 
 	private PriceInfo createFullPriceInfoForAssertion() {
@@ -135,6 +130,8 @@ public class PriceExtractorTest {
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
 		priceInfo.setCurrency(currencyKey);
+		priceInfo.setUnitOfPrice(baseUom);
+		priceInfo.setUnitQty(UNIT_QUANTITY);
 		return priceInfo;
 	}
 
@@ -145,6 +142,8 @@ public class PriceExtractorTest {
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
 		priceInfo.setCurrency(currencyKey);
+		priceInfo.setUnitOfPrice(baseUom);
+		priceInfo.setUnitQty(UNIT_QUANTITY);
 		return priceInfo;
 	}
 }
