@@ -1,5 +1,5 @@
 - File to facilitate manual trigger of jmsbridge deployment
-- new dev cluster
+- new dev cluster 
 - triggering a new build 
 - triggering a new build to check the price jmsbridge concourse pipeline
 - triggering a new build to check the cluster resource values
