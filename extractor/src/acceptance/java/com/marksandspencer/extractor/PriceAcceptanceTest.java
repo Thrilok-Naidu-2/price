@@ -213,8 +213,6 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-
-
 	private void assertResponseForOutofSequenceMessage() {
 		assertResponseForFullPriceWithMainChainSite();
 	}

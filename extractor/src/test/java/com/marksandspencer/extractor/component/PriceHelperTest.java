@@ -83,7 +83,7 @@ public class PriceHelperTest {
 	public void shouldReturnPriceFilteredAsPerHierarchy() {
 		final Price price = PriceFactory.getPriceWithMainChainAndOutletSite();
 		final List<PriceHierarchy> filteredPriceHierarchy  = PriceFactory.getFilteredPriceWithOutletSite();
-		List<PriceHierarchy> priceHierarchies = priceHelper.filterByHierarchyType(price, "OUTLET");
+		List<PriceHierarchy> priceHierarchies = priceHelper.filterByNodeId(price, "05");
 
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(filteredPriceHierarchy, priceHierarchies);

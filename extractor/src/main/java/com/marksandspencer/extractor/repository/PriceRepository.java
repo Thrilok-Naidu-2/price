@@ -10,6 +10,6 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 
 	Price findByProductId(final String productId);
 
-	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
+	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
 	Price findByProductIdAndHierarchyType(String productId, String priceHierarchy);
 }

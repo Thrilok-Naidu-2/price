@@ -50,6 +50,10 @@ public class PriceFactory {
 
 	private static final Instant createdTimestamp = InstantUtils.fromIsoDateTime("2017-05-12T08:40:13");
 
+	private static final String priceList_Z200 = "1000";
+
+	private static final String priceList_Z205 = "05";
+
 	public static Price getPriceWithMainChainSite() {
 		final PriceInfo newPriceInfo = new PriceInfo();
 		newPriceInfo.setValidFrom(validFrom);
@@ -62,7 +66,7 @@ public class PriceFactory {
 		priceInfoList.add(newPriceInfo);
 
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		priceHierarchy.setNodeId(priceList_Z200);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
@@ -96,7 +100,7 @@ public class PriceFactory {
 		priceInfoList.add(secondPriceInfo);
 
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		priceHierarchy.setNodeId(priceList_Z200);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
@@ -130,7 +134,7 @@ public class PriceFactory {
 		priceInfoList.add(secondPriceInfo);
 
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		priceHierarchy.setNodeId(priceList_Z200);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
@@ -156,11 +160,11 @@ public class PriceFactory {
 		priceInfoList.add(newPriceInfo);
 
 		final PriceHierarchy mainchainHierarchy = new PriceHierarchy();
-		mainchainHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		mainchainHierarchy.setNodeId(priceList_Z200);
 		mainchainHierarchy.setPriceInfoList(priceInfoList);
 
 		final PriceHierarchy outletHierarchy = new PriceHierarchy();
-		outletHierarchy.setHierarchyType(Constant.OUTLET);
+		outletHierarchy.setNodeId(priceList_Z205);
 		outletHierarchy.setPriceInfoList(priceInfoList);
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
@@ -188,11 +192,11 @@ public class PriceFactory {
 		priceInfoList.add(newPriceInfo);
 
 		final PriceHierarchy mainchainHierarchy = new PriceHierarchy();
-		mainchainHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		mainchainHierarchy.setNodeId(priceList_Z200);
 		mainchainHierarchy.setPriceInfoList(priceInfoList);
 
 		final PriceHierarchy outletHierarchy = new PriceHierarchy();
-		outletHierarchy.setHierarchyType(Constant.OUTLET);
+		outletHierarchy.setNodeId(priceList_Z205);
 		outletHierarchy.setPriceInfoList(priceInfoList);
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
@@ -220,7 +224,7 @@ public class PriceFactory {
 		priceInfoList.add(newPriceInfo);
 
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(Constant.OUTLET);
+		priceHierarchy.setNodeId(priceList_Z205);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
@@ -245,7 +249,7 @@ public class PriceFactory {
 		priceInfoList.add(newPriceInfo);
 
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		priceHierarchy.setNodeId(priceList_Z200);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
@@ -296,7 +300,7 @@ public class PriceFactory {
 
 
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		priceHierarchy.setNodeId(priceList_Z200);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
@@ -372,7 +376,7 @@ public class PriceFactory {
 
 
 		final PriceHierarchy outletHierarchy = new PriceHierarchy();
-		outletHierarchy.setHierarchyType(Constant.OUTLET);
+		outletHierarchy.setNodeId(priceList_Z205);
 		outletHierarchy.setPriceInfoList(priceInfoList);
 
 		final List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
