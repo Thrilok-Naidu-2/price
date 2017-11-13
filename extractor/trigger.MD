@@ -7,6 +7,6 @@
  * mem/cpu values
  * triggering redpeloyment for new cluster 
  * redeployment to dev cluster
- * upgraded cpu
+ * upgraded cpu 
  * testing upgraded cpu again   
 
