@@ -19,6 +19,8 @@ public class DatabaseConfig {
 
 	private String collectionName;
 
+	private boolean nativeMongo;
+
 	public  String getDatabase() {
 		return database;
 	}
@@ -66,5 +68,10 @@ public class DatabaseConfig {
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
 	}
+
+	public boolean isNativeMongo() {
+		return nativeMongo;
+	}
+
 
 }

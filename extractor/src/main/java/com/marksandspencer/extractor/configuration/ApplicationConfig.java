@@ -48,10 +48,10 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
 
     @Bean
     public DBCollection getCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
-        if (securityConfig.getAzureConn()) {
-            return getDocumentDbCollection(securityConfig, dbConfig);
-        } else {
+        if (dbConfig.isNativeMongo()) {
             return getMongoCollection(securityConfig, dbConfig);
+        } else {
+            return getDocumentDbCollection(securityConfig, dbConfig);
         }
     }
 
