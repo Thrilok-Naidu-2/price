@@ -50,7 +50,6 @@ public class Price {
         this.priceHierarchies = priceHierarchies;
     }
 
-
     public AdminPrice getAdminPrice() {
         return adminPrice;
     }
