@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.component;
 
 
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
