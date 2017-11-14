@@ -26,7 +26,7 @@ kafkaBootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:909
 kafkaTimeout: 10000
 kafkaAcks: all
 kafkaMaxrequest-size: "25000000"
-mqHost: 10.105.132.15
+mqHost: 10.105.132.25
 mqPort: 9414
 mqQueue-manager: AZMQES01
 mqChannel: CONNECT.SVRCONN
