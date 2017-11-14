@@ -72,14 +72,14 @@ public class PriceMessageUpdateHandlerTest {
 	public void shouldUpdateExistingPriceForExistingHierarchyType() {
 		final Price existingPrice = PriceFactory.getExistingPrice();
 		List<PriceHierarchy> priceHierarchies = priceList.get(0).getPriceHierarchies();
-		String hierarchyType = priceHierarchies.get(0).getHierarchyType();
+		String nodeId = priceHierarchies.get(0).getNodeId();
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
 
-		when(priceAssembler.getNewPriceHierarchyType()).thenReturn(hierarchyType);
+		when(priceAssembler.getNewNodeId()).thenReturn(nodeId);
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 
-		when(priceHelper.filterByHierarchyType(existingPrice, hierarchyType)).thenReturn(priceHierarchies);
+		when(priceHelper.filterByNodeId(existingPrice, nodeId)).thenReturn(priceHierarchies);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence()).thenReturn(newPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged()).thenReturn(newPrice);
 

@@ -38,7 +38,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
 
-		hierarchyDbo.put("hierarchyType", priceHierarchyList.get(0).getHierarchyType());
+		hierarchyDbo.put("nodeId", priceHierarchyList.get(0).getNodeId());
+		hierarchyDbo.put("level", priceHierarchyList.get(0).getLevel());
 		final List<PriceInfo> priceInfoList = priceHierarchyList.get(0).getPriceInfoList();
 
 		for (int j = 0; j < priceInfoList.size(); j++) {
@@ -69,12 +70,12 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	}
 
 
-	public void removePriceHierarchy(final String productId, final String hierarchyType) {
+	public void removePriceHierarchy(final String productId, final String nodeId) {
 		final BasicDBObject queryDbo = new BasicDBObject();
 		queryDbo.put("_id", productId);
 
 		final BasicDBObject hierarchyDbo = new BasicDBObject();
-		hierarchyDbo.put("hierarchyType", hierarchyType);
+		hierarchyDbo.put("nodeId", nodeId);
 
 		final BasicDBObject removeDbo = new BasicDBObject();
 		removeDbo.put("$pull", new BasicDBObject("priceHierarchies", hierarchyDbo));

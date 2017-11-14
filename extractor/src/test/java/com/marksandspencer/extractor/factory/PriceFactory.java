@@ -48,6 +48,11 @@ public class PriceFactory {
 
 	private static final String PRICE_TYPE_INDICATOR_PROMOTIONAL = "TPR";
 
+	private static final String NODE_ID_Z200 = "1000";
+
+	private static final String NODE_ID_Z205 = "05";
+
+
 	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
 	private static Price buildPrice(final PriceHierarchy... priceHierarchies) {
@@ -105,7 +110,7 @@ public class PriceFactory {
 
 	public static Price getPriceWithMainChainAndOutletSite() {
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
-		final PriceHierarchy outletPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(Constant.OUTLET, PRICE_INFO_FULL_PRICE);
+		final PriceHierarchy outletPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205, PRICE_INFO_FULL_PRICE);
 
 		return PriceFactory.buildPrice(mainchainPriceHierarchy, outletPriceHierarchy);
 	}
@@ -117,7 +122,7 @@ public class PriceFactory {
 				.build();
 
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(priceInfo);
-		final PriceHierarchy outletPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(Constant.OUTLET, priceInfo);
+		final PriceHierarchy outletPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205, priceInfo);
 
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_PAST, mainchainPriceHierarchy, outletPriceHierarchy);
 	}

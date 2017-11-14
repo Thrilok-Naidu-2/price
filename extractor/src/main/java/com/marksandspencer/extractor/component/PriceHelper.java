@@ -73,12 +73,14 @@ public class PriceHelper {
 		return updatedPriceInfo;
 	}
 
-	public List<PriceHierarchy> filterByHierarchyType(final Price price, final String hierarchyType) {
-		return price.getPriceHierarchies().stream().filter(t -> t.getHierarchyType().equalsIgnoreCase(hierarchyType)).collect(Collectors.toList());
+
+	public List<PriceHierarchy> filterByNodeId(final Price price, final String nodeId) {
+		return price.getPriceHierarchies().stream().filter(t -> t.getNodeId().equalsIgnoreCase(nodeId)).collect(Collectors.toList());
 	}
 
+
 	public boolean checkPriceIsLatest(final Price newPrice) {
-		final Price existingPrice = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getHierarchyType());
+		final Price existingPrice = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getNodeId());
 		if (existingPrice == null) {
 			return true;
 		}

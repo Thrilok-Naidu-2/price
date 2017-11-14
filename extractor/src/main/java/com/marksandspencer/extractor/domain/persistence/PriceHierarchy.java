@@ -12,17 +12,28 @@ import static java.util.Arrays.stream;
 public class PriceHierarchy {
 
 	@JsonProperty
-	private String hierarchyType;
+	private String level;
+
+	@JsonProperty
+	private String nodeId;
 
 	@JsonProperty
 	private List<PriceInfo> priceInfoList;
 
-	public String getHierarchyType() {
-		return hierarchyType;
+	public String getLevel() {
+		return level;
 	}
 
-	public void setHierarchyType(final String hierarchyType) {
-		this.hierarchyType = hierarchyType;
+	public void setLevel(final String level) {
+		this.level = level;
+	}
+
+	public String getNodeId() {
+		return nodeId;
+	}
+
+	public void setNodeId(final String nodeId) {
+		this.nodeId = nodeId;
 	}
 
 	public List<PriceInfo> getPriceInfoList() {
@@ -36,7 +47,8 @@ public class PriceHierarchy {
 	@Override
 	public String toString() {
 		return "Price{"
-				+ "hierarchyType='" + hierarchyType + '\''
+				+ "level='" + level + '\''
+				+ "nodeId='" + nodeId + '\''
 				+ ", priceInfo='" + priceInfoList.toString() + '\''
 				+ '}';
 	}
@@ -50,7 +62,8 @@ public class PriceHierarchy {
 		final PriceHierarchy price = (PriceHierarchy) o;
 
 		return new EqualsBuilder()
-				.append(hierarchyType, price.hierarchyType)
+				.append(level, price.level)
+				.append(nodeId, price.nodeId)
 				.append(priceInfoList, price.priceInfoList)
 				.isEquals();
 	}
@@ -58,7 +71,8 @@ public class PriceHierarchy {
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
-				.append(hierarchyType)
+				.append(level)
+				.append(nodeId)
 				.append(priceInfoList)
 				.toHashCode();
 	}

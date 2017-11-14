@@ -22,4 +22,6 @@ public class Constant {
 
 	public static final String EA = "EA";
 
+	public static final String LEVEL = "PriceList";
+
 }

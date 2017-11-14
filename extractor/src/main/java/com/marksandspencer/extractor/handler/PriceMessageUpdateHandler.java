@@ -72,10 +72,10 @@ public class PriceMessageUpdateHandler {
 
 	private void updateExistingPrice(final Price updatedPrice, final Price existingPrice) {
 		this.priceAssembler.setNewAndExistingPrice(updatedPrice, existingPrice);
-		List<PriceHierarchy> priceHierarchies =  priceHelper.filterByHierarchyType(existingPrice, this.priceAssembler.getNewPriceHierarchyType());
+		List<PriceHierarchy> priceHierarchies =  priceHelper.filterByNodeId(existingPrice, this.priceAssembler.getNewNodeId());
 		if (priceHierarchies.size() > 0) {
 			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged();
-			priceRepositoryImpl.removePriceHierarchy(existingPrice.getProductId(), priceAssembler.getExistingPriceHierarchyType());
+			priceRepositoryImpl.removePriceHierarchy(existingPrice.getProductId(), priceAssembler.getExistingNodeId());
 			priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
 		} else {
 			priceRepositoryImpl.updateHierarchy(updatedPrice);

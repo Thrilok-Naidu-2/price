@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.component;
 
+import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
@@ -21,9 +22,9 @@ public class PriceAssembler {
 
 	private  List<PriceInfo> newPriceInfo;
 
-	private String newPriceHierarchyType;
+	private String newNodeId;
 
-	private String existingPriceHierarchyType;
+	private String existingNodeId;
 
 	private List<PriceHierarchy> existingPriceHierarchy;
 
@@ -44,7 +45,7 @@ public class PriceAssembler {
 	}
 
 	private void setNewPriceHierarchyAttributes(final PriceHierarchy newPriceHierarchy) {
-		this.newPriceHierarchyType = newPriceHierarchy.getHierarchyType();
+		this.newNodeId = newPriceHierarchy.getNodeId();
 		this.newPriceInfo =  Collections.unmodifiableList(newPriceHierarchy.getPriceInfoList());
 	}
 
@@ -57,21 +58,22 @@ public class PriceAssembler {
 
 	private void setExistingPriceAttributes(final List<PriceHierarchy> existingPriceHierarchy) {
 		this.existingPriceHierarchy = existingPriceHierarchy;
-		List<PriceHierarchy> filteredPriceHierarchy = priceHelper.filterByHierarchyType(existingPrice, newPriceHierarchyType);
+		List<PriceHierarchy> filteredPriceHierarchy = priceHelper.filterByNodeId(existingPrice, newNodeId);
 		if (filteredPriceHierarchy != null && filteredPriceHierarchy.size() > 0 ) {
 			this.setExistingPriceHierarchyAttributes(filteredPriceHierarchy.get(0));
 		}
 	}
 
 	private void setExistingPriceHierarchyAttributes(final PriceHierarchy existingPriceHierarchy) {
-		this.existingPriceHierarchyType = existingPriceHierarchy.getHierarchyType();
+		this.existingNodeId = existingPriceHierarchy.getNodeId();
 		this.existingPriceInfo = Collections.unmodifiableList(existingPriceHierarchy.getPriceInfoList());
 	}
 
 	private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo) {
 		List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(newPriceHierarchyType);
+		priceHierarchy.setNodeId(newNodeId);
+		priceHierarchy.setLevel(Constant.LEVEL);
 		priceHierarchy.setPriceInfoList(updatedPriceInfo);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
@@ -99,12 +101,12 @@ public class PriceAssembler {
 
 
 
-	public String getNewPriceHierarchyType() {
-		return newPriceHierarchyType;
+	public String getNewNodeId() {
+		return newNodeId;
 	}
 
-	public String getExistingPriceHierarchyType() {
-		return existingPriceHierarchyType;
+	public String getExistingNodeId() {
+		return existingNodeId;
 	}
 
 }

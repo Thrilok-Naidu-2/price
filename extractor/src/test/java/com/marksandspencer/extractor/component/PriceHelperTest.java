@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.component;
 
 
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
@@ -16,6 +15,8 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.runners.MockitoJUnitRunner;
 
+
+
 import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
@@ -24,6 +25,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @RunWith(MockitoJUnitRunner.class)
 public class PriceHelperTest {
+
+	private static final String NODE_ID_Z200 = "1000";
+
+	private static final String NODE_ID_Z205 = "05";
 
 	@InjectMocks
 	private PriceHelper priceHelper;
@@ -76,8 +81,9 @@ public class PriceHelperTest {
 	@Test
 	public void shouldReturnPriceFilteredAsPerHierarchy() {
 		final Price price = PriceFactory.getPriceWithMainChainAndOutletSite();
+
 		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildFilteredPriceWithOutletSite());
-		List<PriceHierarchy> priceHierarchies = priceHelper.filterByHierarchyType(price, Constant.OUTLET);
+		List<PriceHierarchy> priceHierarchies = priceHelper.filterByNodeId(price, NODE_ID_Z205);
 
 		assertEquals(filteredPriceHierarchy, priceHierarchies);
 	}
