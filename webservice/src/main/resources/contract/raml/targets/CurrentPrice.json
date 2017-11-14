@@ -42,7 +42,8 @@
 					"enum": [
 						"KGM",
 						"EA",
-						"UNKNOWN"
+						"UNKNOWN",
+				"NotDefined"
 					]
 				},
 				"markdownIndicator": {
