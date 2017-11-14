@@ -105,8 +105,8 @@ public class PriceExtractor {
 				priceInfo.setMarkdownIndicator(markdownIndicator);
 				priceInfoList.add(priceInfo);
 			}
-		} catch (Exception exception) {
-				throw new RuntimeException("Exception While creating price info from uomCondition", exception);
+		}	catch (Exception exception) {
+			throw new RuntimeException("Exception While creating price info from uomCondition", exception);
 		}
 
 		return priceInfoList;
