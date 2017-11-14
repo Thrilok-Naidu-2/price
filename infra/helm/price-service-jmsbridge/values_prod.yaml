@@ -17,7 +17,7 @@ profile: prod
 jvm: 900m
 queue:  MS_AZ.PRODPRC_CDF_I020.ERQ
 blobqueue:  MS_AZ.PRODPRC_CDF_I020.BLOB
-kafkatopic: I0020
+kafkatopic: I0020_V1
 containername: I0020
 defaultEndPointProtocol: https
 accountName: prodmqblobstore
