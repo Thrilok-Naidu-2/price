@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.I0020MessageAssembly;
 import com.marksandspencer.utils.middleware.service.M031Service;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.InjectMocks;
@@ -17,7 +16,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertTrue;
@@ -53,6 +51,8 @@ public class PriceExtractorTest {
 
 	private static final String currencyKey = "GBP";
 
+	private static final int UNIT_QUANTITY = 1;
+
 	@Mock
 	private M031Service m031Service;
 
@@ -64,7 +64,6 @@ public class PriceExtractorTest {
 	private PriceInfo fullPriceInfo;
 
 	private PriceInfo markdownPriceInfo;
-
 
 	@Before
 	public void setup() {
@@ -100,18 +99,18 @@ public class PriceExtractorTest {
 	}
 
 	private void assertResponseForMainChainSite(final List<Price> priceList) {
-		assertTrue(priceList.size() >0 ? true: false);
+		assertTrue(priceList.size() > 0);
 		for (Price price: priceList) {
 			assertThat(price.getProductId(), is(articleNo));
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
 			assertThat(priceHierarchies.get(0).getNodeId(), is(pricelist_Z200));
 			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			assertPriceInfoResponse(priceInfos.get(0), fullPriceInfo);
+			assertThat(priceInfos.get(0), is(fullPriceInfo));
 		}
 	}
 
 	private void assertPriceListResponseForPromotionalPrice(final List<Price> priceList) {
-		assertTrue(priceList.size() >0 ? true: false);
+		assertTrue(priceList.size() > 0);
 		for (Price price: priceList) {
 			assertThat(price.getProductId(), is(articleNo));
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
@@ -119,31 +118,23 @@ public class PriceExtractorTest {
 			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
 			for (PriceInfo priceInfo: priceInfos) {
 				if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
-					assertPriceInfoResponse(priceInfo, fullPriceInfo);
+					assertThat(priceInfo, is(fullPriceInfo));
 				} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
-					assertPriceInfoResponse(priceInfo, markdownPriceInfo);
+					assertThat(priceInfo, is(markdownPriceInfo));
 				}
 			}
 		}
 	}
 
 	private void assertResponseForOutletSite(final List<Price> priceList) {
-		assertTrue(priceList.size() >0 ? true: false);
+		assertTrue(priceList.size() > 0);
 		for (Price price: priceList) {
 			assertThat(price.getProductId(), is(articleNo));
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
 			assertThat(priceHierarchies.get(0).getNodeId(), is(pricelist_Z205));
 			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			assertPriceInfoResponse(priceInfos.get(0), fullPriceInfo);
+			assertThat(priceInfos.get(0), is(fullPriceInfo));
 		}
-	}
-
-	private void assertPriceInfoResponse(final PriceInfo actualPriceInfo, final PriceInfo expectedPriceInfo) {
-		assertThat(actualPriceInfo.getPriceTypeCondition(), is(expectedPriceInfo.getPriceTypeCondition()));
-		assertThat(actualPriceInfo.getAmount(), is(expectedPriceInfo.getAmount()));
-		assertThat(actualPriceInfo.getValidFrom(), is(expectedPriceInfo.getValidFrom()));
-		assertThat(actualPriceInfo.getValidTo(), is(expectedPriceInfo.getValidTo()));
-		assertThat(actualPriceInfo.getCurrency(), is(expectedPriceInfo.getCurrency()));
 	}
 
 	private PriceInfo createFullPriceInfoForAssertion() {
@@ -153,6 +144,8 @@ public class PriceExtractorTest {
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
 		priceInfo.setCurrency(currencyKey);
+		priceInfo.setUnitOfPrice(baseUom);
+		priceInfo.setUnitQty(UNIT_QUANTITY);
 		return priceInfo;
 	}
 
@@ -163,6 +156,8 @@ public class PriceExtractorTest {
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
 		priceInfo.setCurrency(currencyKey);
+		priceInfo.setUnitOfPrice(baseUom);
+		priceInfo.setUnitQty(UNIT_QUANTITY);
 		return priceInfo;
 	}
 }

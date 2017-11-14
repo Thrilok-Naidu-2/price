@@ -65,31 +65,32 @@ public class PriceExtractor {
 	private  List<PriceHierarchy> createPriceHierarchy(I0020Message.AssortmentList assortmentList, String nodeId) {
 		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		MDC.put("hierarchyType", nodeId);
+		MDC.put("nodeId", nodeId);
 		priceHierarchy.setNodeId(nodeId);
-		priceHierarchy.setLevel("priceList");
+		priceHierarchy.setLevel(Constant.LEVEL);
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
-		for (I0020Message.Uom uom : uoms) {
-			if (uom.uom.equalsIgnoreCase(Constant.EA)) {
-				final List<I0020Message.Condition> uomConditions = uom.getConditions();
-				final List<PriceInfo> priceInfoList = createPriceInfo(uomConditions);
-				priceHierarchy.setPriceInfoList(priceInfoList);
-			} /*else {
-				logger.info("Unit of Measure not processed : " + uom.uom);
-			}*/
-		}
+		final List<PriceInfo> priceInfoList = uoms.stream().filter(PriceExtractor::isEaUom).map(PriceExtractor::createPriceInfo).findFirst().orElse(null);
+		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
 
-	private List<PriceInfo> createPriceInfo(List<I0020Message.Condition> uomConditions) {
+	private static boolean isEaUom(I0020Message.Uom uom) {
+		return uom.getUom().equalsIgnoreCase(Constant.EA);
+	}
+
+	private static List<PriceInfo> createPriceInfo(I0020Message.Uom uom) {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
+		final String unitOfPrice = uom.getUom();
 		boolean markdownIndicator = false;
+
+		List<I0020Message.Condition> uomConditions = uom.getConditions();
 		try {
 			for (I0020Message.Condition condition : uomConditions) {
 				final PriceInfo priceInfo = new PriceInfo();
+				priceInfo.setUnitOfPrice(unitOfPrice);
 				final String priceTypeCondition = condition.getConditionType().equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.RETAIL : Constant.TPR;
 				if (condition.getMarkdownIndicator() != null) {
 					markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
@@ -99,12 +100,13 @@ public class PriceExtractor {
 				priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
 				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
 				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
+				priceInfo.setUnitQty(Integer.parseInt(condition.getConditionValue().getQuantity()));
 
 				priceInfo.setMarkdownIndicator(markdownIndicator);
 				priceInfoList.add(priceInfo);
 			}
 		} catch (Exception exception) {
-			throw new RuntimeException("Exception While creating price info from uomCondition", exception);
+				throw new RuntimeException("Exception While creating price info from uomCondition", exception);
 		}
 
 		return priceInfoList;

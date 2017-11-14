@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.component;
 
+import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
@@ -72,6 +73,7 @@ public class PriceAssembler {
 		List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		PriceHierarchy priceHierarchy = new PriceHierarchy();
 		priceHierarchy.setNodeId(newNodeId);
+		priceHierarchy.setLevel(Constant.LEVEL);
 		priceHierarchy.setPriceInfoList(updatedPriceInfo);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;

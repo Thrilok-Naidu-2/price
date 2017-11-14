@@ -33,11 +33,13 @@ public class I0020MessageAssembly {
 
 	private static final String currencyKey = "GBP";
 
+	private static final String quantity = "1";
+
 	I0020MessageCreation i0020MessageCreation = new I0020MessageCreation();
 
 	public I0020Message assembleDataForMainChain() {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice());
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom("EA", conditionList);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
 
 		final I0020Message.Payload payload = new I0020Message.Payload();
@@ -54,7 +56,7 @@ public class I0020MessageAssembly {
 
 	public I0020Message assembleDataForPriceMarkDown() {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom("EA", conditionList);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
 
 		final I0020Message.Payload payload = new I0020Message.Payload();
@@ -70,7 +72,7 @@ public class I0020MessageAssembly {
 
 	public I0020Message assembleDataForOutlet() {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom("EA", conditionList);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList);
 
 		final I0020Message.Header header = new I0020Message.Header();
@@ -91,6 +93,7 @@ public class I0020MessageAssembly {
 		conditionData.put("toDate", toDate);
 		conditionData.put("amount", fullpriceAmount);
 		conditionData.put("currencyKey", currencyKey);
+		conditionData.put("quantity", quantity);
 
 		final List<Map<String, String>> conditionDataList = new ArrayList<>();
 		conditionDataList.add(conditionData);
@@ -105,6 +108,7 @@ public class I0020MessageAssembly {
 		fullPriceConditionData.put("toDate", toDate);
 		fullPriceConditionData.put("amount", fullpriceAmount);
 		fullPriceConditionData.put("currencyKey", currencyKey);
+		fullPriceConditionData.put("quantity", quantity);
 
 		final Map<String, String> markdownPriceConditionData = new HashMap();
 		markdownPriceConditionData.put("conditionType", markdownPriceConditionType);
@@ -112,6 +116,7 @@ public class I0020MessageAssembly {
 		markdownPriceConditionData.put("toDate", toDate);
 		markdownPriceConditionData.put("amount", markdownAmount);
 		markdownPriceConditionData.put("currencyKey", currencyKey);
+		markdownPriceConditionData.put("quantity", quantity);
 
 		final List<Map<String, String>> conditionDataList = new ArrayList<>();
 		conditionDataList.add(fullPriceConditionData);
