@@ -55,7 +55,6 @@ integrationTest {
 dependencies {
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
-    compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.3.RELEASE"
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
