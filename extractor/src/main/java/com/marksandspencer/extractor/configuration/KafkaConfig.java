@@ -23,8 +23,11 @@ public class KafkaConfig {
     @Value("${kafka.bootstrap-server}")
     private String bootstrapServers;
 
-    @Value("${kafka.group}")
-    private String groupId;
+    @Value("${kafka.i0020.group}")
+    private String i0020GroupId;
+
+    @Value("${kafka.i0165.group}")
+    private String i0165GroupId;
 
     @Bean
     KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> kafkaListenerContainerFactory() {
@@ -33,6 +36,20 @@ public class KafkaConfig {
         factory.getContainerProperties().setPollTimeout(10000);
         return factory;
     }
+
+    @Bean
+    KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> i0165KafkaListenerContainerFactory() {
+        final ConcurrentKafkaListenerContainerFactory<String, String> factory = new ConcurrentKafkaListenerContainerFactory<>();
+        factory.setConsumerFactory(i0165ConsumerFactory());
+        factory.getContainerProperties().setPollTimeout(10000);
+        return factory;
+    }
+
+    @Bean
+    public ConsumerFactory<String, String> i0165ConsumerFactory() {
+        return new DefaultKafkaConsumerFactory(i0165ConsumerConfigs());
+    }
+
 
     @Bean
     public ConsumerFactory<String, String> consumerFactory() {
@@ -45,7 +62,19 @@ public class KafkaConfig {
         propsMap.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         propsMap.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
         propsMap.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
-        propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
+        propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, i0020GroupId);
+        propsMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
+        return propsMap;
+    }
+
+
+    @Bean
+    public Map<String, Object> i0165ConsumerConfigs() {
+        final Map<String, Object> propsMap = new HashMap<>();
+        propsMap.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
+        propsMap.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+        propsMap.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
+        propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, i0165GroupId);
         propsMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         return propsMap;
     }

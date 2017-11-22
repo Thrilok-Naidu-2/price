@@ -26,6 +26,10 @@ public class PriceAssembler {
 
 	private String existingNodeId;
 
+	private String newLevel;
+
+	private String existingLevel;
+
 	private List<PriceHierarchy> existingPriceHierarchy;
 
 	private  List<PriceInfo> existingPriceInfo;
@@ -46,6 +50,7 @@ public class PriceAssembler {
 
 	private void setNewPriceHierarchyAttributes(final PriceHierarchy newPriceHierarchy) {
 		this.newNodeId = newPriceHierarchy.getNodeId();
+		this.newLevel = newPriceHierarchy.getLevel();
 		this.newPriceInfo =  Collections.unmodifiableList(newPriceHierarchy.getPriceInfoList());
 	}
 
@@ -66,6 +71,7 @@ public class PriceAssembler {
 
 	private void setExistingPriceHierarchyAttributes(final PriceHierarchy existingPriceHierarchy) {
 		this.existingNodeId = existingPriceHierarchy.getNodeId();
+		this.existingLevel = existingPriceHierarchy.getLevel();
 		this.existingPriceInfo = Collections.unmodifiableList(existingPriceHierarchy.getPriceInfoList());
 	}
 
@@ -73,7 +79,7 @@ public class PriceAssembler {
 		List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		PriceHierarchy priceHierarchy = new PriceHierarchy();
 		priceHierarchy.setNodeId(newNodeId);
-		priceHierarchy.setLevel(Constant.LEVEL);
+		priceHierarchy.setLevel(newLevel);
 		priceHierarchy.setPriceInfoList(updatedPriceInfo);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;

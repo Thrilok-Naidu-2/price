@@ -67,7 +67,7 @@ public class PriceExtractor {
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		MDC.put("nodeId", nodeId);
 		priceHierarchy.setNodeId(nodeId);
-		priceHierarchy.setLevel(Constant.LEVEL);
+		priceHierarchy.setLevel(Constant.LEVEL_PRICELIST);
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
 		final List<PriceInfo> priceInfoList = uoms.stream().filter(PriceExtractor::isEaUom).map(PriceExtractor::createPriceInfo).findFirst().orElse(null);

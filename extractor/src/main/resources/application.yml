@@ -33,8 +33,12 @@ logging.level.org.springframework: INFO
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  topic: topic3
-  group: priceextractor_12
+  i0020:
+    topic: topic3
+    group: priceextractor_12
+  i0165:
+    topic: topic4
+    group: priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
 
@@ -62,8 +66,12 @@ security:
 kafka:
   bootstrap-server: 51.140.97.12:9092
   timeout: 10000
-  topic: I0020
-  group: priceextractor_03
+  i0020:
+    topic: I0020
+    group: priceextractor_03
+  i0165:
+    topic: topic4
+    group: priceextractor_01
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
 
@@ -95,8 +103,12 @@ security:
 kafka:
   bootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0020
-  group: priceextractor_1
+  i0020:
+    topic: I0020
+    group: priceextractor_1
+  i0165:
+    topic: I0165
+    group: i0165extractor_01
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
@@ -121,8 +133,12 @@ spring:
 kafka:
   bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0020_V1
-  group: priceextractor_02
+  i0020:
+    topic: I0020_V1
+    group: priceextractor_02
+  i0165:
+    topic: I0020_V1
+    group: priceextractor_02
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
