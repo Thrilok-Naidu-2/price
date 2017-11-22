@@ -13,9 +13,17 @@ public class PriceInfoFactory {
 
 	private static final LocalDate VALID_TO_DATE_1 = LocalDate.parse("2017-07-29");
 
+	private static final LocalDate VALID_FROM_DATE_2 = LocalDate.parse("2017-08-10");
+
+	private static final LocalDate VALID_TO_DATE_2 = LocalDate.parse("2025-12-31");
+
+
 	private static final String TEMP_PRICE_REDUCTION = "TPR";
 
 	private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
+
+	private static final BigDecimal AMOUNT_14 = new BigDecimal("2.10");
+
 
 	public static PriceInfo buildPriceInfo() {
 		return new PriceInfoBuilder()
@@ -157,6 +165,16 @@ public class PriceInfoFactory {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.amount(AMOUNT_13)
+				.build();
+	}
+
+	public static PriceInfo buildStorePriceInfoList() {
+		return new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_2)
+				.validTo(VALID_TO_DATE_2)
+				.priceTypeCondition(TEMP_PRICE_REDUCTION)
+				.amount(AMOUNT_14)
+				.currency("EUR")
 				.build();
 	}
 

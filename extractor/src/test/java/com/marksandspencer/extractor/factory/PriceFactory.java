@@ -52,6 +52,8 @@ public class PriceFactory {
 
 	private static final String NODE_ID_Z205 = "05";
 
+	private static final String STORE_ID = "0000002148";
+
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
@@ -162,5 +164,19 @@ public class PriceFactory {
 		);
 
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_FUTURE, priceHierarchy);
+	}
+
+	public static Price getStorePrice() {
+		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
+		final PriceHierarchy priceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, Constant.LEVEL_STORE, priceInfo);
+		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), priceHierarchy);
+	}
+
+	public static Price getStorePriceAndPriceList() {
+		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
+		final PriceHierarchy storePriceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, Constant.LEVEL_STORE, priceInfo);
+		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
+
+		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), mainchainPriceHierarchy, storePriceHierarchy);
 	}
 }

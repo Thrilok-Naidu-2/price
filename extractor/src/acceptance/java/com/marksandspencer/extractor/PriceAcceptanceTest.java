@@ -66,12 +66,17 @@ public class PriceAcceptanceTest {
 
 	private final String pastCurrentAndFutureDatedMessage = "past-current-and-future-dated-message.xml";
 
+	private final String storePriceMessage = "store-price.xml";
+
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
 
-	@Value("${kafka.topic}")
-	private String topic;
+	@Value("${kafka.i0020.topic}")
+	private String i0020Topic;
+
+	@Value("${kafka.i0165.topic}")
+	private String i0165Topic;
 
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
@@ -79,6 +84,8 @@ public class PriceAcceptanceTest {
 	private static KafkaTemplate<Price, String> template;
 
 	final List<String> priceMessage = new ArrayList<>();
+
+	final List<String> storePricemessage = new ArrayList<>();
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
@@ -101,74 +108,89 @@ public class PriceAcceptanceTest {
 
 	@Test
 	public void testMessagesWithMainchainSiteType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType);
-		processMessage();
+		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
+		processMessage(i0020Topic, priceMessage);
 		assertResponseForFullPriceWithMainChainSite();
 	}
 
 	@Test
 	public void testMessagesWithMainchainAndOutletSiteType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType);
-		addMessageFromFile(priceFileWithOutletType);
-		processMessage();
+		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
+		addMessageFromFile(priceFileWithOutletType, priceMessage);
+		processMessage(i0020Topic, priceMessage);
 		assertResponseForFullPriceWithMainChainAndOutlet();
 	}
 
 	@Test
 	public void testMessagesWithMainchainSiteTypeForPastAndFutureRecords() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeAndMultipleUom);
-		addMessageFromFile(priceFileWithMainChainSiteTypeTypeAndMultiplePrices);
-		processMessage();
+		addMessageFromFile(priceFileWithMainChainSiteTypeAndMultipleUom, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteTypeTypeAndMultiplePrices, priceMessage);
+		processMessage(i0020Topic, priceMessage);
 		assertResponseForFullPriceWithMainChainSiteAndPastAndFutureRecords();
 	}
 
 	@Test
 	public void shouldNotSaveOutofSequencePriceMessage() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType);
-		addMessageFromFile(outOfSequencePriceFile);
-		processMessage();
+		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
+		addMessageFromFile(outOfSequencePriceFile, priceMessage);
+		processMessage(i0020Topic, priceMessage);
 		assertResponseForOutofSequenceMessage();
 	}
 
 	@Test
 	public void shouldNotSaveDuplicatePriceMessage() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType);
-		addMessageFromFile(priceFileWithMainChainSiteType);
-		processMessage();
+		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
+		processMessage(i0020Topic, priceMessage);
 		assertResponseForDuplicateMessage();
 	}
 
 	@Test
 	public void shouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType);
-		addMessageFromFile(outofSequencePriceFileWithDifferentSiteType);
-		processMessage();
+		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
+		addMessageFromFile(outofSequencePriceFileWithDifferentSiteType, priceMessage);
+		processMessage(i0020Topic, priceMessage);
 		assertResponseForOutofSequenceMessageWithDifferentSiteType();
 	}
 
 	@Test
 	public void testMessagesWithMainchainSiteTypeAndTpr() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR);
-		processMessage();
+		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR, priceMessage);
+		processMessage(i0020Topic, priceMessage);
 		assertResponseForFullPriceWithMainChainSiteAndTpr();
 	}
 
 	@Test
 	public void shouldFilterPastDatedRecordsAndSaveCurrentAndFutureRecord() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType);
-		addMessageFromFile(pastCurrentAndFutureDatedMessage);
-		processMessage();
+		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
+		addMessageFromFile(pastCurrentAndFutureDatedMessage, priceMessage);
+		processMessage(i0020Topic, priceMessage);
 		assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecords();
 	}
 
-
-	private void addMessageFromFile(final String message) throws Exception {
-		final String messageFromFile = FileUtils.readFile(message);
-		priceMessage.add(messageFromFile);
+	@Test
+	public void shouldSaveStorePriceMessage() throws Exception {
+		addMessageFromFile(storePriceMessage, priceMessage);
+		processMessage(i0165Topic, priceMessage);
+		assertResponseForStorePrice();
 	}
 
-	private void processMessage() throws Exception {
-		for (String messageFromFile:priceMessage) {
+	@Test
+	public void shouldSaveStorePriceMessageAndPriceListMessage() throws Exception {
+		addMessageFromFile(storePriceMessage, storePricemessage);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
+		processMessage(i0020Topic, priceMessage);
+		processMessage(i0165Topic, storePricemessage);
+		assertResponseForStorePriceAndPriceListMessage();
+	}
+
+	private void addMessageFromFile(final String message, List<String> messageList) throws Exception {
+		final String messageFromFile = FileUtils.readFile(message);
+		messageList.add(messageFromFile);
+	}
+
+	private void processMessage(String topic, List<String> messageList) throws Exception {
+		for (String messageFromFile:messageList) {
 			putMessageOnKafka(topic, messageFromFile);
 			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 			listener.resetLatch();
@@ -225,6 +247,17 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
+	private void assertResponseForStorePrice() {
+		final Price expectedPrice = PriceFactory.getStorePrice();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForStorePriceAndPriceListMessage() {
+		final Price expectedPrice = PriceFactory.getStorePriceAndPriceList();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
 
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {

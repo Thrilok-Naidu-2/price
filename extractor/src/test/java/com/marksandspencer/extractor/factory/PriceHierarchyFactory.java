@@ -31,4 +31,13 @@ public class PriceHierarchyFactory {
         return buildPriceHierarchy(NODE_ID_Z205, PriceInfoFactory.buildPriceInfo());
     }
 
+    public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final String level, final PriceInfo... priceInfos) {
+        final PriceHierarchy priceHierarchy = new PriceHierarchy();
+        priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
+        priceHierarchy.setNodeId(hierarchyType);
+        priceHierarchy.setLevel(level);
+
+        return priceHierarchy;
+    }
+
 }
