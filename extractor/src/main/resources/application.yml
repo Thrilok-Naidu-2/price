@@ -31,11 +31,11 @@ logging:
   level: debug
 logging.level.org.springframework: INFO
 kafka:
-  bootstrap-server: localhost:9092
+  bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   i0020:
-    topic: topic3
-    group: priceextractor_12
+    topic: I0020
+    group: local_i0020priceextractor_01
   i0165:
     topic: topic4
     group: priceextractor_01
@@ -103,7 +103,6 @@ security:
 kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-<<<<<<< HEAD
   i0020:
     topic: I0020
     group: stage_priceextractor_01
