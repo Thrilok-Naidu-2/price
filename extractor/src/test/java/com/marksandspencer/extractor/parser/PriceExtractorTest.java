@@ -130,7 +130,7 @@ public class PriceExtractorTest {
 	private void assertResponseForStorePrice(final List<Price> priceList) {
 		assertPriceResponse(priceList, STORE_SITENO);
 	}
-	
+
 	private void assertPriceListResponseForPromotionalPrice(final List<Price> priceList) {
 		assertPriceResponse(priceList, pricelist_Z200);
 	}
