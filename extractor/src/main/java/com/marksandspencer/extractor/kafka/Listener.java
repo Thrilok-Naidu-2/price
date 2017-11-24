@@ -28,7 +28,7 @@ public class Listener {
     private CountDownLatch latch = new CountDownLatch(1);
 
     @KafkaListener(topics = "${kafka.i0020.topic}")
-    public void consume(final ConsumerRecord<?, ?> record) {
+    public void consumeI0020Message(final ConsumerRecord<?, ?> record) {
         priceMessageHandler.processMessage(record);
         latch.countDown();
     }

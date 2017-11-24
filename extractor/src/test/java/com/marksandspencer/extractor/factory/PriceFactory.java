@@ -168,13 +168,13 @@ public class PriceFactory {
 
 	public static Price getStorePrice() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
-		final PriceHierarchy priceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, Constant.LEVEL_STORE, priceInfo);
+		final PriceHierarchy priceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), priceHierarchy);
 	}
 
 	public static Price getStorePriceAndPriceList() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
-		final PriceHierarchy storePriceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, Constant.LEVEL_STORE, priceInfo);
+		final PriceHierarchy storePriceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
 
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), mainchainPriceHierarchy, storePriceHierarchy);

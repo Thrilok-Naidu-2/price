@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
@@ -31,11 +32,11 @@ public class PriceHierarchyFactory {
         return buildPriceHierarchy(NODE_ID_Z205, PriceInfoFactory.buildPriceInfo());
     }
 
-    public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final String level, final PriceInfo... priceInfos) {
+    public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final PriceInfo... priceInfos) {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
         priceHierarchy.setNodeId(hierarchyType);
-        priceHierarchy.setLevel(level);
+        priceHierarchy.setLevel(Constant.LEVEL_STORE);
 
         return priceHierarchy;
     }

@@ -17,7 +17,7 @@ public class I0165MessageCreation {
 		return price;
 	}
 
-	public List<I0165Message.Promotion> createPromotion(final List<Map<String, String>> promotionValue) {
+	public List<I0165Message.Promotion> createPromotionList(final List<Map<String, String>> promotionValue) {
 		final List<I0165Message.Promotion> promotionList = new ArrayList<>();
 		for (Map<String, String> values: promotionValue) {
 			final I0165Message.Promotion promotion = new I0165Message.Promotion();

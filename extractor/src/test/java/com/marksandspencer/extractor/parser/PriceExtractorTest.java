@@ -73,8 +73,6 @@ public class PriceExtractorTest {
 
 	private PriceInfo fullPriceInfo;
 
-	private PriceInfo storePriceInfo;
-
 	private PriceInfo markdownPriceInfo;
 
 	@Before
@@ -84,7 +82,6 @@ public class PriceExtractorTest {
 		i0165MessageAssembly = new I0165MessageAssembly();
 		fullPriceInfo = createFullPriceInfoForAssertion();
 		markdownPriceInfo = createMarkDownPriceInfoForAssertion();
-		storePriceInfo = createStorePriceInfoForAssertion();
 	}
 
 	@Test
@@ -119,72 +116,41 @@ public class PriceExtractorTest {
 		assertResponseForStorePrice(priceList);
 	}
 
-	private void assertResponseForMainChainSite(final List<Price> priceList) {
-		assertTrue(priceList.size() > 0);
-		for (Price price: priceList) {
-			assertThat(price.getProductId(), is(articleNo));
-			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
-			assertThat(priceHierarchies.get(0).getNodeId(), is(pricelist_Z200));
-			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			assertThat(priceInfos.get(0), is(fullPriceInfo));
-		}
-	}
 
-	private void assertPriceListResponseForPromotionalPrice(final List<Price> priceList) {
-		assertTrue(priceList.size() > 0);
-		for (Price price: priceList) {
-			assertThat(price.getProductId(), is(articleNo));
-			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
-			assertThat(priceHierarchies.get(0).getNodeId(), is(pricelist_Z200));
-			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			for (PriceInfo priceInfo: priceInfos) {
-				if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
-					assertThat(priceInfo, is(fullPriceInfo));
-				} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
-					assertThat(priceInfo, is(markdownPriceInfo));
-				}
-			}
-		}
+
+	private void assertResponseForMainChainSite(final List<Price> priceList) {
+		assertPriceResponse(priceList, pricelist_Z200);
+
 	}
 
 	private void assertResponseForOutletSite(final List<Price> priceList) {
-		assertTrue(priceList.size() > 0);
-		for (Price price: priceList) {
-			assertThat(price.getProductId(), is(articleNo));
-			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
-			assertThat(priceHierarchies.get(0).getNodeId(), is(pricelist_Z205));
-			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			assertThat(priceInfos.get(0), is(fullPriceInfo));
-		}
+		assertPriceResponse(priceList, pricelist_Z205);
 	}
 
 	private void assertResponseForStorePrice(final List<Price> priceList) {
-		assertTrue(priceList.size() > 0);
-		for (Price price: priceList) {
-			assertThat(price.getProductId(), is(articleNo));
-			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
-			assertThat(priceHierarchies.get(0).getNodeId(), is(STORE_SITENO));
-			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
-			assertThat(priceInfos.get(0), is(storePriceInfo));
-		}
+		assertPriceResponse(priceList, STORE_SITENO);
+	}
+	
+	private void assertPriceListResponseForPromotionalPrice(final List<Price> priceList) {
+		assertPriceResponse(priceList, pricelist_Z200);
 	}
 
 	private PriceInfo createFullPriceInfoForAssertion() {
-		final PriceInfo priceInfo = new PriceInfo();
+		final PriceInfo priceInfo = createPriceInfoForAssertion();
 		priceInfo.setPriceTypeCondition(RETAIL);
 		priceInfo.setAmount(new BigDecimal(fullpriceAmount));
-		priceInfo.setValidFrom(LocalDate.parse(fromDate));
-		priceInfo.setValidTo(LocalDate.parse(todate));
-		priceInfo.setCurrency(currencyKey);
-		priceInfo.setUnitOfPrice(baseUom);
-		priceInfo.setUnitQty(UNIT_QUANTITY);
 		return priceInfo;
 	}
 
 	private PriceInfo createMarkDownPriceInfoForAssertion() {
-		final PriceInfo priceInfo = new PriceInfo();
+		final PriceInfo priceInfo = createPriceInfoForAssertion();
 		priceInfo.setPriceTypeCondition(TEMPORARY_PRICE_REDUCTION);
 		priceInfo.setAmount(new BigDecimal(markdownAmount));
+		return priceInfo;
+	}
+
+	private PriceInfo createPriceInfoForAssertion() {
+		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
 		priceInfo.setCurrency(currencyKey);
@@ -194,15 +160,28 @@ public class PriceExtractorTest {
 	}
 
 
-	private PriceInfo createStorePriceInfoForAssertion() {
-		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setPriceTypeCondition(TEMPORARY_PRICE_REDUCTION);
-		priceInfo.setAmount(new BigDecimal(markdownAmount));
-		priceInfo.setValidFrom(LocalDate.parse(fromDate));
-		priceInfo.setValidTo(LocalDate.parse(todate));
-		priceInfo.setCurrency(currencyKey);
-		priceInfo.setUnitOfPrice(baseUom);
-		priceInfo.setUnitQty(UNIT_QUANTITY);
-		return priceInfo;
+	private void assertPriceResponse(final List<Price> priceList, String nodeId) {
+		assertTrue(priceList.size() > 0);
+		for (Price price: priceList) {
+			assertThat(price.getProductId(), is(articleNo));
+			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
+			assertThat(priceHierarchies.get(0).getNodeId(), is(nodeId));
+			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
+			assertPriceInfoResponse(priceInfos);
+		}
 	}
+
+
+	private void assertPriceInfoResponse(final List<PriceInfo> priceInfos) {
+		assertTrue(priceInfos.size() > 0);
+		for (PriceInfo priceInfo: priceInfos) {
+			if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
+				assertThat(priceInfo, is(fullPriceInfo));
+			} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
+				assertThat(priceInfo, is(markdownPriceInfo));
+			}
+		}
+	}
+
+
 }

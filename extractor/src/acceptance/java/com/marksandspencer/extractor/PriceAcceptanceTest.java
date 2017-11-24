@@ -83,9 +83,9 @@ public class PriceAcceptanceTest {
 
 	private static KafkaTemplate<Price, String> template;
 
-	final List<String> priceMessage = new ArrayList<>();
+	final List<String> priceListMessageList = new ArrayList<>();
 
-	final List<String> storePricemessage = new ArrayList<>();
+	final List<String> storePricemessageList = new ArrayList<>();
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
@@ -108,79 +108,79 @@ public class PriceAcceptanceTest {
 
 	@Test
 	public void testMessagesWithMainchainSiteType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
-		processMessage(i0020Topic, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForFullPriceWithMainChainSite();
 	}
 
 	@Test
 	public void testMessagesWithMainchainAndOutletSiteType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
-		addMessageFromFile(priceFileWithOutletType, priceMessage);
-		processMessage(i0020Topic, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		addMessageFromFile(priceFileWithOutletType, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForFullPriceWithMainChainAndOutlet();
 	}
 
 	@Test
 	public void testMessagesWithMainchainSiteTypeForPastAndFutureRecords() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeAndMultipleUom, priceMessage);
-		addMessageFromFile(priceFileWithMainChainSiteTypeTypeAndMultiplePrices, priceMessage);
-		processMessage(i0020Topic, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteTypeAndMultipleUom, priceListMessageList);
+		addMessageFromFile(priceFileWithMainChainSiteTypeTypeAndMultiplePrices, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForFullPriceWithMainChainSiteAndPastAndFutureRecords();
 	}
 
 	@Test
 	public void shouldNotSaveOutofSequencePriceMessage() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
-		addMessageFromFile(outOfSequencePriceFile, priceMessage);
-		processMessage(i0020Topic, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		addMessageFromFile(outOfSequencePriceFile, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForOutofSequenceMessage();
 	}
 
 	@Test
 	public void shouldNotSaveDuplicatePriceMessage() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
-		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
-		processMessage(i0020Topic, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForDuplicateMessage();
 	}
 
 	@Test
 	public void shouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
-		addMessageFromFile(outofSequencePriceFileWithDifferentSiteType, priceMessage);
-		processMessage(i0020Topic, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		addMessageFromFile(outofSequencePriceFileWithDifferentSiteType, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForOutofSequenceMessageWithDifferentSiteType();
 	}
 
 	@Test
 	public void testMessagesWithMainchainSiteTypeAndTpr() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR, priceMessage);
-		processMessage(i0020Topic, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForFullPriceWithMainChainSiteAndTpr();
 	}
 
 	@Test
 	public void shouldFilterPastDatedRecordsAndSaveCurrentAndFutureRecord() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
-		addMessageFromFile(pastCurrentAndFutureDatedMessage, priceMessage);
-		processMessage(i0020Topic, priceMessage);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		addMessageFromFile(pastCurrentAndFutureDatedMessage, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecords();
 	}
 
 	@Test
 	public void shouldSaveStorePriceMessage() throws Exception {
-		addMessageFromFile(storePriceMessage, priceMessage);
-		processMessage(i0165Topic, priceMessage);
+		addMessageFromFile(storePriceMessage, storePricemessageList);
+		processMessage(i0165Topic, storePricemessageList);
 		assertResponseForStorePrice();
 	}
 
 	@Test
 	public void shouldSaveStorePriceMessageAndPriceListMessage() throws Exception {
-		addMessageFromFile(storePriceMessage, storePricemessage);
-		addMessageFromFile(priceFileWithMainChainSiteType, priceMessage);
-		processMessage(i0020Topic, priceMessage);
-		processMessage(i0165Topic, storePricemessage);
+		addMessageFromFile(storePriceMessage, storePricemessageList);
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
+		processMessage(i0165Topic, storePricemessageList);
 		assertResponseForStorePriceAndPriceListMessage();
 	}
 

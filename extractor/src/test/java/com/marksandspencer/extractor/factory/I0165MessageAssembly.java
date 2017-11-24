@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
 
-import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 
 import java.time.Instant;
@@ -35,7 +34,7 @@ public class I0165MessageAssembly {
 	I0165MessageCreation i0165MessageCreation = new I0165MessageCreation();
 
 	public I0165Message assembleData() {
-		final List<I0165Message.Promotion> promotion = i0165MessageCreation.createPromotion(createPromotionData());
+		final List<I0165Message.Promotion> promotion = i0165MessageCreation.createPromotionList(createPromotionData());
 		final List<I0165Message.Uom> uomList = i0165MessageCreation.createUom(baseUom, promotion);
 		final List<I0165Message.Article> articleList =  i0165MessageCreation.createArticleList(articleNo, storeSiteNo, baseUom, uomList);
 
