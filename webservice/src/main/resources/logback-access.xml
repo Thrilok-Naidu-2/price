@@ -9,7 +9,7 @@
                 <timestamp>time</timestamp>
                 <message>[ignore]</message>
                 <version>[ignore]</version>
-                <fieldsRequestHeaders>request_headers</fieldsRequestHeaders>
+                <fieldsRequestHeaders>[ignore]</fieldsRequestHeaders>
                 <fieldsResponseHeaders>response_headers</fieldsResponseHeaders>
                 <fieldsRequestedUrl>requested_url</fieldsRequestedUrl>
                 <fieldsStatusCode>status_code</fieldsStatusCode>
