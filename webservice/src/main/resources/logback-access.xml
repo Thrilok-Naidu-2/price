@@ -23,6 +23,15 @@
             </fieldNames>
             <customFields>{"app": "price-service-webservice-aop"}</customFields>
         </encoder>
+        <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+            <!-- in the absence of a class attribute the <evaluator> element
+                 defaults to ch.qos.logback.access.boolex.JaninoEventEvaluator -->
+            <evaluator>
+                <expression>event.getRequestURL().equals("GET /metrics HTTP/1.1")</expression>
+            </evaluator>
+            <onMismatch>NEUTRAL</onMismatch>
+            <onMatch>DENY</onMatch>
+        </filter>
     </appender>
 
     <appender-ref ref="logstashAccessConsoleAppender"/>
