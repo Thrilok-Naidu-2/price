@@ -28,6 +28,7 @@ subprojects {
         compile "io.prometheus:simpleclient_servlet:0.0.23"
         compile "io.prometheus:simpleclient_pushgateway:0.0.23"
         compile "io.prometheus:simpleclient_spring_boot:0.0.23"
+        compile "org.codehaus.janino:janino:3.0.7"
     }
 
     checkstyle {
