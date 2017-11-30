@@ -1,9 +1,12 @@
 package com.marksandspencer.price.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
-import com.marksandspencer.price.domain.*;
+import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -20,7 +23,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.HttpEntity;
 import org.springframework.web.client.RestTemplate;
 
-import java.io.IOException;
 import java.net.URI;
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -264,17 +266,5 @@ public class PriceServiceTest {
         } catch (NoPriceFoundException e) {
             assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));
         }
-    }
-
-    private Price convertToPrice(String price){
-        Price price1 =  new Price();
-        ObjectMapper mapper = new ObjectMapper();
-        try {
-            price1 = mapper.readValue(price, Price.class);
-            System.out.println(" ****" + price1.getProductId());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        return price1;
     }
 }

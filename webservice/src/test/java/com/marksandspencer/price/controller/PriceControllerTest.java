@@ -47,6 +47,10 @@ public class PriceControllerTest {
 
     private static final String PRODUCT_ID_2 = "5678";
 
+    public static final String MONTHS_BACK = "3";
+
+    public static final String YEARS_BACK = "0";
+
     private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
     private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID +  "found.";
@@ -230,8 +234,8 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
-        when(priceHistoryConfig.getMonths()).thenReturn("3");
-        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
+        when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
         when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now())).thenReturn(PRICE);
 
         given()
@@ -247,8 +251,8 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceHistoryByProductIdAndStartdateAndEnddatePriceHierarchy() {
-        when(priceHistoryConfig.getMonths()).thenReturn("3");
-        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
+        when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
         when(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(PRICE.toString());
 
         given()
@@ -266,8 +270,8 @@ public class PriceControllerTest {
     public void shouldGetRetailPriceHistoriesByProductIdAndStartdateAndEnddatePriceHierarchy() {
         ProductIds prodIds = new ProductIds();
         prodIds.setProductIds(productsIds);
-        when(priceHistoryConfig.getMonths()).thenReturn("3");
-        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
+        when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
         when(priceService.getPriceHistories(prodIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(Arrays.asList(PRICE, PRICE_2).toString());
 
         given()
@@ -299,8 +303,8 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
-        when(priceHistoryConfig.getMonths()).thenReturn("3");
-        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
+        when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
         when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, null, LocalDate.now())).thenReturn(PRICE);
 
         given()
@@ -330,8 +334,8 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
-        when(priceHistoryConfig.getMonths()).thenReturn("3");
-        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
+        when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
         when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
@@ -365,8 +369,8 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndEndDateAndPriceHierarchy() {
-        when(priceHistoryConfig.getMonths()).thenReturn("3");
-        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
+        when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
         when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, LocalDate.now())).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
