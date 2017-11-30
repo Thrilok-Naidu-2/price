@@ -3,6 +3,7 @@ package com.marksandspencer.price.controller;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
@@ -25,12 +26,16 @@ import java.util.List;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.hamcrest.Matchers.is;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
+import static com.marksandspencer.price.utility.Constants.JSON_PRICE;
+import static com.marksandspencer.price.utility.Constants.JSON_PRICES;
 
 public class PriceControllerTest {
 
@@ -253,7 +258,29 @@ public class PriceControllerTest {
         .when()
                 .get(RETAIL_PRICE_PATH)
         .then()
-                .statusCode(HttpStatus.OK.value());
+                .statusCode(HttpStatus.OK.value())
+                .body(is(JSON_PRICE));
+    }
+
+    @Test
+    public void shouldGetRetailPriceHistoriesByProductIdAndStartdateAndEnddatePriceHierarchy() {
+        ProductIds prodIds = new ProductIds();
+        prodIds.setProductIds(productsIds);
+        when(priceHistoryConfig.getMonths()).thenReturn("3");
+        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceService.getPriceHistories(prodIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(Arrays.asList(PRICE, PRICE_2).toString());
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().minusMonths(4).toString())
+                .body(POST_PRODUCT_IDS)
+        .when()
+                .post(RETAIL_PRICES_PATH)
+        .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(is(JSON_PRICES));
     }
 
     @Test
@@ -303,12 +330,14 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
-        when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceHistoryConfig.getMonths()).thenReturn("3");
+        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, START_DATE.toString())
-                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
         .when()
@@ -336,11 +365,13 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndEndDateAndPriceHierarchy() {
-        when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, END_DATE)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceHistoryConfig.getMonths()).thenReturn("3");
+        when(priceHistoryConfig.getYears()).thenReturn("0");
+        when(priceService.getPrices(productsIds, PriceHierarchy.HierarchyType.OUTLET, null, LocalDate.now())).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
         .when()

@@ -64,6 +64,9 @@ public class PriceController {
                                                                                        @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                        @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
         DateUtility.validateDateRange(startDate, endDate);
+		if (startDate  != null && endDate != null && DateUtility.validateDateAsHistory(endDate, priceHistoryConfig.getMonths(), priceHistoryConfig.getYears())) {
+			return new ResponseEntity<>(priceService.getPriceHistories(productIds, priceHierarchy, startDate, endDate), HttpStatus.OK);
+		}
         return new ResponseEntity<>((priceService.getPrices(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
     }
 
@@ -73,7 +76,7 @@ public class PriceController {
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
 		DateUtility.validateDateRange(startDate, endDate);
-		if (endDate != null && DateUtility.validateDateAsHistory(endDate, priceHistoryConfig.getMonths(), priceHistoryConfig.getYears())) {
+		if (startDate  != null && endDate != null && DateUtility.validateDateAsHistory(endDate, priceHistoryConfig.getMonths(), priceHistoryConfig.getYears())) {
 			return new ResponseEntity<>(priceService.getPriceHistory(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
 		}
        	return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);

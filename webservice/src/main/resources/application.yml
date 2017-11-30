@@ -3,7 +3,7 @@ price:
   endpoint: http://localhost
 priceHistory:
   apiKey: DummyKey
-  endpoint: http://localhost:8080/
+  endpoint: http://localhost:8888/
   months: 3
   years: 0
 security:
