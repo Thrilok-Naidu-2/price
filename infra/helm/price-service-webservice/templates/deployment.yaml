@@ -10,6 +10,9 @@ metadata:
     chart: {{.Chart.Name}}-{{.Chart.Version}}
 spec:
   replicas: {{default 1 .Values.replicas }}
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 0
   template:
     metadata:
       name: {{ template "fullname" . }}-app
@@ -31,6 +34,13 @@ spec:
             value: -Dspring.profiles.active={{ .Values.profile }}
         ports:
         - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /metrics
+            port: 8080
+          initialDelaySeconds: 30
+          timeoutSeconds: 60
+          periodSeconds: 5
         resources:
 {{ toYaml .Values.resources | indent 10 }}
       restartPolicy: Always

@@ -1,0 +1,123 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"type": "object",
+	"properties": {
+		"price": {
+			"type": "object",
+			"properties": {
+				"productId": {
+					"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo",
+					"type": "string",
+					"maxLength": 18
+				},
+				"priceHierarchies": {
+					"description": "A product may have different prices in different stores, price Lists or organisations. Defined in Middleware Table 031 (price lists) and 032 (company codes)",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"level": {
+								"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table",
+								"type": "string",
+								"enum": [
+									"Organisation",
+									"PriceList",
+									"Store"
+								]
+							},
+							"nodeID": {
+								"description": "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table",
+								"type": "string",
+								"maxLength": 13
+							},
+							"priceInfoList": {
+								"description": "Used to define price status, value in given currency for retail, wholesale and selling price",
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"validFrom": {
+											"description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate",
+											"type": "string",
+											"format": "date-time"
+										},
+										"validTo": {
+											"description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate",
+											"type": "string",
+											"format": "date-time"
+										},
+										"amount": {
+											"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount",
+											"type": "string",
+											"maxLength": 12
+										},
+										"unitQty": {
+											"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity",
+											"type": "string",
+											"maxLength": 5
+										},
+										"unitOfPrice": {
+											"description": "This is the units in whoch the item is priced in. This is taken from the I0020 AssortmentList/UoM/UoM",
+											"type": "string",
+											"enum": [
+												"KGM",
+												"EA",
+												"UNKNOWN"
+											]
+										},
+										"markdownIndicator": {
+											"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd",
+											"type": "boolean"
+										},
+										"conditionType": {
+											"description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType and mapped to VKA0 is TPR and VKP0 is Retail",
+											"type": "string",
+											"enum": [
+												"Retail",
+												"TPR"
+											]
+										},
+										"conditionTypeSAP": {
+											"description": "Price condition type - to support leagcy. To be removed in next major version. VKP0, VKA0. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType",
+											"type": "string",
+											"enum": [
+												"VKP0",
+												"VKA0"
+											]
+										},
+										"currency": {
+											"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
+											"type": "string",
+											"maxLength": 3
+										}
+									},
+									"required": [
+										"validFrom",
+										"validTo",
+										"amount",
+										"unitQty",
+										"unitOfPrice",
+										"markdownIndicator",
+										"conditionType",
+										"currency"
+									]
+								}
+							}
+						},
+						"required": [
+							"level",
+							"nodeID",
+							"priceInfoList"
+						]
+					}
+				}
+			},
+			"required": [
+				"productId",
+				"priceHierarchies"
+			],
+			"additionalProperties": false
+		}
+	},
+	"additionalProperties": false
+}
