@@ -43,7 +43,6 @@ import static org.mockito.Mockito.when;
 import static com.marksandspencer.price.utility.Constants.JSON_PRICE;
 import static com.marksandspencer.price.utility.Constants.JSON_PRICES;
 
-
 public class PriceServiceTest {
 	
     private static final String PRODUCT_ID = "123400";
@@ -179,8 +178,8 @@ public class PriceServiceTest {
     public void shouldGetPriceHistory() {
         SecurityConfig localsecurityConfig = new SecurityConfig();
         SecurityConfig.User user = localsecurityConfig.new User();
-        user.setName("mfs");
-        user.setPassword("demo");
+        user.setName("user");
+        user.setPassword("pass");
         LocalDate startDate = LocalDate.parse("2017-04-18");
         LocalDate endDate = LocalDate.now().minusMonths(4);
         when(securityConfig.getUser()).thenReturn(user);
@@ -199,8 +198,8 @@ public class PriceServiceTest {
         prodIds.setProductIds(productsIds);
         SecurityConfig localsecurityConfig = new SecurityConfig();
         SecurityConfig.User user = localsecurityConfig.new User();
-        user.setName("mfs");
-        user.setPassword("demo");
+        user.setName("user");
+        user.setPassword("pass");
         LocalDate startDate = LocalDate.parse("2017-04-18");
         LocalDate endDate = LocalDate.now().minusMonths(4);
         when(securityConfig.getUser()).thenReturn(user);
