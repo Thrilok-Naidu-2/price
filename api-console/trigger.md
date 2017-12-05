@@ -5,4 +5,4 @@
 * New console version was missing dependencies
 * Changed format of options
 * Force use of latest helm deploy script
-* retrigger for production deploy
+* retrigger for production deploy * 2
