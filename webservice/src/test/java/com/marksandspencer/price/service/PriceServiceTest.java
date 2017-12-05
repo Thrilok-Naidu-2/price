@@ -4,8 +4,9 @@ import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
-import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -39,6 +40,8 @@ import static org.junit.Assert.fail;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import static com.marksandspencer.price.utility.Constants.JSON_PRICE;
+import static com.marksandspencer.price.utility.Constants.JSON_PRICES;
 
 public class PriceServiceTest {
 	
@@ -175,17 +178,39 @@ public class PriceServiceTest {
     public void shouldGetPriceHistory() {
         SecurityConfig localsecurityConfig = new SecurityConfig();
         SecurityConfig.User user = localsecurityConfig.new User();
-        user.setName("mfs");
-        user.setPassword("demo");
+        user.setName("user");
+        user.setPassword("pass");
         LocalDate startDate = LocalDate.parse("2017-04-18");
         LocalDate endDate = LocalDate.now().minusMonths(4);
         when(securityConfig.getUser()).thenReturn(user);
         when(priceHistoryConfig.getEndpoint()).thenReturn(URI.create("http://localhost"));
-        Mockito.when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<String>(PRICE_1.toString(), HttpStatus.OK));
+        when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<>(PRICE_1.toString(), HttpStatus.OK));
 
         String price = priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.HierarchyType.OUTLET, startDate, endDate);
 
         assertNotNull(price);
+        assertThat(price, is(JSON_PRICE));
+    }
+
+    @Test
+    public void shouldGetPriceHistories() {
+        ProductIds prodIds = new ProductIds();
+        prodIds.setProductIds(productsIds);
+        SecurityConfig localsecurityConfig = new SecurityConfig();
+        SecurityConfig.User user = localsecurityConfig.new User();
+        user.setName("user");
+        user.setPassword("pass");
+        LocalDate startDate = LocalDate.parse("2017-04-18");
+        LocalDate endDate = LocalDate.now().minusMonths(4);
+        when(securityConfig.getUser()).thenReturn(user);
+        when(priceHistoryConfig.getEndpoint()).thenReturn(URI.create("http://localhost"));
+
+        when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<>(Arrays.asList(PRICE_1, PRICE_2).toString(), HttpStatus.OK));
+
+        String prices = priceService.getPriceHistories(prodIds, PriceHierarchy.HierarchyType.OUTLET, startDate, endDate);
+
+        assertNotNull(prices);
+        assertThat(prices, is(JSON_PRICES));
     }
 
     @Test
