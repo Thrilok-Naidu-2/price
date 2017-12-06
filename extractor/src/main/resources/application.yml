@@ -110,19 +110,19 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
       port: 27017
       username: botman
-      database: stage-es-0001
+      database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v2_prod
+      collectionName: Price
 
 
 kafka:
-  bootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0020_V1
-  group: priceextractor_02
+  group: priceextractor_v1_1
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
