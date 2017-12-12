@@ -48,14 +48,14 @@ public class StorePriceExtractor {
 		priceHierarchy.setLevel(Constant.LEVEL_STORE);
 		final List<I0165Message.Uom> uoms = article.getUom();
 
-		final List<PriceInfo> priceInfoList = uoms.stream().filter(StorePriceExtractor::isEaUom).map(StorePriceExtractor::createPriceInfo).findFirst().orElse(null);
+		final List<PriceInfo> priceInfoList = uoms.stream().filter(StorePriceExtractor::isEaOrKgUom).map(StorePriceExtractor::createPriceInfo).findFirst().orElse(null);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
 
-	private static boolean isEaUom(I0165Message.Uom uom) {
-		return uom.getStdUom().equalsIgnoreCase(Constant.EA);
+	private static boolean isEaOrKgUom(I0165Message.Uom uom) {
+		return uom.getStdUom().equalsIgnoreCase(Constant.EA) || uom.getStdUom().equalsIgnoreCase(Constant.KG);
 	}
 
 	private static List<PriceInfo> createPriceInfo(I0165Message.Uom uom) {
