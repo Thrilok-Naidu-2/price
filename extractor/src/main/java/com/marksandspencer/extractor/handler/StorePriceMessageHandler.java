@@ -51,6 +51,8 @@ public class StorePriceMessageHandler {
 		try {
 			MDC.put("transactionId", UUID.randomUUID().toString());
 			MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
+			MDC.put("topic", record.topic());
+
 			logger.info("Reading message from Kafka");
 			String xmlMessage = (String) record.value();
 			i0165Message = i0165Parser.parse(xmlMessage);

@@ -47,7 +47,7 @@ public class PriceMessageUpdateHandlerTest {
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
-		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence()).thenReturn(newPrice);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 		priceMessageUpdateHandler.processPrice(priceList);
 		verify(priceRepository, times(1)).save(newPrice);
 	}
@@ -60,8 +60,8 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 
-		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence()).thenReturn(newPrice);
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged()).thenReturn(newPrice);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(newPrice);
 
 		priceMessageUpdateHandler.processPrice(priceList);
 
@@ -72,16 +72,14 @@ public class PriceMessageUpdateHandlerTest {
 	public void shouldUpdateExistingPriceForExistingHierarchyType() {
 		final Price existingPrice = PriceFactory.getExistingPrice();
 		List<PriceHierarchy> priceHierarchies = priceList.get(0).getPriceHierarchies();
-		String nodeId = priceHierarchies.get(0).getNodeId();
 		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
 
-		when(priceAssembler.getNewNodeId()).thenReturn(nodeId);
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 
-		when(priceHelper.filterByNodeId(existingPrice, nodeId)).thenReturn(priceHierarchies);
-		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence()).thenReturn(newPrice);
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged()).thenReturn(newPrice);
+		when(priceHelper.filterExistingPriceByNodeId(existingPrice, newPrice)).thenReturn(priceHierarchies);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(newPrice);
 
 		priceMessageUpdateHandler.processPrice(priceList);
 
