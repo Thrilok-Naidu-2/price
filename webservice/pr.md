@@ -22,4 +22,5 @@
 _______________________________________________ 
 _______________________________________________
 * triggering a build ot test the soapui on dev
+* triggering for change in kubeconfi
 

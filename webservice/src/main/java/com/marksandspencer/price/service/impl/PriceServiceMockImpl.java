@@ -3,6 +3,7 @@ package com.marksandspencer.price.service.impl;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
 import org.springframework.data.domain.Page;
@@ -37,6 +38,11 @@ public class PriceServiceMockImpl implements PriceService {
 
 	@Override
 	public String getPriceHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
+		return PriceFactory.getPrice().toString();
+	}
+
+	@Override
+	public String getPriceHistories(ProductIds productIds, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
 		return PriceFactory.getPrice().toString();
 	}
 }
