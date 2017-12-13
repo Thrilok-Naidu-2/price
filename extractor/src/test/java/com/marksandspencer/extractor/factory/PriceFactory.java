@@ -10,6 +10,7 @@ import com.marksandspencer.utils.datetime.InstantUtils;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 
 public class PriceFactory {
@@ -178,5 +179,41 @@ public class PriceFactory {
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
 
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), mainchainPriceHierarchy, storePriceHierarchy);
+	}
+
+	public static Price getPriceWithMainChainSiteAndRetailAndTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_1)
+						.validTo(LocalDate.now().plus(5, ChronoUnit.DAYS))
+						.amount(new BigDecimal(AMOUNT_13))
+						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_1)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_23))
+						.build()
+		);
+
+		return PriceFactory.buildPrice(Instant.now(), priceHierarchy);
+	}
+
+	public static Price getExpectedPriceWithMainChainSiteAndRetailAndTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_1)
+						.validTo(LocalDate.now().plus(5, ChronoUnit.DAYS))
+						.amount(new BigDecimal(AMOUNT_13))
+						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(LocalDate.now().plus(6, ChronoUnit.DAYS))
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_23))
+						.build()
+		);
+
+		return PriceFactory.buildPrice(Instant.now(), priceHierarchy);
 	}
 }
