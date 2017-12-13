@@ -29,7 +29,7 @@ mocked:
   data: false
 logging:
   level.root: ERROR
-logging.level.org.springframework: INFO
+logging.level.com.marksandspencer: DEBUG
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
