@@ -28,7 +28,7 @@ spring:
 mocked:
   data: false
 logging:
-  level: debug
+  level.root: ERROR
 logging.level.org.springframework: INFO
 kafka:
   bootstrap-server: localhost:9092

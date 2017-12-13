@@ -25,6 +25,8 @@ public class PriceFactory {
 
 	private static final Instant CREATED_TIMESTAMP_DEFAULT = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13Z");
 
+	private static final Instant CREATED_TIMESTAMP_RETAIL_TPR = InstantUtils.fromIsoDateTime("2017-12-13T07:01:13Z");
+
 	private static final Instant CREATED_TIMESTAMP_PAST = CREATED_TIMESTAMP_DEFAULT.minusSeconds(SECONDS_IN_HOUR);
 
 	private static final Instant CREATED_TIMESTAMP_FUTURE = CREATED_TIMESTAMP_DEFAULT.plusSeconds(SECONDS_IN_HOUR);
@@ -46,6 +48,10 @@ public class PriceFactory {
 	private static final LocalDate VALID_TO_DATE_3 = LocalDate.parse("2017-09-29");
 
 	private static final LocalDate VALID_FROM_DATE_4 = LocalDate.parse("2017-09-30");
+
+	private static final LocalDate VALID_FROM_DATE_5 = LocalDate.parse("2017-02-24");
+
+	private static final LocalDate VALID_TO_DATE_5 = LocalDate.parse("2017-12-30");
 
 	private static final String PRICE_TYPE_INDICATOR_PROMOTIONAL = "TPR";
 
@@ -184,8 +190,8 @@ public class PriceFactory {
 	public static Price getPriceWithMainChainSiteAndRetailAndTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_1)
-						.validTo(LocalDate.now().plus(5, ChronoUnit.DAYS))
+						.validFrom(VALID_FROM_DATE_5)
+						.validTo(VALID_TO_DATE_5)
 						.amount(new BigDecimal(AMOUNT_13))
 						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
 						.build(),
@@ -196,24 +202,24 @@ public class PriceFactory {
 						.build()
 		);
 
-		return PriceFactory.buildPrice(Instant.now(), priceHierarchy);
+		return PriceFactory.buildPrice(CREATED_TIMESTAMP_RETAIL_TPR, priceHierarchy);
 	}
 
 	public static Price getExpectedPriceWithMainChainSiteAndRetailAndTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_1)
-						.validTo(LocalDate.now().plus(5, ChronoUnit.DAYS))
+						.validTo(VALID_TO_DATE_5)
 						.amount(new BigDecimal(AMOUNT_13))
 						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
 						.build(),
 				new PriceInfoBuilder()
-						.validFrom(LocalDate.now().plus(6, ChronoUnit.DAYS))
+						.validFrom(VALID_TO_DATE_5.plus(1, ChronoUnit.DAYS))
 						.validTo(VALID_TO_DATE_DEFAULT)
 						.amount(new BigDecimal(AMOUNT_23))
 						.build()
 		);
 
-		return PriceFactory.buildPrice(Instant.now(), priceHierarchy);
+		return PriceFactory.buildPrice(CREATED_TIMESTAMP_RETAIL_TPR, priceHierarchy);
 	}
 }

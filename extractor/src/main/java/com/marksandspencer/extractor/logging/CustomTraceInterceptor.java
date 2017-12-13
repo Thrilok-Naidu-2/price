@@ -42,7 +42,7 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
 		final AspectJExpressionPointcut pointcut = new AspectJExpressionPointcut();
 		pointcut.setExpression("execution(* com.marksandspencer.extractor.parser..*.*(..)) ||"
 				+ " execution(* com.marksandspencer.extractor.kafka..*.*(..)) || execution(* com.marksandspencer.extractor.domain..*.*(..)) ||"
-				+ " execution(* com.marksandspencer.extractor.repository..*.*(..)) || execution(* com.marksandspencer.extractor.service..*.*(..)) ||"
+				+ " execution(* com.marksandspencer.extractor.service..*.*(..)) ||"
 				+ " execution(* com.marksandspencer.extractor.handler..*.*(..)) || execution(* com.marksandspencer.extractor.component..*.*(..))");
 		return new DefaultPointcutAdvisor(pointcut, customizableTraceInterceptor());
 	}

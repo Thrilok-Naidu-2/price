@@ -28,12 +28,16 @@ public class PriceAssemblerTest {
 
 	@Test
 	public void shouldTestFilterPastDatesAndArrangeDatesInSequence() {
-		/*Price price = PriceFactory.getPriceWithMainChainSiteAndRetailAndTpr();
-		Price expectedPrice = PriceFactory.getExpectedPriceWithMainChainSiteAndRetailAndTpr();
+		Price price = PriceFactory.getPriceWithMainChainSiteAndRetailAndTpr();
 		List<PriceInfo> priceInfoList = price.getPriceHierarchies().get(0).getPriceInfoList();
-		when(pricehelper.filterPastDatesAndArrangeDatesInSequence(priceInfoList, price.getCreatedTimeStamp())).thenReturn(priceInfoList);
+
+		Price expectedPrice = PriceFactory.getExpectedPriceWithMainChainSiteAndRetailAndTpr();
+		List<PriceInfo> expectedPriceInfoList = expectedPrice.getPriceHierarchies().get(0).getPriceInfoList();
+
+		when(pricehelper.filterPastDatesAndArrangeDatesInSequence(priceInfoList, price.getCreatedTimeStamp())).thenReturn(expectedPriceInfoList);
 		Price updatedPrice  = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price);
-		assertThat(updatedPrice, is(expectedPrice));*/
+
+		assertThat(updatedPrice, is(expectedPrice));
 
 	}
 }
