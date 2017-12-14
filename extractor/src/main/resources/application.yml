@@ -37,7 +37,7 @@ kafka:
     topic: I0020
   i0165:
     topic: I0165
-  group: local_priceextractor_01h
+  group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
 
@@ -57,13 +57,13 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_V2_Test
+      collectionName: Price_v2
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: 51.140.97.12:9092
+  bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   group: dev_priceextractor_01
   handler:
