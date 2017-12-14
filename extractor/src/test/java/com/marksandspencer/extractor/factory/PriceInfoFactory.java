@@ -192,15 +192,4 @@ public class PriceInfoFactory {
 				.validTo(getDateInDaysFromToday(validToDay))
 				.build();
 	}
-
-	public static PriceInfo buildFilteredPriceArrangedInSequence() {
-		return new PriceInfoBuilder()
-				.validFrom(VALID_FROM_DATE_2)
-				.validTo(VALID_TO_DATE_2)
-				.priceTypeCondition(TEMP_PRICE_REDUCTION)
-				.amount(AMOUNT_14)
-				.currency("EUR")
-				.build();
-	}
-
 }
