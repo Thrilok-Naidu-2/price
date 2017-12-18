@@ -18,7 +18,9 @@ import java.time.LocalDate;
         "validTo",
         "amount",
         "priceTypeIndicator",
-        "currency"
+        "currency",
+        "unitQty",
+        "unitOfPrice"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -52,6 +54,14 @@ public class PriceInfo {
     @JsonProperty
     @Field(value = "markdownIndicator")
     private boolean markdownIndicator;
+
+    @JsonProperty
+    @Field(value = "unitQty")
+    private int unitQty;
+
+    @JsonProperty
+    @Field(value = "unitOfPrice")
+    private String unitOfPrice;
 
     public LocalDate getValidFrom() {
         return validFrom;
@@ -101,6 +111,22 @@ public class PriceInfo {
         this.markdownIndicator = markdownIndicator;
     }
 
+    public int getUnitQty() {
+        return unitQty;
+    }
+
+    public void setUnitQty(final int unitQty) {
+        this.unitQty = unitQty;
+    }
+
+    public String getUnitOfPrice() {
+        return unitOfPrice;
+    }
+
+    public void setUnitOfPrice(final String unitOfPrice) {
+        this.unitOfPrice = unitOfPrice;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -116,6 +142,8 @@ public class PriceInfo {
                 .append(priceTypeCondition, priceInfo.priceTypeCondition)
                 .append(currency, priceInfo.currency)
                 .append(markdownIndicator, priceInfo.markdownIndicator)
+                .append(unitOfPrice, priceInfo.unitOfPrice)
+                .append(unitQty, priceInfo.unitQty)
                 .isEquals();
     }
 
@@ -128,6 +156,8 @@ public class PriceInfo {
                 .append(priceTypeCondition)
                 .append(currency)
                 .append(markdownIndicator)
+                .append(unitOfPrice)
+                .append(unitQty)
                 .toHashCode();
     }
 
@@ -140,6 +170,8 @@ public class PriceInfo {
                 + ", priceTypeCondition='" + priceTypeCondition + '\''
                 + ", currency='" + currency + '\''
                 + ", markdownIndicator='" + markdownIndicator + '\''
+                + ", unitOfPrice='" + unitOfPrice + '\''
+                + ", unitQty='" + unitQty + '\''
                 + '}';
     }
 }

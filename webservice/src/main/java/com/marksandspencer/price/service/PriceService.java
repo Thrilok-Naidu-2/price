@@ -14,13 +14,13 @@ public interface PriceService {
 
 	Page<PriceListing> getPricesListings(final Pageable pageable);
 
-	List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate);
+	List<Price> getPrices(final List<String> productIds, final PriceHierarchy.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate);
 
 	Price getPrice(final String productId);
 
-	Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate);
+	Price getPrice(final String productId, final PriceHierarchy.Level level, final String nodeId,  final LocalDate startDate, final LocalDate endDate);
 
-	String getPriceHistory(final String productId, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate);
+	String getPriceHistory(final String productId, final PriceHierarchy.Level level, final String nodeId,  final LocalDate startDate, final LocalDate endDate);
 
-	String getPriceHistories(final ProductIds productIds, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate);
+	String getPriceHistories(final ProductIds productIds, final PriceHierarchy.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate);
 }
