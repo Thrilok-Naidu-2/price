@@ -27,22 +27,22 @@ public class PriceServiceMockImpl implements PriceService {
 		return PriceFactory.getPrice();
 	}
 
-    public Price getPrice(final String productId, final PriceHierarchy.HierarchyType hierarchyType, final LocalDate startDate, final LocalDate endDate) {
+    public Price getPrice(final String productId, final PriceHierarchy.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
         return PriceFactory.getPrice();
     }
 
 	@Override
-	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.HierarchyType priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
+	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		return Arrays.asList(PriceFactory.getPrice());
 	}
 
 	@Override
-	public String getPriceHistory(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
+	public String getPriceHistory(String productId, final PriceHierarchy.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
 		return PriceFactory.getPrice().toString();
 	}
 
 	@Override
-	public String getPriceHistories(ProductIds productIds, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate) {
+	public String getPriceHistories(ProductIds productIds, final PriceHierarchy.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
 		return PriceFactory.getPrice().toString();
 	}
 }

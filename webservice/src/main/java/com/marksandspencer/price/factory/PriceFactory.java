@@ -88,7 +88,8 @@ public class PriceFactory {
 		priceInfoList.add(priceInfo2);
 
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
+		priceHierarchy.setLevel(PriceHierarchy.Level.PriceList);
+		priceHierarchy.setNodeId("105");
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -118,7 +119,8 @@ public class PriceFactory {
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setHierarchyType(PriceHierarchy.HierarchyType.OUTLET);
+		priceHierarchy.setNodeId("105");
+		priceHierarchy.setLevel(PriceHierarchy.Level.PriceList);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
