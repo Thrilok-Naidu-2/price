@@ -9,5 +9,5 @@
  * redeployment to dev cluster
  * upgraded cpu 
  * testing upgraded cpu again
- * deploying on dev
+ * deploying on dev again
 
