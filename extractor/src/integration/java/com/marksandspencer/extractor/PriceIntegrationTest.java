@@ -50,11 +50,16 @@ public class PriceIntegrationTest {
 
 	private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
+	private final String storePriceMessage = "store-price.xml";
+
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-	@Value("${kafka.topic}")
-	private String topic;
+	@Value("${kafka.i0020.topic}")
+	private String i0020Topic;
+
+	@Value("${kafka.i0165.topic}")
+	private String i0165Topic;
 
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
@@ -86,8 +91,15 @@ public class PriceIntegrationTest {
 	@Test
 	public void testMessagesWithMainchainSiteType() throws Exception {
 		addMessageFromFile(priceFileWithMainChainSiteType);
-		processMessage();
+		processMessage(i0020Topic);
 		assertResponseForFullPriceWithMainChainSite();
+	}
+
+	@Test
+	public void shouldSaveStorePriceMessage() throws Exception {
+		addMessageFromFile(storePriceMessage);
+		processMessage(i0165Topic);
+		assertResponseForStorePrice();
 	}
 
 
@@ -96,7 +108,7 @@ public class PriceIntegrationTest {
 		priceMessage.add(messageFromFile);
 	}
 
-	private void processMessage() throws Exception {
+	private void processMessage(String topic) throws Exception {
 		for (String messageFromFile:priceMessage) {
 			putMessageOnKafka(topic, messageFromFile);
 			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -107,6 +119,12 @@ public class PriceIntegrationTest {
 
 	private void assertResponseForFullPriceWithMainChainSite() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainSite();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForStorePrice() {
+		final Price expectedPrice = PriceFactory.getStorePrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}

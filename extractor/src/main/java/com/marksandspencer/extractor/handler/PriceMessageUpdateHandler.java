@@ -53,13 +53,14 @@ public class PriceMessageUpdateHandler {
 		try {
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (priceHelper.checkPriceIsLatest(newPrice)) {
-				this.priceAssembler.setNewPrice(newPrice);
-				Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence();
+				Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice);
+				logger.info("updatedPrice : " + updatedNewPrice);
+
 				if (existingPrice == null) {
-					priceRepository.save(updatedPrice);
+					priceRepository.save(updatedNewPrice);
 					logger.info("Price Saved Successfully");
 				} else {
-					updateExistingPrice(updatedPrice, existingPrice);
+					updateExistingPrice(updatedNewPrice, existingPrice);
 				}
 			} else {
 				logger.warn("ProductId out of sequence");
@@ -70,15 +71,16 @@ public class PriceMessageUpdateHandler {
 		}
 	}
 
-	private void updateExistingPrice(final Price updatedPrice, final Price existingPrice) {
-		this.priceAssembler.setNewAndExistingPrice(updatedPrice, existingPrice);
-		List<PriceHierarchy> priceHierarchies =  priceHelper.filterByNodeId(existingPrice, this.priceAssembler.getNewNodeId());
+	private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
+		List<PriceHierarchy> priceHierarchies =  priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
 		if (priceHierarchies.size() > 0) {
-			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged();
-			priceRepositoryImpl.removePriceHierarchy(existingPrice.getProductId(), priceAssembler.getExistingNodeId());
+			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice);
+			logger.info("priceWithMergedDates : " + priceWithMergedDates);
+
+			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
 			priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
 		} else {
-			priceRepositoryImpl.updateHierarchy(updatedPrice);
+			priceRepositoryImpl.updateHierarchy(updatedNewPrice);
 		}
 		logger.info("Price Updated Successfully");
 	}

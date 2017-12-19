@@ -43,6 +43,11 @@ public class PriceInfoBuilder {
         return this;
     }
 
+    public PriceInfoBuilder currency(final String currency) {
+        this.currency = currency;
+        return this;
+    }
+
     public PriceInfo build() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);

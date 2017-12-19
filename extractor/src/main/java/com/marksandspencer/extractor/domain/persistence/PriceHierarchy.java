@@ -46,7 +46,7 @@ public class PriceHierarchy {
 
 	@Override
 	public String toString() {
-		return "Price{"
+		return "PriceHierarchy{"
 				+ "level='" + level + '\''
 				+ "nodeId='" + nodeId + '\''
 				+ ", priceInfo='" + priceInfoList.toString() + '\''

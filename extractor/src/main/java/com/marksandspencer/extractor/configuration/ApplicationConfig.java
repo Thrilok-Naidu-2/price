@@ -1,9 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.mongodb.DBCollection;
-import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
@@ -14,8 +11,6 @@ import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.mongodb.core.MongoOperations;
-import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 
@@ -44,34 +39,6 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
         } else {
             return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
         }
-    }
-
-    @Bean
-    public DBCollection getCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
-        if (dbConfig.getNativeMongo()) {
-            return getMongoCollection(securityConfig, dbConfig);
-        } else {
-            return getDocumentDbCollection(securityConfig, dbConfig);
-        }
-    }
-
-    public DBCollection getMongoCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
-        final MongoClient mongoClient = new MongoClient(dbConfig.getHost(), mongoClientOptions(securityConfig));
-        final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, dbConfig.getDatabase());
-        final DBCollection dbCollection =  mongoTemplate.getCollection(dbConfig.getCollectionName());
-        return dbCollection;
-    }
-
-    public DBCollection getDocumentDbCollection(final SecurityConfig securityConfig, final DatabaseConfig dbConfig) {
-        final String connectionString = "mongodb://" + dbConfig.getUsername() + ":"
-                + dbConfig.getPassword() + "@" + dbConfig.getHost() + ":"
-                + dbConfig.getPort() + "/ssl=true";
-
-        final MongoClientURI uri = new MongoClientURI(connectionString, new MongoClientOptions.Builder(mongoClientOptions(securityConfig)));
-        final MongoClient mongoClient = new MongoClient(uri);
-        final MongoOperations mongoTemplate = new MongoTemplate(mongoClient, dbConfig.getDatabase());
-        final DBCollection dbCollection =  mongoTemplate.getCollection(dbConfig.getCollectionName());
-        return dbCollection;
     }
 
     @Bean
