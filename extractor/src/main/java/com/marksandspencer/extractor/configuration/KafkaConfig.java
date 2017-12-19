@@ -50,6 +50,7 @@ public class KafkaConfig {
         return propsMap;
     }
 
+
     @Bean
     public Listener listener() {
         return new Listener();

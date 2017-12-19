@@ -11,6 +11,8 @@ import com.mongodb.DBCollection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -25,8 +27,11 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	@Value("${spring.data.mongodb.collectionName}")
+	private String collectionName;
+
 	@Autowired
-	private DBCollection priceCollection;
+	private MongoTemplate mongoTemplate;
 
 	public void updateHierarchy(final Price price) {
 		final BasicDBObject queryDbo = new BasicDBObject();
@@ -63,6 +68,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 
 		try {
+			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
 			priceCollection.update(queryDbo, updateDbo, false, true);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
@@ -80,6 +86,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		final BasicDBObject removeDbo = new BasicDBObject();
 		removeDbo.put("$pull", new BasicDBObject("priceHierarchies", hierarchyDbo));
 		try {
+			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
 			priceCollection.update(queryDbo, removeDbo, true, true);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while removing price", exception);

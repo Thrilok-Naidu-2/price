@@ -1,112 +1,58 @@
 package com.marksandspencer.extractor.component;
 
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 @Component
 public class PriceAssembler {
-
-	private Price newPrice;
-
-	private Price existingPrice;
-
-	private List<PriceHierarchy> newPriceHierarchy;
-
-	private  List<PriceInfo> newPriceInfo;
-
-	private String newNodeId;
-
-	private String existingNodeId;
-
-	private List<PriceHierarchy> existingPriceHierarchy;
-
-	private  List<PriceInfo> existingPriceInfo;
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
 	private PriceHelper priceHelper;
 
-
-	public void setNewPrice(final Price newPrice) {
-		this.newPrice = newPrice;
-		this.setNewPriceAttributes(newPrice.getPriceHierarchies());
+	public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice) {
+		List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
+		List<PriceInfo> updatedPriceInfo = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfo, newPrice.getCreatedTimeStamp());
+		Price updatedPrice = createPrice(newPrice, updatedPriceInfo);
+		return updatedPrice;
 	}
 
-	private void setNewPriceAttributes(final List<PriceHierarchy> newPriceHierarchy) {
-		this.newPriceHierarchy = newPriceHierarchy;
-		this.setNewPriceHierarchyAttributes(newPriceHierarchy.get(0));
+	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice) {
+		List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
+		List<PriceInfo> existingPriceInfo = getPriceInfo(existingPrice);
+		List<PriceInfo> updatePriceInfo = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
+		Price updatedPrice = createPrice(newPrice, updatePriceInfo);
+		return updatedPrice;
 	}
 
-	private void setNewPriceHierarchyAttributes(final PriceHierarchy newPriceHierarchy) {
-		this.newNodeId = newPriceHierarchy.getNodeId();
-		this.newPriceInfo =  Collections.unmodifiableList(newPriceHierarchy.getPriceInfoList());
+	private List<PriceInfo> getPriceInfo(final Price newPrice) {
+		List<PriceInfo> newPriceInfo = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
+		return newPriceInfo;
 	}
 
-	public void setNewAndExistingPrice(final Price newPrice, final Price existingPrice) {
-		this.newPrice = newPrice;
-		this.existingPrice = existingPrice;
-		this.setNewPriceAttributes(newPrice.getPriceHierarchies());
-		this.setExistingPriceAttributes(existingPrice.getPriceHierarchies());
+	private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo) {
+		Price price = new Price();
+		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
+		price.setProductId(newPrice.getProductId());
+		price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfo, newPrice.getPriceHierarchies().get(0)));
+		return price;
 	}
 
-	private void setExistingPriceAttributes(final List<PriceHierarchy> existingPriceHierarchy) {
-		this.existingPriceHierarchy = existingPriceHierarchy;
-		List<PriceHierarchy> filteredPriceHierarchy = priceHelper.filterByNodeId(existingPrice, newNodeId);
-		if (filteredPriceHierarchy != null && filteredPriceHierarchy.size() > 0 ) {
-			this.setExistingPriceHierarchyAttributes(filteredPriceHierarchy.get(0));
-		}
-	}
-
-	private void setExistingPriceHierarchyAttributes(final PriceHierarchy existingPriceHierarchy) {
-		this.existingNodeId = existingPriceHierarchy.getNodeId();
-		this.existingPriceInfo = Collections.unmodifiableList(existingPriceHierarchy.getPriceInfoList());
-	}
-
-	private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo) {
+	private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo, final PriceHierarchy newPriceHierarchy) {
 		List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setNodeId(newNodeId);
-		priceHierarchy.setLevel(Constant.LEVEL);
+		priceHierarchy.setNodeId(newPriceHierarchy.getNodeId());
+		priceHierarchy.setLevel(newPriceHierarchy.getLevel());
 		priceHierarchy.setPriceInfoList(updatedPriceInfo);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
-
-	public Price returnPriceWithValidDatesArrangedinSequence() {
-		Price price = new Price();
-		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
-		price.setProductId(newPrice.getProductId());
-		priceHelper.setCreatedTimestamp(newPrice.getCreatedTimeStamp());
-		List<PriceInfo> updatedPriceInfo = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfo);
-		price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfo));
-		return price;
-	}
-
-	public Price returnPriceWithExistingAndNewDatesMerged() {
-		Price price = new Price();
-		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
-		price.setProductId(newPrice.getProductId());
-		priceHelper.setCreatedTimestamp(newPrice.getCreatedTimeStamp());
-		List<PriceInfo> updatePriceInfo = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
-		price.setPriceHierarchies(createPriceHierarchy(updatePriceInfo));
-		return price;
-	}
-
-
-
-	public String getNewNodeId() {
-		return newNodeId;
-	}
-
-	public String getExistingNodeId() {
-		return existingNodeId;
-	}
-
 }

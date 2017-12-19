@@ -32,7 +32,7 @@ public class PriceMessageHandler {
 
 	public void processMessage(final ConsumerRecord<?, ?> record) {
 		try {
-			I0020Message i0020Message = returnI0020Message(record);
+			I0020Message i0020Message = getI0020Message(record);
 
 			logMessageId(i0020Message);
 
@@ -45,11 +45,13 @@ public class PriceMessageHandler {
 		}
 	}
 
-	private I0020Message returnI0020Message(final ConsumerRecord<?, ?> record) {
+	private I0020Message getI0020Message(final ConsumerRecord<?, ?> record) {
 		I0020Message i0020Message = null;
 		try {
 			MDC.put("transactionId", UUID.randomUUID().toString());
 			MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
+			MDC.put("topic", record.topic());
+
 			logger.info("Reading message from Kafka");
 			String xmlMessage = (String) record.value();
 			i0020Message = i0020Parser.parse(xmlMessage);

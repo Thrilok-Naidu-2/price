@@ -25,18 +25,13 @@ public class PriceHelper {
 	@Autowired
 	private PriceRepository priceRepository;
 
-	private Instant createdTimestamp;
 
-	public void setCreatedTimestamp(Instant createdTimestamp) {
-		this.createdTimestamp = createdTimestamp;
-	}
-
-	public List<PriceInfo> filterPastDatesAndArrangeDatesInSequence(final List<PriceInfo> priceInfoList) {
+	public List<PriceInfo> filterPastDatesAndArrangeDatesInSequence(final List<PriceInfo> priceInfoList, Instant createdTimestamp) {
 		List<PriceInfo> updatedPriceinfo = new ArrayList<>();
 		LocalDate tempValidFrom = null;
 		LocalDate tempValidTo = null;
 		for (PriceInfo priceInfo : priceInfoList) {
-			if (isPriceDatesValidForCurrentTimestamp(priceInfo)) {
+			if (isPriceDatesValidForCurrentTimestamp(priceInfo, createdTimestamp)) {
 				if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(Constant.TPR)) {
 					tempValidFrom = priceInfo.getValidFrom();
 					tempValidTo = priceInfo.getValidTo();
@@ -78,6 +73,10 @@ public class PriceHelper {
 		return price.getPriceHierarchies().stream().filter(t -> t.getNodeId().equalsIgnoreCase(nodeId)).collect(Collectors.toList());
 	}
 
+	public List<PriceHierarchy> filterExistingPriceByNodeId(final Price existingPrice, final Price newPrice) {
+		String nodeId = newPrice.getPriceHierarchies().get(0).getNodeId();
+		return filterByNodeId(existingPrice, nodeId);
+	}
 
 	public boolean checkPriceIsLatest(final Price newPrice) {
 		final Price existingPrice = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getNodeId());
@@ -95,7 +94,7 @@ public class PriceHelper {
 		return (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo()));
 	}
 
-	private boolean isPriceDatesValidForCurrentTimestamp(PriceInfo newPriceInfo) {
+	private boolean isPriceDatesValidForCurrentTimestamp(PriceInfo newPriceInfo, Instant createdTimestamp) {
 		boolean isPriceValidForCurrentTimestamp = false;
 		Instant validFrom = DateUtils.parseLocalDateToInstant(newPriceInfo.getValidFrom());
 		Instant validTo = DateUtils.parseLocalDateToInstant(newPriceInfo.getValidTo());
