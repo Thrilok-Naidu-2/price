@@ -65,6 +65,8 @@ security:
 kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
+  i0020:
+    topic: I0020_V1
   group: dev_priceextractor_02
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
