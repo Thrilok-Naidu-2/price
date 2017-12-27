@@ -42,6 +42,10 @@ import static org.mockito.Mockito.when;
 
 import static com.marksandspencer.price.utility.Constants.JSON_PRICE;
 import static com.marksandspencer.price.utility.Constants.JSON_PRICES;
+import static com.marksandspencer.price.utility.Constants.ACTUAL_JSON_PRICES;
+import static com.marksandspencer.price.utility.Constants.ACTUAL_JSON_PRICE;
+
+
 
 public class PriceServiceTest {
 	
@@ -190,7 +194,7 @@ public class PriceServiceTest {
         LocalDate endDate = LocalDate.now().minusMonths(4);
         when(securityConfig.getUser()).thenReturn(user);
         when(priceHistoryConfig.getEndpoint()).thenReturn(URI.create("http://localhost"));
-        when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<>(PRICE_1.toString(), HttpStatus.OK));
+        when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<>(ACTUAL_JSON_PRICE, HttpStatus.OK));
 
         String price = priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, startDate, endDate);
 
@@ -211,7 +215,7 @@ public class PriceServiceTest {
         when(securityConfig.getUser()).thenReturn(user);
         when(priceHistoryConfig.getEndpoint()).thenReturn(URI.create("http://localhost"));
 
-        when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<>(Arrays.asList(PRICE_1, PRICE_2).toString(), HttpStatus.OK));
+        when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<>(ACTUAL_JSON_PRICES, HttpStatus.OK));
 
         String prices = priceService.getPriceHistories(prodIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, startDate, endDate);
 

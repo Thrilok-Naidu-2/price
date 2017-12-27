@@ -19,7 +19,9 @@
             "amount": "23.00",
             "priceTypeCondition": "RETAIL",
             "currency": "GBP",
-            "markdownIndicator":"false"
+            "markdownIndicator":"false",
+            "unitQty":"1",
+            "unitOfPrice":"EA",
           },
           {
             "validFrom": "2017-06-28",

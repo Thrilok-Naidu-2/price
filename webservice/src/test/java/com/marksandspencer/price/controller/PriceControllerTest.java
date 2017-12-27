@@ -35,7 +35,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import static com.marksandspencer.price.utility.Constants.JSON_PRICE;
+import static com.marksandspencer.price.utility.Constants.ACTUAL_JSON_PRICE;
 import static com.marksandspencer.price.utility.Constants.JSON_PRICES;
+import static com.marksandspencer.price.utility.Constants.ACTUAL_JSON_PRICES;
 
 public class PriceControllerTest {
 
@@ -89,9 +91,9 @@ public class PriceControllerTest {
 
     private static final String POST_PRODUCT_IDS = "{ \"productIds\": [\"" + PRODUCT_ID + "\", \"" + PRODUCT_ID_2 + "\"]}";
 
-    private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/OUTLET";
+    private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PriceList/105";
 
-    private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/OUTLET";
+    private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PriceList/105";
 
     private final PriceService priceService = mock(PriceServiceImpl.class);
 
@@ -257,7 +259,7 @@ public class PriceControllerTest {
     public void shouldGetRetailPriceHistoryByProductIdAndStartdateAndEnddatePriceHierarchy() {
         when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
         when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
-        when(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(PRICE.toString());
+        when(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(ACTUAL_JSON_PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -276,7 +278,7 @@ public class PriceControllerTest {
         prodIds.setProductIds(productsIds);
         when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
         when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
-        when(priceService.getPriceHistories(prodIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(Arrays.asList(PRICE, PRICE_2).toString());
+        when(priceService.getPriceHistories(prodIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(ACTUAL_JSON_PRICES);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
