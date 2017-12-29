@@ -17,12 +17,12 @@ jvm: 900m
 profile: dev
 queue:  MS_AZ.PRODPRC_CDF_I020.ERQ
 blobqueue: MS_AZ.PRODPRC_CDF_I020.BLOB
-kafkatopic: I0020
+kafkatopic: I0020_V1
 containername: I0020
 defaultEndPointProtocol: https
 accountName: devmqblobstore
 endPointSuffix: core.windows.net
-kafkaBootstrap-server: 51.140.97.12:9092
+kafkaBootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
 kafkaTimeout: 10000
 kafkaAcks: all
 kafkaMaxrequest-size: "25000000"
