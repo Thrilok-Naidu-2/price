@@ -4,5 +4,6 @@
 - triggering a new build to check the price jmsbridge concourse pipeline
 - triggering a new build to check the cluster resource values
 - updating jmsbridge 
-- triggering bridge  
+- triggering bridge
+- triggering jmsbridge again for test again
 
