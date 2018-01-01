@@ -2,7 +2,7 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceList;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.ProductIds;
@@ -59,7 +59,7 @@ public class PriceController {
 	}
 
     @RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json", "application/xml"})
-    public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable  final PriceHierarchy.Level level,
+    public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable  final PriceEnums.Level level,
 																					   @PathVariable final String nodeId,
                                                                                        @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
@@ -73,7 +73,7 @@ public class PriceController {
 
     @RequestMapping(value = "/v1/retailPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
     public ResponseEntity getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
-                                                                                     @PathVariable final PriceHierarchy.Level level,
+                                                                                     @PathVariable final PriceEnums.Level level,
                                                                                      @PathVariable final String nodeId,
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {

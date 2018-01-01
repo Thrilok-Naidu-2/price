@@ -1,10 +1,11 @@
 package com.marksandspencer.price.service.impl;
 
+import com.marksandspencer.price.cache.CacheLoader;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -80,18 +81,18 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public Price getPrice(final String productId, final PriceHierarchy.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
+	public Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		Price price = priceRepository.findByProductIdAndNodeId(productId, nodeId);
 		if (price == null) {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
-		Price priceFilteredByNodeId = filterPriceListByNodeId(price, nodeId);
-		return CommonUtils.hasEmptyObjects(startDate, endDate) ? price : filterPriceListByDate(priceFilteredByNodeId, startDate, endDate);
+		Price priceFilteredByNodeIdAndLevel = filterPriceByNodeIdAndLevel(price, nodeId, level);
+		return CommonUtils.hasEmptyObjects(startDate, endDate) ? price : filterPriceListByDate(priceFilteredByNodeIdAndLevel, startDate, endDate);
 	}
 
 	@Override
-	public List<Price> getPrices(final List<String> productIds, final PriceHierarchy.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
-		List<Price> prices = priceRepository.findByProductIdInAndNodeId(productIds, nodeId).stream().map(price -> filterPriceListByNodeId(price, nodeId)).collect(Collectors.toList());
+	public List<Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
+		List<Price> prices = priceRepository.findByProductIdInAndNodeId(productIds, nodeId).stream().map(price -> filterPriceByNodeIdAndLevel(price, nodeId, level)).collect(Collectors.toList());
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
 			return prices;
 		} else {
@@ -100,17 +101,18 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public String getPriceHistory(String productId, final PriceHierarchy.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
+	public String getPriceHistory(String productId, final PriceEnums.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
         return getHistory(productId, level, nodeId, startDate, endDate);
 	}
 
 	@Override
-	public String getPriceHistories(ProductIds productIds, final PriceHierarchy.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
+	public String getPriceHistories(ProductIds productIds, final PriceEnums.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
 		return getHistories(productIds, level, nodeId , startDate, endDate);
 	}
 
-	private Price filterPriceListByNodeId(final Price price, final String nodeId) {
-		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList()));
+	private Price filterPriceByNodeIdAndLevel(final Price price, final String nodeId, final PriceEnums.Level level) {
+		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())
+				&& level.value().equalsIgnoreCase(priceHierarchy.getLevel().value())).collect(Collectors.toList()));
 		return price;
 	}
 
@@ -136,7 +138,7 @@ public class PriceServiceImpl implements PriceService {
 		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
 	}
 
-	private String getHistory(String productId, PriceHierarchy.Level level, String nodeId, LocalDate startDate, LocalDate endDate) {
+	private String getHistory(String productId, PriceEnums.Level level, String nodeId, LocalDate startDate, LocalDate endDate) {
 		String priceHierarchy = getHierarchyType(nodeId);
 		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceHistoryConfig.getEndpoint() + PATH + productId + "/" + priceHierarchy);
 		builder.queryParam("startDate", startDate);
@@ -145,7 +147,7 @@ public class PriceServiceImpl implements PriceService {
 		return restTemplate.exchange(builder.toUriString(), HttpMethod.GET, requestEntity, String.class).getBody();
  	}
 
- 	private String getHistories(ProductIds productIds, PriceHierarchy.Level level, String nodeId, LocalDate startDate, LocalDate endDate) {
+ 	private String getHistories(ProductIds productIds, PriceEnums.Level level, String nodeId, LocalDate startDate, LocalDate endDate) {
 		String priceHierarchy = getHierarchyType(nodeId);
 		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceHistoryConfig.getEndpoint() + PATH + "/" + priceHierarchy);
 		builder.queryParam("startDate", startDate);
@@ -161,6 +163,10 @@ public class PriceServiceImpl implements PriceService {
 		}  else if (nodeId.equalsIgnoreCase(Constant.OUTLET_SITENO)) {
 			hierarchyType = Constant.OUTLET;
 		}
+		if (hierarchyType == null) {
+			throw new RuntimeException("No hierarchyType Found for nodeId" + nodeId);
+		}
 		return hierarchyType;
 	}
+
 }

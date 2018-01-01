@@ -2,6 +2,7 @@ package com.marksandspencer.price.factory;
 
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceForm;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -74,21 +75,21 @@ public class PriceFactory {
 		priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
 		priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
 		priceInfo.setCurrency("Euro");
-		priceInfo.setPriceTypeCondition("priceTypeIndicator");
+		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
 
 		final PriceInfo priceInfo2 = new PriceInfo();
 		priceInfo2.setAmount("10030");
 		priceInfo2.setValidFrom(LocalDate.parse("2017-05-08"));
 		priceInfo2.setValidTo(LocalDate.parse("2020-05-08"));
 		priceInfo2.setCurrency("Euro");
-		priceInfo2.setPriceTypeCondition("priceTypeIndicator");
+		priceInfo2.setConditionType(PriceEnums.ConditionType.RETAIL);
 
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList<PriceInfo>();
 		priceInfoList.add(priceInfo);
 		priceInfoList.add(priceInfo2);
 
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setLevel(PriceHierarchy.Level.PriceList);
+		priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
 		priceHierarchy.setNodeId("105");
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
@@ -115,12 +116,12 @@ public class PriceFactory {
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
 		priceInfo.setCurrency("Euro");
-		priceInfo.setPriceTypeCondition("priceTypeIndicator");
+		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		priceHierarchy.setNodeId("105");
-		priceHierarchy.setLevel(PriceHierarchy.Level.PriceList);
+		priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();

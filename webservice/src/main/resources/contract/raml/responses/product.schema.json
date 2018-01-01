@@ -20,9 +20,9 @@
                 "description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table",
                 "type": "string",
                 "enum": [
-                  "Organisation",
-                  "PriceList",
-                  "Store"
+                  "ORGANISATION",
+                  "PRICELST",
+                  "STORE"
                 ]
               },
               "nodeID": {
@@ -62,7 +62,8 @@
                       "enum": [
                         "KGM",
                         "EA",
-                        "UNKNOWN"
+                        "UNKNOWN",
+                        "NotDefined"
                       ]
                     },
                     "markdownIndicator": {
@@ -74,7 +75,8 @@
                       "type": "string",
                       "enum": [
                         "Retail",
-                        "TPR"
+                        "TPR",
+                        "NotDefined"
                       ]
                     },
                     "conditionTypeSAP": {
@@ -82,7 +84,8 @@
                       "type": "string",
                       "enum": [
                         "VKP0",
-                        "VKA0"
+                        "VKA0",
+                        "NotDefined"
                       ]
                     },
                     "currency": {

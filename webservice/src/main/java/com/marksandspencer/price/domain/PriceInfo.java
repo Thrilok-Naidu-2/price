@@ -17,10 +17,11 @@ import java.time.LocalDate;
         "validFrom",
         "validTo",
         "amount",
-        "priceTypeIndicator",
+        "conditionType",
         "currency",
         "unitQty",
-        "unitOfPrice"
+        "unitOfPrice",
+        "conditionTypeSap"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -44,8 +45,8 @@ public class PriceInfo {
     private String amount;
 
     @JsonProperty
-    @Field(value = "priceTypeCondition")
-    private String priceTypeCondition;
+    @Field(value = "conditionType")
+    private PriceEnums.ConditionType conditionType;
 
     @JsonProperty
     @Field(value = "currency")
@@ -61,7 +62,11 @@ public class PriceInfo {
 
     @JsonProperty
     @Field(value = "unitOfPrice")
-    private String unitOfPrice;
+    private PriceEnums.UnitOfPrice unitOfPrice;
+
+    @JsonProperty
+    @Field(value = "conditionTypeSap")
+    private PriceEnums.ConditionTypeSap conditionTypeSap;
 
     public LocalDate getValidFrom() {
         return validFrom;
@@ -87,12 +92,12 @@ public class PriceInfo {
         this.amount = amount;
     }
 
-    public String getPriceTypeCondition() {
-        return priceTypeCondition;
+    public PriceEnums.ConditionType getConditionType() {
+        return conditionType;
     }
 
-    public void setPriceTypeCondition(final String priceTypeCondition) {
-        this.priceTypeCondition = priceTypeCondition;
+    public void setConditionType(final PriceEnums.ConditionType conditionType) {
+        this.conditionType = conditionType;
     }
 
     public String getCurrency() {
@@ -119,12 +124,20 @@ public class PriceInfo {
         this.unitQty = unitQty;
     }
 
-    public String getUnitOfPrice() {
+    public PriceEnums.UnitOfPrice getUnitOfPrice() {
         return unitOfPrice;
     }
 
-    public void setUnitOfPrice(final String unitOfPrice) {
+    public void setUnitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice) {
         this.unitOfPrice = unitOfPrice;
+    }
+
+    public PriceEnums.ConditionTypeSap getConditionTypeSap() {
+        return conditionTypeSap;
+    }
+
+    public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
+        this.conditionTypeSap = conditionTypeSap;
     }
 
     @Override
@@ -139,11 +152,12 @@ public class PriceInfo {
                 .append(validFrom, priceInfo.validFrom)
                 .append(validTo, priceInfo.validTo)
                 .append(amount, priceInfo.amount)
-                .append(priceTypeCondition, priceInfo.priceTypeCondition)
+                .append(conditionType, priceInfo.conditionType)
                 .append(currency, priceInfo.currency)
                 .append(markdownIndicator, priceInfo.markdownIndicator)
                 .append(unitOfPrice, priceInfo.unitOfPrice)
                 .append(unitQty, priceInfo.unitQty)
+                .append(conditionTypeSap, priceInfo.conditionTypeSap)
                 .isEquals();
     }
 
@@ -153,11 +167,12 @@ public class PriceInfo {
                 .append(validFrom)
                 .append(validTo)
                 .append(amount)
-                .append(priceTypeCondition)
+                .append(conditionType)
                 .append(currency)
                 .append(markdownIndicator)
                 .append(unitOfPrice)
                 .append(unitQty)
+                .append(conditionTypeSap)
                 .toHashCode();
     }
 
@@ -167,11 +182,12 @@ public class PriceInfo {
                 + "validFrom='" + validFrom + '\''
                 + ", validTo='" + validTo + '\''
                 + ", amount='" + amount + '\''
-                + ", priceTypeCondition='" + priceTypeCondition + '\''
+                + ", conditionType='" + conditionType + '\''
                 + ", currency='" + currency + '\''
                 + ", markdownIndicator='" + markdownIndicator + '\''
                 + ", unitOfPrice='" + unitOfPrice + '\''
                 + ", unitQty='" + unitQty + '\''
+                + ", conditionTypeSap='" + conditionTypeSap + '\''
                 + '}';
     }
 }

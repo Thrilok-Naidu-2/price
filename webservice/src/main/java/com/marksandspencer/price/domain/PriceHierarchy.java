@@ -21,7 +21,7 @@ public class PriceHierarchy {
 
     @JsonProperty
     @Field(value = "level")
-    private Level level;
+    private PriceEnums.Level level;
 
     @JsonProperty
     @Field(value = "nodeId")
@@ -39,11 +39,11 @@ public class PriceHierarchy {
         this.priceInfoList = priceInfoList;
     }
 
-    public Level getLevel() {
+    public PriceEnums.Level getLevel() {
         return level;
     }
 
-    public void setLevel(final Level level) {
+    public void setLevel(final PriceEnums.Level level) {
         this.level = level;
     }
 
@@ -88,33 +88,4 @@ public class PriceHierarchy {
                 + '}';
     }
 
-    public enum Level {
-
-        Organisation("Organisation"),
-        PriceList("PriceList"),
-        Store("Store");
-
-        private final String value;
-
-        Level(final String value) {
-            this.value = value;
-        }
-
-        public String getValue() {
-            return value;
-        }
-
-        @Override
-        public String toString() {
-            return this.value;
-        }
-
-        public static Level fromValue(final String value) {
-            return stream(Level.values()).filter(type -> type.getValue().equals(value)).findFirst().orElse(null);
-        }
-
-        public static boolean isValid(final String value) {
-            return fromValue(value) != null;
-        }
-    }
 }
