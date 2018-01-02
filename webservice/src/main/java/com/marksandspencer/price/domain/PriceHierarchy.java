@@ -9,8 +9,6 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.List;
 
-import static java.util.Arrays.stream;
-
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "level",

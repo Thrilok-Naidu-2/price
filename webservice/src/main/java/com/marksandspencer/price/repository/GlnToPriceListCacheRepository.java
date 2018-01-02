@@ -1,7 +1,6 @@
 package com.marksandspencer.price.repository;
 
 import com.marksandspencer.price.domain.cache.GlnToPriceListCache;
-import com.marksandspencer.price.domain.cache.SapSiteCodeToGlnCache;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 

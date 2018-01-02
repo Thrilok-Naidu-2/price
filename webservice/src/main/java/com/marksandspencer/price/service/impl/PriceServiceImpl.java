@@ -1,6 +1,5 @@
 package com.marksandspencer.price.service.impl;
 
-import com.marksandspencer.price.cache.CacheLoader;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
