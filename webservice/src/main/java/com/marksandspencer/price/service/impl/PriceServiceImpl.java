@@ -158,9 +158,9 @@ public class PriceServiceImpl implements PriceService {
 
 	private String getHierarchyType(final String nodeId) {
 		String hierarchyType = null;
-		if (nodeId.equalsIgnoreCase(Constant.MAINCHAIN_SITENO)) {
+		if (nodeId.equalsIgnoreCase(Constant.MAINCHAIN_PRICELISTID)) {
 			hierarchyType = Constant.MAINCHAIN;
-		}  else if (nodeId.equalsIgnoreCase(Constant.OUTLET_SITENO)) {
+		}  else if (nodeId.equalsIgnoreCase(Constant.OUTLET_PRICELISTID)) {
 			hierarchyType = Constant.OUTLET;
 		}
 		if (hierarchyType == null) {

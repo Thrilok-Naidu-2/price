@@ -2,7 +2,7 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
@@ -91,17 +91,17 @@ public class PriceControllerTest {
 
     private static final String POST_PRODUCT_IDS = "{ \"productIds\": [\"" + PRODUCT_ID + "\", \"" + PRODUCT_ID_2 + "\"]}";
 
-    private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PriceList/105";
+    private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
 
-    private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PriceList/105";
+    private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PRICELIST/05";
 
     private final PriceService priceService = mock(PriceServiceImpl.class);
 
     private final PriceHistoryConfig priceHistoryConfig = mock(PriceHistoryConfig.class);
 
-    private static final String OUTLET_NODE_ID = "105";
+    private static final String OUTLET_NODE_ID = "05";
 
-    private static final String MAINCHAIN_NODE_ID = "100";
+    private static final String MAINCHAIN_NODE_ID = "1000";
 
     @Before
     public void setup() {
@@ -227,7 +227,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndPriceHierarchy() {
-        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -242,7 +242,7 @@ public class PriceControllerTest {
     public void shouldGetRetailPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
         when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
         when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
-        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -259,7 +259,7 @@ public class PriceControllerTest {
     public void shouldGetRetailPriceHistoryByProductIdAndStartdateAndEnddatePriceHierarchy() {
         when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
         when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
-        when(priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(ACTUAL_JSON_PRICE);
+        when(priceService.getPriceHistory(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(ACTUAL_JSON_PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -278,7 +278,7 @@ public class PriceControllerTest {
         prodIds.setProductIds(productsIds);
         when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
         when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
-        when(priceService.getPriceHistories(prodIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(ACTUAL_JSON_PRICES);
+        when(priceService.getPriceHistories(prodIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now().minusMonths(4))).thenReturn(ACTUAL_JSON_PRICES);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -295,7 +295,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPriceByProductIdAndStartDateAndPriceHierarchy() {
-        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, null)).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, null)).thenReturn(PRICE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -311,7 +311,8 @@ public class PriceControllerTest {
     public void shouldGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
         when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
         when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
-        when(priceService.getPrice(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, null, LocalDate.now())).thenReturn(PRICE);
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, LocalDate.now())).thenReturn(PRICE);
+
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -325,7 +326,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndPriceHierarchy() {
-        when(priceService.getPrices(productsIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, null, null)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPrices(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -342,7 +343,7 @@ public class PriceControllerTest {
     public void shouldGetRetailPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
         when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
         when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
-        when(priceService.getPrices(productsIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPrices(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -359,7 +360,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndStartDateAndPriceHierarchy() {
-        when(priceService.getPrices(productsIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, null)).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPrices(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, null)).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -377,7 +378,7 @@ public class PriceControllerTest {
     public void shouldGetRetailPricesByProductIdsAndEndDateAndPriceHierarchy() {
         when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
         when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
-        when(priceService.getPrices(productsIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, null, LocalDate.now())).thenReturn(Arrays.asList(PRICE, PRICE_2));
+        when(priceService.getPrices(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, LocalDate.now())).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)

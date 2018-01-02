@@ -3,7 +3,7 @@ package com.marksandspencer.price.service;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.ProductIds;
@@ -81,7 +81,7 @@ public class PriceServiceTest {
 
     private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, priceHistoryConfig, securityConfig, mockRestTemplate);
 
-    private static final String OUTLET_NODE_ID = "105";
+    private static final String OUTLET_NODE_ID = "05";
 
 
     @Before
@@ -125,10 +125,10 @@ public class PriceServiceTest {
         // need to expect certain number of price lists
         assertTrue("Test is not good enough since not filtering multiple lists", ORIG_PRICE.size() > 1);
 
-        final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, END_DATE);
+        final Price price = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
 
         assertNotNull(price);
-        assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceHierarchy.Level.PriceList));
+        assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.PRICELIST));
         assertThat(price.getPriceHierarchies().get(0).getNodeId(), is(OUTLET_NODE_ID));
         assertNotEquals("Filtering the list so expect a different number of prices than original product", ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceInfoList().size());
         assertEquals("We know how many price lists we are expecting", 1, price.getPriceHierarchies().get(0).getPriceInfoList().size());
@@ -149,10 +149,10 @@ public class PriceServiceTest {
         // need to expect certain number of price lists
         assertTrue("Test is not good enough since not filtering multiple lists", ORIG_PRICE.size() > 1);
 
-        final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, earlierStartDate, laterEndDate);
+        final Price price = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, earlierStartDate, laterEndDate);
 
         assertNotNull(price);
-        assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceHierarchy.Level.PriceList));
+        assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.PRICELIST));
         assertThat(price.getPriceHierarchies().get(0).getNodeId(), is(OUTLET_NODE_ID));
         assertEquals("Not filtering the list so expect the same number of prices to the original product", ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceInfoList().size());
         assertEquals("We know how many price lists we are expecting", 2, price.getPriceHierarchies().get(0).getPriceInfoList().size());
@@ -169,7 +169,7 @@ public class PriceServiceTest {
         when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_1);
 
 
-        final Price price = priceService.getPrice(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, null, null);
+        final Price price = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
 
         assertNotNull(price);
     }
@@ -178,7 +178,7 @@ public class PriceServiceTest {
     public void shouldGetPricesByProductIdsIdAndStartdateAndEndDateAndPriceHierarchy() {
         when(priceRepository.findByProductIdInAndNodeId(productsIds, OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, END_DATE);
+        final List<Price> prices = priceService.getPrices(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -196,7 +196,7 @@ public class PriceServiceTest {
         when(priceHistoryConfig.getEndpoint()).thenReturn(URI.create("http://localhost"));
         when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<>(ACTUAL_JSON_PRICE, HttpStatus.OK));
 
-        String price = priceService.getPriceHistory(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, startDate, endDate);
+        String price = priceService.getPriceHistory(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, startDate, endDate);
 
         assertNotNull(price);
         assertThat(price, is(JSON_PRICE));
@@ -217,7 +217,7 @@ public class PriceServiceTest {
 
         when(mockRestTemplate.exchange(Mockito.anyString(), Mockito.<HttpMethod>any(), Mockito.<HttpEntity<?>>any(), Mockito.<Class<String>>any())).thenReturn(new ResponseEntity<>(ACTUAL_JSON_PRICES, HttpStatus.OK));
 
-        String prices = priceService.getPriceHistories(prodIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, startDate, endDate);
+        String prices = priceService.getPriceHistories(prodIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, startDate, endDate);
 
         assertNotNull(prices);
         assertThat(prices, is(JSON_PRICES));
@@ -227,7 +227,7 @@ public class PriceServiceTest {
     public void shouldGetPricesByProductIdsIdAndPricehierarchyAndNoDates() {
         when(priceRepository.findByProductIdInAndNodeId(productsIds, OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, null, null);
+        final List<Price> prices = priceService.getPrices(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -237,7 +237,7 @@ public class PriceServiceTest {
     public void shouldGetPricesByProductIdsIdAndPricehierarchyAndStartDate() {
         when(priceRepository.findByProductIdInAndNodeId(productsIds, OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, null);
+        final List<Price> prices = priceService.getPrices(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, null);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -247,7 +247,7 @@ public class PriceServiceTest {
     public void shouldGetPricesByProductIdsIdAndPricehierarchyAndEndDate() {
         when(priceRepository.findByProductIdInAndNodeId(productsIds, OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
-        final List<Price> prices = priceService.getPrices(productsIds, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, null, END_DATE);
+        final List<Price> prices = priceService.getPrices(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, END_DATE);
 
         assertNotNull(prices);
         assertThat(prices.size() , is(2));
@@ -258,7 +258,7 @@ public class PriceServiceTest {
         when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(PRODUCT_ID, OUTLET_NODE_ID, START_DATE, END_DATE)).thenReturn(null);
 
         try {
-            priceService.getPrice(PRODUCT_ID, PriceHierarchy.Level.PriceList, OUTLET_NODE_ID, START_DATE, END_DATE);
+            priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
             fail("Expected an exception to be thrown as price does not exist");
         } catch (NoPriceFoundException e) {
             assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));

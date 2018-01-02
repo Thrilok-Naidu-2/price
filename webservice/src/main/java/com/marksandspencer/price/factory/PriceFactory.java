@@ -76,6 +76,9 @@ public class PriceFactory {
 		priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
 		priceInfo.setCurrency("Euro");
 		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+		priceInfo.setUnitQty(1);
+		priceInfo.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 
 		final PriceInfo priceInfo2 = new PriceInfo();
 		priceInfo2.setAmount("10030");
@@ -83,6 +86,9 @@ public class PriceFactory {
 		priceInfo2.setValidTo(LocalDate.parse("2020-05-08"));
 		priceInfo2.setCurrency("Euro");
 		priceInfo2.setConditionType(PriceEnums.ConditionType.RETAIL);
+		priceInfo2.setUnitQty(1);
+		priceInfo2.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+		priceInfo2.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList<PriceInfo>();
 		priceInfoList.add(priceInfo);
@@ -90,7 +96,7 @@ public class PriceFactory {
 
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
-		priceHierarchy.setNodeId("105");
+		priceHierarchy.setNodeId("05");
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -117,6 +123,10 @@ public class PriceFactory {
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
 		priceInfo.setCurrency("Euro");
 		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+		priceInfo.setUnitQty(1);
+		priceInfo.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+
         final ArrayList<PriceInfo> priceInfoList = new ArrayList();
         priceInfoList.add(priceInfo);
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
