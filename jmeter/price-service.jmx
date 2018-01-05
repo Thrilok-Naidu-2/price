@@ -17,13 +17,28 @@
             <stringProp name="Argument.value">80</stringProp>
             <stringProp name="Argument.metadata">=</stringProp>
           </elementProp>
+          <elementProp name="threshold" elementType="Argument">
+            <stringProp name="Argument.name">threshold</stringProp>
+            <stringProp name="Argument.value">500</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="maxErrors" elementType="Argument">
+            <stringProp name="Argument.name">maxErrors</stringProp>
+            <stringProp name="Argument.value">20</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="failures" elementType="Argument">
+            <stringProp name="Argument.name">failures</stringProp>
+            <stringProp name="Argument.value">0</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
         </collectionProp>
       </elementProp>
       <stringProp name="TestPlan.user_define_classpath"></stringProp>
     </TestPlan>
     <hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Get All Prices" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
           <stringProp name="LoopController.loops">200</stringProp>
@@ -94,6 +109,32 @@
           <intProp name="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
+        <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="BeanShell Assertion" enabled="true">
+              <stringProp name="BeanShellAssertion.query">
+                  long elapsed = SampleResult.getTime();
+                  long threshold = Long.parseLong(vars.get("threshold"));
+
+                  if (elapsed > threshold) {
+                    SampleResult.setResponseMessage("The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete");
+                    int failureCount = Integer.parseInt(vars.get("failures"));
+                    failureCount++;
+
+                    int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+
+                    if (failureCount > maxErrors) {
+                        SampleResult.setSuccessful(false);
+                        Failure = true;
+                        FailureMessage = "The Tests are failed due to timeout errors and exceeded the allowed threshold limit";
+                    } else {
+                        vars.put("failures", String.valueOf(failureCount));
+                    }
+                  }
+              </stringProp>
+              <stringProp name="BeanShellAssertion.filename"></stringProp>
+              <stringProp name="BeanShellAssertion.parameters"></stringProp>
+              <boolProp name="BeanShellAssertion.resetInterpreter">false</boolProp>
+        </BeanShellAssertion>
+        <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>
@@ -212,13 +253,9 @@
           </collectionProp>
         </AuthManager>
         <hashTree/>
-        <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">999</stringProp>
-        </DurationAssertion>
-        <hashTree/>
       </hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Get Price By ProductId" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
           <stringProp name="LoopController.loops">200</stringProp>
@@ -289,6 +326,32 @@
           <intProp name="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
+        <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="BeanShell Assertion" enabled="true">
+          <stringProp name="BeanShellAssertion.query">
+                  long elapsed = SampleResult.getTime();
+                  long threshold = Long.parseLong(vars.get("threshold"));
+
+                  if (elapsed > threshold) {
+                    SampleResult.setResponseMessage("The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete");
+                    int failureCount = Integer.parseInt(vars.get("failures"));
+                    failureCount++;
+
+                    int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+
+                    if (failureCount > maxErrors) {
+                        SampleResult.setSuccessful(false);
+                        Failure = true;
+                        FailureMessage = "The Tests are failed due to timeout errors and exceeded the allowed threshold limit";
+                    } else {
+                        vars.put("failures", String.valueOf(failureCount));
+                    }
+                  }
+          </stringProp>
+          <stringProp name="BeanShellAssertion.filename"></stringProp>
+          <stringProp name="BeanShellAssertion.parameters"></stringProp>
+          <boolProp name="BeanShellAssertion.resetInterpreter">false</boolProp>
+        </BeanShellAssertion>
+        <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>
@@ -407,13 +470,9 @@
           </collectionProp>
         </AuthManager>
         <hashTree/>
-        <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">999</stringProp>
-        </DurationAssertion>
-        <hashTree/>
       </hashTree>
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Get the Price Detail  By ProductId And StartDate And EndDate And PriceHierarchy" enabled="true">
-        <stringProp name="ThreadGroup.on_sample_error">stopthread</stringProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
         <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
           <boolProp name="LoopController.continue_forever">false</boolProp>
           <stringProp name="LoopController.loops">200</stringProp>
@@ -484,6 +543,32 @@
           <intProp name="Assertion.test_type">16</intProp>
         </ResponseAssertion>
         <hashTree/>
+        <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="BeanShell Assertion" enabled="true">
+          <stringProp name="BeanShellAssertion.query">
+                  long elapsed = SampleResult.getTime();
+                  long threshold = Long.parseLong(vars.get("threshold"));
+
+                  if (elapsed > threshold) {
+                    SampleResult.setResponseMessage("The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete");
+                    int failureCount = Integer.parseInt(vars.get("failures"));
+                    failureCount++;
+
+                    int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+
+                    if (failureCount > maxErrors) {
+                    SampleResult.setSuccessful(false);
+                    Failure = true;
+                    FailureMessage = "The Tests are failed due to timeout errors and exceeded the allowed threshold limit";
+                    } else {
+                        vars.put("failures", String.valueOf(failureCount));
+                    }
+                  }
+           </stringProp>
+           <stringProp name="BeanShellAssertion.filename"></stringProp>
+           <stringProp name="BeanShellAssertion.parameters"></stringProp>
+           <boolProp name="BeanShellAssertion.resetInterpreter">false</boolProp>
+          </BeanShellAssertion>
+          <hashTree/>
         <ResultCollector guiclass="GraphVisualizer" testclass="ResultCollector" testname="Graph Results" enabled="true">
           <boolProp name="ResultCollector.error_logging">false</boolProp>
           <objProp>
@@ -602,11 +687,7 @@
           </collectionProp>
         </AuthManager>
         <hashTree/>
-        <DurationAssertion guiclass="DurationAssertionGui" testclass="DurationAssertion" testname="Duration Assertion" enabled="true">
-          <stringProp name="DurationAssertion.duration">999</stringProp>
-        </DurationAssertion>
-        <hashTree/>
       </hashTree>
     </hashTree>
-  </hashTree>
+   </hashTree>
 </jmeterTestPlan>
