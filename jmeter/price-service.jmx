@@ -111,24 +111,29 @@
         <hashTree/>
         <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="BeanShell Assertion" enabled="true">
               <stringProp name="BeanShellAssertion.query">
-                  long elapsed = SampleResult.getTime();
-                  long threshold = Long.parseLong(vars.get("threshold"));
+                long elapsed = SampleResult.getTime();
+                long threshold = Long.parseLong(vars.get("threshold"));
+                String threadMessage = "Thread: " + SampleResult.getThreadName() + ". ";
 
-                  if (elapsed > threshold) {
-                    SampleResult.setResponseMessage("The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete");
-                    int failureCount = Integer.parseInt(vars.get("failures"));
+                if (elapsed > threshold) {
+                    String slowResponseMessage = "The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete";
+                    SampleResult.setResponseMessage(slowResponseMessage);
+                    log.warn(threadMessage + slowResponseMessage);
+
+                    String failuresVariableName = "failures";
+                    long failureCount = Integer.parseInt(vars.get(failuresVariableName));
                     failureCount++;
+                    vars.put(failuresVariableName, String.valueOf(failureCount));
+                    log.debug(threadMessage + "FailureCount: " + failureCount);
 
                     int maxErrors = Integer.parseInt(vars.get("maxErrors"));
-
                     if (failureCount > maxErrors) {
                         SampleResult.setSuccessful(false);
                         Failure = true;
-                        FailureMessage = "The Tests are failed due to timeout errors and exceeded the allowed threshold limit";
-                    } else {
-                        vars.put("failures", String.valueOf(failureCount));
+                        FailureMessage = "Slow response above the allowance, specified in %.";
+                        log.error(threadMessage + FailureMessage);
                     }
-                  }
+                }
               </stringProp>
               <stringProp name="BeanShellAssertion.filename"></stringProp>
               <stringProp name="BeanShellAssertion.parameters"></stringProp>
@@ -328,24 +333,29 @@
         <hashTree/>
         <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="BeanShell Assertion" enabled="true">
           <stringProp name="BeanShellAssertion.query">
-                  long elapsed = SampleResult.getTime();
-                  long threshold = Long.parseLong(vars.get("threshold"));
+            long elapsed = SampleResult.getTime();
+            long threshold = Long.parseLong(vars.get("threshold"));
+            String threadMessage = "Thread: " + SampleResult.getThreadName() + ". ";
 
-                  if (elapsed > threshold) {
-                    SampleResult.setResponseMessage("The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete");
-                    int failureCount = Integer.parseInt(vars.get("failures"));
-                    failureCount++;
+            if (elapsed > threshold) {
+                String slowResponseMessage = "The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete";
+                SampleResult.setResponseMessage(slowResponseMessage);
+                log.warn(threadMessage + slowResponseMessage);
 
-                    int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+                String failuresVariableName = "failures";
+                long failureCount = Integer.parseInt(vars.get(failuresVariableName));
+                failureCount++;
+                vars.put(failuresVariableName, String.valueOf(failureCount));
+                log.debug(threadMessage + "FailureCount: " + failureCount);
 
-                    if (failureCount > maxErrors) {
-                        SampleResult.setSuccessful(false);
-                        Failure = true;
-                        FailureMessage = "The Tests are failed due to timeout errors and exceeded the allowed threshold limit";
-                    } else {
-                        vars.put("failures", String.valueOf(failureCount));
-                    }
-                  }
+                int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+                if (failureCount > maxErrors) {
+                    SampleResult.setSuccessful(false);
+                    Failure = true;
+                    FailureMessage = "Slow response above the allowance, specified in %.";
+                    log.error(threadMessage + FailureMessage);
+                }
+            }
           </stringProp>
           <stringProp name="BeanShellAssertion.filename"></stringProp>
           <stringProp name="BeanShellAssertion.parameters"></stringProp>
@@ -545,24 +555,29 @@
         <hashTree/>
         <BeanShellAssertion guiclass="BeanShellAssertionGui" testclass="BeanShellAssertion" testname="BeanShell Assertion" enabled="true">
           <stringProp name="BeanShellAssertion.query">
-                  long elapsed = SampleResult.getTime();
-                  long threshold = Long.parseLong(vars.get("threshold"));
+            long elapsed = SampleResult.getTime();
+            long threshold = Long.parseLong(vars.get("threshold"));
+            String threadMessage = "Thread: " + SampleResult.getThreadName() + ". ";
 
-                  if (elapsed > threshold) {
-                    SampleResult.setResponseMessage("The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete");
-                    int failureCount = Integer.parseInt(vars.get("failures"));
-                    failureCount++;
+            if (elapsed > threshold) {
+                String slowResponseMessage = "The request is failed to finish in " + threshold + " ms. It took " +elapsed + " ms to complete";
+                SampleResult.setResponseMessage(slowResponseMessage);
+                log.warn(threadMessage + slowResponseMessage);
 
-                    int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+                String failuresVariableName = "failures";
+                long failureCount = Integer.parseInt(vars.get(failuresVariableName));
+                failureCount++;
+                vars.put(failuresVariableName, String.valueOf(failureCount));
+                log.debug(threadMessage + "FailureCount: " + failureCount);
 
-                    if (failureCount > maxErrors) {
+                int maxErrors = Integer.parseInt(vars.get("maxErrors"));
+                if (failureCount > maxErrors) {
                     SampleResult.setSuccessful(false);
                     Failure = true;
-                    FailureMessage = "The Tests are failed due to timeout errors and exceeded the allowed threshold limit";
-                    } else {
-                        vars.put("failures", String.valueOf(failureCount));
-                    }
-                  }
+                    FailureMessage = "Slow response above the allowance, specified in %.";
+                    log.error(threadMessage + FailureMessage);
+                }
+            }
            </stringProp>
            <stringProp name="BeanShellAssertion.filename"></stringProp>
            <stringProp name="BeanShellAssertion.parameters"></stringProp>
