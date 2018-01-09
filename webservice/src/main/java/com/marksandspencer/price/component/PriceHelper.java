@@ -16,6 +16,7 @@ import java.util.stream.Collectors;
 public class PriceHelper {
 
 	private final PriceRepository priceRepository;
+	
 	private final CacheLoader cacheLoader;
 
 	public PriceHelper(PriceRepository priceRepository, CacheLoader cacheLoader) {

@@ -1,7 +1,6 @@
 package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.price.cache.CacheLoader;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.logging.LoggingFilter;
 import com.marksandspencer.price.repository.PriceRepository;
