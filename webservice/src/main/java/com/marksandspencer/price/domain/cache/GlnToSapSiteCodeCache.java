@@ -7,9 +7,8 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-@Document(collection = "Cache_SAPSiteCode_GLN")
-public class SapSiteCodeToGlnCache {
-
+@Document(collection = "Cache_GLN_SAPSiteCode")
+public class GlnToSapSiteCodeCache {
 	@JsonProperty
 	@Id
 	@Field(value = "_id")
@@ -41,11 +40,11 @@ public class SapSiteCodeToGlnCache {
 
 		if (o == null || getClass() != o.getClass()) return false;
 
-		final SapSiteCodeToGlnCache sapSiteCodeToGlnCache = (SapSiteCodeToGlnCache) o;
+		final GlnToSapSiteCodeCache glnToSapSiteCodeCache = (GlnToSapSiteCodeCache) o;
 
 		return new EqualsBuilder()
-				.append(id, sapSiteCodeToGlnCache.id)
-				.append(value, sapSiteCodeToGlnCache.value)
+				.append(id, glnToSapSiteCodeCache.id)
+				.append(value, glnToSapSiteCodeCache.value)
 				.isEquals();
 	}
 
@@ -59,7 +58,7 @@ public class SapSiteCodeToGlnCache {
 
 	@Override
 	public String toString() {
-		String str = "SapSiteCodeToGlnCache{"
+		String str = "GlnToSapSiteCodeCache{"
 				+ "id='" + id + '\''
 				+ ", value=" + value
 				+ '}';

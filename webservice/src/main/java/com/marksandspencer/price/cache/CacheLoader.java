@@ -2,9 +2,9 @@ package com.marksandspencer.price.cache;
 
 
 import com.marksandspencer.price.domain.cache.GlnToPriceListCache;
-import com.marksandspencer.price.domain.cache.SapSiteCodeToGlnCache;
+import com.marksandspencer.price.domain.cache.GlnToSapSiteCodeCache;
 import com.marksandspencer.price.repository.GlnToPriceListCacheRepository;
-import com.marksandspencer.price.repository.SapSiteCodeToGlnCacheRepository;
+import com.marksandspencer.price.repository.GlnToSapSiteCodeCacheRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.ApplicationListener;
@@ -17,34 +17,34 @@ import java.util.List;
 @Component
 public class CacheLoader implements ApplicationListener<ApplicationReadyEvent> {
 
-	private final SapSiteCodeToGlnCacheRepository sapSiteCodeToGlnCacheRepository;
+	private final GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
 
 	private final GlnToPriceListCacheRepository glnToPriceListCacheRepository;
 
-	private volatile List<SapSiteCodeToGlnCache> sapSiteCodeToGlnCacheList;
+	private volatile List<GlnToSapSiteCodeCache> glnToSapSiteCodeCacheList;
 
 	private volatile List<GlnToPriceListCache> glnToPriceListCacheList;
 
 	@Autowired
-	public CacheLoader(SapSiteCodeToGlnCacheRepository sapSiteCodeToGlnCacheRepository, GlnToPriceListCacheRepository glnToPriceListCacheRepository) {
-		this.sapSiteCodeToGlnCacheRepository = sapSiteCodeToGlnCacheRepository;
+	public CacheLoader(GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository, GlnToPriceListCacheRepository glnToPriceListCacheRepository) {
+		this.glnToSapSiteCodeCacheRepository = glnToSapSiteCodeCacheRepository;
 		this.glnToPriceListCacheRepository = glnToPriceListCacheRepository;
 	}
 
 	public void refreshSapSiteCodeToGlnCache() {
-		sapSiteCodeToGlnCacheList = Collections.unmodifiableList(sapSiteCodeToGlnCacheRepository.findAll());
+		glnToSapSiteCodeCacheList = Collections.unmodifiableList(glnToSapSiteCodeCacheRepository.findAll());
 	}
 
 	public void refreshGlnToPriceListCache() {
 		glnToPriceListCacheList = Collections.unmodifiableList(glnToPriceListCacheRepository.findAll());
 	}
 
-	public List<SapSiteCodeToGlnCache> getSapSiteCodeToGlnCacheList() {
-		if (sapSiteCodeToGlnCacheList == null) {
+	public List<GlnToSapSiteCodeCache> getGlnToSapSiteCodeCacheList() {
+		if (glnToSapSiteCodeCacheList == null) {
 			refreshSapSiteCodeToGlnCache();
 		}
 
-		return sapSiteCodeToGlnCacheList;
+		return glnToSapSiteCodeCacheList;
 	}
 
 	public List<GlnToPriceListCache> getGlnToPriceListCacheList() {
@@ -63,6 +63,11 @@ public class CacheLoader implements ApplicationListener<ApplicationReadyEvent> {
 
 	@Override
 	public void onApplicationEvent(final ApplicationReadyEvent event) {
+		refreshSapSiteCodeToGlnCache();
+		refreshGlnToPriceListCache();
+	}
+
+	public void refresh() {
 		refreshSapSiteCodeToGlnCache();
 		refreshGlnToPriceListCache();
 	}

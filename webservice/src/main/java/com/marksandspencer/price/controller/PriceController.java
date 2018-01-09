@@ -58,13 +58,13 @@ public class PriceController {
 		return new ResponseEntity<>(priceService.getPrice(productId), HttpStatus.OK);
 	}
 
-    @RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json", "application/xml"})
+    @RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
     public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable  final PriceEnums.Level level,
 																					   @PathVariable final String nodeId,
                                                                                        @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                        @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-        DateUtility.validateDateRange(startDate, endDate);
+        DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 		if (startDate  != null && endDate != null && DateUtility.validateDateAsHistory(endDate, priceHistoryConfig.getMonths(), priceHistoryConfig.getYears())) {
 			return new ResponseEntity<>(priceService.getPriceHistories(productIds, level, nodeId, startDate, endDate), HttpStatus.OK);
 		}
@@ -77,7 +77,7 @@ public class PriceController {
                                                                                      @PathVariable final String nodeId,
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-		DateUtility.validateDateRange(startDate, endDate);
+		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 		if (startDate  != null && endDate != null && DateUtility.validateDateAsHistory(endDate, priceHistoryConfig.getMonths(), priceHistoryConfig.getYears())) {
 			return new ResponseEntity<>(priceService.getPriceHistory(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 		}

@@ -1,6 +1,6 @@
 package com.marksandspencer.price.service.impl;
 
-import com.marksandspencer.price.configuration.Constant;
+import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
@@ -40,13 +40,18 @@ public class PriceServiceImpl implements PriceService {
 
 	private final RestTemplate restTemplate;
 
+
+	private final PriceHelper priceHelper;
+
 	static final String PATH = "api/priceHistories/v1/retailPrice/";
 
-	public PriceServiceImpl(PriceRepository priceRepository, PriceHistoryConfig priceHistoryConfig, SecurityConfig securityConfig, RestTemplate restTemplate) {
+	public PriceServiceImpl(PriceRepository priceRepository, PriceHistoryConfig priceHistoryConfig, SecurityConfig securityConfig,
+							RestTemplate restTemplate, PriceHelper priceHelper) {
 		this.priceRepository = priceRepository;
 		this.priceHistoryConfig = priceHistoryConfig;
 		this.securityConfig = securityConfig;
 		this.restTemplate = restTemplate;
+		this.priceHelper = priceHelper;
 	}
 
 	public HttpHeaders createHeaders() {
@@ -81,17 +86,40 @@ public class PriceServiceImpl implements PriceService {
 
 	@Override
 	public Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
-		Price price = priceRepository.findByProductIdAndNodeId(productId, nodeId);
-		if (price == null) {
-			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
+		Price priceFilteredByNodeId = null;
+		if (level == PriceEnums.Level.STORE) {
+			String sapSitecode = priceHelper.getSapSiteCode(nodeId);
+			Price price = priceRepository.findByProductIdAndNodeId(productId, sapSitecode);
+			if (price == null) {
+				String priceListId = priceHelper.getPriceListId(nodeId);
+				priceFilteredByNodeId = priceHelper.getPriceListPrice(productId, priceListId);
+			} else {
+				priceFilteredByNodeId = priceHelper.filterPriceByNodeId(price, sapSitecode);
+			}
+		} else if (level == PriceEnums.Level.PRICELIST) {
+			priceFilteredByNodeId = priceHelper.getPriceListPrice(productId, nodeId);
 		}
-		Price priceFilteredByNodeIdAndLevel = filterPriceByNodeIdAndLevel(price, nodeId, level);
-		return CommonUtils.hasEmptyObjects(startDate, endDate) ? price : filterPriceListByDate(priceFilteredByNodeIdAndLevel, startDate, endDate);
+
+		return CommonUtils.hasEmptyObjects(startDate, endDate) ? priceFilteredByNodeId : filterPriceListByDate(priceFilteredByNodeId, startDate, endDate);
 	}
 
 	@Override
 	public List<Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
-		List<Price> prices = priceRepository.findByProductIdInAndNodeId(productIds, nodeId).stream().map(price -> filterPriceByNodeIdAndLevel(price, nodeId, level)).collect(Collectors.toList());
+		List<Price> prices = null;
+		if (level == PriceEnums.Level.STORE) {
+			String sapSitecode = priceHelper.getSapSiteCode(nodeId);
+			prices = priceRepository.findByProductIdInAndNodeId(productIds, sapSitecode).stream().map(price -> priceHelper.filterPriceByNodeId(price, sapSitecode)).collect(Collectors.toList());
+			if (prices.size() != productIds.size()) {
+				List<String> priceListProductId = priceHelper.getProductIdsWithStorePriceNotPresent(productIds, prices);
+				String priceListId = priceHelper.getPriceListId(nodeId);
+				List<Price> pricelistPrice = priceRepository.findByProductIdInAndNodeId(priceListProductId, priceListId).stream().map(price -> priceHelper.filterPriceByNodeId(price, priceListId)).collect(Collectors.toList());
+				if (pricelistPrice != null & pricelistPrice.size() > 0) {
+					prices.addAll(pricelistPrice);
+				}
+			}
+		} else if (level == PriceEnums.Level.PRICELIST) {
+			prices = priceRepository.findByProductIdInAndNodeId(productIds, nodeId).stream().map(price -> priceHelper.filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
+		}
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
 			return prices;
 		} else {
@@ -109,11 +137,7 @@ public class PriceServiceImpl implements PriceService {
 		return getHistories(productIds, level, nodeId , startDate, endDate);
 	}
 
-	private Price filterPriceByNodeIdAndLevel(final Price price, final String nodeId, final PriceEnums.Level level) {
-		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())
-				&& level.value().equalsIgnoreCase(priceHierarchy.getLevel().value())).collect(Collectors.toList()));
-		return price;
-	}
+
 
 	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {
 		price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
@@ -138,7 +162,7 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	private String getHistory(String productId, PriceEnums.Level level, String nodeId, LocalDate startDate, LocalDate endDate) {
-		String priceHierarchy = getHierarchyType(nodeId);
+		String priceHierarchy = priceHelper.getHierarchyType(nodeId);
 		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceHistoryConfig.getEndpoint() + PATH + productId + "/" + priceHierarchy);
 		builder.queryParam("startDate", startDate);
 		builder.queryParam("endDate", endDate);
@@ -147,25 +171,11 @@ public class PriceServiceImpl implements PriceService {
  	}
 
  	private String getHistories(ProductIds productIds, PriceEnums.Level level, String nodeId, LocalDate startDate, LocalDate endDate) {
-		String priceHierarchy = getHierarchyType(nodeId);
+		String priceHierarchy = priceHelper.getHierarchyType(nodeId);
 		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceHistoryConfig.getEndpoint() + PATH + "/" + priceHierarchy);
 		builder.queryParam("startDate", startDate);
 		builder.queryParam("endDate", endDate);
 		final HttpEntity<?> requestEntity = new HttpEntity<>(productIds, createHeaders());
 		return restTemplate.exchange(builder.toUriString(), HttpMethod.POST, requestEntity, String.class).getBody();
 	}
-
-	private String getHierarchyType(final String nodeId) {
-		String hierarchyType = null;
-		if (nodeId.equalsIgnoreCase(Constant.MAINCHAIN_PRICELISTID)) {
-			hierarchyType = Constant.MAINCHAIN;
-		}  else if (nodeId.equalsIgnoreCase(Constant.OUTLET_PRICELISTID)) {
-			hierarchyType = Constant.OUTLET;
-		}
-		if (hierarchyType == null) {
-			throw new RuntimeException("No hierarchyType Found for nodeId" + nodeId);
-		}
-		return hierarchyType;
-	}
-
 }
