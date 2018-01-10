@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 public class PriceHelper {
 
 	private final PriceRepository priceRepository;
-	
+
 	private final CacheLoader cacheLoader;
 
 	public PriceHelper(PriceRepository priceRepository, CacheLoader cacheLoader) {
@@ -61,6 +61,18 @@ public class PriceHelper {
 			throw new RuntimeException("No Sap SiteCode Found for GLN" + gln);
 		}
 		return filteredGlnToSapSiteCodeCache.stream().findAny().get().getValue();
+	}
+
+	public List<Price> getPriceListPriceForProductsNotHavingStorePrice(List<Price> prices, List<String> productIds, String nodeId) {
+		if (prices.size() != productIds.size()) {
+			List<String> priceListProductId = getProductIdsWithStorePriceNotPresent(productIds, prices);
+			String priceListId = getPriceListId(nodeId);
+			List<Price> pricelistPrice = priceRepository.findByProductIdInAndNodeId(priceListProductId, priceListId).stream().map(price -> filterPriceByNodeId(price, priceListId)).collect(Collectors.toList());
+			if (pricelistPrice != null & pricelistPrice.size() > 0) {
+				prices.addAll(pricelistPrice);
+			}
+		}
+		return prices;
 	}
 
 	public String getHierarchyType(final String nodeId) {
