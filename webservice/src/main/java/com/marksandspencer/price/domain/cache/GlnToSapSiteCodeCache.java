@@ -7,7 +7,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-@Document(collection = "Cache_GLN_SAPSiteCode")
+@Document(collection = "#{applicationConfig.getGlnToSapSiteCodeCacheCollection()}")
 public class GlnToSapSiteCodeCache {
 	@JsonProperty
 	@Id

@@ -64,15 +64,10 @@ public class PriceHelper {
 	}
 
 	public List<Price> getPriceListPriceForProductsNotHavingStorePrice(List<Price> prices, List<String> productIds, String nodeId) {
-		if (prices.size() != productIds.size()) {
-			List<String> priceListProductId = getProductIdsWithStorePriceNotPresent(productIds, prices);
-			String priceListId = getPriceListId(nodeId);
-			List<Price> pricelistPrice = priceRepository.findByProductIdInAndNodeId(priceListProductId, priceListId).stream().map(price -> filterPriceByNodeId(price, priceListId)).collect(Collectors.toList());
-			if (pricelistPrice != null & pricelistPrice.size() > 0) {
-				prices.addAll(pricelistPrice);
-			}
-		}
-		return prices;
+		List<String> priceListProductId = getProductIdsWithStorePriceNotPresent(productIds, prices);
+		String priceListId = getPriceListId(nodeId);
+		List<Price> pricelistPrice = priceRepository.findByProductIdInAndNodeId(priceListProductId, priceListId).stream().map(price -> filterPriceByNodeId(price, priceListId)).collect(Collectors.toList());
+		return pricelistPrice;
 	}
 
 	public String getHierarchyType(final String nodeId) {

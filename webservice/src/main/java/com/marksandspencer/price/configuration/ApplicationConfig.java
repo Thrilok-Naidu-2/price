@@ -54,11 +54,27 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+
+	@Value("${cache.collectionName.glntopricelist}")
+	private String glnToPriceListCacheCollection;
+
+	@Value("${cache.collectionName.glntosapsitecode}")
+	private String glnToSapSiteCodeCacheCollection;
+
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
 	public String getCollectionName() {
 		return collectionName;
+	}
+
+	public String getGlnToPriceListCacheCollection() {
+		return glnToPriceListCacheCollection;
+	}
+
+	public String getGlnToSapSiteCodeCacheCollection() {
+		return glnToSapSiteCodeCacheCollection;
 	}
 
 	@Override

@@ -109,7 +109,12 @@ public class PriceServiceImpl implements PriceService {
 		if (level == PriceEnums.Level.STORE) {
 			String sapSitecode = priceHelper.getSapSiteCode(nodeId);
 			prices = priceRepository.findByProductIdInAndNodeId(productIds, sapSitecode).stream().map(price -> priceHelper.filterPriceByNodeId(price, sapSitecode)).collect(Collectors.toList());
-			prices = priceHelper.getPriceListPriceForProductsNotHavingStorePrice(prices, productIds, nodeId);
+			if (prices.size() != productIds.size()) {
+				List<Price> pricelistPrice = priceHelper.getPriceListPriceForProductsNotHavingStorePrice(prices, productIds, nodeId);
+				if (pricelistPrice != null & pricelistPrice.size() > 0) {
+					prices.addAll(pricelistPrice);
+				}
+			}
 		} else if (level == PriceEnums.Level.PRICELIST) {
 			prices = priceRepository.findByProductIdInAndNodeId(productIds, nodeId).stream().map(price -> priceHelper.filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
 		}
@@ -129,7 +134,7 @@ public class PriceServiceImpl implements PriceService {
 	public String getPriceHistories(ProductIds productIds, final PriceEnums.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
 		return getHistories(productIds, level, nodeId , startDate, endDate);
 	}
-	
+
 	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {
 		price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
 		return price;
