@@ -15,8 +15,8 @@ resources:
     cpu: 300m
 profile: prod
 jvm: 900m
-queue:  MS_AZ.PRODPRC_CDF_I020.ERQ
-blobqueue:  MS_AZ.PRODPRC_CDF_I020.BLOB
+queue:  MS_AZ.STORETPR_CDF_I0165.ERQ
+blobqueue:  MS_AZ.STORETPR_CDF_I0165.BLOB
 kafkatopic: I0165
 containername: I0165
 defaultEndPointProtocol: https
