@@ -21,6 +21,7 @@ import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.List;
 
@@ -94,6 +95,10 @@ public class PriceControllerTest {
     private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
 
     private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PRICELIST/05";
+
+    private static final String STORE_PRICE_PATH = "/api/prices/v1/retailPrice/123400/STORE/05";
+
+    private static final String STORE_PRICES_PATH = "/api/prices/v1/retailPrice/STORE/05";
 
     private final PriceService priceService = mock(PriceServiceImpl.class);
 
@@ -390,5 +395,105 @@ public class PriceControllerTest {
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForInvalidStorePriceDateFormat() {
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
+                .when()
+                .get(STORE_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+
+        verify(priceService, never()).getPricesListings(any(Pageable.class));
+    }
+
+    @Test
+    public void shouldGetStorePriceByProductIdAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(STORE_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+    }
+
+    @Test
+    public void shouldGetStorePriceByProductIdAndStartDateAndEndDatePriceHierarchy() {
+        LocalDate startDate = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+        LocalDate endDate = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+        when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
+        when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, startDate, endDate)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, startDate.toString())
+                .queryParam(PARAMETER_END_DATE, endDate.toString())
+                .when()
+                .get(STORE_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+    }
+
+    @Test
+    public void shouldGetStorePricesByProductIdAndStartDateAndEndDatePriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(STORE_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGetStorePricesByProductIdAndPriceHierarchy() {
+        LocalDate startDate = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+        LocalDate endDate = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+        when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
+        when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, startDate, endDate)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, startDate.toString())
+                .queryParam(PARAMETER_END_DATE, endDate.toString())
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(STORE_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForInvalidStorePricesDateFormat() {
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(STORE_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+
+        verify(priceService, never()).getPricesListings(any(Pageable.class));
     }
 }

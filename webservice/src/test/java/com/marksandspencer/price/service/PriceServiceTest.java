@@ -69,6 +69,8 @@ public class PriceServiceTest {
 
     private static Price PRICE_2;
 
+    private static Price STORE_PRICE;
+
     private static LocalDate START_DATE;
 
     private static LocalDate END_DATE;
@@ -87,11 +89,14 @@ public class PriceServiceTest {
 
     private static final String OUTLET_NODE_ID = "05";
 
+    private static final String STORE_NODE_ID = "0000012345";
+
 
     @Before
     public void setup() {
         PRICE_1 = PriceFactory.getPrice();
         PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
+        STORE_PRICE = PriceFactory.getStorePrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
         START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom();
         END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo();
     }
@@ -286,4 +291,103 @@ public class PriceServiceTest {
             assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));
         }
     }
+
+    @Test
+    public void shouldGetCurrentStorePriceByProductIdAndNodeIdAndNoDates() {
+        when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
+        when(pricehelper.filterPriceByNodeId(STORE_PRICE, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+
+        final Price actualPrice = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
+
+        assertPriceDetails(STORE_PRICE, actualPrice);
+    }
+
+    @Test
+    public void shouldGetCurrentStorePriceByProductIdAndNodeIdAndStartDateAndEndDate() {
+        when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
+        when(pricehelper.filterPriceByNodeId(STORE_PRICE, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+
+        final Price actualPrice = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID, START_DATE, END_DATE);
+
+        assertPriceDetails(STORE_PRICE, actualPrice);
+    }
+
+    @Test
+    public void shouldGetCurrentPriceListIfStorePriceNotPresent() {
+        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
+        when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, STORE_NODE_ID)).thenReturn(null);
+        when(pricehelper.getPriceListId(STORE_NODE_ID)).thenReturn(OUTLET_NODE_ID);
+        when(pricehelper.getPriceListPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_1);
+        when(pricehelper.filterPriceByNodeId(PRICE_1, OUTLET_NODE_ID)).thenReturn(PRICE_1);
+
+        final Price actualPrice = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
+
+        assertPriceDetails(PRICE_1, actualPrice);
+    }
+
+    @Test
+    public void shouldGetCurrentStorePriceByProductIdsAndNodeIdAndNoDates() {
+        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
+        when(priceRepository.findByProductIdInAndNodeId(productsIds, STORE_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+
+        final List<Price> prices = priceService.getPrices(productsIds, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
+        assertNotNull(prices);
+        assertThat(prices.size() , is(2));
+    }
+
+    @Test
+    public void shouldGetCurrentStorePriceByProductIdsAndPriceListPriceByProducrIdsNotHavingStorePriceAndNodeIdAndNoDates() {
+        List<Price> storePrice = Arrays.asList(STORE_PRICE);
+        List<Price> priceListPrice = Arrays.asList(PRICE_1);
+
+        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
+        when(priceRepository.findByProductIdInAndNodeId(productsIds, STORE_NODE_ID)).thenReturn(storePrice);
+        when(pricehelper.filterPriceByNodeId(STORE_PRICE, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+        when(pricehelper.getPriceListPriceForProductsNotHavingStorePrice(storePrice, productsIds, STORE_NODE_ID)).thenReturn(priceListPrice);
+
+        final List<Price> prices = priceService.getPrices(productsIds, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
+        assertNotNull(prices);
+        assertThat(prices.size() , is(2));
+    }
+
+    @Test
+    public void shouldGetCurrentStorePriceByProductIdsAndPriceListPriceByProductIdsNotHavingStorePriceAndNodeIdAndDates() {
+        List<Price> storePrice = Arrays.asList(STORE_PRICE);
+        List<Price> priceListPrice = Arrays.asList(PRICE_1);
+
+        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
+        when(priceRepository.findByProductIdInAndNodeId(productsIds, STORE_NODE_ID)).thenReturn(storePrice);
+        when(pricehelper.filterPriceByNodeId(STORE_PRICE, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+        when(pricehelper.getPriceListPriceForProductsNotHavingStorePrice(storePrice, productsIds, STORE_NODE_ID)).thenReturn(priceListPrice);
+
+        final List<Price> actualPrice = priceService.getPrices(productsIds, PriceEnums.Level.STORE, STORE_NODE_ID, START_DATE, END_DATE);
+        assertNotNull(actualPrice);
+        assertThat(actualPrice.size() , is(2));
+
+        assertPriceDetails(STORE_PRICE, actualPrice.get(0));
+        assertPriceDetails(PRICE_1, actualPrice.get(1));
+
+
+    }
+
+    private void assertPriceDetails(Price expectedPrice, Price actualPrice) {
+        final List<PriceInfo> expectedPriceInfoList = expectedPrice.getPriceHierarchies().get(0).getPriceInfoList();
+        final List<PriceInfo> actualPriceInfoList = actualPrice.getPriceHierarchies().get(0).getPriceInfoList();
+
+        assertNotNull(actualPrice);
+        assertThat(actualPrice.getPriceHierarchies().get(0).getLevel(), is(expectedPrice.getPriceHierarchies().get(0).getLevel()));
+        assertThat(actualPrice.getPriceHierarchies().get(0).getNodeId(), is(expectedPrice.getPriceHierarchies().get(0).getNodeId()));
+
+        assertEquals(expectedPriceInfoList.size(), actualPrice.getPriceHierarchies().get(0).getPriceInfoList().size());
+
+        for (int i = 0; i < expectedPriceInfoList.size(); i++) {
+            assertThat(actualPriceInfoList.get(i).getAmount(), is(expectedPriceInfoList.get(i).getAmount()));
+            assertThat(actualPriceInfoList.get(i).getValidFrom(), is(expectedPriceInfoList.get(i).getValidFrom()));
+            assertThat(actualPriceInfoList.get(i).getValidTo(), is(expectedPriceInfoList.get(i).getValidTo()));
+        }
+
+    }
+
 }

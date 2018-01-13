@@ -17,7 +17,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_v11
+      collectionName: Price_v1
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:

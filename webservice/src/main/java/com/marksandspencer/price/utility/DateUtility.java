@@ -48,7 +48,9 @@ public class DateUtility {
 
 	public static void validateDateRangeForPriceLevel(final LocalDate startDate, final LocalDate endDate, final PriceEnums.Level level) {
 		if (level == PriceEnums.Level.STORE) {
-			isStartDateEqualToEndDate(startDate, endDate);
+			if (!CommonUtils.hasEmptyObjects(startDate, endDate)) {
+				isStartDateEqualToEndDate(startDate, endDate);
+			}
 		} else if (level == PriceEnums.Level.PRICELIST) {
 			validateDateRange(startDate, endDate);
 		}

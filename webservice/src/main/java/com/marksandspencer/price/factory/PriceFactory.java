@@ -65,11 +65,47 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static Price getStorePrice(final String productId, PriceEnums.Level level, String store_node_id) {
+		List<PriceInfo> priceInfoList =  createPriceInfo();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(level, store_node_id);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final Price price = new Price();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
 	public static Price getBasicPrice() {
 		return PriceFactory.getBasicPrice(DEFAULT_PRICE_ID);
 	}
 
 	public static Price getBasicPrice(final String priceId) {
+		List<PriceInfo> priceInfoList =  createPriceInfo();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, "05");
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, "1000");
+		priceHierarchy1.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+		priceHierarchies.add(priceHierarchy1);
+
+
+		final Price price = new Price();
+		price.setProductId(priceId);
+		price.setPriceHierarchies(priceHierarchies);
+
+		return price;
+	}
+
+	public static List<PriceInfo> createPriceInfo() {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setAmount("10000");
 		priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
@@ -94,19 +130,14 @@ public class PriceFactory {
 		priceInfoList.add(priceInfo);
 		priceInfoList.add(priceInfo2);
 
+		return priceInfoList;
+	}
+
+	public static PriceHierarchy createPriceHierarchy(PriceEnums.Level level, String nodeId) {
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
-		priceHierarchy.setNodeId("05");
-		priceHierarchy.setPriceInfoList(priceInfoList);
-
-		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
-		priceHierarchies.add(priceHierarchy);
-
-		final Price price = new Price();
-		price.setProductId(priceId);
-		price.setPriceHierarchies(priceHierarchies);
-
-		return price;
+		priceHierarchy.setLevel(level);
+		priceHierarchy.setNodeId(nodeId);
+		return priceHierarchy;
 	}
 
 	public static Price createPrice(final PriceForm priceForm) {
