@@ -1,0 +1,33 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/price-service-jmsbridge-storeprice
+blobSinkApp: price-service-jmsbridge-blobsink
+replicas: 0
+ingress:
+  name: price-service
+  domain: prod.services.mnscorp.net
+  ssl: false
+  access_policy: 'public'
+namespace: centralservices
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 1000Mi
+    cpu: 300m
+profile: prod
+jvm: 900m
+queue:  MS_AZ.STORETPR_CDF_I0165.ERQ
+blobqueue:  MS_AZ.STORETPR_CDF_I0165.BLOB
+kafkatopic: I0165
+containername: I0165
+defaultEndPointProtocol: https
+accountName: prodmqblobstore
+endPointSuffix: core.windows.net
+kafkaBootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+kafkaTimeout: 10000
+kafkaAcks: all
+kafkaMaxrequest-size: "25000000"
+mqHost: 10.105.132.25
+mqPort: 9414
+mqQueue-manager: AZMQES01
+mqChannel: CONNECT.SVRCONN
+mqReceive-timeout: 10000
