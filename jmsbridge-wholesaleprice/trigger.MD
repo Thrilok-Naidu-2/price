@@ -1,0 +1,3 @@
+- File to facilitate manual trigger of jmsbridge deployment for wholesale price
+
+
