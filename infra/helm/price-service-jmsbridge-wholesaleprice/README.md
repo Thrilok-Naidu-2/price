@@ -29,7 +29,7 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 ###### To run a deployment to a specific environment
 
-`helm upgrade price-jmsbridge --install ./infra/helm/price-jmsbridge --values=./infra/helm/price-jmsbridge/values_dev.yaml --set dockerTag=0.0.1 --debug`
+`helm upgrade price-jmsbridge --install ./infra/helm/price-jmsbridge-wholesaleprice --values=./infra/helm/price-jmsbridge-wholesaleprice/values_dev.yaml --set dockerTag=0.0.1 --debug`
 
 
 ###### To delete and purge
