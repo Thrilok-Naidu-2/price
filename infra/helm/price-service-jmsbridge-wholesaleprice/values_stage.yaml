@@ -1,0 +1,33 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/price-service-jmsbridge-wholesaleprice
+blobSinkApp: price-service-jmsbridge-wholesaleprice-blobsink
+replicas: 0
+ingress:
+  name: price-service-stage
+  domain: dev.platform.mnscorp.net
+  ssl: false
+  access_policy: 'public'
+namespace: centralservices-staging
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 1000Mi
+    cpu: 300m
+profile: stage
+jvm: 900m
+queue:  MS_AZ.WHLSL_PRC_CDF_I0036.STAGE.ERQ
+blobqueue:  MS_AZ.WHLSL_PRC_CDF_I0036.STAGE.BLOB
+kafkatopic: I0036
+containername: I0036
+defaultEndPointProtocol: https
+accountName: stagingmqblobstore
+endPointSuffix: core.windows.net
+kafkaBootstrap-server: kafka-staging-server.uksouth.cloudapp.azure.com:9092
+kafkaTimeout: 10000
+kafkaAcks: all
+kafkaMaxrequest-size: "25000000"
+mqHost: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+mqPort: 9414
+mqQueue-manager: AZMQES01
+mqChannel: CONNECT.SVRCONN
+mqReceive-timeout: 10000

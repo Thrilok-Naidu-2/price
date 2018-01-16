@@ -1,0 +1,10 @@
+apiVersion: v1
+name: price-service-jmsbridge-wholesaleprice
+version: 1
+description: Price-Service JMS bridge for store price
+home: https://github.com/DigitalInnovation/price-service
+sources:
+  - https://github.com/DigitalInnovation/price-service
+maintainers:
+  - name: Mainframe-Services
+    email: grp-mainframeservicesteam@mnscorp.onmicrosoft.com
