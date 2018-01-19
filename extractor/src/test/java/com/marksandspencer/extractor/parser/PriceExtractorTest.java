@@ -1,12 +1,14 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
+import com.marksandspencer.extractor.domain.kafka.I0036Message;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.I0165MessageAssembly;
+import com.marksandspencer.extractor.factory.I0036MessageAssembly;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import org.junit.Before;
 import org.junit.Test;
@@ -67,9 +69,14 @@ public class PriceExtractorTest {
 	@InjectMocks
 	private StorePriceExtractor storePriceExtractor;
 
+	@InjectMocks
+	private WholesalePriceExtractor wholesalePriceExtractor;
+
 	private I0020MessageAssembly i0020MessageAssembly;
 
 	private I0165MessageAssembly i0165MessageAssembly;
+
+	private I0036MessageAssembly i0036MessageAssembly;
 
 	private PriceInfo fullPriceInfo;
 
@@ -80,6 +87,7 @@ public class PriceExtractorTest {
 		MockitoAnnotations.initMocks(this);
 		i0020MessageAssembly = new I0020MessageAssembly();
 		i0165MessageAssembly = new I0165MessageAssembly();
+		i0036MessageAssembly = new I0036MessageAssembly();
 		fullPriceInfo = createFullPriceInfoForAssertion();
 		markdownPriceInfo = createMarkDownPriceInfoForAssertion();
 	}
@@ -116,6 +124,13 @@ public class PriceExtractorTest {
 		assertResponseForStorePrice(priceList);
 	}
 
+	@Test
+	public void shouldReturnWholesalePrice() {
+		final I0036Message i0036Message = i0036MessageAssembly.assembleData();
+		final List<Price> priceList = wholesalePriceExtractor.parse(i0036Message);
+		assertResponseForWholesalePrice(priceList);
+	}
+
 
 
 	private void assertResponseForMainChainSite(final List<Price> priceList) {
@@ -130,6 +145,11 @@ public class PriceExtractorTest {
 	private void assertResponseForStorePrice(final List<Price> priceList) {
 		assertPriceResponse(priceList, STORE_SITENO);
 	}
+
+	private void assertResponseForWholesalePrice(final List<Price> priceList) {
+		assertPriceResponse(priceList, STORE_SITENO);
+	}
+
 
 	private void assertPriceListResponseForPromotionalPrice(final List<Price> priceList) {
 		assertPriceResponse(priceList, pricelist_Z200);
@@ -180,6 +200,17 @@ public class PriceExtractorTest {
 			} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
 				assertThat(priceInfo, is(markdownPriceInfo));
 			}
+		}
+	}
+
+	private void assertWholesalePriceResponse(final List<Price> priceList, String nodeId) {
+		assertTrue(priceList.size() > 0);
+		for (Price price: priceList) {
+			assertThat(price.getProductId(), is(articleNo));
+			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
+			assertThat(priceHierarchies.get(0).getNodeId(), is(nodeId));
+			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
+			assertPriceInfoResponse(priceInfos);
 		}
 	}
 

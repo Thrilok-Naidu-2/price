@@ -53,6 +53,10 @@ public class PriceFactory {
 
 	private static final LocalDate VALID_TO_DATE_5 = LocalDate.parse("2017-12-30");
 
+	private static final LocalDate VALID_FROM_DATE_6 = LocalDate.parse("2017-03-09");
+
+	private static final LocalDate VALID_TO_DATE_6 = LocalDate.parse("2017-12-30");
+
 	private static final String PRICE_TYPE_INDICATOR_PROMOTIONAL = "TPR";
 
 	private static final String NODE_ID_Z200 = "1000";
@@ -100,21 +104,6 @@ public class PriceFactory {
 		);
 
 		return PriceFactory.buildPrice(priceHierarchy);
-	}
-
-	public static Price getPriceWithCurrentAndFutureDatedRecords() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
-				new PriceInfoBuilder()
-					.validFrom(VALID_FROM_DATE_DEFAULT)
-					.validTo(VALID_FROM_DATE_DEFAULT.plusMonths(1))
-					.build(),
-				new PriceInfoBuilder()
-					.validFrom(VALID_FROM_DATE_DEFAULT.plusMonths(1).plusDays(1))
-					.amount(new BigDecimal(AMOUNT_13))
-					.build()
-		);
-
-		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-07-03T07:46:57Z"), priceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainAndOutletSite() {
@@ -183,9 +172,19 @@ public class PriceFactory {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
 		final PriceHierarchy storePriceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
-
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), mainchainPriceHierarchy, storePriceHierarchy);
 	}
+
+	public static Price getWholeSalePriceWithPriceAndStorePriceList() {
+		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
+		final PriceHierarchy storePriceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
+		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		final PriceHierarchy wholesalePriceHierarchy = PriceHierarchyFactory.buildWholesalePriceHierarchy(PRICE_INFO_FULL_PRICE);
+
+		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), mainchainPriceHierarchy, storePriceHierarchy, wholesalePriceHierarchy);
+	}
+
+
 
 	public static Price getPriceWithMainChainSiteAndRetailAndTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
@@ -222,4 +221,65 @@ public class PriceFactory {
 
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_RETAIL_TPR, priceHierarchy);
 	}
+
+	public static Price getWholesalePrice() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		return buildPrice(priceHierarchy);
+	}
+
+	public static Price getWholeSaePriceOutofSequenceWithDifferentHierarchy() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		final PriceHierarchy dffPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205,PRICE_INFO_FULL_PRICE);
+
+		return PriceFactory.buildPrice(CREATED_TIMESTAMP_PAST, priceHierarchy, dffPriceHierarchy);
+	}
+
+	public static Price getWholesalePriceWithTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_1)
+						.validTo(VALID_TO_DATE_1)
+						.amount(new BigDecimal(AMOUNT_13))
+						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_2)
+						.amount(new BigDecimal(AMOUNT_23))
+						.build()
+		);
+
+		return PriceFactory.buildPrice(priceHierarchy);
+	}
+
+	public static Price getWholesalePriceWithCurrentAndFutureDatedRecords() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_DEFAULT)
+						.validTo(VALID_FROM_DATE_DEFAULT.plusMonths(1))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_DEFAULT.plusMonths(1).plusDays(1))
+						.amount(new BigDecimal(AMOUNT_13))
+						.build()
+		);
+
+		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-07-03T07:46:57Z"), priceHierarchy);
+	}
+
+
+	public static Price getPriceWithCurrentAndFutureDatedRecords() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_DEFAULT)
+						.validTo(VALID_FROM_DATE_DEFAULT.plusMonths(1))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_DEFAULT.plusMonths(1).plusDays(1))
+						.amount(new BigDecimal(AMOUNT_13))
+						.build()
+		);
+
+		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-07-03T07:46:57Z"), priceHierarchy);
+	}
+
 }

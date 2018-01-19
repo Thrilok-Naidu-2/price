@@ -52,6 +52,9 @@ public class PriceIntegrationTest {
 
 	private final String storePriceMessage = "store-price.xml";
 
+	private final String wholesalePriceMessage = "sample-wholesale-price.xml";
+
+
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
@@ -60,6 +63,9 @@ public class PriceIntegrationTest {
 
 	@Value("${kafka.i0165.topic}")
 	private String i0165Topic;
+
+	@Value("${kafka.i0036.topic}")
+	private String i0036Topic;
 
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
@@ -102,6 +108,12 @@ public class PriceIntegrationTest {
 		assertResponseForStorePrice();
 	}
 
+	@Test
+	public void shouldSaveWholesalePriceMessage() throws Exception {
+		addMessageFromFile(wholesalePriceMessage);
+		processMessage(i0036Topic);
+		assertResponseForWholesalePrice();
+	}
 
 	private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
@@ -125,6 +137,12 @@ public class PriceIntegrationTest {
 
 	private void assertResponseForStorePrice() {
 		final Price expectedPrice = PriceFactory.getStorePrice();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForWholesalePrice() {
+		final Price expectedPrice = PriceFactory.getWholesalePrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}

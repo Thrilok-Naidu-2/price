@@ -37,6 +37,8 @@ kafka:
     topic: I0020_V1
   i0165:
     topic: I0165
+  i0036:
+        topic: I0036_V1
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
@@ -57,7 +59,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v3
+      collectionName: Wholesale_Price
 
 security:
   azureConn: true
