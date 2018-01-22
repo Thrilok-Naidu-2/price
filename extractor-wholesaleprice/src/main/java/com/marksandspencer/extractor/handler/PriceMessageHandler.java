@@ -1,0 +1,90 @@
+package com.marksandspencer.extractor.handler;
+
+import com.marksandspencer.extractor.domain.kafka.I0020Message;
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.parser.I0020Parser;
+import com.marksandspencer.extractor.parser.PriceExtractor;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+@Component
+public class PriceMessageHandler {
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	@Autowired
+	private I0020Parser i0020Parser;
+
+	@Autowired
+	private PriceExtractor priceExtractor;
+
+	@Autowired
+	private PriceMessageUpdateHandler priceMessageUpdateHandler;
+
+	public void processMessage(final ConsumerRecord<?, ?> record) {
+		try {
+			I0020Message i0020Message = getI0020Message(record);
+
+			logMessageId(i0020Message);
+
+			List<Price> priceList = generatePriceFromI0020Message(i0020Message);
+
+			priceMessageUpdateHandler.processPrice(priceList);
+
+		} finally {
+			MDC.clear();
+		}
+	}
+
+	private I0020Message getI0020Message(final ConsumerRecord<?, ?> record) {
+		I0020Message i0020Message = null;
+		try {
+			MDC.put("transactionId", UUID.randomUUID().toString());
+			MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
+			MDC.put("topic", record.topic());
+
+			logger.info("Reading message from Kafka");
+			String xmlMessage = (String) record.value();
+			i0020Message = i0020Parser.parse(xmlMessage);
+			logger.info("Message successfully read from Kafka");
+		} catch (Exception exception) {
+			logger.error("Message unsuccessfully read from Kafka", exception);
+			throw new RuntimeException("Message unsuccessfully read from Kafka", exception);
+		}
+		return i0020Message;
+	}
+
+	private void logMessageId(I0020Message i0020Message) {
+		String messageId = "";
+
+		if (i0020Message != null && i0020Message.getHeader() != null) {
+			messageId = i0020Message.getHeader().getMessageId();
+			MDC.put("messageId", messageId);
+			logger.info("Parsing message");
+		} else {
+			logger.info("Parsing message. No Message ID found");
+		}
+	}
+
+	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {
+		List<Price> priceList = Collections.emptyList();
+		try {
+			priceList = priceExtractor.parse(i0020Message);
+			logger.info("Successfully parsed message");
+		} catch (Exception exception) {
+			logger.error("Unsuccessfully parsed message", exception);
+			throw new RuntimeException("Unsuccessfully parsed message", exception);
+		}
+		return priceList;
+	}
+
+}
