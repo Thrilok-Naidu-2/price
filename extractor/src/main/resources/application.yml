@@ -116,7 +116,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price
+      collectionName: Price_v1
 
 
 kafka:
@@ -124,7 +124,7 @@ kafka:
   timeout: 10000
   i0020:
     topic: I0020_V1
-  group: priceextractor_v1_1
+  group: priceextractor_v1_2
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
