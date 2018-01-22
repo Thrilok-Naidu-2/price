@@ -1,0 +1,108 @@
+package com.marksandspencer.dataextract;
+
+import com.marksandspencer.dataextract.configuration.PriceExtractConfig;
+import com.marksandspencer.dataextract.configuration.PriceConfig;
+import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.repository.PriceRepository;
+import com.marksandspencer.dataextract.testdata.PriceFactory;
+import io.restassured.response.ValidatableResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import io.restassured.parsing.Parser;
+
+import java.net.URI;
+
+import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+
+import static java.util.Arrays.asList;
+import static org.hamcrest.Matchers.greaterThanOrEqualTo;
+
+public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
+
+    private static final String EXTRACT_NAME = PriceExtractConfig.EXTRACT_STATUS_RECORD_NAME;
+
+    private static final String DATA_EXTRACT_PATH = "/api/price/v1/dataextract";
+
+    private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
+
+    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-nodes-with-parents.schema.json";
+
+    @Autowired
+    private PriceConfig priceConfig;
+
+    @Autowired
+    private PriceRepository priceRepository;
+
+    @Value("${storage.blob.resourceContext.priceExtract.extractInterval}")
+    private int extractInterval;
+
+    @Value("${storage.blob.resourceContext.priceExtract.estimatedTimeToCreateInSec}")
+    private int estimatedTimeToCreateInSec;
+
+    @Value("${storage.blob.resourceContext.priceExtract.containerName}")
+    private String containerName;
+
+    @Value("${storage.blob.resourceContext.priceExtract.blobName}")
+    private String blobName;
+
+    private Price testEntity;
+
+    @Override
+    protected String getExtractName() {
+        return EXTRACT_NAME;
+    }
+
+    @Override
+    protected String getExtractPath() {
+        return DATA_EXTRACT_PATH;
+    }
+
+    @Override
+    protected URI getBaseUrl() {
+        return priceConfig.getEndpoint();
+    }
+
+    @Override
+    protected String getResourceUrlHead() {
+        return RESOURCE_URL_HEAD + "/" + containerName + "/" + blobName;
+    }
+
+    @Override
+    protected String getExtractContentSchemaJson() {
+        return EXTRACT_CONTENT_SCHEMA_JSON;
+    }
+
+    @Override
+    protected int getExtractInterval() {
+        return extractInterval;
+    }
+
+    @Override
+    protected int getEstimatedTimeToCreateInSec() {
+        return estimatedTimeToCreateInSec;
+    }
+
+    @Override
+    protected void createTestEntities() {
+        String productId = "123456789";
+        testEntity = PriceFactory.createDefaultPrice(productId);
+        priceRepository.save(testEntity);
+    }
+
+    @Override
+    protected void deleteTestEntities() {
+        priceRepository.delete(testEntity.getProductId());
+    }
+
+    @Override
+    protected void assertContentValues(ValidatableResponse blobContent) {
+        Price[] nodes =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(Price[].class);
+
+        assertThat(nodes.length, greaterThanOrEqualTo(1));
+        assertTrue((asList(nodes).contains(testEntity)));
+    }
+}

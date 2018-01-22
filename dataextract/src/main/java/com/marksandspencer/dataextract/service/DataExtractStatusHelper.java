@@ -1,0 +1,77 @@
+package com.marksandspencer.dataextract.service;
+
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
+import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+
+public class DataExtractStatusHelper {
+
+    private final DataExtractStatusRepository dataExtractStatusRepository;
+
+    private final ExtractTimeUtils extractTimeUtils;
+
+    private final String extractName;
+
+    public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, ExtractTimeUtils extractTimeUtils, String extractName) {
+        this.dataExtractStatusRepository = dataExtractStatusRepository;
+        this.extractTimeUtils = extractTimeUtils;
+        this.extractName = extractName;
+    }
+
+    public DataExtractStatus getDataExtractStatus() {
+        return dataExtractStatusRepository.findByExtractName(extractName);
+    }
+
+    public DataExtractStatus setExtractionStatus(ExtractStatus status) {
+        DataExtractStatus dataExtractStatus = getDataExtractStatus();
+        if (dataExtractStatus == null) {
+            dataExtractStatus = new DataExtractStatus(extractName, null, null);
+        }
+        dataExtractStatus.setExtractStatus(status);
+        dataExtractStatus.setExtractTime(extractTimeUtils.getCurrentTime());
+
+        dataExtractStatusRepository.save(dataExtractStatus);
+
+        return dataExtractStatus;
+    }
+
+    public boolean isDataExtractionRunning(DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
+    }
+
+    public boolean needNewExtract(DataExtractStatus dataExtractStatus) {
+        if (dataExtractStatus == null) {
+            return true;
+        }
+
+        ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
+
+        switch (extractStatus) {
+            case STARTED:
+            case IN_PROGRESS: {
+                return false;
+            }
+            case COMPLETED: {
+                return hasExpired(dataExtractStatus);
+            }
+            case FAILED: {
+                return true;
+            }
+            default: {
+                throw new IllegalArgumentException("Unexpected extract status: " + extractStatus);
+            }
+        }
+    }
+
+    private boolean hasExpired(DataExtractStatus dataExtractStatus) {
+        return extractTimeUtils.hasExpired(dataExtractStatus.getExtractTime());
+    }
+
+    public String getExtractName() {
+        return extractName;
+    }
+}

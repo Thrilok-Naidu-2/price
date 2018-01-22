@@ -1,0 +1,94 @@
+package com.marksandspencer.dataextract.domain.response;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
+import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
+import java.time.Instant;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder({
+        "status",
+        "resourceUrl",
+        "started",
+        "expected"})
+public class OngoingResponse implements DataExtractResponse {
+
+    @JsonProperty
+    private final ExtractStatus status;
+
+    @JsonProperty
+    private final String resourceUrl;
+
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonProperty
+    private final Instant started;
+
+    @JsonSerialize(using = CustomInstantIsoSerializer.class)
+    @JsonProperty
+    private final Instant expected;
+
+    public OngoingResponse(final ExtractStatus status, final String resourceUrl, final Instant started, final Instant expected) {
+        this.status = status;
+        this.resourceUrl = resourceUrl;
+        this.started = started;
+        this.expected = expected;
+    }
+
+    public ExtractStatus getStatus() {
+        return status;
+    }
+
+    public String getResourceUrl() {
+        return resourceUrl;
+    }
+
+    public Instant getStarted() {
+        return started;
+    }
+
+    public Instant getExpected() {
+        return expected;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
+        final OngoingResponse that = (OngoingResponse) o;
+
+        return new EqualsBuilder()
+                .append(status, that.status)
+                .append(resourceUrl, that.resourceUrl)
+                .append(started, that.started)
+                .append(expected, that.expected)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(status)
+                .append(resourceUrl)
+                .append(started)
+                .append(expected)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "OngoingResponse{"
+                + "status=" + status
+                + ", resourceUrl='" + resourceUrl + '\''
+                + ", started=" + started
+                + ", expected=" + expected
+                + '}';
+    }
+}
