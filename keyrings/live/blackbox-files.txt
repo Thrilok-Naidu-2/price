@@ -1,3 +1,4 @@
+dataextract/src/main/resources/application-credentials.yml
 extractor/src/main/resources/application-credentials.yml
 infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
