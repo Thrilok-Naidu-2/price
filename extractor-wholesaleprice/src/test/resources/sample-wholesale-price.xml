@@ -2,7 +2,7 @@
     <NS1:Header>
         <MessageId>488d5f2dc47211e7be3100001a761957</MessageId>
         <CorrelationId>0000001688445950</CorrelationId>
-        <CreatedTimestamp>2017-05-12T07:01:13</CreatedTimestamp>
+        <CreatedTimestamp>2017-05-12T07:01:13z</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I036</InterfaceId>
         <InterfaceName>Wholesale Prices Distribution</InterfaceName>

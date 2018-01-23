@@ -41,12 +41,4 @@ public class PriceHierarchyFactory {
         return priceHierarchy;
     }
 
-    public static PriceHierarchy buildWholesalePriceHierarchy(final PriceInfo... priceInfos) {
-        final PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
-        priceHierarchy.setNodeId(NODE_ID_Z205);
-        priceHierarchy.setLevel(LEVEL);
-        return priceHierarchy;
-    }
-
 }

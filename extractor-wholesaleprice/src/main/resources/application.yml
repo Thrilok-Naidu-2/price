@@ -33,11 +33,9 @@ logging.level.com.marksandspencer: DEBUG
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  i0020:
-    topic: I0020_V1
-  i0165:
-    topic: I0165
-  group: local_priceextractor_01
+  i0036:
+    topic: I0036
+  group: wholesale_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
 
@@ -65,7 +63,7 @@ security:
 kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: dev_priceextractor_02
+  group: dev_wholesale_priceextractor_01
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
 
@@ -97,7 +95,7 @@ security:
 kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: stage_priceextractor_01
+  group: stage_wholesale_priceextractor_01
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
@@ -124,7 +122,7 @@ kafka:
   timeout: 10000
   i0020:
     topic: I0020
-  group: priceextractor_v1_2
+  group: wholesale_priceextractor_01
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net

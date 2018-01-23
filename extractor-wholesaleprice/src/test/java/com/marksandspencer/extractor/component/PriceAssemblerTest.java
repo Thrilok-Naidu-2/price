@@ -9,12 +9,12 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
+
 import java.util.List;
 
-import static org.mockito.Mockito.when;
-import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
-
+import static org.junit.Assert.assertThat;
+import static org.mockito.Mockito.when;
 
 
 @RunWith(MockitoJUnitRunner.class)
@@ -26,12 +26,13 @@ public class PriceAssemblerTest {
 	@Mock
 	private PriceHelper pricehelper;
 
+
 	@Test
-	public void shouldTestFilterPastDatesAndArrangeDatesInSequence() {
-		Price price = PriceFactory.getPriceWithMainChainSiteAndRetailAndTpr();
+	public void shouldTestFilterPastDatesAndArrangeDatesInSequenceForWholesalePrice() {
+		Price price = PriceFactory.getWholesalePriceForDifferentDates();
 		List<PriceInfo> priceInfoList = price.getPriceHierarchies().get(0).getPriceInfoList();
 
-		Price expectedPrice = PriceFactory.getExpectedPriceWithMainChainSiteAndRetailAndTpr();
+		Price expectedPrice = PriceFactory.getWholesalePriceForDifferentDates();
 		List<PriceInfo> expectedPriceInfoList = expectedPrice.getPriceHierarchies().get(0).getPriceInfoList();
 
 		when(pricehelper.filterPastDatesAndArrangeDatesInSequence(priceInfoList, price.getCreatedTimeStamp())).thenReturn(expectedPriceInfoList);

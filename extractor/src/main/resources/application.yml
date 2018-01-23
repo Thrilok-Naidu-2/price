@@ -37,8 +37,6 @@ kafka:
     topic: I0020_V1
   i0165:
     topic: I0165
-  i0036:
-        topic: I0036_V1
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
@@ -59,7 +57,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Wholesale_Price
+      collectionName: Price_v3
 
 security:
   azureConn: true
@@ -118,15 +116,15 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v1
+      collectionName: Price
 
 
 kafka:
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   i0020:
-    topic: I0020
-  group: priceextractor_v1_2
+    topic: I0020_V1
+  group: priceextractor_v1_1
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net

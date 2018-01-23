@@ -16,6 +16,7 @@ import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.junit.Ignore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -50,42 +51,29 @@ public class PriceAcceptanceTest {
 
 	private static String articleNo = "000000060121084006";
 
-	private final String priceFileWithMainChainSiteType = "sample-price.xml";
+	private final String wholesalePriceMessage = "sample-wholesale-price.xml";
 
-	private final String outOfSequencePriceFile = "sample-price-out-of-sequence.xml";
+	private final String outOfSequenceWholesalePriceMessage = "sample-wholesalePrice-out-of-sequence.xml";
 
-	private final String priceFileWithMainChainSiteTypeAndMultipleUom = "sample-price-mainchain.xml";
+	private final String outOfSequenceWholesalePriceWithDifferentHierarchyMessage = "wholesale-price-out-of-sequence-with-different-hierarchy.xml";
 
-	private final String priceFileWithOutletType = "sample-price-with-outlet-sitetype.xml";
+	private final String wholesalePastCurrentAndFutureDatedMessage = "wholesale-past-current-and-future-dated-message.xml";
 
-	private final String priceFileWithMainChainSiteTypeTypeAndMultiplePrices = "sample-price-with-mainchain-site-future-records.xml";
-
-	private final String priceFileWithMainChainSiteTypeAndTPR = "sample-price-mainchain-TPR.xml";
-
-	private final String outofSequencePriceFileWithDifferentSiteType = "out-of-sequence-sample-price-with-outlet-sitetype.xml";
-
-	private final String pastCurrentAndFutureDatedMessage = "past-current-and-future-dated-message.xml";
-
-	private final String storePriceMessage = "store-price.xml";
+	private final String wholesaleFutureDatedMessage = "wholesale-future-dated-message.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-
-	@Value("${kafka.i0020.topic}")
-	private String i0020Topic;
-
-	@Value("${kafka.i0165.topic}")
-	private String i0165Topic;
+	@Value("${kafka.i0036.topic}")
+	private String i0036Topic;
 
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
 
 	private static KafkaTemplate<Price, String> template;
 
-	final List<String> priceListMessageList = new ArrayList<>();
+	final List<String> wholesalePriceMessageList = new ArrayList<>();
 
-	final List<String> storePricemessageList = new ArrayList<>();
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
@@ -107,82 +95,53 @@ public class PriceAcceptanceTest {
 	}
 
 	@Test
-	public void testMessagesWithMainchainSiteType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFullPriceWithMainChainSite();
+	public void shouldSaveWholesalePriceMessage() throws Exception {
+		addMessageFromFile(wholesalePriceMessage, wholesalePriceMessageList);
+		processMessage(i0036Topic, wholesalePriceMessageList);
+		assertResponseForWholesalePrice();
 	}
 
 	@Test
-	public void testMessagesWithMainchainAndOutletSiteType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(priceFileWithOutletType, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFullPriceWithMainChainAndOutlet();
+	public void shouldNotSaveOutofSequenceWholesalePriceMessage() throws Exception {
+		addMessageFromFile(wholesalePriceMessage, wholesalePriceMessageList);
+		addMessageFromFile(outOfSequenceWholesalePriceMessage, wholesalePriceMessageList);
+		processMessage(i0036Topic, wholesalePriceMessageList);
+		assertResponseForOutofSequenceWholesalePriceMessage();
 	}
 
 	@Test
-	public void testMessagesWithMainchainSiteTypeForPastAndFutureRecords() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeAndMultipleUom, priceListMessageList);
-		addMessageFromFile(priceFileWithMainChainSiteTypeTypeAndMultiplePrices, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFullPriceWithMainChainSiteAndPastAndFutureRecords();
+	public void shouldNotSaveDuplicateWholesalePriceMessage() throws Exception {
+		addMessageFromFile(wholesalePriceMessage, wholesalePriceMessageList);
+		addMessageFromFile(wholesalePriceMessage, wholesalePriceMessageList);
+		processMessage(i0036Topic, wholesalePriceMessageList);
+		assertResponseForDuplicateWholesalePriceMessage();
 	}
 
 	@Test
-	public void shouldNotSaveOutofSequencePriceMessage() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(outOfSequencePriceFile, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForOutofSequenceMessage();
+	@Ignore
+	public void testMessagesWithWholesalePriceForCurrentAndFutureRecords() throws Exception {
+		addMessageFromFile(wholesalePriceMessage, wholesalePriceMessageList);
+		addMessageFromFile(wholesaleFutureDatedMessage, wholesalePriceMessageList);
+		processMessage(i0036Topic, wholesalePriceMessageList);
+		assertResponseForWholesalePriceWithCurrentAndFutureRecords();
 	}
 
 	@Test
-	public void shouldNotSaveDuplicatePriceMessage() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForDuplicateMessage();
+	public void shouldSaveOutofSequenceWholesalePriceMessageHavingDifferentHierarchy() throws Exception {
+		addMessageFromFile(wholesalePriceMessage, wholesalePriceMessageList);
+		addMessageFromFile(outOfSequenceWholesalePriceWithDifferentHierarchyMessage, wholesalePriceMessageList);
+		processMessage(i0036Topic, wholesalePriceMessageList);
+		assertResponseForOutofSequenceWholeSalePriceMessageWithDifferentHierarchy();
 	}
 
 	@Test
-	public void shouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(outofSequencePriceFileWithDifferentSiteType, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForOutofSequenceMessageWithDifferentSiteType();
+	public void shouldFilterPastDatedRecordsAndSaveCurrentAndFutureRecordForWholeSalePrice() throws Exception {
+		addMessageFromFile(wholesalePriceMessage, wholesalePriceMessageList);
+		addMessageFromFile(wholesalePastCurrentAndFutureDatedMessage, wholesalePriceMessageList);
+		processMessage(i0036Topic, wholesalePriceMessageList);
+		assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecordsForWholesale();
 	}
 
-	@Test
-	public void testMessagesWithMainchainSiteTypeAndTpr() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFullPriceWithMainChainSiteAndTpr();
-	}
-
-	@Test
-	public void shouldFilterPastDatedRecordsAndSaveCurrentAndFutureRecord() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(pastCurrentAndFutureDatedMessage, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecords();
-	}
-
-	@Test
-	public void shouldSaveStorePriceMessage() throws Exception {
-		addMessageFromFile(storePriceMessage, storePricemessageList);
-		processMessage(i0165Topic, storePricemessageList);
-		assertResponseForStorePrice();
-	}
-
-	@Test
-	public void shouldSaveStorePriceMessageAndPriceListMessage() throws Exception {
-		addMessageFromFile(storePriceMessage, storePricemessageList);
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		processMessage(i0165Topic, storePricemessageList);
-		assertResponseForStorePriceAndPriceListMessage();
-	}
 
 	private void addMessageFromFile(final String message, List<String> messageList) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
@@ -203,62 +162,37 @@ public class PriceAcceptanceTest {
 		template.send(topic, message);
 	}
 
-	private void assertResponseForFullPriceWithMainChainAndOutlet() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndOutletSite();
+	private void assertResponseForWholesalePrice() {
+		final Price expectedPrice = PriceFactory.getWholesalePrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertResponseForFullPriceWithMainChainSite() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainSite();
+	private void assertResponseForDuplicateWholesalePriceMessage() {
+		assertResponseForWholesalePrice();
+	}
+
+	private void assertResponseForOutofSequenceWholeSalePriceMessageWithDifferentHierarchy() {
+		final Price expectedPrice = PriceFactory.getWholeSaePriceOutofSequenceWithDifferentHierarchy();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertResponseForFullPriceWithMainChainSiteAndPastAndFutureRecords() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainHierarchyTypeAndPastAndFutureDates();
+	private void assertResponseForWholesalePriceWithCurrentAndFutureRecords() {
+		final Price expectedPrice = PriceFactory.getWholesalePriceWithCurrentAndFutureDates();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertResponseForFullPriceWithMainChainSiteAndTpr() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainSiteAndTpr();
+	private void assertResponseForOutofSequenceWholesalePriceMessage() {
+		assertResponseForWholesalePrice();
+	}
+
+	private void assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecordsForWholesale() {
+		final Price expectedPrice = PriceFactory.getWholesalePriceWithPastCurrentAndFutureDatedRecords();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
-
-	private void assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecords() {
-		final Price expectedPrice = PriceFactory.getPriceWithCurrentAndFutureDatedRecords();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForOutofSequenceMessage() {
-		assertResponseForFullPriceWithMainChainSite();
-	}
-
-	private void assertResponseForDuplicateMessage() {
-		assertResponseForFullPriceWithMainChainSite();
-	}
-
-	private void assertResponseForOutofSequenceMessageWithDifferentSiteType() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndOutOfSequenceOutletSite();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForStorePrice() {
-		final Price expectedPrice = PriceFactory.getStorePrice();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForStorePriceAndPriceListMessage() {
-		final Price expectedPrice = PriceFactory.getStorePriceAndPriceList();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
@@ -269,5 +203,7 @@ public class PriceAcceptanceTest {
 	private Price findByArticleNo(final String productId) {
 		return priceRepository.findByProductId(productId);
 	}
+
+
 
 }
