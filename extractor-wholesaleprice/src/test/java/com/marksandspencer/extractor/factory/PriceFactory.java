@@ -40,9 +40,9 @@ public class PriceFactory {
 
 	private static final LocalDate VALID_FROM_DATE_3 = LocalDate.parse("2017-08-30");
 
-	private static final String NODE_ID_Z200 = "1000";
+	private static final String NODE_ID_Z541 = "41";
 
-	private static final String NODE_ID_Z205 = "05";
+	private static final String NODE_ID_Z531 = "31";
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
@@ -62,17 +62,17 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static Price getWholesalePriceWithMainChainAndOutletSite() {
-		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
-		final PriceHierarchy outletPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205, PRICE_INFO_FULL_PRICE);
+	public static Price getWholesalePriceWithMultipleHierarchies() {
+		final PriceHierarchy priceHierarchy1 = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		final PriceHierarchy priceHierarchy2 = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z541, PRICE_INFO_FULL_PRICE);
 
-		return PriceFactory.buildPrice(mainchainPriceHierarchy, outletPriceHierarchy);
+		return PriceFactory.buildPrice(priceHierarchy1, priceHierarchy2);
 	}
 
 
 
 	public static Price getExistingPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z200, PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z531, PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
 		return PriceFactory.buildPrice(priceHierarchy);
 	}
 
@@ -83,7 +83,7 @@ public class PriceFactory {
 
 	public static Price getWholeSaePriceOutofSequenceWithDifferentHierarchy() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
-		final PriceHierarchy dffPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205, PRICE_INFO_FULL_PRICE);
+		final PriceHierarchy dffPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z541, PRICE_INFO_FULL_PRICE);
 
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_PAST, priceHierarchy, dffPriceHierarchy);
 	}

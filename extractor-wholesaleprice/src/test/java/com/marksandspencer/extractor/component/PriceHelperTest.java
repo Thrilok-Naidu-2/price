@@ -24,9 +24,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 @RunWith(MockitoJUnitRunner.class)
 public class PriceHelperTest {
 
-	private static final String NODE_ID_Z200 = "1000";
+	private static final String NODE_ID_Z541 = "41";
 
-	private static final String NODE_ID_Z205 = "05";
+	private static final String NODE_ID_Z531 = "31";
 
 	@InjectMocks
 	private PriceHelper priceHelper;
@@ -73,10 +73,10 @@ public class PriceHelperTest {
 
 	@Test
 	public void shouldReturnPriceFilteredAsPerHierarchy() {
-		final Price price = PriceFactory.getWholesalePriceWithMainChainAndOutletSite();
+		final Price price = PriceFactory.getWholesalePriceWithMultipleHierarchies();
 
-		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildFilteredPriceWithOutletSite());
-		List<PriceHierarchy> priceHierarchies = priceHelper.filterByNodeId(price, NODE_ID_Z205);
+		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildFilteredPriceWithDifferentHierarchy());
+		List<PriceHierarchy> priceHierarchies = priceHelper.filterByNodeId(price, NODE_ID_Z541);
 
 		assertEquals(filteredPriceHierarchy, priceHierarchies);
 	}
