@@ -17,12 +17,12 @@ profile: prod
 jvm: 900m
 queue:  MS_AZ.PRODPRC_CDF_I020.ERQ
 blobqueue:  MS_AZ.PRODPRC_CDF_I020.BLOB
-kafkatopic: I0020_V1
+kafkatopic: I0020
 containername: I0020
 defaultEndPointProtocol: https
 accountName: prodmqblobstore
 endPointSuffix: core.windows.net
-kafkaBootstrap-server: preprod-eun-kafka-0001.northeurope.cloudapp.azure.com:9092
+kafkaBootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
 kafkaTimeout: 10000
 kafkaAcks: all
 kafkaMaxrequest-size: "25000000"
