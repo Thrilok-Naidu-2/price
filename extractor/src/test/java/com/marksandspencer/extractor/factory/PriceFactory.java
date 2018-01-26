@@ -222,4 +222,22 @@ public class PriceFactory {
 
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_RETAIL_TPR, priceHierarchy);
 	}
+
+	public static Price getPriceWithDIRC(){
+		final Price price = new Price();
+		price.setCreatedTimeStamp(CREATED_TIMESTAMP_DIRC);
+		price.setProductId(PRODUCT_ID_DIRC);
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(VALID_TO_DATE_FROM_DIRC);
+		priceInfo.setValidTo(VALID_TO_DATE_TO_DIRC);
+		priceInfo.setAmount(new BigDecimal(DIRC_AMOUNT));
+		priceInfo.setPriceTypeCondition(RETAIL);
+		priceInfo.setCurrency(CURRENCY_GBP);
+		priceInfo.setMarkdownIndicator(false);
+		priceHierarchy.setPriceInfoList(Arrays.asList(priceInfo));
+		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		price.setPriceHierarchies(Arrays.asList(priceHierarchy));
+		return price;
+	}
 }
