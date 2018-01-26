@@ -70,15 +70,23 @@ public class PriceExtractor {
 		priceHierarchy.setLevel(Constant.LEVEL_PRICELIST);
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
-		final List<PriceInfo> priceInfoList = uoms.stream().filter(PriceExtractor::isEaOrKgUom).map(PriceExtractor::createPriceInfo).findFirst().orElse(null);
+		final List<PriceInfo> priceInfoList = uoms.stream().filter(PriceExtractor::isValidUom).map(PriceExtractor::createPriceInfo).findFirst().orElse(null);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
 
+	private static boolean isValidUom(I0020Message.Uom uom) {
+		return isEaOrKgUom(uom) && isUomWithConditions(uom);
+	}
+
 	private static boolean isEaOrKgUom(I0020Message.Uom uom) {
 		return uom.getUom().equalsIgnoreCase(Constant.EA) || uom.getUom().equalsIgnoreCase(Constant.KG);
+	}
+
+	private static boolean isUomWithConditions(I0020Message.Uom uom) {
+		return uom.getConditions() != null;
 	}
 
 	private static List<PriceInfo> createPriceInfo(I0020Message.Uom uom) {
