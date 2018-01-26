@@ -8,7 +8,6 @@ import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
@@ -69,10 +68,9 @@ public abstract class AbstractExtractControllerTest {
         mockMvc = MockMvcBuilders.standaloneSetup(getController()).build();
     }
 
-    @Ignore
     @Test
     public void shouldReturnResponseBasedOnStatus() throws Exception {
-        when(dataExtractService.extractData()).thenReturn(dataExtractStatus);
+        when(dataExtractService.extractDataBySalesOrg(anyString(), anyString())).thenReturn(dataExtractStatus);
         when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
@@ -82,7 +80,6 @@ public abstract class AbstractExtractControllerTest {
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
 
-    @Ignore
     @Test
     public void shouldReturnErrorMessageForException() throws Exception {
         Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
