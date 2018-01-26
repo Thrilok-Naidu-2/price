@@ -4,7 +4,7 @@ import org.mockito.InjectMocks;
 
 public class PriceExtractControllerTest extends AbstractExtractControllerTest {
 
-    private static final String PRODUCT_HIERARCHY_DATAEXTRACT_PATH = "/api/price/v1/dataextract";
+    private static final String PRODUCT_HIERARCHY_DATAEXTRACT_PATH = "/api/price/v1/dataextract/pricelist/6000/21";
 
     @InjectMocks
     private PriceListExtractController priceListExtractController;

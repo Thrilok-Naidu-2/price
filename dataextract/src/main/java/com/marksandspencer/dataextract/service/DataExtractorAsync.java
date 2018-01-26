@@ -2,6 +2,8 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.domain.PriceHierarchy;
+import com.marksandspencer.dataextract.domain.PriceInfo;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -12,11 +14,18 @@ import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.Future;
+import java.util.stream.Collectors;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
+
 
 public class DataExtractorAsync<T> {
 
@@ -79,11 +88,17 @@ public class DataExtractorAsync<T> {
         //that would not be easily achievable if the status is set in this method.
         try {
             logger.debug("Getting all documents for extract");
-            final List<Price> entities = repository.findByLevelAndNodeId(salesOrg, priceList);
-            //PriceHierarchiesNodeId();
+
+            List<Price> prices = repository.findBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday());
+
+            // remove unwanted price hierarchies
+            prices = prices.stream().map(price -> filterPriceForRequiredPriceList(price, salesOrg, priceList)).collect(Collectors.toList());
+
+            // remove historic prices
+            prices =  prices.stream().map(price -> filterPriceListForCurrentPrices(price)).collect(Collectors.toList());
 
             logger.debug("Creating JSON file for extract");
-            final String jsonExtract = extractUtility.createJsonFile(entities);
+            final String jsonExtract = extractUtility.createJsonFile(prices);
 
             logger.debug("Uploading JSON file to blob store");
             blobManager.uploadFile(jsonExtract);
@@ -95,10 +110,42 @@ public class DataExtractorAsync<T> {
 
             logger.debug(settingExtractStatusText + FAILED);
             setExtractionStatusIgnoreError(FAILED);
-
             throw new NoExtractCreatedException(throwable.getMessage());
         }
         return new AsyncResult<>("");
+    }
+
+
+
+    private Price filterPriceForRequiredPriceList(final Price price, String salesOrg, String priceList) {
+        List<PriceHierarchy> newProductHierarchyList = price.getPriceHierarchies().stream().filter(ph -> containsCorrectNodeId(ph, salesOrg, priceList)).collect(Collectors.toList());
+        price.setPriceHierarchies(newProductHierarchyList);
+        return price;
+    }
+
+    private boolean containsCorrectNodeId(PriceHierarchy ph, String salesOrg, String priceList) {
+        return (ph.getNodeId().equalsIgnoreCase(salesOrg) || ph.getNodeId().equalsIgnoreCase(priceList));
+    }
+
+    private Date getYesterday() throws ParseException {
+        Calendar c = Calendar.getInstance();
+        c.add(Calendar.DATE, -1);
+        SimpleDateFormat sdf = new SimpleDateFormat(("yyyy-MM-dd"));
+        Date yesterdayWithoutTime = sdf.parse(sdf.format(c.getTime()));
+        return yesterdayWithoutTime;
+    }
+
+    private Price filterPriceListForCurrentPrices(final Price price) {
+        price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isCurrentPrice(priceInfo)).collect(Collectors.toList())));
+        return price;
+    }
+
+    private boolean isCurrentPrice(final PriceInfo priceInfo) {
+        LocalDate yesterday = LocalDate.now().minusDays(1);
+        LocalDate validTo = priceInfo.getValidTo();
+        if (validTo.isAfter(yesterday)) {
+            return true;
+        } else return false;
     }
 
     /**
