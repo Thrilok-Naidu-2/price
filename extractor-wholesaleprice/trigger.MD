@@ -1,0 +1,14 @@
+### File to facilitate manual trigger of extractor deployment
+ 
+ * trigger redeployment to new cluster
+ * trigger with a altered helm
+ * trigger a new build
+ * trigger for helm and concourse changes
+ * mem/cpu values 
+ * triggering redpeloyment for new cluster 
+ * redeployment to dev cluster
+ * upgraded cpu 
+ * testing upgraded cpu again
+ * deploying on dev again
+ * deploying on dev
+ * deploying on dev again

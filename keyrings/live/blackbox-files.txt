@@ -1,4 +1,5 @@
 extractor/src/main/resources/application-credentials.yml
+extractor-wholesaleprice/src/main/resources/application-credentials.yml
 infra/concourse/credentials.yml
 infra/concourse/gpg-public.key
 infra/concourse/gpg_private.key
