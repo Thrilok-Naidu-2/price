@@ -5,11 +5,15 @@ import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import com.marksandspencer.utils.middleware.service.M031Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
-import org.junit.*;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
+import org.junit.Test;
+import org.junit.Ignore;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -46,6 +50,8 @@ public class PriceIntegrationTest {
     private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
 	private final String storePriceMessage = "store-price.xml";
+
+	private final String priceFileWithDIRC = "7_000000000022335090.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -98,14 +104,18 @@ public class PriceIntegrationTest {
 		assertResponseForStorePrice();
 	}
 
-	
-
-    private void assertResponseForDIRC() {
-        final Price expectedPrice = PriceFactory.getPriceWithDIRC();
-        final Price actualPrice = findByArticleNo(articleNoDIRC);
-        assertResponseForDIRC(expectedPrice, actualPrice);
+	@Test
+	public void shouldSaveMessageWithDIRC() throws Exception {
+	    addMessageFromFile(priceFileWithDIRC);
+	    processMessage(i0020Topic);
+	    assertResponseForDIRC();
     }
 
+    private void assertResponseForDIRC() {
+	    final Price expectedPrice = PriceFactory.getPriceWithDIRC();
+	    final Price actuPrice = findByArticleNo(articleNoDIRC);
+	    assertObjectsHaveSameData(expectedPrice, actuPrice);
+    }
 
     private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
