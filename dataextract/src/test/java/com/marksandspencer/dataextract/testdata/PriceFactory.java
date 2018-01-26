@@ -19,7 +19,7 @@ import static java.util.Arrays.asList;
 public class PriceFactory {
 
 
-	public static List<Price> buildPriceDataAsList(){
+	public static List<Price> buildPriceDataAsList() {
 
 		LocalDate today = LocalDate.now();
 
@@ -33,6 +33,7 @@ public class PriceFactory {
 		return asList(price1, price2, price3);
 
 	}
+
 	public static Price createDefaultPrice(final String productId, LocalDate validToDate) {
         final Price price = new Price();
 		price.setProductId(productId);
