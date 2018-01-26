@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;
@@ -29,6 +30,12 @@ public class PriceMessageHandler {
 
 	@Autowired
 	private PriceMessageUpdateHandler priceMessageUpdateHandler;
+
+	@Value("${message.i0020.assortmentListChangeIndicator.DIRC}")
+	private String assortmentListChangeIndicatorDirc;
+
+	@Value("${message.i0020.assortmentListChangeIndicator.MODI}")
+	private String assortmentListChangeIndicatorModi;
 
 	public void processMessage(final ConsumerRecord<?, ?> record) {
 		try {
@@ -78,6 +85,7 @@ public class PriceMessageHandler {
 	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {
 		List<Price> priceList = Collections.emptyList();
 		try {
+			//
 			priceList = priceExtractor.parse(i0020Message);
 			logger.info("Successfully parsed message");
 		} catch (Exception exception) {
