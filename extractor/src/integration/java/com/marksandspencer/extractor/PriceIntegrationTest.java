@@ -9,11 +9,7 @@ import com.marksandspencer.utils.middleware.service.M031Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.*;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -43,12 +39,11 @@ public class PriceIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
-	@Autowired
-	private M031Service m031Service;
-
 	private static String articleNo = "000000060121084006";
 
-	private final String priceFileWithMainChainSiteType = "sample-price.xml";
+    private static String articleNoDIRC = "000000000022335090";
+
+    private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
 	private final String storePriceMessage = "store-price.xml";
 
@@ -80,12 +75,12 @@ public class PriceIntegrationTest {
 	// Use this when testing in embedded mongo to put values into the lookup collection
 	@Before
 	public void setUpBeforeTest() {
-		m031Service.saveFromLoadedJson();
 	}
 
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
+        priceRepository.delete(articleNoDIRC);
 	}
 
 	@Test
@@ -95,6 +90,7 @@ public class PriceIntegrationTest {
 		assertResponseForFullPriceWithMainChainSite();
 	}
 
+	@Ignore
 	@Test
 	public void shouldSaveStorePriceMessage() throws Exception {
 		addMessageFromFile(storePriceMessage);
@@ -102,8 +98,16 @@ public class PriceIntegrationTest {
 		assertResponseForStorePrice();
 	}
 
+	
 
-	private void addMessageFromFile(final String message) throws Exception {
+    private void assertResponseForDIRC() {
+        final Price expectedPrice = PriceFactory.getPriceWithDIRC();
+        final Price actualPrice = findByArticleNo(articleNoDIRC);
+        assertResponseForDIRC(expectedPrice, actualPrice);
+    }
+
+
+    private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
 		priceMessage.add(messageFromFile);
 	}

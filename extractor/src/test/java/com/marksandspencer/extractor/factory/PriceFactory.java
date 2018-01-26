@@ -61,6 +61,19 @@ public class PriceFactory {
 
 	private static final String STORE_ID = "0000002148";
 
+	private static final String PRODUCT_ID_DIRC = "000000000022335090";
+
+	private static final String DIRC_AMOUNT = "1.00";
+
+	private static final LocalDate VALID_TO_DATE_FROM_DIRC = LocalDate.parse("2017-06-13");
+
+	private static final LocalDate VALID_TO_DATE_TO_DIRC = LocalDate.parse("9999-12-31");
+
+	private static final Instant CREATED_TIMESTAMP_DIRC = InstantUtils.fromIsoDateTime("2017-06-20T08:26:11Z");
+
+	private static final String RETAIL = "RETAIL";
+
+	private static final String CURRENCY_GBP = "GBP";
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
@@ -236,7 +249,7 @@ public class PriceFactory {
 		priceInfo.setCurrency(CURRENCY_GBP);
 		priceInfo.setMarkdownIndicator(false);
 		priceHierarchy.setPriceInfoList(Arrays.asList(priceInfo));
-		priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+	//	priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
 		price.setPriceHierarchies(Arrays.asList(priceHierarchy));
 		return price;
 	}

@@ -40,7 +40,8 @@ kafka:
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
-
+message.i0020.assortmentListChangeIndicator.MODI: MODI
+message.i0020.assortmentListChangeIndicator.DIRC: DIRC
 eventhub:
   sasKeyName: mfs
   storageAccountName: centralservices
