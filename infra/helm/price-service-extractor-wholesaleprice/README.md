@@ -6,14 +6,6 @@ To deploy the app using Helm, simply run the following:
 ```
 git clone https://github.com/DigitalInnovation/price-service.git
 cd price-service
-helm upgrade price-service --install .infra/helm
-
-```
-
-
-If you want to see what Helm is going to deploy, before committing to actually actioning it, you can supply the `--debug` and `--dry-run` flags.  This will print the interpolated templates to the terminal.
-
-`helm upgrade price-service --install .infra/helm --debug --dry-run`
 
 ###### set the Kube config file and namespace
 
@@ -29,12 +21,12 @@ If you want to see what Helm is going to deploy, before committing to actually a
 
 ###### To run a deployment to a specific environment
 
-`helm upgrade price-service-extractor-wholesaleprice --install ./infra/helm/price-service-extractor-wholesaleprice --values=./infra/helm/price-service-extractor-wholesaleprice/values_dev.yaml --set dockerTag=1.0.29 --debug`
+`helm upgrade price-service-extractor-wholesaleprice --install ./infra/helm/price-service-extractor-wholesaleprice --values=./infra/helm/price-service-extractor-wholesaleprice/values_dev.yaml --set dockerTag=1.0.6 --debug --tiller-namespace centralservices`
 
 
 ###### To delete and purge
 
-`helm delete price-service-extractor-wholesaleprice purge`
+`helm del --purge price-service-extractor-wholesaleprice --tiller-namespace centralservices`
 
 
 ### To run the deploy script. 
