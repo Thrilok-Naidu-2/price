@@ -5,7 +5,11 @@ import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.PriceRepository;
+import com.marksandspencer.dataextract.testdata.PriceFactory;
+import com.marksandspencer.dataextract.testdata.TestData;
+import com.marksandspencer.dataextract.testdata.TestDataFactory;
 import org.junit.Assert;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InOrder;
@@ -18,6 +22,7 @@ import java.util.List;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
+import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
@@ -51,12 +56,28 @@ public class DataExtractorAsyncTest {
     @Mock
     private List<Price> testDataList;
 
+    private List<Price> priceDataList = PriceFactory.buildPriceDataAsList();
+
     @Test
     public void startDataExtract() throws IOException {
         when(repository.findAll()).thenReturn(testDataList);
         when(extractUtility.createJsonFile(testDataList)).thenReturn(JSON_FILE_PATH);
 
         asyncExtractor.startFullDataExtractAsync();
+
+        InOrder inOrder = inOrder(blobManager, statusHelper);
+
+        inOrder.verify(blobManager, times(1)).uploadFile(JSON_FILE_PATH);
+        inOrder.verify(statusHelper, times(1)).setExtractionStatus(COMPLETED);
+    }
+
+    @Test
+    public void startDataExtractForSalesOrgAndPriceList() throws IOException {
+        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), any())).thenReturn(priceDataList);
+        when(extractUtility.createJsonFile(priceDataList)).thenReturn(JSON_FILE_PATH);
+
+
+        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "22");
 
         InOrder inOrder = inOrder(blobManager, statusHelper);
 

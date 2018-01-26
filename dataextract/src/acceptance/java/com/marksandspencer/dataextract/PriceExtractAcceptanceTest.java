@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Value;
 import io.restassured.parsing.Parser;
 
 import java.net.URI;
+import java.time.LocalDate;
 
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -86,7 +87,7 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     @Override
     protected void createTestEntities() {
         String productId = "123456789";
-        testEntity = PriceFactory.createDefaultPrice(productId);
+        testEntity = PriceFactory.createDefaultPrice(productId, LocalDate.now().plusDays(2));
         priceRepository.save(testEntity);
     }
 

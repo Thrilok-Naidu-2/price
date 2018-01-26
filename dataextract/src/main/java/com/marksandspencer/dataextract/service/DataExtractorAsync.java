@@ -89,13 +89,7 @@ public class DataExtractorAsync<T> {
         try {
             logger.debug("Getting all documents for extract");
 
-            List<Price> prices = repository.findBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday());
-
-            // remove unwanted price hierarchies
-            prices = prices.stream().map(price -> filterPriceForRequiredPriceList(price, salesOrg, priceList)).collect(Collectors.toList());
-
-            // remove historic prices
-            prices =  prices.stream().map(price -> filterPriceListForCurrentPrices(price)).collect(Collectors.toList());
+            List<Price> prices = filterPrices(repository.findBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList);
 
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(prices);
@@ -113,6 +107,16 @@ public class DataExtractorAsync<T> {
             throw new NoExtractCreatedException(throwable.getMessage());
         }
         return new AsyncResult<>("");
+    }
+
+    protected List<Price> filterPrices(List<Price> prices, String salesOrg, String priceList) {
+        // remove unwanted price hierarchies
+        prices = prices.stream().map(price -> filterPriceForRequiredPriceList(price, salesOrg, priceList)).collect(Collectors.toList());
+
+        // remove historic prices
+        prices =  prices.stream().map(price -> filterPriceListForCurrentPrices(price)).collect(Collectors.toList());
+
+        return prices;
     }
 
 
