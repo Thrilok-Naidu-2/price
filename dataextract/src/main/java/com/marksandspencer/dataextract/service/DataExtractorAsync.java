@@ -118,8 +118,8 @@ public class DataExtractorAsync<T> {
 
 
     private Price filterPriceForRequiredPriceList(final Price price, String salesOrg, String priceList) {
-        List<PriceHierarchy> newProductHierarchyList = price.getPriceHierarchies().stream().filter(ph -> containsCorrectNodeId(ph, salesOrg, priceList)).collect(Collectors.toList());
-        price.setPriceHierarchies(newProductHierarchyList);
+        List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().filter(ph -> containsCorrectNodeId(ph, salesOrg, priceList)).collect(Collectors.toList());
+        price.setPriceHierarchies(newPriceHierarchyList);
         return price;
     }
 
