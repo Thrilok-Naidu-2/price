@@ -9,18 +9,21 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.List;
 
-import static java.util.Arrays.stream;
-
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "hierarchyType",
+        "level",
+        "nodeId",
         "priceInfoList",
         })
 public class PriceHierarchy {
 
     @JsonProperty
-    @Field(value = "hierarchyType")
-    private HierarchyType hierarchyType;
+    @Field(value = "level")
+    private PriceEnums.Level level;
+
+    @JsonProperty
+    @Field(value = "nodeId")
+    private String nodeId;
 
     @JsonProperty
     @Field(value = "priceInfoList")
@@ -34,12 +37,20 @@ public class PriceHierarchy {
         this.priceInfoList = priceInfoList;
     }
 
-    public HierarchyType getHierarchyType() {
-        return hierarchyType;
+    public PriceEnums.Level getLevel() {
+        return level;
     }
 
-    public void setHierarchyType(final HierarchyType hierarchyType) {
-        this.hierarchyType = hierarchyType;
+    public void setLevel(final PriceEnums.Level level) {
+        this.level = level;
+    }
+
+    public String getNodeId() {
+        return nodeId;
+    }
+
+    public void setNodeId(final String nodeId) {
+        this.nodeId = nodeId;
     }
 
     @Override
@@ -51,7 +62,8 @@ public class PriceHierarchy {
         final PriceHierarchy price = (PriceHierarchy) o;
 
         return new EqualsBuilder()
-                .append(hierarchyType, price.hierarchyType)
+                .append(level, price.level)
+                .append(nodeId, price.nodeId)
                 .append(priceInfoList, price.priceInfoList)
                 .isEquals();
     }
@@ -59,7 +71,8 @@ public class PriceHierarchy {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(hierarchyType)
+                .append(level)
+                .append(nodeId)
                 .append(priceInfoList)
                 .toHashCode();
     }
@@ -67,37 +80,10 @@ public class PriceHierarchy {
     @Override
     public String toString() {
         return "PriceHierarchy{"
-                + "hierarchyType='" + hierarchyType + '\''
+                + "nodeId='" + nodeId + '\''
+                + "level='" + level + '\''
                 + ", priceInfoList=" + priceInfoList.toString()
                 + '}';
     }
 
-    public enum HierarchyType {
-
-        OUTLET("OUTLET"),
-        MAINCHAIN("MAINCHAIN");
-
-        private final String value;
-
-        HierarchyType(final String value) {
-            this.value = value;
-        }
-
-        public String getValue() {
-            return value;
-        }
-
-        @Override
-        public String toString() {
-            return this.value;
-        }
-
-        public static HierarchyType fromValue(final String value) {
-            return stream(HierarchyType.values()).filter(type -> type.getValue().equals(value)).findFirst().orElse(null);
-        }
-
-        public static boolean isValid(final String value) {
-            return fromValue(value) != null;
-        }
-    }
 }

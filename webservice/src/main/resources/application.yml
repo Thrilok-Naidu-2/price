@@ -38,6 +38,10 @@ eventhub:
   storageAccountName: centralservices
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
+cache:
+  collectionName:
+    glntopricelist: Cache_GLN_PriceList
+    glntosapsitecode: Cache_GLN_SAPSiteCode
 
 ---
 priceHistory:
@@ -53,9 +57,9 @@ spring:
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001
+      database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v1
+      collectionName: Price_v4
 
 security:
   azureConn: true

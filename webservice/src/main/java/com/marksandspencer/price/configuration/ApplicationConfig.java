@@ -1,6 +1,7 @@
 package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.logging.LoggingFilter;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.AdminPriceService;
@@ -53,11 +54,27 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+
+	@Value("${cache.collectionName.glntopricelist}")
+	private String glnToPriceListCacheCollection;
+
+	@Value("${cache.collectionName.glntosapsitecode}")
+	private String glnToSapSiteCodeCacheCollection;
+
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
 	public String getCollectionName() {
 		return collectionName;
+	}
+
+	public String getGlnToPriceListCacheCollection() {
+		return glnToPriceListCacheCollection;
+	}
+
+	public String getGlnToSapSiteCodeCacheCollection() {
+		return glnToSapSiteCodeCacheCollection;
 	}
 
 	@Override
@@ -133,9 +150,10 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public PriceService priceService(final MockConfig mockConfig, final PriceRepository repo, final PriceHistoryConfig priceHistoryConfig, final SecurityConfig securityConfig, final RestTemplate restTemplate) {
+	public PriceService priceService(final MockConfig mockConfig, final PriceRepository repo, final PriceHistoryConfig priceHistoryConfig, final SecurityConfig securityConfig,
+									 final RestTemplate restTemplate, final PriceHelper priceHelper) {
 		if (!mockConfig.getData()) {
-			return new PriceServiceImpl(repo, priceHistoryConfig, securityConfig, restTemplate);
+			return new PriceServiceImpl(repo, priceHistoryConfig, securityConfig, restTemplate, priceHelper);
 		} else {
 			return new PriceServiceMockImpl();
 		}

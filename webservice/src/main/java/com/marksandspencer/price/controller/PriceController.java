@@ -2,7 +2,7 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceList;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.ProductIds;
@@ -58,27 +58,29 @@ public class PriceController {
 		return new ResponseEntity<>(priceService.getPrice(productId), HttpStatus.OK);
 	}
 
-    @RequestMapping(value = "/v1/retailPrice/{priceHierarchy}", method = RequestMethod.POST, consumes = {"application/json", "application/xml"})
-    public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
+    @RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
+    public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable  final PriceEnums.Level level,
+																					   @PathVariable final String nodeId,
                                                                                        @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                        @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-        DateUtility.validateDateRange(startDate, endDate);
+        DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 		if (startDate  != null && endDate != null && DateUtility.validateDateAsHistory(endDate, priceHistoryConfig.getMonths(), priceHistoryConfig.getYears())) {
-			return new ResponseEntity<>(priceService.getPriceHistories(productIds, priceHierarchy, startDate, endDate), HttpStatus.OK);
+			return new ResponseEntity<>(priceService.getPriceHistories(productIds, level, nodeId, startDate, endDate), HttpStatus.OK);
 		}
-        return new ResponseEntity<>((priceService.getPrices(productIds.getProductIds(), priceHierarchy, startDate, endDate)), HttpStatus.OK);
+        return new ResponseEntity<>(priceService.getPrices(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
     }
 
-    @RequestMapping(value = "/v1/retailPrice/{productId}/{priceHierarchy}", method = RequestMethod.GET)
+    @RequestMapping(value = "/v1/retailPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
     public ResponseEntity getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
-                                                                                     @PathVariable final PriceHierarchy.HierarchyType priceHierarchy,
+                                                                                     @PathVariable final PriceEnums.Level level,
+                                                                                     @PathVariable final String nodeId,
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-		DateUtility.validateDateRange(startDate, endDate);
+		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 		if (startDate  != null && endDate != null && DateUtility.validateDateAsHistory(endDate, priceHistoryConfig.getMonths(), priceHistoryConfig.getYears())) {
-			return new ResponseEntity<>(priceService.getPriceHistory(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+			return new ResponseEntity<>(priceService.getPriceHistory(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 		}
-       	return new ResponseEntity<>(priceService.getPrice(productId, priceHierarchy, startDate, endDate), HttpStatus.OK);
+       	return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
     }
 }
