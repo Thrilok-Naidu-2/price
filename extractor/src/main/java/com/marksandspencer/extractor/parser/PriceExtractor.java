@@ -116,8 +116,8 @@ public class PriceExtractor {
 		return priceInfoList;
 	}
 
-	public static boolean containsAssortmentListChangeIndicator(String inputStr, String[] assortmentListChangeIndicators) {
-		return Arrays.stream(assortmentListChangeIndicators).parallel().anyMatch(inputStr::contains);
+	public static boolean containsAssortmentListChangeIndicator(String assortmentListChangeIndicator, String[] assortmentListChangeIndicators) {
+		return Arrays.stream(assortmentListChangeIndicators).parallel().anyMatch(assortmentListChangeIndicator::contains);
 	}
 }
 
