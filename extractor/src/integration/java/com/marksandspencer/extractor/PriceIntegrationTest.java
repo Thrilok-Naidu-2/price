@@ -51,7 +51,7 @@ public class PriceIntegrationTest {
 
 	private final String storePriceMessage = "store-price.xml";
 
-	private final String priceFileWithDIRC = "7_000000000022335090.xml";
+	private final String priceFileWithDIRC = "sample-price-DIRC.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -67,7 +67,6 @@ public class PriceIntegrationTest {
 
 	private static KafkaTemplate<Price, String> template;
 
-
 	final List<String> priceMessage = new ArrayList<>();
 
 	@BeforeClass
@@ -76,11 +75,6 @@ public class PriceIntegrationTest {
 		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
 		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		template = new KafkaTemplate<>(pf);
-	}
-
-	// Use this when testing in embedded mongo to put values into the lookup collection
-	@Before
-	public void setUpBeforeTest() {
 	}
 
 	@After
@@ -96,7 +90,6 @@ public class PriceIntegrationTest {
 		assertResponseForFullPriceWithMainChainSite();
 	}
 
-	@Ignore
 	@Test
 	public void shouldSaveStorePriceMessage() throws Exception {
 		addMessageFromFile(storePriceMessage);
@@ -109,12 +102,6 @@ public class PriceIntegrationTest {
 	    addMessageFromFile(priceFileWithDIRC);
 	    processMessage(i0020Topic);
 	    assertResponseForDIRC();
-    }
-
-    private void assertResponseForDIRC() {
-	    final Price expectedPrice = PriceFactory.getPriceWithDIRC();
-	    final Price actuPrice = findByArticleNo(articleNoDIRC);
-	    assertObjectsHaveSameData(expectedPrice, actuPrice);
     }
 
     private void addMessageFromFile(final String message) throws Exception {
@@ -143,7 +130,13 @@ public class PriceIntegrationTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
+    private void assertResponseForDIRC() {
+        final Price expectedPrice = PriceFactory.getPriceWithDIRC();
+        final Price actuPrice = findByArticleNo(articleNoDIRC);
+        assertObjectsHaveSameData(expectedPrice, actuPrice);
+    }
+
+    private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
 		assertThat(diff.getChanges()).hasSize(0);
