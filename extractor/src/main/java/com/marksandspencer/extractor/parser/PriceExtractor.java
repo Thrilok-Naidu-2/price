@@ -17,6 +17,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Component
@@ -27,6 +28,32 @@ public class PriceExtractor {
 	private M031Service m031Service;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+
+	public List<Price> parse(final I0020Message i0020Message, final String[] assortmentListChangeIndicators) {
+	   final List<Price> priceList = new ArrayList<>();
+	   final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
+	   Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
+	   for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
+
+		  	   if(containsAssortmentListChangeIndicator(assortmentList.getAssortmentListChangeIndicator(), assortmentListChangeIndicators)) {
+
+
+		  	   	final String hierarchyType = getHierarchyType(assortmentList.getSiteNo());
+			   if (hierarchyType != null) {
+				   try {
+					   Price price = createPrice(assortmentList, createdTimeStamp, hierarchyType);
+					   priceList.add(price);
+				   } catch (Exception exception) {
+					   logger.error("Exception while creating price or setting price attributes", exception);
+				   }
+			   }
+
+
+		   }
+		}
+	 return priceList;
+	}
 
 	public List<Price> parse(final I0020Message i0020Message) {
 		final List<Price> priceList = new ArrayList<>();
@@ -112,6 +139,9 @@ public class PriceExtractor {
 		return priceInfoList;
 	}
 
+	public static boolean containsAssortmentListChangeIndicator(String inputStr, String[] assortmentListChangeIndicators) {
+		return Arrays.stream(assortmentListChangeIndicators).parallel().anyMatch(inputStr::contains);
+	}
 }
 
 
