@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
-import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,15 +27,7 @@ public abstract class AbstractExtractController {
         this.responseBuilder = responseBuilder;
     }
 
-    protected ResponseEntity<DataExtractResponse> getDataExtract()  {
 
-        DataExtractStatus dataExtractStatus = dataExtractService.extractData();
-
-        DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
-        HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-
-        return new ResponseEntity<>(response, statusCode);
-    }
 
 
     @ExceptionHandler(Throwable.class)

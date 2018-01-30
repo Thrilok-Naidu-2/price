@@ -25,6 +25,7 @@ public class DataExtractServiceImpl implements DataExtractService {
         this.asyncExtractor = asyncExtractor;
     }
 
+    /* TODO - Currently there is no requirement for a full extract so this is commented out. It is likely that in the future this will be required
     @Override
     public DataExtractStatus extractData() {
 
@@ -45,7 +46,7 @@ public class DataExtractServiceImpl implements DataExtractService {
 
         return dataExtractStatus;
     }
-
+*/
 
     @Override
     public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList) {

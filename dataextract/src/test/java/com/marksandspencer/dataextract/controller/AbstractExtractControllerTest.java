@@ -83,7 +83,7 @@ public abstract class AbstractExtractControllerTest {
     @Test
     public void shouldReturnErrorMessageForException() throws Exception {
         Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-        when(dataExtractService.extractData()).thenThrow(throwable);
+        when(dataExtractService.extractDataBySalesOrg("6000", "22")).thenThrow(throwable);
         when(responseBuilder.createErrorReponse(anyString())).thenReturn(ERROR_RESPONSE);
 
         mockMvc

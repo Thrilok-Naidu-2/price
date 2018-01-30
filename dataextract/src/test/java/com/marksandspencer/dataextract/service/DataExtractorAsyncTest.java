@@ -35,9 +35,6 @@ public class DataExtractorAsyncTest {
     @Mock
     private PriceRepository repository;
 
-    //@Mock
-    //private MongoRepository<TestData, String> repository;
-
     @Mock
     private BlobManager blobManager;
 

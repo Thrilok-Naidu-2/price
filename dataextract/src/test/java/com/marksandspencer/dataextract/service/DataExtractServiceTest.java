@@ -16,6 +16,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -45,11 +46,11 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractData();
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg("6000", "22");
 
         InOrder inOrder = inOrder(statusHelper, asyncExtractor);
         inOrder.verify(statusHelper).setExtractionStatus(STARTED);
-        inOrder.verify(asyncExtractor).startFullDataExtractAsync();
+        inOrder.verify(asyncExtractor).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString());
 
         assertEquals(newDataExtractStatus, returnedStatus);
     }
@@ -63,7 +64,7 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(false);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractData();
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg("6000", "22");
 
         assertEquals(expectedStatus, returnedStatus);
 
@@ -81,7 +82,7 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(true);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractData();
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg("6000", "22");
 
         assertEquals(expectedStatus, returnedStatus);
 
