@@ -42,12 +42,6 @@ storage:
         blobName: price.json
         extractInterval:  16
         estimatedTimeToCreateInSec: 15
-      nodeCharacteristicsExtract:
-        storageAccessPolicyName: nodeCharacteristicsExtractSasPolicy
-        containerName:  priceextracts
-        blobName: nodeCharacteristics.json
-        extractInterval:  16
-        estimatedTimeToCreateInSec: 10
 
 ---
 spring:

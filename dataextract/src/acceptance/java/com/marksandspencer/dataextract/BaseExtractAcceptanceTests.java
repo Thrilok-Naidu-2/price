@@ -7,7 +7,6 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -98,7 +97,6 @@ public abstract class BaseExtractAcceptanceTests {
         clearUpTestFixure();
     }
 
-    @Ignore
     @Test
     public void shouldStartExtractionWhenFirstExtract() {
         givenFirstExtract();
@@ -109,7 +107,6 @@ public abstract class BaseExtractAcceptanceTests {
         waitForCompletion();
     }
 
-    @Ignore
     @Test
     public void shouldStartExtractionWhenExtractExpired() {
         givenExtractExpired();
@@ -133,7 +130,6 @@ public abstract class BaseExtractAcceptanceTests {
         assertStartAndExpectedTime(body);
     }
 
-    @Ignore
     @Test
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
         givenExtractStarted();
@@ -154,7 +150,6 @@ public abstract class BaseExtractAcceptanceTests {
         assertStartAndExpectedTime(body);
     }
 
-    @Ignore
     @Test
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         givenFirstExtract();
@@ -166,7 +161,6 @@ public abstract class BaseExtractAcceptanceTests {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
-    @Ignore
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         givenFirstExtract();

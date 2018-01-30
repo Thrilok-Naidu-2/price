@@ -91,7 +91,7 @@ public class DownstreamIntegrationTest {
 		}
 	}
 	
-	@Ignore
+	@Test
 	public void getsPrices() {
 		given().config(relaxedValidationConfig).get(path + V1 + "listing?page=0&size=99")
 				.then()

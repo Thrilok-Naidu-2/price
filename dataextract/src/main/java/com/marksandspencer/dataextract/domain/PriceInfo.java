@@ -2,6 +2,8 @@ package com.marksandspencer.dataextract.domain;
 
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -11,9 +13,11 @@ import java.time.LocalDate;
 public class PriceInfo {
 
 	@JsonProperty
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate validFrom;
 
 	@JsonProperty
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	private LocalDate validTo;
 
 	@JsonProperty

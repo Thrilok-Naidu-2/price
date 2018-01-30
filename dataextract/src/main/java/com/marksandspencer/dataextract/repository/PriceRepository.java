@@ -13,14 +13,12 @@ import java.util.List;
 public interface PriceRepository extends MongoRepository<Price, String> {
 
 	@Query(value =
-			"{"
-				+ "priceHierarchies : { $elemMatch : { "
-					+ "level : \'PRICELIST\', "
-					+ "nodeId : ?0, "
-					+ "nodeId : ?1, "
-					+ "priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } } "
-				+ " }} "
-			+ " }")
-	List<Price> findBySalesOrgAndPriceListForDate(String salesOrg, String priceList, Date date);
+			"{ $and:["
+					 + "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
+					 + "{priceHierarchies : {$elemMatch :{nodeId : ?0}}}, "
+					 + "{priceHierarchies : {$elemMatch :{nodeId : ?1}}}, "
+					 + "{priceHierarchies :{$elemMatch : {priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}  ]}")
+	List<Price> findBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
+
 
 }

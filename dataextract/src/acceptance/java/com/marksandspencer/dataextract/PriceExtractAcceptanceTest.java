@@ -23,11 +23,11 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private static final String EXTRACT_NAME = PriceExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
-    private static final String DATA_EXTRACT_PATH = "/api/price/v1/dataextract";
+    private static final String DATA_EXTRACT_PATH = "/api/price/v1/dataextract/pricelist/6000/22";
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
-    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-nodes-with-parents.schema.json";
+    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-price.schema.json";
 
     @Autowired
     private PriceConfig priceConfig;
@@ -98,12 +98,12 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void assertContentValues(ValidatableResponse blobContent) {
-        Price[] nodes =
+        Price[] prices =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(Price[].class);
 
-        assertThat(nodes.length, greaterThanOrEqualTo(1));
-        assertTrue((asList(nodes).contains(testEntity)));
+        assertThat(prices.length, greaterThanOrEqualTo(1));
+        assertTrue((asList(prices).contains(testEntity)));
     }
 }

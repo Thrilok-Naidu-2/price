@@ -9,6 +9,7 @@ import com.marksandspencer.dataextract.domain.PriceInfo;
 
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,13 +36,18 @@ public class PriceFactory {
 	}
 
 	public static Price createDefaultPrice(final String productId, LocalDate validToDate) {
+
+		LocalDate startDate = LocalDate.now();
+
+		startDate = startDate.minusDays(99);
+
         final Price price = new Price();
 		price.setProductId(productId);
 
 
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount(new BigDecimal(10090));
-        priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
+        priceInfo.setValidFrom(startDate);
         priceInfo.setValidTo(validToDate);
 		priceInfo.setCurrency("GBP");
 		priceInfo.setPriceTypeCondition("priceTypeIndicator");
@@ -55,13 +61,14 @@ public class PriceFactory {
 		final PriceHierarchy priceListPriceHierarchy = new PriceHierarchy();
 		priceListPriceHierarchy.setLevel("PRICELIST");
 		priceListPriceHierarchy.setPriceInfoList(priceInfoList);
-		priceListPriceHierarchy.setNodeId("6000");
+		priceListPriceHierarchy.setNodeId("22");
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
 		priceHierarchies.add(priceListPriceHierarchy);
 
         price.setPriceHierarchies(priceHierarchies);
+        price.setCreatedTimeStamp(Instant.now());
 
 		return price;
 	}

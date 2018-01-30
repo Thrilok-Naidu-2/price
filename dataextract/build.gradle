@@ -67,6 +67,7 @@ dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.7.RELEASE"
     compile "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.8.6"
+    compile "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.9.3"
     compile "org.springframework.boot:spring-boot-starter-test"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
     compile "ch.qos.logback:logback-access:1.2.1"
