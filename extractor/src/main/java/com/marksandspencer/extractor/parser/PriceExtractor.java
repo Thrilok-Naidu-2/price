@@ -35,49 +35,26 @@ public class PriceExtractor {
 	   final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 	   Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
 	   for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
-
 		  	   if(containsAssortmentListChangeIndicator(assortmentList.getAssortmentListChangeIndicator(), assortmentListChangeIndicators)) {
-
-
-		  	   	final String hierarchyType = getHierarchyType(assortmentList.getSiteNo());
-			   if (hierarchyType != null) {
+				   String nodeId = null;
 				   try {
-					   Price price = createPrice(assortmentList, createdTimeStamp, hierarchyType);
-					   priceList.add(price);
+					   nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
 				   } catch (Exception exception) {
-					   logger.error("Exception while creating price or setting price attributes", exception);
+					   throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+				   }
+				   if (nodeId != null) {
+						try {
+							Price price = createPrice(assortmentList, createdTimeStamp, nodeId);
+							priceList.add(price);
+						} catch (Exception exception) {
+							logger.error("Exception while creating price or setting price attributes", exception);
 				   }
 			   }
-
-
 		   }
 		}
 	 return priceList;
 	}
 
-	public List<Price> parse(final I0020Message i0020Message) {
-		final List<Price> priceList = new ArrayList<>();
-		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
-		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
-		for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
-			String nodeId = null;
-			try {
-				nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
-			} catch (Exception exception) {
-				throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
-			}
-
-			if (nodeId != null) {
-				try {
-					Price price = createPrice(assortmentList, createdTimeStamp, nodeId);
-					priceList.add(price);
-				} catch (Exception exception) {
-					logger.error("Exception while creating price or setting price attributes", exception);
-				}
-			}
-		}
-		return priceList;
-	}
 
 	private Price createPrice(I0020Message.AssortmentList assortmentList, final Instant createdTimeStamp, String nodeId) {
 		final Price price = new Price();
