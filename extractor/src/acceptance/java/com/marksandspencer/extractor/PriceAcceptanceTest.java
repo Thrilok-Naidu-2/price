@@ -156,7 +156,6 @@ public class PriceAcceptanceTest {
 	@Test
 	public void shouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType() throws Exception {
 		validateShouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType(priceFileWithMainChainSiteTypeMODI, outofSequencePriceFileWithDifferentSiteTypeMODI);
-		validateShouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType(priceFileWithMainChainSiteTypeDIRC, outofSequencePriceFileWithDifferentSiteTypeDIRC);
 	}
 
 	@Test
@@ -211,9 +210,9 @@ public class PriceAcceptanceTest {
 		assertResponseForDuplicateMessage();
 	}
 
-	private void validateShouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType(final String priceFileWithMainChainSiteTypeMODI, final String outofSequencePriceFileWithDifferentSiteTypeMODI) throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeMODI, priceListMessageList);
-		addMessageFromFile(outofSequencePriceFileWithDifferentSiteTypeMODI, priceListMessageList);
+	private void validateShouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType(final String priceFileWithMainChainSiteType, final String outofSequencePriceFileWithDifferentSiteType) throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		addMessageFromFile(outofSequencePriceFileWithDifferentSiteType, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForOutofSequenceMessageWithDifferentSiteType();
 	}
