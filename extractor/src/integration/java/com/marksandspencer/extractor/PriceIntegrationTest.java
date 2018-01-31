@@ -10,11 +10,9 @@ import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.junit.After;
-import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
-import org.junit.Ignore;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -107,10 +105,10 @@ public class PriceIntegrationTest {
 	}
 
 	@Test
-	public void shouldSaveMessageWithDIRC() throws Exception {
+	public void shouldSaveMessageWithDirc() throws Exception {
 	    addMessageFromFile(priceFileWithDIRC);
 	    processMessage(i0020Topic);
-	    assertResponseForDIRC();
+	    assertResponseForDirc();
     }
 
     private void addMessageFromFile(final String message) throws Exception {
@@ -139,8 +137,8 @@ public class PriceIntegrationTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-    private void assertResponseForDIRC() {
-        final Price expectedPrice = PriceFactory.getPriceWithDIRC();
+    private void assertResponseForDirc() {
+        final Price expectedPrice = PriceFactory.getPriceWithDirc();
         final Price actuPrice = findByArticleNo(articleNoDIRC);
         assertObjectsHaveSameData(expectedPrice, actuPrice);
     }

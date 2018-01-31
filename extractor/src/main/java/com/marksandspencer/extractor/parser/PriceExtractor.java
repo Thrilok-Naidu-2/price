@@ -31,28 +31,28 @@ public class PriceExtractor {
 
 
 	public List<Price> parse(final I0020Message i0020Message, final String[] assortmentListChangeIndicators) {
-	   final List<Price> priceList = new ArrayList<>();
-	   final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
-	   Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
-	   for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
-		  	   if(containsAssortmentListChangeIndicator(assortmentList.getAssortmentListChangeIndicator(), assortmentListChangeIndicators)) {
-				   String nodeId = null;
-				   try {
-					   nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
-				   } catch (Exception exception) {
-					   throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
-				   }
-				   if (nodeId != null) {
-						try {
-							Price price = createPrice(assortmentList, createdTimeStamp, nodeId);
-							priceList.add(price);
-						} catch (Exception exception) {
-							logger.error("Exception while creating price or setting price attributes", exception);
-				   }
-			   }
-		   }
+		final List<Price> priceList = new ArrayList<>();
+		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
+		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
+		for (I0020Message.AssortmentList assortmentList : assortmentLists) {
+			if (containsAssortmentListChangeIndicator(assortmentList.getAssortmentListChangeIndicator(), assortmentListChangeIndicators)) {
+				String nodeId = null;
+				try {
+					nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
+				} catch (Exception exception) {
+					throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+				}
+				if (nodeId != null) {
+					try {
+						Price price = createPrice(assortmentList, createdTimeStamp, nodeId);
+						priceList.add(price);
+					} catch (Exception exception) {
+						logger.error("Exception while creating price or setting price attributes", exception);
+					}
+				}
+			}
 		}
-	 return priceList;
+		return priceList;
 	}
 
 
@@ -66,7 +66,7 @@ public class PriceExtractor {
 		return price;
 	}
 
-	private  List<PriceHierarchy> createPriceHierarchy(I0020Message.AssortmentList assortmentList, String nodeId) {
+	private List<PriceHierarchy> createPriceHierarchy(I0020Message.AssortmentList assortmentList, String nodeId) {
 		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		MDC.put("nodeId", nodeId);
@@ -109,7 +109,7 @@ public class PriceExtractor {
 				priceInfo.setMarkdownIndicator(markdownIndicator);
 				priceInfoList.add(priceInfo);
 			}
-		}	catch (Exception exception) {
+		} catch (Exception exception) {
 			throw new RuntimeException("Exception While creating price info from uomCondition", exception);
 		}
 
