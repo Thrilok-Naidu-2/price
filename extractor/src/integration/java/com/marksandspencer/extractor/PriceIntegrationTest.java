@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.utils.middleware.service.M031Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
@@ -43,6 +44,9 @@ public class PriceIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
+    @Autowired
+    private M031Service m031Service;
+
 	private static String articleNo = "000000060121084006";
 
     private static String articleNoDIRC = "000000000022335090";
@@ -76,6 +80,11 @@ public class PriceIntegrationTest {
 		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		template = new KafkaTemplate<>(pf);
 	}
+
+    @Before
+    public void setUpBeforeTest() {
+        m031Service.saveFromLoadedJson();
+    }
 
 	@After
 	public void teardown() {

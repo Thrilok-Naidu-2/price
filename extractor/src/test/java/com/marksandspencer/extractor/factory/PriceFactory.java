@@ -75,6 +75,10 @@ public class PriceFactory {
 
 	private static final String CURRENCY_GBP = "GBP";
 
+	private static final String UNIT_OF_PRICE_EA = "EA";
+
+	private static final String LEVEL = "PriceList";
+
 	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
 	private static Price buildPrice(final PriceHierarchy... priceHierarchies) {
@@ -247,9 +251,12 @@ public class PriceFactory {
 		priceInfo.setAmount(new BigDecimal(DIRC_AMOUNT));
 		priceInfo.setPriceTypeCondition(RETAIL);
 		priceInfo.setCurrency(CURRENCY_GBP);
+		priceInfo.setUnitQty(1);
+		priceInfo.setUnitOfPrice(UNIT_OF_PRICE_EA);
 		priceInfo.setMarkdownIndicator(false);
+		priceHierarchy.setLevel(LEVEL);
+		priceHierarchy.setNodeId(NODE_ID_Z200);
 		priceHierarchy.setPriceInfoList(Arrays.asList(priceInfo));
-	//	priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
 		price.setPriceHierarchies(Arrays.asList(priceHierarchy));
 		return price;
 	}
