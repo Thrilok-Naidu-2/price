@@ -24,7 +24,6 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
 import static org.mockito.Matchers.anyString;
 
-
 public class PriceExtractorTest {
 
 	private static final String articleNo = "10010001";
@@ -76,6 +75,10 @@ public class PriceExtractorTest {
 
 	private PriceInfo markdownPriceInfo;
 
+	private static String assortmentListChangeIndicatorDIRC = "DIRC";
+
+	private static String assortmentListChangeIndicatorMODI = "MODI";
+
 	@Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
@@ -87,27 +90,20 @@ public class PriceExtractorTest {
 
 	@Test
 	public void shouldReturnFullPriceForMainChainSite() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain();
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message, assortmentListChangeIndicators);
-		assertResponseForMainChainSite(priceList);
+		validateShouldReturnFullPriceForMainChainSite(assortmentListChangeIndicatorDIRC);
+		validateShouldReturnFullPriceForMainChainSite(assortmentListChangeIndicatorMODI);
 	}
-
 
 	@Test
 	public void shouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown();
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message, assortmentListChangeIndicators);
-		assertPriceListResponseForPromotionalPrice(priceList);
+		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(assortmentListChangeIndicatorDIRC);
+		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(assortmentListChangeIndicatorMODI);
 	}
 
 	@Test
 	public void shouldReturnFullPriceForOutletSite() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet();
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z205);
-		final List<Price> priceList = priceExtractor.parse(i0020Message, assortmentListChangeIndicators);
-		assertResponseForOutletSite(priceList);
+		validateShouldReturnFullPriceForOutletSite(assortmentListChangeIndicatorDIRC);
+		validateShouldReturnFullPriceForOutletSite(assortmentListChangeIndicatorMODI);
 	}
 
 	@Test
@@ -117,7 +113,26 @@ public class PriceExtractorTest {
 		assertResponseForStorePrice(priceList);
 	}
 
+	private void validateShouldReturnFullPriceForMainChainSite(final String assortmentListChangeIndicator) throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain(assortmentListChangeIndicator);
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
+		final List<Price> priceList = priceExtractor.parse(i0020Message, assortmentListChangeIndicators);
+		assertResponseForMainChainSite(priceList);
+	}
 
+	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(final String assortmentListChangeIndicator) throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(assortmentListChangeIndicator);
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
+		final List<Price> priceList = priceExtractor.parse(i0020Message, assortmentListChangeIndicators);
+		assertPriceListResponseForPromotionalPrice(priceList);
+	}
+
+	private void validateShouldReturnFullPriceForOutletSite(final String assortmentListChangeIndicator) throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet(assortmentListChangeIndicator);
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z205);
+		final List<Price> priceList = priceExtractor.parse(i0020Message, assortmentListChangeIndicators);
+		assertResponseForOutletSite(priceList);
+	}
 
 	private void assertResponseForMainChainSite(final List<Price> priceList) {
 		assertPriceResponse(priceList, pricelist_Z200);
@@ -160,7 +175,6 @@ public class PriceExtractorTest {
 		return priceInfo;
 	}
 
-
 	private void assertPriceResponse(final List<Price> priceList, String nodeId) {
 		assertTrue(priceList.size() > 0);
 		for (Price price: priceList) {
@@ -172,7 +186,6 @@ public class PriceExtractorTest {
 		}
 	}
 
-
 	private void assertPriceInfoResponse(final List<PriceInfo> priceInfos) {
 		assertTrue(priceInfos.size() > 0);
 		for (PriceInfo priceInfo: priceInfos) {
@@ -183,6 +196,4 @@ public class PriceExtractorTest {
 			}
 		}
 	}
-
-
 }
