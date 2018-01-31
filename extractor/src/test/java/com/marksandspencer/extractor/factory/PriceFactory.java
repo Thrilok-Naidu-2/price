@@ -118,13 +118,13 @@ public class PriceFactory {
 	public static Price getPriceWithCurrentAndFutureDatedRecords() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				new PriceInfoBuilder()
-					.validFrom(VALID_FROM_DATE_DEFAULT)
-					.validTo(VALID_FROM_DATE_DEFAULT.plusMonths(1))
-					.build(),
+						.validFrom(VALID_FROM_DATE_DEFAULT)
+						.validTo(VALID_FROM_DATE_DEFAULT.plusMonths(1))
+						.build(),
 				new PriceInfoBuilder()
-					.validFrom(VALID_FROM_DATE_DEFAULT.plusMonths(1).plusDays(1))
-					.amount(new BigDecimal(AMOUNT_13))
-					.build()
+						.validFrom(VALID_FROM_DATE_DEFAULT.plusMonths(1).plusDays(1))
+						.amount(new BigDecimal(AMOUNT_13))
+						.build()
 		);
 
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-07-03T07:46:57Z"), priceHierarchy);
@@ -188,13 +188,13 @@ public class PriceFactory {
 
 	public static Price getStorePrice() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
-		final PriceHierarchy priceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), priceHierarchy);
 	}
 
 	public static Price getStorePriceAndPriceList() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
-		final PriceHierarchy storePriceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
+		final PriceHierarchy storePriceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
 
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), mainchainPriceHierarchy, storePriceHierarchy);
@@ -236,7 +236,7 @@ public class PriceFactory {
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_RETAIL_TPR, priceHierarchy);
 	}
 
-	public static Price getPriceWithDIRC(){
+	public static Price getPriceWithDirc() {
 		final Price price = new Price();
 		price.setCreatedTimeStamp(CREATED_TIMESTAMP_DIRC);
 		price.setProductId(PRODUCT_ID_DIRC);
@@ -249,7 +249,7 @@ public class PriceFactory {
 		priceInfo.setCurrency(CURRENCY_GBP);
 		priceInfo.setMarkdownIndicator(false);
 		priceHierarchy.setPriceInfoList(Arrays.asList(priceInfo));
-	//	priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
+		//	priceHierarchy.setHierarchyType(Constant.MAINCHAIN);
 		price.setPriceHierarchies(Arrays.asList(priceHierarchy));
 		return price;
 	}

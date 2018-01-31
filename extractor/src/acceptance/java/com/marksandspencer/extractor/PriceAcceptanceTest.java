@@ -217,8 +217,8 @@ public class PriceAcceptanceTest {
 		assertResponseForOutofSequenceMessageWithDifferentSiteType();
 	}
 
-	private void validateTestMessagesWithMainchainSiteTypeAndTpr(final String priceFileWithMainChainSiteTypeAndTPR) throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR, priceListMessageList);
+	private void validateTestMessagesWithMainchainSiteTypeAndTpr(final String priceFileWithMainChainSiteTypeAndTrp) throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteTypeAndTrp, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForFullPriceWithMainChainSiteAndTpr();
 	}
