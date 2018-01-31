@@ -28,5 +28,6 @@ public class Constant {
 
 	public static final String LEVEL_STORE = "Store";
 
+	public static final String LEVEL_ORGANISATION = "Organisation";
 
 }

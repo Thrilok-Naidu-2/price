@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
+import com.marksandspencer.utils.middleware.service.M032Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
@@ -48,6 +49,9 @@ public class PriceAcceptanceTest {
 	@Autowired
 	private M031Service m031Service;
 
+	@Autowired
+	private M032Service m032Service;
+
 	private static String articleNo = "000000060121084006";
 
 	private final String priceFileWithMainChainSiteType = "sample-price.xml";
@@ -87,6 +91,8 @@ public class PriceAcceptanceTest {
 
 	final List<String> storePricemessageList = new ArrayList<>();
 
+	final List<String> organisationPriceMessageList = new ArrayList<>();
+
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
@@ -98,7 +104,12 @@ public class PriceAcceptanceTest {
 	// Use this when testing in embedded mongo to put values into the lookup collection
 	@Before
 	public void setUpBeforeTest() {
+		initialiseReferenceData();
+	}
+
+	private void initialiseReferenceData() {
 		m031Service.saveFromLoadedJson();
+		m032Service.saveFromLoadedJson();
 	}
 
 	@After
@@ -184,6 +195,13 @@ public class PriceAcceptanceTest {
 		assertResponseForStorePriceAndPriceListMessage();
 	}
 
+	@Test
+	public void shouldSaveOrganisationMessage() {
+		addMessageFromFile(organisationMessage, organisationPriceMessageList);
+		processMessage(i0020Topic, organisationPriceMessageList);
+		assertResponseForOrganisationMessage();
+	}
+
 	private void addMessageFromFile(final String message, List<String> messageList) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
 		messageList.add(messageFromFile);
@@ -258,6 +276,8 @@ public class PriceAcceptanceTest {
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
+
+	private void assertResponseFor
 
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
