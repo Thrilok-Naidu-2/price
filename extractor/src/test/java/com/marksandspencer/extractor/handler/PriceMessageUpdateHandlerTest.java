@@ -40,11 +40,11 @@ public class PriceMessageUpdateHandlerTest {
 	@InjectMocks
 	private PriceMessageUpdateHandler priceMessageUpdateHandler;
 
-	private List<Price> priceList = Arrays.asList(PriceFactory.getPriceWithMainChainSite());
+	private List<Price> priceList = Arrays.asList(PriceFactory.getPriceListPrice());
 
 	@Test
 	public void shouldSaveNewPrice() {
-		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
+		final Price newPrice = PriceFactory.getPriceListPrice();
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
@@ -55,7 +55,7 @@ public class PriceMessageUpdateHandlerTest {
 	@Test
 	public void shouldUpdateExistingPriceForNewHierarchyType() {
 		final Price existingPrice = PriceFactory.getExistingPrice();
-		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
+		final Price newPrice = PriceFactory.getPriceListPrice();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
@@ -72,7 +72,7 @@ public class PriceMessageUpdateHandlerTest {
 	public void shouldUpdateExistingPriceForExistingHierarchyType() {
 		final Price existingPrice = PriceFactory.getExistingPrice();
 		List<PriceHierarchy> priceHierarchies = priceList.get(0).getPriceHierarchies();
-		final Price newPrice = PriceFactory.getPriceWithMainChainSite();
+		final Price newPrice = PriceFactory.getPriceListPrice();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);

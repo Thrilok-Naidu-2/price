@@ -17,8 +17,14 @@ public class PriceHierarchyFactory {
     public static PriceHierarchy buildPriceHierarchy(final PriceInfo... priceInfos) {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
-        priceHierarchy.setNodeId(NODE_ID_Z200);
-        priceHierarchy.setLevel(LEVEL);
+        return priceHierarchy;
+    }
+
+    private static PriceHierarchy buildPriceHierarchy(final String nodeId, final String level, final PriceInfo... priceInfos) {
+        final PriceHierarchy priceHierarchy = buildPriceHierarchy(priceInfos);
+        priceHierarchy.setNodeId(nodeId);
+        priceHierarchy.setLevel(level);
+
         return priceHierarchy;
     }
 
@@ -32,13 +38,18 @@ public class PriceHierarchyFactory {
         return buildPriceHierarchy(NODE_ID_Z205, PriceInfoFactory.buildPriceInfo());
     }
 
-    public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final PriceInfo... priceInfos) {
-        final PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
-        priceHierarchy.setNodeId(hierarchyType);
-        priceHierarchy.setLevel(Constant.LEVEL_STORE);
+    public static PriceHierarchy buildPriceListPriceHierarchy(final PriceInfo... priceInfos) {
+        return buildPriceHierarchy(NODE_ID_Z205, Constant.LEVEL_PRICELIST, priceInfos);
+    }
 
-        return priceHierarchy;
+    public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final PriceInfo... priceInfos) {
+        return buildPriceHierarchy(hierarchyType, Constant.LEVEL_STORE, priceInfos);
+
+    }
+
+    public static PriceHierarchy buildOrganisationPriceHierarchy(final PriceInfo... priceInfos) {
+        return buildPriceHierarchy(NODE_ID_Z200, Constant.LEVEL_ORGANISATION, priceInfos);
+
     }
 
 }

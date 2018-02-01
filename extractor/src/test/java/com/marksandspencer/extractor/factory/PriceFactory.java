@@ -57,6 +57,8 @@ public class PriceFactory {
 
 	private static final String NODE_ID_Z200 = "1000";
 
+	private static final String NODE_ID_ORGANISATION = "1000";
+
 	private static final String NODE_ID_Z205 = "05";
 
 	private static final String STORE_ID = "0000002148";
@@ -81,17 +83,17 @@ public class PriceFactory {
 	}
 
 	public static Price buildEmptyPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy();
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy();
 		return buildPrice(priceHierarchy);
 	}
 
-	public static Price getPriceWithMainChainSite() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
+	public static Price getPriceListPrice() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		return buildPrice(priceHierarchy);
 	}
 
-	public static Price getPriceWithMainChainSiteAndTpr() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+	public static Price getPriceListPriceWithTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_1)
 						.validTo(VALID_TO_DATE_1)
@@ -107,8 +109,8 @@ public class PriceFactory {
 		return PriceFactory.buildPrice(priceHierarchy);
 	}
 
-	public static Price getPriceWithCurrentAndFutureDatedRecords() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+	public static Price getPriceListPriceWithCurrentAndFutureDatedRecords() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 					.validFrom(VALID_FROM_DATE_DEFAULT)
 					.validTo(VALID_FROM_DATE_DEFAULT.plusMonths(1))
@@ -122,21 +124,21 @@ public class PriceFactory {
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-07-03T07:46:57Z"), priceHierarchy);
 	}
 
-	public static Price getPriceWithMainChainAndOutletSite() {
-		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
-		final PriceHierarchy outletPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205, PRICE_INFO_FULL_PRICE);
+	public static Price getPriceListAndOrganisationPrice() {
+		final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE);
 
-		return PriceFactory.buildPrice(mainchainPriceHierarchy, outletPriceHierarchy);
+		return PriceFactory.buildPrice(priceListPriceHierarchy, organisationPriceHierarchy);
 	}
 
-	public static Price getPriceWithMainChainAndOutOfSequenceOutletSite() {
+	public static Price getPriceListAndOutOfSequenceOrganisationPrice() {
 		final PriceInfo priceInfo = new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_DEFAULT)
 				.validTo(VALID_TO_DATE_DEFAULT)
 				.build();
 
-		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(priceInfo);
-		final PriceHierarchy outletPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205, priceInfo);
+		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(priceInfo);
+		final PriceHierarchy outletPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(priceInfo);
 
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_PAST, mainchainPriceHierarchy, outletPriceHierarchy);
 	}
@@ -147,13 +149,13 @@ public class PriceFactory {
 	}
 
 	public static Price getExistingPriceWithSameHierarchyType() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
 		return PriceFactory.buildPrice(priceHierarchy);
 	}
 
 	//Factory to Test Date Split
 	public static Price getPriceWithMainChainHierarchyTypeAndPastAndFutureDates() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_1)
 						.validTo(VALID_TO_DATE_1)
@@ -178,6 +180,11 @@ public class PriceFactory {
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_FUTURE, priceHierarchy);
 	}
 
+	public static Price getOrganisationPrice() {
+		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		return PriceFactory.buildPrice(organisationPriceHierarchy);
+	}
+
 	public static Price getStorePrice() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
 		final PriceHierarchy priceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
@@ -187,13 +194,13 @@ public class PriceFactory {
 	public static Price getStorePriceAndPriceList() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
 		final PriceHierarchy storePriceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
-		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), mainchainPriceHierarchy, storePriceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainSiteAndRetailAndTpr() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_5)
 						.validTo(VALID_TO_DATE_5)
@@ -211,7 +218,7 @@ public class PriceFactory {
 	}
 
 	public static Price getExpectedPriceWithMainChainSiteAndRetailAndTpr() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_1)
 						.validTo(VALID_TO_DATE_5)
