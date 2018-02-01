@@ -13,21 +13,29 @@ import io.restassured.parsing.Parser;
 import java.net.URI;
 import java.time.LocalDate;
 
+import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 
 import static java.util.Arrays.asList;
-import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 
 public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private static final String EXTRACT_NAME = PriceExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
-    private static final String DATA_EXTRACT_PATH = "/api/price/v1/dataextract/pricelist/6000/22";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/pricelist/6000/21";
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-price.schema.json";
+
+    private static final String BP_SALES_ORG = "6000";
+
+    private static final String BP_PRICE_LIST = "21";
+
+    private static final String BP_PRODUCT_ID = "123456789";
+
+    private static final String DEFAULT_PRODUCT_ID = "987654321";
 
     @Autowired
     private PriceConfig priceConfig;
@@ -47,7 +55,9 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     @Value("${storage.blob.resourceContext.priceExtract.blobName}")
     private String blobName;
 
-    private Price testEntity;
+    private Price bpPrice;
+
+    private Price defaultPrice;
 
     @Override
     protected String getExtractName() {
@@ -86,14 +96,17 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void createTestEntities() {
-        String productId = "123456789";
-        testEntity = PriceFactory.createDefaultPrice(productId, LocalDate.now().plusDays(2));
-        priceRepository.save(testEntity);
+        bpPrice = PriceFactory.createSalesOrgPriceListPrice(BP_PRODUCT_ID, LocalDate.now().plusDays(2), BP_SALES_ORG, BP_PRICE_LIST);
+        priceRepository.save(bpPrice);
+        defaultPrice = PriceFactory.createDefaultPrice(DEFAULT_PRODUCT_ID, LocalDate.now().plusDays(2));
+        priceRepository.save(defaultPrice);
+        System.out.println("saved prices to repo");
     }
 
     @Override
     protected void deleteTestEntities() {
-        priceRepository.delete(testEntity.getProductId());
+        priceRepository.delete(bpPrice.getProductId());
+        priceRepository.delete(defaultPrice.getProductId());
     }
 
     @Override
@@ -103,7 +116,7 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(Price[].class);
 
-        assertThat(prices.length, greaterThanOrEqualTo(1));
-        assertTrue((asList(prices).contains(testEntity)));
+        assertThat(prices.length, equalTo(1));
+        assertTrue((asList(prices).contains(bpPrice)));
     }
 }

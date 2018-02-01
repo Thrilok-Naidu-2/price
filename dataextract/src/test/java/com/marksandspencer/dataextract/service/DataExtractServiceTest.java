@@ -40,6 +40,10 @@ public class DataExtractServiceTest {
     @InjectMocks
     private DataExtractServiceImpl dataExtractService;
 
+    private static final String BP_SALES_ORG = "6000";
+
+    private static final String PRICE_LIST_21 = "21";
+
     @Test
     public void shouldStartNewExtractIfNeedNewExtract() throws IOException {
         when(statusHelper.getDataExtractStatus()).thenReturn(dataExtractStatus);
@@ -69,7 +73,7 @@ public class DataExtractServiceTest {
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startFullDataExtractAsync();
+        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString());
     }
 
     @Test
@@ -82,12 +86,12 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(true);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg("6000", "22");
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21);
 
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startFullDataExtractAsync();
+        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString());
 
     }
 

@@ -57,8 +57,6 @@ storage:
     resourceContext:
       priceExtract:
         estimatedTimeToCreateInSec: 1
-      nodeCharacteristicsExtract:
-        estimatedTimeToCreateInSec: 1
 
 ---
 spring:
@@ -80,9 +78,6 @@ storage:
       priceExtract:
         containerName:  stage-priceextracts
         estimatedTimeToCreateInSec: 20
-      nodeCharacteristicsExtract:
-        containerName:  stage-priceextracts
-        estimatedTimeToCreateInSec: 20
 
 ---
 spring:
@@ -102,9 +97,6 @@ storage:
   blob:
     resourceContext:
       priceExtract:
-        containerName:  dev-priceextracts
-        estimatedTimeToCreateInSec: 20
-      nodeCharacteristicsExtract:
         containerName:  dev-priceextracts
         estimatedTimeToCreateInSec: 20
 
@@ -129,7 +121,5 @@ storage:
       priceExtract:
         containerName:  prod-priceextracts
         estimatedTimeToCreateInSec: 20
-      nodeCharacteristicsExtract:
-        containerName:  prod-priceextracts
-        estimatedTimeToCreateInSec: 20
+
 ---

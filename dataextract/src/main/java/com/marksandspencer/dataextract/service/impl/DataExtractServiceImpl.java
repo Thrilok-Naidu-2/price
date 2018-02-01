@@ -25,29 +25,6 @@ public class DataExtractServiceImpl implements DataExtractService {
         this.asyncExtractor = asyncExtractor;
     }
 
-    /* TODO - Currently there is no requirement for a full extract so this is commented out. It is likely that in the future this will be required
-    @Override
-    public DataExtractStatus extractData() {
-
-        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
-        logger.debug("Extract status at the current data extract request: " + dataExtractStatus);
-
-        if (statusHelper.needNewExtract(dataExtractStatus)) {
-            logger.debug("Need new extract");
-            dataExtractStatus = startDataExtractFull();
-        } else {
-            if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
-                //We dont set IN_PROGRESS status in the db but want to indicate it to the client
-                //therefore translating the state in this case
-                logger.debug("Setting extract status to " + IN_PROGRESS);
-                dataExtractStatus.setExtractStatus(IN_PROGRESS);
-            }
-        }
-
-        return dataExtractStatus;
-    }
-*/
-
     @Override
     public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList) {
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
@@ -65,19 +42,6 @@ public class DataExtractServiceImpl implements DataExtractService {
         return dataExtractStatus;
     }
 
-    private DataExtractStatus startDataExtractFull() {
-        //The STARTED status is set here and not in the async extractor because we need to return the
-        //status that was already set at the status check or what is set as a result of the check. That is needed
-        //to be able to return the right status and timing information in the response.
-        //While encapsulating it in the async method would be a primary choice it would not make possible (easily) to
-        //return the right status on time dues to the async nature.
-        logger.debug("Setting extract status to " + STARTED);
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
-
-        asyncExtractor.startFullDataExtractAsync();
-
-        return dataExtractStatus;
-    }
 
     private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList) {
         //The STARTED status is set here and not in the async extractor because we need to return the

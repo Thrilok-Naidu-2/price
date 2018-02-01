@@ -19,6 +19,8 @@ import static java.util.Arrays.asList;
 
 public class PriceFactory {
 
+	private static final String PRICELIST = "PRICELIST";
+
 
 	public static List<Price> buildPriceDataAsList() {
 
@@ -44,24 +46,9 @@ public class PriceFactory {
         final Price price = new Price();
 		price.setProductId(productId);
 
-
-        final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount(new BigDecimal(10090));
-        priceInfo.setValidFrom(startDate);
-        priceInfo.setValidTo(validToDate);
-		priceInfo.setCurrency("GBP");
-		priceInfo.setPriceTypeCondition("priceTypeIndicator");
-        final ArrayList<PriceInfo> priceInfoList = new ArrayList();
-        priceInfoList.add(priceInfo);
-		final PriceHierarchy salesOrgPriceHierarchy = new PriceHierarchy();
-		salesOrgPriceHierarchy.setLevel("PRICELIST");
-		salesOrgPriceHierarchy.setPriceInfoList(priceInfoList);
-		salesOrgPriceHierarchy.setNodeId("6000");
-
-		final PriceHierarchy priceListPriceHierarchy = new PriceHierarchy();
-		priceListPriceHierarchy.setLevel("PRICELIST");
-		priceListPriceHierarchy.setPriceInfoList(priceInfoList);
-		priceListPriceHierarchy.setNodeId("22");
+		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "5000");
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "20");
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
@@ -71,6 +58,53 @@ public class PriceFactory {
         price.setCreatedTimeStamp(Instant.now());
 
 		return price;
+	}
+
+	private static ArrayList<PriceInfo> getPriceInfos(final LocalDate validToDate, final LocalDate startDate) {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setAmount(new BigDecimal(10090));
+		priceInfo.setValidFrom(startDate);
+		priceInfo.setValidTo(validToDate);
+		priceInfo.setCurrency("GBP");
+		priceInfo.setPriceTypeCondition("priceTypeIndicator");
+		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
+		priceInfoList.add(priceInfo);
+		return priceInfoList;
+	}
+
+
+	public static Price createSalesOrgPriceListPrice(final String productId, LocalDate validToDate, String salesOrg, String priceList) {
+
+		LocalDate startDate = LocalDate.now();
+
+		startDate = startDate.minusDays(99);
+
+		final Price price = new Price();
+		price.setProductId(productId);
+
+
+		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "6000");
+
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "21");
+
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(salesOrgPriceHierarchy);
+		priceHierarchies.add(priceListPriceHierarchy);
+
+		price.setPriceHierarchies(priceHierarchies);
+		price.setCreatedTimeStamp(Instant.now());
+
+		return price;
+	}
+
+	private static PriceHierarchy createPriceHierarchy(final ArrayList<PriceInfo> priceInfoList, String level, String nodeId) {
+		final PriceHierarchy salesOrgPriceHierarchy = new PriceHierarchy();
+		salesOrgPriceHierarchy.setLevel(PRICELIST);
+		salesOrgPriceHierarchy.setPriceInfoList(priceInfoList);
+		salesOrgPriceHierarchy.setNodeId(nodeId);
+		return salesOrgPriceHierarchy;
 	}
 
 }

@@ -77,7 +77,7 @@ dependencies {
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
     compile "com.marksandspencer:blob-framework:0.4"
-    compile "com.marksandspencer:common-utils:0.4"
+    compile "com.marksandspencer:common-utils:0.5"
 
 
     testCompile "junit:junit:4.12"
@@ -87,6 +87,8 @@ dependencies {
 
     acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.0"
 }
+
+
 
 mongo {
     logging 'console'
@@ -150,6 +152,8 @@ docker {
         tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
     }
 }
+
+
 
 
 

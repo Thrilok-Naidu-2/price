@@ -5,7 +5,6 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
 
-
 import java.util.Date;
 import java.util.List;
 
@@ -15,9 +14,9 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 	@Query(value =
 			"{ $and:["
 					 + "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
-					 + "{priceHierarchies : {$elemMatch :{nodeId : ?0}}}, "
-					 + "{priceHierarchies : {$elemMatch :{nodeId : ?1}}}, "
-					 + "{priceHierarchies :{$elemMatch : {priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}  ]}")
+					 + "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}},"
+					 + "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+					 + "]}")
 	List<Price> findBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
 
 

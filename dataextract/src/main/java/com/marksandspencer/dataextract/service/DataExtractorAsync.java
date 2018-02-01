@@ -39,10 +39,9 @@ public class DataExtractorAsync<T> {
 
     private final DataExtractStatusHelper statusHelper;
 
-    private final String settingExtractStatusText = "setting extract status to ";
+    private final String SETTING_EXTRACT_STATUS_TO = "setting extract status to ";
 
     public DataExtractorAsync(
-            //final MongoRepository<T, ? extends Serializable> repository,
             final PriceRepository repository,
             final BlobManager blobManager,
             final ExtractUtility extractUtility,
@@ -53,33 +52,6 @@ public class DataExtractorAsync<T> {
         this.statusHelper = statusHelper;
     }
 
-    @Async
-    public Future<String> startFullDataExtractAsync() {
-        //Please note that the STARTED status need to be set by the client before calling this method.
-        //The reason is to be able to return the right status and timing information in the response to the client
-        //that would not be easily achievable if the status is set in this method.
-        try {
-            logger.debug("Getting all documents for extract");
-            final List<Price> entities = repository.findAll();
-
-            logger.debug("Creating JSON file for extract");
-            final String jsonExtract = extractUtility.createJsonFile(entities);
-
-            logger.debug("Uploading JSON file to blob store");
-            blobManager.uploadFile(jsonExtract);
-
-            logger.debug(settingExtractStatusText + COMPLETED);
-            statusHelper.setExtractionStatus(COMPLETED);
-        } catch (Throwable throwable) {
-            logger.error("Extraction failed for `" + statusHelper.getExtractName() + "`", throwable);
-
-            logger.debug(settingExtractStatusText + FAILED);
-            setExtractionStatusIgnoreError(FAILED);
-
-            throw new NoExtractCreatedException(throwable.getMessage());
-        }
-        return new AsyncResult<>("");
-    }
 
     @Async
     public Future<String> startDataExtractForSalesOrgAndPriceListAsync(String salesOrg, String priceList) {
@@ -97,12 +69,12 @@ public class DataExtractorAsync<T> {
             logger.debug("Uploading JSON file to blob store");
             blobManager.uploadFile(jsonExtract);
 
-            logger.debug(settingExtractStatusText + COMPLETED);
+            logger.debug(SETTING_EXTRACT_STATUS_TO + COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);
         } catch (Throwable throwable) {
             logger.error("Extraction failed for `" + statusHelper.getExtractName() + "`", throwable);
 
-            logger.debug(settingExtractStatusText + FAILED);
+            logger.debug(SETTING_EXTRACT_STATUS_TO + FAILED);
             setExtractionStatusIgnoreError(FAILED);
             throw new NoExtractCreatedException(throwable.getMessage());
         }
@@ -159,7 +131,7 @@ public class DataExtractorAsync<T> {
      */
     private void setExtractionStatusIgnoreError(final ExtractStatus status) {
         try {
-            logger.debug(settingExtractStatusText + status);
+            logger.debug(SETTING_EXTRACT_STATUS_TO + status);
             statusHelper.setExtractionStatus(status);
         } catch (Throwable throwable) {
             logger.warn("Failed to set extract status to `" + status + "` for extract `" + statusHelper.getExtractName() + "`");

@@ -38,7 +38,7 @@ public class ApplicationConfig {
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
 		filterRegBean.setFilter(new LoggingFilter());
-		filterRegBean.addUrlPatterns("/api/price/v1/*");
+		filterRegBean.addUrlPatterns("/api/prices/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
 		return filterRegBean;

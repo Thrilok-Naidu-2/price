@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping(value = "/api/price/v1")
+@RequestMapping(value = "/api/prices/v1")
 public class PriceListExtractController extends AbstractExtractController {
 
     @Autowired
