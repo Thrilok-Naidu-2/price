@@ -9,10 +9,11 @@ import com.marksandspencer.utils.middleware.service.M031Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
-import org.junit.After;
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
+import org.junit.After;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -53,7 +54,7 @@ public class PriceIntegrationTest {
 
 	private final String storePriceMessage = "store-price.xml";
 
-	private final String priceFileWithDIRC = "sample-price-DIRC.xml";
+	private final String priceFileWithDirc = "sample-price-dirc.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -106,7 +107,7 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveMessageWithDirc() throws Exception {
-	    addMessageFromFile(priceFileWithDIRC);
+	    addMessageFromFile(priceFileWithDirc);
 	    processMessage(i0020Topic);
 	    assertResponseForDirc();
     }

@@ -240,7 +240,7 @@ public class PriceFactory {
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_RETAIL_TPR, priceHierarchy);
 	}
 
-	public static Price getPriceWithDIRC(){
+	public static Price getPriceWithDirc() {
 		final Price price = new Price();
 		price.setCreatedTimeStamp(CREATED_TIMESTAMP_DIRC);
 		price.setProductId(PRODUCT_ID_DIRC);
