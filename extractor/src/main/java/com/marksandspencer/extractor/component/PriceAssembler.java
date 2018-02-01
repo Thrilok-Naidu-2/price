@@ -7,8 +7,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.util.ObjectUtils;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Component
@@ -33,9 +35,13 @@ public class PriceAssembler {
 		return updatedPrice;
 	}
 
-	private List<PriceInfo> getPriceInfo(final Price newPrice) {
-		List<PriceInfo> newPriceInfo = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
-		return newPriceInfo;
+	private List<PriceInfo> getPriceInfo(final Price price) {
+		return isEmptyPrice(price) ? Collections.emptyList() : price.getPriceHierarchies().get(0).getPriceInfoList();
+	}
+
+	private boolean isEmptyPrice(final Price price) {
+		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
+		return ObjectUtils.isEmpty(priceHierarchyList) || ObjectUtils.isEmpty(priceHierarchyList.get(0).getPriceInfoList());
 	}
 
 	private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo) {
@@ -55,4 +61,5 @@ public class PriceAssembler {
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
+	
 }

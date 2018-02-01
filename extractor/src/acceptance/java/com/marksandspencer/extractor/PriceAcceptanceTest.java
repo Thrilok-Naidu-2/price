@@ -68,6 +68,8 @@ public class PriceAcceptanceTest {
 
 	private final String storePriceMessage = "store-price.xml";
 
+	private final String emptyPriceMessage = "empty-price.xml";
+
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
@@ -184,6 +186,13 @@ public class PriceAcceptanceTest {
 		assertResponseForStorePriceAndPriceListMessage();
 	}
 
+	@Test
+	public void shouldSaveEmptyPrice() throws Exception {
+		addMessageFromFile(emptyPriceMessage, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
+		assertResponseForEmptyPrice();
+	}
+
 	private void addMessageFromFile(final String message, List<String> messageList) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
 		messageList.add(messageFromFile);
@@ -257,6 +266,12 @@ public class PriceAcceptanceTest {
 		final Price expectedPrice = PriceFactory.getStorePriceAndPriceList();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForEmptyPrice() {
+		final Price expected = PriceFactory.buildEmptyPrice();
+		final Price actual = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expected, actual);
 	}
 
 
