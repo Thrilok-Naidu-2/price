@@ -24,6 +24,9 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
 import static org.mockito.Matchers.anyString;
 
+import static com.marksandspencer.extractor.utils.Constants.DIRC;
+import static com.marksandspencer.extractor.utils.Constants.MODI;
+
 public class PriceExtractorTest {
 
 	private static final String articleNo = "10010001";
@@ -56,7 +59,7 @@ public class PriceExtractorTest {
 
 	private static final String STORE_SITENO = "0000002148";
 
-	private static String[] assortmentListChangeIndicators = {"DIRC", "MODI"};
+	private static String[] assortmentListChangeIndicators = {DIRC, MODI};
 
 	@Mock
 	private M031Service m031Service;
@@ -89,21 +92,33 @@ public class PriceExtractorTest {
 	}
 
 	@Test
-	public void shouldReturnFullPriceForMainChainSite() throws Exception {
-		validateShouldReturnFullPriceForMainChainSite(assortmentListChangeIndicatorDIRC);
-		validateShouldReturnFullPriceForMainChainSite(assortmentListChangeIndicatorMODI);
+	public void shouldReturnFullPriceForMainChainSiteModi() throws Exception {
+		validateShouldReturnFullPriceForMainChainSite(MODI);
 	}
 
 	@Test
-	public void shouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
-		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(assortmentListChangeIndicatorDIRC);
-		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(assortmentListChangeIndicatorMODI);
+	public void shouldReturnFullPriceForMainChainSiteDirc() throws Exception {
+		validateShouldReturnFullPriceForMainChainSite(DIRC);
 	}
 
 	@Test
-	public void shouldReturnFullPriceForOutletSite() throws Exception {
-		validateShouldReturnFullPriceForOutletSite(assortmentListChangeIndicatorDIRC);
-		validateShouldReturnFullPriceForOutletSite(assortmentListChangeIndicatorMODI);
+	public void shouldReturnPriceListWithFullPriceAndMarkDownPriceModi() throws Exception {
+		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(MODI);
+	}
+
+	@Test
+	public void shouldReturnPriceListWithFullPriceAndMarkDownPriceDirc() throws Exception {
+		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(DIRC);
+	}
+
+	@Test
+	public void shouldReturnFullPriceForOutletSiteModi() throws Exception {
+		validateShouldReturnFullPriceForOutletSite(MODI);
+	}
+
+	@Test
+	public void shouldReturnFullPriceForOutletSiteDirc() throws Exception {
+		validateShouldReturnFullPriceForOutletSite(DIRC);
 	}
 
 	@Test
