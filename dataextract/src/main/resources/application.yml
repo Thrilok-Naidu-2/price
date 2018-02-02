@@ -1,0 +1,125 @@
+price:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  user.name: mfs
+  ignored: /metrics
+  azureConn: false
+spring:
+  profiles:
+    include: credentials
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      collectionName: Price_copy
+      maxConnectionIdleTimeInMs: 1740000
+
+
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: INFO
+storage:
+  blob:
+    account:
+      defaultEndPointProtocol: https
+      accountName: devdataextractblob
+      endPointSuffix: core.windows.net
+    resourceContext:
+      priceExtract:
+        storageAccessPolicyName: priceExtractSasPolicy
+        containerName:  priceextracts
+        blobName: price.json
+        extractInterval:  16
+        estimatedTimeToCreateInSec: 15
+
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      port: 12345
+  artemis:
+      mode: embedded
+
+storage:
+  blob:
+    resourceContext:
+      priceExtract:
+        estimatedTimeToCreateInSec: 1
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+
+security:
+  azureConn: true
+
+storage:
+  blob:
+    resourceContext:
+      priceExtract:
+        containerName:  stage-priceextracts
+        estimatedTimeToCreateInSec: 20
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+
+security:
+  azureConn: true
+
+storage:
+  blob:
+    resourceContext:
+      priceExtract:
+        containerName:  dev-priceextracts
+        estimatedTimeToCreateInSec: 20
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+
+security:
+  user.name: prod
+  azureConn: true
+
+storage:
+  blob:
+    resourceContext:
+      priceExtract:
+        containerName:  prod-priceextracts
+        estimatedTimeToCreateInSec: 20
+
+---
