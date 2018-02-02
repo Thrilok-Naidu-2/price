@@ -19,9 +19,6 @@ import java.util.Collection;
 @Configuration
 public class ApplicationConfig {
 
-	/**
-	 * This is used in the Product persistence class when setting the name of the collection in the database.
-	 */
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 

@@ -50,11 +50,11 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg("6000", "22");
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21);
 
         InOrder inOrder = inOrder(statusHelper, asyncExtractor);
         inOrder.verify(statusHelper).setExtractionStatus(STARTED);
-        inOrder.verify(asyncExtractor).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString());
+        inOrder.verify(asyncExtractor).startDataExtractForSalesOrgAndPriceListAsync(BP_SALES_ORG, PRICE_LIST_21);
 
         assertEquals(newDataExtractStatus, returnedStatus);
     }
@@ -68,7 +68,7 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(false);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg("6000", "22");
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21);
 
         assertEquals(expectedStatus, returnedStatus);
 

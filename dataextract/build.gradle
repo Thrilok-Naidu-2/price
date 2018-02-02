@@ -33,10 +33,10 @@ springBoot {
 }
 
 jar {
-    baseName = 'product-hierarchy-dataextract-service'
+    baseName = 'price-dataextract-service'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Product-Hierarchy-DataExtract-Service',
+        attributes 'Implementation-Title': 'Price-DataExtract-Service',
                 'Implementation-Version': version
     }
 }

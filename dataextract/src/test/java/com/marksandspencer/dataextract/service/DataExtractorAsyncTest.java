@@ -48,9 +48,6 @@ public class DataExtractorAsyncTest {
     @InjectMocks
     private DataExtractorAsync asyncExtractor;
 
-    @Mock
-    private List<Price> testDataList;
-
     private List<Price> priceDataList = PriceFactory.buildPriceDataAsList();
 
 
