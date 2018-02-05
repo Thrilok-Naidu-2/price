@@ -18,14 +18,17 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
+import static com.marksandspencer.extractor.configuration.Constant.DIRC;
+import static com.marksandspencer.extractor.configuration.Constant.MODI;
+import static com.marksandspencer.extractor.configuration.Constant.EA;
+import static com.marksandspencer.extractor.configuration.Constant.RETAIL;
+import static com.marksandspencer.extractor.configuration.Constant.GBP;
+
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
 import static org.mockito.Matchers.anyString;
-
-import static com.marksandspencer.extractor.utils.Constants.DIRC;
-import static com.marksandspencer.extractor.utils.Constants.MODI;
 
 public class PriceExtractorTest {
 
@@ -34,14 +37,6 @@ public class PriceExtractorTest {
 	private static final String pricelist_Z200 = "1000";
 
 	private static final String pricelist_Z205 = "05";
-
-	private static final String mainchain = "MAINCHAIN";
-
-	private static final String outlet = "OUTLET";
-
-	private static final String baseUom = "EA";
-
-	private static final String RETAIL = "RETAIL";
 
 	private static final String TEMPORARY_PRICE_REDUCTION = "TPR";
 
@@ -52,8 +47,6 @@ public class PriceExtractorTest {
 	private static final String fullpriceAmount = "33.00";
 
 	private static final String markdownAmount = "13.00";
-
-	private static final String currencyKey = "GBP";
 
 	private static final int UNIT_QUANTITY = 1;
 
@@ -77,10 +70,6 @@ public class PriceExtractorTest {
 	private PriceInfo fullPriceInfo;
 
 	private PriceInfo markdownPriceInfo;
-
-	private static String assortmentListChangeIndicatorDIRC = "DIRC";
-
-	private static String assortmentListChangeIndicatorMODI = "MODI";
 
 	@Before
 	public void setup() {
@@ -184,8 +173,8 @@ public class PriceExtractorTest {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
-		priceInfo.setCurrency(currencyKey);
-		priceInfo.setUnitOfPrice(baseUom);
+		priceInfo.setCurrency(GBP);
+		priceInfo.setUnitOfPrice(EA);
 		priceInfo.setUnitQty(UNIT_QUANTITY);
 		return priceInfo;
 	}

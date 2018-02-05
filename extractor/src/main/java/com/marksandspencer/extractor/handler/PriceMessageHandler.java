@@ -17,8 +17,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-import static com.marksandspencer.extractor.utils.Constants.DIRC;
-import static com.marksandspencer.extractor.utils.Constants.MODI;
+import static com.marksandspencer.extractor.configuration.Constant.DIRC;
+import static com.marksandspencer.extractor.configuration.Constant.MODI;
 
 @Component
 public class PriceMessageHandler {
