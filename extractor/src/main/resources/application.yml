@@ -7,8 +7,6 @@ security:
   ignored: /metrics
 spring.profiles.include: 'credentials'
 spring:
-  profiles:
-    active: dev
   data:
     mongodb:
       host: localhost
@@ -48,9 +46,6 @@ eventhub:
   storageAccountName: centralservices
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
-
-server:
-  port: 1993
 
 ---
 spring:
