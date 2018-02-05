@@ -17,6 +17,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import static com.marksandspencer.extractor.utils.Constants.DIRC;
+import static com.marksandspencer.extractor.utils.Constants.MODI;
+
 @Component
 public class PriceMessageHandler {
 
@@ -30,12 +33,6 @@ public class PriceMessageHandler {
 
 	@Autowired
 	private PriceMessageUpdateHandler priceMessageUpdateHandler;
-
-	@Value("${message.i0020.assortmentListChangeIndicator.DIRC}")
-	private String assortmentListChangeIndicatorDirc;
-
-	@Value("${message.i0020.assortmentListChangeIndicator.MODI}")
-	private String assortmentListChangeIndicatorModi;
 
 	public void processMessage(final ConsumerRecord<?, ?> record) {
 		try {
@@ -85,7 +82,7 @@ public class PriceMessageHandler {
 	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {
 		List<Price> priceList = Collections.emptyList();
 		try {
-			priceList = priceExtractor.parse(i0020Message, new String[] { assortmentListChangeIndicatorDirc, assortmentListChangeIndicatorModi });
+			priceList = priceExtractor.parse(i0020Message, new String[] { DIRC, MODI });
 			logger.info("Successfully parsed message");
 		} catch (Exception exception) {
 			logger.error("Unsuccessfully parsed message", exception);
