@@ -56,11 +56,11 @@ public class PriceAcceptanceTest {
 
 	private static String articleNo = "000000060121084006";
 
-	private static final String FILENAME_PRICES_PRICELIST = "sample-price.xml";
+	private static final String FILENAME_PRICES_PRICELIST = "sample-price-pricelist.xml";
 
 	private static final String FILENAME_PRICES_PRICELIST_OLD = "sample-price-old.xml";
 
-	private static final String FILENAME_PRICES_PRICELIST_MULTIPLE_UOM = "sample-price-pricelist.xml";
+	private static final String FILENAME_PRICES_PRICELIST_MULTIPLE_UOM = "sample-price-pricelist-multiple-uom.xml";
 
 	private static final String FILENAME_PRICES_ORGANISATION = "sample-price-organisation.xml";
 

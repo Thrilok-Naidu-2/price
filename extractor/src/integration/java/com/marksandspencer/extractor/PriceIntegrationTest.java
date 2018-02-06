@@ -56,9 +56,9 @@ public class PriceIntegrationTest {
 
 	private static String articleNo = "000000060121084006";
 
-	private final String priceListPriceMessage = "sample-price.xml";
+	private final String priceListPriceMessage = "sample-price-pricelist.xml";
 
-	private final String storePriceMessage = "store-price.xml";
+	private final String storePriceMessage = "sample-price-store.xml";
 
 	private final String organisationPriceMessage = "sample-price-organisation.xml";
 

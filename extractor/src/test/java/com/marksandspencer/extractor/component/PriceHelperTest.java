@@ -75,8 +75,8 @@ public class PriceHelperTest {
 	public void shouldReturnPriceFilteredAsPerHierarchy() {
 		final Price price = PriceFactory.getPriceListAndOrganisationPrice();
 
-		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildFilteredPriceWithOutletSite());
-		List<PriceHierarchy> priceHierarchies = priceHelper.filterByNodeId(price, NODE_ID_Z205);
+		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildOrganisationPriceHierarchy(PriceInfoFactory.buildPriceInfo()));
+		List<PriceHierarchy> priceHierarchies = priceHelper.filterByNodeId(price, NODE_ID_Z200);
 
 		assertEquals(filteredPriceHierarchy, priceHierarchies);
 	}
