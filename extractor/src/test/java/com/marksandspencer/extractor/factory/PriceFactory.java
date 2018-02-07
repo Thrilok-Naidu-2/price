@@ -81,25 +81,24 @@ public class PriceFactory {
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
-	private static Price buildPrice(final PriceHierarchy... priceHierarchies) {
+	private static Price buildPrice(final Instant createdTimestamp, final String productId, final PriceHierarchy... priceHierarchies) {
 		final Price price = new Price();
-		price.setCreatedTimeStamp(CREATED_TIMESTAMP_DEFAULT);
-		price.setProductId(PRODUCT_ID_DEFAULT);
+		price.setCreatedTimeStamp(createdTimestamp);
+		price.setProductId(productId);
 		price.setPriceHierarchies(Arrays.asList(priceHierarchies));
 
 		return price;
 	}
 
 	private static Price buildPrice(final Instant createdTimestamp, final PriceHierarchy... priceHierarchies) {
-		final Price price = buildPrice(priceHierarchies);
-		price.setCreatedTimeStamp(createdTimestamp);
+		final Price price = buildPrice(createdTimestamp, PRODUCT_ID_DEFAULT, priceHierarchies);
 
 		return price;
 	}
 
 	public static Price getPriceWithMainChainSite() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
-		return buildPrice(priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainSiteAndTpr() {
@@ -116,7 +115,7 @@ public class PriceFactory {
 						.build()
 		);
 
-		return PriceFactory.buildPrice(priceHierarchy);
+		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
 	public static Price getPriceWithCurrentAndFutureDatedRecords() {
@@ -138,7 +137,7 @@ public class PriceFactory {
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		final PriceHierarchy outletPriceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205, PRICE_INFO_FULL_PRICE);
 
-		return PriceFactory.buildPrice(mainchainPriceHierarchy, outletPriceHierarchy);
+		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, mainchainPriceHierarchy, outletPriceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainAndOutOfSequenceOutletSite() {
@@ -155,12 +154,12 @@ public class PriceFactory {
 
 	public static Price getExistingPrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(Constant.OUTLET, PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
-		return PriceFactory.buildPrice(priceHierarchy);
+		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
 	public static Price getExistingPriceWithSameHierarchyType() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
-		return PriceFactory.buildPrice(priceHierarchy);
+		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
 	//Factory to Test Date Split
@@ -241,23 +240,20 @@ public class PriceFactory {
 	}
 
 	public static Price getPriceWithDirc() {
-		final Price price = new Price();
-		price.setCreatedTimeStamp(CREATED_TIMESTAMP_DIRC);
-		price.setProductId(PRODUCT_ID_DIRC);
-		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setValidFrom(VALID_TO_DATE_FROM_DIRC);
-		priceInfo.setValidTo(VALID_TO_DATE_TO_DIRC);
-		priceInfo.setAmount(new BigDecimal(DIRC_AMOUNT));
-		priceInfo.setPriceTypeCondition(RETAIL);
-		priceInfo.setCurrency(CURRENCY_GBP);
-		priceInfo.setUnitQty(1);
-		priceInfo.setUnitOfPrice(UNIT_OF_PRICE_EA);
-		priceInfo.setMarkdownIndicator(false);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FROM_DIRC)
+						.validTo(VALID_TO_DATE_TO_DIRC)
+						.amount(new BigDecimal(DIRC_AMOUNT))
+						.priceTypeCondition(RETAIL)
+				        .currency(CURRENCY_GBP)
+		                .unitOfPrice(UNIT_OF_PRICE_EA)
+						.unitQty(1)
+		                .markdownIndicator(false)
+						.build()
+		);
 		priceHierarchy.setLevel(LEVEL);
 		priceHierarchy.setNodeId(NODE_ID_Z200);
-		priceHierarchy.setPriceInfoList(Arrays.asList(priceInfo));
-		price.setPriceHierarchies(Arrays.asList(priceHierarchy));
-		return price;
+		return buildPrice(CREATED_TIMESTAMP_DIRC, PRODUCT_ID_DIRC, priceHierarchy);
 	}
 }
