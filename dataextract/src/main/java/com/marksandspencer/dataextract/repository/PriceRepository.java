@@ -14,7 +14,7 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 	@Query(value =
 			"{ $or:["
 					+ "{ $and:["
-					+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
+					+ "{priceHierarchies : {$elemMatch : {level : \'PriceList\'}}}, "
 					+ "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}},"
 					+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
 					+ "]"
