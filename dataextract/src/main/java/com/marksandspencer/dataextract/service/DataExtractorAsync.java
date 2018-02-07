@@ -1,14 +1,15 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.dataextract.cache.CacheLoader;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.PriceInfo;
+import com.marksandspencer.dataextract.domain.cache.GlnToPriceListCache;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.PriceRepository;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Async;
@@ -26,7 +27,6 @@ import java.util.stream.Collectors;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 
-
 public class DataExtractorAsync<T> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -41,17 +41,20 @@ public class DataExtractorAsync<T> {
 
     private final String SETTING_EXTRACT_STATUS_TO = "setting extract status to ";
 
+    private final CacheLoader cacheLoader;
+
     public DataExtractorAsync(
             final PriceRepository repository,
             final BlobManager blobManager,
             final ExtractUtility extractUtility,
-            final DataExtractStatusHelper statusHelper) {
+            final DataExtractStatusHelper statusHelper,
+            final CacheLoader cacheLoader) {
         this.repository = repository;
         this.blobManager = blobManager;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
+        this.cacheLoader = cacheLoader;
     }
-
 
     @Async
     public Future<String> startDataExtractForSalesOrgAndPriceListAsync(String salesOrg, String priceList) {
@@ -59,9 +62,10 @@ public class DataExtractorAsync<T> {
         //The reason is to be able to return the right status and timing information in the response to the client
         //that would not be easily achievable if the status is set in this method.
         try {
-            logger.debug("Getting all documents for extract");
+            List<String> stores = getStoresFromPriceList(priceList);
 
-            List<Price> prices = filterPrices(repository.findBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList);
+            logger.debug("Getting all documents for extract");
+            List<Price> prices = filterPrices(repository.findBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
 
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(prices);
@@ -81,7 +85,7 @@ public class DataExtractorAsync<T> {
         return new AsyncResult<>("");
     }
 
-    protected List<Price> filterPrices(List<Price> prices, String salesOrg, String priceList) {
+    protected List<Price> filterPrices(List<Price> prices, String salesOrg, String priceList, List<String> stores) {
         // remove unwanted price hierarchies
         prices = prices.stream().map(price -> filterPriceForRequiredPriceList(price, salesOrg, priceList)).collect(Collectors.toList());
 
@@ -90,8 +94,6 @@ public class DataExtractorAsync<T> {
 
         return prices;
     }
-
-
 
     private Price filterPriceForRequiredPriceList(final Price price, String salesOrg, String priceList) {
         List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().filter(ph -> containsCorrectNodeId(ph, salesOrg, priceList)).collect(Collectors.toList());
@@ -136,6 +138,12 @@ public class DataExtractorAsync<T> {
         } catch (Throwable throwable) {
             logger.warn("Failed to set extract status to `" + status + "` for extract `" + statusHelper.getExtractName() + "`");
         }
+    }
+
+    private List<String> getStoresFromPriceList(final String priceList) {
+        List<GlnToPriceListCache> cacheLoaderGlnToPriceListCacheList = cacheLoader.getGlnToPriceListCacheList();
+        List<String> filteredStoreIds = cacheLoaderGlnToPriceListCacheList.stream().filter(glnToPriceList -> glnToPriceList.getValue().equals(priceList)).map(glnToPriceListCache -> new String(glnToPriceListCache.getId())).collect(Collectors.toList());
+        return filteredStoreIds;
     }
 
 }

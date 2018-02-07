@@ -22,6 +22,9 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	@Value("${cache.collectionName.glntopricelist}")
+	private String glnToPriceListCacheCollection;
+
 	public String getCollectionName() {
 		return collectionName;
 	}
@@ -30,6 +33,9 @@ public class ApplicationConfig {
 		this.collectionName = collectionName;
 	}
 
+	public String getGlnToPriceListCacheCollection() {
+		return glnToPriceListCacheCollection;
+	}
 
 	@Bean
 	public FilterRegistrationBean filterBean() {

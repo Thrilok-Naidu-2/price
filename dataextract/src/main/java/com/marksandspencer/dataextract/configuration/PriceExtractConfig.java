@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.configuration;
 import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.dataextract.cache.CacheLoader;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -68,8 +69,9 @@ public class PriceExtractConfig {
             PriceRepository repository,
             BlobManager priceBlobManager,
             ExtractUtility priceExtractUtility,
-            DataExtractStatusHelper priceDataExtractStatusHelper) {
-        return new DataExtractorAsync<>(repository, priceBlobManager, priceExtractUtility, priceDataExtractStatusHelper);
+            DataExtractStatusHelper priceDataExtractStatusHelper,
+            CacheLoader cacheLoader) {
+        return new DataExtractorAsync<>(repository, priceBlobManager, priceExtractUtility, priceDataExtractStatusHelper, cacheLoader);
     }
 
     @Bean

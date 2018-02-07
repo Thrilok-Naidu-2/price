@@ -12,12 +12,18 @@ import java.util.List;
 public interface PriceRepository extends MongoRepository<Price, String> {
 
 	@Query(value =
-			"{ $and:["
-					 + "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
-					 + "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}},"
-					 + "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
-					 + "]}")
-	List<Price> findBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
+			"{ $or:["
+					+ "{ $and:["
+					+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
+					+ "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}},"
+					+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+					+ "]"
+					+ "{ $and:["
+					+ "{priceHierarchies : {$elemMatch : {level : \'Store\'}}}, "
+					+ "{priceHierarchies : {$elemMatch : {nodeId : {$in :  ?3 },  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+					+ "]"
+					+ "]}")
+	List<Price> findBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
 
 
 }
