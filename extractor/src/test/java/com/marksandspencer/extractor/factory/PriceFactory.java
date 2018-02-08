@@ -98,7 +98,7 @@ public class PriceFactory {
 
 	public static Price buildEmptyPrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy();
-		return buildPrice(priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainSite() {
