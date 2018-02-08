@@ -20,6 +20,7 @@ import java.util.List;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.inOrder;
@@ -53,7 +54,7 @@ public class DataExtractorAsyncTest {
 
     @Test
     public void startDataExtractForSalesOrgAndPriceList() throws IOException {
-        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), any())).thenReturn(priceDataList);
+        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), any(), anyList())).thenReturn(priceDataList);
         when(extractUtility.createJsonFile(priceDataList)).thenReturn(JSON_FILE_PATH);
 
 
@@ -67,7 +68,7 @@ public class DataExtractorAsyncTest {
 
     @Test
     public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException {
-        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject())).thenThrow(new IllegalArgumentException("Test exception"));
+        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException("Test exception"));
 
         try {
             asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "22");
