@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "priceHierarchies": {
+        "type": "array",
+        "items": {
+           "type": "object",
+          "properties":{
+            "validFrom": {
+              "type": "string"
+            },
+            "validTo": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "string"
+            },
+            "conditionType": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "unitQty": {
+              "type": "string"
+            },
+            "unitOfPrice": {
+              "type": "string"
+            },
+            "markdownIndicator": {
+              "type": "string"
+            },
+            "conditionTypeSap": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "required": [
+      "priceHierarchies"
+    ]
+  }
+}

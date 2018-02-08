@@ -59,13 +59,19 @@ traits: !include common/common-traits.yaml
         displayName: Product Id
         required: true
         example: "000000060000717004"
-    /{priceHierarchy}:
+    /{level}:
       uriParameters:
-        priceHierarchy:
-          enum: ["MAINCHAIN", "OUTLET"]
-          displayName: priceHierarchy
+        level:
+          enum: ["ORGANISATION", "PRICELIST", "STORE"]
+          displayName: level
           required: true
-          description: The type of prices to fetch
+          description: level where the price is active - store/website, PriceList or Sales Org.
+    /{nodeId}:
+      uriParameters:
+        nodeId:
+          displayName: nodeId
+          required: true
+          description: nodeId of the level where the price is active - store/website, PriceList or Sales Org.
       get:
         queryParameters:
           startDate:
@@ -84,13 +90,19 @@ traits: !include common/common-traits.yaml
               application/json:
                 schema: !include responses/get-price-200.schema.json
                 example: !include responses/get-price-200.example.json
-  /{priceHierarchy}:
+  /{level}:
       uriParameters:
-        priceHierarchy:
+        level:
           enum: ["MAINCHAIN", "OUTLET"]
-          displayName: priceHierarchy
+          displayName: level
           required: true
-          description: The type of prices to fetch
+          description: level where the price is active
+  /{nodeId}:
+      uriParameters:
+        nodeId:
+          displayName: nodeId
+          required: true
+          description: nodeId of the level where the price is active -
       post:
         queryParameters:
           startDate:

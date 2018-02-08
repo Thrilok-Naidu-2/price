@@ -62,9 +62,9 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: 51.140.97.12:9092
   timeout: 10000
-  group: dev_priceextractor_02
+  group: dev_priceextractor_03
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
 
@@ -123,7 +123,7 @@ kafka:
   timeout: 10000
   i0020:
     topic: I0020
-  group: priceextractor_v1_2
+  group: priceextractor_v1_2_test
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net

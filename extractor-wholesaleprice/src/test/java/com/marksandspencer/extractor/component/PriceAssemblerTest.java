@@ -1,0 +1,45 @@
+package com.marksandspencer.extractor.component;
+
+
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.factory.PriceFactory;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+
+import java.util.List;
+
+import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertThat;
+import static org.mockito.Mockito.when;
+
+
+@RunWith(MockitoJUnitRunner.class)
+public class PriceAssemblerTest {
+
+	@InjectMocks
+	private PriceAssembler priceAssembler;
+
+	@Mock
+	private PriceHelper pricehelper;
+
+
+	@Test
+	public void shouldTestFilterPastDatesAndArrangeDatesInSequenceForWholesalePrice() {
+		Price price = PriceFactory.getWholesalePriceForDifferentDates();
+		List<PriceInfo> priceInfoList = price.getPriceHierarchies().get(0).getPriceInfoList();
+
+		Price expectedPrice = PriceFactory.getWholesalePriceForDifferentDates();
+		List<PriceInfo> expectedPriceInfoList = expectedPrice.getPriceHierarchies().get(0).getPriceInfoList();
+
+		when(pricehelper.filterPastDatesAndArrangeDatesInSequence(priceInfoList, price.getCreatedTimeStamp())).thenReturn(expectedPriceInfoList);
+		Price updatedPrice  = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price);
+
+		assertThat(updatedPrice, is(expectedPrice));
+
+	}
+}
+

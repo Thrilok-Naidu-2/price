@@ -1,0 +1,93 @@
+package com.marksandspencer.price.component;
+
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+import com.marksandspencer.price.cache.CacheLoader;
+import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.cache.GlnToPriceListCache;
+import com.marksandspencer.price.domain.cache.GlnToSapSiteCodeCache;
+import com.marksandspencer.price.factory.CacheLoaderFactory;
+import com.marksandspencer.price.factory.PriceFactory;
+import com.marksandspencer.price.repository.PriceRepository;
+import org.junit.Before;
+import org.junit.Test;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.Assert.assertThat;
+import static org.hamcrest.CoreMatchers.is;
+
+
+public class PriceHelperTest {
+
+	private static Price PRICE_1;
+
+	private static Price PRICE_2;
+
+	private static final String PRODUCT_ID = "123400";
+
+	private static final String PRODUCT_ID_2 = "5678";
+
+	private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+
+	private final PriceRepository priceRepository = mock(PriceRepository.class);
+
+	private final CacheLoader cacheLoader = mock(CacheLoader.class);
+
+	private final PriceHelper priceHelper = new PriceHelper(priceRepository, cacheLoader);
+
+	private static final String OUTLET_NODE_ID = "05";
+
+	private static final String MAINCHAIN_NODE_ID = "1000";
+
+	private static List<GlnToPriceListCache> glnToPriceListCache;
+
+	private static List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache;
+
+	@Before
+	public void setup() {
+		PRICE_1 = PriceFactory.getPrice();
+		PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
+		glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
+		glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
+	}
+
+	@Test
+	public void shouldGetProductIdsWithStorePriceNotPresent() {
+		List<String> productId = priceHelper.getProductIdsWithStorePriceNotPresent(productsIds, Arrays.asList(PRICE_1));
+		assertThat(PRODUCT_ID_2, is(productId.get(0)));
+	}
+
+	@Test
+	public void shouldGetPriceListPriceForFilteredNodeId() {
+		when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_1);
+		Price priceListPrice = priceHelper.getPriceListPrice(PRODUCT_ID, OUTLET_NODE_ID);
+		assertThat(priceListPrice.getPriceHierarchies().size(), is(1));
+		assertThat(priceListPrice.getPriceHierarchies().get(0).getNodeId(), is(OUTLET_NODE_ID));
+	}
+
+	@Test
+	public void shouldGetPriceListIdFromCache() {
+		when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
+		String priceListId = priceHelper.getPriceListId("001001001");
+		assertThat(priceListId, is(MAINCHAIN_NODE_ID));
+	}
+
+	@Test
+	public void shouldGetSapSiteCodeFromCache() {
+		when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
+		String priceListId = priceHelper.getSapSiteCode("001001001");
+		assertThat(priceListId, is("000123"));
+	}
+
+	@Test
+	public void shouldGetPriceListPriceForProductsNotHavingStorePrice() {
+		when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
+		when(priceRepository.findByProductIdInAndNodeId(Arrays.asList(PRODUCT_ID_2), MAINCHAIN_NODE_ID)).thenReturn(Arrays.asList(PRICE_2));
+		List<Price> prices = priceHelper.getPriceListPriceForProductsNotHavingStorePrice(Arrays.asList(PRICE_1), productsIds, "001001001");
+		assertThat(prices.size(), is(1));
+		assertThat(prices.get(0).getProductId(), is(PRODUCT_ID_2));
+	}
+}

@@ -1,0 +1,16 @@
+dockerImage: registry.pulp.devops.mnscorp.net/services/price-service-extractor-wholesaleprice
+replicas: 0
+ingress:
+  name: price-service
+  domain: dev.platform.mnscorp.net
+  ssl: false
+  access_policy: 'public'
+namespace: centralservices-staging
+pullsecret: servicesimagepullsecret
+svcPort: http
+resources:
+  requests:
+    memory: 3000Mi
+    cpu: 1500m
+profile: stage
+jvm: 2400m
