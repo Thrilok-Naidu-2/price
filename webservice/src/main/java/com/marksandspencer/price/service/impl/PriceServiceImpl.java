@@ -1,13 +1,14 @@
 package com.marksandspencer.price.service.impl;
 
 import com.marksandspencer.price.component.PriceHelper;
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.ProductIds;
-import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
@@ -17,8 +18,8 @@ import org.apache.commons.codec.binary.Base64;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
@@ -88,19 +89,34 @@ public class PriceServiceImpl implements PriceService {
 	public Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		Price priceFilteredByNodeId = null;
 		if (level == PriceEnums.Level.STORE) {
-			String sapSitecode = priceHelper.getSapSiteCode(nodeId);
-			Price price = priceRepository.findByProductIdAndNodeId(productId, sapSitecode);
-			if (price == null) {
-				String priceListId = priceHelper.getPriceListId(nodeId);
-				priceFilteredByNodeId = priceHelper.getPriceListPrice(productId, priceListId);
-			} else {
-				priceFilteredByNodeId = priceHelper.filterPriceByNodeId(price, sapSitecode);
-			}
+			priceFilteredByNodeId = getStorePrice(productId, nodeId);
 		} else if (level == PriceEnums.Level.PRICELIST) {
-			priceFilteredByNodeId = priceHelper.getPriceListPrice(productId, nodeId);
+			priceFilteredByNodeId = getPriceListPriceForId(productId, nodeId);
+		} else if (level == PriceEnums.Level.ORGANISATION) {
+			priceFilteredByNodeId = getOrganisationPriceForId(productId, nodeId);
 		}
 
 		return CommonUtils.hasEmptyObjects(startDate, endDate) ? priceFilteredByNodeId : filterPriceListByDate(priceFilteredByNodeId, startDate, endDate);
+	}
+
+	private Price getStorePrice(final String productId, final String nodeId) {
+		final String sapSiteCode = priceHelper.getSapSiteCode(nodeId);
+		final Price price = priceRepository.findByProductIdAndNodeId(productId, sapSiteCode);
+		return price == null ? getPriceListPriceForNode(productId, nodeId) : priceHelper.filterPriceByNodeId(price, sapSiteCode);
+	}
+
+	private Price getPriceListPriceForNode(final String productId, final String nodeId) {
+		final String priceListId = priceHelper.getPriceListId(nodeId);
+		return getPriceListPriceForId(productId, priceListId);
+	}
+
+	private Price getPriceListPriceForId(final String productId, final String priceListId) {
+		final Price price = priceHelper.getPriceListPrice(productId, priceListId);
+		return price == null ? getOrganisationPriceForId(productId, Constant.ORGANISATION_ID_DEFAULT) : price;
+	}
+
+	private Price getOrganisationPriceForId(final String productId, final String organisationId) {
+		return priceHelper.getPriceListPrice(productId, organisationId);
 	}
 
 	@Override
@@ -114,8 +130,22 @@ public class PriceServiceImpl implements PriceService {
 				if (pricelistPrice != null & pricelistPrice.size() > 0) {
 					prices.addAll(pricelistPrice);
 				}
+				if (prices.size() != productIds.size()) {
+					List<Price> organisationPriceList = priceHelper.getOrganisationPriceForProductsNotHavingPriceListPrice(prices, productIds);
+					if (organisationPriceList != null && organisationPriceList.size() > 0) {
+						prices.addAll(organisationPriceList);
+					}
+				}
 			}
 		} else if (level == PriceEnums.Level.PRICELIST) {
+			prices = priceRepository.findByProductIdInAndNodeId(productIds, nodeId).stream().map(price -> priceHelper.filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
+			if (prices.size() != productIds.size()) {
+				List<Price> organisationPriceList = priceHelper.getOrganisationPriceForProductsNotHavingPriceListPrice(prices, productIds);
+				if (organisationPriceList != null && organisationPriceList.size() > 0) {
+					prices.addAll(organisationPriceList);
+				}
+			}
+		} else if (level == PriceEnums.Level.ORGANISATION) {
 			prices = priceRepository.findByProductIdInAndNodeId(productIds, nodeId).stream().map(price -> priceHelper.filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
 		}
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {

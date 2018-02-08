@@ -1,5 +1,6 @@
 package com.marksandspencer.price.factory;
 
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceEnums;
@@ -69,6 +70,21 @@ public class PriceFactory {
 		List<PriceInfo> priceInfoList =  createPriceInfo();
 
 		final PriceHierarchy priceHierarchy = createPriceHierarchy(level, store_node_id);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final Price price = new Price();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static Price getOrganisationPrice(final String productId) {
+		List<PriceInfo> priceInfoList =  createPriceInfo();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();

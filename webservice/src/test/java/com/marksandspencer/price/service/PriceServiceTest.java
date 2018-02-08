@@ -1,6 +1,7 @@
 package com.marksandspencer.price.service;
 
 import com.marksandspencer.price.component.PriceHelper;
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
@@ -55,7 +56,11 @@ public class PriceServiceTest {
 
     private static final String PRODUCT_ID_2 = "5678";
 
+    private static final String PRODUCT_ID_3 = "1211";
+
     private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+
+    private final List<String> fullSetOfProductIds = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2, PRODUCT_ID_3);
 
     private static final String CURRENCY = "Euro";
 
@@ -70,6 +75,8 @@ public class PriceServiceTest {
     private static Price PRICE_2;
 
     private static Price STORE_PRICE;
+
+    private static Price ORGANISATION_PRICE;
 
     private static LocalDate START_DATE;
 
@@ -91,11 +98,14 @@ public class PriceServiceTest {
 
     private static final String STORE_NODE_ID = "0000012345";
 
+    private static final String ORGANISATION_NODE_ID = "1000";
+
 
     @Before
     public void setup() {
         PRICE_1 = PriceFactory.getPrice();
         PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
+        ORGANISATION_PRICE = PriceFactory.getOrganisationPrice(PRODUCT_ID_3);
         STORE_PRICE = PriceFactory.getStorePrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
         START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom();
         END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo();
@@ -154,6 +164,7 @@ public class PriceServiceTest {
 
         final List<PriceInfo> ORIG_PRICE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList();
 
+        when(pricehelper.getPriceListId(PRODUCT_ID)).thenReturn(OUTLET_NODE_ID);
         when(pricehelper.getPriceListPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_1);
 
         System.out.println(ORIG_PRICE);
@@ -328,6 +339,29 @@ public class PriceServiceTest {
     }
 
     @Test
+    public void shouldGetOrganisationPriceForProductWithoutPriceListPriceOnRequestForPriceList() {
+        when(pricehelper.getPriceListPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
+        when(pricehelper.getPriceListPrice(PRODUCT_ID, ORGANISATION_NODE_ID)).thenReturn(PRICE_1);
+
+        final Price actual = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
+
+        assertPriceDetails(PRICE_1, actual);
+    }
+
+    @Test
+    public void shouldGetOrganisationPriceForProductWithoutPriceListPriceAndStorePriceOnRequestForStorePrice() {
+        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
+        when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, STORE_NODE_ID)).thenReturn(null);
+        when(pricehelper.getPriceListId(STORE_NODE_ID)).thenReturn(OUTLET_NODE_ID);
+        when(pricehelper.getPriceListPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
+        when(pricehelper.getPriceListPrice(PRODUCT_ID, ORGANISATION_NODE_ID)).thenReturn(PRICE_1);
+
+        final Price actual = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
+
+        assertPriceDetails(PRICE_1, actual);
+    }
+
+    @Test
     public void shouldGetCurrentStorePriceByProductIdsAndNodeIdAndNoDates() {
         when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
         when(priceRepository.findByProductIdInAndNodeId(productsIds, STORE_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
@@ -370,6 +404,111 @@ public class PriceServiceTest {
         assertPriceDetails(PRICE_1, actualPrice.get(1));
 
 
+    }
+
+    @Test
+    public void shouldGetCurrentStorePriceByProductIdsAndPriceListPriceByProductIdsNotHavingStorePriceAndOrganisationPriceByProductIdsNotHavingPriceListPriceAndNodeIdAndNoDates() {
+        List<Price> storePrice = Arrays.asList(STORE_PRICE);
+        List<Price> priceListPrice = Arrays.asList(PRICE_1);
+        List<Price> organisationPrice = Arrays.asList(ORGANISATION_PRICE);
+        List<Price> storeAndPriceListPrice = Arrays.asList(STORE_PRICE, PRICE_1);
+
+        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
+        when(priceRepository.findByProductIdInAndNodeId(fullSetOfProductIds, STORE_NODE_ID)).thenReturn(storePrice);
+        when(pricehelper.filterPriceByNodeId(STORE_PRICE, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+        when(pricehelper.getPriceListPriceForProductsNotHavingStorePrice(storePrice, fullSetOfProductIds, STORE_NODE_ID)).thenReturn(priceListPrice);
+        when(pricehelper.getOrganisationPriceForProductsNotHavingPriceListPrice(storeAndPriceListPrice, fullSetOfProductIds)).thenReturn(organisationPrice);
+
+
+        final List<Price> prices = priceService.getPrices(fullSetOfProductIds, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
+        assertNotNull(prices);
+        assertThat(prices.size() , is(3));
+    }
+
+    @Test
+    public void shouldGetCurrentStorePriceByProductIdsAndPriceListPriceByProductIdsNotHavingStorePriceAndOrganisationPriceByProductIdsNotHavingPriceListPriceAndNodeIdAndDates() {
+        List<Price> storePrice = Arrays.asList(STORE_PRICE);
+        List<Price> priceListPrice = Arrays.asList(PRICE_1);
+        List<Price> organisationPrice = Arrays.asList(ORGANISATION_PRICE);
+        List<Price> storeAndPriceListPrice = Arrays.asList(STORE_PRICE, PRICE_1);
+
+        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
+        when(priceRepository.findByProductIdInAndNodeId(fullSetOfProductIds, STORE_NODE_ID)).thenReturn(storePrice);
+        when(pricehelper.filterPriceByNodeId(STORE_PRICE, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+        when(pricehelper.getPriceListPriceForProductsNotHavingStorePrice(storePrice, fullSetOfProductIds, STORE_NODE_ID)).thenReturn(priceListPrice);
+        when(pricehelper.getOrganisationPriceForProductsNotHavingPriceListPrice(storeAndPriceListPrice, fullSetOfProductIds)).thenReturn(organisationPrice);
+
+
+        final List<Price> prices = priceService.getPrices(fullSetOfProductIds, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
+        assertNotNull(prices);
+        assertThat(prices.size() , is(3));
+
+        assertPriceDetails(STORE_PRICE, prices.get(0));
+        assertPriceDetails(PRICE_1, prices.get(1));
+        assertPriceDetails(ORGANISATION_PRICE, prices.get(2));
+    }
+
+    @Test
+    public void shouldGetPriceListPriceByProductIdsAndOrganisationPriceByProductIdsNotHavingPriceListPriceAndNodeIdAndNoDates() {
+        List<Price> priceListPrice = Arrays.asList(PRICE_1);
+        List<Price> organisationPrice = Arrays.asList(ORGANISATION_PRICE);
+        List<String> productIds = Arrays.asList(PRODUCT_ID, PRODUCT_ID_3);
+
+        when(priceRepository.findByProductIdInAndNodeId(productIds, OUTLET_NODE_ID)).thenReturn(priceListPrice);
+        when(pricehelper.filterPriceByNodeId(PRICE_1, OUTLET_NODE_ID)).thenReturn(PRICE_1);
+        when(pricehelper.getOrganisationPriceForProductsNotHavingPriceListPrice(priceListPrice, productIds)).thenReturn(organisationPrice);
+
+
+        final List<Price> prices = priceService.getPrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
+        assertNotNull(prices);
+        assertThat(prices.size() , is(2));
+    }
+
+    @Test
+    public void shouldGetPriceListPriceByProductIdsAndOrganisationPriceByProductIdsNotHavingPriceListPriceAndNodeIdAndDates() {
+        List<Price> priceListPrice = Arrays.asList(PRICE_1);
+        List<Price> organisationPrice = Arrays.asList(ORGANISATION_PRICE);
+        List<String> productIds = Arrays.asList(PRODUCT_ID, PRODUCT_ID_3);
+
+        when(priceRepository.findByProductIdInAndNodeId(productIds, OUTLET_NODE_ID)).thenReturn(priceListPrice);
+        when(pricehelper.filterPriceByNodeId(PRICE_1, OUTLET_NODE_ID)).thenReturn(PRICE_1);
+        when(pricehelper.getOrganisationPriceForProductsNotHavingPriceListPrice(priceListPrice, productIds)).thenReturn(organisationPrice);
+
+
+        final List<Price> prices = priceService.getPrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
+        assertNotNull(prices);
+        assertThat(prices.size() , is(2));
+
+        assertPriceDetails(PRICE_1, prices.get(0));
+        assertPriceDetails(ORGANISATION_PRICE, prices.get(1));
+    }
+
+    @Test
+    public void shouldGetOrganisationPricesByNodeIdAndNoDates() {
+        List<Price> organisationPrice = Arrays.asList(ORGANISATION_PRICE);
+        List<String> organisationProductIds = Arrays.asList(PRODUCT_ID_3);
+
+        when(priceRepository.findByProductIdInAndNodeId(organisationProductIds, Constant.ORGANISATION_ID_DEFAULT)).thenReturn(organisationPrice);
+        when(pricehelper.filterPriceByNodeId(ORGANISATION_PRICE, Constant.ORGANISATION_ID_DEFAULT)).thenReturn(ORGANISATION_PRICE);
+
+        final List<Price> prices = priceService.getPrices(organisationProductIds, PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT, null, null);
+        assertNotNull(prices);
+        assertThat(prices.size() , is(1));
+    }
+
+    @Test
+    public void shouldGetOrganisationPricesByNodeIdAndDates() {
+        List<Price> organisationPrice = Arrays.asList(ORGANISATION_PRICE);
+        List<String> organisationProductIds = Arrays.asList(PRODUCT_ID_3);
+
+        when(priceRepository.findByProductIdInAndNodeId(organisationProductIds, Constant.ORGANISATION_ID_DEFAULT)).thenReturn(organisationPrice);
+        when(pricehelper.filterPriceByNodeId(ORGANISATION_PRICE, Constant.ORGANISATION_ID_DEFAULT)).thenReturn(ORGANISATION_PRICE);
+
+        final List<Price> prices = priceService.getPrices(organisationProductIds, PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT, START_DATE, END_DATE);
+        assertNotNull(prices);
+        assertThat(prices.size() , is(1));
+
+        assertPriceDetails(ORGANISATION_PRICE, prices.get(0));
     }
 
     private void assertPriceDetails(Price expectedPrice, Price actualPrice) {

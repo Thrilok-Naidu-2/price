@@ -70,6 +70,13 @@ public class PriceHelper {
 		return pricelistPrice;
 	}
 
+	public List<Price> getOrganisationPriceForProductsNotHavingPriceListPrice(List<Price> prices, List<String> productIds) {
+		List<String> organisationProductIdList = getProductIdsWithStorePriceNotPresent(productIds, prices);
+		String organisationId = Constant.ORGANISATION_ID_DEFAULT;
+		List<Price> organisationPrice = priceRepository.findByProductIdInAndNodeId(organisationProductIdList, organisationId).stream().map(price -> filterPriceByNodeId(price, organisationId)).collect(Collectors.toList());
+		return organisationPrice;
+	}
+
 	public String getHierarchyType(final String nodeId) {
 		String hierarchyType = null;
 		if (nodeId.equalsIgnoreCase(Constant.MAINCHAIN_PRICELISTID)) {
