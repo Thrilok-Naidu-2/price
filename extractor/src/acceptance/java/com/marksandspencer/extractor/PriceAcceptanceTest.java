@@ -73,8 +73,7 @@ public class PriceAcceptanceTest {
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
-
-
+	
 	@Value("${kafka.i0020.topic}")
 	private String i0020Topic;
 
