@@ -48,17 +48,17 @@ public class PriceInfoBuilder {
         return this;
     }
 
-    public PriceInfoBuilder unitQty(final int unitQty){
+    public PriceInfoBuilder unitQty(final int unitQty) {
         this.unitQty = unitQty;
         return this;
     }
 
-    public PriceInfoBuilder unitOfPrice(final String unitOfPrice){
+    public PriceInfoBuilder unitOfPrice(final String unitOfPrice) {
         this.unitOfPrice = unitOfPrice;
         return this;
     }
 
-    public PriceInfoBuilder markdownIndicator(final boolean markdownIndicator){
+    public PriceInfoBuilder markdownIndicator(final boolean markdownIndicator) {
         this.markdownIndicator = markdownIndicator;
         return this;
     }
