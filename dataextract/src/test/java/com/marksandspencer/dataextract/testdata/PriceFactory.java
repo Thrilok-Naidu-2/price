@@ -19,7 +19,7 @@ import static java.util.Arrays.asList;
 
 public class PriceFactory {
 
-	private static final String PRICELIST = "PriceList";
+	private static final String PRICELIST = "PRICELIST";
 
 
 	public static List<Price> buildPriceDataAsList() {
