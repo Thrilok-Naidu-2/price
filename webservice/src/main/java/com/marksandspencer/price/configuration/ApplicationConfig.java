@@ -2,6 +2,7 @@ package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.price.component.PriceHelper;
+import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.logging.LoggingFilter;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.AdminPriceService;
@@ -151,9 +152,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	@Bean
 	public PriceService priceService(final MockConfig mockConfig, final PriceRepository repo, final PriceHistoryConfig priceHistoryConfig, final SecurityConfig securityConfig,
-									 final RestTemplate restTemplate, final PriceHelper priceHelper) {
+									 final RestTemplate restTemplate, final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory) {
 		if (!mockConfig.getData()) {
-			return new PriceServiceImpl(repo, priceHistoryConfig, securityConfig, restTemplate, priceHelper);
+			return new PriceServiceImpl(repo, priceHistoryConfig, securityConfig, restTemplate, priceHelper, priceRetrieverFactory);
 		} else {
 			return new PriceServiceMockImpl();
 		}

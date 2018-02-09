@@ -1,13 +1,15 @@
 package com.marksandspencer.price.service;
 
 import com.marksandspencer.price.component.PriceHelper;
+import com.marksandspencer.price.component.retriever.PriceRetriever;
+import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceHistoryConfig;
 import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
@@ -20,10 +22,10 @@ import org.mockito.Mockito;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.HttpEntity;
 import org.springframework.web.client.RestTemplate;
 
 import java.net.URI;
@@ -32,6 +34,10 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import static com.marksandspencer.price.utility.Constants.ACTUAL_JSON_PRICE;
+import static com.marksandspencer.price.utility.Constants.ACTUAL_JSON_PRICES;
+import static com.marksandspencer.price.utility.Constants.JSON_PRICE;
+import static com.marksandspencer.price.utility.Constants.JSON_PRICES;
 import static junit.framework.TestCase.assertTrue;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.isOneOf;
@@ -40,14 +46,9 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
+import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
-
-import static com.marksandspencer.price.utility.Constants.JSON_PRICE;
-import static com.marksandspencer.price.utility.Constants.JSON_PRICES;
-import static com.marksandspencer.price.utility.Constants.ACTUAL_JSON_PRICES;
-import static com.marksandspencer.price.utility.Constants.ACTUAL_JSON_PRICE;
-
 
 
 public class PriceServiceTest {
@@ -82,7 +83,9 @@ public class PriceServiceTest {
 
     private static LocalDate END_DATE;
 
-    private final PriceRepository priceRepository = mock(PriceRepository.class);
+    private PriceRetriever priceRetriever = mock(PriceRetriever.class);
+
+    private PriceRepository priceRepository = mock(PriceRepository.class);
 
     private final PriceHistoryConfig priceHistoryConfig = mock(PriceHistoryConfig.class);
 
@@ -92,14 +95,15 @@ public class PriceServiceTest {
 
     private final PriceHelper pricehelper = mock(PriceHelper.class);
 
-    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, priceHistoryConfig, securityConfig, mockRestTemplate, pricehelper);
+    private final PriceRetrieverFactory priceRetrieverFactory = mock(PriceRetrieverFactory.class);
+
+    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, priceHistoryConfig, securityConfig, mockRestTemplate, pricehelper, priceRetrieverFactory);
 
     private static final String OUTLET_NODE_ID = "05";
 
     private static final String STORE_NODE_ID = "0000012345";
 
     private static final String ORGANISATION_NODE_ID = "1000";
-
 
     @Before
     public void setup() {
@@ -109,6 +113,8 @@ public class PriceServiceTest {
         STORE_PRICE = PriceFactory.getStorePrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
         START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom();
         END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo();
+
+        when(priceRetrieverFactory.getPriceRetriever(any(PriceEnums.Level.class))).thenReturn(priceRetriever);
     }
 
     @Test
@@ -305,9 +311,7 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetCurrentStorePriceByProductIdAndNodeIdAndNoDates() {
-        when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, STORE_NODE_ID)).thenReturn(STORE_PRICE);
-        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
-        when(pricehelper.filterPriceByNodeId(STORE_PRICE, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+        when(priceRetriever.getPrice(PRODUCT_ID, STORE_NODE_ID)).thenReturn(STORE_PRICE);
 
         final Price actualPrice = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
 
@@ -316,9 +320,7 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetCurrentStorePriceByProductIdAndNodeIdAndStartDateAndEndDate() {
-        when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, STORE_NODE_ID)).thenReturn(STORE_PRICE);
-        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
-        when(pricehelper.filterPriceByNodeId(STORE_PRICE, STORE_NODE_ID)).thenReturn(STORE_PRICE);
+        when(priceRetriever.getPrice(PRODUCT_ID, STORE_NODE_ID)).thenReturn(STORE_PRICE);
 
         final Price actualPrice = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID, START_DATE, END_DATE);
 
@@ -327,11 +329,7 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetCurrentPriceListIfStorePriceNotPresent() {
-        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
-        when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, STORE_NODE_ID)).thenReturn(null);
-        when(pricehelper.getPriceListId(STORE_NODE_ID)).thenReturn(OUTLET_NODE_ID);
-        when(pricehelper.getPriceListPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_1);
-        when(pricehelper.filterPriceByNodeId(PRICE_1, OUTLET_NODE_ID)).thenReturn(PRICE_1);
+        when(priceRetriever.getPrice(PRODUCT_ID, STORE_NODE_ID)).thenReturn(PRICE_1);
 
         final Price actualPrice = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
 
@@ -340,31 +338,25 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetOrganisationPriceForProductWithoutPriceListPriceOnRequestForPriceList() {
-        when(pricehelper.getPriceListPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
-        when(pricehelper.getPriceListPrice(PRODUCT_ID, ORGANISATION_NODE_ID)).thenReturn(PRICE_1);
+        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(ORGANISATION_PRICE);
 
         final Price actual = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
 
-        assertPriceDetails(PRICE_1, actual);
+        assertPriceDetails(ORGANISATION_PRICE, actual);
     }
 
     @Test
     public void shouldGetOrganisationPriceForProductWithoutPriceListPriceAndStorePriceOnRequestForStorePrice() {
-        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
-        when(priceRepository.findByProductIdAndNodeId(PRODUCT_ID, STORE_NODE_ID)).thenReturn(null);
-        when(pricehelper.getPriceListId(STORE_NODE_ID)).thenReturn(OUTLET_NODE_ID);
-        when(pricehelper.getPriceListPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
-        when(pricehelper.getPriceListPrice(PRODUCT_ID, ORGANISATION_NODE_ID)).thenReturn(PRICE_1);
+        when(priceRetriever.getPrice(PRODUCT_ID, STORE_NODE_ID)).thenReturn(ORGANISATION_PRICE);
 
         final Price actual = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
 
-        assertPriceDetails(PRICE_1, actual);
+        assertPriceDetails(ORGANISATION_PRICE, actual);
     }
 
     @Test
     public void shouldGetCurrentStorePriceByProductIdsAndNodeIdAndNoDates() {
-        when(pricehelper.getSapSiteCode(STORE_NODE_ID)).thenReturn(STORE_NODE_ID);
-        when(priceRepository.findByProductIdInAndNodeId(productsIds, STORE_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRetriever.getPrices(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2) , STORE_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
 
         final List<Price> prices = priceService.getPrices(productsIds, PriceEnums.Level.STORE, STORE_NODE_ID, null, null);
         assertNotNull(prices);
