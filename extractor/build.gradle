@@ -5,6 +5,7 @@ plugins {
     id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
+    id "com.bmuschko.docker-java-application" version "3.0.11"
 }
 
 apply plugin: "application"

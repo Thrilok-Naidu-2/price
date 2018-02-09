@@ -8,6 +8,7 @@ plugins {
     id "checkstyle"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
     id 'com.sourcemuse.mongo' version '1.0.0'
+    id "com.bmuschko.docker-java-application" version "3.0.11"
 }
 
 apply plugin: "application"
