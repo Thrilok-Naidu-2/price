@@ -1,27 +1,38 @@
 package com.marksandspencer.price.component.retriever;
 
+import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.repository.PriceRepository;
 import org.springframework.stereotype.Component;
 
 @Component
 public class PriceRetrieverFactory {
 
+    private PriceRepository repository;
+
+    private PriceHelper priceHelper;
+
+    public PriceRetrieverFactory(final PriceRepository repository, final PriceHelper priceHelper) {
+        this.repository = repository;
+        this.priceHelper = priceHelper;
+    }
+
     public PriceRetriever getPriceRetriever(final PriceEnums.Level level) {
         switch (level) {
             case STORE:
-                return new StorePriceRetriever();
+                return new StorePriceRetriever(repository, priceHelper, this);
             case PRICELIST:
-                return new PriceListPriceRetriever();
+                return new PriceListPriceRetriever(repository, priceHelper, this);
             case ORGANISATION:
-                return new OrganisationPriceRetriever();
+                return new OrganisationPriceRetriever(repository, priceHelper, this);
             default:
-                throw new RuntimeException("Price retriever for level " + level + " not found.");
+                throw new RuntimeException("Price retriever for unrecongised level " + level + " not found.");
         }
     }
 
     public PriceRetriever getParentLevelPriceRetriever(final PriceEnums.Level level) {
         final PriceEnums.Level parentLevel = getParentLevel(level);
-        return getPriceRetriever(parentLevel);
+        return parentLevel == null ? null : getPriceRetriever(parentLevel);
     }
 
     private PriceEnums.Level getParentLevel(final PriceEnums.Level level) {
@@ -30,8 +41,10 @@ public class PriceRetrieverFactory {
                 return PriceEnums.Level.PRICELIST;
             case PRICELIST:
                 return PriceEnums.Level.ORGANISATION;
+            case ORGANISATION:
+                return null;
             default:
-                throw new RuntimeException("No parent hierarchy level price retriever available for level: " + level);
+                throw new RuntimeException("No parent hierarchy level price retriever available for unrecognised level: " + level);
         }
     }
 

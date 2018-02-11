@@ -15,6 +15,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.when;
@@ -117,6 +118,15 @@ public class PriceRetrieverTest {
         assertThat(actual, is(PRICE_ORGANISATION));
     }
 
+    @Test
+    public void shouldGetNoPriceForOrganisationWithoutPrice() {
+        mockOrganisationWithoutPrice();
+
+        final Price actual = organisationPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_ORGANISATION);
+
+        assertNull(actual);
+    }
+
     private void mockPrice(final String nodeId, final Price result) {
         when(repository.findByProductIdAndNodeId(PRODUCT_ID, nodeId)).thenReturn(result);
         when(priceHelper.filterPriceByNodeId(result, nodeId)).thenReturn(result);
@@ -135,6 +145,11 @@ public class PriceRetrieverTest {
     private void mockStore() {
         when(priceHelper.getSapSiteCode(any())).thenReturn(NODE_ID_STORE);
         mockPrice(NODE_ID_STORE, PRICE_STORE);
+    }
+
+    private void mockOrganisationWithoutPrice() {
+        when(priceHelper.getOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
+        when(repository.findByProductIdAndNodeId(PRODUCT_ID, NODE_ID_ORGANISATION)).thenReturn(null);
     }
 
     private void mockPriceListWithoutPrice() {
