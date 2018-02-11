@@ -1,36 +1,14 @@
-import java.nio.file.Files
-
 plugins {
-    id "com.marksandspencer.spring-boot" version "1.0"
-    id "com.marksandspencer.acceptance-test" version "1.0.2"
-    id "com.marksandspencer.integration-test" version "1.0.1"
-    id "java"
-    id "checkstyle"
-    id "com.bmuschko.docker-remote-api" version "3.0.5"
     id 'com.sourcemuse.mongo' version '1.0.0'
-    id "com.bmuschko.docker-java-application" version "3.0.11"
 }
 
-apply plugin: "application"
-apply plugin: "com.bmuschko.docker-java-application"
-
-group = "services"
 mainClassName = "com.marksandspencer.dataextract.Application"
-project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-def registry = "registry.pulp.devops.mnscorp.net"
-
-
-sourceCompatibility = 1.8
 
 repositories {
     mavenCentral()
     flatDir {
         dirs "../gradle/dependencies/dataextract", "../gradle/dependencies"
     }
-}
-
-springBoot {
-    mainClass = "com.marksandspencer.dataextract.Application"
 }
 
 jar {
@@ -40,22 +18,6 @@ jar {
         attributes 'Implementation-Title': 'Price-DataExtract-Service',
                 'Implementation-Version': version
     }
-}
-
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties = System.properties
-//    systemProperty "spring.profiles.active", "prod"
-}
-
-test{
-    systemProperties = System.properties
-
-}
-
-acceptanceTest{
-    systemProperties = System.properties
-
 }
 
 integrationTest {
@@ -89,75 +51,6 @@ dependencies {
     acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.0"
 }
 
-
-
 mongo {
     logging 'console'
 }
-
-def lookupDockerHost() {
-    System.getenv("DOCKER_HOST") ?: "unix:///var/run/docker.sock"
-}
-
-def lookupDockerRegistryUser() {
-    System.getenv("DOCKER_REGISTRY_USERNAME") ?: "DOCKER_REGISTRY_USERNAME not set"
-}
-
-def lookupDockerRegistryPassword() {
-    System.getenv("DOCKER_REGISTRY_PASSWORD") ?: "DOCKER_REGISTRY_PASSWORD not set"
-}
-
-def lookupSslKeysDirectory() {
-    if (!(System.getenv("DOCKER_SUPPORT_KEY") ||
-            System.getenv("DOCKER_SUPPORT_CERT") ||
-            System.getenv("DOCKER_SUPPORT_CA"))) {
-        return null
-    }
-
-    def tempDir = Files.createTempDirectory("ssl-keys").toFile()
-    new File(tempDir, "ca.pem").with {
-        write(lookupEnvVar("DOCKER_SUPPORT_CA"))
-    }
-    new File(tempDir, "key.pem").with {
-        write(lookupEnvVar("DOCKER_SUPPORT_KEY"))
-    }
-    new File(tempDir, "cert.pem").with {
-        write(lookupEnvVar("DOCKER_SUPPORT_CERT"))
-    }
-    return tempDir
-}
-
-private String lookupEnvVar(String envVarKey) {
-    def envVar = System.getenv(envVarKey)
-    if (!envVar) {
-        throw new RuntimeException("$envVarKey env var was not set.")
-    }
-    return envVar
-}
-
-
-docker {
-    url = lookupDockerHost()
-    certPath = lookupSslKeysDirectory()
-    registryCredentials {
-        url = "https://registry.pulp.devops.mnscorp.net/v2"
-        username = lookupDockerRegistryUser()
-        password = lookupDockerRegistryPassword()
-    }
-
-
-    javaApplication {
-        baseImage = "openjdk:8u121-jdk"
-        maintainer = "Mainframe Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
-        ports = [8080]
-        tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
-    }
-}
-
-
-
-
-
-check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest, checkstyleIntegrationTest
-acceptanceTest.dependsOn checkstyleAcceptanceTest
-integrationTest.dependsOn checkstyleIntegrationTest
