@@ -2,6 +2,7 @@ package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +18,10 @@ public abstract class PriceRetriever {
     private PriceRepository repository;
 
     @Autowired
-    private PriceHelper priceHelper;
+    protected PriceHelper priceHelper;
+
+    @Autowired
+    protected PriceRetrieverFactory priceRetrieverFactory;
 
     public Price getPrice(final String productId, final String nodeId) {
         final String mappedNodeId = getMappedNodeId(nodeId);
@@ -49,7 +53,12 @@ public abstract class PriceRetriever {
 
     protected abstract String getMappedNodeId(final String nodeId);
 
-    protected abstract PriceRetriever getParentHierarchyLevelPriceRetriever();
+    protected abstract PriceEnums.Level getLevel();
+
+    private PriceRetriever getParentHierarchyLevelPriceRetriever() {
+        final PriceEnums.Level level = getLevel();
+        return priceRetrieverFactory.getParentLevelPriceRetriever(level);
+    }
 
     private Price getParentHierarchyLevelPrice(final String productId, final String nodeId) {
         return getParentHierarchyLevelPriceRetriever().getPrice(productId, nodeId);

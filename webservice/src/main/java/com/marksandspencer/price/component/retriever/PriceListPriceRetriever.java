@@ -1,19 +1,17 @@
 package com.marksandspencer.price.component.retriever;
 
-import com.marksandspencer.price.component.PriceHelper;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.marksandspencer.price.domain.PriceEnums;
 
 public class PriceListPriceRetriever extends PriceRetriever {
 
-    @Autowired
-    private PriceHelper priceHelper;
+    private PriceEnums.Level level = PriceEnums.Level.PRICELIST;
 
     protected String getMappedNodeId(final String nodeId) {
         return priceHelper.getPriceListId(nodeId);
     }
 
-    protected PriceRetriever getParentHierarchyLevelPriceRetriever() {
-        return new OrganisationPriceRetriever();
+    protected PriceEnums.Level getLevel() {
+        return level;
     }
 
 }

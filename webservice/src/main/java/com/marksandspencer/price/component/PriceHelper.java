@@ -53,6 +53,11 @@ public class PriceHelper {
 		return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
 	}
 
+	public String getOrganisationId(final String nodeId) {
+		// currently only the default used in any case
+		return Constant.ORGANISATION_ID_DEFAULT;
+	}
+
 	public String getPriceListId(String gln) {
 		List<GlnToPriceListCache> cacheLoaderGlnToPriceListCacheList = cacheLoader.getGlnToPriceListCacheList();
 		List<GlnToPriceListCache> filteredGlnToPriceListCache = cacheLoaderGlnToPriceListCacheList.stream().filter(glnToPriceList -> glnToPriceList.getId().equals(gln)).collect(Collectors.toList());
