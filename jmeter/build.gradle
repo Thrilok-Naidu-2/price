@@ -12,11 +12,11 @@ buildscript {
 }
 
 apply plugin: 'java'
-apply plugin: 'eclipse'
 apply plugin: 'net.foragerr.jmeter'
 
-sourceCompatibility = 1.6
+sourceCompatibility = 1.8
 version = '1.0'
+def hostn = project.hasProperty("hostn") ? project.getProperty("hostn") : "price-service.dev.platform.mnscorp.net"
 
 repositories {
     mavenCentral()
@@ -32,10 +32,5 @@ jmeter {
     enableReports = true
     enableExtendedReports = true
     ignoreFailures = false
-    jmUserProperties = ["hostn=" + project.getProperty('hostn')]
-    enableExtendedReports = true
-}
-
-task wrapper(type: Wrapper) {
-    gradleVersion = '2.11'
+    jmUserProperties = ["hostn=" + hostn]
 }

@@ -12,6 +12,6 @@ public class Constant {
 
 	public static final String KG = "KG";
 
-	public static final String LEVEL_PRICELIST = "PriceList";
+	public static final String LEVEL_PRICELIST = "PRICELIST";
 
 }
