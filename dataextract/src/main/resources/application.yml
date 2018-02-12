@@ -13,7 +13,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_copy
+      collectionName: Price
       maxConnectionIdleTimeInMs: 1740000
 
 
@@ -67,6 +67,7 @@ spring:
       port: 27017
       username: botman
       database: stage-es-0001
+      collectionName: Price_v4
       authentication-database: admin
 
 security:
@@ -88,6 +89,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
+      collectionName: Price_v6
       authentication-database: admin
 
 security:
