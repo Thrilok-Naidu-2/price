@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.factory;
 
-
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
@@ -13,6 +12,8 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 
+import static com.marksandspencer.extractor.configuration.Constant.LEVEL_PRICELIST;
+
 public class PriceFactory {
 
 	private static final LocalDate VALID_FROM_DATE_DEFAULT = LocalDate.parse("2017-05-12");
@@ -21,11 +22,15 @@ public class PriceFactory {
 
 	private static final String PRODUCT_ID_DEFAULT = "000000060121084006";
 
+	private static final String PRODUCT_ID_DIRC = "000000000022335090";
+
 	private static final int SECONDS_IN_HOUR = 3600;
 
 	private static final Instant CREATED_TIMESTAMP_DEFAULT = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13Z");
 
 	private static final Instant CREATED_TIMESTAMP_RETAIL_TPR = InstantUtils.fromIsoDateTime("2017-12-13T07:01:13Z");
+
+	private static final Instant CREATED_TIMESTAMP_DIRC = InstantUtils.fromIsoDateTime("2017-06-20T08:26:11Z");
 
 	private static final Instant CREATED_TIMESTAMP_PAST = CREATED_TIMESTAMP_DEFAULT.minusSeconds(SECONDS_IN_HOUR);
 
@@ -61,23 +66,17 @@ public class PriceFactory {
 
 	private static final String STORE_ID = "0000002148";
 
-	private static final String PRODUCT_ID_DIRC = "000000000022335090";
-
 	private static final String DIRC_AMOUNT = "1.00";
 
 	private static final LocalDate VALID_TO_DATE_FROM_DIRC = LocalDate.parse("2017-06-13");
 
 	private static final LocalDate VALID_TO_DATE_TO_DIRC = LocalDate.parse("9999-12-31");
 
-	private static final Instant CREATED_TIMESTAMP_DIRC = InstantUtils.fromIsoDateTime("2017-06-20T08:26:11Z");
-
 	private static final String RETAIL = "RETAIL";
 
 	private static final String CURRENCY_GBP = "GBP";
 
 	private static final String UNIT_OF_PRICE_EA = "EA";
-
-	private static final String LEVEL = "PriceList";
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
@@ -257,7 +256,7 @@ public class PriceFactory {
 		                .markdownIndicator(false)
 						.build()
 		);
-		priceHierarchy.setLevel(LEVEL);
+		priceHierarchy.setLevel(LEVEL_PRICELIST);
 		priceHierarchy.setNodeId(NODE_ID_Z200);
 		return buildPrice(CREATED_TIMESTAMP_DIRC, PRODUCT_ID_DIRC, priceHierarchy);
 	}

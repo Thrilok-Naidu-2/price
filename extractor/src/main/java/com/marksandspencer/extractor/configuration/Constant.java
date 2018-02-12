@@ -18,9 +18,9 @@ public class Constant {
 
 	public static final String GBP = "GBP";
 
-	public static final String LEVEL_PRICELIST = "PriceList";
+	public static final String LEVEL_PRICELIST = "PRICELIST";
 
-	public static final String LEVEL_STORE = "Store";
+	public static final String LEVEL_STORE = "STORE";
 
 	public static final String DIRC = "DIRC";
 

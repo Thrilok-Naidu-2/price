@@ -1,4 +1,3 @@
-
 buildscript {
     repositories {
         maven {
@@ -17,6 +16,28 @@ buildscript {
     }
 }
 
+repositories{
+    mavenCentral()
+}
+
+configurations {
+    antClasspath
+}
+// dependency for XMLResultAggregator task
+dependencies {
+    antClasspath 'org.apache.ant:ant-junit:1.10.1'
+}
+
+ClassLoader antClassLoader = org.apache.tools.ant.Project.class.classLoader
+configurations.antClasspath.each { File f ->
+    antClassLoader.addURL(f.toURI().toURL())
+}
+
+task soapReport {
+    doLast {
+        soapuiXmlToHtml()
+    }
+}
 apply plugin: "org.urbanbyte.soapui"
 
 soapui {
@@ -30,4 +51,20 @@ soapui {
         password='demo'
         host=project.hasProperty("host") ? project["host"] :'price-service.dev.platform.mnscorp.net'
     }
-}   
+}
+
+// task to perform the XSLT
+def soapuiXmlToHtml() {
+    def targetDir = new File("build", 'reports/tests/soapTest')
+
+    ant.taskdef(
+            name: 'junitreport',
+            classname: 'org.apache.tools.ant.taskdefs.optional.junit.XMLResultAggregator',
+            classpath: configurations.antClasspath.asPath
+    )
+
+    ant.junitreport() {
+        fileset(dir: "output", includes: 'TEST-*.xml')
+        report(todir: targetDir, format: "frames")
+    }
+}

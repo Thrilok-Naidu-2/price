@@ -106,6 +106,7 @@ public class PriceAcceptanceTest {
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
+		priceRepository.delete(articleNoDIRC);
 	}
 
 	@Test
