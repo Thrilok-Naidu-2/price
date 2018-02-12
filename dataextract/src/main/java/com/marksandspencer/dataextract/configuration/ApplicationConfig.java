@@ -25,6 +25,9 @@ public class ApplicationConfig {
 	@Value("${cache.collectionName.glntopricelist}")
 	private String glnToPriceListCacheCollection;
 
+	@Value("${cache.collectionName.glntosapsitecode}")
+	private String glnToSapSiteCodeCacheCollection;
+
 	public String getCollectionName() {
 		return collectionName;
 	}
@@ -35,6 +38,10 @@ public class ApplicationConfig {
 
 	public String getGlnToPriceListCacheCollection() {
 		return glnToPriceListCacheCollection;
+	}
+
+	public String getGlnToSapSiteCodeCacheCollection() {
+		return glnToSapSiteCodeCacheCollection;
 	}
 
 	@Bean
