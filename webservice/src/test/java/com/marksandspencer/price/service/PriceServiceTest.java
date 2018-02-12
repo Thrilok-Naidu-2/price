@@ -100,8 +100,6 @@ public class PriceServiceTest {
 
     private static final String STORE_NODE_ID = "0000012345";
 
-    private static final String ORGANISATION_NODE_ID = "1000";
-
     @Before
     public void setup() {
         PRICE_1 = PriceFactory.getPrice();
@@ -305,24 +303,6 @@ public class PriceServiceTest {
     private void mockPriceRetrieverResponseForPrices() {
         mockPriceRetrieverFactory();
         when(priceRetriever.getPrices(productsIds, OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
-    }
-
-    private void assertPriceDetails(Price expectedPrice, Price actualPrice) {
-        final List<PriceInfo> expectedPriceInfoList = expectedPrice.getPriceHierarchies().get(0).getPriceInfoList();
-        final List<PriceInfo> actualPriceInfoList = actualPrice.getPriceHierarchies().get(0).getPriceInfoList();
-
-        assertNotNull(actualPrice);
-        assertThat(actualPrice.getPriceHierarchies().get(0).getLevel(), is(expectedPrice.getPriceHierarchies().get(0).getLevel()));
-        assertThat(actualPrice.getPriceHierarchies().get(0).getNodeId(), is(expectedPrice.getPriceHierarchies().get(0).getNodeId()));
-
-        assertEquals(expectedPriceInfoList.size(), actualPrice.getPriceHierarchies().get(0).getPriceInfoList().size());
-
-        for (int i = 0; i < expectedPriceInfoList.size(); i++) {
-            assertThat(actualPriceInfoList.get(i).getAmount(), is(expectedPriceInfoList.get(i).getAmount()));
-            assertThat(actualPriceInfoList.get(i).getValidFrom(), is(expectedPriceInfoList.get(i).getValidFrom()));
-            assertThat(actualPriceInfoList.get(i).getValidTo(), is(expectedPriceInfoList.get(i).getValidTo()));
-        }
-
     }
 
 }
