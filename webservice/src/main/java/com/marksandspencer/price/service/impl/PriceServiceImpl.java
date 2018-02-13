@@ -93,7 +93,11 @@ public class PriceServiceImpl implements PriceService {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level);
 		final Price nodePrice = priceRetriever.getPrice(productId, nodeId);
 
-		return CommonUtils.hasEmptyObjects(startDate, endDate) ? nodePrice : filterPriceListByDate(nodePrice, startDate, endDate);
+		final Price filteredPrice = filterPriceListByDate(nodePrice, startDate, endDate);
+		if (filteredPrice == null) {
+			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+		}
+		return filteredPrice;
 	}
 
 	@Override
@@ -118,7 +122,9 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {
-		price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
+		if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
+			price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
+		}
 		return price;
 	}
 

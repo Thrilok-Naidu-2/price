@@ -238,6 +238,12 @@ public class PriceServiceTest {
         }
     }
 
+    @Test(expected = NoPriceFoundException.class)
+    public void shouldGetPriceNotFoundForUnavailablePriceByProductIdAndPriceHierarchy() {
+        mockPriceRetrieverResponseForNoPrice();
+        priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
+    }
+
     @Test
     public void shouldGetPriceHistory() {
         SecurityConfig localsecurityConfig = new SecurityConfig();
@@ -303,6 +309,11 @@ public class PriceServiceTest {
     private void mockPriceRetrieverResponseForPrices() {
         mockPriceRetrieverFactory();
         when(priceRetriever.getPrices(productsIds, OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+    }
+
+    private void mockPriceRetrieverResponseForNoPrice() {
+        mockPriceRetrieverFactory();
+        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
     }
 
 }

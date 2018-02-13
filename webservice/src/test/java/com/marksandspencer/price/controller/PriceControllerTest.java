@@ -505,6 +505,39 @@ public class PriceControllerTest {
     }
 
     @Test
+    public void shouldGet404ForUnavailablePriceByPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, null, null)).thenThrow(new NoPriceFoundException("Price not found"));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+        .when()
+                .get(ORGANISATION_PRICE_PATH)
+        .then()
+                .statusCode(HttpStatus.NOT_FOUND.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet404ForUnavailablePriceByPriceHierarchyAndDates() {
+        final LocalDate now = LocalDate.now();
+
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, START_DATE, now)).thenThrow(new NoPriceFoundException("Price not found"));
+        when(priceHistoryConfig.getMonths()).thenReturn(MONTHS_BACK);
+        when(priceHistoryConfig.getYears()).thenReturn(YEARS_BACK);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, now.toString())
+                .contentType(ContentType.JSON)
+        .when()
+                .get(ORGANISATION_PRICE_PATH)
+        .then()
+                .statusCode(HttpStatus.NOT_FOUND.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
     public void shouldGetOrganisationPricesByProductIdAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, null, null)).thenReturn(PRICE);
 
@@ -539,7 +572,6 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }
-
 
     @Test
     public void shouldGet400ForInvalidStorePricesDateFormat() {

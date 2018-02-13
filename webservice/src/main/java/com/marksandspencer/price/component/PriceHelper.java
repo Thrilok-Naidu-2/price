@@ -62,7 +62,7 @@ public class PriceHelper {
 		List<GlnToPriceListCache> cacheLoaderGlnToPriceListCacheList = cacheLoader.getGlnToPriceListCacheList();
 		List<GlnToPriceListCache> filteredGlnToPriceListCache = cacheLoaderGlnToPriceListCacheList.stream().filter(glnToPriceList -> glnToPriceList.getId().equals(gln)).collect(Collectors.toList());
 		if (filteredGlnToPriceListCache.isEmpty()) {
-			throw new RuntimeException("No PriceList Found for GLN" + gln);
+			throw new NoPriceFoundException("No PriceList Found for GLN" + gln);
 		}
 		return filteredGlnToPriceListCache.stream().findAny().get().getValue();
 	}
@@ -71,7 +71,7 @@ public class PriceHelper {
 		List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
 		List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache =  cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> glnToSapSiteCode.getId().equals(gln)).collect(Collectors.toList());
 		if (filteredGlnToSapSiteCodeCache.isEmpty()) {
-			throw new RuntimeException("No Sap SiteCode Found for GLN" + gln);
+			throw new NoPriceFoundException("No Sap SiteCode Found for GLN" + gln);
 		}
 		return filteredGlnToSapSiteCodeCache.stream().findAny().get().getValue();
 	}
