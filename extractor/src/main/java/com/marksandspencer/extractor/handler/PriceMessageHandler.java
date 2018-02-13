@@ -81,7 +81,7 @@ public class PriceMessageHandler {
 	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {
 		List<Price> priceList = Collections.emptyList();
 		try {
-			priceList = priceExtractor.parse(i0020Message, new String[] { DIRC, MODI });
+			priceList = priceExtractor.parse(i0020Message);
 			logger.info("Successfully parsed message");
 		} catch (Exception exception) {
 			logger.error("Unsuccessfully parsed message", exception);

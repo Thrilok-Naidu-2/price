@@ -52,8 +52,6 @@ public class PriceExtractorTest {
 
 	private static final String STORE_SITENO = "0000002148";
 
-	private static String[] assortmentListChangeIndicators = {DIRC, MODI};
-
 	@Mock
 	private M031Service m031Service;
 
@@ -120,21 +118,21 @@ public class PriceExtractorTest {
 	private void validateShouldReturnFullPriceForMainChainSite(final String assortmentListChangeIndicator) throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain(assortmentListChangeIndicator);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message, assortmentListChangeIndicators);
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForMainChainSite(priceList);
 	}
 
 	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(final String assortmentListChangeIndicator) throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(assortmentListChangeIndicator);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message, assortmentListChangeIndicators);
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertPriceListResponseForPromotionalPrice(priceList);
 	}
 
 	private void validateShouldReturnFullPriceForOutletSite(final String assortmentListChangeIndicator) throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet(assortmentListChangeIndicator);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z205);
-		final List<Price> priceList = priceExtractor.parse(i0020Message, assortmentListChangeIndicators);
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForOutletSite(priceList);
 	}
 
