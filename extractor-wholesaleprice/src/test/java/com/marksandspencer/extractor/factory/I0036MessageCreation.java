@@ -9,25 +9,29 @@ import java.util.Map;
 
 public class I0036MessageCreation {
 
-	public List<I0036Message.Condition> createCondition(final List<Map<String, String>> conditionValue) {
+	public List<I0036Message.Condition> createCondition(final List<Map<String, String>> conditions, final List<Map<String, String>> conditionValues) {
 		final List<I0036Message.Condition> conditionList = new ArrayList<>();
-		for (Map<String, String> values: conditionValue) {
+		for (Map<String, String> values: conditions) {
 			final I0036Message.Condition condition = new I0036Message.Condition();
 			condition.setConditionType(values.get("conditionType"));
 			condition.setValidFromDate(values.get("fromDate"));
 			condition.setValidToDate(values.get("toDate"));
-			condition.setConditionValue(createConditionValue(values.get("amount"), values.get("currencyKey"), values.get("quantity")));
+			condition.setConditionValues(createConditionValues(conditionValues));
 			conditionList.add(condition);
 		}
 		return conditionList;
 	}
 
-	private I0036Message.ConditionValue createConditionValue(final String amount, final String currency, final String quantity) {
-		final I0036Message.ConditionValue conditionValue = new I0036Message.ConditionValue();
-		conditionValue.setAmount(amount);
-		conditionValue.setCurrencyKey(currency);
-		conditionValue.setQuantity(quantity);
-		return conditionValue;
+	private List<I0036Message.ConditionValue> createConditionValues(final List<Map<String, String>> conditionValues) {
+		final List<I0036Message.ConditionValue> conditionValueList = new ArrayList<>();
+		for (Map<String, String> values: conditionValues) {
+			final I0036Message.ConditionValue conditionValue = new I0036Message.ConditionValue();
+			conditionValue.setAmount(values.get("amount"));
+			conditionValue.setCurrencyKey(values.get("currencyKey"));
+			conditionValue.setQuantity(values.get("quantity"));
+			conditionValueList.add(conditionValue);
+		}
+		return conditionValueList;
 	}
 
 	public List<I0036Message.Uom>  createUom(final String uom, final List<I0036Message.Condition> conditionList) {

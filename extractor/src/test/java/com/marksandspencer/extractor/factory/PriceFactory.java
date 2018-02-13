@@ -64,6 +64,9 @@ public class PriceFactory {
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
+	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).buildWithMultipleCurrencies();
+
+
 	private static Price buildPrice(final PriceHierarchy... priceHierarchies) {
 		final Price price = new Price();
 		price.setCreatedTimeStamp(CREATED_TIMESTAMP_DEFAULT);
@@ -89,6 +92,12 @@ public class PriceFactory {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		return buildPrice(priceHierarchy);
 	}
+
+	public static Price getPriceWithMainChainAndMultipleCurrencies() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES);
+		return buildPrice(priceHierarchy);
+	}
+
 
 	public static Price getPriceWithMainChainSiteAndTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
@@ -183,6 +192,13 @@ public class PriceFactory {
 		final PriceHierarchy priceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
 		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), priceHierarchy);
 	}
+
+	public static Price getStorePriceWithMultipleCurrencies() {
+		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoForMultipleCurrenciesList();
+		final PriceHierarchy priceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
+		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-08-14T10:55:06"), priceHierarchy);
+	}
+
 
 	public static Price getStorePriceAndPriceList() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();

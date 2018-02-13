@@ -10,18 +10,18 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.LocalDate;
+import java.util.List;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "validFrom",
         "validTo",
-        "amount",
-        "conditionType",
-        "currency",
-        "unitQty",
         "unitOfPrice",
-        "conditionTypeSap"
+        "markdownIndicator",
+        "conditionType",
+        "conditionTypeSap",
+        "priceByCurrency"
         })
 /*
  The @Field annotations are the field names in the Mongo database we want to interact with.
@@ -41,24 +41,15 @@ public class PriceInfo {
     private LocalDate validTo;
 
     @JsonProperty
-    @Field(value = "amount")
-    private String amount;
-
-    @JsonProperty
     @Field(value = "conditionType")
     private PriceEnums.ConditionType conditionType;
 
-    @JsonProperty
-    @Field(value = "currency")
-    private String currency;
+    @Field(value = "priceByCurrencyList")
+    private List<PriceByCurrency> priceByCurrency;
 
     @JsonProperty
     @Field(value = "markdownIndicator")
     private boolean markdownIndicator;
-
-    @JsonProperty
-    @Field(value = "unitQty")
-    private int unitQty;
 
     @JsonProperty
     @Field(value = "unitOfPrice")
@@ -84,14 +75,6 @@ public class PriceInfo {
         this.validTo = validTo;
     }
 
-    public String getAmount() {
-        return amount;
-    }
-
-    public void setAmount(final String amount) {
-        this.amount = amount;
-    }
-
     public PriceEnums.ConditionType getConditionType() {
         return conditionType;
     }
@@ -100,12 +83,12 @@ public class PriceInfo {
         this.conditionType = conditionType;
     }
 
-    public String getCurrency() {
-        return currency;
+    public List<PriceByCurrency> getPriceByCurrency() {
+        return priceByCurrency;
     }
 
-    public void setCurrency(final String currency) {
-        this.currency = currency;
+    public void setPriceByCurrency(final List<PriceByCurrency> priceByCurrency) {
+        this.priceByCurrency = priceByCurrency;
     }
 
     public boolean isMarkdownIndicator() {
@@ -114,14 +97,6 @@ public class PriceInfo {
 
     public void setMarkdownIndicator(final boolean markdownIndicator) {
         this.markdownIndicator = markdownIndicator;
-    }
-
-    public int getUnitQty() {
-        return unitQty;
-    }
-
-    public void setUnitQty(final int unitQty) {
-        this.unitQty = unitQty;
     }
 
     public PriceEnums.UnitOfPrice getUnitOfPrice() {
@@ -151,12 +126,10 @@ public class PriceInfo {
         return new EqualsBuilder()
                 .append(validFrom, priceInfo.validFrom)
                 .append(validTo, priceInfo.validTo)
-                .append(amount, priceInfo.amount)
                 .append(conditionType, priceInfo.conditionType)
-                .append(currency, priceInfo.currency)
+                .append(priceByCurrency, priceInfo.priceByCurrency)
                 .append(markdownIndicator, priceInfo.markdownIndicator)
                 .append(unitOfPrice, priceInfo.unitOfPrice)
-                .append(unitQty, priceInfo.unitQty)
                 .append(conditionTypeSap, priceInfo.conditionTypeSap)
                 .isEquals();
     }
@@ -166,12 +139,10 @@ public class PriceInfo {
         return new HashCodeBuilder(17, 37)
                 .append(validFrom)
                 .append(validTo)
-                .append(amount)
                 .append(conditionType)
-                .append(currency)
+                .append(priceByCurrency)
                 .append(markdownIndicator)
                 .append(unitOfPrice)
-                .append(unitQty)
                 .append(conditionTypeSap)
                 .toHashCode();
     }
@@ -181,12 +152,10 @@ public class PriceInfo {
         return "PriceInfo{"
                 + "validFrom='" + validFrom + '\''
                 + ", validTo='" + validTo + '\''
-                + ", amount='" + amount + '\''
                 + ", conditionType='" + conditionType + '\''
-                + ", currency='" + currency + '\''
+                + ", priceByCurrency='" + priceByCurrency.toString() + '\''
                 + ", markdownIndicator='" + markdownIndicator + '\''
                 + ", unitOfPrice='" + unitOfPrice + '\''
-                + ", unitQty='" + unitQty + '\''
                 + ", conditionTypeSap='" + conditionTypeSap + '\''
                 + '}';
     }
