@@ -150,10 +150,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public PriceService priceService(final MockConfig mockConfig, final PriceRepository repo, final PriceHistoryConfig priceHistoryConfig, final SecurityConfig securityConfig,
-									 final RestTemplate restTemplate, final PriceHelper priceHelper) {
+	public PriceService priceService(final MockConfig mockConfig, final PriceRepository repo, final PriceHelper priceHelper) {
 		if (!mockConfig.getData()) {
-			return new PriceServiceImpl(repo, priceHistoryConfig, securityConfig, restTemplate, priceHelper);
+			return new PriceServiceImpl(repo, priceHelper);
 		} else {
 			return new PriceServiceMockImpl();
 		}

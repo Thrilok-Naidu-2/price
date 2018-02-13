@@ -3,7 +3,6 @@ package com.marksandspencer.price.service.impl;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.PriceService;
 import org.springframework.data.domain.Page;
@@ -34,15 +33,5 @@ public class PriceServiceMockImpl implements PriceService {
 	@Override
 	public List<Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		return Arrays.asList(PriceFactory.getPrice());
-	}
-
-	@Override
-	public String getPriceHistory(String productId, final PriceEnums.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
-		return PriceFactory.getPrice().toString();
-	}
-
-	@Override
-	public String getPriceHistories(ProductIds productIds, final PriceEnums.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
-		return PriceFactory.getPrice().toString();
 	}
 }

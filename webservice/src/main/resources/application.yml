@@ -1,11 +1,6 @@
 price:
   apiKey: DummyKey
   endpoint: http://localhost
-priceHistory:
-  apiKey: DummyKey
-  endpoint: http://localhost:8080/
-  months: 3
-  years: 0
 security:
   user.name: mfs
   azureConn: false
@@ -44,12 +39,6 @@ cache:
     glntosapsitecode: Cache_GLN_SAPSiteCode
 
 ---
-priceHistory:
-  apiKey: DummyKey
-  endpoint: http://price-history-service.dev.platform.mnscorp.net:80/
-  months: 3
-  years: 0
-
 spring:
   profiles: dev
   data:
@@ -68,12 +57,6 @@ mocked:
   data: false
 
 ---
-priceHistory:
-  apiKey: DummyKey
-  endpoint: http://price-history-service-stage.dev.platform.mnscorp.net:80/
-  months: 3
-  years: 0
-
 spring:
   profiles: stage
   data:
@@ -92,12 +75,6 @@ mocked:
   data: false
 
 ---
-priceHistory:
-  apiKey: DummyKey
-  endpoint: http://price-history-service.prod.services.mnscorp.net:80/
-  months: 3
-  years: 0
-
 spring:
   profiles: prod
   data:

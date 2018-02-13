@@ -1,30 +1,19 @@
 package com.marksandspencer.price.service.impl;
 
 import com.marksandspencer.price.component.PriceHelper;
-import com.marksandspencer.price.configuration.PriceHistoryConfig;
-import com.marksandspencer.price.configuration.SecurityConfig;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.CommonUtils;
 import com.marksandspencer.price.utility.DateUtility;
-import org.apache.commons.codec.binary.Base64;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
-import org.springframework.web.util.UriComponentsBuilder;
 
-import java.nio.charset.Charset;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -34,37 +23,11 @@ public class PriceServiceImpl implements PriceService {
 
 	private final PriceRepository priceRepository;
 
-	private final PriceHistoryConfig priceHistoryConfig;
-
-	private final SecurityConfig securityConfig;
-
-	private final RestTemplate restTemplate;
-
-
 	private final PriceHelper priceHelper;
 
-	static final String PATH = "api/priceHistories/v1/retailPrice/";
-
-	public PriceServiceImpl(PriceRepository priceRepository, PriceHistoryConfig priceHistoryConfig, SecurityConfig securityConfig,
-							RestTemplate restTemplate, PriceHelper priceHelper) {
+	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper) {
 		this.priceRepository = priceRepository;
-		this.priceHistoryConfig = priceHistoryConfig;
-		this.securityConfig = securityConfig;
-		this.restTemplate = restTemplate;
 		this.priceHelper = priceHelper;
-	}
-
-	public HttpHeaders createHeaders() {
-		return new HttpHeaders() {
-			{
-				String auth = securityConfig.getUser().getName() + ":" + securityConfig.getUser().getPassword();
-				byte[] encodedAuth = Base64.encodeBase64(
-						auth.getBytes(Charset.forName("US-ASCII")));
-				String authHeader = "Basic " + new String(encodedAuth);
-				set("Authorization", authHeader);
-				setContentType(MediaType.APPLICATION_JSON);
-			}
-		};
 	}
 
 	@Override
@@ -125,16 +88,6 @@ public class PriceServiceImpl implements PriceService {
 		}
 	}
 
-	@Override
-	public String getPriceHistory(String productId, final PriceEnums.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
-        return getHistory(productId, level, nodeId, startDate, endDate);
-	}
-
-	@Override
-	public String getPriceHistories(ProductIds productIds, final PriceEnums.Level level, final String nodeId, LocalDate startDate, LocalDate endDate) {
-		return getHistories(productIds, level, nodeId , startDate, endDate);
-	}
-
 	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {
 		price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
 		return price;
@@ -155,23 +108,5 @@ public class PriceServiceImpl implements PriceService {
 		boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
 		boolean startDateIsAfterValidTo = DateUtility.dateIsAfterGivenDate(priceInfo.getValidTo(), startDate);
 		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
-	}
-
-	private String getHistory(String productId, PriceEnums.Level level, String nodeId, LocalDate startDate, LocalDate endDate) {
-		String priceHierarchy = priceHelper.getHierarchyType(nodeId);
-		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceHistoryConfig.getEndpoint() + PATH + productId + "/" + priceHierarchy);
-		builder.queryParam("startDate", startDate);
-		builder.queryParam("endDate", endDate);
-		final HttpEntity<?> requestEntity = new HttpEntity<>(createHeaders());
-		return restTemplate.exchange(builder.toUriString(), HttpMethod.GET, requestEntity, String.class).getBody();
- 	}
-
- 	private String getHistories(ProductIds productIds, PriceEnums.Level level, String nodeId, LocalDate startDate, LocalDate endDate) {
-		String priceHierarchy = priceHelper.getHierarchyType(nodeId);
-		final UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(priceHistoryConfig.getEndpoint() + PATH + "/" + priceHierarchy);
-		builder.queryParam("startDate", startDate);
-		builder.queryParam("endDate", endDate);
-		final HttpEntity<?> requestEntity = new HttpEntity<>(productIds, createHeaders());
-		return restTemplate.exchange(builder.toUriString(), HttpMethod.POST, requestEntity, String.class).getBody();
 	}
 }
