@@ -13,7 +13,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_v6
+      collectionName: Price
       maxConnectionIdleTimeInMs: 1740000
 cache:
   collectionName:
