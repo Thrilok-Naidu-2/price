@@ -11,7 +11,7 @@ public class PriceHierarchyFactory {
 
     private static final String NODE_ID_Z205 = "05";
 
-    private static final String LEVEL = "PriceList";
+    private static final String LEVEL = "PRICELIST";
 
 
     public static PriceHierarchy buildPriceHierarchy(final PriceInfo... priceInfos) {
