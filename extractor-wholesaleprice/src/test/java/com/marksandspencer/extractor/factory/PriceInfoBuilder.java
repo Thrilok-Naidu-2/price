@@ -58,43 +58,43 @@ public class PriceInfoBuilder {
     }
 
     public PriceInfo build() {
+        return buildPriceInfo(buildPriceByCurrency());
+    }
+
+    public PriceInfo buildWithMultipleCurrencies() {
+        return buildPriceInfo(buildMultiplePriceByCurrency());
+    }
+
+    private PriceInfo buildPriceInfo(List<PriceByCurrency> priceByCurrencyList) {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
         priceInfo.setPriceTypeCondition(priceTypeCondition);
+        priceInfo.setPriceByCurrencyList(buildPriceByCurrency());
+        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+        priceInfo.setUnitOfPrice(unitOfPrice);
+        priceInfo.setMarkdownIndicator(markdownIndicator);
+        return priceInfo;
+    }
+
+    private List<PriceByCurrency> buildPriceByCurrency() {
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
         final PriceByCurrency priceByCurrency = new PriceByCurrency();
         priceByCurrency.setAmount(amount);
         priceByCurrency.setUnitQty(unitQty);
         priceByCurrency.setCurrency(currency);
         priceByCurrencyList.add(priceByCurrency);
-        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-        priceInfo.setUnitOfPrice(unitOfPrice);
-        priceInfo.setMarkdownIndicator(markdownIndicator);
-        return priceInfo;
+        return priceByCurrencyList;
     }
 
-    public PriceInfo buildWithMultipleCurrencies() {
-        final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setValidFrom(validFrom);
-        priceInfo.setValidTo(validTo);
-        priceInfo.setPriceTypeCondition(priceTypeCondition);
-        priceInfo.setUnitOfPrice(unitOfPrice);
-        priceInfo.setMarkdownIndicator(markdownIndicator);
-        final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-        final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
-        priceByCurrency1.setAmount(amount);
-        priceByCurrency1.setUnitQty(unitQty);
-        priceByCurrency1.setCurrency(currency);
-        priceByCurrencyList.add(priceByCurrency1);
-        final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
-        priceByCurrency2.setAmount(AMOUNT_13);
-        priceByCurrency2.setUnitQty(unitQty);
-        priceByCurrency2.setCurrency(CURRENCY_EURO);
-        priceByCurrencyList.add(priceByCurrency2);
-        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-        return priceInfo;
+    public List<PriceByCurrency> buildMultiplePriceByCurrency() {
+        final List<PriceByCurrency> priceByCurrencyList = buildPriceByCurrency();
+        final PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setAmount(AMOUNT_13);
+        priceByCurrency.setUnitQty(unitQty);
+        priceByCurrency.setCurrency(CURRENCY_EURO);
+        priceByCurrencyList.add(priceByCurrency);
+        return priceByCurrencyList;
     }
-
 
 }

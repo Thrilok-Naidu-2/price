@@ -60,22 +60,18 @@ public class PriceExtractorTest {
 
 	private I0036MessageAssembly i0036MessageAssembly;
 
-	private PriceInfo fullPriceInfo;
+	private  final PriceInfo FULLPRICEINFO = createFullPriceInfoForAssertion();
 
-	private PriceInfo fullPriceInfoWithMultipleCurrencies;
+	private  final PriceInfo FULLPRICEINFOWITHMULTIPLECURRENCIES = createFullPriceInfoWithMultipleCurrenciesForAssertion();
 
-	private PriceInfo markdownPriceInfo;
+	private  final PriceInfo MARKDOWNPRICEINFO = createMarkDownPriceInfoForAssertion();
 
-	private PriceInfo markdownPriceInfoWithMultipleCurrencies;
+	private  final PriceInfo MARKDOWNPRICEINFOWITHMULTIPLECURRENCIES = createMarkDownPriceInfoForAssertion();
 
 	@Before
 	public void setup() {
 		MockitoAnnotations.initMocks(this);
 		i0036MessageAssembly = new I0036MessageAssembly();
-		fullPriceInfo = createFullPriceInfoForAssertion();
-		fullPriceInfoWithMultipleCurrencies = createFullPriceInfoWithMultipleCurrenciesForAssertion();
-		markdownPriceInfo = createMarkDownPriceInfoForAssertion();
-		markdownPriceInfoWithMultipleCurrencies = createMarkDownPriceInfoWithMultipleCurrenciesForAssertion();
 	}
 
 	@Test
@@ -115,7 +111,7 @@ public class PriceExtractorTest {
 		assertPriceResponse(priceList, pricelist_Z200);
 	}
 
-	private PriceInfo createFullPriceInfoForAssertion() {
+	private  PriceInfo createFullPriceInfoForAssertion() {
 		final PriceInfo priceInfo = createPriceInfoForAssertion();
 		priceInfo.setPriceTypeCondition(RETAIL);
 		final List<PriceByCurrency> priceByCurrencyList = createFullPriceByCurrencyForAssertion();
@@ -231,9 +227,9 @@ public class PriceExtractorTest {
 		assertTrue(priceInfos.size() > 0);
 		for (PriceInfo priceInfo: priceInfos) {
 			if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
-				assertThat(priceInfo, is(fullPriceInfo));
+				assertThat(priceInfo, is(FULLPRICEINFO));
 			} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
-				assertThat(priceInfo, is(markdownPriceInfo));
+				assertThat(priceInfo, is(MARKDOWNPRICEINFO));
 			}
 		}
 	}
@@ -242,9 +238,9 @@ public class PriceExtractorTest {
 		assertTrue(priceInfos.size() > 0);
 		for (PriceInfo priceInfo: priceInfos) {
 			if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
-				assertThat(priceInfo, is(fullPriceInfoWithMultipleCurrencies));
+				assertThat(priceInfo, is(FULLPRICEINFOWITHMULTIPLECURRENCIES));
 			} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
-				assertThat(priceInfo, is(markdownPriceInfoWithMultipleCurrencies));
+				assertThat(priceInfo, is(MARKDOWNPRICEINFOWITHMULTIPLECURRENCIES));
 			}
 		}
 	}

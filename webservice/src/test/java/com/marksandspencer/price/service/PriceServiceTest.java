@@ -127,10 +127,12 @@ public class PriceServiceTest {
 
 		assertNotNull(price);
 		assertThat(price.getProductId(), is(PRODUCT_ID));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getCurrency(), is(CURRENCY));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom()));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo()));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount(),
+		final PriceInfo priceInfo = price.getPriceHierarchies().get(0).getPriceInfoList().get(0);
+		
+		assertThat(priceInfo.getPriceByCurrency().get(0).getCurrency(), is(CURRENCY));
+		assertThat(priceInfo.getValidFrom(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom()));
+		assertThat(priceInfo.getValidTo(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo()));
+		assertThat(priceInfo.getPriceByCurrency().get(0).getAmount(),
 				isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getPriceByCurrency().get(0).getAmount()));
 	}
 
@@ -141,12 +143,13 @@ public class PriceServiceTest {
 
 		assertNotNull(price);
 		assertThat(price.getProductId(), is(PRODUCT_ID));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getCurrency(), is(CURRENCY2));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(1).getCurrency(), is(CURRENCY));
+		final PriceInfo priceInfo = price.getPriceHierarchies().get(0).getPriceInfoList().get(0);
+		assertThat(priceInfo.getPriceByCurrency().get(0).getCurrency(), is(CURRENCY2));
+		assertThat(priceInfo.getPriceByCurrency().get(1).getCurrency(), is(CURRENCY));
 
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom()));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo()));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount(),
+		assertThat(priceInfo.getValidFrom(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom()));
+		assertThat(priceInfo.getValidTo(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo()));
+		assertThat(priceInfo.getPriceByCurrency().get(0).getAmount(),
 				isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount(), PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getPriceByCurrency().get(0).getAmount()));
 	}
 
@@ -160,15 +163,16 @@ public class PriceServiceTest {
 		assertTrue("Test is not good enough since not filtering multiple lists", ORIG_PRICE.size() > 1);
 
 		final Price price = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
+		final PriceInfo priceInfo = price.getPriceHierarchies().get(0).getPriceInfoList().get(0);
 
 		assertNotNull(price);
 		assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.PRICELIST));
 		assertThat(price.getPriceHierarchies().get(0).getNodeId(), is(OUTLET_NODE_ID));
 		assertNotEquals("Filtering the list so expect a different number of prices than original product", ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceInfoList().size());
 		assertEquals("We know how many price lists we are expecting", 1, price.getPriceHierarchies().get(0).getPriceInfoList().size());
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount(), is(ORIG_PRICE.get(1).getPriceByCurrency().get(0).getAmount()));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), is(ORIG_PRICE.get(1).getValidFrom()));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), is(ORIG_PRICE.get(1).getValidTo()));
+		assertThat(priceInfo.getPriceByCurrency().get(0).getAmount(), is(ORIG_PRICE.get(1).getPriceByCurrency().get(0).getAmount()));
+		assertThat(priceInfo.getValidFrom(), is(ORIG_PRICE.get(1).getValidFrom()));
+		assertThat(priceInfo.getValidTo(), is(ORIG_PRICE.get(1).getValidTo()));
 	}
 
 	@Test
@@ -186,15 +190,16 @@ public class PriceServiceTest {
 		assertTrue("Test is not good enough since not filtering multiple lists", ORIG_PRICE.size() > 1);
 
 		final Price price = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, earlierStartDate, laterEndDate);
+		final PriceInfo priceInfo = price.getPriceHierarchies().get(0).getPriceInfoList().get(0);
 
 		assertNotNull(price);
 		assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.PRICELIST));
 		assertThat(price.getPriceHierarchies().get(0).getNodeId(), is(OUTLET_NODE_ID));
 		assertEquals("Not filtering the list so expect the same number of prices to the original product", ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceInfoList().size());
 		assertEquals("We know how many price lists we are expecting", 2, price.getPriceHierarchies().get(0).getPriceInfoList().size());
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount(), is(ORIG_PRICE.get(0).getPriceByCurrency().get(0).getAmount()));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom(), is(ORIG_PRICE.get(0).getValidFrom()));
-		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo(), is(ORIG_PRICE.get(0).getValidTo()));
+		assertThat(priceInfo.getPriceByCurrency().get(0).getAmount(), is(ORIG_PRICE.get(0).getPriceByCurrency().get(0).getAmount()));
+		assertThat(priceInfo.getValidFrom(), is(ORIG_PRICE.get(0).getValidFrom()));
+		assertThat(priceInfo.getValidTo(), is(ORIG_PRICE.get(0).getValidTo()));
 		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(1).getPriceByCurrency().get(0).getAmount(), is(ORIG_PRICE.get(1).getPriceByCurrency().get(0).getAmount()));
 		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom(), is(ORIG_PRICE.get(1).getValidFrom()));
 		assertThat(price.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo(), is(ORIG_PRICE.get(1).getValidTo()));

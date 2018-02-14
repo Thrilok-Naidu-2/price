@@ -97,16 +97,7 @@ public class WholesalePriceExtractor {
 					markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
 				}
 				priceInfo.setPriceTypeCondition(priceTypeCondition);
-				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-				List<I0036Message.ConditionValue> conditionValues = condition.getConditionValues();
-				for (I0036Message.ConditionValue conditionValue : conditionValues) {
-					PriceByCurrency priceByCurrency = new PriceByCurrency();
-					priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
-					priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
-					priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
-					priceByCurrencyList.add(priceByCurrency);
-				}
-				priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+				createPriceByCurrencyList(condition, priceInfo);
 
 				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
 				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
@@ -119,6 +110,19 @@ public class WholesalePriceExtractor {
 		}
 
 		return priceInfoList;
+	}
+
+	private static void createPriceByCurrencyList(final I0036Message.Condition condition, final PriceInfo priceInfo) {
+		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+		List<I0036Message.ConditionValue> conditionValues = condition.getConditionValues();
+		for (I0036Message.ConditionValue conditionValue : conditionValues) {
+			PriceByCurrency priceByCurrency = new PriceByCurrency();
+			priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
+			priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
+			priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+			priceByCurrencyList.add(priceByCurrency);
+		}
+		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 	}
 
 }
