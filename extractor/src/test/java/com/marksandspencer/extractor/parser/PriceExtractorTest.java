@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
@@ -27,6 +28,7 @@ import static com.marksandspencer.extractor.configuration.Constant.GBP;
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import static org.mockito.Matchers.anyString;
 
@@ -54,6 +56,9 @@ public class PriceExtractorTest {
 
 	@Mock
 	private M031Service m031Service;
+
+	@Mock
+	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
 	@InjectMocks
 	private PriceExtractor priceExtractor;
@@ -117,6 +122,7 @@ public class PriceExtractorTest {
 
 	private void validateShouldReturnFullPriceForMainChainSite(final String assortmentListChangeIndicator) throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain(assortmentListChangeIndicator);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForMainChainSite(priceList);
@@ -124,6 +130,7 @@ public class PriceExtractorTest {
 
 	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(final String assortmentListChangeIndicator) throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(assortmentListChangeIndicator);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertPriceListResponseForPromotionalPrice(priceList);
@@ -131,6 +138,7 @@ public class PriceExtractorTest {
 
 	private void validateShouldReturnFullPriceForOutletSite(final String assortmentListChangeIndicator) throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet(assortmentListChangeIndicator);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z205);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForOutletSite(priceList);

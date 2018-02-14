@@ -45,7 +45,7 @@ eventhub:
   storageAccountName: centralservices
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
-assortmentListIndicator: DIRC
+assortmentListIndicator: MODI
 
 ---
 spring:

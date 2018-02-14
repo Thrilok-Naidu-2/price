@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
@@ -11,7 +12,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.stereotype.Component;
 
@@ -27,17 +27,17 @@ public class PriceExtractor {
 	@Autowired
 	private M031Service m031Service;
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+	@Autowired
+	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
-	@Value("${assortmentListChangeIndicator}")
-	private String assortmentListChangeIndicator;
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public List<Price> parse(final I0020Message i0020Message) {
 		final List<Price> priceList = new ArrayList<>();
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists) {
-			if (assortmentList.getAssortmentListChangeIndicator().equals(assortmentListChangeIndicator)) {
+			if (assortmentList.getAssortmentListChangeIndicator().equals(assortmentListIndicatorConfig.getAssortmentListIndicator())) {
 				String nodeId = null;
 				try {
 					nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
