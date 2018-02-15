@@ -9,11 +9,11 @@ import com.marksandspencer.utils.middleware.service.M031Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
-import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
+import org.junit.After;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -43,14 +43,18 @@ public class PriceIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
-	@Autowired
-	private M031Service m031Service;
+    @Autowired
+    private M031Service m031Service;
 
 	private static String articleNo = "000000060121084006";
 
-	private final String priceFileWithMainChainSiteType = "sample-price.xml";
+    private static String articleNoDIRC = "000000000022335090";
+
+    private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
 	private final String storePriceMessage = "store-price.xml";
+
+	private final String priceFileWithDirc = "sample-price-dirc.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -66,7 +70,6 @@ public class PriceIntegrationTest {
 
 	private static KafkaTemplate<Price, String> template;
 
-
 	final List<String> priceMessage = new ArrayList<>();
 
 	@BeforeClass
@@ -77,15 +80,15 @@ public class PriceIntegrationTest {
 		template = new KafkaTemplate<>(pf);
 	}
 
-	// Use this when testing in embedded mongo to put values into the lookup collection
-	@Before
-	public void setUpBeforeTest() {
-		m031Service.saveFromLoadedJson();
-	}
+    @Before
+    public void setUpBeforeTest() {
+        m031Service.saveFromLoadedJson();
+    }
 
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
+        priceRepository.delete(articleNoDIRC);
 	}
 
 	@Test
@@ -102,8 +105,14 @@ public class PriceIntegrationTest {
 		assertResponseForStorePrice();
 	}
 
+	@Test
+	public void shouldSaveMessageWithDirc() throws Exception {
+	    addMessageFromFile(priceFileWithDirc);
+	    processMessage(i0020Topic);
+	    assertResponseForDirc();
+    }
 
-	private void addMessageFromFile(final String message) throws Exception {
+    private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
 		priceMessage.add(messageFromFile);
 	}
@@ -129,7 +138,13 @@ public class PriceIntegrationTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
+    private void assertResponseForDirc() {
+        final Price expectedPrice = PriceFactory.getPriceWithDirc();
+        final Price actuPrice = findByArticleNo(articleNoDIRC);
+        assertObjectsHaveSameData(expectedPrice, actuPrice);
+    }
+
+    private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
 		assertThat(diff.getChanges()).hasSize(0);
