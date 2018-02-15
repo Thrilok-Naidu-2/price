@@ -23,8 +23,6 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-mocked:
-  data: false
 logging:
   level: debug
 logging.level.org.springframework: INFO
@@ -53,8 +51,6 @@ spring:
 security:
   azureConn: true
 
-mocked:
-  data: false
 
 ---
 spring:
@@ -70,9 +66,6 @@ spring:
 
 security:
   azureConn: true
-
-mocked:
-  data: false
 
 ---
 spring:
@@ -90,6 +83,4 @@ security:
   user.name: prod
   azureConn: true
 
-mocked:
-  data: false
 ---
