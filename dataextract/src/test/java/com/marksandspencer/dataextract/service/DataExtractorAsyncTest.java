@@ -1,10 +1,14 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.dataextract.cache.CacheLoader;
 import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.domain.cache.GlnToPriceListCache;
+import com.marksandspencer.dataextract.domain.cache.GlnToSapSiteCodeCache;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.PriceRepository;
+import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import org.junit.Assert;
 import org.junit.Test;
@@ -49,16 +53,23 @@ public class DataExtractorAsyncTest {
     @InjectMocks
     private DataExtractorAsync asyncExtractor;
 
+    @Mock
+    private CacheLoader cacheLoader;
+
     private List<Price> priceDataList = PriceFactory.buildPriceDataAsList();
 
+    private List<GlnToPriceListCache> glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
+
+    private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
     @Test
     public void startDataExtractForSalesOrgAndPriceList() throws IOException {
         when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), any(), anyList())).thenReturn(priceDataList);
         when(extractUtility.createJsonFile(priceDataList)).thenReturn(JSON_FILE_PATH);
+        when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
+        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
 
-
-        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "22");
+        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "21");
 
         InOrder inOrder = inOrder(blobManager, statusHelper);
 

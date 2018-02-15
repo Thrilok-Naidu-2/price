@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.testdata;
 
-
 import com.marksandspencer.dataextract.domain.Price;
 
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
@@ -16,11 +15,11 @@ import java.util.List;
 
 import static java.util.Arrays.asList;
 
-
 public class PriceFactory {
 
 	private static final String PRICELIST = "PRICELIST";
 
+	private static final String STORE = "STORE";
 
 	public static List<Price> buildPriceDataAsList() {
 
@@ -47,12 +46,15 @@ public class PriceFactory {
 		price.setProductId(productId);
 
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
+
 		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "5000");
 		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "20");
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, "5526");
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
 		priceHierarchies.add(priceListPriceHierarchy);
+		priceHierarchies.add(storePriceHierarchy);
 
         price.setPriceHierarchies(priceHierarchies);
         price.setCreatedTimeStamp(Instant.now());
@@ -82,16 +84,16 @@ public class PriceFactory {
 		final Price price = new Price();
 		price.setProductId(productId);
 
-
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
+
 		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "6000");
-
 		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "21");
-
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, "5526");
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
 		priceHierarchies.add(priceListPriceHierarchy);
+		priceHierarchies.add(storePriceHierarchy);
 
 		price.setPriceHierarchies(priceHierarchies);
 		price.setCreatedTimeStamp(Instant.now());
@@ -101,7 +103,7 @@ public class PriceFactory {
 
 	private static PriceHierarchy createPriceHierarchy(final ArrayList<PriceInfo> priceInfoList, String level, String nodeId) {
 		final PriceHierarchy salesOrgPriceHierarchy = new PriceHierarchy();
-		salesOrgPriceHierarchy.setLevel(PRICELIST);
+		salesOrgPriceHierarchy.setLevel(level);
 		salesOrgPriceHierarchy.setPriceInfoList(priceInfoList);
 		salesOrgPriceHierarchy.setNodeId(nodeId);
 		return salesOrgPriceHierarchy;
