@@ -1,15 +1,7 @@
 package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.logging.LoggingFilter;
-import com.marksandspencer.price.repository.PriceRepository;
-import com.marksandspencer.price.service.AdminPriceService;
-import com.marksandspencer.price.service.PriceService;
-import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
-import com.marksandspencer.price.service.impl.AdminPriceServiceMockImpl;
-import com.marksandspencer.price.service.impl.PriceServiceImpl;
-import com.marksandspencer.price.service.impl.PriceServiceMockImpl;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -147,25 +139,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public RestTemplate restTemplate() {
 		return new RestTemplate();
-	}
-
-	@Bean
-	public PriceService priceService(final MockConfig mockConfig, final PriceRepository repo, final PriceHistoryConfig priceHistoryConfig, final SecurityConfig securityConfig,
-									 final RestTemplate restTemplate, final PriceHelper priceHelper) {
-		if (!mockConfig.getData()) {
-			return new PriceServiceImpl(repo, priceHistoryConfig, securityConfig, restTemplate, priceHelper);
-		} else {
-			return new PriceServiceMockImpl();
-		}
-	}
-
-	@Bean
-	public AdminPriceService adminPriceService(final MockConfig mockConfig, final PriceRepository repo) {
-		if (!mockConfig.getData()) {
-			return new AdminPriceServiceImpl(repo);
-		} else {
-			return new AdminPriceServiceMockImpl();
-		}
 	}
 
 	@Bean
