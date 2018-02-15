@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.google.common.base.Strings;
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
@@ -37,7 +38,8 @@ public class PriceExtractor {
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists) {
-			if (assortmentList.getAssortmentListChangeIndicator().equals(assortmentListIndicatorConfig.getAssortmentListIndicator())) {
+			if (assortmentList.getAssortmentListChangeIndicator().equals(assortmentListIndicatorConfig.getAssortmentListIndicator())
+					|| (assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()))) {
 				String nodeId = null;
 				try {
 					nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
@@ -124,6 +126,15 @@ public class PriceExtractor {
 		}
 
 		return priceInfoList;
+	}
+
+	/**
+	 * A Check if assortmentListIndicator is a flag .i.e. MODI/DIRC or default value which is null
+	 * @param assortmentListIndicator MODI/INIT/DIRC Flag
+	 * @return if assortmentListIndicator is null
+	 */
+	private boolean assortIndicatorListCheck(String assortmentListIndicator) {
+		return Strings.isNullOrEmpty(assortmentListIndicator);
 	}
 }
 
