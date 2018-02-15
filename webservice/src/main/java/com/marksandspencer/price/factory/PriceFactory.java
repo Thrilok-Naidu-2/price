@@ -3,17 +3,14 @@ package com.marksandspencer.price.factory;
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceForm;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.PageImpl;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 public class PriceFactory {
 
@@ -138,42 +135,6 @@ public class PriceFactory {
 		priceHierarchy.setLevel(level);
 		priceHierarchy.setNodeId(nodeId);
 		return priceHierarchy;
-	}
-
-	public static Price createPrice(final PriceForm priceForm) {
-        final Price price = new Price();
-        if (StringUtils.isNotEmpty(priceForm.getProductId())) {
-            price.setProductId(priceForm.getProductId());
-        } else {
-            price.setProductId("ID : " + UUID.randomUUID());
-        }
-
-        final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount("10090");
-        priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
-        priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
-		priceInfo.setCurrency("Euro");
-		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
-		priceInfo.setUnitQty(1);
-		priceInfo.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
-		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
-
-        final ArrayList<PriceInfo> priceInfoList = new ArrayList();
-        priceInfoList.add(priceInfo);
-		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setNodeId("105");
-		priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
-		priceHierarchy.setPriceInfoList(priceInfoList);
-
-		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
-		priceHierarchies.add(priceHierarchy);
-
-        price.setPriceHierarchies(priceHierarchies);
-
-        final AdminPrice adminPrice = getAdminPrice();
-        price.setAdminPrice(adminPrice);
-
-		return price;
 	}
 
 	public static AdminPrice getAdminPrice() {
