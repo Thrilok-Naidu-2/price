@@ -2,10 +2,6 @@ package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.price.logging.LoggingFilter;
-import com.marksandspencer.price.repository.PriceRepository;
-import com.marksandspencer.price.service.AdminPriceService;
-import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
-import com.marksandspencer.price.service.impl.AdminPriceServiceMockImpl;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -143,15 +139,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public RestTemplate restTemplate() {
 		return new RestTemplate();
-	}
-
-	@Bean
-	public AdminPriceService adminPriceService(final MockConfig mockConfig, final PriceRepository repo) {
-		if (!mockConfig.getData()) {
-			return new AdminPriceServiceImpl(repo);
-		} else {
-			return new AdminPriceServiceMockImpl();
-		}
 	}
 
 	@Bean
