@@ -7,7 +7,7 @@ import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
 import org.springframework.stereotype.Component;
 
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -27,14 +27,14 @@ public abstract class PriceRetriever {
     }
 
     public List<Price> getPrices(final List<String> productIds, final String nodeId) {
-        final String mappedNodeId = getMappedNodeId(nodeId);
+        final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
         final List<Price> priceList = repository.findByProductIdInAndNodeId(productIds, mappedNodeId);
         final List<Price> filteredPriceList = priceHelper.filterPricesByNodeId(priceList, mappedNodeId);
-        if (!CommonUtils.areListsWithEqualSize(productIds, priceList)) {
+        if (!CommonUtils.areListsWithEqualSize(productIds, filteredPriceList)) {
             final List<Price> parentHierarchyPrices = getParentHierarchyPricesForProductIdsWithoutPrice(productIds, nodeId, filteredPriceList);
-            priceList.addAll(parentHierarchyPrices);
+            filteredPriceList.addAll(parentHierarchyPrices);
         }
-        return priceList;
+        return filteredPriceList;
     }
 
     protected abstract boolean requiresMappedNodeId();
@@ -62,7 +62,12 @@ public abstract class PriceRetriever {
         final List<String> productIdsWithPrices = priceList.stream().map(price -> price.getProductId()).collect(Collectors.toList());
         final List<String> productIdsWithoutPrices = CommonUtils.filterElementsFromList(productIds, productIdsWithPrices);
         final PriceRetriever parentHierarchyPriceRetriever = getParentHierarchyLevelPriceRetriever();
-        return parentHierarchyPriceRetriever == null ? Collections.emptyList() : parentHierarchyPriceRetriever.getPrices(productIdsWithoutPrices, nodeId);
+        List<Price> parentHierarchyPriceList = new ArrayList<>();
+        if (parentHierarchyPriceRetriever != null) {
+            final String mappedNodeId = parentHierarchyPriceRetriever.getMappedNodeId(nodeId);
+            parentHierarchyPriceList = parentHierarchyPriceRetriever.getPrices(productIdsWithoutPrices, mappedNodeId);
+        }
+        return parentHierarchyPriceList;
     }
 
     private boolean isAvailablePrice(final Price price) {

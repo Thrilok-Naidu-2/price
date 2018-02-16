@@ -91,7 +91,7 @@ public class PriceServiceTest {
         PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
         ORGANISATION_PRICE = PriceFactory.getOrganisationPrice(PRODUCT_ID_3);
 		PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMultipleCurrencies();
-        STORE_PRICE = PriceFactory.getStorePrice(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
+        STORE_PRICE = PriceFactory.getStorePrice(PRODUCT_ID, STORE_NODE_ID);
 		STORE_PRICE_MULTIPLE_CURRENCIES = PriceFactory.getStorePriceWithMultipleCurrencies(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
         START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom();
         END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo();

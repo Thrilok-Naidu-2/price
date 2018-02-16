@@ -14,6 +14,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
@@ -42,6 +46,12 @@ public class PriceRetrieverTest {
 
     private static final String PRODUCT_ID = "123456";
 
+    private static final String PRODUCT_ID_2 = "234567";
+
+    private static final String PRODUCT_ID_3 = "345678";
+
+    private static final String PRODUCT_ID_4 = "456789";
+
     private static final Price PRICE_ORGANISATION = PriceFactory.getOrganisationPrice(PRODUCT_ID);
 
     private static final String NODE_ID_ORGANISATION = "1000";
@@ -50,7 +60,7 @@ public class PriceRetrieverTest {
 
     private static final String NODE_ID_PRICELIST = "05";
 
-    private static final Price PRICE_STORE = PriceFactory.getPrice(PRODUCT_ID);
+    private static final Price PRICE_STORE = PriceFactory.getStorePrice(PRODUCT_ID);
 
     private static final String NODE_ID_STORE = "1234";
 
@@ -61,7 +71,7 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldGetOrganisationPrice() {
-        mockOrganisation();
+        mockOrganisation(PRODUCT_ID);
 
         final Price actual = organisationPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_ORGANISATION);
 
@@ -70,7 +80,7 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldGetPriceListPrice() {
-        mockPriceList();
+        mockPriceList(PRODUCT_ID);
 
         final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST);
 
@@ -80,8 +90,8 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldGetOrganisationPriceWhenPriceListPriceIsNotAvailable() {
-        mockOrganisation();
-        mockPriceListWithoutPrice();
+        mockOrganisation(PRODUCT_ID);
+        mockPriceListWithoutPrice(PRODUCT_ID);
 
         final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST);
 
@@ -90,7 +100,7 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldGetStorePrice() {
-        mockStore();
+        mockStore(PRODUCT_ID);
 
         final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
@@ -99,8 +109,8 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldGetPriceListPriceWhenStorePriceIsNotAvailable() {
-        mockPriceList();
-        mockStoreWithoutPrice();
+        mockPriceList(PRODUCT_ID);
+        mockStoreWithoutPrice(PRODUCT_ID);
 
         final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
@@ -109,9 +119,9 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldGetOrganisationPriceWhenPriceListAndStorePriceIsNotAvailable() {
-        mockOrganisation();
-        mockPriceListWithoutPrice();
-        mockStoreWithoutPrice();
+        mockOrganisation(PRODUCT_ID);
+        mockPriceListWithoutPrice(PRODUCT_ID);
+        mockStoreWithoutPrice(PRODUCT_ID);
 
         final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
@@ -120,48 +130,96 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldGetNoPriceForOrganisationWithoutPrice() {
-        mockOrganisationWithoutPrice();
+        mockOrganisationWithoutPrice(PRODUCT_ID);
 
         final Price actual = organisationPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_ORGANISATION);
 
         assertNull(actual);
     }
 
-    private void mockPrice(final String nodeId, final Price result) {
-        when(repository.findByProductIdAndNodeId(PRODUCT_ID, nodeId)).thenReturn(result);
+    @Test
+    public void shouldGetPrices() {
+        mockPrices();
+
+        final List<String> productIdList = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2, PRODUCT_ID_3, PRODUCT_ID_4);
+
+        final List<Price> actual = storePriceRetriever.getPrices(productIdList, NODE_ID_STORE);
+
+        assertThat(actual.size(), is(3));
+    }
+
+    private void mockPrice(final String productId, final String nodeId, final Price result) {
+        when(repository.findByProductIdAndNodeId(productId, nodeId)).thenReturn(result);
         when(priceHelper.filterPriceByNodeId(result, nodeId)).thenReturn(result);
     }
 
-    private void mockOrganisation() {
+    private void mockOrganisation(final String productId) {
         when(priceHelper.getOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
-        mockPrice(NODE_ID_ORGANISATION, PRICE_ORGANISATION);
+        mockPrice(productId, NODE_ID_ORGANISATION, getOrganisationPrice(productId));
     }
 
-    private void mockPriceList() {
+    private void mockPrices() {
+        final List<Price> storePrices = new ArrayList<>();
+        storePrices.add(getStorePrice(PRODUCT_ID_3));
+        when(repository.findByProductIdInAndNodeId(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2, PRODUCT_ID_3, PRODUCT_ID_4), NODE_ID_STORE)).thenReturn(storePrices);
+        when(priceHelper.filterPricesByNodeId(storePrices, NODE_ID_STORE)).thenReturn(storePrices);
+
+        final List<Price> priceListPrices = new ArrayList<>();
+        priceListPrices.add(getPriceListPrice(PRODUCT_ID_2));
+        when(repository.findByProductIdInAndNodeId(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2, PRODUCT_ID_4), NODE_ID_PRICELIST)).thenReturn(priceListPrices);
+        when(priceHelper.filterPricesByNodeId(priceListPrices, NODE_ID_PRICELIST)).thenReturn(priceListPrices);
+
+        mockPriceList(PRODUCT_ID_2);
+        mockStoreWithoutPrice(PRODUCT_ID_2);
+
+        final List<Price> organisationPrices = new ArrayList<>();
+        organisationPrices.add(getOrganisationPrice(PRODUCT_ID));
+        when(repository.findByProductIdInAndNodeId(Arrays.asList(PRODUCT_ID, PRODUCT_ID_4), NODE_ID_ORGANISATION)).thenReturn(organisationPrices);
+        when(priceHelper.filterPricesByNodeId(organisationPrices, NODE_ID_ORGANISATION)).thenReturn(organisationPrices);
+
+        mockOrganisation(PRODUCT_ID);
+        mockPriceListWithoutPrice(PRODUCT_ID);
+        mockStoreWithoutPrice(PRODUCT_ID);
+
+    }
+
+    private void mockPriceList(final String productId) {
         when(priceHelper.getPriceListId(any())).thenReturn(NODE_ID_PRICELIST);
-        mockPrice(NODE_ID_PRICELIST, PRICE_PRICELIST);
+        mockPrice(productId, NODE_ID_PRICELIST, getPriceListPrice(productId));
     }
 
-    private void mockStore() {
+    private void mockStore(final String productId) {
         when(priceHelper.getSapSiteCode(any())).thenReturn(NODE_ID_STORE);
-        mockPrice(NODE_ID_STORE, PRICE_STORE);
+        mockPrice(productId, NODE_ID_STORE, getStorePrice(productId));
     }
 
-    private void mockOrganisationWithoutPrice() {
+    private void mockOrganisationWithoutPrice(final String productId) {
         when(priceHelper.getOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
-        when(repository.findByProductIdAndNodeId(PRODUCT_ID, NODE_ID_ORGANISATION)).thenReturn(null);
+        when(repository.findByProductIdAndNodeId(productId, NODE_ID_ORGANISATION)).thenReturn(null);
     }
 
-    private void mockPriceListWithoutPrice() {
+    private void mockPriceListWithoutPrice(final String productId) {
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.PRICELIST)).thenReturn(organisationPriceRetriever);
         when(priceHelper.getPriceListId(any())).thenReturn(NODE_ID_PRICELIST);
-        when(repository.findByProductIdAndNodeId(PRODUCT_ID, NODE_ID_PRICELIST)).thenReturn(null);
+        when(repository.findByProductIdAndNodeId(productId, NODE_ID_PRICELIST)).thenReturn(null);
     }
 
-    private void mockStoreWithoutPrice() {
+    private void mockStoreWithoutPrice(final String productId) {
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.STORE)).thenReturn(priceListPriceRetriever);
         when(priceHelper.getSapSiteCode(any())).thenReturn(NODE_ID_STORE);
-        when(repository.findByProductIdAndNodeId(PRODUCT_ID, NODE_ID_STORE)).thenReturn(null);
+        when(repository.findByProductIdAndNodeId(productId, NODE_ID_STORE)).thenReturn(null);
+    }
+
+    private Price getOrganisationPrice(final String productId) {
+        return PriceFactory.getOrganisationPrice(productId);
+    }
+
+    private Price getPriceListPrice(final String productId) {
+        return PriceFactory.getPrice(productId);
+    }
+
+    private Price getStorePrice(final String productId) {
+        return PriceFactory.getStorePrice(productId);
     }
 
 }
