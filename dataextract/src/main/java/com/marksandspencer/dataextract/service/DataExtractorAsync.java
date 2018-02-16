@@ -91,7 +91,7 @@ public class DataExtractorAsync<T> {
 
     protected List<Price> filterPrices(List<Price> prices, String salesOrg, String priceList, List<String> stores) {
         // remove unwanted price hierarchies
-        prices = prices.stream().map(price -> filterPriceForRequiredPriceList(price, salesOrg, priceList, stores)).collect(Collectors.toList());
+        prices = prices.stream().map(price -> filterPriceForRequiredNodeIds(price, salesOrg, priceList, stores)).collect(Collectors.toList());
 
         // remove historic prices
         prices =  prices.stream().map(price -> filterPriceListForCurrentPrices(price)).collect(Collectors.toList());
@@ -99,7 +99,7 @@ public class DataExtractorAsync<T> {
         return prices;
     }
 
-    private Price filterPriceForRequiredPriceList(final Price price, String salesOrg, String priceList, List<String> stores) {
+    private Price filterPriceForRequiredNodeIds(final Price price, String salesOrg, String priceList, List<String> stores) {
         List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().filter(ph -> containsCorrectNodeId(ph, salesOrg, priceList, stores)).collect(Collectors.toList());
         price.setPriceHierarchies(newPriceHierarchyList);
         return price;

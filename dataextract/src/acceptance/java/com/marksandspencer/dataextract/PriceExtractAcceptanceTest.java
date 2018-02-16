@@ -3,15 +3,22 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.configuration.PriceExtractConfig;
 import com.marksandspencer.dataextract.configuration.PriceConfig;
 import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.domain.cache.GlnToPriceListCache;
+import com.marksandspencer.dataextract.domain.cache.GlnToSapSiteCodeCache;
+import com.marksandspencer.dataextract.repository.GlnToPriceListCacheRepository;
+import com.marksandspencer.dataextract.repository.GlnToSapSiteCodeCacheRepository;
 import com.marksandspencer.dataextract.repository.PriceRepository;
+import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import io.restassured.parsing.Parser;
+import com.marksandspencer.dataextract.cache.CacheLoader;
 
 import java.net.URI;
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
@@ -42,6 +49,19 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Autowired
     private PriceRepository priceRepository;
+
+    @Autowired
+    private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
+
+    @Autowired
+    private GlnToPriceListCacheRepository glnToPriceListCacheRepository;
+
+    @Autowired
+    private CacheLoader cacheLoader;
+
+    private List<GlnToPriceListCache> glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
+
+    private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
     @Value("${storage.blob.resourceContext.priceExtract.extractInterval}")
     private int extractInterval;
@@ -101,12 +121,17 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
         defaultPrice = PriceFactory.createDefaultPrice(DEFAULT_PRODUCT_ID, LocalDate.now().plusDays(2));
         priceRepository.save(defaultPrice);
         System.out.println("saved prices to repo");
+        glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+        glnToPriceListCacheRepository.save(glnToPriceListCache);
+        cacheLoader.refresh();
     }
 
     @Override
     protected void deleteTestEntities() {
         priceRepository.delete(bpPrice.getProductId());
         priceRepository.delete(defaultPrice.getProductId());
+        glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
+        glnToPriceListCacheRepository.delete(glnToPriceListCache);
     }
 
     @Override

@@ -49,12 +49,10 @@ public class PriceFactory {
 
 		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "5000");
 		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "20");
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, "5526");
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
 		priceHierarchies.add(priceListPriceHierarchy);
-		priceHierarchies.add(storePriceHierarchy);
 
         price.setPriceHierarchies(priceHierarchies);
         price.setCreatedTimeStamp(Instant.now());

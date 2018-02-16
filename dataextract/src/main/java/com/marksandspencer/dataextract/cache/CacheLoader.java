@@ -58,6 +58,11 @@ public class CacheLoader implements ApplicationListener<ApplicationReadyEvent> {
 		refreshGlnToPriceListCache();
 	}
 
+	public void refresh() {
+		refreshSapSiteCodeToGlnCache();
+		refreshGlnToPriceListCache();
+	}
+
 	@Override
 	public void onApplicationEvent(final ApplicationReadyEvent event) {
 		refreshSapSiteCodeToGlnCache();
