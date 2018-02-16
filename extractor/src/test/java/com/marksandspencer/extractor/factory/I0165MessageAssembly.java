@@ -54,6 +54,22 @@ public class I0165MessageAssembly {
 		return i0165Message;
 	}
 
+	public I0165Message assembleDataForMultipleCurrencies() {
+		final List<I0165Message.Promotion> promotion = i0165MessageCreation.createPromotionListForMultipleCurrencies(createPromotionData());
+		final List<I0165Message.Uom> uomList = i0165MessageCreation.createUom(baseUom, promotion);
+		final List<I0165Message.Article> articleList =  i0165MessageCreation.createArticleList(articleNo, storeSiteNo, baseUom, uomList);
+		final I0165Message.Pricing pricing = new I0165Message.Pricing();
+		pricing.setArticles(articleList);
+		final I0165Message.Payload payload = new I0165Message.Payload();
+		payload.setPricing(pricing);
+		final I0165Message.Header header = new I0165Message.Header();
+		header.setCreatedAt(Instant.now());
+		final I0165Message i0165Message = new I0165Message();
+		i0165Message.setHeader(header);
+		i0165Message.setPayload(payload);
+		return i0165Message;
+	}
+
 	private List<Map<String, String>> createPromotionData() {
 		final Map<String, String> conditionData = new HashMap();
 		conditionData.put("conditionType", markdownPriceConditionType);

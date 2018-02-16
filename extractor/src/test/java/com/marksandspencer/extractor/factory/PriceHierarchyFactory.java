@@ -11,9 +11,6 @@ public class PriceHierarchyFactory {
 
     private static final String NODE_ID_Z205 = "05";
 
-    private static final String LEVEL = "PriceList";
-
-
     public static PriceHierarchy buildPriceHierarchy(final PriceInfo... priceInfos) {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
@@ -24,7 +21,6 @@ public class PriceHierarchyFactory {
         final PriceHierarchy priceHierarchy = buildPriceHierarchy(priceInfos);
         priceHierarchy.setNodeId(nodeId);
         priceHierarchy.setLevel(level);
-
         return priceHierarchy;
     }
 

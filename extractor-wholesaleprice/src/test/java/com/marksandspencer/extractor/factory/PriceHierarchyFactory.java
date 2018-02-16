@@ -13,7 +13,7 @@ public class PriceHierarchyFactory {
 
 
 
-    private static final String LEVEL = "PriceList";
+    private static final String LEVEL = "PRICELIST";
 
 
     public static PriceHierarchy buildPriceHierarchy(final PriceInfo... priceInfos) {

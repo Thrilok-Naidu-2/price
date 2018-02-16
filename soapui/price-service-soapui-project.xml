@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<con:soapui-project xmlns:con="http://eviware.com/soapui/config" id="6055271a-4ca9-470c-a7f3-52c96910983b" activeEnvironment="Default" name="price-service" resourceRoot="" soapui-version="5.3.0">
+<con:soapui-project id="6055271a-4ca9-470c-a7f3-52c96910983b" activeEnvironment="Default" name="price-service" resourceRoot="" soapui-version="5.0.0" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config">
   <con:settings/>
-  <con:interface xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="con:RestService" id="d555159b-aaab-4afe-999b-c9c4b6e5a55e" wadlVersion="http://wadl.dev.java.net/2009/02" name="price-service-http" type="rest">
+  <con:interface xsi:type="con:RestService" id="d555159b-aaab-4afe-999b-c9c4b6e5a55e" wadlVersion="http://wadl.dev.java.net/2009/02" name="price-service-http" type="rest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <con:settings/>
     <con:definitionCache type="TEXT" rootPart=""/>
     <con:endpoints>
@@ -27,7 +27,7 @@
         </con:representation>
         <con:request name="price_listing_json" id="791d7b5c-6b6f-451e-be7b-859ea96de162" mediaType="application/json">
           <con:settings>
-            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
           </con:settings>
           <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
           <con:request/>
@@ -70,7 +70,7 @@
         </con:representation>
         <con:request name="get_product_price_json" id="48995905-b7ea-4d46-adb8-675591547942" mediaType="application/json">
           <con:settings>
-            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
           </con:settings>
           <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
           <con:request/>
@@ -85,7 +85,7 @@
           <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
           <con:jmsPropertyConfig/>
           <con:parameters>
-            <entry xmlns="http://eviware.com/soapui/config" key="productId" value="000000022508367007"/>
+            <entry key="productId" value="000000022508367007" xmlns="http://eviware.com/soapui/config"/>
           </con:parameters>
           <con:parameterOrder>
             <con:entry>productId</con:entry>
@@ -129,7 +129,7 @@
           </con:representation>
           <con:request name="retail_price_productId_pricecHierarchy_json" id="28d2802d-341e-4f73-a92b-6f3d09f13759" mediaType="application/json">
             <con:settings>
-              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
             <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
             <con:request/>
@@ -181,7 +181,7 @@
           </con:representation>
           <con:request name="retailprices_by_productId_priceHierarchy" id="cdf581b0-472b-4dd0-a121-c3f05708e948" mediaType="application/json" postQueryString="false">
             <con:settings>
-              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
             <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
             <con:request>{
@@ -201,7 +201,7 @@
             <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
             <con:jmsPropertyConfig/>
             <con:parameters>
-              <entry xmlns="http://eviware.com/soapui/config" key="priceHierarchy" value="MAINCHAIN"/>
+              <entry key="priceHierarchy" value="MAINCHAIN" xmlns="http://eviware.com/soapui/config"/>
             </con:parameters>
           </con:request>
         </con:method>
@@ -215,10 +215,10 @@
       <con:settings/>
       <con:testStep type="restrequest" name="price_listing_json" id="afba406f-a16f-4b06-80f8-d4a7a2849684">
         <con:settings/>
-        <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="price-service-http" resourcePath="/api/prices/v1/listing" methodName="price listing" xsi:type="con:RestRequestStep">
+        <con:config service="price-service-http" resourcePath="/api/prices/v1/listing" methodName="price listing" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
           <con:restRequest name="price_listing_json" id="791d7b5c-6b6f-451e-be7b-859ea96de162" mediaType="application/json">
             <con:settings>
-              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
             <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
             <con:request/>
@@ -247,10 +247,10 @@
       <con:settings/>
       <con:testStep type="restrequest" name="get_product_price_json" id="2c80adee-6bc2-4457-903b-5c2d2c841cfb">
         <con:settings/>
-        <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="price-service-http" resourcePath="/api/prices/v1/{productId}" methodName="get_product_price" xsi:type="con:RestRequestStep">
+        <con:config service="price-service-http" resourcePath="/api/prices/v1/{productId}" methodName="get_product_price" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
           <con:restRequest name="get_product_price_json" id="48995905-b7ea-4d46-adb8-675591547942" mediaType="application/json">
             <con:settings>
-              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
             <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
             <con:request/>
@@ -270,7 +270,7 @@
             <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
             <con:jmsPropertyConfig/>
             <con:parameters>
-              <entry xmlns="http://eviware.com/soapui/config" key="productId" value="000000022508367007"/>
+              <entry key="productId" value="000000022508367007" xmlns="http://eviware.com/soapui/config"/>
             </con:parameters>
             <con:parameterOrder>
               <con:entry>productId</con:entry>
@@ -284,10 +284,10 @@
       <con:settings/>
       <con:testStep type="restrequest" name="retail_price_productId_pricecHierarchy_json" id="82ca13d1-bc02-4b00-945b-0a0e207e6822">
         <con:settings/>
-        <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="price-service-http" resourcePath="/api/prices/v1/retailPrice/{productId}/{priceHierarchy}" methodName="retail_price_productId_pricecHierarchy" xsi:type="con:RestRequestStep">
+        <con:config service="price-service-http" resourcePath="/api/prices/v1/retailPrice/{productId}/{priceHierarchy}" methodName="retail_price_productId_pricecHierarchy" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
           <con:restRequest name="retail_price_productId_pricecHierarchy_json" id="28d2802d-341e-4f73-a92b-6f3d09f13759" mediaType="application/json">
             <con:settings>
-              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
             <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
             <con:request/>
@@ -315,10 +315,10 @@
       </con:testStep>
       <con:testStep type="restrequest" name="retailprices_by_productId_priceHierarchy" id="f694e326-d900-4525-9097-04d0e99c08ae">
         <con:settings/>
-        <con:config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" service="price-service-http" resourcePath="/api/prices/v1/retailPrice/{priceHierarchy}" methodName="retailprices_by_productIds_priceHierarchy" xsi:type="con:RestRequestStep">
+        <con:config service="price-service-http" resourcePath="/api/prices/v1/retailPrice/{priceHierarchy}" methodName="retailprices_by_productIds_priceHierarchy" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
           <con:restRequest name="retailprices_by_productId_priceHierarchy" id="cdf581b0-472b-4dd0-a121-c3f05708e948" mediaType="application/json" postQueryString="false">
             <con:settings>
-              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/&gt;</con:setting>
+              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
             <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
             <con:request>{
@@ -343,7 +343,7 @@
             <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
             <con:jmsPropertyConfig/>
             <con:parameters>
-              <entry xmlns="http://eviware.com/soapui/config" key="priceHierarchy" value="MAINCHAIN"/>
+              <entry key="priceHierarchy" value="MAINCHAIN" xmlns="http://eviware.com/soapui/config"/>
             </con:parameters>
           </con:restRequest>
         </con:config>

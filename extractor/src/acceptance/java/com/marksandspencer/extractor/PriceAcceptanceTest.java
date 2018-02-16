@@ -1,13 +1,12 @@
 package com.marksandspencer.extractor;
 
-
-import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
+import com.marksandspencer.extractor.domain.persistence.Price;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
@@ -56,6 +55,8 @@ public class PriceAcceptanceTest {
 
 	private static String articleNo = "000000060121084006";
 
+	private static String articleNoDIRC = "000000000022335090";
+
 	private static final String FILENAME_PRICES_PRICELIST = "sample-price-pricelist.xml";
 
 	private static final String FILENAME_PRICES_PRICELIST_OLD = "sample-price-old.xml";
@@ -64,6 +65,10 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_ORGANISATION = "sample-price-organisation.xml";
 
+	private static final String FILENAME_PRICES_MULTIPLE_PRICES = "sample-price-mainchain-multiple-currencies.xml";
+
+	private static final String FILENAME_PRICES_MULTIPLE_PRICES_STORE = "store-price-multiple-currencies.xml";
+
 	private static final String FILENAME_PRICES_PRICELIST_FUTURE_RECORDS = "sample-price-pricelist-future-records.xml";
 
 	private static final String FILENAME_PRICES_PRICELIST_TPR = "sample-price-pricelist-TPR.xml";
@@ -71,6 +76,8 @@ public class PriceAcceptanceTest {
 	private static final String FILENAME_PRICES_ORGANISATION_OLD = "sample-price-organisation-old.xml";
 
 	private static final String FILENAME_PRICES_PRICELIST_PAST_CURRENT_FUTURE = "sample-price-pricelist-past-current-future.xml";
+
+	private static final String FILENAME_PRICES_DIRC = "sample-price-dirc.xml";
 
 	private static final String FILENAME_PRICES_STORE = "sample-price-store.xml";
 
@@ -124,6 +131,7 @@ public class PriceAcceptanceTest {
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
+		priceRepository.delete(articleNoDIRC);
 	}
 
 	@Test
@@ -140,12 +148,13 @@ public class PriceAcceptanceTest {
 	public void shouldSavePrice_PriceListOrganisation() throws Exception {
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		addMessageFromFile(FILENAME_PRICES_ORGANISATION, organisationPriceMessageList);
+	}
+
+	@Test
+	public void testMessagesWithMainchainAndMultipleCurrencies() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_MULTIPLE_PRICES, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		processMessage(i0020Topic, organisationPriceMessageList);
-
-		expect(PriceFactory.getPriceListAndOrganisationPrice());
-
-		assertActualIsExpected();
+		assertResponseForFullPriceWithMainChainAndMultipleCurrencies();
 	}
 
 	@Test
@@ -228,12 +237,29 @@ public class PriceAcceptanceTest {
 	public void shouldSavePrice_PriceListStore() throws Exception {
 		addMessageFromFile(FILENAME_PRICES_STORE, storePricemessageList);
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
+
 		processMessage(i0165Topic, storePricemessageList);
+		processMessage(i0020Topic, priceListMessageList);
 
 		expect(PriceFactory.getStorePriceAndPriceList());
 
 		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSaveDircMessage() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_DIRC, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
+		assertResponseForDirc();
+	}
+
+	@Test
+	public void shouldSaveStorePriceMessageWithMultipleCurrencies() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_MULTIPLE_PRICES_STORE, storePricemessageList);
+		processMessage(i0165Topic, storePricemessageList);
+
+		assertResponseForStorePriceWithMultipleCurrencies();
 	}
 
 	@Test
@@ -254,6 +280,12 @@ public class PriceAcceptanceTest {
 		expect(PriceFactory.buildEmptyPrice());
 
 		assertActualIsExpected();
+	}
+
+	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
+		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
 	private void mockReferenceData() throws Exception {
@@ -301,6 +333,18 @@ public class PriceAcceptanceTest {
 	private void assertActualIsExpected() {
 		final Price actual = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expected, actual);
+	}
+
+	private void assertResponseForStorePriceWithMultipleCurrencies() {
+		final Price expectedPrice = PriceFactory.getStorePriceWithMultipleCurrencies();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForDirc() {
+		final Price expectedPrice = PriceFactory.getPriceWithDirc();
+		final Price actualPrice = findByArticleNo(articleNoDIRC);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {

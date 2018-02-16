@@ -14,11 +14,11 @@ import com.marksandspencer.utils.middleware.service.M032Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
-import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
+import org.junit.After;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -48,8 +48,8 @@ public class PriceIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
-	@Autowired
-	private M031Service m031Service;
+    @Autowired
+    private M031Service m031Service;
 
 	@Autowired
 	private M032Service m032Service;
@@ -60,7 +60,11 @@ public class PriceIntegrationTest {
 
 	private final String storePriceMessage = "sample-price-store.xml";
 
+    private static String articleNoDIRC = "000000000022335090";
+
 	private final String organisationPriceMessage = "sample-price-organisation.xml";
+
+	private final String priceFileWithDirc = "sample-price-dirc.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -75,7 +79,6 @@ public class PriceIntegrationTest {
 	private int kafkaTimeout;
 
 	private static KafkaTemplate<Price, String> template;
-
 
 	final List<String> priceMessage = new ArrayList<>();
 
@@ -113,6 +116,7 @@ public class PriceIntegrationTest {
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
+        priceRepository.delete(articleNoDIRC);
 	}
 
 	@Test
@@ -136,8 +140,14 @@ public class PriceIntegrationTest {
 		assertResponseForStorePrice();
 	}
 
+	@Test
+	public void shouldSaveMessageWithDirc() throws Exception {
+	    addMessageFromFile(priceFileWithDirc);
+	    processMessage(i0020Topic);
+	    assertResponseForDirc();
+    }
 
-	private void addMessageFromFile(final String message) throws Exception {
+    private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
 		priceMessage.add(messageFromFile);
 	}
@@ -169,7 +179,13 @@ public class PriceIntegrationTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
+    private void assertResponseForDirc() {
+        final Price expectedPrice = PriceFactory.getPriceWithDirc();
+        final Price actuPrice = findByArticleNo(articleNoDIRC);
+        assertObjectsHaveSameData(expectedPrice, actuPrice);
+    }
+
+    private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
 		assertThat(diff.getChanges()).hasSize(0);

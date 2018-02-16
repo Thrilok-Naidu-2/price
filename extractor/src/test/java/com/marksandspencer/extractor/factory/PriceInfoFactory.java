@@ -178,6 +178,16 @@ public class PriceInfoFactory {
 				.build();
 	}
 
+	public static PriceInfo buildStorePriceInfoForMultipleCurrenciesList() {
+		return new PriceInfoBuilder()
+			            .validFrom(VALID_FROM_DATE_2)
+				        .validTo(VALID_TO_DATE_2)
+				     	.priceTypeCondition(TEMP_PRICE_REDUCTION)
+						//	.amount(AMOUNT_14)
+						//.currency("EUR")
+						.buildStorePriceWithMultipleCurrencies();
+	}
+
 	public static List<PriceInfo> buildNewPriceInfoProductsWithPastCurrentAndFutureRecordsList() {
 		return Arrays.asList(buildPriceInfoValidRelativeToToday(-60, -30), buildPriceInfoValidRelativeToToday(-29, 10));
 	}

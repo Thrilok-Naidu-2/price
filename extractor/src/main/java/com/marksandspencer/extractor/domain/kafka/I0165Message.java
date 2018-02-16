@@ -122,8 +122,8 @@ public class I0165Message {
 		@XStreamAlias("ValidToDate")
 		private String validToDate;
 
-		@XStreamAlias("Price")
-		private I0165Message.Price price;
+		@XStreamImplicit
+		private List<I0165Message.Price> prices;
 
 		@XStreamAlias("MarkDownInd")
 		private String markdownIndicator;
@@ -152,12 +152,12 @@ public class I0165Message {
 			this.validToDate = validToDate;
 		}
 
-		public Price getPrice() {
-			return price;
+		public List<Price> getPrices() {
+			return prices;
 		}
 
-		public void setPrice(final Price price) {
-			this.price = price;
+		public void setPrices(final List<Price> prices) {
+			this.prices = prices;
 		}
 
 		public String getMarkdownIndicator() {
@@ -170,7 +170,7 @@ public class I0165Message {
 
 	}
 
-
+	@XStreamAlias("Price")
 	public static class Price {
 
 		@XStreamAlias("SellingPrice")

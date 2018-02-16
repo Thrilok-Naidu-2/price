@@ -3,7 +3,6 @@ package com.marksandspencer.price.service;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.ProductIds;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -19,8 +18,4 @@ public interface PriceService {
 	Price getPrice(final String productId);
 
 	Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId,  final LocalDate startDate, final LocalDate endDate);
-
-	String getPriceHistory(final String productId, final PriceEnums.Level level, final String nodeId,  final LocalDate startDate, final LocalDate endDate);
-
-	String getPriceHistories(final ProductIds productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate);
 }

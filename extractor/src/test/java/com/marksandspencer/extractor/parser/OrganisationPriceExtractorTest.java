@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
@@ -26,6 +27,9 @@ public class OrganisationPriceExtractorTest {
     @Mock
     private M032Service m032Service;
 
+    @Mock
+    private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
+
     @InjectMocks
     private PriceExtractor priceExtractor;
 
@@ -44,7 +48,7 @@ public class OrganisationPriceExtractorTest {
     public void shouldParseOrganisationPrice() throws Exception {
         when(m031Service.getPriceListFromSiteRef(SITE_NO)).thenReturn(NODE_ID);
         when(m032Service.contains(NODE_ID)).thenReturn(true);
-        final I0020Message message = messageAssembler.assembleDataForMainChain();
+        final I0020Message message = messageAssembler.assembleDataForMainChain(Constant.MODI);
         final List<Price> priceList = priceExtractor.parse(message);
         assertThat(priceList.get(0).getPriceHierarchies().get(0).getLevel(), is(Constant.LEVEL_ORGANISATION));
     }
