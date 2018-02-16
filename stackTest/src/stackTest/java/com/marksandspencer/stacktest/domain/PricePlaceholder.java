@@ -1,4 +1,4 @@
-package com.marksandspencer.stackTest.domain;
+package com.marksandspencer.stacktest.domain;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;

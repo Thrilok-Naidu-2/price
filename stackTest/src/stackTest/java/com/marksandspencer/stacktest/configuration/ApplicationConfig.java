@@ -1,8 +1,8 @@
-package com.marksandspencer.stackTest.configuration;
+package com.marksandspencer.stacktest.configuration;
 
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
-import com.marksandspencer.stackTest.helper.HttpUtils;
+import com.marksandspencer.stacktest.helper.HttpUtils;
 import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
 import org.apache.http.conn.ssl.SSLContexts;
 import org.apache.http.conn.ssl.TrustSelfSignedStrategy;
@@ -39,16 +39,16 @@ public class ApplicationConfig {
     private String collectionName;
 
     @Value("${mq.broker}")
-    private String DEFAULT_BROKER_URL;
+    private String defaultBrokerUrl;
 
     @Value("${mq.queue}")
-    private String MQ_QUEUE;
+    private String mqQueue;
 
     @Value("${mq.queueManager}")
-    private String MQ_QUEUE_MGR;
+    private String mqQueueMgr;
 
     @Value("${mq.channel}")
-    private String MQ_CHANNEL;
+    private String mqChannel;
 
     @NotNull
     private String endpoint;
@@ -84,10 +84,10 @@ public class ApplicationConfig {
     public ConnectionFactory connectionFactory() throws JMSException {
         final MQConnectionFactory connectionFactory = new MQConnectionFactory();
         connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-        connectionFactory.setHostName(DEFAULT_BROKER_URL);
+        connectionFactory.setHostName(defaultBrokerUrl);
         connectionFactory.setPort(9414);
-        connectionFactory.setChannel(MQ_CHANNEL);
-        connectionFactory.setQueueManager(MQ_QUEUE_MGR);
+        connectionFactory.setChannel(mqChannel);
+        connectionFactory.setQueueManager(mqQueueMgr);
         return connectionFactory;
     }
 
@@ -95,7 +95,7 @@ public class ApplicationConfig {
     public JmsTemplate jmsTemplate() throws JMSException {
         final JmsTemplate template = new JmsTemplate();
         template.setConnectionFactory(connectionFactory());
-        template.setDefaultDestinationName(MQ_QUEUE);
+        template.setDefaultDestinationName(mqQueue);
         return template;
     }
 
