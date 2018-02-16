@@ -21,7 +21,7 @@ public abstract class PriceRetriever {
     protected PriceRetrieverFactory priceRetrieverFactory;
 
     public Price getPrice(final String productId, final String nodeId) {
-        final String mappedNodeId = getMappedNodeId(nodeId);
+        final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
         final Price price = repository.findByProductIdAndNodeId(productId, mappedNodeId);
         return isAvailablePrice(price) ? priceHelper.filterPriceByNodeId(price, mappedNodeId) : getParentHierarchyLevelPrice(productId, nodeId);
     }
@@ -37,6 +37,8 @@ public abstract class PriceRetriever {
         return priceList;
     }
 
+    protected abstract boolean requiresMappedNodeId();
+
     protected abstract String getMappedNodeId(final String nodeId);
 
     protected abstract PriceEnums.Level getLevel();
@@ -47,8 +49,13 @@ public abstract class PriceRetriever {
     }
 
     private Price getParentHierarchyLevelPrice(final String productId, final String nodeId) {
+        Price price = null;
         final PriceRetriever parentHierarchyPriceRetriever = getParentHierarchyLevelPriceRetriever();
-        return parentHierarchyPriceRetriever == null ? null : parentHierarchyPriceRetriever.getPrice(productId, nodeId);
+        if (parentHierarchyPriceRetriever != null) {
+            final String mappedNodeId = parentHierarchyPriceRetriever.getMappedNodeId(nodeId);
+            price = parentHierarchyPriceRetriever.getPrice(productId, mappedNodeId);
+        }
+        return price;
     }
 
     private List<Price> getParentHierarchyPricesForProductIdsWithoutPrice(final List productIds, final String nodeId, final List<Price> priceList) {

@@ -8,10 +8,16 @@ public class OrganisationPriceRetriever extends PriceRetriever {
 
     private PriceEnums.Level level = PriceEnums.Level.ORGANISATION;
 
+    private static boolean REQUIRES_MAPPED_NODE_ID = false;
+
     public OrganisationPriceRetriever(final PriceRepository repository, final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory) {
         this.repository = repository;
         this.priceHelper = priceHelper;
         this.priceRetrieverFactory = priceRetrieverFactory;
+    }
+
+    protected boolean requiresMappedNodeId() {
+        return REQUIRES_MAPPED_NODE_ID;
     }
 
     protected String getMappedNodeId(final String nodeId) {
