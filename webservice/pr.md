@@ -25,5 +25,6 @@ _______________________________________________
 * triggering for change in kubeconfi
 * triggering a new build for jmeter test pipeline
 * Triggering a new build in azure concourse test pipeline for jmeter.
+* triggering build for price
 
 
