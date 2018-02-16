@@ -1,6 +1,6 @@
-package com.marksandspencer.stackTest.helper;
+package com.marksandspencer.stacktest.helper;
 
-import com.marksandspencer.stackTest.configuration.SecurityConfig;
+import com.marksandspencer.stacktest.configuration.SecurityConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.apache.http.auth.UsernamePasswordCredentials;
