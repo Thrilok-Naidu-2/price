@@ -1,0 +1,31 @@
+package com.marksandspencer.price.component.retriever;
+
+import com.marksandspencer.price.component.PriceHelper;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.repository.PriceRepository;
+
+public class PriceListPriceRetriever extends PriceRetriever {
+
+    private PriceEnums.Level level = PriceEnums.Level.PRICELIST;
+
+    private static boolean REQUIRES_MAPPED_NODE_ID = false;
+
+    public PriceListPriceRetriever(final PriceRepository repository, final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory) {
+        this.repository = repository;
+        this.priceHelper = priceHelper;
+        this.priceRetrieverFactory = priceRetrieverFactory;
+    }
+
+    protected boolean requiresMappedNodeId() {
+        return REQUIRES_MAPPED_NODE_ID;
+    }
+
+    protected String getMappedNodeId(final String nodeId) {
+        return priceHelper.getPriceListId(nodeId);
+    }
+
+    protected PriceEnums.Level getLevel() {
+        return level;
+    }
+
+}

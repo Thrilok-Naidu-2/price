@@ -88,11 +88,23 @@ public class PriceControllerTest {
 
     private static final String STORE_PRICES_PATH = "/api/prices/v1/retailPrice/STORE/05";
 
+    private static final String ORGANISATION_PRICE_PATH = "/api/prices/v1/retailPrice/123400/ORGANISATION/1000";
+
+    private static final String ORGANISATION_PRICES_PATH = "/api/prices/v1/retailPrice/ORGANISATION/1000";
+
+    private static final String PATH_PARAM_PRODUCT_ID = "productId";
+
+    private static final String PATH_PARAM_LEVEL = "level";
+
+    private static final String PATH_PARAM_NODE_ID = "nodeId";
+
+    private static final String PATH_PRICE_DETAILS = "/api/prices/v1/retailPrice/{" + PATH_PARAM_PRODUCT_ID + "}/{" + PATH_PARAM_LEVEL + "}/{" + PATH_PARAM_NODE_ID + "}";
+
     private final PriceService priceService = mock(PriceServiceImpl.class);
 
     private static final String OUTLET_NODE_ID = "05";
 
-    private static final String MAINCHAIN_NODE_ID = "1000";
+    private static final String ORGANISATION_NODE_ID = "1000";
 
     @Before
     public void setup() {
@@ -411,6 +423,84 @@ public class PriceControllerTest {
                 .when()
                 .post(STORE_PRICES_PATH)
                 .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGetOrganisationPriceByProductIdAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, null, null)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+        .when()
+                .get(ORGANISATION_PRICE_PATH)
+         .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+    }
+
+    @Test
+    public void shouldGet404ForUnavailablePriceByPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, null, null)).thenThrow(new NoPriceFoundException("Price not found"));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+        .when()
+                .get(ORGANISATION_PRICE_PATH)
+        .then()
+                .statusCode(HttpStatus.NOT_FOUND.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet404ForUnavailablePriceByPriceHierarchyAndDates() {
+        final LocalDate now = LocalDate.now();
+
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, START_DATE, now)).thenThrow(new NoPriceFoundException("Price not found"));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, now.toString())
+                .contentType(ContentType.JSON)
+        .when()
+                .get(ORGANISATION_PRICE_PATH)
+        .then()
+                .statusCode(HttpStatus.NOT_FOUND.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGetOrganisationPricesByProductIdAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, null, null)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+        .when()
+                .post(ORGANISATION_PRICES_PATH)
+        .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGetOrganisationPricesByProductIdAndPriceHierarchyAndStartDateAndEndDate() {
+        LocalDate startDate = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+        LocalDate endDate = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, startDate, endDate)).thenReturn(null);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, startDate.toString())
+                .queryParam(PARAMETER_END_DATE, endDate.toString())
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+        .when()
+                .post(ORGANISATION_PRICES_PATH)
+        .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }

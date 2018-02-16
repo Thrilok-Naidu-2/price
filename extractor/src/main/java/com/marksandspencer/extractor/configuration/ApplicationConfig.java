@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -19,7 +20,7 @@ import java.util.Collection;
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan
+@ComponentScan(value = {"com.marksandspencer.utils"})
 public class ApplicationConfig  extends WebMvcConfigurerAdapter {
 
     @Value("${spring.data.mongodb.collectionName}")
@@ -58,6 +59,11 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     ServletRegistrationBean servletRegistrationBean() {
         DefaultExports.initialize();
         return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
+    }
+
+    @Bean
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
     }
 
 }

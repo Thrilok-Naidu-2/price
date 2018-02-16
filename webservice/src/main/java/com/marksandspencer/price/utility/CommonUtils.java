@@ -1,5 +1,7 @@
 package com.marksandspencer.price.utility;
 
+import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class CommonUtils {
@@ -18,6 +20,14 @@ public class CommonUtils {
 
     public static boolean isEmptyObject(final Object object) {
         return object == null;
+    }
+
+    public static boolean areListsWithEqualSize(final List<?> list1, final List<?> list2) {
+        return list1.size() == list2.size();
+    }
+
+    public static <T> List<T> filterElementsFromList(final List<T> list, final List<T> filter) {
+        return list.stream().filter(element -> !filter.contains(element)).collect(Collectors.toList());
     }
 
 }

@@ -11,7 +11,7 @@ public class Constant {
 
 	public static final String OUTLET = "OUTLET";
 
-
+	public static final String ORGANISATION_ID_DEFAULT = "1000";
 
 
 }

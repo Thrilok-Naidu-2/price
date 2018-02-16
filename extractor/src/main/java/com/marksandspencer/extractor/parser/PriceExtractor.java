@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
+import com.marksandspencer.utils.middleware.service.M032Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -28,6 +29,9 @@ public class PriceExtractor {
 
 	@Autowired
 	private M031Service m031Service;
+
+	@Autowired
+	private M032Service m032Service;
 
 	@Autowired
 	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
@@ -76,7 +80,10 @@ public class PriceExtractor {
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		MDC.put("nodeId", nodeId);
 		priceHierarchy.setNodeId(nodeId);
-		priceHierarchy.setLevel(Constant.LEVEL_PRICELIST);
+
+		final String priceLevel = getPriceLevel(nodeId);
+
+		priceHierarchy.setLevel(priceLevel);
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
 		final List<PriceInfo> priceInfoList = uoms.stream().filter(PriceExtractor::isValidUom).map(PriceExtractor::createPriceInfo).findFirst().orElse(null);
@@ -84,6 +91,15 @@ public class PriceExtractor {
 
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
+	}
+
+	private String getPriceLevel(final String nodeId) {
+		try {
+			final boolean isOrganisationPriceLevel = m032Service.contains(nodeId);
+			return isOrganisationPriceLevel ? Constant.LEVEL_ORGANISATION : Constant.LEVEL_PRICELIST;
+		} catch (final Exception e) {
+			throw new RuntimeException("Exception While getting price level from M032 ", e);
+		}
 	}
 
 	private static boolean isValidUom(I0020Message.Uom uom) {

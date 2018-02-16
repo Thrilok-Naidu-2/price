@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.I0165MessageAssembly;
 import com.marksandspencer.utils.middleware.service.M031Service;
+import com.marksandspencer.utils.middleware.service.M032Service;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.InjectMocks;
@@ -27,11 +28,11 @@ import static com.marksandspencer.extractor.configuration.Constant.EA;
 import static com.marksandspencer.extractor.configuration.Constant.RETAIL;
 import static com.marksandspencer.extractor.configuration.Constant.GBP;
 
-import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Mockito.when;
 import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.when;
 
 
 public class PriceExtractorTest {
@@ -62,6 +63,8 @@ public class PriceExtractorTest {
 
 	private static final String STORE_SITENO = "0000002148";
 
+	@Mock
+	private M032Service m032Service;
 
 	@Mock
 	private M031Service m031Service;
@@ -88,8 +91,9 @@ public class PriceExtractorTest {
 	private PriceInfo markdownPriceInfoWithMultipleCurrencies;
 
 	@Before
-	public void setup() {
+	public void setup() throws Exception {
 		MockitoAnnotations.initMocks(this);
+		when(m032Service.contains(anyString())).thenReturn(false);
 		i0020MessageAssembly = new I0020MessageAssembly();
 		i0165MessageAssembly = new I0165MessageAssembly();
 		fullPriceInfo = createFullPriceInfoForAssertion();
