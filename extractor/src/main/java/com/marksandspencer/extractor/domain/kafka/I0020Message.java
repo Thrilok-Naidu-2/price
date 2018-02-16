@@ -31,6 +31,9 @@ public class I0020Message {
 		@XStreamAlias("BaseUoM")
 		public String baseUom;
 
+		@XStreamAlias("AssortListChangeInd")
+		public String assortmentListChangeIndicator;
+
 		public String getSiteNo() {
 			return siteNo;
 		}
@@ -61,6 +64,14 @@ public class I0020Message {
 
 		public void setBaseUom(final String baseUom) {
 			this.baseUom = baseUom;
+		}
+
+		public String getAssortmentListChangeIndicator() {
+			return assortmentListChangeIndicator;
+		}
+
+		public void setAssortmentListChangeIndicator(final String assortmentListChangeIndicator) {
+			this.assortmentListChangeIndicator = assortmentListChangeIndicator;
 		}
 
 	}

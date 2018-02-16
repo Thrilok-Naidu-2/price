@@ -37,10 +37,10 @@ public class I0020MessageAssembly {
 
 	I0020MessageCreation i0020MessageCreation = new I0020MessageCreation();
 
-	public I0020Message assembleDataForMainChain() {
+	public I0020Message assembleDataForMainChain(final String assortmentListChangeIndicator) {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice());
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
-		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList, assortmentListChangeIndicator);
 
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
@@ -54,10 +54,10 @@ public class I0020MessageAssembly {
 		return i0020Message;
 	}
 
-	public I0020Message assembleDataForPriceMarkDown() {
+	public I0020Message assembleDataForPriceMarkDown(final String assortmentListChangeIndicator) {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
-		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList, assortmentListChangeIndicator);
 
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
@@ -70,10 +70,10 @@ public class I0020MessageAssembly {
 		return i0020Message;
 	}
 
-	public I0020Message assembleDataForOutlet() {
+	public I0020Message assembleDataForOutlet(final String assortmentListChangeIndicator) {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataWithFullPriceAndMarkDownPrice());
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
-		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList, assortmentListChangeIndicator);
 
 		final I0020Message.Header header = new I0020Message.Header();
 		header.setCreatedAt(Instant.now());
@@ -101,7 +101,7 @@ public class I0020MessageAssembly {
 		return conditionDataList;
 	}
 
-	private List<Map<String, String>>  createConditionDataWithFullPriceAndMarkDownPrice() {
+	private List<Map<String, String>> createConditionDataWithFullPriceAndMarkDownPrice() {
 		final Map<String, String> fullPriceConditionData = new HashMap();
 		fullPriceConditionData.put("conditionType", fullPriceConditionType);
 		fullPriceConditionData.put("fromDate", fromDate);
