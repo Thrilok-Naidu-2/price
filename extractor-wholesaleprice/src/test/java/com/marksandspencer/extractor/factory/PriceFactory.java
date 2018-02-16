@@ -46,6 +46,9 @@ public class PriceFactory {
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
+	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).buildWithMultipleCurrencies();
+
+
 	private static Price buildPrice(final PriceHierarchy... priceHierarchies) {
 		final Price price = new Price();
 		price.setCreatedTimeStamp(CREATED_TIMESTAMP_DEFAULT);
@@ -78,6 +81,11 @@ public class PriceFactory {
 
 	public static Price getWholesalePrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		return buildPrice(priceHierarchy);
+	}
+
+	public static Price getWholesalePriceWithMultipleCurrencies() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES);
 		return buildPrice(priceHierarchy);
 	}
 

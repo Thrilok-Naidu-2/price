@@ -9,12 +9,31 @@ import java.util.Map;
 
 public class I0165MessageCreation {
 
-	private I0165Message.Price createPrice(final String amount, final String currency, final String quantity) {
+	public static final String CURRENCY_EURO = "EUR";
+
+	private List<I0165Message.Price> createPrices(final String amount, final String currency, final String quantity) {
+		List<I0165Message.Price> pricesList  = new ArrayList<>();
 		final I0165Message.Price price = new I0165Message.Price();
 		price.setSellingPrice(amount);
 		price.setConditionPricingUnit(quantity);
 		price.setCurrencyCode(currency);
-		return price;
+		pricesList.add(price);
+		return pricesList;
+	}
+
+	private List<I0165Message.Price> createPricesWithMultipleCurrencies(final String amount, final String currency, final String quantity) {
+		List<I0165Message.Price> pricesList  = new ArrayList<>();
+		final I0165Message.Price price = new I0165Message.Price();
+		price.setSellingPrice(amount);
+		price.setConditionPricingUnit(quantity);
+		price.setCurrencyCode(currency);
+		final I0165Message.Price price1 = new I0165Message.Price();
+		price1.setSellingPrice(amount);
+		price1.setConditionPricingUnit(quantity);
+		price1.setCurrencyCode(CURRENCY_EURO);
+		pricesList.add(price);
+		pricesList.add(price1);
+		return pricesList;
 	}
 
 	public List<I0165Message.Promotion> createPromotionList(final List<Map<String, String>> promotionValue) {
@@ -24,12 +43,24 @@ public class I0165MessageCreation {
 			promotion.setConditionType(values.get("conditionType"));
 			promotion.setValidFromDate(values.get("fromDate"));
 			promotion.setValidToDate(values.get("toDate"));
-			promotion.setPrice(createPrice(values.get("amount"), values.get("currencyKey"), values.get("quantity")));
+			promotion.setPrices(createPrices(values.get("amount"), values.get("currencyKey"), values.get("quantity")));
 			promotionList.add(promotion);
 		}
 		return promotionList;
 	}
 
+	public List<I0165Message.Promotion> createPromotionListForMultipleCurrencies(final List<Map<String, String>> promotionValue) {
+		final List<I0165Message.Promotion> promotionList = new ArrayList<>();
+		for (Map<String, String> values: promotionValue) {
+			final I0165Message.Promotion promotion = new I0165Message.Promotion();
+			promotion.setConditionType(values.get("conditionType"));
+			promotion.setValidFromDate(values.get("fromDate"));
+			promotion.setValidToDate(values.get("toDate"));
+			promotion.setPrices(createPricesWithMultipleCurrencies(values.get("amount"), values.get("currencyKey"), values.get("quantity")));
+			promotionList.add(promotion);
+		}
+		return promotionList;
+	}
 
 	public List<I0165Message.Uom>  createUom(final String uom, final List<I0165Message.Promotion> promotionList) {
 		final List<I0165Message.Uom> uomList = new ArrayList<>();

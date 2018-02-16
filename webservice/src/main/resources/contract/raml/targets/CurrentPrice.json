@@ -21,20 +21,33 @@
 					"type": "string",
 					"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 				},
-				"amount": {
-					"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount",
-					"type": "string",
-					"maxLength": 12
-				},
-				"currency": {
-					"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
-					"type": "string",
-					"maxLength": 3
-				},
-				"unitQty": {
-					"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity",
-					"type": "string",
-					"maxLength": 5
+				"priceByCurrency": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"currency": {
+								"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
+								"type": "string",
+								"maxLength": 3
+							},
+							"amount": {
+								"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency",
+								"type": "string",
+								"maxLength": 12
+							},
+							"unitQty": {
+								"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency",
+								"type": "string",
+								"maxLength": 5
+							}
+						},
+						"required": [
+							"currency",
+							"amount",
+							"unitQty"
+						]
+					}
 				},
 				"unitOfPrice": {
 					"description": "This is the units in whoch the item is priced in. This is taken from the I0020 AssortmentList/UoM/UoM",
@@ -43,7 +56,7 @@
 						"KGM",
 						"EA",
 						"UNKNOWN",
-				"NotDefined"
+						"NotDefined"
 					]
 				},
 				"markdownIndicator": {
@@ -55,9 +68,6 @@
 				"productId",
 				"nodeID",
 				"date",
-				"amount",
-				"currency",
-				"unitQty",
 				"unitOfPrice",
 				"markdownIndicator"
 			],

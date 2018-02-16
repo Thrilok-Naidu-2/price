@@ -53,6 +53,8 @@ public class PriceAcceptanceTest {
 
 	private final String wholesalePriceMessage = "sample-wholesale-price.xml";
 
+	private final String wholesalePriceWithMultipleCurrenciesMessage = "sample-wholesale-price-with-multiple-currencies.xml";
+
 	private final String outOfSequenceWholesalePriceMessage = "sample-wholesalePrice-out-of-sequence.xml";
 
 	private final String outOfSequenceWholesalePriceWithDifferentHierarchyMessage = "wholesale-price-out-of-sequence-with-different-hierarchy.xml";
@@ -99,6 +101,13 @@ public class PriceAcceptanceTest {
 		addMessageFromFile(wholesalePriceMessage, wholesalePriceMessageList);
 		processMessage(i0036Topic, wholesalePriceMessageList);
 		assertResponseForWholesalePrice();
+	}
+
+	@Test
+	public void shouldSaveWholesalePriceWithMultipleCurrenciesMessage() throws Exception {
+		addMessageFromFile(wholesalePriceWithMultipleCurrenciesMessage, wholesalePriceMessageList);
+		processMessage(i0036Topic, wholesalePriceMessageList);
+		assertResponseForWholesalePriceWithMultipleCurrencies();
 	}
 
 	@Test
@@ -164,6 +173,12 @@ public class PriceAcceptanceTest {
 
 	private void assertResponseForWholesalePrice() {
 		final Price expectedPrice = PriceFactory.getWholesalePrice();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForWholesalePriceWithMultipleCurrencies() {
+		final Price expectedPrice = PriceFactory.getWholesalePriceWithMultipleCurrencies();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}

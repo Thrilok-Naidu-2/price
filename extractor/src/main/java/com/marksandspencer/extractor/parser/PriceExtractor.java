@@ -1,12 +1,16 @@
 package com.marksandspencer.extractor.parser;
 
+import com.google.common.base.Strings;
+import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
+import com.marksandspencer.utils.middleware.service.M032Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -26,31 +30,40 @@ public class PriceExtractor {
 	@Autowired
 	private M031Service m031Service;
 
+	@Autowired
+	private M032Service m032Service;
+
+	@Autowired
+	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public List<Price> parse(final I0020Message i0020Message) {
 		final List<Price> priceList = new ArrayList<>();
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
-		for (I0020Message.AssortmentList assortmentList : assortmentLists ) {
-			String nodeId = null;
-			try {
-				nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
-			} catch (Exception exception) {
-				throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
-			}
-
-			if (nodeId != null) {
+		for (I0020Message.AssortmentList assortmentList : assortmentLists) {
+			if (assortmentList.getAssortmentListChangeIndicator().equals(assortmentListIndicatorConfig.getAssortmentListIndicator())
+					|| (assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()))) {
+				String nodeId = null;
 				try {
-					Price price = createPrice(assortmentList, createdTimeStamp, nodeId);
-					priceList.add(price);
+					nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
 				} catch (Exception exception) {
-					logger.error("Exception while creating price or setting price attributes", exception);
+					throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+				}
+				if (nodeId != null) {
+					try {
+						Price price = createPrice(assortmentList, createdTimeStamp, nodeId);
+						priceList.add(price);
+					} catch (Exception exception) {
+						logger.error("Exception while creating price or setting price attributes", exception);
+					}
 				}
 			}
 		}
 		return priceList;
 	}
+
 
 	private Price createPrice(I0020Message.AssortmentList assortmentList, final Instant createdTimeStamp, String nodeId) {
 		final Price price = new Price();
@@ -62,12 +75,15 @@ public class PriceExtractor {
 		return price;
 	}
 
-	private  List<PriceHierarchy> createPriceHierarchy(I0020Message.AssortmentList assortmentList, String nodeId) {
+	private List<PriceHierarchy> createPriceHierarchy(I0020Message.AssortmentList assortmentList, String nodeId) {
 		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		MDC.put("nodeId", nodeId);
 		priceHierarchy.setNodeId(nodeId);
-		priceHierarchy.setLevel(Constant.LEVEL_PRICELIST);
+
+		final String priceLevel = getPriceLevel(nodeId);
+
+		priceHierarchy.setLevel(priceLevel);
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
 		final List<PriceInfo> priceInfoList = uoms.stream().filter(PriceExtractor::isValidUom).map(PriceExtractor::createPriceInfo).findFirst().orElse(null);
@@ -75,6 +91,15 @@ public class PriceExtractor {
 
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
+	}
+
+	private String getPriceLevel(final String nodeId) {
+		try {
+			final boolean isOrganisationPriceLevel = m032Service.contains(nodeId);
+			return isOrganisationPriceLevel ? Constant.LEVEL_ORGANISATION : Constant.LEVEL_PRICELIST;
+		} catch (final Exception e) {
+			throw new RuntimeException("Exception While getting price level from M032 ", e);
+		}
 	}
 
 	private static boolean isValidUom(I0020Message.Uom uom) {
@@ -104,22 +129,38 @@ public class PriceExtractor {
 					markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
 				}
 				priceInfo.setPriceTypeCondition(priceTypeCondition);
-				priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
-				priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
+				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+			    List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
+				for (I0020Message.ConditionValue conditionValue : conditionValues) {
+					PriceByCurrency priceByCurrency = new PriceByCurrency();
+					priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
+					priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
+					priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+					priceByCurrencyList.add(priceByCurrency);
+				}
+				priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+
 				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
 				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
-				priceInfo.setUnitQty(Integer.parseInt(condition.getConditionValue().getQuantity()));
 
 				priceInfo.setMarkdownIndicator(markdownIndicator);
 				priceInfoList.add(priceInfo);
 			}
-		}	catch (Exception exception) {
+		} catch (Exception exception) {
 			throw new RuntimeException("Exception While creating price info from uomCondition", exception);
 		}
 
 		return priceInfoList;
 	}
 
+	/**
+	 * A Check if assortmentListIndicator is a flag .i.e. MODI/DIRC or default value which is null
+	 * @param assortmentListIndicator MODI/INIT/DIRC Flag
+	 * @return if assortmentListIndicator is null
+	 */
+	private boolean assortIndicatorListCheck(String assortmentListIndicator) {
+		return Strings.isNullOrEmpty(assortmentListIndicator);
+	}
 }
 
 

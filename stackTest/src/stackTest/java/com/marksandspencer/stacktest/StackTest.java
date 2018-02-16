@@ -1,12 +1,12 @@
-package com.marksandspencer.stackTest;
+package com.marksandspencer.stacktest;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.stackTest.configuration.ApplicationConfig;
-import com.marksandspencer.stackTest.configuration.MongoConfig;
-import com.marksandspencer.stackTest.configuration.SecurityConfig;
-import com.marksandspencer.stackTest.domain.PricePlaceholder;
-import com.marksandspencer.stackTest.helper.HttpUtils;
-import com.marksandspencer.stackTest.repository.PriceRepository;
+import com.marksandspencer.stacktest.configuration.ApplicationConfig;
+import com.marksandspencer.stacktest.configuration.MongoConfig;
+import com.marksandspencer.stacktest.configuration.SecurityConfig;
+import com.marksandspencer.stacktest.domain.PricePlaceholder;
+import com.marksandspencer.stacktest.helper.HttpUtils;
+import com.marksandspencer.stacktest.repository.PriceRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.junit.After;
@@ -28,10 +28,10 @@ import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-import static com.marksandspencer.stackTest.helper.FileUtils.getDocumentFromFile;
-import static com.marksandspencer.stackTest.helper.FileUtils.getJsonFromFile;
-import static com.marksandspencer.stackTest.helper.FileUtils.serialize;
-import static com.marksandspencer.stackTest.helper.JsonUtil.getJsonFromHttpResponse;
+import static com.marksandspencer.stacktest.helper.FileUtils.getDocumentFromFile;
+import static com.marksandspencer.stacktest.helper.FileUtils.getJsonFromFile;
+import static com.marksandspencer.stacktest.helper.FileUtils.serialize;
+import static com.marksandspencer.stacktest.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -57,7 +57,7 @@ public class StackTest {
     private static final int POLLING_INTERVAL_MS = 1000;
 
     @Value("${wait.time}")
-    private int WAIT_TIME;
+    private int waitTime;
 
     @Autowired
     private ApplicationConfig applicationConfig;
@@ -92,13 +92,13 @@ public class StackTest {
     }
 
     @Test
-    public void shouldGetPriceWhenMessageIsPushedToMQ() throws Exception {
+    public void shouldGetPriceWhenMessageIsPushedToMq() throws Exception {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
 
         assertExpectedNotInDatabase();
 
-        sendToMQ();
+        sendToMq();
         pollRequests(PATH_ID + expectedId);
 
         assertResponseAsExpected();
@@ -113,14 +113,14 @@ public class StackTest {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMQ() throws TransformerException {
+    private void sendToMq() throws TransformerException {
         final String message = serialize(document);
         jmsTemplate.send(session -> session.createTextMessage(message));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
         Instant start = getCurrentTime();
-        Instant expired = start.plus(WAIT_TIME, ChronoUnit.SECONDS);
+        Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
 
         System.out.println("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
@@ -162,7 +162,7 @@ public class StackTest {
 
     private void assertResponseFieldsAsExpected() throws IOException {
         final JsonNode json = getJsonFromHttpResponse(response);
-        assertEquals(json, expected);
+        assertEquals(expected, json);
     }
 
     private boolean isResponseStatusSuccess() {

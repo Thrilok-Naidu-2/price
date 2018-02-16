@@ -1,9 +1,12 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
+import java.util.ArrayList;
 
 public class PriceInfoBuilder {
 
@@ -13,9 +16,15 @@ public class PriceInfoBuilder {
 
     private BigDecimal amount = new BigDecimal("30.00");
 
+    private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
+
+    private static final BigDecimal AMOUNT_2 = new BigDecimal("2.10");
+
     private String priceTypeCondition = "RETAIL";
 
     private String currency = "GBP";
+
+    private static final String CURRENCY_EURO = "EUR";
 
     private int unitQty = 1;
 
@@ -48,19 +57,81 @@ public class PriceInfoBuilder {
         return this;
     }
 
+    public PriceInfoBuilder unitQty(final int unitQty) {
+        this.unitQty = unitQty;
+        return this;
+    }
+
+    public PriceInfoBuilder unitOfPrice(final String unitOfPrice) {
+        this.unitOfPrice = unitOfPrice;
+        return this;
+    }
+
+    public PriceInfoBuilder markdownIndicator(final boolean markdownIndicator) {
+        this.markdownIndicator = markdownIndicator;
+        return this;
+    }
+
     public PriceInfo build() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
-        priceInfo.setAmount(amount);
         priceInfo.setPriceTypeCondition(priceTypeCondition);
-        priceInfo.setCurrency(currency);
-        priceInfo.setUnitQty(unitQty);
+
+        final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+        final PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setAmount(amount);
+        priceByCurrency.setUnitQty(unitQty);
+        priceByCurrency.setCurrency(currency);
+        priceByCurrencyList.add(priceByCurrency);
+        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
         priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
 
         return priceInfo;
     }
 
+    public PriceInfo buildWithMultipleCurrencies() {
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setValidFrom(validFrom);
+        priceInfo.setValidTo(validTo);
+        priceInfo.setPriceTypeCondition(priceTypeCondition);
+        priceInfo.setUnitOfPrice(unitOfPrice);
+        priceInfo.setMarkdownIndicator(markdownIndicator);
+        final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+        final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
+        priceByCurrency1.setAmount(amount);
+        priceByCurrency1.setUnitQty(unitQty);
+        priceByCurrency1.setCurrency(currency);
+        priceByCurrencyList.add(priceByCurrency1);
+        final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
+        priceByCurrency2.setAmount(AMOUNT_13);
+        priceByCurrency2.setUnitQty(unitQty);
+        priceByCurrency2.setCurrency(CURRENCY_EURO);
+        priceByCurrencyList.add(priceByCurrency2);
+        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+        return priceInfo;
+    }
 
+    public PriceInfo buildStorePriceWithMultipleCurrencies() {
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setValidFrom(validFrom);
+        priceInfo.setValidTo(validTo);
+        priceInfo.setPriceTypeCondition(priceTypeCondition);
+        priceInfo.setUnitOfPrice(unitOfPrice);
+        priceInfo.setMarkdownIndicator(markdownIndicator);
+        final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+        final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
+        priceByCurrency1.setAmount(AMOUNT_2);
+        priceByCurrency1.setUnitQty(unitQty);
+        priceByCurrency1.setCurrency(CURRENCY_EURO);
+        priceByCurrencyList.add(priceByCurrency1);
+        final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
+        priceByCurrency2.setAmount(AMOUNT_13);
+        priceByCurrency2.setUnitQty(unitQty);
+        priceByCurrency2.setCurrency(currency);
+        priceByCurrencyList.add(priceByCurrency2);
+        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+        return priceInfo;
+    }
 }
