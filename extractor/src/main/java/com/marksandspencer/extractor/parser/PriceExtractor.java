@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import org.slf4j.Logger;
@@ -112,11 +113,19 @@ public class PriceExtractor {
 					markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
 				}
 				priceInfo.setPriceTypeCondition(priceTypeCondition);
-				priceInfo.setCurrency(condition.conditionValue.getCurrencyKey());
-				priceInfo.setAmount(new BigDecimal(condition.getConditionValue().getAmount()));
+				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+			    List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
+				for (I0020Message.ConditionValue conditionValue : conditionValues) {
+					PriceByCurrency priceByCurrency = new PriceByCurrency();
+					priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
+					priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
+					priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+					priceByCurrencyList.add(priceByCurrency);
+				}
+				priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+
 				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
 				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
-				priceInfo.setUnitQty(Integer.parseInt(condition.getConditionValue().getQuantity()));
 
 				priceInfo.setMarkdownIndicator(markdownIndicator);
 				priceInfoList.add(priceInfo);

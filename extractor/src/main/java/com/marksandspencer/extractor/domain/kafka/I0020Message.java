@@ -115,8 +115,8 @@ public class I0020Message {
 		@XStreamAlias("ValidToDate")
 		public String validToDate;
 
-		@XStreamAlias("UoMConditionValue")
-		public ConditionValue conditionValue;
+		@XStreamImplicit
+		public List<ConditionValue> conditionValues;
 
 		@XStreamAlias("MarkDownInd")
 		public String markdownIndicator;
@@ -145,12 +145,12 @@ public class I0020Message {
 			this.validToDate = validToDate;
 		}
 
-		public ConditionValue getConditionValue() {
-			return conditionValue;
+		public List<ConditionValue> getConditionValues() {
+			return conditionValues;
 		}
 
-		public void setConditionValue(final ConditionValue conditionValue) {
-			this.conditionValue = conditionValue;
+		public void setConditionValues(final List<ConditionValue> conditionValues) {
+			this.conditionValues = conditionValues;
 		}
 
 		public String getMarkdownIndicator() {
@@ -163,6 +163,7 @@ public class I0020Message {
 
 	}
 
+	@XStreamAlias("UoMConditionValue")
 	public static class ConditionValue {
 
 		@XStreamAlias("Amount")

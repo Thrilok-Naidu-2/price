@@ -53,6 +53,8 @@ public class PriceAcceptanceTest {
 
 	private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
+	private final String priceFileWithMainChainAndMultipleCurrencies = "sample-price-mainchain-multiple-currencies.xml";
+
 	private final String outOfSequencePriceFile = "sample-price-out-of-sequence.xml";
 
 	private final String priceFileWithMainChainSiteTypeAndMultipleUom = "sample-price-mainchain.xml";
@@ -69,10 +71,13 @@ public class PriceAcceptanceTest {
 
 	private final String storePriceMessage = "store-price.xml";
 
+	private final String storePriceMessageWithMultipleCurrencies = "store-price-multiple-currencies.xml";
+
 	private final String priceFileWithDircMessage = "sample-price-dirc.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+
 
 	@Value("${kafka.i0020.topic}")
 	private String i0020Topic;
@@ -115,6 +120,14 @@ public class PriceAcceptanceTest {
 		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForFullPriceWithMainChainSite();
 	}
+
+	@Test
+	public void testMessagesWithMainchainAndMultipleCurrencies() throws Exception {
+		addMessageFromFile(priceFileWithMainChainAndMultipleCurrencies, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
+		assertResponseForFullPriceWithMainChainAndMultipleCurrencies();
+	}
+
 
 	@Test
 	public void testMessagesWithMainchainAndOutletSiteType() throws Exception {
@@ -187,12 +200,18 @@ public class PriceAcceptanceTest {
 	}
 
 	@Test
+	public void shouldSaveStorePriceMessageWithMultipleCurrencies() throws Exception {
+		addMessageFromFile(storePriceMessageWithMultipleCurrencies, storePricemessageList);
+		processMessage(i0165Topic, storePricemessageList);
+		assertResponseForStorePriceWithMultipleCurrencies();
+	}
+
+	@Test
 	public void shouldSaveStorePriceMessageAndPriceListMessage() throws Exception {
 		addMessageFromFile(storePriceMessage, storePricemessageList);
 		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 		processMessage(i0165Topic, storePricemessageList);
-
 		assertResponseForStorePriceAndPriceListMessage();
 	}
 
@@ -217,6 +236,12 @@ public class PriceAcceptanceTest {
 
 	private void assertResponseForFullPriceWithMainChainAndOutlet() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndOutletSite();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
+		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
@@ -265,6 +290,13 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
+	private void assertResponseForStorePriceWithMultipleCurrencies() {
+		final Price expectedPrice = PriceFactory.getStorePriceWithMultipleCurrencies();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+
 	private void assertResponseForStorePriceAndPriceListMessage() {
 		final Price expectedPrice = PriceFactory.getStorePriceAndPriceList();
 		final Price actualPrice = findByArticleNo(articleNo);
@@ -277,6 +309,7 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
+
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
@@ -286,4 +319,5 @@ public class PriceAcceptanceTest {
 	private Price findByArticleNo(final String productId) {
 		return priceRepository.findByProductId(productId);
 	}
+
 }
