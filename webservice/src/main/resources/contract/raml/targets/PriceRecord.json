@@ -73,8 +73,7 @@
 											"type": "string",
 											"enum": [
 												"VKP0",
-												"VKA0",
-												"NotDefined"
+												"VKA0"
 											]
 										},
 										"priceByCurrency": {

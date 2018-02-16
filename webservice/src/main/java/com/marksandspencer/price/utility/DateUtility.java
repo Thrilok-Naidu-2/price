@@ -1,5 +1,7 @@
 package com.marksandspencer.price.utility;
 
+import com.marksandspencer.price.domain.PriceEnums;
+
 import java.time.LocalDate;
 
 public class DateUtility {
@@ -42,5 +44,21 @@ public class DateUtility {
 	 */
 	public static boolean validateDateAsHistory(final LocalDate date, String months, String years) {
 		return date.isBefore(LocalDate.now().minusYears(Long.parseLong(years)).minusMonths(Long.parseLong(months)));
+	}
+
+	public static void validateDateRangeForPriceLevel(final LocalDate startDate, final LocalDate endDate, final PriceEnums.Level level) {
+		if (level == PriceEnums.Level.STORE) {
+			if (!CommonUtils.hasEmptyObjects(startDate, endDate)) {
+				isStartDateEqualToEndDate(startDate, endDate);
+			}
+		} else if (level == PriceEnums.Level.PRICELIST) {
+			validateDateRange(startDate, endDate);
+		}
+	}
+
+	private static void isStartDateEqualToEndDate(final LocalDate startDate, final LocalDate endDate) {
+		if (!startDate.equals(endDate)) {
+			throw new IllegalArgumentException("Start date of " + startDate + " should be equal to  end date of " + endDate);
+		}
 	}
 }

@@ -48,6 +48,21 @@ public class PriceInfoBuilder {
         return this;
     }
 
+    public PriceInfoBuilder unitQty(final int unitQty) {
+        this.unitQty = unitQty;
+        return this;
+    }
+
+    public PriceInfoBuilder unitOfPrice(final String unitOfPrice) {
+        this.unitOfPrice = unitOfPrice;
+        return this;
+    }
+
+    public PriceInfoBuilder markdownIndicator(final boolean markdownIndicator) {
+        this.markdownIndicator = markdownIndicator;
+        return this;
+    }
+
     public PriceInfo build() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
@@ -61,6 +76,4 @@ public class PriceInfoBuilder {
 
         return priceInfo;
     }
-
-
 }

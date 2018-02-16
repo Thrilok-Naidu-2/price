@@ -1,11 +1,6 @@
 price:
   apiKey: DummyKey
   endpoint: http://localhost
-priceHistory:
-  apiKey: DummyKey
-  endpoint: http://localhost:8080/
-  months: 3
-  years: 0
 security:
   user.name: mfs
   azureConn: false
@@ -28,8 +23,6 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-mocked:
-  data: false
 logging:
   level: debug
 logging.level.org.springframework: INFO
@@ -38,14 +31,12 @@ eventhub:
   storageAccountName: centralservices
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
+cache:
+  collectionName:
+    glntopricelist: Cache_GLN_PriceList
+    glntosapsitecode: Cache_GLN_SAPSiteCode
 
 ---
-priceHistory:
-  apiKey: DummyKey
-  endpoint: http://price-history-service.dev.platform.mnscorp.net:80/
-  months: 3
-  years: 0
-
 spring:
   profiles: dev
   data:
@@ -53,23 +44,15 @@ spring:
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001
+      database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v1
+      collectionName: Price_v4
 
 security:
   azureConn: true
 
-mocked:
-  data: false
 
 ---
-priceHistory:
-  apiKey: DummyKey
-  endpoint: http://price-history-service-stage.dev.platform.mnscorp.net:80/
-  months: 3
-  years: 0
-
 spring:
   profiles: stage
   data:
@@ -79,21 +62,12 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v1
+      collectionName: Price_v4
 
 security:
   azureConn: true
 
-mocked:
-  data: false
-
 ---
-priceHistory:
-  apiKey: DummyKey
-  endpoint: http://price-history-service.prod.services.mnscorp.net:80/
-  months: 3
-  years: 0
-
 spring:
   profiles: prod
   data:
@@ -103,12 +77,10 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price
+      collectionName: Price_v1
 
 security:
   user.name: prod
   azureConn: true
 
-mocked:
-  data: false
 ---

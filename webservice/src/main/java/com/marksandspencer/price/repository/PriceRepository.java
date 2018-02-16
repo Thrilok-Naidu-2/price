@@ -1,7 +1,6 @@
 package com.marksandspencer.price.repository;
 
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceHierarchy;
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
@@ -20,8 +19,8 @@ public interface PriceRepository extends PagingAndSortingRepository<Price, Strin
 	// However we want it to return only the price lists that match the hierarchy.
 	// Azure has no support for this type of query and therefore we must do it in Java 8 for now.
 
-	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
-	Price findByProductIdAndHierarchyType(String productId, PriceHierarchy.HierarchyType priceHierarchy);
+	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
+	Price findByProductIdAndNodeId(String productId, String nodeId);
 
 	// These are now date objects so need to say new Date(?2)
 	// Logic is more complicated
@@ -40,14 +39,14 @@ public interface PriceRepository extends PagingAndSortingRepository<Price, Strin
 			    " } }" +
 		    "}")
 		    */
-	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
-	Price findByProductIdAndPriceHierarchyAndStartDateAndEndDate(String productId, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate);
+	@Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
+	Price findByProductIdAndPriceHierarchyAndStartDateAndEndDate(String productId, String nodeId, LocalDate startDate, LocalDate endDate);
 
-	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
-	List<Price> findByProductIdInAndHierarchyType(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy);
+	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
+	List<Price> findByProductIdInAndNodeId(List<String> productIds, String nodeId);
 
 //    @Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1, priceInfoList : { $elemMatch : { $or: [{ validTo : { $gte: new Date(?2) }, validFrom : {$lte: new Date(?2)} },{validFrom: {$gte:new Date(?3), $lte: new Date(?2)}} ] } } } }}")
-	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1 } } }")
-    List<Price> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, PriceHierarchy.HierarchyType priceHierarchy, LocalDate startDate, LocalDate endDate);
+	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
+    List<Price> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, String nodeId, LocalDate startDate, LocalDate endDate);
 }
 

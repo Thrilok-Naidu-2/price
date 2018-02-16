@@ -4,6 +4,8 @@ import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
+import static com.marksandspencer.extractor.configuration.Constant.LEVEL_PRICELIST;
+
 import java.util.Arrays;
 
 public class PriceHierarchyFactory {
@@ -11,14 +13,11 @@ public class PriceHierarchyFactory {
 
     private static final String NODE_ID_Z205 = "05";
 
-    private static final String LEVEL = "PriceList";
-
-
     public static PriceHierarchy buildPriceHierarchy(final PriceInfo... priceInfos) {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
         priceHierarchy.setNodeId(NODE_ID_Z200);
-        priceHierarchy.setLevel(LEVEL);
+        priceHierarchy.setLevel(LEVEL_PRICELIST);
         return priceHierarchy;
     }
 

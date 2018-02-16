@@ -1,14 +1,56 @@
-group 'com.marksandspencer'
-version '1.0-SNAPSHOT'
+plugins {
+    id 'com.sourcemuse.mongo' version '1.0.0'
+}
 
-apply plugin: 'java'
-
-sourceCompatibility = 1.8
+mainClassName = "com.marksandspencer.dataextract.Application"
 
 repositories {
     mavenCentral()
+    flatDir {
+        dirs "../gradle/dependencies/dataextract", "../gradle/dependencies"
+    }
+}
+
+jar {
+    baseName = 'price-dataextract-service'
+    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'Price-DataExtract-Service',
+                'Implementation-Version': version
+    }
+}
+
+integrationTest {
+    systemProperties = System.properties
+    runWithMongoDb = true
 }
 
 dependencies {
-    testCompile group: 'junit', name: 'junit', version: '4.12'
+    compile "org.javers:javers-core:3.1.0"
+    compile "com.thoughtworks.xstream:xstream:1.4.9"
+    compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.7.RELEASE"
+    compile "com.fasterxml.jackson.dataformat:jackson-dataformat-csv:2.8.6"
+    compile "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.9.3"
+    compile "org.springframework.boot:spring-boot-starter-test"
+    compile "net.logstash.logback:logstash-logback-encoder:4.8"
+    compile "ch.qos.logback:logback-access:1.2.1"
+    compile "com.microsoft.azure:azure-storage:5.3.1"
+    compile "org.apache.tomcat.embed:tomcat-embed-core"
+
+    compile "com.marksandspencer:mands-springboot-logging:1.0.0"
+    compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
+    compile "com.marksandspencer:blob-framework:0.4"
+    compile "com.marksandspencer:common-utils:0.5"
+
+
+    testCompile "junit:junit:4.12"
+    testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
+    testCompile "io.rest-assured:json-schema-validator:3.0.2"
+    testCompile "org.springframework.boot:spring-boot-starter-test"
+
+    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.0"
+}
+
+mongo {
+    logging 'console'
 }

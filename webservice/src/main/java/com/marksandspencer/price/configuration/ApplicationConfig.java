@@ -2,13 +2,6 @@ package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.price.logging.LoggingFilter;
-import com.marksandspencer.price.repository.PriceRepository;
-import com.marksandspencer.price.service.AdminPriceService;
-import com.marksandspencer.price.service.PriceService;
-import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
-import com.marksandspencer.price.service.impl.AdminPriceServiceMockImpl;
-import com.marksandspencer.price.service.impl.PriceServiceImpl;
-import com.marksandspencer.price.service.impl.PriceServiceMockImpl;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
@@ -53,11 +46,27 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+
+	@Value("${cache.collectionName.glntopricelist}")
+	private String glnToPriceListCacheCollection;
+
+	@Value("${cache.collectionName.glntosapsitecode}")
+	private String glnToSapSiteCodeCacheCollection;
+
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
 	public String getCollectionName() {
 		return collectionName;
+	}
+
+	public String getGlnToPriceListCacheCollection() {
+		return glnToPriceListCacheCollection;
+	}
+
+	public String getGlnToSapSiteCodeCacheCollection() {
+		return glnToSapSiteCodeCacheCollection;
 	}
 
 	@Override
@@ -130,24 +139,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public RestTemplate restTemplate() {
 		return new RestTemplate();
-	}
-
-	@Bean
-	public PriceService priceService(final MockConfig mockConfig, final PriceRepository repo, final PriceHistoryConfig priceHistoryConfig, final SecurityConfig securityConfig, final RestTemplate restTemplate) {
-		if (!mockConfig.getData()) {
-			return new PriceServiceImpl(repo, priceHistoryConfig, securityConfig, restTemplate);
-		} else {
-			return new PriceServiceMockImpl();
-		}
-	}
-
-	@Bean
-	public AdminPriceService adminPriceService(final MockConfig mockConfig, final PriceRepository repo) {
-		if (!mockConfig.getData()) {
-			return new AdminPriceServiceImpl(repo);
-		} else {
-			return new AdminPriceServiceMockImpl();
-		}
 	}
 
 	@Bean
