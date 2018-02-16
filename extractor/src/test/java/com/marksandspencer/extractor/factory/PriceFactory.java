@@ -111,23 +111,33 @@ public class PriceFactory {
 	}
 
 	public static Price getPriceListPriceWithTpr() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy();
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_1)
+						.validTo(VALID_TO_DATE_1)
+						.amount(new BigDecimal(AMOUNT_13))
+						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_2)
+						.amount(new BigDecimal(AMOUNT_23))
+						.build());
 		return buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainSite() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		return buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainAndMultipleCurrencies() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES);
 		return buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
 
 	public static Price getPriceWithMainChainSiteAndTpr() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_1)
 						.validTo(VALID_TO_DATE_1)
@@ -290,7 +300,7 @@ public class PriceFactory {
 						.build()
 		);
 		priceHierarchy.setLevel(LEVEL_PRICELIST);
-		priceHierarchy.setNodeId(NODE_ID_Z200);
+		priceHierarchy.setNodeId(NODE_ID_Z205);
 		return buildPrice(CREATED_TIMESTAMP_DIRC, PRODUCT_ID_DIRC, priceHierarchy);
 	}
 }

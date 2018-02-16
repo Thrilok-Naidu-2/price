@@ -238,8 +238,8 @@ public class PriceAcceptanceTest {
 		addMessageFromFile(FILENAME_PRICES_STORE, storePricemessageList);
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 
-		processMessage(i0165Topic, storePricemessageList);
 		processMessage(i0020Topic, priceListMessageList);
+		processMessage(i0165Topic, storePricemessageList);
 
 		expect(PriceFactory.getStorePriceAndPriceList());
 

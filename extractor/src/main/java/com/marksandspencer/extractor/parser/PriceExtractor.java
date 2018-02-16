@@ -33,6 +33,7 @@ public class PriceExtractor {
 	@Autowired
 	private M032Service m032Service;
 
+	@Autowired
 	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
