@@ -8,10 +8,15 @@
         {
           "validFrom":"2017-05-12",
           "validTo":"9999-12-31",
-          "amount":"30.00",
+
           "conditionType":"Retail",
-          "currency":"GBP",
-          "unitQty":1,
+          "priceByCurrency":[
+           {
+            "currency":"GBP",
+            "amount":"30.00",
+            "unitQty":1
+           }
+           ],
           "unitOfPrice":"EA",
           "conditionTypeSap":"VKP0",
           "markdownIndicator":false
