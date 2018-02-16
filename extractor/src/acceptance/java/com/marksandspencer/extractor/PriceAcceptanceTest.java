@@ -1,12 +1,11 @@
 package com.marksandspencer.extractor;
 
-
-import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
+import com.marksandspencer.extractor.domain.persistence.Price;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
@@ -50,6 +49,8 @@ public class PriceAcceptanceTest {
 
 	private static String articleNo = "000000060121084006";
 
+	private static String articleNoDIRC = "000000000022335090";
+
 	private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
 	private final String priceFileWithMainChainAndMultipleCurrencies = "sample-price-mainchain-multiple-currencies.xml";
@@ -72,7 +73,7 @@ public class PriceAcceptanceTest {
 
 	private final String storePriceMessageWithMultipleCurrencies = "store-price-multiple-currencies.xml";
 
-	private final String emptyPriceMessage = "empty-price.xml";
+	private final String priceFileWithDircMessage = "sample-price-dirc.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -110,6 +111,7 @@ public class PriceAcceptanceTest {
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
+		priceRepository.delete(articleNoDIRC);
 	}
 
 	@Test
@@ -190,6 +192,14 @@ public class PriceAcceptanceTest {
 	}
 
 	@Test
+	public void shouldSaveDircMessage() throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		addMessageFromFile(priceFileWithDircMessage, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
+		assertResponseForDirc();
+	}
+
+	@Test
 	public void shouldSaveStorePriceMessageWithMultipleCurrencies() throws Exception {
 		addMessageFromFile(storePriceMessageWithMultipleCurrencies, storePricemessageList);
 		processMessage(i0165Topic, storePricemessageList);
@@ -203,13 +213,6 @@ public class PriceAcceptanceTest {
 		processMessage(i0020Topic, priceListMessageList);
 		processMessage(i0165Topic, storePricemessageList);
 		assertResponseForStorePriceAndPriceListMessage();
-	}
-
-	@Test
-	public void shouldSaveEmptyPrice() throws Exception {
-		addMessageFromFile(emptyPriceMessage, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForEmptyPrice();
 	}
 
 	private void addMessageFromFile(final String message, List<String> messageList) throws Exception {
@@ -300,10 +303,10 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertResponseForEmptyPrice() {
-		final Price expected = PriceFactory.buildEmptyPrice();
-		final Price actual = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expected, actual);
+	private void assertResponseForDirc() {
+		final Price expectedPrice = PriceFactory.getPriceWithDirc();
+		final Price actualPrice = findByArticleNo(articleNoDIRC);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
 

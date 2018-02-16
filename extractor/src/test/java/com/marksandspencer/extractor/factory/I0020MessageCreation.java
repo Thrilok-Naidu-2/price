@@ -54,13 +54,14 @@ public class I0020MessageCreation {
 		return uomMessageList;
 	}*/
 
-	public List<I0020Message.AssortmentList> createAssortmentList(final String articleNo, final String siteNo, final String baseUom, final List<I0020Message.Uom> uomList) {
+	public List<I0020Message.AssortmentList> createAssortmentList(final String articleNo, final String siteNo, final String baseUom, final List<I0020Message.Uom> uomList, final String assortmentListChangeIndicator) {
 		final List<I0020Message.AssortmentList> assortmentLists = new ArrayList<>();
 		final I0020Message.AssortmentList assortmentList = new I0020Message.AssortmentList();
 		assortmentList.setArticleNo(articleNo);
 		assortmentList.setSiteNo(siteNo);
 		assortmentList.setBaseUom(baseUom);
 		assortmentList.setUoms(uomList);
+		assortmentList.setAssortmentListChangeIndicator(assortmentListChangeIndicator);
 		assortmentLists.add(assortmentList);
 		return assortmentLists;
 	}

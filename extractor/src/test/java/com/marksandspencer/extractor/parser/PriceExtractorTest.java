@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
@@ -20,6 +21,12 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
 
+import static com.marksandspencer.extractor.configuration.Constant.DIRC;
+import static com.marksandspencer.extractor.configuration.Constant.MODI;
+import static com.marksandspencer.extractor.configuration.Constant.EA;
+import static com.marksandspencer.extractor.configuration.Constant.RETAIL;
+import static com.marksandspencer.extractor.configuration.Constant.GBP;
+
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertTrue;
@@ -39,10 +46,6 @@ public class PriceExtractorTest {
 
 	private static final String outlet = "OUTLET";
 
-	private static final String baseUom = "EA";
-
-	private static final String RETAIL = "RETAIL";
-
 	private static final String TEMPORARY_PRICE_REDUCTION = "TPR";
 
 	private static final String fromDate = "2017-05-09";
@@ -53,8 +56,6 @@ public class PriceExtractorTest {
 
 	private static final String markdownAmount = "13.00";
 
-	private static final String currencyKey = "GBP";
-
 	private static final String CURRENCY_EURO = "EUR";
 
 	private static final int UNIT_QUANTITY = 1;
@@ -64,6 +65,9 @@ public class PriceExtractorTest {
 
 	@Mock
 	private M031Service m031Service;
+
+	@Mock
+	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
 	@InjectMocks
 	private PriceExtractor priceExtractor;
@@ -95,36 +99,33 @@ public class PriceExtractorTest {
 	}
 
 	@Test
-	public void shouldReturnFullPriceForMainChainSite() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain();
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message);
-		assertResponseForMainChainSite(priceList);
-	}
-
-
-	@Test
-	public void shouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown();
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message);
-		assertPriceListResponseForPromotionalPrice(priceList);
+	public void shouldReturnFullPriceForMainChainSiteModi() throws Exception {
+		validateShouldReturnFullPriceForMainChainSite(MODI);
 	}
 
 	@Test
-	public void shouldReturnFullPriceForMainChainWithMultipleCurrencies() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChainWithMultipleCurrencies();
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message);
-		assertResponseForMainChainWithMultipleCurrencies(priceList);
+	public void shouldReturnFullPriceForMainChainSiteDirc() throws Exception {
+		validateShouldReturnFullPriceForMainChainSite(DIRC);
 	}
 
 	@Test
-	public void shouldReturnFullPriceForOutletSite() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet();
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z205);
-		final List<Price> priceList = priceExtractor.parse(i0020Message);
-		assertResponseForOutletSite(priceList);
+	public void shouldReturnPriceListWithFullPriceAndMarkDownPriceModi() throws Exception {
+		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(MODI);
+	}
+
+	@Test
+	public void shouldReturnPriceListWithFullPriceAndMarkDownPriceDirc() throws Exception {
+		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(DIRC);
+	}
+
+	@Test
+	public void shouldReturnFullPriceForOutletSiteModi() throws Exception {
+		validateShouldReturnFullPriceForOutletSite(MODI);
+	}
+
+	@Test
+	public void shouldReturnFullPriceForOutletSiteDirc() throws Exception {
+		validateShouldReturnFullPriceForOutletSite(DIRC);
 	}
 
 	@Test
@@ -135,10 +136,40 @@ public class PriceExtractorTest {
 	}
 
 	@Test
-	public void shouldReturnStorePriceForMultipleCurrencies() {
-		final I0165Message i0165Message = i0165MessageAssembly.assembleDataForMultipleCurrencies();
-		final List<Price> priceList = storePriceExtractor.parse(i0165Message);
-		assertResponseForStorePriceWithMultipleCurrencies(priceList);
+	public void shouldReturnFullPriceForMainChainDircWithMultipleCurrencies() throws Exception {
+		validateShouldReturnFullPriceForMainChainWithMultipleCurrencies(DIRC);
+	}
+
+	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(final String assortmentListChangeIndicator) throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(assortmentListChangeIndicator);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
+		assertPriceListResponseForPromotionalPrice(priceList);
+	}
+
+	private void validateShouldReturnFullPriceForOutletSite(final String assortmentListChangeIndicator) throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet(assortmentListChangeIndicator);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z205);
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
+		assertResponseForOutletSite(priceList);
+	}
+
+	private void validateShouldReturnFullPriceForMainChainSite(final String assortmentListChangeIndicator) throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain(assortmentListChangeIndicator);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
+		assertResponseForMainChainSite(priceList);
+	}
+
+	private void validateShouldReturnFullPriceForMainChainWithMultipleCurrencies(final String assortmentListChangeIndicator) throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChainWithMultipleCurrencies(assortmentListChangeIndicator);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
+		assertResponseForMainChainWithMultipleCurrencies(priceList);
 	}
 
 	private void assertResponseForMainChainSite(final List<Price> priceList) {
@@ -203,14 +234,14 @@ public class PriceExtractorTest {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
-		priceInfo.setUnitOfPrice(baseUom);
+		priceInfo.setUnitOfPrice(EA);
 		return priceInfo;
 	}
 
 	private List<PriceByCurrency> createFullPriceByCurrencyForAssertion() {
 		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
-		priceByCurrency.setCurrency(currencyKey);
+		priceByCurrency.setCurrency(GBP);
 		priceByCurrency.setUnitQty(UNIT_QUANTITY);
 		priceByCurrency.setAmount(new BigDecimal(fullpriceAmount));
 		priceByCurrencyList.add(priceByCurrency);
@@ -220,7 +251,7 @@ public class PriceExtractorTest {
 	private List<PriceByCurrency> createFullPriceWithMultipleCurrenciesForAssertion() {
 		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 		final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
-		priceByCurrency1.setCurrency(currencyKey);
+		priceByCurrency1.setCurrency(GBP);
 		priceByCurrency1.setUnitQty(UNIT_QUANTITY);
 		priceByCurrency1.setAmount(new BigDecimal(fullpriceAmount));
 		priceByCurrencyList.add(priceByCurrency1);
@@ -235,7 +266,7 @@ public class PriceExtractorTest {
 	private List<PriceByCurrency> createMarkDownPriceByCurrencyForAssertion() {
 		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
-		priceByCurrency.setCurrency(currencyKey);
+		priceByCurrency.setCurrency(GBP);
 		priceByCurrency.setUnitQty(UNIT_QUANTITY);
 		priceByCurrency.setAmount(new BigDecimal(markdownAmount));
 		priceByCurrencyList.add(priceByCurrency);
@@ -245,7 +276,7 @@ public class PriceExtractorTest {
 	private List<PriceByCurrency> createMarkDownPriceWithMultipleCurrencesForAssertion() {
 		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
-		priceByCurrency.setCurrency(currencyKey);
+		priceByCurrency.setCurrency(GBP);
 		priceByCurrency.setUnitQty(UNIT_QUANTITY);
 		priceByCurrency.setAmount(new BigDecimal(markdownAmount));
 		final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
