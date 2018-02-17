@@ -64,6 +64,8 @@ security:
 
 kafka:
   bootstrap-server: 51.140.97.12:9092
+  i0020:
+    topic: I0020
   timeout: 10000
   group: dev_priceextractor_08
   handler:
