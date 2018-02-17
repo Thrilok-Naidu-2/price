@@ -75,7 +75,7 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_ORGANISATION_OLD = "sample-price-organisation-old.xml";
 
-	private static final String FILENAME_PRICES_PRICELIST_PAST_CURRENT_FUTURE = "sample-price-pricelist-past-current-future.xml";
+	private static final String FILENAME_PRICES_PRICELIST_PAST_CURRENT_FUTURE = "sample-price-pricelist-current-future.xml";
 
 	private static final String FILENAME_PRICES_DIRC = "sample-price-dirc.xml";
 
@@ -213,7 +213,7 @@ public class PriceAcceptanceTest {
 	}
 
 	@Test
-	public void shouldSavePrices_PriceList_UpdatingExistingPrice() throws Exception {
+	public void shouldSavePrices_PriceList_UpdatePriceStartDateWithCurrentTimestamp() throws Exception {
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		addMessageFromFile(FILENAME_PRICES_PRICELIST_PAST_CURRENT_FUTURE, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
@@ -273,13 +273,10 @@ public class PriceAcceptanceTest {
 	}
 
 	@Test
-	public void shouldSavePrice_Empty() throws Exception {
+	public void shouldIgnoreEmptyPriceAndSaveNextPrice() throws Exception {
 		addMessageFromFile(FILENAME_PRICES_EMPTY, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-
-		expect(PriceFactory.buildEmptyPrice());
-
-		assertActualIsExpected();
+		assertResponseForEmptyPrice();
 	}
 
 	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
@@ -351,6 +348,12 @@ public class PriceAcceptanceTest {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
 		assertThat(diff.getChanges()).hasSize(0);
+	}
+
+	private void assertResponseForEmptyPrice() {
+		final Price expected = PriceFactory.getPriceWithMainChainSite();
+		final Price actual = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expected, actual);
 	}
 
 	private Price findByArticleNo(final String productId) {

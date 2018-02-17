@@ -1,8 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
-
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.utils.datetime.InstantUtils;
@@ -12,8 +11,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
-
-import static com.marksandspencer.extractor.configuration.Constant.LEVEL_PRICELIST;
 
 public class PriceFactory {
 
@@ -59,7 +56,9 @@ public class PriceFactory {
 
 	private static final LocalDate VALID_TO_DATE_5 = LocalDate.parse("2017-12-30");
 
-	private static final String PRICE_TYPE_INDICATOR_PROMOTIONAL = "TPR";
+	private static final LocalDate VALID_FROM_DATE_CREATED_TIMESTAMP = LocalDate.parse("2017-05-12");
+
+	private static final PriceEnums.ConditionType PRICE_TYPE_INDICATOR_PROMOTIONAL = PriceEnums.ConditionType.TPR;
 
 	private static final String NODE_ID_Z200 = "1000";
 
@@ -67,15 +66,23 @@ public class PriceFactory {
 
 	private static final String NODE_ID_Z205 = "05";
 
-	private static final String STORE_ID = "0000002148";
+	private static final String STORE_ID = "2148";
 
 	private static final String DIRC_AMOUNT = "1.00";
 
-	private static final LocalDate VALID_TO_DATE_FROM_DIRC = LocalDate.parse("2017-06-13");
+	private static final LocalDate VALID_TO_DATE_FROM_DIRC_1 = LocalDate.parse("2014-03-25");
 
-	private static final LocalDate VALID_TO_DATE_TO_DIRC = LocalDate.parse("9999-12-31");
+	private static final LocalDate VALID_TO_DATE_TO_DIRC_1 = LocalDate.parse("2014-08-04");
 
-	private static final String RETAIL = "RETAIL";
+	private static final LocalDate VALID_TO_DATE_FROM_DIRC_2 = LocalDate.parse("2014-08-05");
+
+	private static final LocalDate VALID_TO_DATE_TO_DIRC_2 = LocalDate.parse("2017-06-12");
+
+	private static final LocalDate VALID_TO_DATE_FROM_DIRC_3 = LocalDate.parse("2017-06-13");
+
+	private static final LocalDate VALID_TO_DATE_TO_DIRC_3 = LocalDate.parse("9999-12-31");
+
+	private static final PriceEnums.ConditionType RETAIL = PriceEnums.ConditionType.RETAIL;
 
 	private static final String CURRENCY_GBP = "GBP";
 
@@ -100,11 +107,6 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static Price buildEmptyPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy();
-		return buildPrice(CREATED_TIMESTAMP_DEFAULT, priceHierarchy);
-	}
-
 	public static Price getPriceListPrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		return buildPrice(CREATED_TIMESTAMP_DEFAULT, priceHierarchy);
@@ -113,10 +115,11 @@ public class PriceFactory {
 	public static Price getPriceListPriceWithTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_1)
+						.validFrom(VALID_FROM_DATE_CREATED_TIMESTAMP)
 						.validTo(VALID_TO_DATE_1)
 						.amount(new BigDecimal(AMOUNT_13))
 						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
+						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_2)
@@ -139,10 +142,11 @@ public class PriceFactory {
 	public static Price getPriceWithMainChainSiteAndTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_1)
+						.validFrom(VALID_FROM_DATE_CREATED_TIMESTAMP)
 						.validTo(VALID_TO_DATE_1)
 						.amount(new BigDecimal(AMOUNT_13))
-						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
+						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_2)
@@ -157,15 +161,15 @@ public class PriceFactory {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 					.validFrom(VALID_FROM_DATE_DEFAULT)
-					.validTo(VALID_FROM_DATE_DEFAULT.plusMonths(1))
+					.validTo(VALID_FROM_DATE_DEFAULT.plusMonths(2))
 					.build(),
 				new PriceInfoBuilder()
-					.validFrom(VALID_FROM_DATE_DEFAULT.plusMonths(1).plusDays(1))
+					.validFrom(VALID_FROM_DATE_DEFAULT.plusMonths(2).plusDays(1))
 					.amount(new BigDecimal(AMOUNT_13))
 					.build()
 		);
 
-		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-07-03T07:46:57Z"), priceHierarchy);
+		return PriceFactory.buildPrice(InstantUtils.fromIsoDateTime("2017-07-13T07:46:57Z"), priceHierarchy);
 	}
 
 	public static Price getPriceListAndOrganisationPrice() {
@@ -188,7 +192,7 @@ public class PriceFactory {
 	}
 
 	public static Price getExistingPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(Constant.OUTLET, PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205, PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
@@ -199,9 +203,9 @@ public class PriceFactory {
 
 	//Factory to Test Date Split
 	public static Price getPriceWithMainChainHierarchyTypeAndPastAndFutureDates() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_1)
+						.validFrom(VALID_FROM_DATE_DEFAULT)
 						.validTo(VALID_TO_DATE_1)
 						.amount(new BigDecimal(AMOUNT_13))
 						.build(),
@@ -289,17 +293,28 @@ public class PriceFactory {
 	public static Price getPriceWithDirc() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_FROM_DIRC)
-						.validTo(VALID_TO_DATE_TO_DIRC)
+						.validFrom(VALID_TO_DATE_FROM_DIRC_1)
+						.validTo(VALID_TO_DATE_TO_DIRC_1)
 						.amount(new BigDecimal(DIRC_AMOUNT))
 						.priceTypeCondition(RETAIL)
-				        .currency(CURRENCY_GBP)
-		                .unitOfPrice(UNIT_OF_PRICE_EA)
-						.unitQty(1)
+						.markdownIndicator(false)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FROM_DIRC_2)
+						.validTo(VALID_TO_DATE_TO_DIRC_2)
+						.amount(new BigDecimal(DIRC_AMOUNT))
+						.priceTypeCondition(RETAIL)
+						.markdownIndicator(false)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FROM_DIRC_3)
+						.validTo(VALID_TO_DATE_TO_DIRC_3)
+						.amount(new BigDecimal(DIRC_AMOUNT))
+						.priceTypeCondition(RETAIL)
 		                .markdownIndicator(false)
 						.build()
 		);
-		priceHierarchy.setLevel(LEVEL_PRICELIST);
+		priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
 		priceHierarchy.setNodeId(NODE_ID_Z205);
 		return buildPrice(CREATED_TIMESTAMP_DIRC, PRODUCT_ID_DIRC, priceHierarchy);
 	}

@@ -54,7 +54,7 @@ public class PriceMessageUpdateHandler {
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (priceHelper.checkPriceIsLatest(newPrice)) {
 				Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice);
-				logger.info("updatedPrice : " + updatedNewPrice);
+				//logger.info("updatedPrice : " + updatedNewPrice);
 
 				if (existingPrice == null) {
 					priceRepository.save(updatedNewPrice);
@@ -75,7 +75,7 @@ public class PriceMessageUpdateHandler {
 		List<PriceHierarchy> priceHierarchies =  priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
 		if (priceHierarchies.size() > 0) {
 			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice);
-			logger.info("priceWithMergedDates : " + priceWithMergedDates);
+			//logger.info("priceWithMergedDates : " + priceWithMergedDates);
 
 			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
 			priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
