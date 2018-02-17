@@ -1,6 +1,6 @@
 //price-Service-extractor-gradle
 
-mainClassName = "com.marksandspencer.price.ExtractorApplication"
+mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
     baseName = 'price-service-extractor'
