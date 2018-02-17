@@ -17,16 +17,19 @@ public class PriceInfo {
 	private LocalDate validTo;
 
 	@JsonProperty
-    private String priceTypeCondition;
+	private PriceEnums.ConditionType conditionType;
 
 	@JsonProperty
 	private List<PriceByCurrency> priceByCurrencyList;
 
 	@JsonProperty
-	private String unitOfPrice;
+	private PriceEnums.UnitOfPrice unitOfPrice;
 
 	@JsonProperty
 	private boolean markdownIndicator;
+
+	@JsonProperty
+	private PriceEnums.ConditionTypeSap conditionTypeSap;
 
 	public LocalDate getValidFrom() {
 		return validFrom;
@@ -52,20 +55,20 @@ public class PriceInfo {
 		this.priceByCurrencyList = priceByCurrencyList;
 	}
 
-	public String getUnitOfPrice() {
+	public PriceEnums.UnitOfPrice getUnitOfPrice() {
 		return unitOfPrice;
 	}
 
-	public void setUnitOfPrice(String unitOfPrice) {
+	public void setUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
 		this.unitOfPrice = unitOfPrice;
 	}
 
-	public String getPriceTypeCondition() {
-		return priceTypeCondition;
+	public PriceEnums.ConditionType getConditionType() {
+		return conditionType;
 	}
 
-	public void setPriceTypeCondition(final String priceTypeCondition) {
-		this.priceTypeCondition = priceTypeCondition;
+	public void setConditionType(final PriceEnums.ConditionType priceTypeCondition) {
+		this.conditionType = priceTypeCondition;
 	}
 
 	public boolean isMarkdownIndicator() {
@@ -76,16 +79,25 @@ public class PriceInfo {
 		this.markdownIndicator = markdownIndicator;
 	}
 
+	public PriceEnums.ConditionTypeSap getConditionTypeSap() {
+		return conditionTypeSap;
+	}
+
+	public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
+		this.conditionTypeSap = conditionTypeSap;
+	}
+
 
 	@Override
 	public String toString() {
 		return "PriceInfo{"
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo.toString() + '\''
-				+ ", priceTypeCondition='" + priceTypeCondition + '\''
+				+ ", conditionType='" + conditionType + '\''
 				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
 				+ ", unitOfPrice='" + unitOfPrice + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
+				+ ", conditionTypeSap='" + conditionTypeSap + '\''
 				+ '}';
 	}
 
@@ -100,10 +112,11 @@ public class PriceInfo {
 		return new EqualsBuilder()
 				.append(validFrom, priceInfo.validFrom)
 				.append(validTo, priceInfo.validTo)
-				.append(priceTypeCondition, priceInfo.priceTypeCondition)
+				.append(conditionType, priceInfo.conditionType)
 				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
 				.append(unitOfPrice, priceInfo.unitOfPrice)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
+				.append(conditionTypeSap, priceInfo.conditionTypeSap)
 				.isEquals();
 	}
 
@@ -112,10 +125,11 @@ public class PriceInfo {
 		return new HashCodeBuilder(17, 37)
 				.append(validFrom)
 				.append(validTo)
-				.append(priceTypeCondition)
+				.append(conditionType)
 				.append(priceByCurrencyList)
 				.append(unitOfPrice)
 				.append(markdownIndicator)
+				.append(conditionTypeSap)
 				.toHashCode();
 	}
 }

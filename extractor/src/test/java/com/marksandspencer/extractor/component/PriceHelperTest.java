@@ -84,7 +84,7 @@ public class PriceHelperTest {
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsHavingTwoRetailPriceAndOneTemporaryPriceReduction() {
 		List<PriceInfo> newPriceInfoList = PriceInfoFactory.buildNewPriceInfoList();
-		List<PriceInfo> actualDatesInSequence = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfoList, Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList, Instant.now());
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.buildExpectedArrangedPriceInfoList();
 
 		assertEquals(expectedDatesinSequence, actualDatesInSequence);
@@ -93,7 +93,7 @@ public class PriceHelperTest {
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsHavingOneTemporaryPriceReductionAndOneRetailPrice() {
 		List<PriceInfo> newPriceInfoList = PriceInfoFactory.buildNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPriceList();
-		List<PriceInfo> actualDatesInSequence = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfoList, Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList, Instant.now());
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.buildExpectedNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPriceList();
 
 		assertEquals(expectedDatesinSequence, actualDatesInSequence);
@@ -102,17 +102,8 @@ public class PriceHelperTest {
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsStartingWithOneTemporaryPriceReductionAndTwoRetailPrice() {
 		List<PriceInfo> newPriceInfoList = PriceInfoFactory.buildNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPriceList();
-		List<PriceInfo> actualDatesInSequence = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfoList, Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList, Instant.now());
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.buildExpectedNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPriceList();
-
-		assertEquals(expectedDatesinSequence, actualDatesInSequence);
-	}
-
-	@Test
-	public void shouldFilterPastDatesAndArrangeDatesInSequence() {
-		List<PriceInfo> newPriceInfoList = PriceInfoFactory.buildNewPriceInfoProductsWithPastCurrentAndFutureRecordsList();
-		List<PriceInfo> actualDatesInSequence = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfoList, Instant.now());
-		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.buildExpectedPriceInfoProductsWithPastCurrentAndFutureRecordsList();
 
 		assertEquals(expectedDatesinSequence, actualDatesInSequence);
 	}

@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import java.math.BigDecimal;
@@ -13,17 +14,18 @@ public class PriceInfoFactory {
 
 	private static final LocalDate VALID_TO_DATE_1 = LocalDate.parse("2017-07-29");
 
-	private static final LocalDate VALID_FROM_DATE_2 = LocalDate.parse("2017-08-10");
+	private static final LocalDate VALID_FROM_DATE_2 = LocalDate.parse("2017-08-14");
 
 	private static final LocalDate VALID_TO_DATE_2 = LocalDate.parse("2025-12-31");
 
 
-	private static final String TEMP_PRICE_REDUCTION = "TPR";
+	private static final PriceEnums.ConditionType TEMP_PRICE_REDUCTION = PriceEnums.ConditionType.TPR;
 
 	private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
 	private static final BigDecimal AMOUNT_14 = new BigDecimal("2.10");
 
+	private static final LocalDate VALID_FROM_DATE_3 = LocalDate.parse("2017-08-14");
 
 	public static PriceInfo buildPriceInfo() {
 		return new PriceInfoBuilder()
@@ -63,13 +65,13 @@ public class PriceInfoFactory {
 		return Arrays.asList(
 				buildPriceInfoValidRelativeToToday(-2, 10),
 				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(11))
-					.validTo(getDateInDaysFromToday(20))
-					.priceTypeCondition(TEMP_PRICE_REDUCTION)
-					.build(),
+						.validFrom(getDateInDaysFromToday(11))
+						.validTo(getDateInDaysFromToday(20))
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
+						.build(),
 				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(11))
-					.build()
+						.validFrom(getDateInDaysFromToday(11))
+						.build()
 		);
 	}
 
@@ -79,7 +81,7 @@ public class PriceInfoFactory {
 				new PriceInfoBuilder()
 						.validFrom(getDateInDaysFromToday(11))
 						.validTo(getDateInDaysFromToday(20))
-						.priceTypeCondition(TEMP_PRICE_REDUCTION)
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(getDateInDaysFromToday(21))
@@ -94,13 +96,13 @@ public class PriceInfoFactory {
 	public static List<PriceInfo> buildNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPriceList() {
 		return Arrays.asList(
 				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(-11))
-					.validTo(getDateInDaysFromToday(20))
-					.priceTypeCondition(TEMP_PRICE_REDUCTION)
-					.build(),
+						.validFrom(getDateInDaysFromToday(-11))
+						.validTo(getDateInDaysFromToday(20))
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
+						.build(),
 				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(11))
-					.build()
+						.validFrom(getDateInDaysFromToday(11))
+						.build()
 		);
 	}
 
@@ -109,7 +111,7 @@ public class PriceInfoFactory {
 				new PriceInfoBuilder()
 						.validFrom(getDateInDaysFromToday(-11))
 						.validTo(getDateInDaysFromToday(20))
-						.priceTypeCondition(TEMP_PRICE_REDUCTION)
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(getDateInDaysFromToday(21))
@@ -120,14 +122,14 @@ public class PriceInfoFactory {
 	public static List<PriceInfo> buildNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPriceList() {
 		return Arrays.asList(
 				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(-11))
-					.validTo(getDateInDaysFromToday(20))
-					.priceTypeCondition(TEMP_PRICE_REDUCTION)
-					.build(),
+						.validFrom(getDateInDaysFromToday(-11))
+						.validTo(getDateInDaysFromToday(20))
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
+						.build(),
 				buildPriceInfoValidRelativeToToday(-11, 30),
 				new PriceInfoBuilder()
-					.validFrom(getDateInDaysFromToday(31))
-					.build()
+						.validFrom(getDateInDaysFromToday(31))
+						.build()
 		);
 	}
 
@@ -136,7 +138,7 @@ public class PriceInfoFactory {
 				new PriceInfoBuilder()
 						.validFrom(getDateInDaysFromToday(-11))
 						.validTo(getDateInDaysFromToday(20))
-						.priceTypeCondition(TEMP_PRICE_REDUCTION)
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
 						.build(),
 				buildPriceInfoValidRelativeToToday(21, 30),
 				new PriceInfoBuilder()
@@ -170,9 +172,10 @@ public class PriceInfoFactory {
 
 	public static PriceInfo buildStorePriceInfoList() {
 		return new PriceInfoBuilder()
-				.validFrom(VALID_FROM_DATE_2)
+				.validFrom(VALID_FROM_DATE_3)
 				.validTo(VALID_TO_DATE_2)
 				.priceTypeCondition(TEMP_PRICE_REDUCTION)
+				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 				.amount(AMOUNT_14)
 				.currency("EUR")
 				.build();
@@ -183,6 +186,7 @@ public class PriceInfoFactory {
 			            .validFrom(VALID_FROM_DATE_2)
 				        .validTo(VALID_TO_DATE_2)
 				     	.priceTypeCondition(TEMP_PRICE_REDUCTION)
+						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 						//	.amount(AMOUNT_14)
 						//.currency("EUR")
 						.buildStorePriceWithMultipleCurrencies();

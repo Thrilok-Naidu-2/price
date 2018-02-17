@@ -1,10 +1,11 @@
 package com.marksandspencer.extractor.parser;
 
 import com.google.common.base.Strings;
+import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
@@ -56,7 +57,7 @@ public class PriceExtractor {
 						Price price = createPrice(assortmentList, createdTimeStamp, nodeId);
 						priceList.add(price);
 					} catch (Exception exception) {
-						logger.error("Exception while creating price or setting price attributes", exception);
+						logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
 					}
 				}
 			}
@@ -81,40 +82,34 @@ public class PriceExtractor {
 		MDC.put("nodeId", nodeId);
 		priceHierarchy.setNodeId(nodeId);
 
-		final String priceLevel = getPriceLevel(nodeId);
+		final PriceEnums.Level priceLevel = getPriceLevel(nodeId);
 
 		priceHierarchy.setLevel(priceLevel);
+		final String baseUom = assortmentList.getBaseUom();
+
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
-		final List<PriceInfo> priceInfoList = uoms.stream().filter(PriceExtractor::isValidUom).map(PriceExtractor::createPriceInfo).findFirst().orElse(null);
+		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo(uom)).findFirst().orElse(null);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
 
-	private String getPriceLevel(final String nodeId) {
+	private PriceEnums.Level getPriceLevel(final String nodeId) {
 		try {
 			final boolean isOrganisationPriceLevel = m032Service.contains(nodeId);
-			return isOrganisationPriceLevel ? Constant.LEVEL_ORGANISATION : Constant.LEVEL_PRICELIST;
+			return isOrganisationPriceLevel ? PriceEnums.Level.ORGANISATION : PriceEnums.Level.PRICELIST;
 		} catch (final Exception e) {
 			throw new RuntimeException("Exception While getting price level from M032 ", e);
 		}
 	}
 
-	private static boolean isValidUom(I0020Message.Uom uom) {
-		return isEaOrKgUom(uom) && isUomWithConditions(uom);
+	private boolean isUomMatchingBaseUom(I0020Message.Uom uom, final String baseUom) {
+		return uom.getUom().equalsIgnoreCase(baseUom);
 	}
 
-	private static boolean isEaOrKgUom(I0020Message.Uom uom) {
-		return uom.getUom().equalsIgnoreCase(Constant.EA) || uom.getUom().equalsIgnoreCase(Constant.KG);
-	}
-
-	private static boolean isUomWithConditions(I0020Message.Uom uom) {
-		return uom.getConditions() != null;
-	}
-
-	private static List<PriceInfo> createPriceInfo(I0020Message.Uom uom) {
+	private List<PriceInfo> createPriceInfo(I0020Message.Uom uom) {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
 		final String unitOfPrice = uom.getUom();
 		boolean markdownIndicator = false;
@@ -123,12 +118,12 @@ public class PriceExtractor {
 		try {
 			for (I0020Message.Condition condition : uomConditions) {
 				final PriceInfo priceInfo = new PriceInfo();
-				priceInfo.setUnitOfPrice(unitOfPrice);
-				final String priceTypeCondition = condition.getConditionType().equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.RETAIL : Constant.TPR;
+				priceInfo.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(unitOfPrice));
+				priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
 				if (condition.getMarkdownIndicator() != null) {
 					markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
 				}
-				priceInfo.setPriceTypeCondition(priceTypeCondition);
+				priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
 				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 			    List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
 				for (I0020Message.ConditionValue conditionValue : conditionValues) {
@@ -147,7 +142,7 @@ public class PriceExtractor {
 				priceInfoList.add(priceInfo);
 			}
 		} catch (Exception exception) {
-			throw new RuntimeException("Exception While creating price info from uomCondition", exception);
+			throw new RuntimeException("Exception While creating price info from uomCondition : " + exception);
 		}
 
 		return priceInfoList;

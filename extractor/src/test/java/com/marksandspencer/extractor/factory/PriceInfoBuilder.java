@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 
@@ -20,7 +21,7 @@ public class PriceInfoBuilder {
 
     private static final BigDecimal AMOUNT_2 = new BigDecimal("2.10");
 
-    private String priceTypeCondition = "RETAIL";
+    private PriceEnums.ConditionType priceTypeCondition = PriceEnums.ConditionType.RETAIL;
 
     private String currency = "GBP";
 
@@ -28,9 +29,12 @@ public class PriceInfoBuilder {
 
     private int unitQty = 1;
 
-    private String unitOfPrice = "EA";
+    private PriceEnums.UnitOfPrice unitOfPrice = PriceEnums.UnitOfPrice.EA;
 
     private boolean markdownIndicator;
+
+    private PriceEnums.ConditionTypeSap conditionTypeSap = PriceEnums.ConditionTypeSap.VKP0;
+
 
     public PriceInfoBuilder validFrom(final LocalDate date) {
         this.validFrom = date;
@@ -47,7 +51,7 @@ public class PriceInfoBuilder {
         return this;
     }
 
-    public PriceInfoBuilder priceTypeCondition(final String priceTypeCondition) {
+    public PriceInfoBuilder priceTypeCondition(final PriceEnums.ConditionType priceTypeCondition) {
         this.priceTypeCondition = priceTypeCondition;
         return this;
     }
@@ -62,7 +66,7 @@ public class PriceInfoBuilder {
         return this;
     }
 
-    public PriceInfoBuilder unitOfPrice(final String unitOfPrice) {
+    public PriceInfoBuilder unitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice) {
         this.unitOfPrice = unitOfPrice;
         return this;
     }
@@ -72,11 +76,16 @@ public class PriceInfoBuilder {
         return this;
     }
 
+    public PriceInfoBuilder conditionTypeSap(final PriceEnums.ConditionTypeSap  conditionTypeSap) {
+        this.conditionTypeSap = conditionTypeSap;
+        return this;
+    }
+
     public PriceInfo build() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
-        priceInfo.setPriceTypeCondition(priceTypeCondition);
+        priceInfo.setConditionType(priceTypeCondition);
 
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
         final PriceByCurrency priceByCurrency = new PriceByCurrency();
@@ -87,7 +96,7 @@ public class PriceInfoBuilder {
         priceInfo.setPriceByCurrencyList(priceByCurrencyList);
         priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
-
+        priceInfo.setConditionTypeSap(conditionTypeSap);
         return priceInfo;
     }
 
@@ -95,7 +104,7 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
-        priceInfo.setPriceTypeCondition(priceTypeCondition);
+        priceInfo.setConditionType(priceTypeCondition);
         priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
@@ -110,6 +119,8 @@ public class PriceInfoBuilder {
         priceByCurrency2.setCurrency(CURRENCY_EURO);
         priceByCurrencyList.add(priceByCurrency2);
         priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+        priceInfo.setConditionTypeSap(conditionTypeSap);
+
         return priceInfo;
     }
 
@@ -117,7 +128,7 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
-        priceInfo.setPriceTypeCondition(priceTypeCondition);
+        priceInfo.setConditionType(priceTypeCondition);
         priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
@@ -132,6 +143,8 @@ public class PriceInfoBuilder {
         priceByCurrency2.setCurrency(currency);
         priceByCurrencyList.add(priceByCurrency2);
         priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+        priceInfo.setConditionTypeSap(conditionTypeSap);
+
         return priceInfo;
     }
 }

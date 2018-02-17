@@ -7,12 +7,10 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
-import static java.util.Arrays.stream;
-
 public class PriceHierarchy {
 
 	@JsonProperty
-	private String level;
+	private PriceEnums.Level level;
 
 	@JsonProperty
 	private String nodeId;
@@ -20,11 +18,11 @@ public class PriceHierarchy {
 	@JsonProperty
 	private List<PriceInfo> priceInfoList;
 
-	public String getLevel() {
+	public PriceEnums.Level getLevel() {
 		return level;
 	}
 
-	public void setLevel(final String level) {
+	public void setLevel(final PriceEnums.Level level) {
 		this.level = level;
 	}
 
@@ -75,35 +73,6 @@ public class PriceHierarchy {
 				.append(nodeId)
 				.append(priceInfoList)
 				.toHashCode();
-	}
-
-	public enum HierarchyType {
-
-		OUTLET("OUTLET"),
-		MAINCHAIN("MAINCHAIN");
-
-		private final String value;
-
-		HierarchyType(final String value) {
-			this.value = value;
-		}
-
-		public String getValue() {
-			return value;
-		}
-
-		@Override
-		public String toString() {
-			return this.value;
-		}
-
-		public static HierarchyType fromValue(final String value) {
-			return stream(HierarchyType.values()).filter(type -> type.getValue().equals(value)).findFirst().orElse(null);
-		}
-
-		public static boolean isValid(final String value) {
-			return fromValue(value) != null;
-		}
 	}
 
 }

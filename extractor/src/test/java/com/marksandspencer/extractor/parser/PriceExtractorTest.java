@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
@@ -24,8 +25,6 @@ import java.util.ArrayList;
 
 import static com.marksandspencer.extractor.configuration.Constant.DIRC;
 import static com.marksandspencer.extractor.configuration.Constant.MODI;
-import static com.marksandspencer.extractor.configuration.Constant.EA;
-import static com.marksandspencer.extractor.configuration.Constant.RETAIL;
 import static com.marksandspencer.extractor.configuration.Constant.GBP;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -61,7 +60,7 @@ public class PriceExtractorTest {
 
 	private static final int UNIT_QUANTITY = 1;
 
-	private static final String STORE_SITENO = "0000002148";
+	private static final String STORE_SITENO = "2148";
 
 	@Mock
 	private M032Service m032Service;
@@ -206,7 +205,8 @@ public class PriceExtractorTest {
 		final PriceInfo priceInfo = createPriceInfoForAssertion();
 		final List<PriceByCurrency> priceByCurrencyList = createFullPriceByCurrencyForAssertion();
 		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-		priceInfo.setPriceTypeCondition(RETAIL);
+		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 		return priceInfo;
 	}
 
@@ -214,7 +214,8 @@ public class PriceExtractorTest {
 		final PriceInfo priceInfo = createPriceInfoForAssertion();
 		final List<PriceByCurrency> priceByCurrencyList = createFullPriceWithMultipleCurrenciesForAssertion();
 		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-		priceInfo.setPriceTypeCondition(RETAIL);
+		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 		return priceInfo;
 	}
 
@@ -222,13 +223,15 @@ public class PriceExtractorTest {
 		final PriceInfo priceInfo = createPriceInfoForAssertion();
 		final List<PriceByCurrency> priceByCurrencyList = createMarkDownPriceByCurrencyForAssertion();
 		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-		priceInfo.setPriceTypeCondition(TEMPORARY_PRICE_REDUCTION);
+		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
+		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
 		return priceInfo;
 	}
 
 	private PriceInfo createMarkDownPriceInfoWithMultipleCurrenciesForAssertion() {
 		final PriceInfo priceInfo = createPriceInfoForAssertion();
-		priceInfo.setPriceTypeCondition(TEMPORARY_PRICE_REDUCTION);
+		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
+		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
 		final List<PriceByCurrency> priceByCurrencyList = createMarkDownPriceWithMultipleCurrencesForAssertion();
 		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 		return priceInfo;
@@ -238,7 +241,7 @@ public class PriceExtractorTest {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
-		priceInfo.setUnitOfPrice(EA);
+		priceInfo.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
 		return priceInfo;
 	}
 
@@ -317,9 +320,9 @@ public class PriceExtractorTest {
 	private void assertPriceInfoResponse(final List<PriceInfo> priceInfos) {
 		assertTrue(priceInfos.size() > 0);
 		for (PriceInfo priceInfo: priceInfos) {
-			if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
+			if (priceInfo.getConditionType() == PriceEnums.ConditionType.RETAIL) {
 				assertThat(priceInfo, is(fullPriceInfo));
-			} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
+			} else if (priceInfo.getConditionType() == PriceEnums.ConditionType.TPR) {
 				assertThat(priceInfo, is(markdownPriceInfo));
 			}
 		}
@@ -328,9 +331,9 @@ public class PriceExtractorTest {
 	private void assertPriceInfoWithMultipleCurrenciesResponse(final List<PriceInfo> priceInfos) {
 		assertTrue(priceInfos.size() > 0);
 		for (PriceInfo priceInfo: priceInfos) {
-			if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(RETAIL)) {
+			if (priceInfo.getConditionType() == PriceEnums.ConditionType.RETAIL) {
 				assertThat(priceInfo, is(fullPriceInfoWithMultipleCurrencies));
-			} else if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(TEMPORARY_PRICE_REDUCTION)) {
+			} else if (priceInfo.getConditionType() == PriceEnums.ConditionType.TPR) {
 				assertThat(priceInfo, is(markdownPriceInfoWithMultipleCurrencies));
 			}
 		}

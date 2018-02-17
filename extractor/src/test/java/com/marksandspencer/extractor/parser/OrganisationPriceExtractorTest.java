@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.I0020MessageAssembly;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
@@ -50,7 +51,7 @@ public class OrganisationPriceExtractorTest {
         when(m032Service.contains(NODE_ID)).thenReturn(true);
         final I0020Message message = messageAssembler.assembleDataForMainChain(Constant.MODI);
         final List<Price> priceList = priceExtractor.parse(message);
-        assertThat(priceList.get(0).getPriceHierarchies().get(0).getLevel(), is(Constant.LEVEL_ORGANISATION));
+        assertThat(priceList.get(0).getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.ORGANISATION));
     }
 
 }
