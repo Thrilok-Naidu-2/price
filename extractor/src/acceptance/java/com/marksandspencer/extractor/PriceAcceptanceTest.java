@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -53,6 +54,9 @@ public class PriceAcceptanceTest {
 	@MockBean
 	private M032Service m032Service;
 
+	@MockBean
+	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
+
 	private static String articleNo = "000000060121084006";
 
 	private static String articleNoDIRC = "000000000022335090";
@@ -90,6 +94,10 @@ public class PriceAcceptanceTest {
 	private static final String SITE_NO_PRICELIST = "Z200";
 
 	private static final String NODE_ID_PRICELIST = "05";
+
+	private static final String MODI = "MODI";
+
+	private static final String DIRC = "DIRC";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -248,6 +256,7 @@ public class PriceAcceptanceTest {
 
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
+		mockAssortmentListIndicator(DIRC);
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		addMessageFromFile(FILENAME_PRICES_DIRC, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
@@ -288,6 +297,7 @@ public class PriceAcceptanceTest {
 	private void mockReferenceData() throws Exception {
 		mockOrganisationReferenceData();
 		mockPriceListReferenceData();
+		mockAssortmentListIndicator(MODI);
 	}
 
 	private void mockOrganisationReferenceData() throws Exception {
@@ -306,6 +316,10 @@ public class PriceAcceptanceTest {
 
 	private void mockM032(final String nodeId, final boolean isInM032) throws Exception {
 		when(m032Service.contains(nodeId)).thenReturn(isInM032);
+	}
+
+	private void mockAssortmentListIndicator(final String assortmentListIndicator) {
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListIndicator);
 	}
 
 	private void addMessageFromFile(final String message, List<String> messageList) throws Exception {

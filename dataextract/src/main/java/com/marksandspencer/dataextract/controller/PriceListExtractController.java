@@ -23,21 +23,6 @@ public class PriceListExtractController extends AbstractExtractController {
         super(dataExtractService, responseBuilder);
     }
 
-    /* TODO - currently no requirement for a full extract, this may be required in the future
-    @RequestMapping(value = "dataextract", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtract()  {
-        return getDataExtract();
-    }
-
-    protected ResponseEntity<DataExtractResponse> getDataExtract()  {
-
-        DataExtractStatus dataExtractStatus = dataExtractService.extractData();
-
-        DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
-        HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-
-        return new ResponseEntity<>(response, statusCode);
-    }*/
 
     @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtractForSalesOrgPriceList(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {

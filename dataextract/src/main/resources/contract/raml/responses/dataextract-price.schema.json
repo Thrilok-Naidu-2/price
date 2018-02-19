@@ -7,26 +7,38 @@
       "priceHierarchies": {
         "type": "array",
         "items": {
-           "type": "object",
-          "properties":{
+          "type": "object",
+          "properties": {
             "validFrom": {
               "type": "string"
             },
             "validTo": {
               "type": "string"
             },
-            "amount": {
-              "type": "string"
-            },
+
             "conditionType": {
               "type": "string"
             },
-            "currency": {
-              "type": "string"
+            "priceByCurrency": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "currency": {
+                    "type": "string"
+                  },
+                  "amount": {
+                    "type": "string"
+                  },
+                  "unitQty": {
+                    "type": "string"
+                  }
+                }
+              }
             },
-            "unitQty": {
-              "type": "string"
-            },
+
+
+
             "unitOfPrice": {
               "type": "string"
             },

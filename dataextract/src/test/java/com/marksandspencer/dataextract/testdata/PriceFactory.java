@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.testdata;
 
 import com.marksandspencer.dataextract.domain.Price;
 
+import com.marksandspencer.dataextract.domain.PriceByCurrency;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.PriceInfo;
 
@@ -18,6 +19,14 @@ import static java.util.Arrays.asList;
 public class PriceFactory {
 
 	private static final String PRICELIST = "PRICELIST";
+
+	private static final String ORGANISATION = "ORGANISATION";
+
+	private static final String BP_SALESORG = "6000";
+
+	private static final String BP_PRICELIST = "21";
+
+	private static final String STORE_NODE_ID = "5526";
 
 	private static final String STORE = "STORE";
 
@@ -46,7 +55,6 @@ public class PriceFactory {
 		price.setProductId(productId);
 
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
-
 		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "5000");
 		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "20");
 
@@ -62,10 +70,14 @@ public class PriceFactory {
 
 	private static ArrayList<PriceInfo> getPriceInfos(final LocalDate validToDate, final LocalDate startDate) {
 		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setAmount(new BigDecimal(10090));
 		priceInfo.setValidFrom(startDate);
 		priceInfo.setValidTo(validToDate);
-		priceInfo.setCurrency("GBP");
+		List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
+		PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setAmount(new BigDecimal(10090));
+		priceByCurrency.setCurrency("GBP");
+		priceByCurrencies.add(priceByCurrency);
+		priceInfo.setPriceByCurrencyList(priceByCurrencies);
 		priceInfo.setPriceTypeCondition("priceTypeIndicator");
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
 		priceInfoList.add(priceInfo);
@@ -84,9 +96,9 @@ public class PriceFactory {
 
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
 
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "6000");
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "21");
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, "5526");
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, BP_SALESORG);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, BP_PRICELIST);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, STORE_NODE_ID);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
@@ -101,7 +113,13 @@ public class PriceFactory {
 
 	private static PriceHierarchy createPriceHierarchy(final ArrayList<PriceInfo> priceInfoList, String level, String nodeId) {
 		final PriceHierarchy salesOrgPriceHierarchy = new PriceHierarchy();
-		salesOrgPriceHierarchy.setLevel(level);
+		if (nodeId.equalsIgnoreCase(BP_SALESORG)) {
+			salesOrgPriceHierarchy.setLevel(ORGANISATION);
+		} else if (nodeId.equalsIgnoreCase(BP_PRICELIST)) {
+			salesOrgPriceHierarchy.setLevel(PRICELIST);
+		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID)) {
+			salesOrgPriceHierarchy.setLevel(STORE);
+		}
 		salesOrgPriceHierarchy.setPriceInfoList(priceInfoList);
 		salesOrgPriceHierarchy.setNodeId(nodeId);
 		return salesOrgPriceHierarchy;
