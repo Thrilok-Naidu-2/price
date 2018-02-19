@@ -9,6 +9,7 @@ import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.PriceRepository;
 import org.springframework.stereotype.Component;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -24,10 +25,13 @@ public class PriceHelper {
 		this.cacheLoader = cacheLoader;
 	}
 
-	public List<String> getProductIdsWithStorePriceNotPresent(final List<String> productIds, final List<Price> prices) {
-		List<String> productIdList = prices.stream().map(price -> price.getProductId()).collect(Collectors.toList());
-		List<String> priceListProductId = productIds.stream().filter(productId -> !productIdList.contains(productId)).collect(Collectors.toList());
-		return priceListProductId;
+	public List<String> getProductIdsNotInPriceList(final List<String> productIds, final List<Price> prices) {
+		final List<String> existingPriceIds = prices.stream().map(price -> price.getProductId()).collect(Collectors.toList());
+		return getElementsNotInList(productIds, existingPriceIds);
+	}
+
+	private List<String> getElementsNotInList(final List<String> elements, final List<String> filter) {
+		return elements.stream().filter(element -> !filter.contains(element)).collect(Collectors.toList());
 	}
 
 	public  Price getPriceListPrice(final String productId, final String nodeId) {
@@ -45,11 +49,20 @@ public class PriceHelper {
 		return price;
 	}
 
+	public List<Price> filterPricesByNodeId(final List<Price> priceList, final String nodeId) {
+		return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
+	}
+
+	public String getOrganisationId(final String nodeId) {
+		// currently only the default used in any case
+		return Constant.ORGANISATION_ID_DEFAULT;
+	}
+
 	public String getPriceListId(String gln) {
 		List<GlnToPriceListCache> cacheLoaderGlnToPriceListCacheList = cacheLoader.getGlnToPriceListCacheList();
 		List<GlnToPriceListCache> filteredGlnToPriceListCache = cacheLoaderGlnToPriceListCacheList.stream().filter(glnToPriceList -> glnToPriceList.getId().equals(gln)).collect(Collectors.toList());
 		if (filteredGlnToPriceListCache.isEmpty()) {
-			throw new RuntimeException("No PriceList Found for GLN" + gln);
+			throw new NoPriceFoundException("No PriceList Found for GLN" + gln);
 		}
 		return filteredGlnToPriceListCache.stream().findAny().get().getValue();
 	}
@@ -58,13 +71,13 @@ public class PriceHelper {
 		List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
 		List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache =  cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> glnToSapSiteCode.getId().equals(gln)).collect(Collectors.toList());
 		if (filteredGlnToSapSiteCodeCache.isEmpty()) {
-			throw new RuntimeException("No Sap SiteCode Found for GLN" + gln);
+			throw new NoPriceFoundException("No Sap SiteCode Found for GLN" + gln);
 		}
 		return filteredGlnToSapSiteCodeCache.stream().findAny().get().getValue();
 	}
 
 	public List<Price> getPriceListPriceForProductsNotHavingStorePrice(List<Price> prices, List<String> productIds, String nodeId) {
-		List<String> priceListProductId = getProductIdsWithStorePriceNotPresent(productIds, prices);
+		List<String> priceListProductId = getProductIdsNotInPriceList(productIds, prices);
 		String priceListId = getPriceListId(nodeId);
 		List<Price> pricelistPrice = priceRepository.findByProductIdInAndNodeId(priceListProductId, priceListId).stream().map(price -> filterPriceByNodeId(price, priceListId)).collect(Collectors.toList());
 		return pricelistPrice;

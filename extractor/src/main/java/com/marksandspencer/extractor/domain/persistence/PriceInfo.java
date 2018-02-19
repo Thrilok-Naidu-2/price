@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public class PriceInfo {
 
@@ -17,22 +17,19 @@ public class PriceInfo {
 	private LocalDate validTo;
 
 	@JsonProperty
-	private BigDecimal amount;
+	private PriceEnums.ConditionType conditionType;
 
 	@JsonProperty
-	private String priceTypeCondition;
+	private List<PriceByCurrency> priceByCurrencyList;
 
 	@JsonProperty
-	private String currency;
-
-	@JsonProperty
-	private int unitQty;
-
-	@JsonProperty
-	private String unitOfPrice;
+	private PriceEnums.UnitOfPrice unitOfPrice;
 
 	@JsonProperty
 	private boolean markdownIndicator;
+
+	@JsonProperty
+	private PriceEnums.ConditionTypeSap conditionTypeSap;
 
 	public LocalDate getValidFrom() {
 		return validFrom;
@@ -50,44 +47,28 @@ public class PriceInfo {
 		this.validTo = validTo;
 	}
 
-	public BigDecimal getAmount() {
-		return amount;
+	public List<PriceByCurrency> getPriceByCurrencyList() {
+		return priceByCurrencyList;
 	}
 
-	public void setAmount(final BigDecimal amount) {
-		this.amount = amount;
+	public void setPriceByCurrencyList(final List<PriceByCurrency> priceByCurrencyList) {
+		this.priceByCurrencyList = priceByCurrencyList;
 	}
 
-	public String getCurrency() {
-		return currency;
-	}
-
-	public void setCurrency(final String currency) {
-		this.currency = currency;
-	}
-
-	public int getUnitQty() {
-		return unitQty;
-	}
-
-	public void setUnitQty(int unitQty) {
-		this.unitQty = unitQty;
-	}
-
-	public String getUnitOfPrice() {
+	public PriceEnums.UnitOfPrice getUnitOfPrice() {
 		return unitOfPrice;
 	}
 
-	public void setUnitOfPrice(String unitOfPrice) {
+	public void setUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
 		this.unitOfPrice = unitOfPrice;
 	}
 
-	public String getPriceTypeCondition() {
-		return priceTypeCondition;
+	public PriceEnums.ConditionType getConditionType() {
+		return conditionType;
 	}
 
-	public void setPriceTypeCondition(final String priceTypeCondition) {
-		this.priceTypeCondition = priceTypeCondition;
+	public void setConditionType(final PriceEnums.ConditionType priceTypeCondition) {
+		this.conditionType = priceTypeCondition;
 	}
 
 	public boolean isMarkdownIndicator() {
@@ -98,18 +79,25 @@ public class PriceInfo {
 		this.markdownIndicator = markdownIndicator;
 	}
 
+	public PriceEnums.ConditionTypeSap getConditionTypeSap() {
+		return conditionTypeSap;
+	}
+
+	public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
+		this.conditionTypeSap = conditionTypeSap;
+	}
+
 
 	@Override
 	public String toString() {
 		return "PriceInfo{"
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo.toString() + '\''
-				+ ", amount='" + amount.toString() + '\''
-				+ ", priceTypeCondition='" + priceTypeCondition + '\''
-				+ ", currency='" + currency + '\''
-				+ ", unitQty='" + unitQty + '\''
+				+ ", conditionType='" + conditionType + '\''
+				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
 				+ ", unitOfPrice='" + unitOfPrice + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
+				+ ", conditionTypeSap='" + conditionTypeSap + '\''
 				+ '}';
 	}
 
@@ -124,12 +112,11 @@ public class PriceInfo {
 		return new EqualsBuilder()
 				.append(validFrom, priceInfo.validFrom)
 				.append(validTo, priceInfo.validTo)
-				.append(amount, priceInfo.amount)
-				.append(priceTypeCondition, priceInfo.priceTypeCondition)
-				.append(currency, priceInfo.currency)
-				.append(unitQty, priceInfo.unitQty)
+				.append(conditionType, priceInfo.conditionType)
+				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
 				.append(unitOfPrice, priceInfo.unitOfPrice)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
+				.append(conditionTypeSap, priceInfo.conditionTypeSap)
 				.isEquals();
 	}
 
@@ -138,12 +125,11 @@ public class PriceInfo {
 		return new HashCodeBuilder(17, 37)
 				.append(validFrom)
 				.append(validTo)
-				.append(amount)
-				.append(priceTypeCondition)
-				.append(currency)
-				.append(unitQty)
+				.append(conditionType)
+				.append(priceByCurrencyList)
 				.append(unitOfPrice)
 				.append(markdownIndicator)
+				.append(conditionTypeSap)
 				.toHashCode();
 	}
 }

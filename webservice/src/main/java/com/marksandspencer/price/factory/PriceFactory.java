@@ -1,7 +1,9 @@
 package com.marksandspencer.price.factory;
 
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -15,6 +17,8 @@ import java.util.List;
 public class PriceFactory {
 
 	static final String DEFAULT_PRICE_ID = "123400";
+
+	private static final String NODE_ID_STORE = "1234";
 
     private static final String DATE_FORMAT = "dd/M/yyyy";
 
@@ -62,8 +66,55 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static Price getStorePrice(final String productId, PriceEnums.Level level, String store_node_id) {
+	public static Price getPriceWithMultipleCurrencies() {
+		return PriceFactory.getPriceWithMultipleCurrencies(DEFAULT_PRICE_ID);
+	}
+
+	public static Price getPriceWithMultipleCurrencies(final String priceId) {
+		final Price price = getBasicPriceWithMultipleCurrencies(priceId);
+
+		final AdminPrice adminPrice = getAdminPrice();
+		price.setAdminPrice(adminPrice);
+
+		return price;
+	}
+
+	public static Price getStorePrice(final String productId, String store_node_id) {
 		List<PriceInfo> priceInfoList =  createPriceInfo();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final Price price = new Price();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static Price getStorePrice(final String productId) {
+		return getStorePrice(productId, NODE_ID_STORE);
+	}
+
+	public static Price getOrganisationPrice(final String productId) {
+		List<PriceInfo> priceInfoList = createPriceInfo();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final Price price = new Price();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static Price getStorePriceWithMultipleCurrencies(final String productId, PriceEnums.Level level, String store_node_id) {
+		List<PriceInfo> priceInfoList =  createPriceInfoWithMultipleCurrencies();
 
 		final PriceHierarchy priceHierarchy = createPriceHierarchy(level, store_node_id);
 		priceHierarchy.setPriceInfoList(priceInfoList);
@@ -102,30 +153,92 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static Price getBasicPriceWithMultipleCurrencies() {
+		return PriceFactory.getBasicPriceWithMultipleCurrencies(DEFAULT_PRICE_ID);
+	}
+
+	public static Price getBasicPriceWithMultipleCurrencies(final String priceId) {
+		List<PriceInfo> priceInfoList =  createPriceInfoWithMultipleCurrencies();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, "05");
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, "1000");
+		priceHierarchy1.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+		priceHierarchies.add(priceHierarchy1);
+
+
+		final Price price = new Price();
+		price.setProductId(priceId);
+		price.setPriceHierarchies(priceHierarchies);
+
+		return price;
+	}
+
 	public static List<PriceInfo> createPriceInfo() {
 		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setAmount("10000");
+		List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setAmount("10000");
+		priceByCurrency.setCurrency("Euro");
+		priceByCurrency.setUnitQty(1);
+		priceByCurrencies.add(priceByCurrency);
+		priceInfo.setPriceByCurrency(priceByCurrencies);
+
 		priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
 		priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
-		priceInfo.setCurrency("Euro");
 		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
-		priceInfo.setUnitQty(1);
 		priceInfo.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 
 		final PriceInfo priceInfo2 = new PriceInfo();
-		priceInfo2.setAmount("10030");
+		List<PriceByCurrency> priceByCurrencies2 = new ArrayList<>();
+		final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
+		priceByCurrency2.setAmount("10030");
+		priceByCurrency2.setCurrency("Euro");
+		priceByCurrency2.setUnitQty(1);
+		priceByCurrencies2.add(priceByCurrency2);
+		priceInfo2.setPriceByCurrency(priceByCurrencies2);
+
 		priceInfo2.setValidFrom(LocalDate.parse("2017-05-08"));
 		priceInfo2.setValidTo(LocalDate.parse("2020-05-08"));
-		priceInfo2.setCurrency("Euro");
 		priceInfo2.setConditionType(PriceEnums.ConditionType.RETAIL);
-		priceInfo2.setUnitQty(1);
 		priceInfo2.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
 		priceInfo2.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList<PriceInfo>();
 		priceInfoList.add(priceInfo);
 		priceInfoList.add(priceInfo2);
+
+		return priceInfoList;
+	}
+
+	public static List<PriceInfo> createPriceInfoWithMultipleCurrencies() {
+		final PriceInfo priceInfo = new PriceInfo();
+		List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setAmount("10000");
+		priceByCurrency.setCurrency("GBP");
+		priceByCurrency.setUnitQty(1);
+		priceByCurrencies.add(priceByCurrency);
+
+		final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
+		priceByCurrency2.setAmount("10030");
+		priceByCurrency2.setCurrency("Euro");
+		priceByCurrency2.setUnitQty(1);
+		priceByCurrencies.add(priceByCurrency2);
+		priceInfo.setPriceByCurrency(priceByCurrencies);
+
+		priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
+		priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
+		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+		priceInfo.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+		final ArrayList<PriceInfo> priceInfoList = new ArrayList<PriceInfo>();
+		priceInfoList.add(priceInfo);
 
 		return priceInfoList;
 	}

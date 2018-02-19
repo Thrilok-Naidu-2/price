@@ -7,10 +7,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.springframework.util.ObjectUtils;
 
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 @Component
@@ -22,7 +24,7 @@ public class PriceAssembler {
 
 	public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice) {
 		List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
-		List<PriceInfo> updatedPriceInfo = priceHelper.filterPastDatesAndArrangeDatesInSequence(newPriceInfo, newPrice.getCreatedTimeStamp());
+		List<PriceInfo> updatedPriceInfo = priceHelper.arrangeDatesInSequence(newPriceInfo, newPrice.getCreatedTimeStamp());
 		Price updatedPrice = createPrice(newPrice, updatedPriceInfo);
 		return updatedPrice;
 	}
@@ -35,13 +37,9 @@ public class PriceAssembler {
 		return updatedPrice;
 	}
 
-	private List<PriceInfo> getPriceInfo(final Price price) {
-		return isEmptyPrice(price) ? Collections.emptyList() : price.getPriceHierarchies().get(0).getPriceInfoList();
-	}
-
-	private boolean isEmptyPrice(final Price price) {
-		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
-		return ObjectUtils.isEmpty(priceHierarchyList) || ObjectUtils.isEmpty(priceHierarchyList.get(0).getPriceInfoList());
+	private List<PriceInfo> getPriceInfo(final Price newPrice) {
+		List<PriceInfo> newPriceInfo = compareAndUpdateNewPriceStartDate(newPrice);
+		return newPriceInfo;
 	}
 
 	private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo) {
@@ -60,6 +58,21 @@ public class PriceAssembler {
 		priceHierarchy.setPriceInfoList(updatedPriceInfo);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
+	}
+
+	private List<PriceInfo> compareAndUpdateNewPriceStartDate(final Price newPrice) {
+		List<PriceInfo> newPriceInfo = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
+		PriceInfo priceInfo = newPriceInfo.get(0);
+		LocalDate createdTimestamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
+		if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
+			priceInfo.setValidFrom(createdTimestamp);
+		}
+		return newPriceInfo;
+	}
+
+	private LocalDate convertInstantToLocalDate(Instant instant) {
+		LocalDate localDate = LocalDateTime.ofInstant(instant, ZoneOffset.UTC).toLocalDate();
+		return localDate;
 	}
 	
 }

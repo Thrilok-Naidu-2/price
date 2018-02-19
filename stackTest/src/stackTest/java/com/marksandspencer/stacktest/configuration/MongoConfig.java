@@ -1,4 +1,4 @@
-package com.marksandspencer.stackTest.configuration;
+package com.marksandspencer.stacktest.configuration;
 
 import com.mongodb.MongoClientOptions;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
 
 @EnableAutoConfiguration()
-@EnableMongoRepositories(basePackages = "com.marksandspencer.stackTest.repository")
+@EnableMongoRepositories(basePackages = "com.marksandspencer.stacktest.repository")
 public class MongoConfig {
 
     @Bean

@@ -12,7 +12,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_wholesale_v1
+      collectionName: Price_wholesale_v2
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
   log4j.category.org.springframework.data.document.mongodb: debug
@@ -35,7 +35,7 @@ kafka:
   timeout: 10000
   i0036:
     topic: I0036
-  group: wholesale_priceextractor_01
+  group: wholesale_priceextractor_02
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
 

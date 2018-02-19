@@ -1,11 +1,16 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.factory.M031RecordFactory;
+import com.marksandspencer.extractor.factory.M032RecordFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.utils.middleware.domain.M031;
+import com.marksandspencer.utils.middleware.domain.M032;
 import com.marksandspencer.utils.middleware.service.M031Service;
+import com.marksandspencer.utils.middleware.service.M032Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
@@ -46,13 +51,18 @@ public class PriceIntegrationTest {
     @Autowired
     private M031Service m031Service;
 
+	@Autowired
+	private M032Service m032Service;
+
 	private static String articleNo = "000000060121084006";
+
+	private final String priceListPriceMessage = "sample-price-pricelist.xml";
+
+	private final String storePriceMessage = "sample-price-store.xml";
 
     private static String articleNoDIRC = "000000000022335090";
 
-    private final String priceFileWithMainChainSiteType = "sample-price.xml";
-
-	private final String storePriceMessage = "store-price.xml";
+	private final String organisationPriceMessage = "sample-price-organisation.xml";
 
 	private final String priceFileWithDirc = "sample-price-dirc.xml";
 
@@ -80,10 +90,28 @@ public class PriceIntegrationTest {
 		template = new KafkaTemplate<>(pf);
 	}
 
-    @Before
-    public void setUpBeforeTest() {
-        m031Service.saveFromLoadedJson();
-    }
+	// Use this when testing in embedded mongo to put values into the lookup collection
+	@Before
+	public void setUpBeforeTest() {
+		prepareM031Service();
+		prepareM032Service();
+	}
+
+	private void prepareM031Service() {
+		final List<M031.M031Record> recordList = new ArrayList<>();
+		recordList.add(M031RecordFactory.buildPriceListRecord());
+		recordList.add(M031RecordFactory.buildOrganisationRecord());
+
+		m031Service.save(new ArrayList<M031.M031Record>(recordList));
+	}
+
+	private void prepareM032Service() {
+		M032.M032Record record = M032RecordFactory.buildRecord();
+		final List<M032.M032Record> recordList = new ArrayList<>();
+		recordList.add(record);
+
+		m032Service.save(new ArrayList<M032.M032Record>(recordList));
+	}
 
 	@After
 	public void teardown() {
@@ -92,10 +120,17 @@ public class PriceIntegrationTest {
 	}
 
 	@Test
-	public void testMessagesWithMainchainSiteType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType);
+	public void shouldSavePriceListPrice() throws Exception {
+		addMessageFromFile(priceListPriceMessage);
 		processMessage(i0020Topic);
-		assertResponseForFullPriceWithMainChainSite();
+		assertResponseForPriceListPrice();
+	}
+
+	@Test
+	public void shouldSaveOrganisationPrice() throws Exception {
+		addMessageFromFile(organisationPriceMessage);
+		processMessage(i0020Topic);
+		assertResponseForOrganisationPrice();
 	}
 
 	@Test
@@ -126,8 +161,14 @@ public class PriceIntegrationTest {
 		}
 	}
 
-	private void assertResponseForFullPriceWithMainChainSite() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainSite();
+	private void assertResponseForPriceListPrice() {
+		final Price expectedPrice = PriceFactory.getPriceListPrice();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForOrganisationPrice() {
+		final Price expectedPrice = PriceFactory.getOrganisationPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}

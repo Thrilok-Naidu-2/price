@@ -1,4 +1,4 @@
-package com.marksandspencer.stackTest.helper;
+package com.marksandspencer.stacktest.helper;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

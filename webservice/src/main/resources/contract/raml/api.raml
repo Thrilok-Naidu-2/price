@@ -26,7 +26,9 @@ resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
 /listing:
-  description: listing of prices
+  description: |
+    TO BE REMOVED
+    listing of prices
   type: general-types
   get:
     displayName: GET_prices_listing
@@ -53,6 +55,16 @@ traits: !include common/common-traits.yaml
             schema: !include responses/get-prices-listing-200.schema.json
             example: !include responses/get-prices-listing-200.example.json
 /retailPrice:
+  description: |
+    This returns the price records as set up by the user against the price hierarchy - i.e. a price per:
+    -   organisation
+    -   price list
+    -   store
+
+    The mandatory inputs are ProductID and the NodeID of the price hierarchy level (i.e. OrganisationID, PriceListID or StoreID).
+    The optional inputs are start and end data if the history of the product price is not required
+
+    By default the price shown here is not the actual retail price, but a price at a hierarchy level
   /{productId}:
     uriParameters:
       productId:
@@ -65,70 +77,94 @@ traits: !include common/common-traits.yaml
           enum: ["ORGANISATION", "PRICELIST", "STORE"]
           displayName: level
           required: true
-          description: level where the price is active - store/website, PriceList or Sales Org.
-    /{nodeId}:
+          description: The price hierarchy level
+      /{nodeID}:
       uriParameters:
         nodeId:
           displayName: nodeId
           required: true
-          description: nodeId of the level where the price is active - store/website, PriceList or Sales Org.
-      get:
-        queryParameters:
-          startDate:
-            displayName: Start Date of prices to check
-            required: false
-            example: "2017-08-20"
-          endDate:
-            displayName: End Date of prices to check
-            required: false
+          description: The unique ID of the orgainsation, PriceList or Store
+        get:
+          queryParameters:
+            startDate:
+              displayName: Start Date of prices to check
+              required: false
+              example: "2017-08-20"
+            endDate:
+              displayName: End Date of prices to check
+              required: false
+              example: "2017-08-31"
+          securedBy: basic
+          is: [with-common-error-responses-json,with-common-error-responses-xml]
+          responses:
+            200:
+              body:
+                application/json:
+                  schema: !include responses/get-price-200.schema.json
+                  example: !include responses/get-price-200.example.json
+  /currentPrice:
+    description: |
+    This returns the current retail price of the product on the date specified, based on derived from the pricing rules across the hierarchy:
+    -   organisation
+    -   price list
+    -   store
+
+    The mandatory inputs are ProductID and  LocationID
+    The optional input is the date. Default date is todays date
+  /{productId}:
+    uriParameters:
+      productId:
+        displayName: Product Id
+        required: true
+        example: "000000060000717004"
+    /{storeId}:
+      uriParameters:
+        storeId:
+          displayName: storeId
+          required: true
+          description: The store for whch the price is derived
+      /{date}:
+        uriParameters:
+          date:
+            displayName: Date for which the price is valid
+            required: true
+            default: currentDate
             example: "2017-08-31"
-        securedBy: basic
-        is: [with-common-error-responses-json,with-common-error-responses-xml]
-        responses:
-          200:
-            body:
-              application/json:
-                schema: !include responses/get-price-200.schema.json
-                example: !include responses/get-price-200.example.json
-  /{level}:
+        get:
+          displayName: GET_Current_Price
+          description: This returns the current retail price of the product on the date specified
+          securedBy: basic
+          is: [with-common-error-responses-json]
+        post:
+          displayyName: POST_Current_Price
+          description: This returns the current retail price of the product on the dates specified. Only a maximum of 20 dates are allowed
+          securedBy: basic
+          is: [with-common-error-responses-json]
+  /{priceHierarchy}:
+    description: |
+    This returns the children of the nodeId entered
+      /{level}:
       uriParameters:
         level:
-          enum: ["MAINCHAIN", "OUTLET"]
+          enum: ["ORGANISATION", "PRICELIST", "STORE"]
           displayName: level
           required: true
-          description: level where the price is active
-  /{nodeId}:
+          description: The price hierarchy level
+      /{nodeID}:
       uriParameters:
         nodeId:
           displayName: nodeId
           required: true
-          description: nodeId of the level where the price is active -
-      post:
-        queryParameters:
-          startDate:
-            displayName: Start Date of prices to check
-            required: false
-            example: "2017-08-20"
-          endDate:
-            displayName: End Date of prices to check
-            required: false
-            example: "2017-08-31"
-        body:
-          application/json:
-            schema: !include requests/request-productIds.schema.json
-            example: !include requests/request-productIds.example.json
-        securedBy: basic
-        is: [with-common-error-responses-json,with-common-error-responses-xml]
-        responses:
-          200:
-            body:
-              application/json:
-                schema: !include responses/get-price-200.schema.json
-                example: !include responses/get-price-200.example.json
+          description: The unique ID of the orgainsation, PriceList or Store
+      get:
+          displayName: GET_Current_Price
+          description: This returns the current retail price of the product on the date specified
+          securedBy: basic
+          is: [with-common-error-responses-json]
 /admin:
   /{productId}:
     displayName: GetAdminProduct
-    description: Get admin view of product by productId
+    description: Enable admin characteristics related to the price to be viewed and updated
     type: general-types
     uriParameters:
       productId:
@@ -138,8 +174,8 @@ traits: !include common/common-traits.yaml
         type: string
         example: "000000020093870003"
     get:
-      displayName: GET_AdminProduct_By_ProdId
-      description: This will return the admin view of a product when called with a Product Id
+      displayName: GET_AdminChar_By_ProdId
+      description: This will return the admin charateristics of a product when called with a Product Id
       securedBy: basic
       is: [with-common-error-responses-json]
       responses:
@@ -153,10 +189,10 @@ traits: !include common/common-traits.yaml
             application/json:
               schema: common-error-response-json
               example: |
-                { "message" : "No price with product Id found" }
+                { "message" : "No characteristics with product Id found" }
   /labelType/{productId}:
     displayName: PostLabelType
-    description: Update label type of product by productId
+    description: Update outlet price label type of product by productId
     type: general-types
     uriParameters:
       productId:

@@ -1,9 +1,12 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PriceInfoBuilder {
 
@@ -13,9 +16,15 @@ public class PriceInfoBuilder {
 
     private BigDecimal amount = new BigDecimal("30.00");
 
+    private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
+
+    private static final BigDecimal AMOUNT_14 = new BigDecimal("14.00");
+
     private String priceTypeCondition = "RETAIL";
 
     private String currency = "GBP";
+
+    private static final String CURRENCY_EURO = "EUR";
 
     private int unitQty = 1;
 
@@ -49,18 +58,43 @@ public class PriceInfoBuilder {
     }
 
     public PriceInfo build() {
+        return buildPriceInfo(buildPriceByCurrency());
+    }
+
+    public PriceInfo buildWithMultipleCurrencies() {
+        return buildPriceInfo(buildMultiplePriceByCurrency());
+    }
+
+    private PriceInfo buildPriceInfo(List<PriceByCurrency> priceByCurrencyList) {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
-        priceInfo.setAmount(amount);
         priceInfo.setPriceTypeCondition(priceTypeCondition);
-        priceInfo.setCurrency(currency);
-        priceInfo.setUnitQty(unitQty);
+        priceInfo.setPriceByCurrencyList(buildPriceByCurrency());
+        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
         priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
-
         return priceInfo;
     }
 
+    private List<PriceByCurrency> buildPriceByCurrency() {
+        final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+        final PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setAmount(amount);
+        priceByCurrency.setUnitQty(unitQty);
+        priceByCurrency.setCurrency(currency);
+        priceByCurrencyList.add(priceByCurrency);
+        return priceByCurrencyList;
+    }
+
+    public List<PriceByCurrency> buildMultiplePriceByCurrency() {
+        final List<PriceByCurrency> priceByCurrencyList = buildPriceByCurrency();
+        final PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setAmount(AMOUNT_13);
+        priceByCurrency.setUnitQty(unitQty);
+        priceByCurrency.setCurrency(CURRENCY_EURO);
+        priceByCurrencyList.add(priceByCurrency);
+        return priceByCurrencyList;
+    }
 
 }
