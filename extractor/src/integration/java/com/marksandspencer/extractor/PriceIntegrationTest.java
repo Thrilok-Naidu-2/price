@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
@@ -54,6 +55,9 @@ public class PriceIntegrationTest {
 	@Autowired
 	private M032Service m032Service;
 
+	@Autowired
+	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
+
 	private static String articleNo = "000000060121084006";
 
 	private final String priceListPriceMessage = "sample-price-pricelist.xml";
@@ -65,6 +69,10 @@ public class PriceIntegrationTest {
 	private final String organisationPriceMessage = "sample-price-organisation.xml";
 
 	private final String priceFileWithDirc = "sample-price-dirc.xml";
+
+	private static final String MODI = "MODI";
+
+	private static final String DIRC = "DIRC";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -113,6 +121,10 @@ public class PriceIntegrationTest {
 		m032Service.save(new ArrayList<M032.M032Record>(recordList));
 	}
 
+	private void setAssortmentListIndicatorProperty(final String assortmentListIndicator) {
+		assortmentListIndicatorConfig.setAssortmentListIndicator(assortmentListIndicator);
+	}
+
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
@@ -121,6 +133,7 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSavePriceListPrice() throws Exception {
+		setAssortmentListIndicatorProperty(MODI);
 		addMessageFromFile(priceListPriceMessage);
 		processMessage(i0020Topic);
 		assertResponseForPriceListPrice();
@@ -128,6 +141,7 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveOrganisationPrice() throws Exception {
+		setAssortmentListIndicatorProperty(MODI);
 		addMessageFromFile(organisationPriceMessage);
 		processMessage(i0020Topic);
 		assertResponseForOrganisationPrice();
@@ -142,7 +156,8 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveMessageWithDirc() throws Exception {
-	    addMessageFromFile(priceFileWithDirc);
+		setAssortmentListIndicatorProperty(DIRC);
+		addMessageFromFile(priceFileWithDirc);
 	    processMessage(i0020Topic);
 	    assertResponseForDirc();
     }
