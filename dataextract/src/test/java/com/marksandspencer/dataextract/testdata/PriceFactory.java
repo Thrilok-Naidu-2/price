@@ -108,8 +108,11 @@ public class PriceFactory {
 
 	private static PriceHierarchy createPriceHierarchy(final ArrayList<PriceInfo> priceInfoList, String level, String nodeId) {
 		final PriceHierarchy salesOrgPriceHierarchy = new PriceHierarchy();
-		if (nodeId.equalsIgnoreCase(BP_SALESORG)) { salesOrgPriceHierarchy.setLevel(ORGANISATION); }
-		else if(nodeId.equalsIgnoreCase(BP_PRICELIST)) { salesOrgPriceHierarchy.setLevel(PRICELIST); }
+		if (nodeId.equalsIgnoreCase(BP_SALESORG)) {
+			salesOrgPriceHierarchy.setLevel(ORGANISATION);
+		} else if (nodeId.equalsIgnoreCase(BP_PRICELIST)) {
+			salesOrgPriceHierarchy.setLevel(PRICELIST);
+		}
 		salesOrgPriceHierarchy.setPriceInfoList(priceInfoList);
 		salesOrgPriceHierarchy.setNodeId(nodeId);
 		return salesOrgPriceHierarchy;
