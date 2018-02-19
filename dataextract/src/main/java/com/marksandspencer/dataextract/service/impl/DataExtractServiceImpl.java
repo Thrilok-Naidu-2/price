@@ -57,4 +57,11 @@ public class DataExtractServiceImpl implements DataExtractService {
         return dataExtractStatus;
     }
 
+    @Override
+    public DataExtractStatus extractWholesaleDataBySalesOrg(String salesOrg, String priceList) {
+
+        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
+
+        return dataExtractStatus;
+    }
 }
