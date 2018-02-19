@@ -22,26 +22,12 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
-	@Value("${cache.collectionName.glntopricelist}")
-	private String glnToPriceListCacheCollection;
-
-	@Value("${cache.collectionName.glntosapsitecode}")
-	private String glnToSapSiteCodeCacheCollection;
-
 	public String getCollectionName() {
 		return collectionName;
 	}
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
-	}
-
-	public String getGlnToPriceListCacheCollection() {
-		return glnToPriceListCacheCollection;
-	}
-
-	public String getGlnToSapSiteCodeCacheCollection() {
-		return glnToSapSiteCodeCacheCollection;
 	}
 
 	@Bean

@@ -1,7 +1,7 @@
 package com.marksandspencer.dataextract.testdata;
 
-import com.marksandspencer.dataextract.domain.cache.GlnToPriceListCache;
-import com.marksandspencer.dataextract.domain.cache.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 
 import java.util.ArrayList;
 import java.util.List;

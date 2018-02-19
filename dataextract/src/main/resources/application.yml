@@ -15,10 +15,6 @@ spring:
       database: regDB
       collectionName: Price
       maxConnectionIdleTimeInMs: 1740000
-cache:
-  collectionName:
-    glntopricelist: Cache_GLN_PriceList
-    glntosapsitecode: Cache_GLN_SAPSiteCode
 
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
