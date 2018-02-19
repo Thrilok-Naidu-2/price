@@ -13,15 +13,15 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 
 	@Query(value =
 			"{ $and:["
-					+ "{$and:["
-					+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
-					+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
-					+ "]},"
-					+ "{$and:["
+				+ "{$and:["
 					+ "{priceHierarchies : {$elemMatch : {level : \'ORGANISATION\'}}}, "
 					+ "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
-					+ "]}"
-					+ "]}")
+				+ "]},"
+				+ "{$and:["
+					+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
+					+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+				+ "]}"
+			+ "]}")
 	List<Price> findBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
 
 
