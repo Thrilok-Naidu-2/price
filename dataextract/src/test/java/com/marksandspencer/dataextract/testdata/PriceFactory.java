@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.testdata;
 
 import com.marksandspencer.dataextract.domain.Price;
 
+import com.marksandspencer.dataextract.domain.PriceByCurrency;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.PriceInfo;
 
@@ -69,10 +70,14 @@ public class PriceFactory {
 
 	private static ArrayList<PriceInfo> getPriceInfos(final LocalDate validToDate, final LocalDate startDate) {
 		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setAmount(new BigDecimal(10090));
 		priceInfo.setValidFrom(startDate);
 		priceInfo.setValidTo(validToDate);
-		priceInfo.setCurrency("GBP");
+		List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
+		PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setAmount(new BigDecimal(10090));
+		priceByCurrency.setCurrency("GBP");
+		priceByCurrencies.add(priceByCurrency);
+		priceInfo.setPriceByCurrencyList(priceByCurrencies);
 		priceInfo.setPriceTypeCondition("priceTypeIndicator");
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
 		priceInfoList.add(priceInfo);
