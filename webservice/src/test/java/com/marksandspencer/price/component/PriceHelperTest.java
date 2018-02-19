@@ -3,10 +3,10 @@ package com.marksandspencer.price.component;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import com.marksandspencer.price.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.cache.GlnToPriceListCache;
-import com.marksandspencer.price.domain.cache.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.price.factory.CacheLoaderFactory;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -18,7 +18,6 @@ import java.util.List;
 
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
-
 
 public class PriceHelperTest {
 
