@@ -10,5 +10,4 @@
  * upgraded cpu 
  * testing upgraded cpu again
  * deploying on dev again
- * SON : triger build to new pipleine
-
+ * SON : test trigger build to new DIRC pipeline again

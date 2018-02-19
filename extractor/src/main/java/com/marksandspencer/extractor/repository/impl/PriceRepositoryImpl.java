@@ -45,7 +45,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
 
 		hierarchyDbo.put("nodeId", priceHierarchyList.get(0).getNodeId());
-		hierarchyDbo.put("level", priceHierarchyList.get(0).getLevel());
+		hierarchyDbo.put("level", priceHierarchyList.get(0).getLevel().name());
 		final List<PriceInfo> priceInfoList = priceHierarchyList.get(0).getPriceInfoList();
 
 		for (int j = 0; j < priceInfoList.size(); j++) {
@@ -62,11 +62,11 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				priceByCurrencyDboList.add(priceByCurrencyDbo);
 			}
 			priceInfoDbo.put("priceByCurrencyList", priceByCurrencyDboList);
-
-			priceInfoDbo.put("priceTypeCondition", priceInfo.getPriceTypeCondition());
+			priceInfoDbo.put("conditionType", priceInfo.getConditionType().name());
+			priceInfoDbo.put("conditionTypeSap", priceInfo.getConditionTypeSap().name());
 			priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfo.getValidFrom()));
 			priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfo.getValidTo()));
-			priceInfoDbo.put("unitOfPrice", priceInfo.getUnitOfPrice());
+			priceInfoDbo.put("unitOfPrice", priceInfo.getUnitOfPrice().name());
 			priceInfoDbo.put("markdownIndicator", priceInfo.isMarkdownIndicator());
 			priceInfoDboList.add(priceInfoDbo);
 		}

@@ -3,7 +3,7 @@
     <NS1:Header>
         <MessageId>590DB8B204D00970E10080000A9044F0</MessageId>
         <CorrelationId>0000001452015541</CorrelationId>
-        <CreatedTimestamp>2017-07-03T07:46:57</CreatedTimestamp>
+        <CreatedTimestamp>2017-07-13T07:46:57</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I020</InterfaceId>
         <InterfaceName>Article Master Distribution(InclSellingPrice)</InterfaceName>
@@ -118,48 +118,6 @@
                     <IntlArticleCat>Z1</IntlArticleCat>
                     <MainEANInd>X</MainEANInd>
                 </EAN-UPC>
-                <UoMCondition>
-                    <CondType>VKP0</CondType>
-                    <ValidFromDate>20170120</ValidFromDate>
-                    <PriceActivTime>0000</PriceActivTime>
-                    <ValidToDate>20170508</ValidToDate>
-                    <PriceDeactivTime>0000</PriceDeactivTime>
-                    <MarkDownInd>N</MarkDownInd>
-                    <UoMConditionValue>
-                        <ConditionSign>+</ConditionSign>
-                        <Amount>19.50</Amount>
-                        <Quantity>1</Quantity>
-                        <CurrencyKey>GBP</CurrencyKey>
-                    </UoMConditionValue>
-                </UoMCondition>
-                <UoMCondition>
-                    <CondType>VKP0</CondType>
-                    <ValidFromDate>20170509</ValidFromDate>
-                    <PriceActivTime>0000</PriceActivTime>
-                    <ValidToDate>20170509</ValidToDate>
-                    <PriceDeactivTime>0000</PriceDeactivTime>
-                    <MarkDownInd>N</MarkDownInd>
-                    <UoMConditionValue>
-                        <ConditionSign>+</ConditionSign>
-                        <Amount>19.50</Amount>
-                        <Quantity>1</Quantity>
-                        <CurrencyKey>GBP</CurrencyKey>
-                    </UoMConditionValue>
-                </UoMCondition>
-                <UoMCondition>
-                    <CondType>VKP0</CondType>
-                    <ValidFromDate>20170510</ValidFromDate>
-                    <PriceActivTime>0000</PriceActivTime>
-                    <ValidToDate>20170612</ValidToDate>
-                    <PriceDeactivTime>0000</PriceDeactivTime>
-                    <MarkDownInd>N</MarkDownInd>
-                    <UoMConditionValue>
-                        <ConditionSign>+</ConditionSign>
-                        <Amount>19.50</Amount>
-                        <Quantity>1</Quantity>
-                        <CurrencyKey>GBP</CurrencyKey>
-                    </UoMConditionValue>
-                </UoMCondition>
                 <UoMCondition>
                     <CondType>VKP0</CondType>
                     <ValidFromDate>20170613</ValidFromDate>

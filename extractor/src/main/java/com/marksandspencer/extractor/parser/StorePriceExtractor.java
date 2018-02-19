@@ -1,11 +1,13 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.configuration.Constant;
+import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import org.apache.commons.lang.StringUtils;
 import org.slf4j.MDC;
 import org.springframework.stereotype.Component;
 
@@ -24,7 +26,7 @@ public class StorePriceExtractor {
 		final List<I0165Message.Article> articles = i0165Message.getPayload().getPricing().getArticles();
 		Instant createdTimeStamp = i0165Message.getHeader().getCreatedAt();
 		for (I0165Message.Article article : articles) {
-			String siteNo  = article.getSiteNo();
+			String siteNo  = getSiteNo(article.getSiteNo());
 			Price price = createPrice(article, createdTimeStamp, siteNo);
 			priceList.add(price);
 		}
@@ -46,17 +48,17 @@ public class StorePriceExtractor {
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		MDC.put("nodeId", nodeId);
 		priceHierarchy.setNodeId(nodeId);
-		priceHierarchy.setLevel(Constant.LEVEL_STORE);
+		priceHierarchy.setLevel(PriceEnums.Level.STORE);
 		final List<I0165Message.Uom> uoms = article.getUom();
-
-		final List<PriceInfo> priceInfoList = uoms.stream().filter(StorePriceExtractor::isEaOrKgUom).map(StorePriceExtractor::createPriceInfo).findFirst().orElse(null);
+		final String baseUom = article.getBaseUom();
+		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo((uom))).findFirst().orElse(null);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
 
-	private static boolean isEaOrKgUom(I0165Message.Uom uom) {
-		return uom.getStdUom().equalsIgnoreCase(Constant.EA) || uom.getStdUom().equalsIgnoreCase(Constant.KG);
+	private boolean isUomMatchingBaseUom(I0165Message.Uom uom, final String baseUom) {
+		return uom.getStdUom().equalsIgnoreCase(baseUom);
 	}
 
 	private static List<PriceInfo> createPriceInfo(I0165Message.Uom uom) {
@@ -68,12 +70,12 @@ public class StorePriceExtractor {
 		try {
 			for (I0165Message.Promotion promotion : promotions) {
 				final PriceInfo priceInfo = new PriceInfo();
-				priceInfo.setUnitOfPrice(unitOfPrice);
-				final String priceTypeCondition = promotion.getConditionType().equalsIgnoreCase(Constant.FULLPRICECONDITIONTYPE) ? Constant.RETAIL : Constant.TPR;
+				priceInfo.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(unitOfPrice));
+				priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(promotion.getConditionType()));
 				if (promotion.getMarkdownIndicator() != null) {
 					markdownIndicator = promotion.getMarkdownIndicator().equalsIgnoreCase("Y");
 				}
-				priceInfo.setPriceTypeCondition(priceTypeCondition);
+				priceInfo.setConditionType(PriceEnumUtil.parseConditionType(promotion.getConditionType()));
 				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 				List<I0165Message.Price> priceList = promotion.getPrices();
 				for (I0165Message.Price price : priceList) {
@@ -95,6 +97,10 @@ public class StorePriceExtractor {
 		}
 
 		return priceInfoList;
+	}
+
+	private static String getSiteNo(final String siteNo) {
+		return StringUtils.right(siteNo, 4);
 	}
 
 

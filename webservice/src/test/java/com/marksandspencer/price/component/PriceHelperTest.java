@@ -56,7 +56,7 @@ public class PriceHelperTest {
 
 	@Test
 	public void shouldGetProductIdsWithStorePriceNotPresent() {
-		List<String> productId = priceHelper.getProductIdsWithStorePriceNotPresent(productsIds, Arrays.asList(PRICE_1));
+		List<String> productId = priceHelper.getProductIdsNotInPriceList(productsIds, Arrays.asList(PRICE_1));
 		assertThat(PRODUCT_ID_2, is(productId.get(0)));
 	}
 

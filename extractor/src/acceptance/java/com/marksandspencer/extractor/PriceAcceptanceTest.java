@@ -1,10 +1,12 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
+import com.marksandspencer.utils.middleware.service.M032Service;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
@@ -18,6 +20,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
@@ -31,6 +34,7 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -44,36 +48,56 @@ public class PriceAcceptanceTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
-	@Autowired
+	@MockBean
 	private M031Service m031Service;
+
+	@MockBean
+	private M032Service m032Service;
+
+	@MockBean
+	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
 	private static String articleNo = "000000060121084006";
 
 	private static String articleNoDIRC = "000000000022335090";
 
-	private final String priceFileWithMainChainSiteType = "sample-price.xml";
+	private static final String FILENAME_PRICES_PRICELIST = "sample-price-pricelist.xml";
 
-	private final String priceFileWithMainChainAndMultipleCurrencies = "sample-price-mainchain-multiple-currencies.xml";
+	private static final String FILENAME_PRICES_PRICELIST_OLD = "sample-price-old.xml";
 
-	private final String outOfSequencePriceFile = "sample-price-out-of-sequence.xml";
+	private static final String FILENAME_PRICES_PRICELIST_MULTIPLE_UOM = "sample-price-pricelist-multiple-uom.xml";
 
-	private final String priceFileWithMainChainSiteTypeAndMultipleUom = "sample-price-mainchain.xml";
+	private static final String FILENAME_PRICES_ORGANISATION = "sample-price-organisation.xml";
 
-	private final String priceFileWithOutletType = "sample-price-with-outlet-sitetype.xml";
+	private static final String FILENAME_PRICES_MULTIPLE_PRICES = "sample-price-mainchain-multiple-currencies.xml";
 
-	private final String priceFileWithMainChainSiteTypeTypeAndMultiplePrices = "sample-price-with-mainchain-site-future-records.xml";
+	private static final String FILENAME_PRICES_MULTIPLE_PRICES_STORE = "store-price-multiple-currencies.xml";
 
-	private final String priceFileWithMainChainSiteTypeAndTPR = "sample-price-mainchain-TPR.xml";
+	private static final String FILENAME_PRICES_PRICELIST_FUTURE_RECORDS = "sample-price-pricelist-future-records.xml";
 
-	private final String outofSequencePriceFileWithDifferentSiteType = "out-of-sequence-sample-price-with-outlet-sitetype.xml";
+	private static final String FILENAME_PRICES_PRICELIST_TPR = "sample-price-pricelist-TPR.xml";
 
-	private final String pastCurrentAndFutureDatedMessage = "past-current-and-future-dated-message.xml";
+	private static final String FILENAME_PRICES_ORGANISATION_OLD = "sample-price-organisation-old.xml";
 
-	private final String storePriceMessage = "store-price.xml";
+	private static final String FILENAME_PRICES_PRICELIST_PAST_CURRENT_FUTURE = "sample-price-pricelist-current-future.xml";
 
-	private final String storePriceMessageWithMultipleCurrencies = "store-price-multiple-currencies.xml";
+	private static final String FILENAME_PRICES_DIRC = "sample-price-dirc.xml";
 
-	private final String priceFileWithDircMessage = "sample-price-dirc.xml";
+	private static final String FILENAME_PRICES_STORE = "sample-price-store.xml";
+
+	private static final String FILENAME_PRICES_EMPTY = "empty-price.xml";
+
+	private static final String SITE_NO_ORGANISATION = "Z205";
+
+	private static final String NODE_ID_ORGANISATION = "1000";
+
+	private static final String SITE_NO_PRICELIST = "Z200";
+
+	private static final String NODE_ID_PRICELIST = "05";
+
+	private static final String MODI = "MODI";
+
+	private static final String DIRC = "DIRC";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -94,6 +118,10 @@ public class PriceAcceptanceTest {
 
 	final List<String> storePricemessageList = new ArrayList<>();
 
+	final List<String> organisationPriceMessageList = new ArrayList<>();
+
+	private Price expected;
+
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
@@ -104,8 +132,8 @@ public class PriceAcceptanceTest {
 
 	// Use this when testing in embedded mongo to put values into the lookup collection
 	@Before
-	public void setUpBeforeTest() {
-		m031Service.saveFromLoadedJson();
+	public void setUpBeforeTest() throws Exception {
+		mockReferenceData();
 	}
 
 	@After
@@ -115,104 +143,183 @@ public class PriceAcceptanceTest {
 	}
 
 	@Test
-	public void testMessagesWithMainchainSiteType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+	public void shouldSavePrice_PriceList() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFullPriceWithMainChainSite();
+
+		expect(PriceFactory.getPriceListPrice());
+
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSavePrice_PriceListOrganisation() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_ORGANISATION, organisationPriceMessageList);
 	}
 
 	@Test
 	public void testMessagesWithMainchainAndMultipleCurrencies() throws Exception {
-		addMessageFromFile(priceFileWithMainChainAndMultipleCurrencies, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_MULTIPLE_PRICES, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForFullPriceWithMainChainAndMultipleCurrencies();
 	}
 
-
 	@Test
-	public void testMessagesWithMainchainAndOutletSiteType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(priceFileWithOutletType, priceListMessageList);
+	public void shouldSavePrice_PriceList_PastAndFuture() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_PRICELIST_MULTIPLE_UOM, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_PRICELIST_FUTURE_RECORDS, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFullPriceWithMainChainAndOutlet();
+
+		expect(PriceFactory.getPriceWithMainChainHierarchyTypeAndPastAndFutureDates());
+
+		assertActualIsExpected();
 	}
 
 	@Test
-	public void testMessagesWithMainchainSiteTypeForPastAndFutureRecords() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeAndMultipleUom, priceListMessageList);
-		addMessageFromFile(priceFileWithMainChainSiteTypeTypeAndMultiplePrices, priceListMessageList);
+	public void shouldNotSavePrice_OutOfSequence() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_PRICELIST_OLD, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFullPriceWithMainChainSiteAndPastAndFutureRecords();
+
+		expect(PriceFactory.getPriceListPrice());
+
+		assertActualIsExpected();
 	}
 
 	@Test
-	public void shouldNotSaveOutofSequencePriceMessage() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(outOfSequencePriceFile, priceListMessageList);
+	public void shouldNotSavePrice_Duplicate() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForOutofSequenceMessage();
+
+		expect(PriceFactory.getPriceListPrice());
+
+		assertActualIsExpected();
 	}
 
 	@Test
-	public void shouldNotSaveDuplicatePriceMessage() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+	public void shouldSavePrices_PriceListOldOrganisation() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_ORGANISATION_OLD, organisationPriceMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForDuplicateMessage();
+		processMessage(i0020Topic, organisationPriceMessageList);
+
+		expect(PriceFactory.getPriceListAndOutOfSequenceOrganisationPrice());
+
+		assertActualIsExpected();
 	}
 
 	@Test
-	public void shouldSaveOutofSequencePriceMessageHavingDifferentHierarchyType() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(outofSequencePriceFileWithDifferentSiteType, priceListMessageList);
+	public void shouldSavePrices_PriceListTpr() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_PRICELIST_TPR, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForOutofSequenceMessageWithDifferentSiteType();
+
+		expect(PriceFactory.getPriceListPriceWithTpr());
+
+		assertActualIsExpected();
 	}
 
 	@Test
-	public void testMessagesWithMainchainSiteTypeAndTpr() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteTypeAndTPR, priceListMessageList);
+	public void shouldSavePrices_PriceList_UpdatePriceStartDateWithCurrentTimestamp() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_PRICELIST_PAST_CURRENT_FUTURE, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFullPriceWithMainChainSiteAndTpr();
+
+		expect(PriceFactory.getPriceListPriceWithCurrentAndFutureDatedRecords());
+
+		assertActualIsExpected();
 	}
 
 	@Test
-	public void shouldFilterPastDatedRecordsAndSaveCurrentAndFutureRecord() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(pastCurrentAndFutureDatedMessage, priceListMessageList);
-		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecords();
-	}
-
-	@Test
-	public void shouldSaveStorePriceMessage() throws Exception {
-		addMessageFromFile(storePriceMessage, storePricemessageList);
+	public void shouldSavePrice_Store() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_STORE, storePricemessageList);
 		processMessage(i0165Topic, storePricemessageList);
-		assertResponseForStorePrice();
+
+		expect(PriceFactory.getStorePrice());
+
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSavePrice_PriceListStore() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_STORE, storePricemessageList);
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+		processMessage(i0165Topic, storePricemessageList);
+
+		expect(PriceFactory.getStorePriceAndPriceList());
+
+		assertActualIsExpected();
 	}
 
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
-		addMessageFromFile(priceFileWithDircMessage, priceListMessageList);
+		mockAssortmentListIndicator(DIRC);
+		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_DIRC, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForDirc();
 	}
 
 	@Test
 	public void shouldSaveStorePriceMessageWithMultipleCurrencies() throws Exception {
-		addMessageFromFile(storePriceMessageWithMultipleCurrencies, storePricemessageList);
+		addMessageFromFile(FILENAME_PRICES_MULTIPLE_PRICES_STORE, storePricemessageList);
 		processMessage(i0165Topic, storePricemessageList);
+
 		assertResponseForStorePriceWithMultipleCurrencies();
 	}
 
 	@Test
-	public void shouldSaveStorePriceMessageAndPriceListMessage() throws Exception {
-		addMessageFromFile(storePriceMessage, storePricemessageList);
-		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+	public void shouldSavePrice_Organisation() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_ORGANISATION, organisationPriceMessageList);
+		processMessage(i0020Topic, organisationPriceMessageList);
+
+		expect(PriceFactory.getOrganisationPrice());
+
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldIgnoreEmptyPriceAndSaveNextPrice() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_EMPTY, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		processMessage(i0165Topic, storePricemessageList);
-		assertResponseForStorePriceAndPriceListMessage();
+		assertResponseForEmptyPrice();
+	}
+
+	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
+		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void mockReferenceData() throws Exception {
+		mockOrganisationReferenceData();
+		mockPriceListReferenceData();
+		mockAssortmentListIndicator(MODI);
+	}
+
+	private void mockOrganisationReferenceData() throws Exception {
+		mockM031(SITE_NO_ORGANISATION, NODE_ID_ORGANISATION);
+		mockM032(NODE_ID_ORGANISATION, true);
+	}
+
+	private void mockPriceListReferenceData() throws Exception {
+		mockM031(SITE_NO_PRICELIST, NODE_ID_PRICELIST);
+		mockM032(NODE_ID_PRICELIST, false);
+	}
+
+	private void mockM031(final String siteNo, final String nodeId) throws Exception {
+		when(m031Service.getPriceListFromSiteRef(siteNo)).thenReturn(nodeId);
+	}
+
+	private void mockM032(final String nodeId, final boolean isInM032) throws Exception {
+		when(m032Service.contains(nodeId)).thenReturn(isInM032);
+	}
+
+	private void mockAssortmentListIndicator(final String assortmentListIndicator) {
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListIndicator);
 	}
 
 	private void addMessageFromFile(final String message, List<String> messageList) throws Exception {
@@ -234,71 +341,13 @@ public class PriceAcceptanceTest {
 		template.send(topic, message);
 	}
 
-	private void assertResponseForFullPriceWithMainChainAndOutlet() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndOutletSite();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForFullPriceWithMainChainSite() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainSite();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForFullPriceWithMainChainSiteAndPastAndFutureRecords() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainHierarchyTypeAndPastAndFutureDates();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForFullPriceWithMainChainSiteAndTpr() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainSiteAndTpr();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForFilteredPastRecordsAndSavedCurrentAndFutureRecords() {
-		final Price expectedPrice = PriceFactory.getPriceWithCurrentAndFutureDatedRecords();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForOutofSequenceMessage() {
-		assertResponseForFullPriceWithMainChainSite();
-	}
-
-	private void assertResponseForDuplicateMessage() {
-		assertResponseForFullPriceWithMainChainSite();
-	}
-
-	private void assertResponseForOutofSequenceMessageWithDifferentSiteType() {
-		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndOutOfSequenceOutletSite();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForStorePrice() {
-		final Price expectedPrice = PriceFactory.getStorePrice();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	private void assertActualIsExpected() {
+		final Price actual = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expected, actual);
 	}
 
 	private void assertResponseForStorePriceWithMultipleCurrencies() {
 		final Price expectedPrice = PriceFactory.getStorePriceWithMultipleCurrencies();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-
-	private void assertResponseForStorePriceAndPriceListMessage() {
-		final Price expectedPrice = PriceFactory.getStorePriceAndPriceList();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
@@ -309,15 +358,24 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
 		assertThat(diff.getChanges()).hasSize(0);
 	}
 
+	private void assertResponseForEmptyPrice() {
+		final Price expected = PriceFactory.getPriceWithMainChainSite();
+		final Price actual = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expected, actual);
+	}
+
 	private Price findByArticleNo(final String productId) {
 		return priceRepository.findByProductId(productId);
+	}
+
+	private void expect(final Price price) {
+		expected = price;
 	}
 
 }

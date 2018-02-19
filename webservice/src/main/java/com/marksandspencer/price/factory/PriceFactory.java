@@ -1,5 +1,6 @@
 package com.marksandspencer.price.factory;
 
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.PriceByCurrency;
@@ -16,6 +17,8 @@ import java.util.List;
 public class PriceFactory {
 
 	static final String DEFAULT_PRICE_ID = "123400";
+
+	private static final String NODE_ID_STORE = "1234";
 
     private static final String DATE_FORMAT = "dd/M/yyyy";
 
@@ -76,10 +79,29 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static Price getStorePrice(final String productId, PriceEnums.Level level, String store_node_id) {
+	public static Price getStorePrice(final String productId, String store_node_id) {
 		List<PriceInfo> priceInfoList =  createPriceInfo();
 
-		final PriceHierarchy priceHierarchy = createPriceHierarchy(level, store_node_id);
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final Price price = new Price();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static Price getStorePrice(final String productId) {
+		return getStorePrice(productId, NODE_ID_STORE);
+	}
+
+	public static Price getOrganisationPrice(final String productId) {
+		List<PriceInfo> priceInfoList = createPriceInfo();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();

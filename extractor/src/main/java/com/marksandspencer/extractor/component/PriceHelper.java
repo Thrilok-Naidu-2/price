@@ -1,12 +1,11 @@
 package com.marksandspencer.extractor.component;
 
 
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.repository.PriceRepository;
-import com.marksandspencer.utils.datetime.DateUtils;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -26,25 +25,22 @@ public class PriceHelper {
 	private PriceRepository priceRepository;
 
 
-	public List<PriceInfo> filterPastDatesAndArrangeDatesInSequence(final List<PriceInfo> priceInfoList, Instant createdTimestamp) {
+	public List<PriceInfo> arrangeDatesInSequence(final List<PriceInfo> priceInfoList, Instant createdTimestamp) {
 		List<PriceInfo> updatedPriceinfo = new ArrayList<>();
 		LocalDate tempValidFrom = null;
 		LocalDate tempValidTo = null;
 		for (PriceInfo priceInfo : priceInfoList) {
-			if (isPriceDatesValidForCurrentTimestamp(priceInfo, createdTimestamp)) {
-				if (priceInfo.getPriceTypeCondition().equalsIgnoreCase(Constant.TPR)) {
-					tempValidFrom = priceInfo.getValidFrom();
-					tempValidTo = priceInfo.getValidTo();
-				} else {
-					if (tempValidFrom != null & tempValidTo != null) {
-						if (priceInfo.getValidFrom().isBefore(tempValidTo)) {
-							priceInfo.setValidFrom(tempValidTo.plus(1, ChronoUnit.DAYS));
-						}
+			if (priceInfo.getConditionType() == PriceEnums.ConditionType.TPR) {
+				tempValidFrom = priceInfo.getValidFrom();
+				tempValidTo = priceInfo.getValidTo();
+			} else {
+				if (tempValidFrom != null & tempValidTo != null) {
+					if (priceInfo.getValidFrom().isBefore(tempValidTo)) {
+						priceInfo.setValidFrom(tempValidTo.plus(1, ChronoUnit.DAYS));
 					}
 				}
-				updatedPriceinfo.add(priceInfo);
 			}
-
+			updatedPriceinfo.add(priceInfo);
 		}
 		return updatedPriceinfo;
 	}
@@ -92,16 +88,6 @@ public class PriceHelper {
 
 	private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
 		return (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo()));
-	}
-
-	private boolean isPriceDatesValidForCurrentTimestamp(PriceInfo newPriceInfo, Instant createdTimestamp) {
-		boolean isPriceValidForCurrentTimestamp = false;
-		Instant validFrom = DateUtils.parseLocalDateToInstant(newPriceInfo.getValidFrom());
-		Instant validTo = DateUtils.parseLocalDateToInstant(newPriceInfo.getValidTo());
-		if (validFrom.isAfter(createdTimestamp) || (validFrom.isBefore(createdTimestamp) && validTo.isAfter(createdTimestamp))) {
-			isPriceValidForCurrentTimestamp = true;
-		}
-		return isPriceValidForCurrentTimestamp;
 	}
 
 }
