@@ -42,7 +42,6 @@ public class DataExtractServiceImpl implements DataExtractService {
         return dataExtractStatus;
     }
 
-
     private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList) {
         //The STARTED status is set here and not in the async extractor because we need to return the
         //status that was already set at the status check or what is set as a result of the check. That is needed

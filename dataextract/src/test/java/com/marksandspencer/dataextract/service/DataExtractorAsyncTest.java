@@ -1,10 +1,14 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.repository.PriceRepository;
+import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import org.junit.Assert;
 import org.junit.Test;
@@ -20,6 +24,7 @@ import java.util.List;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.inOrder;
@@ -48,16 +53,23 @@ public class DataExtractorAsyncTest {
     @InjectMocks
     private DataExtractorAsync asyncExtractor;
 
+    @Mock
+    private CacheLoader cacheLoader;
+
     private List<Price> priceDataList = PriceFactory.buildPriceDataAsList();
 
+    private List<GlnToPriceListCache> glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
+
+    private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
     @Test
     public void startDataExtractForSalesOrgAndPriceList() throws IOException {
-        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), any())).thenReturn(priceDataList);
+        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), any(), anyList())).thenReturn(priceDataList);
         when(extractUtility.createJsonFile(priceDataList)).thenReturn(JSON_FILE_PATH);
+        when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
+        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
 
-
-        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "22");
+        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "21");
 
         InOrder inOrder = inOrder(blobManager, statusHelper);
 
@@ -67,7 +79,7 @@ public class DataExtractorAsyncTest {
 
     @Test
     public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException {
-        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject())).thenThrow(new IllegalArgumentException("Test exception"));
+        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException("Test exception"));
 
         try {
             asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "22");
