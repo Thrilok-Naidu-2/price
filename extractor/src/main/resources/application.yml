@@ -57,7 +57,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v8_MODI
+      collectionName: Price_v8_MODI_Test_v2
 
 security:
   azureConn: true
@@ -65,7 +65,7 @@ security:
 kafka:
   bootstrap-server: 51.140.97.12:9092
   i0020:
-    topic: I0020
+    topic: I0020_V1
   timeout: 10000
   group: dev_priceextractor_08_MODI
   handler:
