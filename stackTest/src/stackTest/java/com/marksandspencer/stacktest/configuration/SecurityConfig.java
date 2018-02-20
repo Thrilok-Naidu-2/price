@@ -1,4 +1,4 @@
-package com.marksandspencer.stackTest.configuration;
+package com.marksandspencer.stacktest.configuration;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;

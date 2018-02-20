@@ -1,16 +1,25 @@
 {
-  "productId" : "1234000000060121084006",
-  "priceHierarchies" : [
+  "productId":"1234000000060121084006",
+  "priceHierarchies":[
     {
-      "hierarchyType" : "MAINCHAIN",
-      "priceInfoList" : [
+      "level":"PRICELIST",
+      "nodeId":"1000",
+      "priceInfoList":[
         {
-          "validFrom" : "2017-05-12",
-          "validTo" : "9999-12-31",
-          "amount" : "30.00",
-          "priceTypeCondition" : "RETAIL",
-          "currency" : "GBP",
-          "markdownIndicator" : false
+          "validFrom":"2017-05-12",
+          "validTo":"9999-12-31",
+
+          "conditionType":"Retail",
+          "priceByCurrency":[
+           {
+            "currency":"GBP",
+            "amount":"30.00",
+            "unitQty":1
+           }
+           ],
+          "unitOfPrice":"EA",
+          "conditionTypeSap":"VKP0",
+          "markdownIndicator":false
         }
       ]
     }

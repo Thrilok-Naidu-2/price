@@ -31,6 +31,9 @@ public class I0020Message {
 		@XStreamAlias("BaseUoM")
 		public String baseUom;
 
+		@XStreamAlias("AssortListChangeInd")
+		public String assortmentListChangeIndicator;
+
 		public String getSiteNo() {
 			return siteNo;
 		}
@@ -61,6 +64,14 @@ public class I0020Message {
 
 		public void setBaseUom(final String baseUom) {
 			this.baseUom = baseUom;
+		}
+
+		public String getAssortmentListChangeIndicator() {
+			return assortmentListChangeIndicator;
+		}
+
+		public void setAssortmentListChangeIndicator(final String assortmentListChangeIndicator) {
+			this.assortmentListChangeIndicator = assortmentListChangeIndicator;
 		}
 
 	}
@@ -104,8 +115,8 @@ public class I0020Message {
 		@XStreamAlias("ValidToDate")
 		public String validToDate;
 
-		@XStreamAlias("UoMConditionValue")
-		public ConditionValue conditionValue;
+		@XStreamImplicit
+		public List<ConditionValue> conditionValues;
 
 		@XStreamAlias("MarkDownInd")
 		public String markdownIndicator;
@@ -134,12 +145,12 @@ public class I0020Message {
 			this.validToDate = validToDate;
 		}
 
-		public ConditionValue getConditionValue() {
-			return conditionValue;
+		public List<ConditionValue> getConditionValues() {
+			return conditionValues;
 		}
 
-		public void setConditionValue(final ConditionValue conditionValue) {
-			this.conditionValue = conditionValue;
+		public void setConditionValues(final List<ConditionValue> conditionValues) {
+			this.conditionValues = conditionValues;
 		}
 
 		public String getMarkdownIndicator() {
@@ -152,6 +163,7 @@ public class I0020Message {
 
 	}
 
+	@XStreamAlias("UoMConditionValue")
 	public static class ConditionValue {
 
 		@XStreamAlias("Amount")

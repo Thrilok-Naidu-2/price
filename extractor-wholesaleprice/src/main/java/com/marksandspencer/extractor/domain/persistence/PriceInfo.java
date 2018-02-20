@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public class PriceInfo {
 
@@ -17,16 +17,10 @@ public class PriceInfo {
 	private LocalDate validTo;
 
 	@JsonProperty
-	private BigDecimal amount;
+	private List<PriceByCurrency> priceByCurrencyList;
 
 	@JsonProperty
 	private String priceTypeCondition;
-
-	@JsonProperty
-	private String currency;
-
-	@JsonProperty
-	private int unitQty;
 
 	@JsonProperty
 	private String unitOfPrice;
@@ -50,28 +44,12 @@ public class PriceInfo {
 		this.validTo = validTo;
 	}
 
-	public BigDecimal getAmount() {
-		return amount;
+	public List<PriceByCurrency> getPriceByCurrencyList() {
+		return priceByCurrencyList;
 	}
 
-	public void setAmount(final BigDecimal amount) {
-		this.amount = amount;
-	}
-
-	public String getCurrency() {
-		return currency;
-	}
-
-	public void setCurrency(final String currency) {
-		this.currency = currency;
-	}
-
-	public int getUnitQty() {
-		return unitQty;
-	}
-
-	public void setUnitQty(int unitQty) {
-		this.unitQty = unitQty;
+	public void setPriceByCurrencyList(final List<PriceByCurrency> priceByCurrencyList) {
+		this.priceByCurrencyList = priceByCurrencyList;
 	}
 
 	public String getUnitOfPrice() {
@@ -104,10 +82,8 @@ public class PriceInfo {
 		return "PriceInfo{"
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo.toString() + '\''
-				+ ", amount='" + amount.toString() + '\''
 				+ ", priceTypeCondition='" + priceTypeCondition + '\''
-				+ ", currency='" + currency + '\''
-				+ ", unitQty='" + unitQty + '\''
+				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
 				+ ", unitOfPrice='" + unitOfPrice + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
 				+ '}';
@@ -124,10 +100,8 @@ public class PriceInfo {
 		return new EqualsBuilder()
 				.append(validFrom, priceInfo.validFrom)
 				.append(validTo, priceInfo.validTo)
-				.append(amount, priceInfo.amount)
 				.append(priceTypeCondition, priceInfo.priceTypeCondition)
-				.append(currency, priceInfo.currency)
-				.append(unitQty, priceInfo.unitQty)
+				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
 				.append(unitOfPrice, priceInfo.unitOfPrice)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
 				.isEquals();
@@ -138,10 +112,8 @@ public class PriceInfo {
 		return new HashCodeBuilder(17, 37)
 				.append(validFrom)
 				.append(validTo)
-				.append(amount)
 				.append(priceTypeCondition)
-				.append(currency)
-				.append(unitQty)
+				.append(priceByCurrencyList)
 				.append(unitOfPrice)
 				.append(markdownIndicator)
 				.toHashCode();

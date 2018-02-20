@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.configuration.Constant;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
@@ -11,14 +11,18 @@ public class PriceHierarchyFactory {
 
     private static final String NODE_ID_Z205 = "05";
 
-    private static final String LEVEL = "PRICELIST";
-
-
     public static PriceHierarchy buildPriceHierarchy(final PriceInfo... priceInfos) {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
+        priceHierarchy.setNodeId(NODE_ID_Z205);
+        priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
         priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
-        priceHierarchy.setNodeId(NODE_ID_Z200);
-        priceHierarchy.setLevel(LEVEL);
+        return priceHierarchy;
+    }
+
+    private static PriceHierarchy buildPriceHierarchy(final String nodeId, final PriceEnums.Level level, final PriceInfo... priceInfos) {
+        final PriceHierarchy priceHierarchy = buildPriceHierarchy(priceInfos);
+        priceHierarchy.setNodeId(nodeId);
+        priceHierarchy.setLevel(level);
         return priceHierarchy;
     }
 
@@ -32,13 +36,18 @@ public class PriceHierarchyFactory {
         return buildPriceHierarchy(NODE_ID_Z205, PriceInfoFactory.buildPriceInfo());
     }
 
-    public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final PriceInfo... priceInfos) {
-        final PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
-        priceHierarchy.setNodeId(hierarchyType);
-        priceHierarchy.setLevel(Constant.LEVEL_STORE);
+    public static PriceHierarchy buildPriceListPriceHierarchy(final PriceInfo... priceInfos) {
+        return buildPriceHierarchy(NODE_ID_Z205, PriceEnums.Level.PRICELIST, priceInfos);
+    }
 
-        return priceHierarchy;
+    public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final PriceInfo... priceInfos) {
+        return buildPriceHierarchy(hierarchyType, PriceEnums.Level.STORE, priceInfos);
+
+    }
+
+    public static PriceHierarchy buildOrganisationPriceHierarchy(final PriceInfo... priceInfos) {
+        return buildPriceHierarchy(NODE_ID_Z200,  PriceEnums.Level.ORGANISATION, priceInfos);
+
     }
 
 }

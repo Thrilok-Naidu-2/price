@@ -1,4 +1,4 @@
-package com.marksandspencer.stackTest.helper;
+package com.marksandspencer.stacktest.helper;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.w3c.dom.Document;
@@ -15,21 +15,21 @@ import java.io.IOException;
 import java.io.StringWriter;
 import java.net.URL;
 
-import static com.marksandspencer.stackTest.helper.JsonUtil.getJsonTreeFromUri;
+import static com.marksandspencer.stacktest.helper.JsonUtil.getJsonTreeFromUri;
 
 public class FileUtils {
 
-    public static URL getURL(final String fileName) {
+    public static URL getUrl(final String fileName) {
         return FileUtils.class.getClassLoader().getResource(fileName);
     }
 
     public static Document getDocumentFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
-        final URL url = FileUtils.getURL(fileName);
+        final URL url = FileUtils.getUrl(fileName);
         return FileUtils.getDocument(url);
     }
 
     public static JsonNode getJsonFromFile(final String fileName) {
-        final URL url = FileUtils.getURL(fileName);
+        final URL url = FileUtils.getUrl(fileName);
         return getJsonTreeFromUri(url);
     }
 

@@ -1,6 +1,6 @@
 //price-Service-extractor-gradle
 
-mainClassName = "com.marksandspencer.price.ExtractorApplication"
+mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
     baseName = 'price-service-extractor'
@@ -14,13 +14,13 @@ jar {
 dependencies {
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
-    compile "com.thoughtworks.xstream:xstream:1.4.9"
+    compile "com.thoughtworks.xstream:xstream:1.4.10"
     compile "org.springframework.kafka:spring-kafka:1.2.2.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:1.2.2.RELEASE"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
     compile "ch.qos.logback:logback-access:1.2.1"
     compile "org.apache.commons:commons-lang3:3.6"
-    compile "com.marksandspencer:common-utils:0.2"
+    compile "com.marksandspencer:common-utils:0.6"
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.7.RELEASE"
 
     testCompile "org.javers:javers-core:3.1.0"
