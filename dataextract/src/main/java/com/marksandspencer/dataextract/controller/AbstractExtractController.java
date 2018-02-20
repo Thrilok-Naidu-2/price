@@ -30,7 +30,7 @@ public abstract class AbstractExtractController {
 
 
 
-    @ExceptionHandler(Throwable.class)
+    /*@ExceptionHandler(Throwable.class)
     public ResponseEntity<DataExtractResponse> genericExceptionHandler(Throwable throwable) {
         UUID uuid = UUID.randomUUID();
 
@@ -39,6 +39,6 @@ public abstract class AbstractExtractController {
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorReponse(ERROR_MESSAGE_HEAD + uuid);
 
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
-    }
+    }*/
 
 }

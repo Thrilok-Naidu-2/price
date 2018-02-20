@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.exception.InvalidSalesOrgException;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.DataExtractorAsync;
@@ -27,6 +28,8 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     @Override
     public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList) {
+        // Validate the sales org - currently only BP permitted
+        if (!validSalesOrg(salesOrg)) throw new InvalidSalesOrgException("The sales Organisation - " + salesOrg + "is not supported");
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
         if (statusHelper.needNewExtract(dataExtractStatus)) {
             logger.debug("Need new extract");
@@ -40,6 +43,9 @@ public class DataExtractServiceImpl implements DataExtractService {
             }
         }
         return dataExtractStatus;
+    }
+    private boolean validSalesOrg(String salesOrg){
+        return salesOrg.equalsIgnoreCase("6000") ? true : false;
     }
 
 
