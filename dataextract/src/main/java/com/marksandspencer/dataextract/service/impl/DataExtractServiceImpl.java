@@ -28,8 +28,8 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     @Override
     public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList) {
-        // Validate the sales org - currently only BP permitted
-        if (!validSalesOrg(salesOrg)) throw new InvalidSalesOrgException("The sales Organisation - " + salesOrg + "is not supported");
+        // Validate the sales org - currently only BP permitted - TODO this validation will be removed once performance issues have been addressed
+        if (!validSalesOrg(salesOrg)) throw new InvalidSalesOrgException(salesOrg);
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
         if (statusHelper.needNewExtract(dataExtractStatus)) {
             logger.debug("Need new extract");
