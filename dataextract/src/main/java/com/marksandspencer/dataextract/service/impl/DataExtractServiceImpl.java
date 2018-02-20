@@ -44,7 +44,8 @@ public class DataExtractServiceImpl implements DataExtractService {
         }
         return dataExtractStatus;
     }
-    private boolean validSalesOrg(String salesOrg){
+
+    private boolean validSalesOrg(String salesOrg) {
         return salesOrg.equalsIgnoreCase("6000") ? true : false;
     }
 
