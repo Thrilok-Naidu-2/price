@@ -116,7 +116,7 @@ public class PriceExtractControllerTest {
         MvcResult result = mockMvc
                 .perform(get(getPath()))
                 .andExpect(status().is(HTTP_CODE_NOT_FOUND_ERROR))
-        .andReturn();
+                .andReturn();
         String body = result.getResponse().getContentAsString();
         System.out.println("body is :" + body);
     }
