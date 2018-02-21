@@ -24,7 +24,7 @@ import org.springframework.context.annotation.Configuration;
 public class PriceExtractConfig {
 
     private static final String TEMP_JSON_FILE_NAME = "price.json";
-    
+
     @Bean
     public BlobContext priceBlobContext(@Value("${storage.blob.resourceContext.priceExtract.blobName}") final String blobName,
                                                    @Value("${storage.blob.resourceContext.priceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,

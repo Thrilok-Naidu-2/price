@@ -45,22 +45,37 @@ public class DataExtractServiceTest {
     private static final String PRICE_LIST_21 = "21";
 
     @Test
-    public void shouldStartNewExtractIfNeedNewExtract() throws IOException {
+    public void shouldStartNewRetailExtractIfNeedNewExtract() throws IOException {
         when(statusHelper.getDataExtractStatus()).thenReturn(dataExtractStatus);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21);
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21,"Retail");
 
         InOrder inOrder = inOrder(statusHelper, asyncExtractor);
         inOrder.verify(statusHelper).setExtractionStatus(STARTED);
-        inOrder.verify(asyncExtractor).startDataExtractForSalesOrgAndPriceListAsync(BP_SALES_ORG, PRICE_LIST_21);
+        inOrder.verify(asyncExtractor).startDataExtractForSalesOrgAndPriceListAsync(BP_SALES_ORG, PRICE_LIST_21, "Retail");
 
         assertEquals(newDataExtractStatus, returnedStatus);
     }
 
     @Test
-    public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() throws IOException {
+    public void shouldStartNewWholesaleExtractIfNeedNewExtract() throws IOException {
+        when(statusHelper.getDataExtractStatus()).thenReturn(dataExtractStatus);
+        when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
+        when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
+
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21, "Wholesale");
+
+        InOrder inOrder = inOrder(statusHelper, asyncExtractor);
+        inOrder.verify(statusHelper).setExtractionStatus(STARTED);
+        inOrder.verify(asyncExtractor).startDataExtractForSalesOrgAndPriceListAsync(BP_SALES_ORG, PRICE_LIST_21, "Wholesale");
+
+        assertEquals(newDataExtractStatus, returnedStatus);
+    }
+
+    @Test
+    public void shouldNotStartNewRetailExtractIfDoesNotNeedNewExtract() throws IOException {
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED);
         final DataExtractStatus expectedStatus = cloneStatus(status);
 
@@ -68,16 +83,33 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(false);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21);
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21, "Retail");
 
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString());
+        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString(), "Retail");
     }
 
     @Test
-    public void shouldSetStatusToInProgressIfExtractAlreadyRunning() throws IOException {
+    public void shouldNotStartNewWolesaleExtractIfDoesNotNeedNewExtract() throws IOException {
+        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED);
+        final DataExtractStatus expectedStatus = cloneStatus(status);
+
+        when(statusHelper.getDataExtractStatus()).thenReturn(status);
+        when(statusHelper.needNewExtract(status)).thenReturn(false);
+        when(statusHelper.isDataExtractionRunning(status)).thenReturn(false);
+
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21, "Wholesale");
+
+        assertEquals(expectedStatus, returnedStatus);
+
+        verify(statusHelper, never()).setExtractionStatus(STARTED);
+        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString(), "Wholesale");
+    }
+
+    @Test
+    public void shouldSetStatusToInProgressIfRetailExtractAlreadyRunning() throws IOException {
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), STARTED);
         final DataExtractStatus expectedStatus = cloneStatus(status);
         expectedStatus.setExtractStatus(IN_PROGRESS);
@@ -86,12 +118,31 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(true);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21);
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21, "Retail");
 
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString());
+        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString(), "Retail");
+
+    }
+
+    @Test
+    public void shouldSetStatusToInProgressIfWholesaleExtractAlreadyRunning() throws IOException {
+        final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), STARTED);
+        final DataExtractStatus expectedStatus = cloneStatus(status);
+        expectedStatus.setExtractStatus(IN_PROGRESS);
+
+        when(statusHelper.getDataExtractStatus()).thenReturn(status);
+        when(statusHelper.needNewExtract(status)).thenReturn(false);
+        when(statusHelper.isDataExtractionRunning(status)).thenReturn(true);
+
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21, "Wholesale");
+
+        assertEquals(expectedStatus, returnedStatus);
+
+        verify(statusHelper, never()).setExtractionStatus(STARTED);
+        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString(), "Wholesale");
 
     }
 

@@ -1,11 +1,6 @@
 package com.marksandspencer.dataextract.testdata;
 
-import com.marksandspencer.dataextract.domain.Price;
-
-import com.marksandspencer.dataextract.domain.PriceByCurrency;
-import com.marksandspencer.dataextract.domain.PriceHierarchy;
-import com.marksandspencer.dataextract.domain.PriceInfo;
-
+import com.marksandspencer.dataextract.domain.*;
 
 
 import java.math.BigDecimal;
@@ -30,28 +25,43 @@ public class PriceFactory {
 
 	private static final String STORE = "STORE";
 
-	public static List<Price> buildPriceDataAsList() {
+	public static List<Price> buildRetailPriceDataAsList() {
 
 		LocalDate today = LocalDate.now();
 
 		LocalDate historicEndDate = today.minusDays(2);
 
 		LocalDate futureEndDate = today.plusDays(2);
-		Price price1 = createDefaultPrice("10001", futureEndDate);
-		Price price2 = createDefaultPrice("10002", futureEndDate);
-		Price price3 = createDefaultPrice("10003", historicEndDate);
+		Price price1 = createDefaultRetailPrice("10001", futureEndDate);
+		Price price2 = createDefaultRetailPrice("10002", futureEndDate);
+		Price price3 = createDefaultRetailPrice("10003", historicEndDate);
 
 		return asList(price1, price2, price3);
 
 	}
 
-	public static Price createDefaultPrice(final String productId, LocalDate validToDate) {
+	public static List<Price> buildWholesalePriceDataAsList() {
+
+		LocalDate today = LocalDate.now();
+
+		LocalDate historicEndDate = today.minusDays(2);
+
+		LocalDate futureEndDate = today.plusDays(2);
+		Price price1 = createDefaultWholesalePrice("10001", futureEndDate);
+		Price price2 = createDefaultWholesalePrice("10002", futureEndDate);
+		Price price3 = createDefaultWholesalePrice("10003", historicEndDate);
+
+		return asList(price1, price2, price3);
+
+	}
+
+	public static Price createDefaultRetailPrice(final String productId, LocalDate validToDate) {
 
 		LocalDate startDate = LocalDate.now();
 
 		startDate = startDate.minusDays(99);
 
-        final Price price = new Price();
+        final Price price = new RetailPrice();
 		price.setProductId(productId);
 
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
@@ -64,6 +74,29 @@ public class PriceFactory {
 
         price.setPriceHierarchies(priceHierarchies);
         price.setCreatedTimeStamp(Instant.now());
+
+		return price;
+	}
+
+	public static Price createDefaultWholesalePrice(final String productId, LocalDate validToDate) {
+
+		LocalDate startDate = LocalDate.now();
+
+		startDate = startDate.minusDays(99);
+
+		final Price price = new WholesalePrice();
+		price.setProductId(productId);
+
+		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "5000");
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "20");
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(salesOrgPriceHierarchy);
+		priceHierarchies.add(priceListPriceHierarchy);
+
+		price.setPriceHierarchies(priceHierarchies);
+		price.setCreatedTimeStamp(Instant.now());
 
 		return price;
 	}
