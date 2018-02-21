@@ -4,5 +4,5 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 
 public interface DataExtractService {
 
-    DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList, String priceFlag);
+    DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList, String priceType);
 }

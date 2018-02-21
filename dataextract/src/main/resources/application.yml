@@ -16,7 +16,6 @@ spring:
       collectionName: Price
       maxConnectionIdleTimeInMs: 1740000
 
-
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -89,7 +88,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      collectionName: Price_v6
+      collectionName: Price_v8_MODI
       authentication-database: admin
 
 security:

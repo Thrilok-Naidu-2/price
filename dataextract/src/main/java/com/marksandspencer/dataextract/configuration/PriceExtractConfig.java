@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.configuration;
 import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -15,9 +16,11 @@ import com.marksandspencer.dataextract.service.DataExtractorAsync;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
+@ComponentScan("com.marksandspencer.utils.middleware")
 public class PriceExtractConfig {
 
     private static final String TEMP_JSON_FILE_NAME = "price.json";
@@ -68,8 +71,9 @@ public class PriceExtractConfig {
             PriceRepository repository,
             BlobManager priceBlobManager,
             ExtractUtility priceExtractUtility,
-            DataExtractStatusHelper priceDataExtractStatusHelper) {
-        return new DataExtractorAsync<>(repository, priceBlobManager, priceExtractUtility, priceDataExtractStatusHelper);
+            DataExtractStatusHelper priceDataExtractStatusHelper,
+            CacheLoader cacheLoader) {
+        return new DataExtractorAsync<>(repository, priceBlobManager, priceExtractUtility, priceDataExtractStatusHelper, cacheLoader);
     }
 
     @Bean

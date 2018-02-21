@@ -46,7 +46,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v4
+      collectionName: Price_v8_MODI
 
 security:
   azureConn: true

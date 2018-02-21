@@ -7,9 +7,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -24,10 +24,10 @@ public class PriceListExtractController extends AbstractExtractController {
     }
 
 
-    @RequestMapping(value = "dataextract/price/{salesOrg}/{priceList}", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getPriceDataExtractForSalesOrgPriceList(@PathVariable String salesOrg, @PathVariable String priceList)  {
+    @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getDataExtractForRetailPriceBySalesOrgPriceList(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {
 
-        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, "RETAIL");
+        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, "Retail");
 
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
@@ -35,10 +35,10 @@ public class PriceListExtractController extends AbstractExtractController {
         return new ResponseEntity<>(response, statusCode);
     }
 
-    @RequestMapping(value = "dataextract/wholesaleprice/{salesOrg}/{priceList}", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getWholesalePriceDataExtractForSalesOrgPriceList(@PathVariable String salesOrg, @PathVariable String priceList)  {
+    @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getDataExtractForWholesalePriceBySalesOrgPriceList(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {
 
-        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, "WHOLESALE");
+        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, "Wolesale");
 
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
