@@ -96,7 +96,7 @@
     <con:resource name="retailPrice" path="/api/prices/v1/retailPrice/" id="1616f9c8-46ab-4d23-ac8f-513eab289aa2">
       <con:settings/>
       <con:parameters/>
-      <con:resource name="get_retailprice_productId_priceHierarchy" path="{level}/{nodeId}" id="54127b2a-053a-45d8-b3de-f9ba326d5944">
+      <con:resource name="retailprice_level_nodeId" path="{level}/{nodeId}" id="54127b2a-053a-45d8-b3de-f9ba326d5944">
         <con:settings/>
         <con:parameters>
           <con:parameter>
@@ -150,7 +150,7 @@
           <con:parameterOrder><con:entry>level</con:entry><con:entry>nodeId</con:entry></con:parameterOrder></con:request>
         </con:method>
       </con:resource>
-      <con:resource name="{priceHierarchy}" path="{productId}/{level}/{nodeId}" id="5147a323-e962-4957-b777-f06887c54333">
+      <con:resource name="get_retail_price_productid_level_node" path="{productId}/{level}/{nodeId}" id="5147a323-e962-4957-b777-f06887c54333">
         <con:settings/>
         <con:parameters>
           <con:parameter>
