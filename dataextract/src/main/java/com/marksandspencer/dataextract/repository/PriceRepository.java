@@ -1,6 +1,8 @@
 package com.marksandspencer.dataextract.repository;
 
 import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.domain.WholesalePrice;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -22,7 +24,7 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 					+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
 				+ "]}"
 			+ "]}")
-	List<Price> findBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
+	List<RetailPrice> findRetailPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
 
 	@Query(value =
 			"{ $and:["
@@ -35,6 +37,6 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 					+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
 					+ "]}"
 					+ "]}")
-	List<Price> findByWholesalesOrgAndPriceListForDate(String nodeId, String level, Date date);
+	List<WholesalePrice> findWholesalePriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
 
 }

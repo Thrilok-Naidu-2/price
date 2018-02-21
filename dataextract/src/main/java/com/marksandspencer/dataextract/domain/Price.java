@@ -13,11 +13,9 @@ import org.springframework.data.mongodb.core.mapping.Field;
 import java.time.Instant;
 import java.util.List;
 
-
 @JsonInclude(JsonInclude.Include.NON_NULL)
 
-@Document(collection = "#{applicationConfig.getCollectionName()}")
-public class Price {
+public abstract class Price {
 
 	@JsonProperty
 	@Id

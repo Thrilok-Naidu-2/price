@@ -4,6 +4,7 @@ import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.PriceInfo;
+import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -17,6 +18,7 @@ import org.springframework.scheduling.annotation.AsyncResult;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
@@ -54,14 +56,19 @@ public class DataExtractorAsync<T> {
 
 
     @Async
-    public Future<String> startDataExtractForSalesOrgAndPriceListAsync(String salesOrg, String priceList) {
+    public Future<String> startDataExtractForSalesOrgAndPriceListAsync(String salesOrg, String priceList, String priceFlag) {
         //Please note that the STARTED status need to be set by the client before calling this method.
         //The reason is to be able to return the right status and timing information in the response to the client
         //that would not be easily achievable if the status is set in this method.
         try {
             logger.debug("Getting all documents for extract");
 
-            List<Price> prices = filterPrices(repository.findBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList);
+            List<? extends Price>  prices;
+            if (priceFlag.equals("RETAIL")) {
+                prices = filterPrices(repository.findRetailPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList);
+            } else {
+                prices = filterPrices(repository.findWholesalePriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList);
+            }
 
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(prices);
@@ -81,7 +88,7 @@ public class DataExtractorAsync<T> {
         return new AsyncResult<>("");
     }
 
-    protected List<Price> filterPrices(List<Price> prices, String salesOrg, String priceList) {
+    protected List<? extends Price> filterPrices(List<? extends Price> prices, String salesOrg, String priceList) {
         // remove unwanted price hierarchies
         prices = prices.stream().map(price -> filterPriceForRequiredPriceList(price, salesOrg, priceList)).collect(Collectors.toList());
 
@@ -90,7 +97,6 @@ public class DataExtractorAsync<T> {
 
         return prices;
     }
-
 
 
     private Price filterPriceForRequiredPriceList(final Price price, String salesOrg, String priceList) {

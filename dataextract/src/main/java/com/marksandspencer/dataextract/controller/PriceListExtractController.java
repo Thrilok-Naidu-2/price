@@ -27,7 +27,7 @@ public class PriceListExtractController extends AbstractExtractController {
     @RequestMapping(value = "dataextract/price/{salesOrg}/{priceList}", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getPriceDataExtractForSalesOrgPriceList(@PathVariable String salesOrg, @PathVariable String priceList)  {
 
-        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList);
+        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, "RETAIL");
 
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
@@ -38,11 +38,10 @@ public class PriceListExtractController extends AbstractExtractController {
     @RequestMapping(value = "dataextract/wholesaleprice/{salesOrg}/{priceList}", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getWholesalePriceDataExtractForSalesOrgPriceList(@PathVariable String salesOrg, @PathVariable String priceList)  {
 
-        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList);
+        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, "WHOLESALE");
 
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-
 
         return new ResponseEntity<>(response, statusCode);
     }

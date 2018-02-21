@@ -26,11 +26,11 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     @Override
-    public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList) {
+    public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList, String priceFlag) {
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
         if (statusHelper.needNewExtract(dataExtractStatus)) {
             logger.debug("Need new extract");
-            dataExtractStatus = startDataExtractBySalesOrg(salesOrg, priceList);
+            dataExtractStatus = startDataExtractBySalesOrg(salesOrg, priceList, priceFlag);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
                 //We dont set IN_PROGRESS status in the db but want to indicate it to the client
@@ -42,8 +42,7 @@ public class DataExtractServiceImpl implements DataExtractService {
         return dataExtractStatus;
     }
 
-
-    private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList) {
+    private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList, String priceFlag) {
         //The STARTED status is set here and not in the async extractor because we need to return the
         //status that was already set at the status check or what is set as a result of the check. That is needed
         //to be able to return the right status and timing information in the response.
@@ -52,16 +51,9 @@ public class DataExtractServiceImpl implements DataExtractService {
         logger.debug("Setting extract status to " + STARTED);
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
 
-        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(salesOrg, priceList);
+        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(salesOrg, priceList, priceFlag);
 
         return dataExtractStatus;
     }
 
-    @Override
-    public DataExtractStatus extractWholesaleDataBySalesOrg(String salesOrg, String priceList) {
-
-        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
-
-        return dataExtractStatus;
-    }
 }
