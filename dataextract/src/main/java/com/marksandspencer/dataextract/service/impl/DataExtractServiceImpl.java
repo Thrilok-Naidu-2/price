@@ -19,6 +19,8 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private final DataExtractorAsync asyncExtractor;
 
+    private final String BP_SALES_ORG = "6000";
+
     public DataExtractServiceImpl(
             final DataExtractStatusHelper statusHelper,
             final DataExtractorAsync asyncExtractor) {
@@ -28,7 +30,6 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     @Override
     public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList) {
-        // Validate the sales org - currently only BP permitted - TODO this validation will be removed once performance issues have been addressed
         if (!validSalesOrg(salesOrg)) throw new InvalidSalesOrgException(salesOrg);
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
         if (statusHelper.needNewExtract(dataExtractStatus)) {
@@ -46,7 +47,8 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     private boolean validSalesOrg(String salesOrg) {
-        return salesOrg.equalsIgnoreCase("6000") ? true : false;
+        //TODO - currently restricting to BP due to performance issues. Dataextract to be converted to chunked extractor and this validation will then be removed
+        return salesOrg.equals(BP_SALES_ORG) ? true : false;
     }
 
 
