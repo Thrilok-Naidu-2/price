@@ -8,9 +8,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -32,8 +32,8 @@ public class PriceListExtractController {
     }
 
 
-    @RequestMapping(value = "dataextract/pricelist/{salesOrg}/{priceList}", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtractForSalesOrgPriceList(@PathVariable String salesOrg, @PathVariable String priceList)  {
+    @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
+    public ResponseEntity<DataExtractResponse> getDataExtractForSalesOrgPriceList(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {
 
         DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList);
 

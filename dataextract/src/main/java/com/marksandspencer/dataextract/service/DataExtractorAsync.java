@@ -1,9 +1,12 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.PriceInfo;
+import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -26,7 +29,6 @@ import java.util.stream.Collectors;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 
-
 public class DataExtractorAsync<T> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -41,17 +43,20 @@ public class DataExtractorAsync<T> {
 
     private final String SETTING_EXTRACT_STATUS_TO = "setting extract status to ";
 
+	private final CacheLoader cacheLoader;
+
     public DataExtractorAsync(
             final PriceRepository repository,
             final BlobManager blobManager,
             final ExtractUtility extractUtility,
-            final DataExtractStatusHelper statusHelper) {
+            final DataExtractStatusHelper statusHelper,
+	        final CacheLoader cacheLoader) {
         this.repository = repository;
         this.blobManager = blobManager;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
+		this.cacheLoader = cacheLoader;
     }
-
 
     @Async
     public Future<String> startDataExtractForSalesOrgAndPriceListAsync(String salesOrg, String priceList) {
@@ -61,7 +66,10 @@ public class DataExtractorAsync<T> {
         try {
             logger.debug("Getting all documents for extract");
 
-            List<Price> prices = filterPrices(repository.findBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList);
+			List<String> glnForPriceList = getGlnForPriceList(priceList);
+			List<String> stores = getStoresForGlns(glnForPriceList);
+
+            List<Price> prices = filterPrices(repository.findBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
 
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(prices);
@@ -81,9 +89,9 @@ public class DataExtractorAsync<T> {
         return new AsyncResult<>("");
     }
 
-    protected List<Price> filterPrices(List<Price> prices, String salesOrg, String priceList) {
+    protected List<Price> filterPrices(List<Price> prices, String salesOrg, String priceList, List<String> stores) {
         // remove unwanted price hierarchies
-        prices = prices.stream().map(price -> filterPriceForRequiredPriceList(price, salesOrg, priceList)).collect(Collectors.toList());
+        prices = prices.stream().map(price -> filterPriceForRequiredNodeIds(price, salesOrg, priceList, stores)).collect(Collectors.toList());
 
         // remove historic prices
         prices =  prices.stream().map(price -> filterPriceListForCurrentPrices(price)).collect(Collectors.toList());
@@ -91,16 +99,14 @@ public class DataExtractorAsync<T> {
         return prices;
     }
 
-
-
-    private Price filterPriceForRequiredPriceList(final Price price, String salesOrg, String priceList) {
-        List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().filter(ph -> containsCorrectNodeId(ph, salesOrg, priceList)).collect(Collectors.toList());
+    private Price filterPriceForRequiredNodeIds(final Price price, String salesOrg, String priceList, List<String> stores) {
+        List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().filter(ph -> containsCorrectNodeId(ph, salesOrg, priceList, stores)).collect(Collectors.toList());
         price.setPriceHierarchies(newPriceHierarchyList);
         return price;
     }
 
-    private boolean containsCorrectNodeId(PriceHierarchy ph, String salesOrg, String priceList) {
-        return (ph.getNodeId().equalsIgnoreCase(salesOrg) || ph.getNodeId().equalsIgnoreCase(priceList));
+    private boolean containsCorrectNodeId(PriceHierarchy ph, String salesOrg, String priceList, List<String> stores) {
+        return (ph.getNodeId().equalsIgnoreCase(salesOrg) || ph.getNodeId().equalsIgnoreCase(priceList) || stores.stream().anyMatch(ph.getNodeId()::equalsIgnoreCase));
     }
 
     private Date getYesterday() throws ParseException {
@@ -138,4 +144,23 @@ public class DataExtractorAsync<T> {
         }
     }
 
+	private List<String> getGlnForPriceList(final String priceList) {
+		List<GlnToPriceListCache> cacheLoaderGlnToPriceListCacheList = cacheLoader.getGlnToPriceListCacheList();
+		List<String> filteredGlns = cacheLoaderGlnToPriceListCacheList.stream().filter(glnToPrice -> isGlnCorrespondingToPriceList(glnToPrice, priceList)).map(glnToPriceFiltered -> glnToPriceFiltered.getId()).collect(Collectors.toList());
+		return filteredGlns;
+	}
+
+	private List<String> getStoresForGlns(final List<String> glns) {
+		List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
+		List<String> filteredStoreIds = cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> isSapSiteCodeCorrespondingToGln(glnToSapSiteCode, glns)).map(glnToSapSiteCodeFiltered -> glnToSapSiteCodeFiltered.getValue()).collect(Collectors.toList());
+		return filteredStoreIds;
+	}
+
+	private boolean isGlnCorrespondingToPriceList(final GlnToPriceListCache glnToPriceList, final String priceList) {
+		return glnToPriceList != null && glnToPriceList.getValue() != null && glnToPriceList.getValue().equals(priceList);
+	}
+
+	private boolean isSapSiteCodeCorrespondingToGln(final GlnToSapSiteCodeCache glnToSapSiteCode, final List<String> glns) {
+		return glnToSapSiteCode != null && glnToSapSiteCode.getId() != null && glns.stream().anyMatch(glnToSapSiteCode.getId()::equalsIgnoreCase);
+	}
 }

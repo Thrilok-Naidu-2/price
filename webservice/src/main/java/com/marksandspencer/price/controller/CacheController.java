@@ -1,6 +1,6 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;

@@ -31,7 +31,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 public class PriceExtractControllerTest {
 
-    private static final String PRODUCT_HIERARCHY_DATAEXTRACT_PATH = "/api/prices/v1/dataextract/pricelist/6000/21";
+    private static final String PRODUCT_HIERARCHY_DATAEXTRACT_PATH = "/api/prices/v1/dataextract/pricelist?salesOrg=6000&priceList=21";
 
     private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 

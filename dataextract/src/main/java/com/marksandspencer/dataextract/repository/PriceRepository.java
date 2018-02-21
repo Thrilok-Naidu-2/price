@@ -20,9 +20,13 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 				+ "{$and:["
 					+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
 					+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+				+ "]},"
+				+ "{$and:["
+					+ "{priceHierarchies : {$elemMatch : {level : \'STORE\'}}}, "
+					+ "{priceHierarchies : {$elemMatch : {nodeId : {$in :  ?3 },  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
 				+ "]}"
 			+ "]}")
-	List<Price> findBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
+	List<Price> findBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
 
 
 }
