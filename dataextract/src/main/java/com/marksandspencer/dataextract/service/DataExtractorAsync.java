@@ -69,11 +69,11 @@ public class DataExtractorAsync<T> {
 			List<String> glnForPriceList = getGlnForPriceList(priceList);
 			List<String> stores = getStoresForGlns(glnForPriceList);
 
-            List<? extends Price>  prices; 
-            if (priceType.equals("RETAIL")) { 
-                prices = filterPrices(repository.findRetailPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList, stores); 
-            } else { 
-                prices = filterPrices(repository.findWholesalePriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList, stores); 
+			List<? extends Price> prices;
+			if (priceType.equals("Retail")) {
+			    prices = filterPrices(repository.findRetailPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList, stores);
+            } else {
+			    prices = filterPrices(repository.findWholesalePriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList, stores);
             }
 
             logger.debug("Creating JSON file for extract");

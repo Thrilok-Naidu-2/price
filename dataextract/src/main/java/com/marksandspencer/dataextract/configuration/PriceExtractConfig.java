@@ -24,10 +24,7 @@ import org.springframework.context.annotation.Configuration;
 public class PriceExtractConfig {
 
     private static final String TEMP_JSON_FILE_NAME = "price.json";
-
-    //This is a global name that needs to be unique across all services.
-    public static final String EXTRACT_STATUS_RECORD_NAME = "price";
-
+    
     @Bean
     public BlobContext priceBlobContext(@Value("${storage.blob.resourceContext.priceExtract.blobName}") final String blobName,
                                                    @Value("${storage.blob.resourceContext.priceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
@@ -63,7 +60,7 @@ public class PriceExtractConfig {
             DataExtractStatusRepository dataExtractStatusRepository,
             ExtractTimeUtils priceExtractTimeUtils) {
 
-        return new DataExtractStatusHelper(dataExtractStatusRepository, priceExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME);
+        return new DataExtractStatusHelper(dataExtractStatusRepository, priceExtractTimeUtils, null);
     }
 
     @Bean
