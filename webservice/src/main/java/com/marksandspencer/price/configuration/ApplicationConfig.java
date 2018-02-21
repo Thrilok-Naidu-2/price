@@ -14,6 +14,7 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
@@ -38,6 +39,7 @@ import java.util.List;
 @EnableSpringDataWebSupport
 @PropertySource(value = "classpath:/price.properties", ignoreResourceNotFound = true)
 @Order(0)
+@ComponentScan("com.marksandspencer.utils.middleware")
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	/**
@@ -46,27 +48,11 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
-
-	@Value("${cache.collectionName.glntopricelist}")
-	private String glnToPriceListCacheCollection;
-
-	@Value("${cache.collectionName.glntosapsitecode}")
-	private String glnToSapSiteCodeCacheCollection;
-
-
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
 	public String getCollectionName() {
 		return collectionName;
-	}
-
-	public String getGlnToPriceListCacheCollection() {
-		return glnToPriceListCacheCollection;
-	}
-
-	public String getGlnToSapSiteCodeCacheCollection() {
-		return glnToSapSiteCodeCacheCollection;
 	}
 
 	@Override

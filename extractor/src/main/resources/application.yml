@@ -45,7 +45,7 @@ eventhub:
   storageAccountName: centralservices
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
-assortmentListIndicator: DIRC
+assortmentListIndicator: MODI
 
 ---
 spring:
@@ -57,7 +57,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v8
+      collectionName: Price_v8_MODI
 
 security:
   azureConn: true
@@ -67,7 +67,7 @@ kafka:
   i0020:
     topic: I0020
   timeout: 10000
-  group: dev_priceextractor_08
+  group: dev_priceextractor_08_MODI
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
 

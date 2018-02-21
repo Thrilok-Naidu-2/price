@@ -1,10 +1,10 @@
 package com.marksandspencer.price.component;
 
-import com.marksandspencer.price.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.cache.GlnToPriceListCache;
-import com.marksandspencer.price.domain.cache.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.PriceRepository;
 import org.springframework.stereotype.Component;

@@ -30,7 +30,6 @@ public class ApplicationConfig {
 		this.collectionName = collectionName;
 	}
 
-
 	@Bean
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
