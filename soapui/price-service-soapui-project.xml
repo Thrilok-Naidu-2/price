@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<con:soapui-project id="6055271a-4ca9-470c-a7f3-52c96910983b" activeEnvironment="Default" name="price-service" resourceRoot="" soapui-version="5.0.0" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config">
+<con:soapui-project id="6055271a-4ca9-470c-a7f3-52c96910983b" activeEnvironment="Default" name="price-service" resourceRoot="" soapui-version="5.4.0" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config">
   <con:settings/>
   <con:interface xsi:type="con:RestService" id="d555159b-aaab-4afe-999b-c9c4b6e5a55e" wadlVersion="http://wadl.dev.java.net/2009/02" name="price-service-http" type="rest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <con:settings/>
@@ -68,7 +68,7 @@
           <con:params/>
           <con:element xmlns:v1="http://localhost/api/prices/v1/">v1:Response</con:element>
         </con:representation>
-        <con:request name="get_product_price_json" id="48995905-b7ea-4d46-adb8-675591547942" mediaType="application/json">
+        <con:representation type="RESPONSE"><con:mediaType xsi:nil="true"/><con:status>0</con:status><con:params/><con:element>data</con:element></con:representation><con:request name="get_product_price_json" id="48995905-b7ea-4d46-adb8-675591547942" mediaType="application/json">
           <con:settings>
             <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
           </con:settings>
@@ -96,23 +96,23 @@
     <con:resource name="retailPrice" path="/api/prices/v1/retailPrice/" id="1616f9c8-46ab-4d23-ac8f-513eab289aa2">
       <con:settings/>
       <con:parameters/>
-      <con:resource name="get_retailprice_productId_priceHierarchy" path="{productId}/{priceHierarchy}" id="54127b2a-053a-45d8-b3de-f9ba326d5944">
+      <con:resource name="retailprice_level_nodeId" path="{level}/{nodeId}" id="54127b2a-053a-45d8-b3de-f9ba326d5944">
         <con:settings/>
         <con:parameters>
           <con:parameter>
-            <con:name>productId</con:name>
+            <con:name>level</con:name>
             <con:value>productId</con:value>
             <con:style>TEMPLATE</con:style>
             <con:default>productId</con:default>
           </con:parameter>
           <con:parameter>
-            <con:name>priceHierarchy</con:name>
+            <con:name>nodeId</con:name>
             <con:value>priceHierarchy</con:value>
             <con:style>TEMPLATE</con:style>
             <con:default>priceHierarchy</con:default>
           </con:parameter>
         </con:parameters>
-        <con:method name="retail_price_productId_pricecHierarchy" id="f52a2de0-b830-4f03-a0bd-c73dc80de1ac" method="GET">
+        <con:method name="retail_price_productId_pricecHierarchy" id="f52a2de0-b830-4f03-a0bd-c73dc80de1ac" method="POST">
           <con:settings/>
           <con:parameters/>
           <con:representation type="RESPONSE">
@@ -123,11 +123,11 @@
           </con:representation>
           <con:representation type="FAULT">
             <con:mediaType>application/json;charset=UTF-8</con:mediaType>
-            <con:status>404</con:status>
+            <con:status>404 400</con:status>
             <con:params/>
             <con:element xmlns:main="http://localhost/api/prices/v1/retailPrice/000000022508716012/MAINCHAIN">main:Fault</con:element>
           </con:representation>
-          <con:request name="retail_price_productId_pricecHierarchy_json" id="28d2802d-341e-4f73-a92b-6f3d09f13759" mediaType="application/json">
+          <con:representation type="REQUEST"><con:mediaType>application/json</con:mediaType><con:params/></con:representation><con:request name="retail_price_productId_pricecHierarchy_json" id="28d2802d-341e-4f73-a92b-6f3d09f13759" mediaType="application/json" postQueryString="false">
             <con:settings>
               <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
@@ -144,28 +144,28 @@
             <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
             <con:jmsPropertyConfig/>
             <con:parameters>
-              <con:entry key="priceHierarchy" value="MAINCHAIN"/>
-              <con:entry key="productId" value="000000022508716012"/>
-            </con:parameters>
-          </con:request>
+  <con:entry key="level" value="PRICELIST"/>
+  <con:entry key="nodeId" value="01010"/>
+</con:parameters>
+          <con:parameterOrder><con:entry>level</con:entry><con:entry>nodeId</con:entry></con:parameterOrder></con:request>
         </con:method>
       </con:resource>
-      <con:resource name="{priceHierarchy}" path="{priceHierarchy}" id="5147a323-e962-4957-b777-f06887c54333">
+      <con:resource name="get_retail_price_productid_level_node" path="{productId}/{level}/{nodeId}" id="5147a323-e962-4957-b777-f06887c54333">
         <con:settings/>
         <con:parameters>
           <con:parameter>
-            <con:name>priceHierarchy</con:name>
+            <con:name>productId</con:name>
             <con:value>priceHierarchy</con:value>
             <con:style>TEMPLATE</con:style>
             <con:default>priceHierarchy</con:default>
           </con:parameter>
-        </con:parameters>
-        <con:method name="retailprices_by_productIds_priceHierarchy" id="0066be01-bd44-42a5-b2c5-c5a99c8744f8" method="POST">
+        <con:parameter><con:name>level</con:name><con:value>PRICELIST</con:value><con:style>TEMPLATE</con:style><con:default>PRICELIST</con:default></con:parameter><con:parameter><con:name>nodeId</con:name><con:value>010101</con:value><con:style>TEMPLATE</con:style><con:default>010101</con:default></con:parameter></con:parameters>
+        <con:method name="retailprices_by_productIds_priceHierarchy" id="0066be01-bd44-42a5-b2c5-c5a99c8744f8" method="GET">
           <con:settings/>
           <con:parameters/>
           <con:representation type="FAULT">
             <con:mediaType>application/json;charset=UTF-8</con:mediaType>
-            <con:status>405 400</con:status>
+            <con:status>405 400 404</con:status>
             <con:params/>
             <con:element xmlns:out="http://localhost/api/prices/v1/retailPrice/OUTLET">out:Fault</con:element>
           </con:representation>
@@ -179,7 +179,7 @@
             <con:params/>
             <con:element>Response</con:element>
           </con:representation>
-          <con:request name="retailprices_by_productId_priceHierarchy" id="cdf581b0-472b-4dd0-a121-c3f05708e948" mediaType="application/json" postQueryString="false">
+          <con:representation type="RESPONSE"><con:mediaType xsi:nil="true"/><con:status>0</con:status><con:params/><con:element>data</con:element></con:representation><con:request name="retailprices_by_productId_priceHierarchy" id="cdf581b0-472b-4dd0-a121-c3f05708e948" mediaType="application/json" postQueryString="false">
             <con:settings>
               <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
@@ -201,9 +201,11 @@
             <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
             <con:jmsPropertyConfig/>
             <con:parameters>
-              <entry key="priceHierarchy" value="MAINCHAIN" xmlns="http://eviware.com/soapui/config"/>
-            </con:parameters>
-          </con:request>
+  <con:entry key="productId" value="MAINCHAIN"/>
+  <con:entry key="level" value="PRICELIST"/>
+  <con:entry key="nodeId" value="010101"/>
+</con:parameters>
+          <con:parameterOrder><con:entry>productId</con:entry><con:entry>level</con:entry><con:entry>nodeId</con:entry></con:parameterOrder></con:request>
         </con:method>
       </con:resource>
     </con:resource>
@@ -256,9 +258,7 @@
             <con:request/>
             <con:originalUri>http://localhost/api/prices/v1/</con:originalUri>
             <con:assertion type="Valid HTTP Status Codes" id="460819a2-6e27-4ac3-9807-21569d58c1ce" name="Valid HTTP Status Codes">
-              <con:configuration>
-                <codes>200</codes>
-              </con:configuration>
+              <con:configuration><codes>200</codes></con:configuration>
             </con:assertion>
             <con:credentials>
               <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
@@ -284,13 +284,13 @@
       <con:settings/>
       <con:testStep type="restrequest" name="retail_price_productId_pricecHierarchy_json" id="82ca13d1-bc02-4b00-945b-0a0e207e6822">
         <con:settings/>
-        <con:config service="price-service-http" resourcePath="/api/prices/v1/retailPrice/{productId}/{priceHierarchy}" methodName="retail_price_productId_pricecHierarchy" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-          <con:restRequest name="retail_price_productId_pricecHierarchy_json" id="28d2802d-341e-4f73-a92b-6f3d09f13759" mediaType="application/json">
+        <con:config service="price-service-http" resourcePath="/api/prices/v1/retailPrice/{level}/{nodeId}" methodName="retail_price_productId_pricecHierarchy" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:restRequest name="retail_price_productId_pricecHierarchy_json" id="28d2802d-341e-4f73-a92b-6f3d09f13759" mediaType="application/json" postQueryString="false">
             <con:settings>
               <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
             <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
-            <con:request/>
+            <con:request>{   "productIds": [     "121212"   ] }</con:request>
             <con:originalUri>http://localhost/api/prices/v1/retailPrice/000000022508716012/MAINCHAIN</con:originalUri>
             <con:assertion type="Valid HTTP Status Codes" id="1416154a-aa9c-45b9-a75d-2762948a099a" name="Valid HTTP Status Codes">
               <con:configuration>
@@ -307,26 +307,21 @@
             <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
             <con:jmsPropertyConfig/>
             <con:parameters>
-              <con:entry key="priceHierarchy" value="MAINCHAIN"/>
-              <con:entry key="productId" value="000000022508716012"/>
-            </con:parameters>
-          </con:restRequest>
+  <con:entry key="level" value="PRICELIST"/>
+  <con:entry key="nodeId" value="111000111"/>
+</con:parameters>
+          <con:parameterOrder><con:entry>level</con:entry><con:entry>nodeId</con:entry></con:parameterOrder></con:restRequest>
         </con:config>
       </con:testStep>
-      <con:testStep type="restrequest" name="retailprices_by_productId_priceHierarchy" id="f694e326-d900-4525-9097-04d0e99c08ae">
+      <con:testStep type="restrequest" name="retailprices_by_productId_level_nodeId" id="f694e326-d900-4525-9097-04d0e99c08ae">
         <con:settings/>
-        <con:config service="price-service-http" resourcePath="/api/prices/v1/retailPrice/{priceHierarchy}" methodName="retailprices_by_productIds_priceHierarchy" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-          <con:restRequest name="retailprices_by_productId_priceHierarchy" id="cdf581b0-472b-4dd0-a121-c3f05708e948" mediaType="application/json" postQueryString="false">
+        <con:config service="price-service-http" resourcePath="/api/prices/v1/retailPrice/{productId}/{level}/{nodeId}" methodName="retailprices_by_productIds_priceHierarchy" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+          <con:restRequest name="retailprices_by_productId_level_nodeId" id="cdf581b0-472b-4dd0-a121-c3f05708e948" mediaType="application/json" postQueryString="false">
             <con:settings>
               <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
             </con:settings>
             <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
-            <con:request>{
-              "productIds": [
-              "000000022508723001",
-              "000000022508723008"
-              ]
-              }</con:request>
+            <con:request>""</con:request>
             <con:originalUri>http://localhost/api/prices/v1/retailPrice/OUTLET</con:originalUri>
             <con:assertion type="Valid HTTP Status Codes" id="fbaf4ac9-677a-492c-ba16-b5c9e72f41c9" name="Valid HTTP Status Codes">
               <con:configuration>
@@ -343,9 +338,11 @@
             <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
             <con:jmsPropertyConfig/>
             <con:parameters>
-              <entry key="priceHierarchy" value="MAINCHAIN" xmlns="http://eviware.com/soapui/config"/>
-            </con:parameters>
-          </con:restRequest>
+  <con:entry key="productId" value="000000022508367007"/>
+  <con:entry key="level" value="PRICELIST"/>
+  <con:entry key="nodeId" value="12"/>
+</con:parameters>
+          <con:parameterOrder><con:entry>level</con:entry><con:entry>nodeId</con:entry><con:entry>productId</con:entry></con:parameterOrder></con:restRequest>
         </con:config>
       </con:testStep>
       <con:properties/>
