@@ -56,6 +56,8 @@ public class DownstreamIntegrationTest {
 
 	private static final String CONTRACT_RAML_RESPONSES_SUCCESS_JSON = "contract/raml/common/common-success-response.schema.json";
 
+	private static final int PAGE_MAX_SIZE = 99;
+
 	private int initialData;
 
 	private List<Price> newlyCreatedPrices;
@@ -92,10 +94,12 @@ public class DownstreamIntegrationTest {
 	
 	@Test
 	public void getsPrices() {
+		final int priceListSize = Math.min(PAGE_MAX_SIZE, initialData + newlyCreatedPrices.size());
+
 		given().config(relaxedValidationConfig).get(path + V1 + "listing?page=0&size=99")
 				.then()
 				.statusCode(200)
-				.body("prices.listing.content.size()", equalTo(initialData + newlyCreatedPrices.size()));
+				.body("prices.listing.content.size()", equalTo(priceListSize));
 	}
 
 	@Test
