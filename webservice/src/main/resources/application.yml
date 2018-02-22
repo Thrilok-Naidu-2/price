@@ -2,7 +2,6 @@ price:
   apiKey: DummyKey
   endpoint: http://localhost
 security:
-  user.name: mfs
   azureConn: false
   ignored: /metrics
 spring.profiles.include: 'credentials'
@@ -80,7 +79,6 @@ spring:
       collectionName: Price_v1
 
 security:
-  user.name: prod
   azureConn: true
 
 ---

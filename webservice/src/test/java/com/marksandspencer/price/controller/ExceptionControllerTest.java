@@ -1,7 +1,7 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.configuration.SecurityConfig;
+import com.marksandspencer.price.configuration.UserConfig;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -28,7 +28,7 @@ public class ExceptionControllerTest {
     private PriceConfig priceConfig;
 
     @Autowired
-    private SecurityConfig securityConfig;
+    private UserConfig userConfig;
 
     @LocalServerPort
     private int port;
@@ -53,7 +53,7 @@ public class ExceptionControllerTest {
     @Before
     public void setup() {
         path = priceConfig.getEndpoint() + ":" + port + API_PATH;
-        final SecurityConfig.User user = securityConfig.getUser();
+        final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 

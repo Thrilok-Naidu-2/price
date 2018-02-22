@@ -1,6 +1,6 @@
 package com.marksandspencer.price;
 
-import com.marksandspencer.price.configuration.SecurityConfig;
+import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.service.AdminPriceService;
@@ -73,14 +73,14 @@ public class AcceptanceTest {
 
 
 	@Autowired
-	private SecurityConfig securityConfig;
+	private UserConfig userConfig;
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
 	@Before
 	public void setup() {
-		final SecurityConfig.User user = securityConfig.getUser();
+		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 	}
