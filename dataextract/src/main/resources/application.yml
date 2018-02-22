@@ -88,7 +88,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      collectionName: Price_v8
+      collectionName: Price_v8_MODI
       authentication-database: admin
 
 security:
