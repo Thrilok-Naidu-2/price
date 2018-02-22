@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import static com.marksandspencer.dataextract.configuration.Constant.RETAIL;
+import static com.marksandspencer.dataextract.configuration.Constant.WHOLESALE;
+
 @RestController
 @RequestMapping(value = "/api/prices/v1")
 public class PriceListExtractController {
@@ -32,10 +35,10 @@ public class PriceListExtractController {
     }
 
 
-    @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
+    @RequestMapping(value = "dataextract/retailpricelist", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtractForRetailPriceBySalesOrgPriceList(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {
 
-        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, "Retail");
+        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, RETAIL);
 
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
@@ -43,10 +46,10 @@ public class PriceListExtractController {
         return new ResponseEntity<>(response, statusCode);
     }
 
-    @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
+    @RequestMapping(value = "dataextract/wholesalepricelist", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtractForWholesalePriceBySalesOrgPriceList(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {
 
-        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, "Wolesale");
+        DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList, WHOLESALE);
 
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);

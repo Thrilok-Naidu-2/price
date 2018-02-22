@@ -28,8 +28,6 @@ import static java.util.Arrays.asList;
 
 public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
-    private static final String EXTRACT_NAME = PriceExtractConfig.EXTRACT_STATUS_RECORD_NAME;
-
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/pricelist?salesOrg=6000&priceList=21";
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
@@ -78,11 +76,6 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     private Price bpPrice;
 
     private Price defaultPrice;
-
-    @Override
-    protected String getExtractName() {
-        return EXTRACT_NAME;
-    }
 
     @Override
     protected String getExtractPath() {

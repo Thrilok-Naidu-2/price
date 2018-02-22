@@ -15,22 +15,23 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 
 	@Query(value =
 			"{ $and:["
-				+ "{$and:["
-					+ "{priceHierarchies : {$elemMatch : {level : \'ORGANISATION\'}}}, "
-					+ "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
-				+ "]},"
-				+ "{ $or:["
 					+ "{$and:["
-						+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
-						+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+						+ "{priceHierarchies : {$elemMatch : {level : \'ORGANISATION\'}}}, "
+						+ "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
 					+ "]},"
+					+ "{ $or:["
+						+ "{$and:["
+							+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
+							+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+						+ "]},"
 					+ "{$and:["
 						+ "{priceHierarchies : {$elemMatch : {level : \'STORE\'}}}, "
 						+ "{priceHierarchies : {$elemMatch : {nodeId : {$in :  ?3 },  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
 					+ "]}"
-				+ "]}"
-			+ "]}")
-	List<RetailPrice> findRetailPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
+					+ "]}"
+					+ "]}")
+	List<Price> findRetailPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
+
 
 	@Query(value =
 			"{ $and:["
@@ -38,10 +39,16 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 						+ "{priceHierarchies : {$elemMatch : {level : \'ORGANISATION\'}}}, "
 						+ "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
 					+ "]},"
+					+ "{ $or:["
+						+ "{$and:["
+							+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
+							+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+					+ "]},"
 					+ "{$and:["
-						+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
-						+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+						+ "{priceHierarchies : {$elemMatch : {level : \'STORE\'}}}, "
+						+ "{priceHierarchies : {$elemMatch : {nodeId : {$in :  ?3 },  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+					+ "]}"
 					+ "]}"
 					+ "]}")
-	List<WholesalePrice> findWholesalePriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date);
+	List<WholesalePrice> findWholesalePriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
 }

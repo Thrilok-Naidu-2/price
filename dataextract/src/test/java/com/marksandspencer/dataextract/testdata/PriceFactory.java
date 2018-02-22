@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.testdata;
 
 import com.marksandspencer.dataextract.domain.*;
 
-
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;

@@ -28,6 +28,7 @@ import java.util.stream.Collectors;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
+import static com.marksandspencer.dataextract.configuration.Constant.RETAIL;
 
 public class DataExtractorAsync<T> {
 
@@ -70,10 +71,10 @@ public class DataExtractorAsync<T> {
 			List<String> stores = getStoresForGlns(glnForPriceList);
 
 			List<? extends Price> prices;
-			if (priceType.equals("Retail")) {
-			    prices = filterPrices(repository.findRetailPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList, stores);
+			if (priceType.equals(RETAIL)) {
+			    prices = filterPrices(repository.findRetailPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
             } else {
-			    prices = filterPrices(repository.findWholesalePriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday()), salesOrg, priceList, stores);
+			    prices = filterPrices(repository.findWholesalePriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
             }
 
             logger.debug("Creating JSON file for extract");
