@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
@@ -56,20 +57,22 @@ public class DataExtractorAsyncTest {
     @Mock
     private CacheLoader cacheLoader;
 
-    private List<Price> priceDataList = PriceFactory.buildPriceDataAsList();
+    private List<RetailPrice> retailPriceDataList = PriceFactory.buildRetailPriceDataAsList();
+
+    private List<Price> wholesalePriceDataList = PriceFactory.buildWholesalePriceDataAsList()
 
     private List<GlnToPriceListCache> glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
 
     private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
     @Test
-    public void startDataExtractForSalesOrgAndPriceList() throws IOException {
-        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), any(), anyList())).thenReturn(priceDataList);
+    public void startDataExtractForRetailPriceSalesOrgAndPriceList() throws IOException {
+        when(repository.findRetailPriceBySalesOrgAndPriceListForDate(anyString(), anyString(), any(), anyList())).thenReturn(retailPriceDataList);
         when(extractUtility.createJsonFile(priceDataList)).thenReturn(JSON_FILE_PATH);
         when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
 
-        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "21");
+        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "21", "Retail");
 
         InOrder inOrder = inOrder(blobManager, statusHelper);
 
@@ -78,7 +81,7 @@ public class DataExtractorAsyncTest {
     }
 
     @Test
-    public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException {
+    public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingRetailPriceData() throws IOException {
         when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException("Test exception"));
 
         try {

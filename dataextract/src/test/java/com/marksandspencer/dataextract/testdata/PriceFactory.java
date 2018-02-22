@@ -25,16 +25,16 @@ public class PriceFactory {
 
 	private static final String STORE = "STORE";
 
-	public static List<Price> buildRetailPriceDataAsList() {
+	public static List<RetailPrice> buildRetailPriceDataAsList() {
 
 		LocalDate today = LocalDate.now();
 
 		LocalDate historicEndDate = today.minusDays(2);
 
 		LocalDate futureEndDate = today.plusDays(2);
-		Price price1 = createDefaultRetailPrice("10001", futureEndDate);
-		Price price2 = createDefaultRetailPrice("10002", futureEndDate);
-		Price price3 = createDefaultRetailPrice("10003", historicEndDate);
+		RetailPrice price1 = createDefaultRetailPrice("10001", futureEndDate);
+		RetailPrice price2 = createDefaultRetailPrice("10002", futureEndDate);
+		RetailPrice price3 = createDefaultRetailPrice("10003", historicEndDate);
 
 		return asList(price1, price2, price3);
 
@@ -55,13 +55,13 @@ public class PriceFactory {
 
 	}
 
-	public static Price createDefaultRetailPrice(final String productId, LocalDate validToDate) {
+	public static RetailPrice createDefaultRetailPrice(final String productId, LocalDate validToDate) {
 
 		LocalDate startDate = LocalDate.now();
 
 		startDate = startDate.minusDays(99);
 
-        final Price price = new RetailPrice();
+        final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
@@ -78,13 +78,13 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static Price createDefaultWholesalePrice(final String productId, LocalDate validToDate) {
+	public static WholesalePrice createDefaultWholesalePrice(final String productId, LocalDate validToDate) {
 
 		LocalDate startDate = LocalDate.now();
 
 		startDate = startDate.minusDays(99);
 
-		final Price price = new WholesalePrice();
+		final WholesalePrice price = new WholesalePrice();
 		price.setProductId(productId);
 
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
