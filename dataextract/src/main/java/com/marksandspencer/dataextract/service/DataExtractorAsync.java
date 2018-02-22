@@ -119,7 +119,9 @@ public class DataExtractorAsync<T> {
 
     private Price filterPriceListForCurrentPrices(final Price price) {
         price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isCurrentPrice(priceInfo)).collect(Collectors.toList())));
-        return price;
+		List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().filter(priceHierarchy -> !priceHierarchy.getPriceInfoList().isEmpty()).collect(Collectors.toList());
+		price.setPriceHierarchies(newPriceHierarchyList);
+		return price;
     }
 
     private boolean isCurrentPrice(final PriceInfo priceInfo) {
