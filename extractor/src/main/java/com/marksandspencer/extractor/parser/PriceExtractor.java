@@ -43,7 +43,7 @@ public class PriceExtractor {
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists) {
-			if (isAssortmentListIndicatorToParse(assortmentList.getAssortmentListChangeIndicator()) || (assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()))) {
+			if ((assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()) || isAssortmentListIndicatorToParse(assortmentList.getAssortmentListChangeIndicator()))) {
 				String nodeId = null;
 				try {
 					nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
