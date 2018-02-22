@@ -89,6 +89,8 @@ public class PriceExtractorTest {
 
 	private PriceInfo markdownPriceInfoWithMultipleCurrencies;
 
+	private List<String> messageTypes = new ArrayList<>();
+
 	@Before
 	public void setup() throws Exception {
 		MockitoAnnotations.initMocks(this);
@@ -99,36 +101,47 @@ public class PriceExtractorTest {
 		fullPriceInfoWithMultipleCurrencies = createFullPriceInfoWithMultipleCurrenciesForAssertion();
 		markdownPriceInfo = createMarkDownPriceInfoForAssertion();
 		markdownPriceInfoWithMultipleCurrencies = createMarkDownPriceInfoWithMultipleCurrenciesForAssertion();
+
+	}
+
+	private void forMessageType(final String type) {
+		messageTypes.add(type);
 	}
 
 	@Test
 	public void shouldReturnFullPriceForMainChainSiteModi() throws Exception {
-		validateShouldReturnFullPriceForMainChainSite(MODI);
+		forMessageType(MODI);
+		validateShouldReturnFullPriceForMainChainSite();
 	}
 
 	@Test
 	public void shouldReturnFullPriceForMainChainSiteDirc() throws Exception {
-		validateShouldReturnFullPriceForMainChainSite(DIRC);
+		forMessageType(DIRC);
+		validateShouldReturnFullPriceForMainChainSite();
 	}
 
 	@Test
 	public void shouldReturnPriceListWithFullPriceAndMarkDownPriceModi() throws Exception {
-		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(MODI);
+		forMessageType(MODI);
+		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice();
 	}
 
 	@Test
 	public void shouldReturnPriceListWithFullPriceAndMarkDownPriceDirc() throws Exception {
-		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(DIRC);
+		forMessageType(DIRC);
+		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice();
 	}
 
 	@Test
 	public void shouldReturnFullPriceForOutletSiteModi() throws Exception {
-		validateShouldReturnFullPriceForOutletSite(MODI);
+		forMessageType(MODI);
+		validateShouldReturnFullPriceForOutletSite();
 	}
 
 	@Test
 	public void shouldReturnFullPriceForOutletSiteDirc() throws Exception {
-		validateShouldReturnFullPriceForOutletSite(DIRC);
+		forMessageType(DIRC);
+		validateShouldReturnFullPriceForOutletSite();
 	}
 
 	@Test
@@ -140,36 +153,37 @@ public class PriceExtractorTest {
 
 	@Test
 	public void shouldReturnFullPriceForMainChainDircWithMultipleCurrencies() throws Exception {
-		validateShouldReturnFullPriceForMainChainWithMultipleCurrencies(DIRC);
+		forMessageType(DIRC);
+		validateShouldReturnFullPriceForMainChainWithMultipleCurrencies();
 	}
 
-	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice(final String assortmentListChangeIndicator) throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(assortmentListChangeIndicator);
-		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
+	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(messageTypes);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertPriceListResponseForPromotionalPrice(priceList);
 	}
 
-	private void validateShouldReturnFullPriceForOutletSite(final String assortmentListChangeIndicator) throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet(assortmentListChangeIndicator);
-		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
+	private void validateShouldReturnFullPriceForOutletSite() throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet(messageTypes);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z205);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForOutletSite(priceList);
 	}
 
-	private void validateShouldReturnFullPriceForMainChainSite(final String assortmentListChangeIndicator) throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain(assortmentListChangeIndicator);
-		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
+	private void validateShouldReturnFullPriceForMainChainSite() throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain(messageTypes);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForMainChainSite(priceList);
 	}
 
-	private void validateShouldReturnFullPriceForMainChainWithMultipleCurrencies(final String assortmentListChangeIndicator) throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChainWithMultipleCurrencies(assortmentListChangeIndicator);
-		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListChangeIndicator);
+	private void validateShouldReturnFullPriceForMainChainWithMultipleCurrencies() throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChainWithMultipleCurrencies(messageTypes);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForMainChainWithMultipleCurrencies(priceList);
