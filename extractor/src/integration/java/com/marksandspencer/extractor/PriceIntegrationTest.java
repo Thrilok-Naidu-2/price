@@ -90,6 +90,8 @@ public class PriceIntegrationTest {
 
 	final List<String> priceMessage = new ArrayList<>();
 
+	final List<String> messageTypes = new ArrayList<>();
+
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
@@ -121,8 +123,8 @@ public class PriceIntegrationTest {
 		m032Service.save(new ArrayList<M032.M032Record>(recordList));
 	}
 
-	private void setAssortmentListIndicatorProperty(final String assortmentListIndicator) {
-		assortmentListIndicatorConfig.setAssortmentListIndicator(assortmentListIndicator);
+	private void setAssortmentListIndicatorProperty() {
+		assortmentListIndicatorConfig.setAssortmentListIndicator(messageTypes);
 	}
 
 	@After
@@ -131,9 +133,14 @@ public class PriceIntegrationTest {
         priceRepository.delete(articleNoDIRC);
 	}
 
+	private void forMessageType(final String messageType) {
+		messageTypes.add(messageType);
+	}
+
 	@Test
 	public void shouldSavePriceListPrice() throws Exception {
-		setAssortmentListIndicatorProperty(MODI);
+		forMessageType(MODI);
+		setAssortmentListIndicatorProperty();
 		addMessageFromFile(priceListPriceMessage);
 		processMessage(i0020Topic);
 		assertResponseForPriceListPrice();
@@ -141,7 +148,8 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveOrganisationPrice() throws Exception {
-		setAssortmentListIndicatorProperty(MODI);
+		forMessageType(MODI);
+		setAssortmentListIndicatorProperty();
 		addMessageFromFile(organisationPriceMessage);
 		processMessage(i0020Topic);
 		assertResponseForOrganisationPrice();
@@ -156,7 +164,8 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveMessageWithDirc() throws Exception {
-		setAssortmentListIndicatorProperty(DIRC);
+		forMessageType(DIRC);
+		setAssortmentListIndicatorProperty();
 		addMessageFromFile(priceFileWithDirc);
 	    processMessage(i0020Topic);
 	    assertResponseForDirc();

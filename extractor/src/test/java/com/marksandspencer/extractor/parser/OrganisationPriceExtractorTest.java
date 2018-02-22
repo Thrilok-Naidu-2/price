@@ -14,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
@@ -49,7 +50,11 @@ public class OrganisationPriceExtractorTest {
     public void shouldParseOrganisationPrice() throws Exception {
         when(m031Service.getPriceListFromSiteRef(SITE_NO)).thenReturn(NODE_ID);
         when(m032Service.contains(NODE_ID)).thenReturn(true);
-        final I0020Message message = messageAssembler.assembleDataForMainChain(Constant.MODI);
+
+        final List<String> messageTypes = new ArrayList<>();
+        messageTypes.add(Constant.MODI);
+
+        final I0020Message message = messageAssembler.assembleDataForMainChain(messageTypes);
         final List<Price> priceList = priceExtractor.parse(message);
         assertThat(priceList.get(0).getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.ORGANISATION));
     }
