@@ -1,8 +1,10 @@
 package com.marksandspencer.dataextract;
 
+import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
@@ -25,6 +27,7 @@ import java.time.temporal.ChronoUnit;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
@@ -67,6 +70,9 @@ public abstract class BaseExtractAcceptanceTests {
     @Autowired
     protected DataExtractStatusRepository dataExtractStatusRepository;
 
+    @Autowired
+    protected UserConfig userConfig;
+
     protected abstract String getExtractName();
 
     protected abstract String getExtractPath();
@@ -89,6 +95,7 @@ public abstract class BaseExtractAcceptanceTests {
 
     @Before
     public void setup() {
+        setAuthentication();
         buildTestFixture();
     }
 
@@ -304,4 +311,8 @@ public abstract class BaseExtractAcceptanceTests {
         assertEquals(getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
+    protected void setAuthentication() {
+        final UserConfig.User user = userConfig.getUser();
+        RestAssured.authentication = basic(user.getName(), user.getPassword());
+    }
 }
