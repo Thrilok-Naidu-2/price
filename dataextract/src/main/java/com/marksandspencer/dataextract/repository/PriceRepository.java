@@ -30,7 +30,7 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 					+ "]}"
 					+ "]}"
 					+ "]}")
-	List<Price> findRetailPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
+	List<RetailPrice> findRetailPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
 
 
 	@Query(value =

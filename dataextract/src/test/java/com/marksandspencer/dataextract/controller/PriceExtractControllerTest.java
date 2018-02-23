@@ -16,7 +16,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MockMvcBuilder;
-import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchema;
@@ -27,17 +26,14 @@ import java.time.Instant;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static com.marksandspencer.dataextract.configuration.Constant.RETAIL;
 import static com.marksandspencer.dataextract.configuration.Constant.WHOLESALE;
 
 public class PriceExtractControllerTest {
 
-    private static final String RETAIL_PRICE_DATAEXTRACT_PATH = "/api/prices/v1/dataextract/retailpricelist?salesOrg=6000&priceList=21";
+    private static final String RETAIL_PRICE_DATAEXTRACT_PATH = "/api/prices/v1/dataextract/retailpricelist";
 
-    private static final String WHOLESALE_PRICE_DATAEXTRACT_PATH = "/api/prices/v1/dataextract/wholesalepricelist?salesOrg=6000&priceList=21";
+    private static final String WHOLESALE_PRICE_DATAEXTRACT_PATH = "/api/prices/v1/dataextract/wholesalepricelist";
 
     private static final String SALESORG_VALUE = "6000";
 
@@ -72,14 +68,6 @@ public class PriceExtractControllerTest {
     protected ResponseBuilder responseBuilder = mock(ResponseBuilder.class);
 
     protected DataExtractStatus dataExtractStatus;
-
-    /**
-    @Before
-    public void setup() {
-        mockMvc = MockMvcBuilders.standaloneSetup(new PriceListExtractController(dataExtractService, responseBuilder)).setCustomArgumentResolvers().setControllerAdvice(new RestResponseEntityExceptionHandler()).build();
-        RestAssuredMockMvc.standaloneSetup(mockMvc);
-    } **/
-
 
     @Before
     public void setup() {
@@ -163,6 +151,7 @@ public class PriceExtractControllerTest {
         .then()
                 .statusCode(HTTP_CODE_NOT_FOUND_ERROR);
     }
+
     @Test
     public void shouldReturnUnsupportedSalesOrgMessageForRetailDataExtractException() throws Exception {
         when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE, RETAIL)).thenThrow(new InvalidSalesOrgException("6000"));

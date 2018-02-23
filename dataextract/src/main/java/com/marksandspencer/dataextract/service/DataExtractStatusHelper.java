@@ -86,7 +86,7 @@ public class DataExtractStatusHelper {
         return extractName;
     }
 
-    public void setExtractName(final String extractName){
+    public void setExtractName(final String extractName) {
         this.extractName = extractName;
     }
 }
