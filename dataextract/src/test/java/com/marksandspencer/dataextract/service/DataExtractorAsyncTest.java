@@ -70,6 +70,10 @@ public class DataExtractorAsyncTest {
 
     private static final String PRICELIST = "21";
 
+    private static final String TEST_EXCEPTION = "Test exception";
+
+    private static final String SHOULD_RECIVE_EXCEPTION = "Should receive exception.";
+
     @Test
     public void startDataExtractForRetailPriceSalesOrgAndPriceList() throws IOException {
         when(repository.findRetailPriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenReturn(retailPriceDataList);
@@ -87,11 +91,11 @@ public class DataExtractorAsyncTest {
 
     @Test
     public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingRetailPriceData() throws IOException {
-        when(repository.findRetailPriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException("Test exception"));
+        when(repository.findRetailPriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException(TEST_EXCEPTION));
 
         try {
             asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG, PRICELIST, RETAIL);
-            Assert.fail("Should receive exception.");
+            Assert.fail(SHOULD_RECIVE_EXCEPTION);
         } catch (NoExtractCreatedException e) {
             //nop
         }
@@ -117,11 +121,11 @@ public class DataExtractorAsyncTest {
 
     @Test
     public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingWholesalePriceData() throws IOException {
-        when(repository.findWholesalePriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException("Test exception"));
+        when(repository.findWholesalePriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException(TEST_EXCEPTION));
 
         try {
             asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG, PRICELIST, WHOLESALE);
-            Assert.fail("Should receive exception.");
+            Assert.fail(SHOULD_RECIVE_EXCEPTION);
         } catch (NoExtractCreatedException e) {
             //nop
         }

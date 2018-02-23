@@ -15,8 +15,12 @@ import org.mockito.Mock;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchema;
+import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 
 import java.time.Instant;
 
@@ -35,9 +39,13 @@ public class PriceExtractControllerTest {
 
     private static final String WHOLESALE_PRICE_DATAEXTRACT_PATH = "/api/prices/v1/dataextract/wholesalepricelist?salesOrg=6000&priceList=21";
 
-    private static final String SALESORG = "6000";
+    private static final String SALESORG_VALUE = "6000";
 
-    private static final String PRICELIST = "21";
+    private static final String PRICELIST_VALUE = "21";
+
+    private static final String SALESORG = "salesOrg";
+
+    private static final String PRICELIST = "priceList";
 
     protected static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
 
@@ -65,88 +73,108 @@ public class PriceExtractControllerTest {
 
     protected DataExtractStatus dataExtractStatus;
 
+    /**
     @Before
     public void setup() {
         mockMvc = MockMvcBuilders.standaloneSetup(new PriceListExtractController(dataExtractService, responseBuilder)).setCustomArgumentResolvers().setControllerAdvice(new RestResponseEntityExceptionHandler()).build();
         RestAssuredMockMvc.standaloneSetup(mockMvc);
+    } **/
+
+
+    @Before
+    public void setup() {
+        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new PriceListExtractController(dataExtractService, responseBuilder)).setCustomArgumentResolvers().setControllerAdvice(new RestResponseEntityExceptionHandler());
+        RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
     }
 
     @Test
     public void shouldReturnResponseForRetailDataExtractBasedOnStatus() throws Exception {
-        when(dataExtractService.extractDataBySalesOrg(SALESORG, PRICELIST, RETAIL)).thenReturn(dataExtractStatus);
+        when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE, RETAIL)).thenReturn(dataExtractStatus);
         when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
-        mockMvc
-                .perform(get(RETAIL_PRICE_DATAEXTRACT_PATH))
-                .andExpect(status().is(ANY_STATUS_CODE.value()))
-                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
-    }
-
-    @Test
-    public void shouldReturnErrorMessageForRetailDataExtractException() throws Exception {
-        when(dataExtractService.extractDataBySalesOrg(SALESORG, PRICELIST, RETAIL)).thenThrow(new NullPointerException(TEST_EXCEPTION_MESSAGE));
-
-        MvcResult result = mockMvc
-                .perform(get(RETAIL_PRICE_DATAEXTRACT_PATH))
-                .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
-                .andReturn();
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(SALESORG, SALESORG_VALUE)
+                .queryParam(PRICELIST, PRICELIST_VALUE)
+        .when()
+                .get(RETAIL_PRICE_DATAEXTRACT_PATH)
+        .then()
+                .statusCode(HttpStatus.ACCEPTED.value())
+                .body(matchesJsonSchema(asJson(DUMMY_RESPONSE)));
     }
 
     @Test
     public void shouldReturnResponseBasedOnWholesaleDataExtractStatus() throws Exception {
-        when(dataExtractService.extractDataBySalesOrg(SALESORG, PRICELIST, WHOLESALE)).thenReturn(dataExtractStatus);
+        when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE, WHOLESALE)).thenReturn(dataExtractStatus);
         when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
-        mockMvc
-                .perform(get(WHOLESALE_PRICE_DATAEXTRACT_PATH))
-                .andExpect(status().is(ANY_STATUS_CODE.value()))
-                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
-    }
-
-    /**
-    @Test
-    public void shouldReturnErrorMessageForWholesaleDataExtractException() throws Exception {
-        when(dataExtractService.extractDataBySalesOrg(SALESORG, PRICELIST, WHOLESALE)).thenThrow(new NullPointerException(TEST_EXCEPTION_MESSAGE));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam("salesOrg", SALESORG)
-                .queryParam("priceList", PRICELIST)
+                .queryParam(SALESORG, SALESORG_VALUE)
+                .queryParam(PRICELIST, PRICELIST_VALUE)
+        .when()
+                .get(WHOLESALE_PRICE_DATAEXTRACT_PATH)
+        .then()
+                .statusCode(HttpStatus.ACCEPTED.value())
+                .body(matchesJsonSchema(asJson(DUMMY_RESPONSE)));
+    }
+
+    @Test
+    public void shouldReturnErrorMessageForRetailDataExtractException() throws Exception {
+        when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE, RETAIL)).thenThrow(new NullPointerException(TEST_EXCEPTION_MESSAGE));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(SALESORG, SALESORG_VALUE)
+                .queryParam(PRICELIST, PRICELIST_VALUE)
         .when()
                 .get(WHOLESALE_PRICE_DATAEXTRACT_PATH)
         .then()
                 .statusCode(HTTP_CODE_INTERNAL_SERVER_ERROR);
-    } **/
+    }
 
     @Test
     public void shouldReturnErrorMessageForWholesaleDataExtractException() throws Exception {
-        when(dataExtractService.extractDataBySalesOrg(SALESORG, PRICELIST, WHOLESALE)).thenThrow(new NullPointerException(TEST_EXCEPTION_MESSAGE));
+        when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE, WHOLESALE)).thenThrow(new NullPointerException(TEST_EXCEPTION_MESSAGE));
 
-        MvcResult result = mockMvc
-                .perform(get(WHOLESALE_PRICE_DATAEXTRACT_PATH))
-                .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
-                .andReturn();
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(SALESORG, SALESORG_VALUE)
+                .queryParam(PRICELIST, PRICELIST_VALUE)
+        .when()
+                .get(WHOLESALE_PRICE_DATAEXTRACT_PATH)
+        .then()
+                .statusCode(HTTP_CODE_INTERNAL_SERVER_ERROR);
     }
 
     @Test
     public void shouldReturnUnsupportedSalesOrgMessageForWholesaleDataExtractException() throws Exception {
-        when(dataExtractService.extractDataBySalesOrg(SALESORG, PRICELIST, WHOLESALE)).thenThrow(new InvalidSalesOrgException("6000"));
+        when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE, WHOLESALE)).thenThrow(new InvalidSalesOrgException("6000"));
 
-        MvcResult result = mockMvc
-                .perform(get(WHOLESALE_PRICE_DATAEXTRACT_PATH))
-                .andExpect(status().is(HTTP_CODE_NOT_FOUND_ERROR))
-                .andReturn();
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(SALESORG, SALESORG_VALUE)
+                .queryParam(PRICELIST, PRICELIST_VALUE)
+        .when()
+                .get(WHOLESALE_PRICE_DATAEXTRACT_PATH)
+        .then()
+                .statusCode(HTTP_CODE_NOT_FOUND_ERROR);
     }
     @Test
     public void shouldReturnUnsupportedSalesOrgMessageForRetailDataExtractException() throws Exception {
-        when(dataExtractService.extractDataBySalesOrg(SALESORG, PRICELIST, RETAIL)).thenThrow(new InvalidSalesOrgException("6000"));
+        when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE, RETAIL)).thenThrow(new InvalidSalesOrgException("6000"));
 
-        MvcResult result = mockMvc
-                .perform(get(RETAIL_PRICE_DATAEXTRACT_PATH))
-                .andExpect(status().is(HTTP_CODE_NOT_FOUND_ERROR))
-                .andReturn();
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(SALESORG, SALESORG_VALUE)
+                .queryParam(PRICELIST, PRICELIST_VALUE)
+        .when()
+                .get(RETAIL_PRICE_DATAEXTRACT_PATH)
+        .then()
+                 .statusCode(HTTP_CODE_NOT_FOUND_ERROR);
     }
 
     protected String asJson(DataExtractResponse response) throws JsonProcessingException {

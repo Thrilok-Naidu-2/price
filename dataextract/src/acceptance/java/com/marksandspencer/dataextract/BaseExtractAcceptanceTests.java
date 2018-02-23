@@ -303,5 +303,4 @@ public abstract class BaseExtractAcceptanceTests {
 
         assertEquals(getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
-
 }

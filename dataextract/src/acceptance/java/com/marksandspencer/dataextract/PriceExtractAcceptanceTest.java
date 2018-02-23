@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.configuration.PriceExtractConfig;
 import com.marksandspencer.dataextract.configuration.PriceConfig;
 import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.dataextract.repository.PriceRepository;
@@ -28,7 +29,7 @@ import static java.util.Arrays.asList;
 
 public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/pricelist?salesOrg=6000&priceList=21";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retailpricelist?salesOrg=6000&priceList=21";
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
@@ -41,6 +42,8 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     private static final String BP_PRODUCT_ID = "123456789";
 
     private static final String DEFAULT_PRODUCT_ID = "987654321";
+
+    private static final String EXTRACT_NAME = "Retail";
 
     @Autowired
     private PriceConfig priceConfig;
@@ -73,9 +76,14 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     @Value("${storage.blob.resourceContext.priceExtract.blobName}")
     private String blobName;
 
-    private Price bpPrice;
+    private RetailPrice bpPrice;
 
-    private Price defaultPrice;
+    private RetailPrice defaultPrice;
+
+    @Override
+    protected String getExtractName() {
+        return EXTRACT_NAME;
+    }
 
     @Override
     protected String getExtractPath() {
@@ -111,7 +119,7 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     protected void createTestEntities() {
         bpPrice = PriceFactory.createSalesOrgPriceListPrice(BP_PRODUCT_ID, LocalDate.now().plusDays(2), BP_SALES_ORG, BP_PRICE_LIST);
         priceRepository.save(bpPrice);
-        defaultPrice = PriceFactory.createDefaultPrice(DEFAULT_PRODUCT_ID, LocalDate.now().plusDays(2));
+        defaultPrice = PriceFactory.createDefaultRetailPrice(DEFAULT_PRODUCT_ID, LocalDate.now().plusDays(2));
         priceRepository.save(defaultPrice);
         System.out.println("saved prices to repo");
         glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
@@ -132,7 +140,7 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
         Price[] prices =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Price[].class);
+                        .extract().as(RetailPrice[].class);
 
         assertThat(prices.length, equalTo(1));
         assertTrue((asList(prices).contains(bpPrice)));

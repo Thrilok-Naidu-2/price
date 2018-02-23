@@ -116,6 +116,32 @@ public class PriceFactory {
 		return priceInfoList;
 	}
 
+	public static RetailPrice createSalesOrgPriceListPrice(final String productId, LocalDate validToDate, String salesOrg, String priceList) {
+
+		LocalDate startDate = LocalDate.now();
+
+		startDate = startDate.minusDays(99);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+
+		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
+
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, BP_SALESORG);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, BP_PRICELIST);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, STORE_NODE_ID);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(salesOrgPriceHierarchy);
+		priceHierarchies.add(priceListPriceHierarchy);
+		priceHierarchies.add(storePriceHierarchy);
+
+		price.setPriceHierarchies(priceHierarchies);
+		price.setCreatedTimeStamp(Instant.now());
+
+		return price;
+	}
+
 	private static PriceHierarchy createPriceHierarchy(final ArrayList<PriceInfo> priceInfoList, String level, String nodeId) {
 		final PriceHierarchy salesOrgPriceHierarchy = new PriceHierarchy();
 		if (nodeId.equalsIgnoreCase(BP_SALESORG)) {
@@ -129,5 +155,4 @@ public class PriceFactory {
 		salesOrgPriceHierarchy.setNodeId(nodeId);
 		return salesOrgPriceHierarchy;
 	}
-
 }
