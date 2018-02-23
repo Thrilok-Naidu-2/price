@@ -2,7 +2,6 @@ price:
   apiKey: DummyKey
   endpoint: http://localhost
 security:
-  user.name: mfs
   azureConn: false
   ignored: /metrics
 spring.profiles.include: 'credentials'
@@ -44,7 +43,7 @@ spring:
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: stage-es-0001
+      database: dev-es-0001
       authentication-database: admin
       collectionName: Price_v8_MODI
 
@@ -80,7 +79,6 @@ spring:
       collectionName: Price_v1
 
 security:
-  user.name: prod
   azureConn: true
 
 ---

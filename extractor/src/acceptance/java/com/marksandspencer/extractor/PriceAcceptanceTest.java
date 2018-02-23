@@ -120,6 +120,8 @@ public class PriceAcceptanceTest {
 
 	final List<String> organisationPriceMessageList = new ArrayList<>();
 
+	final List<String> messageTypes = new ArrayList<>();
+
 	private Price expected;
 
 	@BeforeClass
@@ -140,6 +142,10 @@ public class PriceAcceptanceTest {
 	public void teardown() {
 		priceRepository.delete(articleNo);
 		priceRepository.delete(articleNoDIRC);
+	}
+
+	private void forMessageType(final String messageType) {
+		messageTypes.add(messageType);
 	}
 
 	@Test
@@ -256,7 +262,7 @@ public class PriceAcceptanceTest {
 
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
-		mockAssortmentListIndicator(DIRC);
+		forMessageType(DIRC);
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		addMessageFromFile(FILENAME_PRICES_DIRC, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
@@ -297,7 +303,7 @@ public class PriceAcceptanceTest {
 	private void mockReferenceData() throws Exception {
 		mockOrganisationReferenceData();
 		mockPriceListReferenceData();
-		mockAssortmentListIndicator(MODI);
+		forMessageType(MODI);
 	}
 
 	private void mockOrganisationReferenceData() throws Exception {
@@ -318,7 +324,7 @@ public class PriceAcceptanceTest {
 		when(m032Service.contains(nodeId)).thenReturn(isInM032);
 	}
 
-	private void mockAssortmentListIndicator(final String assortmentListIndicator) {
+	private void mockAssortmentListIndicator(final List<String> assortmentListIndicator) {
 		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListIndicator);
 	}
 
