@@ -65,7 +65,7 @@ spring:
       port: 27017
       username: botman
       database: stage-es-0001
-      collectionName: Price_v4
+      collectionName: Price_v6_DIRC
       authentication-database: admin
 
 security:
