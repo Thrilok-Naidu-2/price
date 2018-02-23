@@ -12,9 +12,6 @@ mq:
   broker: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
   queueManager: AZMQES01
   channel: CONNECT.SVRCONN
-security:
-  user:
-    name: mfs
 wait:
   time: 15
 ---

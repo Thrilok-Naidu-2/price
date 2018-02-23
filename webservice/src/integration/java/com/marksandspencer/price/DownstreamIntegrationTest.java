@@ -1,7 +1,7 @@
 package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.configuration.SecurityConfig;
+import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -43,7 +43,7 @@ public class DownstreamIntegrationTest {
 	private PriceConfig priceConfig;
 
 	@Autowired
-	private SecurityConfig securityConfig;
+	private UserConfig userConfig;
 
 	@LocalServerPort
 	private int port;
@@ -76,7 +76,7 @@ public class DownstreamIntegrationTest {
 	@Before
 	public void setup() {
 		path = priceConfig.getEndpoint() + ":" + port + "/api/prices/";
-		final SecurityConfig.User user = securityConfig.getUser();
+		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedPrices = new ArrayList<>();
 

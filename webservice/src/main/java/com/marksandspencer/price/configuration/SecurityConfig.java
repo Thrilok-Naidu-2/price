@@ -20,38 +20,4 @@ public class SecurityConfig {
 	public void setAzureConn(final Boolean azureConn) {
 		this.azureConn = azureConn;
 	}
-
-	private User user = new User();
-
-	public class User {
-		@NotNull
-		private String name;
-
-		@NotNull
-		private String password;
-
-		public String getName() {
-			return name;
-		}
-
-		public void setName(final String name) {
-			this.name = name;
-		}
-
-		public String getPassword() {
-			return password;
-		}
-
-		public void setPassword(final String password) {
-			this.password = password;
-		}
-	}
-
-	public User getUser() {
-		return user;
-	}
-
-	public void setUser(final User user) {
-		this.user = user;
-	}
 }

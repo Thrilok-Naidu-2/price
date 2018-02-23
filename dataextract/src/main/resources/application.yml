@@ -2,7 +2,6 @@ price:
   apiKey: DummyKey
   endpoint: http://localhost
 security:
-  user.name: mfs
   ignored: /metrics
   azureConn: false
 spring:
@@ -113,7 +112,6 @@ spring:
       authentication-database: admin
 
 security:
-  user.name: prod
   azureConn: true
 
 storage:
