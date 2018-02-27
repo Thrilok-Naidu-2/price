@@ -121,7 +121,7 @@ public class PriceFactory {
 		return priceInfoList;
 	}
 
-	public static RetailPrice createSalesOrgPriceListPrice(final String productId, LocalDate validToDate, String salesOrg, String priceList) {
+	public static Price createSalesOrgPriceListPrice(final String productId, LocalDate validToDate, String salesOrg, String priceList) {
 
 		LocalDate startDate = LocalDate.now();
 

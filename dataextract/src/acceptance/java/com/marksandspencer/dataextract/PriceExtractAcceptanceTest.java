@@ -29,6 +29,8 @@ import static java.util.Arrays.asList;
 
 public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
+    private static final String EXTRACT_NAME = "Retail";
+
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retailpricelist?salesOrg=6000&priceList=21";
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
@@ -42,8 +44,6 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     private static final String BP_PRODUCT_ID = "123456789";
 
     private static final String DEFAULT_PRODUCT_ID = "987654321";
-
-    private static final String EXTRACT_NAME = "Retail";
 
     @Autowired
     private PriceConfig priceConfig;
@@ -76,9 +76,9 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     @Value("${storage.blob.resourceContext.priceExtract.blobName}")
     private String blobName;
 
-    private RetailPrice bpPrice;
+    private Price bpPrice;
 
-    private RetailPrice defaultPrice;
+    private Price defaultPrice;
 
     @Override
     protected String getExtractName() {
@@ -130,7 +130,7 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     @Override
     protected void deleteTestEntities() {
         priceRepository.delete(bpPrice.getProductId());
-        priceRepository.delete(defaultPrice.getProductId());
+      //  priceRepository.delete(defaultPrice.getProductId());
         glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.delete(glnToPriceListCache);
     }
@@ -140,7 +140,7 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
         Price[] prices =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(RetailPrice[].class);
+                        .extract().as(Price[].class);
 
         assertThat(prices.length, equalTo(1));
         assertTrue((asList(prices).contains(bpPrice)));
