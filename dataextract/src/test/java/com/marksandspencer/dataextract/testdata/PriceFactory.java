@@ -71,10 +71,12 @@ public class PriceFactory {
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
 		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "5000");
 		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "20");
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, STORE_NODE_ID);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
 		priceHierarchies.add(priceListPriceHierarchy);
+		priceHierarchies.add(storePriceHierarchy);
 
         price.setPriceHierarchies(priceHierarchies);
         price.setCreatedTimeStamp(Instant.now());
@@ -92,12 +94,14 @@ public class PriceFactory {
 		price.setProductId(productId);
 
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "5000");
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, ORGANISATION, "5000");
 		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "20");
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, STORE_NODE_ID);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
 		priceHierarchies.add(priceListPriceHierarchy);
+		priceHierarchies.add(storePriceHierarchy);
 
 		price.setPriceHierarchies(priceHierarchies);
 		price.setCreatedTimeStamp(Instant.now());
@@ -132,7 +136,7 @@ public class PriceFactory {
 
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
 
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, BP_SALESORG);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, ORGANISATION, BP_SALESORG);
 		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, BP_PRICELIST);
 		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, STORE_NODE_ID);
 
