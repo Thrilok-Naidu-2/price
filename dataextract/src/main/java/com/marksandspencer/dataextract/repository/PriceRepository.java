@@ -13,6 +13,7 @@ import java.util.List;
 @Repository
 public interface PriceRepository extends MongoRepository<Price, String> {
 
+	/**
 	@Query(value =
 			"{ $and:["
 					+ "{$and:["
@@ -30,6 +31,17 @@ public interface PriceRepository extends MongoRepository<Price, String> {
 					+ "]}"
 					+ "]}"
 					+ "]}")
+	List<RetailPrice> findRetailPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores); **/
+
+	@Query(value =
+			"{ $and:["
+						+ "{priceHierarchies : {$elemMatch : {level : \'ORGANISATION\'}}}, "
+						+ "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+			+ "]},"
+			+"{$and:["
+						+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
+						+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+			+ "]}")
 	List<RetailPrice> findRetailPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
 
 

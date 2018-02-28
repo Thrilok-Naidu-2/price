@@ -18,7 +18,12 @@ import io.restassured.parsing.Parser;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 
 import java.net.URI;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 
 import static org.hamcrest.core.IsEqual.equalTo;
@@ -76,9 +81,9 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     @Value("${storage.blob.resourceContext.priceExtract.blobName}")
     private String blobName;
 
-    private Price bpPrice;
+    private RetailPrice bpPrice;
 
-    private Price defaultPrice;
+    private RetailPrice defaultPrice;
 
     @Override
     protected String getExtractName() {
@@ -119,8 +124,25 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     protected void createTestEntities() {
         bpPrice = PriceFactory.createSalesOrgPriceListPrice(BP_PRODUCT_ID, LocalDate.now().plusDays(2), BP_SALES_ORG, BP_PRICE_LIST);
         priceRepository.save(bpPrice);
+
         defaultPrice = PriceFactory.createDefaultRetailPrice(DEFAULT_PRODUCT_ID, LocalDate.now().plusDays(2));
         priceRepository.save(defaultPrice);
+
+        List<Price> retailPrice = priceRepository.findAll();
+
+        List<RetailPrice> prices = new ArrayList<>();
+
+        List<String> stores =  new ArrayList<>();
+        stores.add("5526");
+        stores.add("0078");
+
+        try {
+
+             prices = priceRepository.findRetailPriceBySalesOrgAndPriceListForDate(BP_SALES_ORG, BP_PRICE_LIST, getYesterday(), null);
+
+        } catch (Throwable throwable)  {
+
+        }
         System.out.println("saved prices to repo");
         glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.save(glnToPriceListCache);
@@ -144,5 +166,13 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
         assertThat(prices.length, equalTo(1));
         assertTrue((asList(prices).contains(bpPrice)));
+    }
+
+    private Date getYesterday() throws ParseException {
+        Calendar c = Calendar.getInstance();
+        c.add(Calendar.DATE, -1);
+        SimpleDateFormat sdf = new SimpleDateFormat(("yyyy-MM-dd"));
+        Date yesterdayWithoutTime = sdf.parse(sdf.format(c.getTime()));
+        return yesterdayWithoutTime;
     }
 }
