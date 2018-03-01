@@ -13,7 +13,6 @@ import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-
 public abstract class Price {
 
 	@JsonProperty

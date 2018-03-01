@@ -48,7 +48,6 @@ dependencies {
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
     testCompile "org.springframework.boot:spring-boot-starter-test"
 
-    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.0"
 }
 
 mongo {

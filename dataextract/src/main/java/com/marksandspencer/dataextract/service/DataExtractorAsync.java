@@ -70,6 +70,8 @@ public class DataExtractorAsync<T> {
 			List<String> glnForPriceList = getGlnForPriceList(priceList);
 			List<String> stores = getStoresForGlns(glnForPriceList);
 
+			repository.save(Factory.createSalesOrgPriceListPrice("007", LocalDate.now().plusDays(2), salesOrg, priceList));
+
 			List<? extends Price> prices;
 			if (priceType.equals(RETAIL)) {
 			    prices = filterPrices(repository.findRetailPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);

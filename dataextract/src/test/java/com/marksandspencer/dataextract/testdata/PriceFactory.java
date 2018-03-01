@@ -1,11 +1,6 @@
 package com.marksandspencer.dataextract.testdata;
 
-import com.marksandspencer.dataextract.domain.RetailPrice;
-import com.marksandspencer.dataextract.domain.WholesalePrice;
-import com.marksandspencer.dataextract.domain.PriceByCurrency;
-import com.marksandspencer.dataextract.domain.PriceHierarchy;
-import com.marksandspencer.dataextract.domain.PriceInfo;
-import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.domain.*;
 
 import java.math.BigDecimal;
 import java.time.Instant;

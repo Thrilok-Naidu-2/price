@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.PriceExtractConfig;
 import com.marksandspencer.dataextract.configuration.PriceConfig;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.RetailPrice;
@@ -11,11 +10,14 @@ import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
+import com.mongodb.*;
 import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import io.restassured.parsing.Parser;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import org.springframework.context.annotation.Bean;
+import org.springframework.data.mongodb.core.MongoTemplate;
 
 import java.net.URI;
 import java.text.ParseException;
@@ -81,7 +83,7 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     @Value("${storage.blob.resourceContext.priceExtract.blobName}")
     private String blobName;
 
-    private RetailPrice bpPrice;
+    private Price bpPrice;
 
     private RetailPrice defaultPrice;
 
@@ -123,13 +125,31 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
     @Override
     protected void createTestEntities() {
         bpPrice = PriceFactory.createSalesOrgPriceListPrice(BP_PRODUCT_ID, LocalDate.now().plusDays(2), BP_SALES_ORG, BP_PRICE_LIST);
+       // priceRepository.save(bpPrice);
+      //  defaultPrice = PriceFactory.createDefaultRetailPrice(DEFAULT_PRODUCT_ID, LocalDate.now().plusDays(2));
+       // priceRepository.save(defa
+
+      //  List<Price> prices = new ArrayList<>();
+
+       // try {
+       // MongoTemplate mongoTemplate = mongoTemplate();
+        //mongoTemplate.getDb();
+         //   mongoTemplate().createCollection("Price");
+          //  mongoTemplate().save(bpPrice, "Price");
+            //prices =  mongoTemplate().findAll(Price.class);
+           // DBCollection dbCollection = mongoTemplate.getCollection("Price");
+         //   DBObject ping = new BasicDBObject("ping", "1");
+         //   mongoTemplate.getDb().getMongo().getDB("regDB").command(ping);
+        //} catch (Exception e) {
+         //   System.out.print("in");
+       // }
+
         priceRepository.save(bpPrice);
+       // price.save();
 
-        defaultPrice = PriceFactory.createDefaultRetailPrice(DEFAULT_PRODUCT_ID, LocalDate.now().plusDays(2));
-        priceRepository.save(defaultPrice);
+        //List<Price> retailPrice = priceRepository.findAll();
 
-        List<Price> retailPrice = priceRepository.findAll();
-
+         /**
         List<RetailPrice> prices = new ArrayList<>();
 
         List<String> stores =  new ArrayList<>();
@@ -142,7 +162,7 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
         } catch (Throwable throwable)  {
 
-        }
+        } **/
         System.out.println("saved prices to repo");
         glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.save(glnToPriceListCache);
@@ -151,7 +171,7 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void deleteTestEntities() {
-        priceRepository.delete(bpPrice.getProductId());
+    //    priceRepository.delete(bpPrice.getProductId());
       //  priceRepository.delete(defaultPrice.getProductId());
         glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.delete(glnToPriceListCache);
@@ -159,10 +179,10 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void assertContentValues(ValidatableResponse blobContent) {
-        Price[] prices =
+        RetailPrice[] prices =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Price[].class);
+                        .extract().as(RetailPrice[].class);
 
         assertThat(prices.length, equalTo(1));
         assertTrue((asList(prices).contains(bpPrice)));
@@ -174,5 +194,13 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
         SimpleDateFormat sdf = new SimpleDateFormat(("yyyy-MM-dd"));
         Date yesterdayWithoutTime = sdf.parse(sdf.format(c.getTime()));
         return yesterdayWithoutTime;
+    }
+
+    public Mongo mongo() throws Exception {
+        return new MongoClient("localhost", 27017);
+    }
+
+    public MongoTemplate mongoTemplate() throws Exception {
+        return new MongoTemplate(mongo(), "regDB");
     }
 }

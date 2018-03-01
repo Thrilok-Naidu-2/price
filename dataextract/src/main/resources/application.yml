@@ -47,7 +47,12 @@ spring:
   profiles: test
   data:
     mongodb:
-      port: 12345
+      host: localhost
+      port: 27017
+      database: regDB
+      retailCollectionName: Price
+      wholesaleCollectionName: Sean_Wholesale
+      maxConnectionIdleTimeInMs: 1740000
   artemis:
       mode: embedded
 
