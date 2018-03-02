@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -14,7 +15,10 @@ public class PriceInfo {
 	private LocalDate validFrom;
 
 	@JsonProperty
-	private LocalDate validTo;
+    private LocalDate validTo;
+
+    @JsonProperty
+    private Instant creationDate;
 
 	@JsonProperty
 	private PriceEnums.ConditionType conditionType;
@@ -87,13 +91,21 @@ public class PriceInfo {
 		this.conditionTypeSap = conditionTypeSap;
 	}
 
+    public Instant getCreationDate() {
+        return creationDate;
+    }
 
-	@Override
+    public void setCreationDate(final Instant creationDate) {
+        this.creationDate = creationDate;
+    }
+
+    @Override
 	public String toString() {
 		return "PriceInfo{"
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo.toString() + '\''
-				+ ", conditionType='" + conditionType + '\''
+                + ", creationDate='" + creationDate + '\''
+                + ", conditionType='" + conditionType + '\''
 				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
 				+ ", unitOfPrice='" + unitOfPrice + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
@@ -112,6 +124,7 @@ public class PriceInfo {
 		return new EqualsBuilder()
 				.append(validFrom, priceInfo.validFrom)
 				.append(validTo, priceInfo.validTo)
+                .append(creationDate, priceInfo.creationDate)
 				.append(conditionType, priceInfo.conditionType)
 				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
 				.append(unitOfPrice, priceInfo.unitOfPrice)
@@ -125,7 +138,8 @@ public class PriceInfo {
 		return new HashCodeBuilder(17, 37)
 				.append(validFrom)
 				.append(validTo)
-				.append(conditionType)
+                .append(creationDate)
+                .append(conditionType)
 				.append(priceByCurrencyList)
 				.append(unitOfPrice)
 				.append(markdownIndicator)

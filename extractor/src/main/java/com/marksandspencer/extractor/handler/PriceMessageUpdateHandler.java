@@ -2,8 +2,10 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
+import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import org.jboss.logging.MDC;
@@ -12,6 +14,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -23,6 +26,9 @@ public class PriceMessageUpdateHandler {
 	private PriceRepository priceRepository;
 
 	@Autowired
+	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
+
+	@Autowired
 	private PriceRepositoryImpl priceRepositoryImpl;
 
 	@Autowired
@@ -31,8 +37,12 @@ public class PriceMessageUpdateHandler {
 	@Autowired
 	private PriceAssembler priceAssembler;
 
+	@Autowired
+	private OutofSequencePriceHandler outofSequencePriceHandler;
 
-	public void processPrice(List<Price> priceList) {
+
+
+	public void processPrice(List<Price> priceList, String topic, String offset) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
 
 		logger.info(priceSize + " prices found.");
@@ -43,13 +53,13 @@ public class PriceMessageUpdateHandler {
 			for (Price price: priceList) {
 				MDC.put("productID", price.getProductId());
 				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
-				processLatestPrices(price);
+				processLatestPrices(price, topic, offset);
 				index++;
 			}
 		}
 	}
 
-	private void processLatestPrices(final Price newPrice) {
+	private void processLatestPrices(final Price newPrice, String topic, String offset) {
 		try {
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (priceHelper.checkPriceIsLatest(newPrice)) {
@@ -63,7 +73,28 @@ public class PriceMessageUpdateHandler {
 					updateExistingPrice(updatedNewPrice, existingPrice);
 				}
 			} else {
-				logger.warn("ProductId out of sequence");
+				logger.warn("ProductId out of sequence*****");
+                List<String> offsetList = new ArrayList<>();
+
+                OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(topic);
+				if(outOfSequenceOffset != null){
+				    offsetList = outOfSequenceOffset.getOffset();
+				    if(!offsetList.contains(offset)){
+                        saveOffset(offset, offsetList, outOfSequenceOffset);
+                    }
+
+                }
+                else{
+                     outOfSequenceOffset = new OutOfSequenceOffset();
+                     outOfSequenceOffset.setTopic(topic);
+                     saveOffset(offset, offsetList, outOfSequenceOffset);
+                }
+
+				//TODO
+                 outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(topic);
+                 System.out.println("ID..."+outOfSequenceOffset.getOffset());
+
+                 outofSequencePriceHandler.processPrice(existingPrice, newPrice);
 			}
 		} catch (Exception exception) {
 			logger.error("Exception while saving or updating Price", exception);
@@ -71,7 +102,13 @@ public class PriceMessageUpdateHandler {
 		}
 	}
 
-	private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
+    private void saveOffset(final String offset, final List<String> offsetList, final OutOfSequenceOffset outOfSequenceOffset) {
+        offsetList.add(offset);
+        outOfSequenceOffset.setOffset(offsetList);
+        outOfSequenceOffsetRepository.save(outOfSequenceOffset);
+    }
+
+    private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
 		List<PriceHierarchy> priceHierarchies =  priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
 		if (priceHierarchies.size() > 0) {
 			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice);
@@ -84,4 +121,5 @@ public class PriceMessageUpdateHandler {
 		}
 		logger.info("Price Updated Successfully");
 	}
+
 }

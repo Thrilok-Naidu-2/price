@@ -1,0 +1,142 @@
+price:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  user.name: mfs
+  azureConn: false
+  ignored: /metrics
+spring.profiles.include: 'credentials'
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      collectionName: Price_v1_outofseq_v2
+      offsetCollectionName: Out_of_sequence_offset_v3
+      maxConnectionIdleTimeInMs: 1740000
+      nativeMongo: true
+  log4j.category.org.springframework.data.document.mongodb: debug
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+mocked:
+  data: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: DEBUG
+kafka:
+  bootstrap-server: 51.140.97.12:9092
+  timeout: 10000
+  i0020:
+    topic: I0020
+  i0165:
+    topic: I0165
+  group: local_priceextractor_01_outofseq_04
+  handler:
+    baseProductUrl: price-service.devk8s.mnsdigital.io
+eventhub:
+  sasKeyName: mfs
+  storageAccountName: centralservices
+  nameSpaceName: pot-eventhub
+  eventHubName: central-pot-eventhub
+assortmentListIndicator:
+  - MODI
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: Price_v1_outofseq_v2
+      offsetCollectionName: Out_of_sequence_offset_v3
+
+security:
+  azureConn: true
+
+kafka:
+  bootstrap-server: 51.140.97.12:9092
+  i0020:
+    topic: I0020
+  timeout: 10000
+  group: dev_priceextractor_08_MODI
+  handler:
+    baseProductUrl: price-service.dev.platform.mnscorp.net
+
+mocked:
+  data: false
+---
+spring:
+  profiles: test
+
+mocked:
+  data: false
+
+---
+
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      collectionName: Price_v11_outofseq
+
+security:
+  azureConn: true
+
+kafka:
+  bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  group: stage_priceextractor_v6_MODI
+  concurrency: 2
+  handler:
+    baseProductUrl: price-service-stage.dev.platform.mnscorp.net
+
+mocked:
+  data: false
+
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      collectionName: Price_v11_outofseq
+
+
+kafka:
+  bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  i0020:
+    topic: I0020
+  group: prod_priceextractor_v6_MODI
+  concurrency: 2
+  handler:
+    baseProductUrl: price-service.prod.services.mnscorp.net
+
+security:
+  azureConn: true
+
+mocked:
+  data: false
+---

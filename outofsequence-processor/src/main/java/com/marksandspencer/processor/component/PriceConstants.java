@@ -1,0 +1,21 @@
+package com.marksandspencer.processor.component;
+
+import com.marksandspencer.processor.domain.persistence.PriceEnums;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+public class PriceConstants {
+
+	public static final Map<String, PriceEnums.ConditionType> conditionTypeMap;
+
+	static {
+		final Map<String, PriceEnums.ConditionType> conditionType = new HashMap<String, PriceEnums.ConditionType>();
+		conditionType.put("VKP0", PriceEnums.ConditionType.RETAIL);
+		conditionType.put("VKA0", PriceEnums.ConditionType.TPR);
+
+		conditionTypeMap = Collections.unmodifiableMap(conditionType);
+	}
+
+}

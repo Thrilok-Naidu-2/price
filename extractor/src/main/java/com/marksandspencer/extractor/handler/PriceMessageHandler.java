@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
+import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.parser.I0020Parser;
 import com.marksandspencer.extractor.parser.PriceExtractor;
@@ -11,10 +12,7 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 @Component
 public class PriceMessageHandler {
@@ -38,7 +36,7 @@ public class PriceMessageHandler {
 
 			List<Price> priceList = generatePriceFromI0020Message(i0020Message);
 
-			priceMessageUpdateHandler.processPrice(priceList);
+			priceMessageUpdateHandler.processPrice(priceList, record.topic(), Long.valueOf(record.offset()).toString());
 
 		} finally {
 			MDC.clear();
