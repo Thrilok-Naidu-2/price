@@ -47,7 +47,6 @@ eventhub:
   eventHubName: central-pot-eventhub
 assortmentListIndicator:
   - MODI
-  - INIT
 
 ---
 spring:
