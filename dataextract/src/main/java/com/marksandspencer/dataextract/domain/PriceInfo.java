@@ -21,7 +21,10 @@ public class PriceInfo {
 	private LocalDate validTo;
 
 	@JsonProperty
-	private String priceTypeCondition;
+	private String conditionType;
+
+	@JsonProperty
+	private String conditionTypeSap;
 
 	@JsonProperty
 	private List<PriceByCurrency> priceByCurrencyList;
@@ -64,12 +67,20 @@ public class PriceInfo {
 		this.unitOfPrice = unitOfPrice;
 	}
 
-	public String getPriceTypeCondition() {
-		return priceTypeCondition;
+	public String getConditionType() {
+		return conditionType;
 	}
 
-	public void setPriceTypeCondition(final String priceTypeCondition) {
-		this.priceTypeCondition = priceTypeCondition;
+	public void setConditionType(final String conditionType) {
+		this.conditionType = conditionType;
+	}
+
+	public String getConditionTypeSap() {
+		return conditionTypeSap;
+	}
+
+	public void setConditionTypeSAP(final String conditionTypeSAP) {
+		this.conditionTypeSap = conditionTypeSAP;
 	}
 
 	public boolean isMarkdownIndicator() {
@@ -83,14 +94,15 @@ public class PriceInfo {
 
 	@Override
 	public String toString() {
-		return "PriceInfo{"
-				+ "validFrom='" + validFrom + '\''
-				+ ", validTo='" + validTo.toString() + '\''
-				+ ", priceTypeCondition='" + priceTypeCondition + '\''
-				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
-				+ ", unitOfPrice='" + unitOfPrice + '\''
-				+ ", markdownIndicator='" + markdownIndicator + '\''
-				+ '}';
+		return "PriceInfo{" +
+				"validFrom=" + validFrom +
+				", validTo=" + validTo +
+				", conditionType='" + conditionType + '\'' +
+				", conditionTypeSAP='" + conditionTypeSap + '\'' +
+				", priceByCurrencyList=" + priceByCurrencyList +
+				", unitOfPrice='" + unitOfPrice + '\'' +
+				", markdownIndicator=" + markdownIndicator +
+				'}';
 	}
 
 	@Override
@@ -104,7 +116,8 @@ public class PriceInfo {
 		return new EqualsBuilder()
 				.append(validFrom, priceInfo.validFrom)
 				.append(validTo, priceInfo.validTo)
-				.append(priceTypeCondition, priceInfo.priceTypeCondition)
+				.append(conditionType, priceInfo.conditionType)
+				.append(conditionTypeSap, priceInfo.conditionTypeSap)
 				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
      			.append(unitOfPrice, priceInfo.unitOfPrice)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
@@ -116,7 +129,8 @@ public class PriceInfo {
 		return new HashCodeBuilder(17, 37)
 				.append(validFrom)
 				.append(validTo)
-				.append(priceTypeCondition)
+				.append(conditionType)
+				.append(conditionTypeSap)
 				.append(priceByCurrencyList)
 				.append(unitOfPrice)
 				.append(markdownIndicator)
