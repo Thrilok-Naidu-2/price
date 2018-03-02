@@ -12,8 +12,8 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_v1_outofseq_v2
-      offsetCollectionName: Out_of_sequence_offset_v3
+      collectionName: Price_outofsequence_v1
+      offsetCollectionName: Out_of_sequence_offset_v1
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
   log4j.category.org.springframework.data.document.mongodb: debug
@@ -32,13 +32,13 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: DEBUG
 kafka:
-  bootstrap-server: 51.140.97.12:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
   i0020:
-    topic: I0020
+    topic: I0020_V1
   i0165:
     topic: I0165
-  group: local_priceextractor_01_outofseq_04
+  group: local_priceextractor_01_outofseq
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
 eventhub:
@@ -129,7 +129,7 @@ kafka:
   timeout: 10000
   i0020:
     topic: I0020
-  group: prod_priceextractor_v6_MODI
+  group: prod_priceextractor_v7_MODI
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
