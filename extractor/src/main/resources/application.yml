@@ -46,7 +46,7 @@ eventhub:
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
 assortmentListIndicator:
-  - DIRC
+  - MODI
   - INIT
 
 ---
@@ -128,7 +128,7 @@ kafka:
   timeout: 10000
   i0020:
     topic: I0020
-  group: prod_priceextractor_v7_DIRC
+  group: prod_priceextractor_v7_MODI
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
