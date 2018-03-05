@@ -2,13 +2,14 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.repository.RetailPriceRepository;
+import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.PriceRepository;
 import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import org.junit.Assert;
@@ -41,7 +42,10 @@ public class DataExtractorAsyncTest {
     private static final String JSON_FILE_PATH = "jsonFilePath";
 
     @Mock
-    private PriceRepository repository;
+    private RetailPriceRepository retailPriceRepository;
+
+    @Mock
+    private WholesalePriceRepository wholesalePriceRepository;
 
     @Mock
     private BlobManager blobManager;
@@ -76,7 +80,7 @@ public class DataExtractorAsyncTest {
 
     @Test
     public void startDataExtractForRetailPriceSalesOrgAndPriceList() throws IOException {
-        when(repository.findRetailPriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenReturn(retailPriceDataList);
+        when(retailPriceRepository.findRetailPriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenReturn(retailPriceDataList);
         when(extractUtility.createJsonFile(retailPriceDataList)).thenReturn(JSON_FILE_PATH);
         when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
@@ -91,7 +95,7 @@ public class DataExtractorAsyncTest {
 
     @Test
     public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingRetailPriceData() throws IOException {
-        when(repository.findRetailPriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException(TEST_EXCEPTION));
+        when(retailPriceRepository.findRetailPriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException(TEST_EXCEPTION));
 
         try {
             asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG, PRICELIST, RETAIL);
@@ -106,7 +110,7 @@ public class DataExtractorAsyncTest {
 
     @Test
     public void startDataExtractForWholesalePriceSalesOrgAndPriceList() throws IOException {
-        when(repository.findWholesalePriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenReturn(wholesalePriceDataList);
+        when(wholesalePriceRepository.findWholesalePriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenReturn(wholesalePriceDataList);
         when(extractUtility.createJsonFile(wholesalePriceDataList)).thenReturn(JSON_FILE_PATH);
         when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
         when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
@@ -121,7 +125,7 @@ public class DataExtractorAsyncTest {
 
     @Test
     public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingWholesalePriceData() throws IOException {
-        when(repository.findWholesalePriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException(TEST_EXCEPTION));
+        when(wholesalePriceRepository.findWholesalePriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException(TEST_EXCEPTION));
 
         try {
             asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG, PRICELIST, WHOLESALE);

@@ -3,13 +3,14 @@ package com.marksandspencer.dataextract.configuration;
 import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.dataextract.repository.RetailPriceRepository;
+import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
 import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.PriceRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.DataExtractorAsync;
@@ -65,12 +66,13 @@ public class PriceExtractConfig {
 
     @Bean
     public DataExtractorAsync<Price> priceDataExtractorAsync(
-            PriceRepository repository,
+            RetailPriceRepository retailPriceRepository,
+            WholesalePriceRepository wholesalePriceRepository,
             BlobManager priceBlobManager,
             ExtractUtility priceExtractUtility,
             DataExtractStatusHelper priceDataExtractStatusHelper,
             CacheLoader cacheLoader) {
-        return new DataExtractorAsync<>(repository, priceBlobManager, priceExtractUtility, priceDataExtractStatusHelper, cacheLoader);
+        return new DataExtractorAsync<>(retailPriceRepository, wholesalePriceRepository, priceBlobManager, priceExtractUtility, priceDataExtractStatusHelper, cacheLoader);
     }
 
     @Bean

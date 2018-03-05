@@ -1,6 +1,8 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.dataextract.repository.RetailPriceRepository;
+import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
@@ -10,10 +12,12 @@ import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.PriceRepository;
 
+import com.mongodb.Mongo;
+import com.mongodb.MongoClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 
@@ -34,7 +38,9 @@ public class DataExtractorAsync<T> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final PriceRepository repository;
+    private final RetailPriceRepository retailPriceRepository;
+
+    private final WholesalePriceRepository wholesalePriceRepository;
 
     private final BlobManager blobManager;
 
@@ -47,12 +53,14 @@ public class DataExtractorAsync<T> {
 	private final CacheLoader cacheLoader;
 
     public DataExtractorAsync(
-            final PriceRepository repository,
+            final RetailPriceRepository retailPriceRepository,
+            final WholesalePriceRepository wholesalePriceRepository,
             final BlobManager blobManager,
             final ExtractUtility extractUtility,
             final DataExtractStatusHelper statusHelper,
 	        final CacheLoader cacheLoader) {
-        this.repository = repository;
+        this.retailPriceRepository = retailPriceRepository;
+        this.wholesalePriceRepository = wholesalePriceRepository;
         this.blobManager = blobManager;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
@@ -70,13 +78,11 @@ public class DataExtractorAsync<T> {
 			List<String> glnForPriceList = getGlnForPriceList(priceList);
 			List<String> stores = getStoresForGlns(glnForPriceList);
 
-			repository.save(Factory.createSalesOrgPriceListPrice("007", LocalDate.now().plusDays(2), salesOrg, priceList));
-
 			List<? extends Price> prices;
 			if (priceType.equals(RETAIL)) {
-			    prices = filterPrices(repository.findRetailPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
+			    prices = filterPrices(retailPriceRepository.findRetailPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
             } else {
-			    prices = filterPrices(repository.findWholesalePriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
+			    prices = filterPrices(wholesalePriceRepository.findWholesalePriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
             }
 
             logger.debug("Creating JSON file for extract");
@@ -173,4 +179,12 @@ public class DataExtractorAsync<T> {
 	private boolean isSapSiteCodeCorrespondingToGln(final GlnToSapSiteCodeCache glnToSapSiteCode, final List<String> glns) {
 		return glnToSapSiteCode != null && glnToSapSiteCode.getId() != null && glns.stream().anyMatch(glnToSapSiteCode.getId()::equalsIgnoreCase);
 	}
+
+    public Mongo mongo() throws Exception {
+        return new MongoClient("localhost", 27017);
+    }
+
+    public MongoTemplate mongoTemplate() throws Exception {
+        return new MongoTemplate(mongo(), "regDB");
+    }
 }

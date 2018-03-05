@@ -47,12 +47,7 @@ spring:
   profiles: test
   data:
     mongodb:
-      host: localhost
-      port: 27017
-      database: regDB
-      retailCollectionName: Price
-      wholesaleCollectionName: Sean_Wholesale
-      maxConnectionIdleTimeInMs: 1740000
+      port: 12345
   artemis:
       mode: embedded
 
@@ -71,7 +66,8 @@ spring:
       port: 27017
       username: botman
       database: stage-es-0001
-      collectionName: Price_v6_DIRC
+      retailCollectionName: Price_v6_DIRC
+      wholesaleCollectionName:
       authentication-database: admin
 
 security:
@@ -93,7 +89,8 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      collectionName: Price_v8_MODI
+      retailCollectionName: Price_v8_MODI
+      wholesaleCollectionName:
       authentication-database: admin
 
 security:
