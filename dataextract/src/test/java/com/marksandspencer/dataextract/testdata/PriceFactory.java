@@ -78,7 +78,8 @@ public class PriceFactory {
 		priceByCurrency.setCurrency("GBP");
 		priceByCurrencies.add(priceByCurrency);
 		priceInfo.setPriceByCurrencyList(priceByCurrencies);
-		priceInfo.setPriceTypeCondition("priceTypeIndicator");
+		priceInfo.setConditionType("priceTypeIndicator");
+		priceInfo.setConditionTypeSap("VKP0");
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
 		priceInfoList.add(priceInfo);
 		return priceInfoList;
