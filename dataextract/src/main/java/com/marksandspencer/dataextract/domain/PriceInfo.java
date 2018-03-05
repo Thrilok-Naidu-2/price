@@ -79,8 +79,8 @@ public class PriceInfo {
 		return conditionTypeSap;
 	}
 
-	public void setConditionTypeSAP(final String conditionTypeSAP) {
-		this.conditionTypeSap = conditionTypeSAP;
+	public void setConditionTypeSap(final String conditionTypeSap) {
+		this.conditionTypeSap = conditionTypeSap;
 	}
 
 	public boolean isMarkdownIndicator() {
@@ -94,15 +94,15 @@ public class PriceInfo {
 
 	@Override
 	public String toString() {
-		return "PriceInfo{" +
-				"validFrom=" + validFrom +
-				", validTo=" + validTo +
-				", conditionType='" + conditionType + '\'' +
-				", conditionTypeSAP='" + conditionTypeSap + '\'' +
-				", priceByCurrencyList=" + priceByCurrencyList +
-				", unitOfPrice='" + unitOfPrice + '\'' +
-				", markdownIndicator=" + markdownIndicator +
-				'}';
+		return "PriceInfo{"
+				+ "validFrom=" + validFrom
+				+ ", validTo=" + validTo
+				+ ", conditionType='" + conditionType + '\''
+				+ ", conditionTypeSAP='" + conditionTypeSap + '\''
+				+ ", priceByCurrencyList=" + priceByCurrencyList
+				+ ", unitOfPrice='" + unitOfPrice + '\''
+				+ ", markdownIndicator=" + markdownIndicator
+				+ '}';
 	}
 
 	@Override
