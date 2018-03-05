@@ -1,0 +1,38 @@
+<configuration>
+    <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener"/>
+
+    <!-- These logstash encoders transform the output into JSON -->
+    <appender name="logstashAccessConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashAccessEncoder">
+            <timeZone>UTC</timeZone>
+            <fieldNames>
+                <timestamp>time</timestamp>
+                <message>[ignore]</message>
+                <version>[ignore]</version>
+                <fieldsRequestHeaders>[ignore]</fieldsRequestHeaders>
+                <fieldsResponseHeaders>response_headers</fieldsResponseHeaders>
+                <fieldsRequestedUrl>requested_url</fieldsRequestedUrl>
+                <fieldsStatusCode>status_code</fieldsStatusCode>
+                <fieldsMethod>[ignore]</fieldsMethod>
+                <fieldsRemoteHost>remote_host</fieldsRemoteHost>
+                <fieldsHostname>host</fieldsHostname>
+                <fieldsProtocol>[ignore]</fieldsProtocol>
+                <fieldsRequestedUri>[ignore]</fieldsRequestedUri>
+                <fieldsContentLength>[ignore]</fieldsContentLength>
+                <fieldsElapsedTime>duration</fieldsElapsedTime>
+            </fieldNames>
+            <customFields>{"app": "price-service-extractor-app"}</customFields>
+        </encoder>
+    <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+        <!-- in the absence of a class attribute the <evaluator> element
+             defaults to ch.qos.logback.access.boolex.JaninoEventEvaluator -->
+        <evaluator>
+            <expression>event.getRequestURL().equals("GET /metrics HTTP/1.1")</expression>
+        </evaluator>
+        <onMismatch>NEUTRAL</onMismatch>
+        <onMatch>DENY</onMatch>
+    </filter>
+</appender>
+
+    <appender-ref ref="logstashAccessConsoleAppender"/>
+</configuration>

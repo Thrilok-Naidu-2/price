@@ -1,4 +1,5 @@
 include 'extractor'
+include 'extractor-wholesaleprice'
 include 'webservice'
 include 'dataextract'
 include 'stackTest'

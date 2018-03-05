@@ -9,6 +9,8 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
+
+import java.util.Collections;
 import java.util.List;
 
 import static org.mockito.Mockito.when;
@@ -24,7 +26,7 @@ public class PriceAssemblerTest {
 	private PriceAssembler priceAssembler;
 
 	@Mock
-	private PriceHelper pricehelper;
+	private PriceHelper priceHelper;
 
 	@Test
 	public void shouldTestFilterPastDatesAndArrangeDatesInSequence() {
@@ -34,11 +36,20 @@ public class PriceAssemblerTest {
 		Price expectedPrice = PriceFactory.getExpectedPriceWithMainChainSiteAndRetailAndTpr();
 		List<PriceInfo> expectedPriceInfoList = expectedPrice.getPriceHierarchies().get(0).getPriceInfoList();
 
-		when(pricehelper.filterPastDatesAndArrangeDatesInSequence(priceInfoList, price.getCreatedTimeStamp())).thenReturn(expectedPriceInfoList);
+		when(priceHelper.filterPastDatesAndArrangeDatesInSequence(priceInfoList, price.getCreatedTimeStamp())).thenReturn(expectedPriceInfoList);
 		Price updatedPrice  = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price);
 
 		assertThat(updatedPrice, is(expectedPrice));
 
+	}
+
+	@Test
+	public void shouldAssembleEmptyPrice() {
+		final Price expected = PriceFactory.buildEmptyPrice();
+		when(priceHelper.filterPastDatesAndArrangeDatesInSequence(Collections.emptyList(), expected.getCreatedTimeStamp())).thenReturn(Collections.emptyList());
+		final Price actual = priceAssembler.returnPriceWithValidDatesArrangedinSequence(expected);
+
+		assertThat(actual, is(expected));
 	}
 }
 

@@ -1,0 +1,95 @@
+package com.marksandspencer.dataextract.domain.status;
+
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.time.Instant;
+
+@Document(collection = "DataExtractStatus")
+public class DataExtractStatus {
+
+    public DataExtractStatus(final String extractName, final Instant extractTime, final ExtractStatus extractStatus) {
+        this.extractName = extractName;
+        this.extractTime = extractTime;
+        this.extractStatus = extractStatus;
+    }
+
+    @Id
+    private String id;
+
+    private String extractName;
+
+    private Instant extractTime;
+
+    private ExtractStatus extractStatus;
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(final String id) {
+        this.id = id;
+    }
+
+    public String getExtractName() {
+        return extractName;
+    }
+
+    public Instant getExtractTime() {
+        return extractTime;
+    }
+
+    public ExtractStatus getExtractStatus() {
+        return extractStatus;
+    }
+
+    public void setExtractName(final String extractName) {
+        this.extractName = extractName;
+    }
+
+    public void setExtractTime(final Instant extractTime) {
+        this.extractTime = extractTime;
+    }
+
+    public void setExtractStatus(final ExtractStatus extractStatus) {
+        this.extractStatus = extractStatus;
+    }
+
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
+
+        if (o == null || getClass() != o.getClass()) return false;
+
+        final DataExtractStatus that = (DataExtractStatus) o;
+
+        return new EqualsBuilder()
+                .append(id, that.id)
+                .append(extractName, that.extractName)
+                .append(extractTime, that.extractTime)
+                .append(extractStatus, that.extractStatus)
+                .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(id)
+                .append(extractName)
+                .append(extractTime)
+                .append(extractStatus)
+                .toHashCode();
+    }
+
+    @Override
+    public String toString() {
+        return "DataExtractStatus{"
+                + "id='" + id + '\''
+                + ", extractName='" + extractName + '\''
+                + ", extractTime=" + extractTime
+                + ", extractStatus='" + extractStatus + '\''
+                + '}';
+    }
+}

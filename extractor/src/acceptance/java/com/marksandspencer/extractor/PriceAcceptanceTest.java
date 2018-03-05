@@ -1,12 +1,11 @@
 package com.marksandspencer.extractor;
 
-
-import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
+import com.marksandspencer.extractor.domain.persistence.Price;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
@@ -50,6 +49,8 @@ public class PriceAcceptanceTest {
 
 	private static String articleNo = "000000060121084006";
 
+	private static String articleNoDIRC = "000000000022335090";
+
 	private final String priceFileWithMainChainSiteType = "sample-price.xml";
 
 	private final String outOfSequencePriceFile = "sample-price-out-of-sequence.xml";
@@ -68,9 +69,10 @@ public class PriceAcceptanceTest {
 
 	private final String storePriceMessage = "store-price.xml";
 
+	private final String priceFileWithDircMessage = "sample-price-dirc.xml";
+
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
-
 
 	@Value("${kafka.i0020.topic}")
 	private String i0020Topic;
@@ -104,6 +106,7 @@ public class PriceAcceptanceTest {
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
+		priceRepository.delete(articleNoDIRC);
 	}
 
 	@Test
@@ -176,11 +179,20 @@ public class PriceAcceptanceTest {
 	}
 
 	@Test
+	public void shouldSaveDircMessage() throws Exception {
+		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
+		addMessageFromFile(priceFileWithDircMessage, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
+		assertResponseForDirc();
+	}
+
+	@Test
 	public void shouldSaveStorePriceMessageAndPriceListMessage() throws Exception {
 		addMessageFromFile(storePriceMessage, storePricemessageList);
 		addMessageFromFile(priceFileWithMainChainSiteType, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 		processMessage(i0165Topic, storePricemessageList);
+
 		assertResponseForStorePriceAndPriceListMessage();
 	}
 
@@ -259,6 +271,11 @@ public class PriceAcceptanceTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
+	private void assertResponseForDirc() {
+		final Price expectedPrice = PriceFactory.getPriceWithDirc();
+		final Price actualPrice = findByArticleNo(articleNoDIRC);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
@@ -269,5 +286,4 @@ public class PriceAcceptanceTest {
 	private Price findByArticleNo(final String productId) {
 		return priceRepository.findByProductId(productId);
 	}
-
 }

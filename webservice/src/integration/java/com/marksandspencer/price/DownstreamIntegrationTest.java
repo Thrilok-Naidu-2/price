@@ -11,7 +11,6 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -91,7 +90,7 @@ public class DownstreamIntegrationTest {
 		}
 	}
 	
-	@Ignore
+	@Test
 	public void getsPrices() {
 		given().config(relaxedValidationConfig).get(path + V1 + "listing?page=0&size=99")
 				.then()
