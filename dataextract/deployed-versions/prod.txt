@@ -6,5 +6,6 @@
 #
 # Previous tag:
 # 1.0.0
+# 6-Mar		Sean		Triggered for change in of collectioname
 # Deploy tag:
-1.0.0
+1.0.25
