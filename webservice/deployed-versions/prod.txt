@@ -2,8 +2,8 @@
 ## Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 #
 # Previous tag:
-# 1.0.144
+# 1.0.123
 # Date		Name		Reason
-# 5-Dec		Steve		Triggered for change in kubeconfig
+# 6-Mar		Sean		Triggered for change in of collectioname
 # Deploy tag:
-1.0.123
+1.0.200
