@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
@@ -58,8 +57,6 @@ public class DataExtractorAsyncTest {
 
     private List<RetailPrice> retailPriceDataList = PriceFactory.buildRetailPriceDataAsList();
 
-    private List<Price> wholesalePriceDataList = PriceFactory.buildWholesalePriceDataAsList();
-
     private List<GlnToPriceListCache> glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
 
     private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
@@ -71,6 +68,8 @@ public class DataExtractorAsyncTest {
     private static final String TEST_EXCEPTION = "Test exception";
 
     private static final String SHOULD_RECIVE_EXCEPTION = "Should receive exception.";
+
+    //TODO the internal logic is not tested. Should be tested.
 
     @Test
     public void startDataExtractForRetailPriceSalesOrgAndPriceList() throws IOException {

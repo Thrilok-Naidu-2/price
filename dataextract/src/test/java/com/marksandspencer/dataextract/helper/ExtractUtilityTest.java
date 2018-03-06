@@ -28,6 +28,16 @@ public class ExtractUtilityTest {
     }
 
     @Test
+    public void noExceptionForNullInputData() throws IOException {
+
+        List<TestData> inputData = null;
+
+        String jsonFile = extractUtility.createJsonFile(inputData);
+
+        cleanUp(jsonFile);
+    }
+
+    @Test
     public void createJsonFile() throws IOException {
 
         List<TestData> inputData = TestDataFactory.buildTestDataAsList();
@@ -38,8 +48,7 @@ public class ExtractUtilityTest {
 
         assertEquals(inputData, deserializedJsonFileContent);
 
-        //cleanup
-        new File(jsonFile).delete();
+        cleanUp(jsonFile);
     }
 
     private List<TestData> deserialize(String jsonFile) throws IOException {
@@ -47,6 +56,10 @@ public class ExtractUtilityTest {
 
         return mapper.readValue(new File(jsonFile), new TypeReference<List<TestData>>() {
         });
+    }
+
+    private void cleanUp(String jsonFile) {
+        new File(jsonFile).delete();
     }
 
 }

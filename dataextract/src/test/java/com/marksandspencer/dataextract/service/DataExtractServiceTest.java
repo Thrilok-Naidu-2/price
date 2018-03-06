@@ -22,7 +22,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-//TODO if works remove test duplication
 @RunWith(MockitoJUnitRunner.class)
 public class DataExtractServiceTest {
 
@@ -49,7 +48,6 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldStartNewRetailExtractIfNeedNewExtract() throws IOException {
-        when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
         when(statusHelper.getDataExtractStatus()).thenReturn(dataExtractStatus);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
