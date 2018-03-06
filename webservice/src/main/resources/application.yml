@@ -76,7 +76,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v1
+      collectionName: Price_v7
 
 security:
   azureConn: true
