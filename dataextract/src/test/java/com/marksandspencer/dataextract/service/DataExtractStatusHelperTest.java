@@ -29,7 +29,7 @@ public class DataExtractStatusHelperTest {
 
     private static final Instant EXTRACT_TIME = Instant.now();
 
-    private static final String EXTRACT_NAME = "Retail";
+    private static final String EXTRACT_NAME = "extractName1";
 
     @Mock
     private DataExtractStatusRepository dataExtractStatusRepository;
@@ -66,7 +66,7 @@ public class DataExtractStatusHelperTest {
         when(dataExtractStatusRepository.findByExtractName(EXTRACT_NAME)).thenReturn(null);
         when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
 
-        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatusStarted(IN_PROGRESS, EXTRACT_NAME);
+        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatus(IN_PROGRESS);
 
         assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
         assertEquals(EXTRACT_NAME, dataExtractStatus.getExtractName());

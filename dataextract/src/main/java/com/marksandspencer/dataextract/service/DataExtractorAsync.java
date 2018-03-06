@@ -1,18 +1,16 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.repository.RetailPriceRepository;
-import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
-import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.PriceInfo;
-import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
-import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
-
+import com.marksandspencer.dataextract.repository.PriceDataExtractRepository;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.mongodb.Mongo;
 import com.mongodb.MongoClient;
 import org.slf4j.Logger;
@@ -32,15 +30,12 @@ import java.util.stream.Collectors;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
-import static com.marksandspencer.dataextract.configuration.Constant.RETAIL;
 
 public class DataExtractorAsync<T> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final RetailPriceRepository retailPriceRepository;
-
-    private final WholesalePriceRepository wholesalePriceRepository;
+    private final PriceDataExtractRepository priceRepository;
 
     private final BlobManager blobManager;
 
@@ -53,14 +48,12 @@ public class DataExtractorAsync<T> {
 	private final CacheLoader cacheLoader;
 
     public DataExtractorAsync(
-            final RetailPriceRepository retailPriceRepository,
-            final WholesalePriceRepository wholesalePriceRepository,
+            final PriceDataExtractRepository priceRepository,
             final BlobManager blobManager,
             final ExtractUtility extractUtility,
             final DataExtractStatusHelper statusHelper,
 	        final CacheLoader cacheLoader) {
-        this.retailPriceRepository = retailPriceRepository;
-        this.wholesalePriceRepository = wholesalePriceRepository;
+        this.priceRepository = priceRepository;
         this.blobManager = blobManager;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
@@ -68,7 +61,7 @@ public class DataExtractorAsync<T> {
     }
 
     @Async
-    public Future<String> startDataExtractForSalesOrgAndPriceListAsync(String salesOrg, String priceList, String priceType) {
+    public Future<String> startDataExtractForSalesOrgAndPriceListAsync(String salesOrg, String priceList) {
         //Please note that the STARTED status need to be set by the client before calling this method.
         //The reason is to be able to return the right status and timing information in the response to the client
         //that would not be easily achievable if the status is set in this method.
@@ -78,12 +71,7 @@ public class DataExtractorAsync<T> {
 			List<String> glnForPriceList = getGlnForPriceList(priceList);
 			List<String> stores = getStoresForGlns(glnForPriceList);
 
-			List<? extends Price> prices;
-			if (priceType.equals(RETAIL)) {
-			    prices = filterPrices(retailPriceRepository.findRetailPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
-            } else {
-			    prices = filterPrices(wholesalePriceRepository.findWholesalePriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
-            }
+			List<? extends Price> prices = filterPrices(priceRepository.findPriceBySalesOrgAndPriceListForDate(salesOrg, priceList, getYesterday(), stores), salesOrg, priceList, stores);
 
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(prices);

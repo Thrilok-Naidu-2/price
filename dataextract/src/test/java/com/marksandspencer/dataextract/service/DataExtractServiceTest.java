@@ -15,7 +15,6 @@ import java.time.Instant;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
-import static com.marksandspencer.dataextract.configuration.Constant.RETAIL;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.inOrder;
@@ -23,6 +22,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+//TODO if works remove test duplication
 @RunWith(MockitoJUnitRunner.class)
 public class DataExtractServiceTest {
 
@@ -49,16 +49,16 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldStartNewRetailExtractIfNeedNewExtract() throws IOException {
-        when(statusHelper.setExtractionStatusStarted(STARTED, RETAIL)).thenReturn(newDataExtractStatus);
+        when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
         when(statusHelper.getDataExtractStatus()).thenReturn(dataExtractStatus);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21, RETAIL);
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21);
 
         InOrder inOrder = inOrder(statusHelper, asyncExtractor);
-        inOrder.verify(statusHelper).setExtractionStatusStarted(STARTED, RETAIL);
-        inOrder.verify(asyncExtractor).startDataExtractForSalesOrgAndPriceListAsync(BP_SALES_ORG, PRICE_LIST_21, RETAIL);
+        inOrder.verify(statusHelper).setExtractionStatus(STARTED);
+        inOrder.verify(asyncExtractor).startDataExtractForSalesOrgAndPriceListAsync(BP_SALES_ORG, PRICE_LIST_21);
 
         assertEquals(newDataExtractStatus, returnedStatus);
     }
@@ -72,12 +72,12 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(false);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21, RETAIL);
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21);
 
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString(), anyString());
+        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString());
     }
 
 
@@ -91,12 +91,12 @@ public class DataExtractServiceTest {
         when(statusHelper.needNewExtract(status)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(status)).thenReturn(true);
 
-        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21, RETAIL);
+        DataExtractStatus returnedStatus = dataExtractService.extractDataBySalesOrg(BP_SALES_ORG, PRICE_LIST_21);
 
         assertEquals(expectedStatus, returnedStatus);
 
         verify(statusHelper, never()).setExtractionStatus(STARTED);
-        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString(), anyString());
+        verify(asyncExtractor, never()).startDataExtractForSalesOrgAndPriceListAsync(anyString(), anyString());
 
     }
 

@@ -64,16 +64,16 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
-    @Value("${storage.blob.resourceContext.priceExtract.extractInterval}")
+    @Value("${storage.blob.resourceContext.retailPriceExtract.extractInterval}")
     private int extractInterval;
 
-    @Value("${storage.blob.resourceContext.priceExtract.estimatedTimeToCreateInSec}")
+    @Value("${storage.blob.resourceContext.retailPriceExtract.estimatedTimeToCreateInSec}")
     private int estimatedTimeToCreateInSec;
 
-    @Value("${storage.blob.resourceContext.priceExtract.containerName}")
+    @Value("${storage.blob.resourceContext.retailPriceExtract.containerName}")
     private String containerName;
 
-    @Value("${storage.blob.resourceContext.priceExtract.blobName}")
+    @Value("${storage.blob.resourceContext.retailPriceExtract.blobName}")
     private String blobName;
 
     private RetailPrice bpPrice;

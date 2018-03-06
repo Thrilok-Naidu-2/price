@@ -14,7 +14,7 @@ public class DataExtractStatusHelper {
 
     private final ExtractTimeUtils extractTimeUtils;
 
-    private String extractName;
+    private final String extractName;
 
     public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, ExtractTimeUtils extractTimeUtils, String extractName) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
@@ -28,22 +28,11 @@ public class DataExtractStatusHelper {
 
     public DataExtractStatus setExtractionStatus(ExtractStatus status) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
-        dataExtractStatus.setExtractStatus(status);
-        dataExtractStatus.setExtractTime(extractTimeUtils.getCurrentTime());
-
-        dataExtractStatusRepository.save(dataExtractStatus);
-
-        return dataExtractStatus;
-    }
-
-    public DataExtractStatus setExtractionStatusStarted(ExtractStatus status, String priceType) {
-        DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(priceType, null, null);
+            dataExtractStatus = new DataExtractStatus(extractName, null, null);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(extractTimeUtils.getCurrentTime());
-        setExtractName(priceType);
 
         dataExtractStatusRepository.save(dataExtractStatus);
 
@@ -84,9 +73,5 @@ public class DataExtractStatusHelper {
 
     public String getExtractName() {
         return extractName;
-    }
-
-    public void setExtractName(final String extractName) {
-        this.extractName = extractName;
     }
 }

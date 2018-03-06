@@ -9,7 +9,7 @@ import java.util.Date;
 import java.util.List;
 
 @Repository
-public interface RetailPriceRepository extends MongoRepository<RetailPrice, String> {
+public interface RetailPriceRepository extends MongoRepository<RetailPrice, String>, PriceDataExtractRepository {
     @Query(value =
             "{ $and:["
                     + "{$and:["
@@ -27,5 +27,5 @@ public interface RetailPriceRepository extends MongoRepository<RetailPrice, Stri
                     + "]}"
                     + "]}"
              + "]}")
-    List<RetailPrice> findRetailPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
+    List<RetailPrice> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
 }

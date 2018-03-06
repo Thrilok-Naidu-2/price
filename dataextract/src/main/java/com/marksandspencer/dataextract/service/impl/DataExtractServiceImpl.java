@@ -29,12 +29,12 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     @Override
-    public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList, String priceType) {
+    public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList) {
         if (!validSalesOrg(salesOrg)) throw new InvalidSalesOrgException(salesOrg);
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
         if (statusHelper.needNewExtract(dataExtractStatus)) {
             logger.debug("Need new extract");
-            dataExtractStatus = startDataExtractBySalesOrg(salesOrg, priceList, priceType);
+            dataExtractStatus = startDataExtractBySalesOrg(salesOrg, priceList);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
                 //We dont set IN_PROGRESS status in the db but want to indicate it to the client
@@ -52,16 +52,16 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
 
-    private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList, String priceType) {
+    private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList) {
         //The STARTED status is set here and not in the async extractor because we need to return the
         //status that was already set at the status check or what is set as a result of the check. That is needed
         //to be able to return the right status and timing information in the response.
         //While encapsulating it in the async method would be a primary choice it would not make possible (easily) to
         //return the right status on time dues to the async nature.
         logger.debug("Setting extract status to " + STARTED);
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusStarted(STARTED, priceType);
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
 
-        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(salesOrg, priceList, priceType);
+        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(salesOrg, priceList);
 
         return dataExtractStatus;
     }
