@@ -12,8 +12,9 @@ import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.DataExtractorAsync;
+import com.marksandspencer.dataextract.service.PriceFilterPostProcessor;
+import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
-import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -72,8 +73,9 @@ public class RetailPriceExtractConfig {
 			BlobManager retailPriceBlobManager,
 			ExtractUtility retailPriceExtractUtility,
 			DataExtractStatusHelper retailPriceDataExtractStatusHelper,
-			CacheLoader cacheLoader) {
-		return new DataExtractorAsync<>(retailPriceRepository, retailPriceBlobManager, retailPriceExtractUtility, retailPriceDataExtractStatusHelper, cacheLoader);
+			PriceProcessorHelper priceProcessorHelper,
+			PriceFilterPostProcessor priceFilterPostProcessor) {
+		return new DataExtractorAsync<>(retailPriceRepository, retailPriceBlobManager, retailPriceExtractUtility, retailPriceDataExtractStatusHelper, priceProcessorHelper, priceFilterPostProcessor);
 	}
 
 	@Bean
