@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.exception.InvalidSalesOrgException;
 import com.marksandspencer.dataextract.handler.RestResponseEntityExceptionHandler;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
@@ -22,7 +21,10 @@ import java.time.Instant;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchema;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class RetailPriceExtractControllerTest {
@@ -30,6 +32,8 @@ public class RetailPriceExtractControllerTest {
     private static final String RETAIL_PRICE_DATAEXTRACT_PATH = "/api/prices/v1/dataextract/retailpricelist";
 
     private static final String SALESORG_VALUE = "6000";
+
+    private static final String INVALID_SALESORG_VALUE = "6001";
 
     private static final String PRICELIST_VALUE = "21";
 
@@ -99,16 +103,16 @@ public class RetailPriceExtractControllerTest {
 
     @Test
     public void shouldReturnUnsupportedSalesOrgMessageForRetailDataExtractException() throws Exception {
-        when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE)).thenThrow(new InvalidSalesOrgException("6000"));
-
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(SALESORG, SALESORG_VALUE)
+                .queryParam(SALESORG, INVALID_SALESORG_VALUE)
                 .queryParam(PRICELIST, PRICELIST_VALUE)
         .when()
                 .get(RETAIL_PRICE_DATAEXTRACT_PATH)
         .then()
                  .statusCode(HTTP_CODE_NOT_FOUND_ERROR);
+
+        verify(dataExtractService, never()).extractDataBySalesOrg(anyString(), anyString());
     }
 
     private String asJson(DataExtractResponse response) throws JsonProcessingException {

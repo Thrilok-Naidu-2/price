@@ -69,7 +69,7 @@ public class DataExtractorAsyncTest {
 
     private static final String SHOULD_RECIVE_EXCEPTION = "Should receive exception.";
 
-    //TODO the internal logic is not tested. Should be tested.
+    //TODO there is lots of internal logic that is not tested. Those should be unit tested.
 
     @Test
     public void startDataExtractForRetailPriceSalesOrgAndPriceList() throws IOException {

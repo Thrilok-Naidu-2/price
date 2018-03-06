@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.exception.InvalidSalesOrgException;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.DataExtractorAsync;
@@ -19,8 +18,6 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private final DataExtractorAsync asyncExtractor;
 
-    private final String BP_SALES_ORG = "6000";
-
     public DataExtractServiceImpl(
             final DataExtractStatusHelper statusHelper,
             final DataExtractorAsync asyncExtractor) {
@@ -30,7 +27,6 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     @Override
     public DataExtractStatus extractDataBySalesOrg(String salesOrg, String priceList) {
-        if (!validSalesOrg(salesOrg)) throw new InvalidSalesOrgException(salesOrg);
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
         if (statusHelper.needNewExtract(dataExtractStatus)) {
             logger.debug("Need new extract");
@@ -45,12 +41,6 @@ public class DataExtractServiceImpl implements DataExtractService {
         }
         return dataExtractStatus;
     }
-
-    private boolean validSalesOrg(String salesOrg) {
-        //TODO - currently restricting to BP due to performance issues. Dataextract to be converted to chunked extractor and this validation will then be removed
-        return salesOrg.equals(BP_SALES_ORG) ? true : false;
-    }
-
 
     private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList) {
         //The STARTED status is set here and not in the async extractor because we need to return the
