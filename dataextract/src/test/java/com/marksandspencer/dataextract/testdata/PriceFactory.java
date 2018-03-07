@@ -94,8 +94,8 @@ public class PriceFactory {
 		price.setProductId(productId);
 
 		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, ORGANISATION, "5000");
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "20");
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, ORGANISATION, BP_SALESORG);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, BP_PRICELIST);
 		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, STORE_NODE_ID);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -126,7 +126,7 @@ public class PriceFactory {
 		return priceInfoList;
 	}
 
-	public static RetailPrice createSalesOrgPriceListPrice(final String productId, LocalDate validToDate, String salesOrg, String priceList) {
+	public static RetailPrice createSalesOrgPriceListPrice(final String productId, LocalDate validToDate) {
 
 		LocalDate startDate = LocalDate.now();
 
