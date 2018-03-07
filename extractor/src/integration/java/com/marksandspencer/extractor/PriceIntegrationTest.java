@@ -157,6 +157,8 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveStorePriceMessage() throws Exception {
+		forMessageType(MODI);
+		setAssortmentListIndicatorProperty();
 		addMessageFromFile(storePriceMessage);
 		processMessage(i0165Topic);
 		assertResponseForStorePrice();

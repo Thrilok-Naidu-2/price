@@ -145,10 +145,9 @@ public class PriceExtractorTest {
 	}
 
 	@Test
-	public void shouldReturnStorePrice() {
-		final I0165Message i0165Message = i0165MessageAssembly.assembleData();
-		final List<Price> priceList = storePriceExtractor.parse(i0165Message);
-		assertResponseForStorePrice(priceList);
+	public void shouldReturnStorePrice() throws Exception {
+		forMessageType(MODI);
+		validateShouldReturnStorePrice();
 	}
 
 	@Test
@@ -187,6 +186,12 @@ public class PriceExtractorTest {
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForMainChainWithMultipleCurrencies(priceList);
+	}
+
+	private  void validateShouldReturnStorePrice() throws Exception {
+		final I0165Message i0165Message = i0165MessageAssembly.assembleData(messageTypes);
+		final List<Price> priceList = storePriceExtractor.parse(i0165Message);
+		assertResponseForStorePrice(priceList);
 	}
 
 	private void assertResponseForMainChainSite(final List<Price> priceList) {
