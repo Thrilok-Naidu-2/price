@@ -2,38 +2,28 @@ package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.exception.InvalidSalesOrgException;
 import com.marksandspencer.dataextract.service.DataExtractService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
 
-@RestController
-@RequestMapping(value = "/api/prices/v1")
-public class PriceListExtractController {
-
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+public abstract class AbstractExtractController {
 
     protected final DataExtractService dataExtractService;
 
     protected final ResponseBuilder responseBuilder;
 
-    @Autowired
-    public PriceListExtractController(
+    private static final String BP_SALES_ORG = "6000";
+
+    protected AbstractExtractController(
             DataExtractService dataExtractService,
             ResponseBuilder responseBuilder) {
         this.dataExtractService = dataExtractService;
         this.responseBuilder = responseBuilder;
     }
 
-
-    @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtractForSalesOrgPriceList(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {
+    protected ResponseEntity<DataExtractResponse> getDataExtract(String salesOrg, String priceList)  {
+        validateSalesOrg(salesOrg);
 
         DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList);
 
@@ -43,5 +33,15 @@ public class PriceListExtractController {
         return new ResponseEntity<>(response, statusCode);
     }
 
-}
+    private void validateSalesOrg(String salesOrg) {
+        if (!validSalesOrg(salesOrg)) {
+            throw new InvalidSalesOrgException(salesOrg);
+        }
+    }
 
+    private boolean validSalesOrg(String salesOrg) {
+        //TODO - currently restricting to BP due to performance issues. Dataextract to be converted to chunked extractor and this validation will then be removed
+        return salesOrg.equals(BP_SALES_ORG) ? true : false;
+    }
+
+}
