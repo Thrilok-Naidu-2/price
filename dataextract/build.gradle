@@ -36,6 +36,7 @@ dependencies {
     compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.microsoft.azure:azure-storage:5.3.1"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
+    compile group: 'commons-io', name: 'commons-io', version: '2.5'
 
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
