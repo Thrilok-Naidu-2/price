@@ -27,6 +27,7 @@
                 <PriceBandCat>Z2</PriceBandCat>
                 <PricePeriod>0</PricePeriod>
                 <PeriodInd>D</PeriodInd>
+                <AssortListChangeInd>MODI</AssortListChangeInd>
                 <UOM>
                     <StdUOM>DIS</StdUOM>
                     <OrderToBaseUnitNumer>1</OrderToBaseUnitNumer>
