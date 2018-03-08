@@ -4,9 +4,9 @@ import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.I0165MessageAssembly;
@@ -20,13 +20,13 @@ import org.mockito.MockitoAnnotations;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 import static com.marksandspencer.extractor.configuration.Constant.DIRC;
-import static com.marksandspencer.extractor.configuration.Constant.MODI;
 import static com.marksandspencer.extractor.configuration.Constant.GBP;
-
+import static com.marksandspencer.extractor.configuration.Constant.INIT;
+import static com.marksandspencer.extractor.configuration.Constant.MODI;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -147,6 +147,18 @@ public class PriceExtractorTest {
 	@Test
 	public void shouldReturnStorePrice() throws Exception {
 		forMessageType(MODI);
+		validateShouldReturnStorePrice();
+	}
+
+	@Test
+	public void shouldReturnStorePriceDirc() throws Exception {
+		forMessageType(DIRC);
+		validateShouldReturnStorePrice();
+	}
+
+	@Test
+	public void shouldReturnStorePriceInit() throws Exception {
+		forMessageType(INIT);
 		validateShouldReturnStorePrice();
 	}
 
