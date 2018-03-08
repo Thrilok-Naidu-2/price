@@ -46,8 +46,8 @@ eventhub:
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
 assortmentListIndicator:
-  - MODI
-
+  - DIRC
+  - INIT
 ---
 spring:
   profiles: dev
@@ -58,7 +58,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v8_MODI
+      collectionName: Price_v8
 
 security:
   azureConn: true
