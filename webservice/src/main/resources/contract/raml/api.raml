@@ -1,26 +1,29 @@
 #%RAML 1.0
 title: price-service
 version: v1
-baseUri: http://api.marksandspencer.com/api/prices/{apiversion}
+baseUri: http://{host}/api/products/v{apiversion}
 #baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/price/{apiversion}
 description: This is the parent resource for all enterprise services on the price
 baseUriParameters:
- apiversion:
-   displayName: ApiVersion
-   type: string
-   enum: [ "1" ]
+  host:
+    displayName: URI for the service
+    type: string
+    enum: [ "price-service.dev.platform.mnscorp.net", "price-service-stage.dev.platform.mnscorp.net", "price-service.prod.services.mnscorp.net" ]
+  apiversion:
+    displayName: ApiVersion
+    type: string
+    enum: [ "1" ]
 mediaType: application/json
 securitySchemes:
   basic:
     description: |
-      This API supports Basic Authentication.
+      This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern] (https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
 schemas: 
   common-error-response-json: !include common/common-error-response.schema.json
-  common-error-response-xml: !include common/common-error-response.schema.xsd
 documentation:
-  - title: Home
+  - title: Overview
     content: This is the **price service Frontend RESTful web service API**.
 resourceTypes: 
   general-types: !include common/header-resourcetypes-trait.yaml
@@ -65,102 +68,95 @@ traits: !include common/common-traits.yaml
     The optional inputs are start and end data if the history of the product price is not required
 
     By default the price shown here is not the actual retail price, but a price at a hierarchy level
-  /{productId}:
+  /{productId}/{level}/{nodeID}:
     uriParameters:
       productId:
         displayName: Product Id
         required: true
         example: "000000060000717004"
-    /{level}:
-      uriParameters:
-        level:
-          enum: ["ORGANISATION", "PRICELIST", "STORE"]
-          displayName: level
-          required: true
-          description: The price hierarchy level
-      /{nodeID}:
-      uriParameters:
-        nodeId:
-          displayName: nodeId
-          required: true
-          description: The unique ID of the orgainsation, PriceList or Store
-        get:
-          queryParameters:
-            startDate:
-              displayName: Start Date of prices to check
-              required: false
-              example: "2017-08-20"
-            endDate:
-              displayName: End Date of prices to check
-              required: false
-              example: "2017-08-31"
-          securedBy: basic
-          is: [with-common-error-responses-json,with-common-error-responses-xml]
-          responses:
-            200:
-              body:
-                application/json:
-                  schema: !include responses/get-price-200.schema.json
-                  example: !include responses/get-price-200.example.json
-  /currentPrice:
+      level:
+        enum: ["ORGANISATION", "PRICELIST", "STORE"]
+        displayName: level
+        required: true
+        description: The price hierarchy level
+      nodeId:
+        displayName: nodeId
+        required: true
+        description: The unique ID of the orgainsation, PriceList or Store
+    get:
+      queryParameters:
+        startDate:
+          displayName: Start Date of prices to check
+          required: false
+          example: "2017-08-20"
+        endDate:
+          displayName: End Date of prices to check
+          required: false
+          example: "2017-08-31"
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        200:
+          body:
+            application/json:
+              schema: !include responses/get-price-200.schema.json
+              example: !include responses/get-price-200.example.json
+  /currentPrice/{productId}/{storeId}:
     description: |
-    This returns the current retail price of the product on the date specified, based on derived from the pricing rules across the hierarchy:
-    -   organisation
-    -   price list
-    -   store
+      This returns the current retail price of the product on the date specified, based on derived from the pricing rules across the hierarchy:
+      -   organisation
+      -   price list
+      -   store
 
-    The mandatory inputs are ProductID and  LocationID
-    The optional input is the date. Default date is todays date
-  /{productId}:
+      The mandatory inputs are ProductID and  LocationID
+      The optional input is the date. Default date is todays date
     uriParameters:
       productId:
         displayName: Product Id
         required: true
         example: "000000060000717004"
-    /{storeId}:
+      storeId:
+        displayName: storeId
+        required: true
+        description: The store for whch the price is derived
+    post:
+      displayName: POST_Current_Price
+      description: This returns the current retail price of the product on the dates specified. Only a maximum of 20 dates are allowed
+      securedBy: basic
+      is: [with-common-error-responses-json]
+    /{date}:
       uriParameters:
-        storeId:
-          displayName: storeId
+        date:
+          displayName: Date for which the price is valid
           required: true
-          description: The store for whch the price is derived
-      /{date}:
-        uriParameters:
-          date:
-            displayName: Date for which the price is valid
-            required: true
-            default: currentDate
-            example: "2017-08-31"
-        get:
-          displayName: GET_Current_Price
-          description: This returns the current retail price of the product on the date specified
-          securedBy: basic
-          is: [with-common-error-responses-json]
-        post:
-          displayyName: POST_Current_Price
-          description: This returns the current retail price of the product on the dates specified. Only a maximum of 20 dates are allowed
-          securedBy: basic
-          is: [with-common-error-responses-json]
-  /{priceHierarchy}:
-    description: |
-    This returns the children of the nodeId entered
-      /{level}:
-      uriParameters:
-        level:
-          enum: ["ORGANISATION", "PRICELIST", "STORE"]
-          displayName: level
-          required: true
-          description: The price hierarchy level
-      /{nodeID}:
-      uriParameters:
-        nodeId:
-          displayName: nodeId
-          required: true
-          description: The unique ID of the orgainsation, PriceList or Store
+          default: currentDate
+          example: "2017-08-31"
       get:
-          displayName: GET_Current_Price
-          description: This returns the current retail price of the product on the date specified
-          securedBy: basic
-          is: [with-common-error-responses-json]
+        displayName: GET_Current_Price
+        description: This returns the current retail price of the product on the date specified
+        securedBy: basic
+        is: [with-common-error-responses-json]
+  /{priceHierarchy}/{level}/{nodeID}:
+    description: |
+      This returns the children of the nodeId entered
+    uriParameters:
+      priceHierarchy:
+        displayName: priceHierarchy
+        required: true
+      level:
+        enum: ["ORGANISATION", "PRICELIST", "STORE"]
+        displayName: level
+        required: true
+        description: The price hierarchy level
+      nodeId:
+        displayName: nodeId
+        required: true
+        description: The unique ID of the orgainsation, PriceList or Store
+    get:
+      displayName: GET_Current_Price
+      description: This returns the current retail price of the product on the date specified
+      securedBy: basic
+      is: [with-common-error-responses-json]
 /admin:
   /{productId}:
     displayName: GetAdminProduct

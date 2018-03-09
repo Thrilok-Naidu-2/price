@@ -33,10 +33,10 @@ public class I0165MessageAssembly {
 
 	I0165MessageCreation i0165MessageCreation = new I0165MessageCreation();
 
-	public I0165Message assembleData() {
+	public I0165Message assembleData(final List<String> assortmentListChangeIndicator) {
 		final List<I0165Message.Promotion> promotion = i0165MessageCreation.createPromotionList(createPromotionData());
 		final List<I0165Message.Uom> uomList = i0165MessageCreation.createUom(baseUom, promotion);
-		final List<I0165Message.Article> articleList =  i0165MessageCreation.createArticleList(articleNo, storeSiteNo, baseUom, uomList);
+		final List<I0165Message.Article> articleList =  i0165MessageCreation.createArticleList(articleNo, storeSiteNo, baseUom, uomList, assortmentListChangeIndicator.get(0));
 
 		final I0165Message.Pricing pricing = new I0165Message.Pricing();
 		pricing.setArticles(articleList);
@@ -54,10 +54,10 @@ public class I0165MessageAssembly {
 		return i0165Message;
 	}
 
-	public I0165Message assembleDataForMultipleCurrencies() {
+	public I0165Message assembleDataForMultipleCurrencies(final List<String> assortmentListChangeIndicator) {
 		final List<I0165Message.Promotion> promotion = i0165MessageCreation.createPromotionListForMultipleCurrencies(createPromotionData());
 		final List<I0165Message.Uom> uomList = i0165MessageCreation.createUom(baseUom, promotion);
-		final List<I0165Message.Article> articleList =  i0165MessageCreation.createArticleList(articleNo, storeSiteNo, baseUom, uomList);
+		final List<I0165Message.Article> articleList =  i0165MessageCreation.createArticleList(articleNo, storeSiteNo, baseUom, uomList, assortmentListChangeIndicator.get(0));
 		final I0165Message.Pricing pricing = new I0165Message.Pricing();
 		pricing.setArticles(articleList);
 		final I0165Message.Payload payload = new I0165Message.Payload();

@@ -64,6 +64,10 @@ public class PriceIntegrationTest {
 
 	private final String storePriceMessage = "sample-price-store.xml";
 
+	private final String storePriceMessageDirc = "sample-price-store-dirc.xml";
+
+	private final String storePriceMessageInit = "sample-price-store-init.xml";
+
     private static String articleNoDIRC = "000000000022335090";
 
 	private final String organisationPriceMessage = "sample-price-organisation.xml";
@@ -73,6 +77,8 @@ public class PriceIntegrationTest {
 	private static final String MODI = "MODI";
 
 	private static final String DIRC = "DIRC";
+
+	private static final String INIT = "INIT";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -156,8 +162,28 @@ public class PriceIntegrationTest {
 	}
 
 	@Test
-	public void shouldSaveStorePriceMessage() throws Exception {
+	public void shouldSaveStorePriceMessageModi() throws Exception {
+		forMessageType(MODI);
+		setAssortmentListIndicatorProperty();
 		addMessageFromFile(storePriceMessage);
+		processMessage(i0165Topic);
+		assertResponseForStorePrice();
+	}
+
+	@Test
+	public void shouldSaveStorePriceMessageDirc() throws Exception {
+		forMessageType(DIRC);
+		setAssortmentListIndicatorProperty();
+		addMessageFromFile(storePriceMessageDirc);
+		processMessage(i0165Topic);
+		assertResponseForStorePrice();
+	}
+
+	@Test
+	public void shouldSaveStorePriceMessageInit() throws Exception {
+		forMessageType(INIT);
+		setAssortmentListIndicatorProperty();
+		addMessageFromFile(storePriceMessageInit);
 		processMessage(i0165Topic);
 		assertResponseForStorePrice();
 	}

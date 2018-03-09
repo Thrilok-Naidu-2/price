@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.component.PriceEnumUtil;
+import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
@@ -9,6 +10,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -21,14 +23,19 @@ import java.util.List;
 @Component
 public class StorePriceExtractor {
 
+	@Autowired
+	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
+
 	public List<Price> parse(final I0165Message i0165Message) {
 		final List<Price> priceList = new ArrayList<>();
 		final List<I0165Message.Article> articles = i0165Message.getPayload().getPricing().getArticles();
 		Instant createdTimeStamp = i0165Message.getHeader().getCreatedAt();
 		for (I0165Message.Article article : articles) {
-			String siteNo  = getSiteNo(article.getSiteNo());
-			Price price = createPrice(article, createdTimeStamp, siteNo);
-			priceList.add(price);
+			if ((assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()) || isAssortmentListIndicatorToParse(article.getAssortmentListChangeIndicator()))) {
+				String siteNo  = getSiteNo(article.getSiteNo());
+				Price price = createPrice(article, createdTimeStamp, siteNo);
+				priceList.add(price);
+			}
 		}
 		return priceList;
 	}
@@ -103,5 +110,12 @@ public class StorePriceExtractor {
 		return StringUtils.right(siteNo, 4);
 	}
 
+	private boolean assortIndicatorListCheck(List<String> assortmentListIndicator) {
+		return assortmentListIndicator == null || assortmentListIndicator.isEmpty();
+	}
+
+	private boolean isAssortmentListIndicatorToParse(final String assortmentListIndicator) {
+		return assortmentListIndicator == null || assortmentListIndicatorConfig.getAssortmentListIndicator().contains(assortmentListIndicator);
+	}
 
 }

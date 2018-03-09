@@ -71,13 +71,14 @@ public class I0165MessageCreation {
 		return uomList;
 	}
 
-	public List<I0165Message.Article> createArticleList(final String articleNo, final String siteNo, final String baseUom, final List<I0165Message.Uom> uomList) {
+	public List<I0165Message.Article> createArticleList(final String articleNo, final String siteNo, final String baseUom, final List<I0165Message.Uom> uomList, final String assortmentListChangeIndicator) {
 		final List<I0165Message.Article> assortmentLists = new ArrayList<>();
 		final I0165Message.Article articleList = new I0165Message.Article();
 		articleList.setArticleNo(articleNo);
 		articleList.setSiteNo(siteNo);
 		articleList.setBaseUom(baseUom);
 		articleList.setUom(uomList);
+		articleList.setAssortmentListChangeIndicator(assortmentListChangeIndicator);
 		assortmentLists.add(articleList);
 		return assortmentLists;
 	}
