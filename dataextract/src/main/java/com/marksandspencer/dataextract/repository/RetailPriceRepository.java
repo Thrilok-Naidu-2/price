@@ -11,21 +11,19 @@ import java.util.List;
 @Repository
 public interface RetailPriceRepository extends MongoRepository<RetailPrice, String>, PriceDataExtractRepository {
     @Query(value =
-            "{ $and:["
-                    + "{$and:["
-                     + "{priceHierarchies : {$elemMatch : {level : \'ORGANISATION\'}}}, "
-                      + "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
-                    + "]},"
-                    + "{ $or:["
-                      + "{$and:["
-                          + "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
-                          + "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
-                       + "]},"
-                    + "{$and:["
-                         + "{priceHierarchies : {$elemMatch : {level : \'STORE\'}}}, "
-                         + "{priceHierarchies : {$elemMatch : {nodeId : {$in :  ?3 },  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
-                    + "]}"
-                    + "]}"
-             + "]}")
+			"{ $or:["
+					+ "{$and:["
+						+ "{priceHierarchies : {$elemMatch : {level : \'ORGANISATION\'}}}, "
+						+ "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+					+ "]},"
+					+ "{$and:["
+						+ "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
+						+ "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+					+ "]},"
+					+ "{$and:["
+						+ "{priceHierarchies : {$elemMatch : {level : \'STORE\'}}}, "
+						+ "{priceHierarchies : {$elemMatch : {nodeId : {$in :  ?3 },  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+					+ "]}"
+			+ "]}")
     List<RetailPrice> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
 }
