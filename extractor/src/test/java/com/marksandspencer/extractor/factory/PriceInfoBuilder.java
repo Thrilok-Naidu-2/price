@@ -13,15 +13,7 @@ public class PriceInfoBuilder {
 
     private LocalDate validFrom;
 
-    private LocalDate validFrom2 = LocalDate.parse("2017-05-14");
-
     private LocalDate validTo = LocalDate.parse("9999-12-31");
-
-    private LocalDate validTo1 = LocalDate.parse("2017-05-30");
-
-    private LocalDate validTo2 = LocalDate.parse("2017-05-17");
-
-    private LocalDate validTo3 = LocalDate.parse("2017-05-16");
 
     private BigDecimal amount = new BigDecimal("30.00");
 
