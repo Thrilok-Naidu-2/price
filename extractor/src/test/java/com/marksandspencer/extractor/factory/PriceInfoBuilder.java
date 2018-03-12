@@ -123,11 +123,11 @@ public class PriceInfoBuilder {
         priceByCurrency1.setUnitQty(unitQty);
         priceByCurrency1.setCurrency(currency);
         priceByCurrencyList.add(priceByCurrency1);
-        final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
-        priceByCurrency2.setAmount(AMOUNT_13);
-        priceByCurrency2.setUnitQty(unitQty);
-        priceByCurrency2.setCurrency(CURRENCY_EURO);
-        priceByCurrencyList.add(priceByCurrency2);
+//        final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
+//        priceByCurrency2.setAmount(AMOUNT_13);
+//        priceByCurrency2.setUnitQty(unitQty);
+//        priceByCurrency2.setCurrency(CURRENCY_EURO);
+//        priceByCurrencyList.add(priceByCurrency2);
         priceInfo.setPriceByCurrencyList(priceByCurrencyList);
         priceInfo.setConditionTypeSap(conditionTypeSap);
 

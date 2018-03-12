@@ -293,11 +293,11 @@ public class PriceExtractorTest {
 		priceByCurrency1.setUnitQty(UNIT_QUANTITY);
 		priceByCurrency1.setAmount(new BigDecimal(fullpriceAmount));
 		priceByCurrencyList.add(priceByCurrency1);
-		final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
-		priceByCurrency2.setCurrency(CURRENCY_EURO);
-		priceByCurrency2.setUnitQty(UNIT_QUANTITY);
-		priceByCurrency2.setAmount(new BigDecimal(fullpriceAmount));
-		priceByCurrencyList.add(priceByCurrency2);
+//		final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
+//		priceByCurrency2.setCurrency(CURRENCY_EURO);
+//		priceByCurrency2.setUnitQty(UNIT_QUANTITY);
+//		priceByCurrency2.setAmount(new BigDecimal(fullpriceAmount));
+//		priceByCurrencyList.add(priceByCurrency2);
 		return priceByCurrencyList;
 	}
 

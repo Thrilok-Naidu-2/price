@@ -127,7 +127,7 @@ public class PriceExtractor {
 				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 				List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
 				for (I0020Message.ConditionValue conditionValue : conditionValues) {
-					if(conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
+					if (conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
 						PriceByCurrency priceByCurrency = new PriceByCurrency();
 						priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
 						priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
@@ -143,7 +143,7 @@ public class PriceExtractor {
 				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
 
 				priceInfo.setMarkdownIndicator(markdownIndicator);
-				if(currencyFlag) {
+				if (currencyFlag) {
 					priceInfoList.add(priceInfo);
 					currencyFlag = false;
 				}

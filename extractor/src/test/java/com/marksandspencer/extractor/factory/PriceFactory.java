@@ -11,7 +11,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
-import java.util.List;
 
 public class PriceFactory {
 
@@ -111,11 +110,11 @@ public class PriceFactory {
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).buildWithMultipleCurrencies();
 
-	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE1 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).createPriceInfoForMultipleCurrencies(VALID_TO_DATE_8,AMOUNT_30 );
+	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE1 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).createPriceInfoForMultipleCurrencies(VALID_TO_DATE_8, AMOUNT_30 );
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE2 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_6).createPriceInfoForMultipleCurrencies(VALID_TO_DATE_6, new BigDecimal(AMOUNT_23));
 
-	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE3 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_7).createPriceInfoForMultipleCurrencies(VALID_TO_DATE_7,AMOUNT_43);
+	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE3 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_7).createPriceInfoForMultipleCurrencies(VALID_TO_DATE_7, AMOUNT_43);
 
 	private static Price buildPrice(final Instant createdTimestamp, final String productId, final PriceHierarchy... priceHierarchies) {
 		final Price price = new Price();

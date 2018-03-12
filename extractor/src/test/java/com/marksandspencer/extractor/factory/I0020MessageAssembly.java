@@ -150,7 +150,7 @@ public class I0020MessageAssembly {
 
 		final List<Map<String, String>> conditionValueDataList = new ArrayList<>();
 		conditionValueDataList.add(conditionValueData);
-		conditionValueDataList.add(conditionValueData1);
+		//conditionValueDataList.add(conditionValueData1);
 		return conditionValueDataList;
 	}
 
