@@ -5,7 +5,7 @@
 # trigger_count=0
 #
 # Previous tag:
-# 1.0.25
-# 9-Mar		Dataextract for retailprice and wholesale price
+# 1.0.28
+# 12-Mar		Dataextract correct mongo credentials for prod
 # Deploy tag:
-1.0.28
+1.0.29
