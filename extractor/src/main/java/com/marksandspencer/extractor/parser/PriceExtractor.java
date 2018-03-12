@@ -112,7 +112,6 @@ public class PriceExtractor {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
 		final String unitOfPrice = uom.getUom();
 		boolean markdownIndicator = false;
-		boolean currencyFlag = false;
 
 		List<I0020Message.Condition> uomConditions = uom.getConditions();
 		try {
@@ -133,7 +132,6 @@ public class PriceExtractor {
 						priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
 						priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
 						priceByCurrencyList.add(priceByCurrency);
-						currencyFlag = true;
 					}
 
 				}
@@ -143,9 +141,8 @@ public class PriceExtractor {
 				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
 
 				priceInfo.setMarkdownIndicator(markdownIndicator);
-				if (currencyFlag) {
+				if ( priceByCurrencyList.size() > 0 ) {
 					priceInfoList.add(priceInfo);
-					currencyFlag = false;
 				}
 
 			}
