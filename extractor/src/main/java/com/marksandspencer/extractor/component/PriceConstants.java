@@ -10,6 +10,8 @@ public class PriceConstants {
 
 	public static final Map<String, PriceEnums.ConditionType> conditionTypeMap;
 
+	public static final String CURRENCY_GBP = "GBP";
+
 	static {
 		final Map<String, PriceEnums.ConditionType> conditionType = new HashMap<String, PriceEnums.ConditionType>();
 		conditionType.put("VKP0", PriceEnums.ConditionType.RETAIL);

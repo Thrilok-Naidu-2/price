@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.component.PriceConstants;
 import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
@@ -111,6 +112,7 @@ public class PriceExtractor {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
 		final String unitOfPrice = uom.getUom();
 		boolean markdownIndicator = false;
+		boolean currencyFlag = false;
 
 		List<I0020Message.Condition> uomConditions = uom.getConditions();
 		try {
@@ -123,13 +125,17 @@ public class PriceExtractor {
 				}
 				priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
 				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-			    List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
+				List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
 				for (I0020Message.ConditionValue conditionValue : conditionValues) {
-					PriceByCurrency priceByCurrency = new PriceByCurrency();
-					priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
-					priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
-					priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
-					priceByCurrencyList.add(priceByCurrency);
+					if(conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
+						PriceByCurrency priceByCurrency = new PriceByCurrency();
+						priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
+						priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
+						priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+						priceByCurrencyList.add(priceByCurrency);
+						currencyFlag = true;
+					}
+
 				}
 				priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 
@@ -137,7 +143,11 @@ public class PriceExtractor {
 				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
 
 				priceInfo.setMarkdownIndicator(markdownIndicator);
-				priceInfoList.add(priceInfo);
+				if(currencyFlag) {
+					priceInfoList.add(priceInfo);
+					currencyFlag = false;
+				}
+
 			}
 		} catch (Exception exception) {
 			throw new RuntimeException("Exception While creating price info from uomCondition : " + exception);

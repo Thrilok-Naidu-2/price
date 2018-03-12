@@ -13,13 +13,23 @@ public class PriceInfoBuilder {
 
     private LocalDate validFrom;
 
+    private LocalDate validFrom2 = LocalDate.parse("2017-05-14");
+
     private LocalDate validTo = LocalDate.parse("9999-12-31");
+
+    private LocalDate validTo1 = LocalDate.parse("2017-05-30");
+
+    private LocalDate validTo2 = LocalDate.parse("2017-05-17");
+
+    private LocalDate validTo3 = LocalDate.parse("2017-05-16");
 
     private BigDecimal amount = new BigDecimal("30.00");
 
     private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
     private static final BigDecimal AMOUNT_2 = new BigDecimal("2.10");
+
+
 
     private PriceEnums.ConditionType priceTypeCondition = PriceEnums.ConditionType.RETAIL;
 
@@ -123,6 +133,26 @@ public class PriceInfoBuilder {
 
         return priceInfo;
     }
+
+    public PriceInfo createPriceInfoForMultipleCurrencies(LocalDate toDate, BigDecimal amt) {
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setValidFrom(validFrom);
+        priceInfo.setValidTo(toDate);
+        priceInfo.setConditionType(priceTypeCondition);
+        priceInfo.setUnitOfPrice(unitOfPrice);
+        priceInfo.setMarkdownIndicator(markdownIndicator);
+        final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+        final PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setAmount(amt);
+        priceByCurrency.setUnitQty(unitQty);
+        priceByCurrency.setCurrency(currency);
+        priceByCurrencyList.add(priceByCurrency);
+        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+        priceInfo.setConditionTypeSap(conditionTypeSap);
+
+        return priceInfo;
+    }
+
 
     public PriceInfo buildStorePriceWithMultipleCurrencies() {
         final PriceInfo priceInfo = new PriceInfo();
