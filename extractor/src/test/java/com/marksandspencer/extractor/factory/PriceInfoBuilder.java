@@ -126,26 +126,6 @@ public class PriceInfoBuilder {
         return priceInfo;
     }
 
-    public PriceInfo createPriceInfoForMultipleCurrencies(LocalDate toDate, BigDecimal amt) {
-        final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setValidFrom(validFrom);
-        priceInfo.setValidTo(toDate);
-        priceInfo.setConditionType(priceTypeCondition);
-        priceInfo.setUnitOfPrice(unitOfPrice);
-        priceInfo.setMarkdownIndicator(markdownIndicator);
-        final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-        final PriceByCurrency priceByCurrency = new PriceByCurrency();
-        priceByCurrency.setAmount(amt);
-        priceByCurrency.setUnitQty(unitQty);
-        priceByCurrency.setCurrency(currency);
-        priceByCurrencyList.add(priceByCurrency);
-        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-        priceInfo.setConditionTypeSap(conditionTypeSap);
-
-        return priceInfo;
-    }
-
-
     public PriceInfo buildStorePriceWithMultipleCurrencies() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
