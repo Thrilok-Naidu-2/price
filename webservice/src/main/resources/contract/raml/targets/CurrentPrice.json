@@ -4,7 +4,7 @@
 	"type": "object",
 	"properties": {
 		"price": {
-			"description": "A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/UoM/UoM",
+			"description": "A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM",
 			"type": "object",
 			"properties": {
 				"productId": {
@@ -51,7 +51,7 @@
 					}
 				},
 				"unitOfPrice": {
-					"description": "This is the units in whoch the item is priced in.  If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/UoM/UoM",
+					"description": "This is the units in which the item is priced in.  If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM",
 					"type": "string",
 					"enum": [
 						"KGM",
