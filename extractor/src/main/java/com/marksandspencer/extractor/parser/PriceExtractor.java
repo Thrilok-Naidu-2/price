@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.component.PriceConstants;
 import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
+import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
@@ -23,6 +24,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 @ComponentScan(value = {"com.marksandspencer.utils"})
@@ -84,15 +86,33 @@ public class PriceExtractor {
 		final PriceEnums.Level priceLevel = getPriceLevel(nodeId);
 
 		priceHierarchy.setLevel(priceLevel);
-		final String baseUom = assortmentList.getBaseUom();
 
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
-		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo(uom)).findFirst().orElse(null);
+		final List<I0020Message.Uom> uomsWithPrices = filterUomsForPrices(uoms, assortmentList);
+
+		final List<PriceInfo> priceInfoList = uomsWithPrices.stream().map(uom -> createPriceInfo(uom)).findFirst().orElse(null);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
+	}
+
+	private List<I0020Message.Uom> filterUomsForPrices(final List<I0020Message.Uom> uoms, final I0020Message.AssortmentList assortmentList) {
+		final String priceUom = getPricedUom(assortmentList);
+		return uoms.stream().filter(uom -> isEqualUom(uom, priceUom)).collect(Collectors.toList());
+	}
+
+	private String getPricedUom(final I0020Message.AssortmentList assortmentList) {
+		return isKgmUnitType(assortmentList.getUnitTypeCode()) ? Constant.KGM : assortmentList.getBaseUom();
+	}
+
+	private boolean isKgmUnitType(final String unitTypeCode) {
+		return unitTypeCode != null && unitTypeCode.equals(Constant.UNIT_TYPE_CODE_CW);
+	}
+
+	private boolean isEqualUom(final I0020Message.Uom uom, final String uom2) {
+		return uom.getUom().equalsIgnoreCase(uom2);
 	}
 
 	private PriceEnums.Level getPriceLevel(final String nodeId) {
