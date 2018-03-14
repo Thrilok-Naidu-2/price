@@ -40,6 +40,8 @@ public class I0020MessageAssembly {
 
 	private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
 
+	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
+
 	I0020MessageCreation i0020MessageCreation = new I0020MessageCreation();
 
 	public I0020Message assembleDataForMainChain(final List<String> assortmentListChangeIndicator) {
@@ -52,7 +54,7 @@ public class I0020MessageAssembly {
 
 		final I0020Message.Header header = new I0020Message.Header();
 		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
-		header.setMessageId("");
+		header.setMessageId(MESSAGE_ID);
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -70,7 +72,7 @@ public class I0020MessageAssembly {
 
 		final I0020Message.Header header = new I0020Message.Header();
 		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
-		header.setMessageId("");
+		header.setMessageId(MESSAGE_ID);
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -91,7 +93,7 @@ public class I0020MessageAssembly {
 		payload.setAssortmentList(assortmentList);
 		final I0020Message.Header header = new I0020Message.Header();
 		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
-		header.setMessageId("");
+		header.setMessageId(MESSAGE_ID);
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -110,7 +112,7 @@ public class I0020MessageAssembly {
 
 		final I0020Message.Header header = new I0020Message.Header();
 		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
-		header.setMessageId("");
+		header.setMessageId(MESSAGE_ID);
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 

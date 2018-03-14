@@ -66,6 +66,7 @@ public class PriceExtractorTest {
 
 	private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
 
+	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
 
 
 	@Mock
@@ -245,7 +246,7 @@ public class PriceExtractorTest {
 		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 		priceInfo.setLastUpdated(LAST_UPDATED_TIMESTAMP);
-		priceInfo.setMessageId("");
+		priceInfo.setMessageId(MESSAGE_ID);
 		return priceInfo;
 	}
 
@@ -256,7 +257,7 @@ public class PriceExtractorTest {
 		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 		priceInfo.setLastUpdated(LAST_UPDATED_TIMESTAMP);
-		priceInfo.setMessageId("");
+		priceInfo.setMessageId(MESSAGE_ID);
 		return priceInfo;
 	}
 
@@ -267,7 +268,7 @@ public class PriceExtractorTest {
 		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
 		priceInfo.setLastUpdated(LAST_UPDATED_TIMESTAMP);
-		priceInfo.setMessageId("");
+		priceInfo.setMessageId(MESSAGE_ID);
 		return priceInfo;
 	}
 
@@ -276,7 +277,7 @@ public class PriceExtractorTest {
 		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
 		priceInfo.setLastUpdated(LAST_UPDATED_TIMESTAMP);
-		priceInfo.setMessageId("");
+		priceInfo.setMessageId(MESSAGE_ID);
 		final List<PriceByCurrency> priceByCurrencyList = createMarkDownPriceWithMultipleCurrencesForAssertion();
 		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 		return priceInfo;
