@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -37,6 +38,8 @@ public class I0020MessageAssembly {
 
 	private static final String quantity = "1";
 
+	private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
+
 	I0020MessageCreation i0020MessageCreation = new I0020MessageCreation();
 
 	public I0020Message assembleDataForMainChain(final List<String> assortmentListChangeIndicator) {
@@ -48,7 +51,8 @@ public class I0020MessageAssembly {
 		payload.setAssortmentList(assortmentList);
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId("");
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -65,7 +69,8 @@ public class I0020MessageAssembly {
 		payload.setAssortmentList(assortmentList);
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId("");
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -85,7 +90,8 @@ public class I0020MessageAssembly {
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId("");
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -103,7 +109,8 @@ public class I0020MessageAssembly {
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList, assortmentListChangeIndicator.get(0));
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId("");
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 

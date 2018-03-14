@@ -36,7 +36,7 @@ public class PriceAssemblerTest {
 		List<PriceInfo> expectedPriceInfoList = expectedPrice.getPriceHierarchies().get(0).getPriceInfoList();
 
 		when(priceHelper.arrangeDatesInSequence(priceInfoList, price.getCreatedTimeStamp())).thenReturn(expectedPriceInfoList);
-		Price updatedPrice  = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price);
+		Price updatedPrice  = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price, "");
 
 		assertThat(updatedPrice, is(expectedPrice));
 

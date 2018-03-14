@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.factory;
 
 
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -33,6 +34,9 @@ public class I0165MessageAssembly {
 
 	I0165MessageCreation i0165MessageCreation = new I0165MessageCreation();
 
+	private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
+
+
 	public I0165Message assembleData(final List<String> assortmentListChangeIndicator) {
 		final List<I0165Message.Promotion> promotion = i0165MessageCreation.createPromotionList(createPromotionData());
 		final List<I0165Message.Uom> uomList = i0165MessageCreation.createUom(baseUom, promotion);
@@ -45,8 +49,8 @@ public class I0165MessageAssembly {
 		payload.setPricing(pricing);
 
 		final I0165Message.Header header = new I0165Message.Header();
-		header.setCreatedAt(Instant.now());
-
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId("");
 		final I0165Message i0165Message = new I0165Message();
 		i0165Message.setHeader(header);
 		i0165Message.setPayload(payload);
@@ -63,7 +67,8 @@ public class I0165MessageAssembly {
 		final I0165Message.Payload payload = new I0165Message.Payload();
 		payload.setPricing(pricing);
 		final I0165Message.Header header = new I0165Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId("");
 		final I0165Message i0165Message = new I0165Message();
 		i0165Message.setHeader(header);
 		i0165Message.setPayload(payload);

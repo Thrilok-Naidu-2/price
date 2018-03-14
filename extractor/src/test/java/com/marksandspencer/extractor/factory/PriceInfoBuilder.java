@@ -3,8 +3,10 @@ package com.marksandspencer.extractor.factory;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
@@ -15,12 +17,18 @@ public class PriceInfoBuilder {
 
     private LocalDate validTo = LocalDate.parse("9999-12-31");
 
+    private Instant lastUpdated;
+
+    private String messageId;
+
     private BigDecimal amount = new BigDecimal("30.00");
 
     private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
     private static final BigDecimal AMOUNT_2 = new BigDecimal("2.10");
 
+
+    private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
 
 
     private PriceEnums.ConditionType priceTypeCondition = PriceEnums.ConditionType.RETAIL;
@@ -45,6 +53,16 @@ public class PriceInfoBuilder {
 
     public PriceInfoBuilder validTo(final LocalDate date) {
         this.validTo = date;
+        return this;
+    }
+
+    public PriceInfoBuilder lastUpdated(final Instant date) {
+        this.lastUpdated = date;
+        return this;
+    }
+
+    public PriceInfoBuilder messageId(final String messageId) {
+        this.messageId = messageId;
         return this;
     }
 
@@ -87,6 +105,8 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
+        priceInfo.setMessageId(messageId);
+        priceInfo.setLastUpdated(lastUpdated);
         priceInfo.setConditionType(priceTypeCondition);
 
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
@@ -106,6 +126,8 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
+        priceInfo.setMessageId(messageId);
+        priceInfo.setLastUpdated(lastUpdated);
         priceInfo.setConditionType(priceTypeCondition);
         priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
@@ -130,15 +152,17 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
+        priceInfo.setMessageId(messageId);
+        priceInfo.setLastUpdated(lastUpdated);
         priceInfo.setConditionType(priceTypeCondition);
         priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-        final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
-        priceByCurrency1.setAmount(AMOUNT_2);
-        priceByCurrency1.setUnitQty(unitQty);
-        priceByCurrency1.setCurrency(CURRENCY_EURO);
-        priceByCurrencyList.add(priceByCurrency1);
+//        final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
+//        priceByCurrency1.setAmount(AMOUNT_2);
+//        priceByCurrency1.setUnitQty(unitQty);
+//        priceByCurrency1.setCurrency(CURRENCY_EURO);
+//        priceByCurrencyList.add(priceByCurrency1);
         final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
         priceByCurrency2.setAmount(AMOUNT_13);
         priceByCurrency2.setUnitQty(unitQty);

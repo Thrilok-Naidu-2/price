@@ -38,7 +38,7 @@ public class PriceMessageHandler {
 
 			List<Price> priceList = generatePriceFromI0020Message(i0020Message);
 
-			priceMessageUpdateHandler.processPrice(priceList);
+			priceMessageUpdateHandler.processPrice(priceList, getMessageId(i0020Message));
 
 		} finally {
 			MDC.clear();
@@ -64,15 +64,24 @@ public class PriceMessageHandler {
 	}
 
 	private void logMessageId(I0020Message i0020Message) {
+		String messageId = getMessageId(i0020Message);
+		if (messageId.isEmpty()) {
+			logger.info("Parsing message. No Message ID found");
+		} else {
+			MDC.put("messageId", messageId);
+			logger.info("Parsing message");
+		}
+
+	}
+
+	private String getMessageId(final I0020Message i0020Message) {
 		String messageId = "";
 
 		if (i0020Message != null && i0020Message.getHeader() != null) {
 			messageId = i0020Message.getHeader().getMessageId();
-			MDC.put("messageId", messageId);
-			logger.info("Parsing message");
-		} else {
-			logger.info("Parsing message. No Message ID found");
+
 		}
+		return messageId;
 	}
 
 	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {
