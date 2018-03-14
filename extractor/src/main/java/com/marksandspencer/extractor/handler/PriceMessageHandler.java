@@ -66,7 +66,7 @@ public class PriceMessageHandler {
 	private void logMessageId(I0020Message i0020Message) {
 		String messageId = getMessageId(i0020Message);
 		if (messageId.isEmpty()) {
-			logger.info("Parsing message. No Message ID found");
+			logger.warn("Parsing message. No Message ID found");
 		} else {
 			MDC.put("messageId", messageId);
 			logger.info("Parsing message");
