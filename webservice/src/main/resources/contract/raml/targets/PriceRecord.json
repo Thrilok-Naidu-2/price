@@ -17,7 +17,7 @@
 						"type": "object",
 						"properties": {
 							"level": {
-								"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table",
+								"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
 								"type": "string",
 								"enum": [
 									"ORGANISATION",
@@ -27,7 +27,7 @@
 								]
 							},
 							"nodeID": {
-								"description": "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table",
+								"description": "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table and defined the appropriate ID. With no Z prefix then the siteNo is used",
 								"type": "string",
 								"maxLength": 13
 							},
@@ -68,7 +68,7 @@
 												"TPR"
 											]
 										},
-										"conditionTypeSAP": {
+										"conditionTypeSap": {
 											"description": "Price condition type - to support leagcy. To be removed in next major version. VKP0, VKA0. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType",
 											"type": "string",
 											"enum": [
