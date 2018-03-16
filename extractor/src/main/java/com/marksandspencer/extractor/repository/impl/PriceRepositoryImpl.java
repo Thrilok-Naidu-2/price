@@ -66,6 +66,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			priceInfoDbo.put("conditionTypeSap", priceInfo.getConditionTypeSap().name());
 			priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfo.getValidFrom()));
 			priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfo.getValidTo()));
+			priceInfoDbo.put("lastUpdated", convertInstantToMongoDate(priceInfo.getLastUpdated()));
+			priceInfoDbo.put("messageId", priceInfo.getMessageId());
 			priceInfoDbo.put("unitOfPrice", priceInfo.getUnitOfPrice().name());
 			priceInfoDbo.put("markdownIndicator", priceInfo.isMarkdownIndicator());
 			priceInfoDboList.add(priceInfoDbo);

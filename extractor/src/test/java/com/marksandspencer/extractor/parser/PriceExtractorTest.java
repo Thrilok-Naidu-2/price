@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.I0165MessageAssembly;
+import com.marksandspencer.utils.datetime.InstantUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import org.junit.Before;
@@ -19,6 +20,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -61,6 +63,11 @@ public class PriceExtractorTest {
 	private static final int UNIT_QUANTITY = 1;
 
 	private static final String STORE_SITENO = "2148";
+
+	private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
+
+	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
+
 
 	@Mock
 	private M032Service m032Service;
@@ -238,6 +245,8 @@ public class PriceExtractorTest {
 		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+		priceInfo.setLastUpdated(LAST_UPDATED_TIMESTAMP);
+		priceInfo.setMessageId(MESSAGE_ID);
 		return priceInfo;
 	}
 
@@ -247,6 +256,8 @@ public class PriceExtractorTest {
 		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+		priceInfo.setLastUpdated(LAST_UPDATED_TIMESTAMP);
+		priceInfo.setMessageId(MESSAGE_ID);
 		return priceInfo;
 	}
 
@@ -256,6 +267,8 @@ public class PriceExtractorTest {
 		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
+		priceInfo.setLastUpdated(LAST_UPDATED_TIMESTAMP);
+		priceInfo.setMessageId(MESSAGE_ID);
 		return priceInfo;
 	}
 
@@ -263,6 +276,8 @@ public class PriceExtractorTest {
 		final PriceInfo priceInfo = createPriceInfoForAssertion();
 		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
+		priceInfo.setLastUpdated(LAST_UPDATED_TIMESTAMP);
+		priceInfo.setMessageId(MESSAGE_ID);
 		final List<PriceByCurrency> priceByCurrencyList = createMarkDownPriceWithMultipleCurrencesForAssertion();
 		priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 		return priceInfo;
@@ -317,12 +332,12 @@ public class PriceExtractorTest {
 		priceByCurrency.setCurrency(GBP);
 		priceByCurrency.setUnitQty(UNIT_QUANTITY);
 		priceByCurrency.setAmount(new BigDecimal(markdownAmount));
-		final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
-		priceByCurrency1.setCurrency(CURRENCY_EURO);
-		priceByCurrency1.setUnitQty(UNIT_QUANTITY);
-		priceByCurrency1.setAmount(new BigDecimal(markdownAmount));
+//		final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
+//		priceByCurrency1.setCurrency(CURRENCY_EURO);
+//		priceByCurrency1.setUnitQty(UNIT_QUANTITY);
+//		priceByCurrency1.setAmount(new BigDecimal(markdownAmount));
 		priceByCurrencyList.add(priceByCurrency);
-		priceByCurrencyList.add(priceByCurrency1);
+		//priceByCurrencyList.add(priceByCurrency1);
 		return priceByCurrencyList;
 	}
 

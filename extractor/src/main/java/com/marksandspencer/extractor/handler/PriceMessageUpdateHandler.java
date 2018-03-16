@@ -32,7 +32,7 @@ public class PriceMessageUpdateHandler {
 	private PriceAssembler priceAssembler;
 
 
-	public void processPrice(List<Price> priceList) {
+	public void processPrice(List<Price> priceList, String messageId) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
 
 		logger.info(priceSize + " prices found.");
@@ -43,24 +43,24 @@ public class PriceMessageUpdateHandler {
 			for (Price price: priceList) {
 				MDC.put("productID", price.getProductId());
 				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
-				processLatestPrices(price);
+				processLatestPrices(price, messageId);
 				index++;
 			}
 		}
 	}
 
-	private void processLatestPrices(final Price newPrice) {
+	private void processLatestPrices(final Price newPrice, String messageId) {
 		try {
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (priceHelper.checkPriceIsLatest(newPrice)) {
-				Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice);
+				Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, messageId);
 				//logger.info("updatedPrice : " + updatedNewPrice);
 
 				if (existingPrice == null) {
 					priceRepository.save(updatedNewPrice);
 					logger.info("Price Saved Successfully");
 				} else {
-					updateExistingPrice(updatedNewPrice, existingPrice);
+					updateExistingPrice(updatedNewPrice, existingPrice, messageId);
 				}
 			} else {
 				logger.warn("ProductId out of sequence");
@@ -71,10 +71,10 @@ public class PriceMessageUpdateHandler {
 		}
 	}
 
-	private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
+	private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice, String messageId) {
 		List<PriceHierarchy> priceHierarchies =  priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
 		if (priceHierarchies.size() > 0) {
-			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice);
+			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice, messageId);
 			//logger.info("priceWithMergedDates : " + priceWithMergedDates);
 
 			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
