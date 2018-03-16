@@ -139,30 +139,6 @@ with-nocontent-price-json:
                   "price": "https://fl3x.io/order/api/1/orders"
                   "until": "2015-10-13T01:01:01"  
                 }
-with-nocontent-price-xml:
-    responses:
-      202:
-        description: |
-          The request has been accepted for processing, but the processing has not been completed. The request might or might not eventually be acted upon, as it might be disallowed when processing actually takes place. There is no facility for re-sending a status code from an asynchronous operation such as this.
-          A price will be provided where the status can be checked.
-        body:
-          application/xml:
-            example: |
-              <message>
-                <status>pending</status>
-                <price>https://fl3x.io/order/api/1/orders</price>
-                <until>2015-10-13T01:01:01</until>
-              </message>
-              
-with-common-put-response-xml:
-    responses:
-      200:
-        description: |
-          The request to create (put) is successfully processed. The resource is located at the url.
-        body:
-          application/xml:
-            example: |
-              <price>https://sys.canon.io/price/{id}</price>
 with-common-put-response-json:
     responses:
       200:
