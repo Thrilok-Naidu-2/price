@@ -14,9 +14,7 @@ public class Constant {
 
 	public static final String EA = "EA";
 
-	public static final String KGM = "KGM";
-
-	public static final String UNIT_TYPE_CODE_CW = "CW";
+	public static final String KG = "KG";
 
 	public static final String GBP = "GBP";
 
