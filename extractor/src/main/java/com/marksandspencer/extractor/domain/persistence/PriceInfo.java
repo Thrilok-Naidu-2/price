@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -15,6 +16,12 @@ public class PriceInfo {
 
 	@JsonProperty
 	private LocalDate validTo;
+
+	@JsonProperty
+	private Instant lastUpdated;
+
+	@JsonProperty
+	private String messageId;
 
 	@JsonProperty
 	private PriceEnums.ConditionType conditionType;
@@ -87,12 +94,29 @@ public class PriceInfo {
 		this.conditionTypeSap = conditionTypeSap;
 	}
 
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
+	}
+
+	public String getMessageId() {
+		return messageId;
+	}
+
+	public void setMessageId(final String messageId) {
+		this.messageId = messageId;
+	}
 
 	@Override
 	public String toString() {
 		return "PriceInfo{"
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo.toString() + '\''
+				+ ", lastUpdated='" + lastUpdated.toString() + '\''
+				+ ", messageId='" + messageId.toString() + '\''
 				+ ", conditionType='" + conditionType + '\''
 				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
 				+ ", unitOfPrice='" + unitOfPrice + '\''
@@ -112,6 +136,8 @@ public class PriceInfo {
 		return new EqualsBuilder()
 				.append(validFrom, priceInfo.validFrom)
 				.append(validTo, priceInfo.validTo)
+				.append(lastUpdated, priceInfo.lastUpdated)
+				.append(messageId, priceInfo.messageId)
 				.append(conditionType, priceInfo.conditionType)
 				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
 				.append(unitOfPrice, priceInfo.unitOfPrice)
@@ -125,6 +151,8 @@ public class PriceInfo {
 		return new HashCodeBuilder(17, 37)
 				.append(validFrom)
 				.append(validTo)
+				.append(lastUpdated)
+				.append(messageId)
 				.append(conditionType)
 				.append(priceByCurrencyList)
 				.append(unitOfPrice)
