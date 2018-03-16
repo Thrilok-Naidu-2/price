@@ -17,19 +17,15 @@ public class PriceInfoBuilder {
 
     private LocalDate validTo = LocalDate.parse("9999-12-31");
 
-    private Instant lastUpdated;
+    private Instant lastUpdated = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
 
-    private String messageId;
+    private String messageId = "059e2cc936d011e78a8900001a7618f4";
 
     private BigDecimal amount = new BigDecimal("30.00");
 
     private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
     private static final BigDecimal AMOUNT_2 = new BigDecimal("2.10");
-
-
-    private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
-
 
     private PriceEnums.ConditionType priceTypeCondition = PriceEnums.ConditionType.RETAIL;
 

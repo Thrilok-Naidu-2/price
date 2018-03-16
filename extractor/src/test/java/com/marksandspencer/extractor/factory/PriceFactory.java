@@ -43,8 +43,6 @@ public class PriceFactory {
 
 	private static final String DIRC_PRICE_MESSAGE_ID = "bbdf526d558911e7b73900001a7602af";
 
-	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
-
 	private static final String PRICELIST_MESSAGE_ID = "590DB8B204D00970E10080000A9044F0";
 
 	private static final String AMOUNT_13 = "13.00";
@@ -115,15 +113,15 @@ public class PriceFactory {
 
 	private static final String UNIT_OF_PRICE_EA = "EA";
 
-	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).messageId(MESSAGE_ID).lastUpdated(CREATED_TIMESTAMP_DEFAULT).build();
+	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
 
-	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).messageId(MESSAGE_ID).lastUpdated(CREATED_TIMESTAMP_DEFAULT).buildWithMultipleCurrencies();
+	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).buildWithMultipleCurrencies();
 
-	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE1 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).validTo(VALID_TO_DATE_8).amount(AMOUNT_30).messageId(MESSAGE_ID).lastUpdated(CREATED_TIMESTAMP_FUTURE_DAY).buildWithMultipleCurrencies();
+	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE1 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).validTo(VALID_TO_DATE_8).amount(AMOUNT_30).lastUpdated(CREATED_TIMESTAMP_FUTURE_DAY).buildWithMultipleCurrencies();
 
-	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE2 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_6).validTo(VALID_TO_DATE_6).amount(AMOUNT_23).messageId(MESSAGE_ID).lastUpdated(CREATED_TIMESTAMP_FUTURE_DAY).buildWithMultipleCurrencies();
+	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE2 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_6).validTo(VALID_TO_DATE_6).amount(AMOUNT_23).lastUpdated(CREATED_TIMESTAMP_FUTURE_DAY).buildWithMultipleCurrencies();
 
-	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE3 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_7).validTo(VALID_TO_DATE_7).amount(AMOUNT_43).messageId(MESSAGE_ID).lastUpdated(CREATED_TIMESTAMP_MULTIPLE_CURRENCIES).buildWithMultipleCurrencies();
+	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE3 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_7).validTo(VALID_TO_DATE_7).amount(AMOUNT_43).lastUpdated(CREATED_TIMESTAMP_MULTIPLE_CURRENCIES).buildWithMultipleCurrencies();
 
 	private static Price buildPrice(final Instant createdTimestamp, final String productId, final PriceHierarchy... priceHierarchies) {
 		final Price price = new Price();
@@ -153,14 +151,10 @@ public class PriceFactory {
 						.amount(new BigDecimal(AMOUNT_13))
 						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
 						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
-						.messageId(MESSAGE_ID)
-						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_2)
 						.amount(AMOUNT_23)
-						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-						.messageId(MESSAGE_ID)
 						.build());
 		return buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
@@ -230,14 +224,11 @@ public class PriceFactory {
 		final PriceInfo mainchainPriceInfo = new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_DEFAULT)
 				.validTo(VALID_TO_DATE_DEFAULT)
-				.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-				.messageId(MESSAGE_ID)
 				.build();
 		final PriceInfo outletPriceInfo = new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_DEFAULT)
 				.validTo(VALID_TO_DATE_DEFAULT)
 				.lastUpdated(CREATED_TIMESTAMP_PAST)
-				.messageId(MESSAGE_ID)
 				.build();
 
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(mainchainPriceInfo);
@@ -264,26 +255,22 @@ public class PriceFactory {
 						.validTo(VALID_TO_DATE_1)
 						.amount(new BigDecimal(AMOUNT_13))
 						.lastUpdated(CREATED_TIMESTAMP_FUTURE)
-						.messageId(MESSAGE_ID)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_2)
 						.validTo(VALID_TO_DATE_2)
 						.lastUpdated(CREATED_TIMESTAMP_FUTURE)
-						.messageId(MESSAGE_ID)
 						.amount(AMOUNT_23)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_3)
 						.validTo(VALID_TO_DATE_3)
 						.lastUpdated(CREATED_TIMESTAMP_FUTURE)
-						.messageId(MESSAGE_ID)
 						.amount(new BigDecimal(AMOUNT_13))
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_4)
 						.lastUpdated(CREATED_TIMESTAMP_FUTURE)
-						.messageId(MESSAGE_ID)
 						.amount(AMOUNT_23)
 						.build()
 		);

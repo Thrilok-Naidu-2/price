@@ -28,27 +28,19 @@ public class PriceInfoFactory {
 
 	private static final LocalDate VALID_FROM_DATE_3 = LocalDate.parse("2017-08-14");
 
-	private static final Instant CREATED_TIMESTAMP_DEFAULT = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13Z");
-
 	private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-08-14T10:55:06");
-
-	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
 
 	private static final String STORE_PRICE_MESSAGE_ID = "a6627ad380d611e7a52700001a761956";
 
 	public static PriceInfo buildPriceInfo() {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
-				.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-				.messageId(MESSAGE_ID)
 				.build();
 	}
 
 	public static PriceInfo buildUpdatedPriceInfo() {
 		return new PriceInfoBuilder()
 				.validFrom(LocalDate.now().plusDays(2))
-				.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-				.messageId(MESSAGE_ID)
 				.amount(AMOUNT_13)
 				.build();
 	}
@@ -64,16 +56,12 @@ public class PriceInfoFactory {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.validTo(LocalDate.now().plusDays(1))
-				.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-				.messageId(MESSAGE_ID)
 				.build();
 	}
 
 	private static PriceInfo buildMergedPriceInfo2() {
 		return new PriceInfoBuilder()
 				.validFrom(LocalDate.now().plusDays(2))
-				.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-				.messageId(MESSAGE_ID)
 				.amount(AMOUNT_13)
 				.build();
 	}
