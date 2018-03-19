@@ -28,6 +28,37 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+
+processing:
+  retailPriceExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+  wholesalePriceExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+
 storage:
   blob:
     account:
