@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.component.PriceConstants;
 import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
@@ -36,12 +37,14 @@ public class PriceExtractor {
 	@Autowired
 	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public List<Price> parse(final I0020Message i0020Message) {
 		final List<Price> priceList = new ArrayList<>();
 		final List<I0020Message.AssortmentList> assortmentLists = i0020Message.getPayload().getAssortmentList();
 		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
+		String messageId = i0020Message.getHeader().getMessageId();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists) {
 			if ((assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()) || isAssortmentListIndicatorToParse(assortmentList.getAssortmentListChangeIndicator()))) {
 				String nodeId = null;
@@ -52,7 +55,7 @@ public class PriceExtractor {
 				}
 				if (nodeId != null) {
 					try {
-						Price price = createPrice(assortmentList, createdTimeStamp, nodeId);
+						Price price = createPrice(assortmentList, createdTimeStamp, nodeId, messageId);
 						priceList.add(price);
 					} catch (Exception exception) {
 						logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
@@ -64,17 +67,17 @@ public class PriceExtractor {
 	}
 
 
-	private Price createPrice(I0020Message.AssortmentList assortmentList, final Instant createdTimeStamp, String nodeId) {
+	private Price createPrice(I0020Message.AssortmentList assortmentList, final Instant createdTimeStamp, String nodeId, String messageId) {
 		final Price price = new Price();
 		MDC.put("productID", assortmentList.getArticleNo());
 		price.setProductId(assortmentList.getArticleNo());
 		price.setCreatedTimeStamp(createdTimeStamp);
-		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(assortmentList, nodeId);
+		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(assortmentList, nodeId, price.getCreatedTimeStamp(), messageId);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
 
-	private List<PriceHierarchy> createPriceHierarchy(I0020Message.AssortmentList assortmentList, String nodeId) {
+	private List<PriceHierarchy> createPriceHierarchy(I0020Message.AssortmentList assortmentList, String nodeId, final Instant createdTimeStamp, final String messageId) {
 		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		MDC.put("nodeId", nodeId);
@@ -87,7 +90,7 @@ public class PriceExtractor {
 
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
-		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo(uom)).findFirst().orElse(null);
+		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo(uom, createdTimeStamp, messageId)).findFirst().orElse(null);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 
 		priceHierarchies.add(priceHierarchy);
@@ -107,7 +110,7 @@ public class PriceExtractor {
 		return uom.getUom().equalsIgnoreCase(baseUom);
 	}
 
-	private List<PriceInfo> createPriceInfo(I0020Message.Uom uom) {
+	private List<PriceInfo> createPriceInfo(I0020Message.Uom uom, final Instant createdTimeStamp, final String messageId) {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
 		final String unitOfPrice = uom.getUom();
 		boolean markdownIndicator = false;
@@ -123,21 +126,28 @@ public class PriceExtractor {
 				}
 				priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
 				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-			    List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
+				List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
 				for (I0020Message.ConditionValue conditionValue : conditionValues) {
-					PriceByCurrency priceByCurrency = new PriceByCurrency();
-					priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
-					priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
-					priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
-					priceByCurrencyList.add(priceByCurrency);
+					if (conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
+						PriceByCurrency priceByCurrency = new PriceByCurrency();
+						priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
+						priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
+						priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+						priceByCurrencyList.add(priceByCurrency);
+					}
+
 				}
 				priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 
 				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
 				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
-
+				priceInfo.setLastUpdated(createdTimeStamp);
+				priceInfo.setMessageId(messageId);
 				priceInfo.setMarkdownIndicator(markdownIndicator);
-				priceInfoList.add(priceInfo);
+				if ( priceByCurrencyList.size() > 0 ) {
+					priceInfoList.add(priceInfo);
+				}
+
 			}
 		} catch (Exception exception) {
 			throw new RuntimeException("Exception While creating price info from uomCondition : " + exception);
