@@ -9,8 +9,8 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
@@ -35,13 +35,10 @@ public class PriceRetrieverTest {
     @Mock
     private PriceRetrieverFactory priceRetrieverFactory;
 
-    @InjectMocks
     private OrganisationPriceRetriever organisationPriceRetriever;
 
-    @InjectMocks
     private PriceListPriceRetriever priceListPriceRetriever;
 
-    @InjectMocks
     private StorePriceRetriever storePriceRetriever;
 
     private static final String PRODUCT_ID = "123456";
@@ -67,6 +64,9 @@ public class PriceRetrieverTest {
     @Before
     public void setup() {
         MockitoAnnotations.initMocks(this);
+        organisationPriceRetriever = new OrganisationPriceRetriever(repository, priceHelper, priceRetrieverFactory, false);
+        priceListPriceRetriever = new PriceListPriceRetriever(repository, priceHelper, priceRetrieverFactory, false);
+        storePriceRetriever = new StorePriceRetriever(repository, priceHelper, priceRetrieverFactory, false);
     }
 
     @Test
@@ -89,6 +89,8 @@ public class PriceRetrieverTest {
     }
 
     @Test
+    @Ignore
+    // ignored from use with PriceRecord view, but can be reused for current price view.
     public void shouldGetOrganisationPriceWhenPriceListPriceIsNotAvailable() {
         mockOrganisation(PRODUCT_ID);
         mockPriceListWithoutPrice(PRODUCT_ID);
@@ -108,6 +110,8 @@ public class PriceRetrieverTest {
     }
 
     @Test
+    @Ignore
+    // ignored from use with PriceRecord view, but can be reused for current price view.
     public void shouldGetPriceListPriceWhenStorePriceIsNotAvailable() {
         mockPriceList(PRODUCT_ID);
         mockStoreWithoutPrice(PRODUCT_ID);
@@ -118,6 +122,8 @@ public class PriceRetrieverTest {
     }
 
     @Test
+    @Ignore
+    // ignored from use with PriceRecord view, but can be reused for current price view.
     public void shouldGetOrganisationPriceWhenPriceListAndStorePriceIsNotAvailable() {
         mockOrganisation(PRODUCT_ID);
         mockPriceListWithoutPrice(PRODUCT_ID);
@@ -138,14 +144,14 @@ public class PriceRetrieverTest {
     }
 
     @Test
-    public void shouldGetPrices() {
+    public void shouldOnlyGetStorePricesWhenMoreAvailableForPriceRecords() {
         mockPrices();
 
         final List<String> productIdList = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2, PRODUCT_ID_3, PRODUCT_ID_4);
 
         final List<Price> actual = storePriceRetriever.getPrices(productIdList, NODE_ID_STORE);
 
-        assertThat(actual.size(), is(3));
+        assertThat(actual.size(), is(1));
     }
 
     private void mockPrice(final String productId, final String nodeId, final Price result) {
