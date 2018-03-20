@@ -1,9 +1,11 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,8 +39,13 @@ public class I0020MessageAssembly {
 
 	private static final String quantity = "1";
 
+	private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
+
+	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
+
 	I0020MessageCreation i0020MessageCreation = new I0020MessageCreation();
 
+	// TODO: A large amount of repeated code here - refactoring required.
 	public I0020Message assembleDataForMainChain(final List<String> assortmentListChangeIndicator) {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice(), createConditionValueDataForSinglePriceListwithFullPrice());
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
@@ -48,7 +55,8 @@ public class I0020MessageAssembly {
 		payload.setAssortmentList(assortmentList);
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId(MESSAGE_ID);
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -65,7 +73,26 @@ public class I0020MessageAssembly {
 		payload.setAssortmentList(assortmentList);
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId(MESSAGE_ID);
+
+		final I0020Message i0020Message = new I0020Message();
+		i0020Message.setHeader(header);
+		i0020Message.setPayload(payload);
+		return i0020Message;
+	}
+
+	public I0020Message assembleDataForMainChainWithEmptyPrice(final List<String> assortmentListChangeIndicator) {
+		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(Collections.EMPTY_LIST, Collections.EMPTY_LIST);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
+
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList, assortmentListChangeIndicator.get(0));
+		final I0020Message.Payload payload = new I0020Message.Payload();
+		payload.setAssortmentList(assortmentList);
+
+		final I0020Message.Header header = new I0020Message.Header();
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId(MESSAGE_ID);
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -85,7 +112,8 @@ public class I0020MessageAssembly {
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId(MESSAGE_ID);
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -103,7 +131,8 @@ public class I0020MessageAssembly {
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList, assortmentListChangeIndicator.get(0));
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(LAST_UPDATED_TIMESTAMP);
+		header.setMessageId(MESSAGE_ID);
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 
@@ -150,7 +179,7 @@ public class I0020MessageAssembly {
 
 		final List<Map<String, String>> conditionValueDataList = new ArrayList<>();
 		conditionValueDataList.add(conditionValueData);
-		conditionValueDataList.add(conditionValueData1);
+		//conditionValueDataList.add(conditionValueData1);
 		return conditionValueDataList;
 	}
 

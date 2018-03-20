@@ -4,6 +4,7 @@
 	"type": "object",
 	"properties": {
 		"price": {
+			"description": "A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM",
 			"type": "object",
 			"properties": {
 				"productId": {
@@ -27,17 +28,17 @@
 						"type": "object",
 						"properties": {
 							"currency": {
-								"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
+								"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey, where UoM refers to the values used in unitOfPrice",
 								"type": "string",
 								"maxLength": 3
 							},
 							"amount": {
-								"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency",
+								"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency, and where UoM refers to the values used in unitOfPrice",
 								"type": "string",
 								"maxLength": 12
 							},
 							"unitQty": {
-								"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency",
+								"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency, and where UoM refers to the values used in unitOfPrice",
 								"type": "string",
 								"maxLength": 5
 							}
@@ -50,7 +51,7 @@
 					}
 				},
 				"unitOfPrice": {
-					"description": "This is the units in whoch the item is priced in. This is taken from the I0020 AssortmentList/UoM/UoM",
+					"description": "This is the units in which the item is priced in.  If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM",
 					"type": "string",
 					"enum": [
 						"KGM",
@@ -60,7 +61,7 @@
 					]
 				},
 				"markdownIndicator": {
-					"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd",
+					"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd, where UoM refers to the values used in unitOfPrice",
 					"type": "boolean"
 				}
 			},
