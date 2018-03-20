@@ -27,6 +27,7 @@
                 <PriceBandCat>Z2</PriceBandCat>
                 <PricePeriod>0</PricePeriod>
                 <PeriodInd>D</PeriodInd>
+                <AssortListChangeInd>MODI</AssortListChangeInd>
                 <UOM>
                     <StdUOM>DIS</StdUOM>
                     <OrderToBaseUnitNumer>1</OrderToBaseUnitNumer>
@@ -77,7 +78,7 @@
                         <Price>
                             <SellingPrice>2.10</SellingPrice>
                             <ConditionPricingUnit>1</ConditionPricingUnit>
-                            <CurrencyCode>EUR</CurrencyCode>
+                            <CurrencyCode>GBP</CurrencyCode>
                         </Price>
                     </Promotion>
                     <Characteristics>

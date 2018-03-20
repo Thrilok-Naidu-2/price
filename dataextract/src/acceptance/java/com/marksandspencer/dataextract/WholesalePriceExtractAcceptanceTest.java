@@ -1,54 +1,46 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.PriceExtractConfig;
 import com.marksandspencer.dataextract.configuration.PriceConfig;
-import com.marksandspencer.dataextract.domain.Price;
-import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
-import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
-import com.marksandspencer.dataextract.repository.PriceRepository;
+import com.marksandspencer.dataextract.domain.WholesalePrice;
+import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
+import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import io.restassured.parsing.Parser;
-import com.marksandspencer.utils.middleware.cache.CacheLoader;
 
 import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
 
+import static java.util.Arrays.asList;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 
-import static java.util.Arrays.asList;
+public class WholesalePriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
-public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
+    private static final String EXTRACT_NAME = "Wholesale";
 
-    private static final String EXTRACT_NAME = PriceExtractConfig.EXTRACT_STATUS_RECORD_NAME;
-
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/pricelist?salesOrg=6000&priceList=21";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesalepricelist?salesOrg=6000&priceList=21";
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-price.schema.json";
 
-    private static final String BP_SALES_ORG = "6000";
-
-    private static final String BP_PRICE_LIST = "21";
-
     private static final String BP_PRODUCT_ID = "123456789";
-
-    private static final String DEFAULT_PRODUCT_ID = "987654321";
 
     @Autowired
     private PriceConfig priceConfig;
 
     @Autowired
-    private PriceRepository priceRepository;
+    private WholesalePriceRepository wholesalePriceRepository;
 
     @Autowired
     private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
@@ -63,21 +55,19 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
-    @Value("${storage.blob.resourceContext.priceExtract.extractInterval}")
+    @Value("${storage.blob.resourceContext.wholesalePriceExtract.extractInterval}")
     private int extractInterval;
 
-    @Value("${storage.blob.resourceContext.priceExtract.estimatedTimeToCreateInSec}")
+    @Value("${storage.blob.resourceContext.wholesalePriceExtract.estimatedTimeToCreateInSec}")
     private int estimatedTimeToCreateInSec;
 
-    @Value("${storage.blob.resourceContext.priceExtract.containerName}")
+    @Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}")
     private String containerName;
 
-    @Value("${storage.blob.resourceContext.priceExtract.blobName}")
+    @Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}")
     private String blobName;
 
-    private Price bpPrice;
-
-    private Price defaultPrice;
+    private WholesalePrice bpPrice;
 
     @Override
     protected String getExtractName() {
@@ -116,10 +106,8 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void createTestEntities() {
-        bpPrice = PriceFactory.createSalesOrgPriceListPrice(BP_PRODUCT_ID, LocalDate.now().plusDays(2), BP_SALES_ORG, BP_PRICE_LIST);
-        priceRepository.save(bpPrice);
-        defaultPrice = PriceFactory.createDefaultPrice(DEFAULT_PRODUCT_ID, LocalDate.now().plusDays(2));
-        priceRepository.save(defaultPrice);
+        bpPrice = PriceFactory.createDefaultWholesalePrice(BP_PRODUCT_ID, LocalDate.now().plusDays(2));
+        wholesalePriceRepository.save(bpPrice);
         System.out.println("saved prices to repo");
         glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.save(glnToPriceListCache);
@@ -128,20 +116,23 @@ public class PriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
 
     @Override
     protected void deleteTestEntities() {
-        priceRepository.delete(bpPrice.getProductId());
-        priceRepository.delete(defaultPrice.getProductId());
+        wholesalePriceRepository.delete(bpPrice.getProductId());
         glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.delete(glnToPriceListCache);
     }
 
     @Override
     protected void assertContentValues(ValidatableResponse blobContent) {
-        Price[] prices =
+        WholesalePrice[] prices =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Price[].class);
+                        .extract().as(WholesalePrice[].class);
 
         assertThat(prices.length, equalTo(1));
         assertTrue((asList(prices).contains(bpPrice)));
     }
+
+
+
+
 }

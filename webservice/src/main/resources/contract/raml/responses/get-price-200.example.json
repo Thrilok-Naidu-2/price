@@ -21,7 +21,7 @@
             "currency": "GBP",
             "markdownIndicator":"false",
             "unitQty":"1",
-            "unitOfPrice":"EA",
+            "unitOfPrice":"EA"
           },
           {
             "validFrom": "2017-06-28",

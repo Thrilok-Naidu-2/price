@@ -15,10 +15,13 @@ public class PriceInfo {
 	private LocalDate validFrom;
 
 	@JsonProperty
-    private LocalDate validTo;
+	private LocalDate validTo;
 
-    @JsonProperty
-    private Instant creationDate;
+	@JsonProperty
+	private Instant lastUpdated;
+
+	@JsonProperty
+	private String messageId;
 
 	@JsonProperty
 	private PriceEnums.ConditionType conditionType;
@@ -91,21 +94,30 @@ public class PriceInfo {
 		this.conditionTypeSap = conditionTypeSap;
 	}
 
-    public Instant getCreationDate() {
-        return creationDate;
-    }
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
 
-    public void setCreationDate(final Instant creationDate) {
-        this.creationDate = creationDate;
-    }
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
+	}
 
-    @Override
+	public String getMessageId() {
+		return messageId;
+	}
+
+	public void setMessageId(final String messageId) {
+		this.messageId = messageId;
+	}
+
+	@Override
 	public String toString() {
 		return "PriceInfo{"
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo.toString() + '\''
-                + ", creationDate='" + creationDate + '\''
-                + ", conditionType='" + conditionType + '\''
+				+ ", lastUpdated='" + lastUpdated.toString() + '\''
+				+ ", messageId='" + messageId.toString() + '\''
+				+ ", conditionType='" + conditionType + '\''
 				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
 				+ ", unitOfPrice='" + unitOfPrice + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
@@ -124,7 +136,8 @@ public class PriceInfo {
 		return new EqualsBuilder()
 				.append(validFrom, priceInfo.validFrom)
 				.append(validTo, priceInfo.validTo)
-                .append(creationDate, priceInfo.creationDate)
+				.append(lastUpdated, priceInfo.lastUpdated)
+				.append(messageId, priceInfo.messageId)
 				.append(conditionType, priceInfo.conditionType)
 				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
 				.append(unitOfPrice, priceInfo.unitOfPrice)
@@ -138,8 +151,9 @@ public class PriceInfo {
 		return new HashCodeBuilder(17, 37)
 				.append(validFrom)
 				.append(validTo)
-                .append(creationDate)
-                .append(conditionType)
+				.append(lastUpdated)
+				.append(messageId)
+				.append(conditionType)
 				.append(priceByCurrencyList)
 				.append(unitOfPrice)
 				.append(markdownIndicator)

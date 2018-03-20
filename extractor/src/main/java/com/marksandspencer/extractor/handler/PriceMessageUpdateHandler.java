@@ -41,8 +41,7 @@ public class PriceMessageUpdateHandler {
 	private OutofSequencePriceHandler outofSequencePriceHandler;
 
 
-
-	public void processPrice(List<Price> priceList, String topic, String offset) {
+	public void processPrice(List<Price> priceList, String messageId, String topic, String offset) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
 
 		logger.info(priceSize + " prices found.");
@@ -53,24 +52,24 @@ public class PriceMessageUpdateHandler {
 			for (Price price: priceList) {
 				MDC.put("productID", price.getProductId());
 				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
-				processLatestPrices(price, topic, offset);
+				processLatestPrices(price, messageId, topic, offset);
 				index++;
 			}
 		}
 	}
 
-	private void processLatestPrices(final Price newPrice, String topic, String offset) {
+	private void processLatestPrices(final Price newPrice, String messageId, String topic, String offset) {
 		try {
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (priceHelper.checkPriceIsLatest(newPrice)) {
-				Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice);
+				Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, messageId);
 				//logger.info("updatedPrice : " + updatedNewPrice);
 
 				if (existingPrice == null) {
 					priceRepository.save(updatedNewPrice);
 					logger.info("Price Saved Successfully");
 				} else {
-					updateExistingPrice(updatedNewPrice, existingPrice);
+					updateExistingPrice(updatedNewPrice, existingPrice, messageId);
 				}
 			} else {
 				logger.warn("ProductId out of sequence*****");
@@ -104,26 +103,17 @@ public class PriceMessageUpdateHandler {
         outOfSequenceOffsetRepository.save(outOfSequenceOffset);
     }
 
-    private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
+	private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice, String messageId) {
 		List<PriceHierarchy> priceHierarchies =  priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
 		if (priceHierarchies.size() > 0) {
-		    try {
-                Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice);
-                //logger.info("priceWithMergedDates : " + priceWithMergedDates);
+			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice, messageId);
+			//logger.info("priceWithMergedDates : " + priceWithMergedDates);
 
-                priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
-                priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
-                logger.info("Price Updated Successfully***");
-            }catch (Exception e){
-		        System.out.println(e);
-            }
-
-        } else {
+			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
+			priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
+		} else {
 			priceRepositoryImpl.updateHierarchy(updatedNewPrice);
-            logger.info("Price Updated Successfully...");
 		}
-        logger.info("Price Updated Successfully");
-
+		logger.info("Price Updated Successfully");
 	}
-
 }

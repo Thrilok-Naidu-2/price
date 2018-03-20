@@ -5,5 +5,6 @@
 * New console version was missing dependencies
 * Changed format of options
 * Force use of latest helm deploy script
-* retrigger for production deploy * 2
-* retrigger for nexus deploy
+* trigger for production deploy * 2
+* trigger for nexus deploy
+* trigger a new build

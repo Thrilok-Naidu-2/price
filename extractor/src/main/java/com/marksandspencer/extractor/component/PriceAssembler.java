@@ -22,18 +22,18 @@ public class PriceAssembler {
 	@Autowired
 	private PriceHelper priceHelper;
 
-	public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice) {
+	public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice, String messageId) {
 		List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
 		List<PriceInfo> updatedPriceInfo = priceHelper.arrangeDatesInSequence(newPriceInfo, newPrice.getCreatedTimeStamp());
-		Price updatedPrice = createPrice(newPrice, updatedPriceInfo);
+		Price updatedPrice = createPrice(newPrice, updatedPriceInfo, messageId);
 		return updatedPrice;
 	}
 
-	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice) {
+	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice, String messageId) {
 		List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
 		List<PriceInfo> existingPriceInfo = getPriceInfo(existingPrice);
 		List<PriceInfo> updatePriceInfo = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
-		Price updatedPrice = createPrice(newPrice, updatePriceInfo);
+		Price updatedPrice = createPrice(newPrice, updatePriceInfo, messageId);
 		return updatedPrice;
 	}
 
@@ -42,14 +42,15 @@ public class PriceAssembler {
 		return newPriceInfo;
 	}
 
-	private Price createPrice(final Price newPrice, List<PriceInfo> priceInfoList) {
+	private Price createPrice(final Price newPrice, List<PriceInfo> priceInfoList, String messageId) {
 		Price price = new Price();
 		List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
 		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
 		for (PriceInfo priceInfo:priceInfoList) {
-		    priceInfo.setCreationDate(price.getCreatedTimeStamp());
-            updatedPriceInfoList.add(priceInfo);
-        }
+			priceInfo.setLastUpdated(price.getCreatedTimeStamp());
+			priceInfo.setMessageId(messageId);
+			updatedPriceInfoList.add(priceInfo);
+		}
 		price.setProductId(newPrice.getProductId());
 		price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfoList, newPrice.getPriceHierarchies().get(0)));
 		return price;

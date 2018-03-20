@@ -73,6 +73,12 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_MULTIPLE_PRICES = "sample-price-mainchain-multiple-currencies.xml";
 
+	private static final String FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE = "sample-price-mainchain-multiple-currencies_samedaterange.xml";
+
+	private static final String FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE1 = "sample-price-mainchain-multiple-currencies_samedaterange1.xml";
+
+	private static final String FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE2 = "sample-price-mainchain-multiple-currencies_samedaterange2.xml";
+
 	private static final String FILENAME_PRICES_MULTIPLE_PRICES_STORE = "store-price-multiple-currencies.xml";
 
 	private static final String FILENAME_PRICES_PRICELIST_FUTURE_RECORDS = "sample-price-pricelist-future-records.xml";
@@ -182,6 +188,15 @@ public class PriceAcceptanceTest {
 		addMessageFromFile(FILENAME_PRICES_MULTIPLE_PRICES, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForFullPriceWithMainChainAndMultipleCurrencies();
+	}
+
+	@Test
+	public void testMessagesWithMultipleCurrenciesInSameDateRange() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE1, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE2, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
+		assertResponseForMultipleCurrenciesInSameDateRange();
 	}
 
 	@Test
@@ -309,6 +324,12 @@ public class PriceAcceptanceTest {
 
 	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
+
+	private void assertResponseForMultipleCurrenciesInSameDateRange() {
+		final Price expectedPrice = PriceFactory.getPriceWithMultipleCurrenciesInSameDateRange();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}

@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
-import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.parser.I0020Parser;
 import com.marksandspencer.extractor.parser.PriceExtractor;
@@ -12,7 +11,10 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
 
 @Component
 public class PriceMessageHandler {
@@ -36,7 +38,7 @@ public class PriceMessageHandler {
 
 			List<Price> priceList = generatePriceFromI0020Message(i0020Message);
 
-			priceMessageUpdateHandler.processPrice(priceList, record.topic(), Long.valueOf(record.offset()).toString());
+			priceMessageUpdateHandler.processPrice(priceList, getMessageId(i0020Message), record.topic(), Long.valueOf(record.offset()).toString());
 
 		} finally {
 			MDC.clear();
@@ -62,15 +64,24 @@ public class PriceMessageHandler {
 	}
 
 	private void logMessageId(I0020Message i0020Message) {
+		String messageId = getMessageId(i0020Message);
+		if (messageId.isEmpty()) {
+			logger.warn("Parsing message. No Message ID found");
+		} else {
+			MDC.put("messageId", messageId);
+			logger.info("Parsing message");
+		}
+
+	}
+
+	private String getMessageId(final I0020Message i0020Message) {
 		String messageId = "";
 
 		if (i0020Message != null && i0020Message.getHeader() != null) {
 			messageId = i0020Message.getHeader().getMessageId();
-			MDC.put("messageId", messageId);
-			logger.info("Parsing message");
-		} else {
-			logger.info("Parsing message. No Message ID found");
+
 		}
+		return messageId;
 	}
 
 	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {

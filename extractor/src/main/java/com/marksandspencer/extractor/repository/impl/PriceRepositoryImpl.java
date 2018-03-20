@@ -35,7 +35,6 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	private MongoTemplate mongoTemplate;
 
 	public void updateHierarchy(final Price price) {
-	    logger.info("Inside impl");
 		final BasicDBObject queryDbo = new BasicDBObject();
 		queryDbo.put("_id", price.getProductId());
 
@@ -67,7 +66,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			priceInfoDbo.put("conditionTypeSap", priceInfo.getConditionTypeSap().name());
 			priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfo.getValidFrom()));
 			priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfo.getValidTo()));
-			priceInfoDbo.put("creationDate", convertInstantToMongoDate(priceInfo.getCreationDate()));
+			priceInfoDbo.put("lastUpdated", convertInstantToMongoDate(priceInfo.getLastUpdated()));
+			priceInfoDbo.put("messageId", priceInfo.getMessageId());
 			priceInfoDbo.put("unitOfPrice", priceInfo.getUnitOfPrice().name());
 			priceInfoDbo.put("markdownIndicator", priceInfo.isMarkdownIndicator());
 			priceInfoDboList.add(priceInfoDbo);
