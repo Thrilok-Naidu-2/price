@@ -175,6 +175,12 @@ public class PriceExtractorTest {
 		validateShouldReturnFullPriceForMainChainWithMultipleCurrencies();
 	}
 
+	@Test
+	public void shouldNotSaveEmptyPrice() throws Exception {
+		forMessageType(DIRC);
+		validateShouldNotSaveEmptyPrice();
+	}
+
 	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(messageTypes);
 		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
@@ -213,6 +219,14 @@ public class PriceExtractorTest {
 		assertResponseForStorePrice(priceList);
 	}
 
+	private void validateShouldNotSaveEmptyPrice() throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChainWithEmptyPrice(messageTypes);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
+		assertResponseForEmptyPrice(priceList);
+	}
+
 	private void assertResponseForMainChainSite(final List<Price> priceList) {
 		assertPriceResponse(priceList, pricelist_Z200);
 
@@ -237,6 +251,10 @@ public class PriceExtractorTest {
 
 	private void assertPriceListResponseForPromotionalPrice(final List<Price> priceList) {
 		assertPriceResponse(priceList, pricelist_Z200);
+	}
+
+	private void assertResponseForEmptyPrice(final List<Price> priceList) {
+		assertThat(priceList.size(), is(0));
 	}
 
 	private PriceInfo createFullPriceInfoForAssertion() {

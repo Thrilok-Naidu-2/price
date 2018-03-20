@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
+import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -56,7 +57,9 @@ public class PriceExtractor {
 				if (nodeId != null) {
 					try {
 						Price price = createPrice(assortmentList, createdTimeStamp, nodeId, messageId);
-						priceList.add(price);
+						if (isPriceWithPriceInfos(price)) {
+							priceList.add(price);
+						}
 					} catch (Exception exception) {
 						logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
 					}
@@ -117,37 +120,41 @@ public class PriceExtractor {
 
 		List<I0020Message.Condition> uomConditions = uom.getConditions();
 		try {
-			for (I0020Message.Condition condition : uomConditions) {
-				final PriceInfo priceInfo = new PriceInfo();
-				priceInfo.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(unitOfPrice));
-				priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
-				if (condition.getMarkdownIndicator() != null) {
-					markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
-				}
-				priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
-				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-				List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
-				for (I0020Message.ConditionValue conditionValue : conditionValues) {
-					if (conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
-						PriceByCurrency priceByCurrency = new PriceByCurrency();
-						priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
-						priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
-						priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
-						priceByCurrencyList.add(priceByCurrency);
+			if (uomConditions == null) {
+				logger.warn("No uomConditions exist for product with unit of price: " + unitOfPrice);
+			} else {
+				for (I0020Message.Condition condition : uomConditions) {
+					final PriceInfo priceInfo = new PriceInfo();
+					priceInfo.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(unitOfPrice));
+					priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
+					if (condition.getMarkdownIndicator() != null) {
+						markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
+					}
+					priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
+					final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+					List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
+					for (I0020Message.ConditionValue conditionValue : conditionValues) {
+						if (conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
+							PriceByCurrency priceByCurrency = new PriceByCurrency();
+							priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
+							priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
+							priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+							priceByCurrencyList.add(priceByCurrency);
+						}
+
+					}
+					priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+
+					priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
+					priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
+					priceInfo.setLastUpdated(createdTimeStamp);
+					priceInfo.setMessageId(messageId);
+					priceInfo.setMarkdownIndicator(markdownIndicator);
+					if (priceByCurrencyList.size() > 0) {
+						priceInfoList.add(priceInfo);
 					}
 
 				}
-				priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-
-				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
-				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
-				priceInfo.setLastUpdated(createdTimeStamp);
-				priceInfo.setMessageId(messageId);
-				priceInfo.setMarkdownIndicator(markdownIndicator);
-				if ( priceByCurrencyList.size() > 0 ) {
-					priceInfoList.add(priceInfo);
-				}
-
 			}
 		} catch (Exception exception) {
 			throw new RuntimeException("Exception While creating price info from uomCondition : " + exception);
@@ -168,6 +175,19 @@ public class PriceExtractor {
 	private boolean isAssortmentListIndicatorToParse(final String assortmentListIndicator) {
 		return assortmentListIndicator == null || assortmentListIndicatorConfig.getAssortmentListIndicator().contains(assortmentListIndicator);
 	}
+
+	private boolean isPriceWithPriceInfos(final Price price) {
+		return price != null && isPriceHierarchyListWithPriceInfos(price.getPriceHierarchies());
+	}
+
+	private boolean isPriceHierarchyListWithPriceInfos(final List<PriceHierarchy> priceHierarchyList) {
+		return priceHierarchyList != null && priceHierarchyList.stream().anyMatch(priceHierarchy -> isPriceHierarchyWithPriceInfos(priceHierarchy));
+	}
+
+	private boolean isPriceHierarchyWithPriceInfos(final PriceHierarchy priceHierarchy) {
+		return priceHierarchy != null && !CollectionUtils.isEmpty(priceHierarchy.getPriceInfoList());
+	}
+
 }
 
 
