@@ -47,8 +47,7 @@ eventhub:
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
 assortmentListIndicator:
-  - DIRC
-  - INIT
+  - MODI
 ---
 spring:
   profiles: dev
