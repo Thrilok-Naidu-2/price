@@ -13,7 +13,6 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class ChunkExtractor<T> {
 
-
     private final Log logger = LogFactory.getLog(getClass());
 
     private final DataExtractQueries<T> dataExtractQueries;
@@ -27,6 +26,9 @@ public class ChunkExtractor<T> {
 
     public void extractChunk(Pageable chunkRequest, ConcurrentHashMap<Pageable, String> chunksWithExtractFiles) {
         try {
+
+          //  dataExtractQueries.findPriceBySalesOrgAndPriceListForDate();
+
             Page<T> pagedChunk = dataExtractQueries.findAll(chunkRequest);
 
             List<T> elements = pagedChunk.getContent();

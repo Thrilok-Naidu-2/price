@@ -10,10 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
@@ -39,19 +36,27 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final ChunkedProcessingConfig chunkedProcessingConfig;
 
+	private final PriceProcessorHelper priceProcessorHelper;
+
+	private final PriceFilterPostProcessor priceFilterPostProcessor;
+
 	public ChunkedAsyncExtractor(
 			BlobManager blobManager,
 			FailSafeDataExtractStatusHelper statusHelper,
 			DataExtractUtils dataExtractUtils,
 			Chunker<T> chunker,
 			FailSafeChunkExtractor<T> chunkExtractor,
-			ChunkedProcessingConfig chunkedProcessingConfig) {
+			ChunkedProcessingConfig chunkedProcessingConfig,
+			PriceProcessorHelper priceProcessorHelper,
+			PriceFilterPostProcessor priceFilterPostProcessor) {
 		this.blobManager = blobManager;
 		this.statusHelper = statusHelper;
 		this.dataExtractUtils = dataExtractUtils;
 		this.chunker = chunker;
 		this.chunkExtractor = chunkExtractor;
 		this.chunkedProcessingConfig = chunkedProcessingConfig;
+		this.priceProcessorHelper = priceProcessorHelper;
+		this.priceFilterPostProcessor = priceFilterPostProcessor;
 	}
 
 	@Async
@@ -61,13 +66,18 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 		//The reason is to be able to return the right status and timing information in the response to the client
 		//that would not be easily achievable if the status is set in this method.
 		try {
+
+			List<String> stores = priceProcessorHelper.getStoresForPriceList(priceList);
+			Date yesterday = priceProcessorHelper.getYesterday();
+
 			final List<Pageable> chunkRequests = chunker.getChunkRequests();
 
 			final ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>(chunkRequests.size());
 
 			ExecutorService executor = newFixedThreadPool(chunkedProcessingConfig.getQueryThreadNo());
 
-			chunkRequests.forEach(chunkRequest -> executor.execute(() -> chunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles)));
+			chunkRequests.forEach(chunkRequest -> executor.execute(() -> chunkExtractor.extractChunkRetryIfFails(chunkRequest, chunksWithExtractFiles,
+					salesOrg, priceList, yesterday, stores)));
 
 			executor.shutdown();
 

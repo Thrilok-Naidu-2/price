@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.repository;
 
 import com.marksandspencer.dataextract.domain.WholesalePrice;
+import org.springframework.data.domain.Page;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -28,5 +29,5 @@ public interface WholesalePriceRepository extends MongoRepository<WholesalePrice
                     + "]}"
                     + "]}"
             + "]}")
-    List<WholesalePrice> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
+    Page<WholesalePrice> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
 }

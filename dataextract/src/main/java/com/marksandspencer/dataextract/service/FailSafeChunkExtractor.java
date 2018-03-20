@@ -4,6 +4,8 @@ import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.helper.FailSafeTask;
 import org.springframework.data.domain.Pageable;
 
+import java.util.Date;
+import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class FailSafeChunkExtractor<T> {
@@ -17,7 +19,8 @@ public class FailSafeChunkExtractor<T> {
 		this.failSafeProcessor = failSafeProcessor;
 	}
 
-	public void extractChunkRetryIfFails(final Pageable chunkRequest, final ConcurrentHashMap<Pageable, String> chunksWithExtractFiles) {
+	public void extractChunkRetryIfFails(final Pageable chunkRequest, final ConcurrentHashMap<Pageable, String> chunksWithExtractFiles,
+										 final String salesOrg, final String priceList, final Date yesterday, final List<String> stores) {
 		failSafeProcessor.execTaskRetryIfFails(new FailSafeTask() {
 			@Override
 			public void execute() {

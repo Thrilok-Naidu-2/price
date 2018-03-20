@@ -2,7 +2,12 @@ package com.marksandspencer.dataextract.repository;
 
 import com.marksandspencer.dataextract.domain.WholesalePrice;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
+
+import java.util.Date;
+import java.util.List;
 
 @Component
 public class WholesalePriceExtractQueries implements DataExtractQueries<WholesalePrice> {
@@ -16,6 +21,17 @@ public class WholesalePriceExtractQueries implements DataExtractQueries<Wholesal
 
 	@Override
 	public long count() {
-		return 0;
+		return wholesalePriceRepository.count();
+	}
+
+	@Override
+	public Page<WholesalePrice> findAll(Pageable pageable) {
+		return wholesalePriceRepository.findAll(pageable);
+	}
+
+	@Override
+	public  Page<WholesalePrice> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores) {
+		return wholesalePriceRepository.findPriceBySalesOrgAndPriceListForDate(nodeId, level, date, stores);
 	}
 }
+
