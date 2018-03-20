@@ -93,7 +93,7 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
-        priceInfo.setCreationDate(creationDate);
+        priceInfo.setLastUpdated(creationDate);
         priceInfo.setConditionType(priceTypeCondition);
 
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();

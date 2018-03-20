@@ -10,253 +10,264 @@ import java.util.List;
 @XStreamAlias("MnSDocument")
 public class I0165Message {
 
-	@XStreamAlias("Header")
-	private I0165Message.Header header;
+    @XStreamAlias("Header")
+    private I0165Message.Header header;
 
 
-	@XStreamAlias("Payload")
-	private I0165Message.Payload payload;
+    @XStreamAlias("Payload")
+    private I0165Message.Payload payload;
 
-	public Header getHeader() {
-		return header;
-	}
+    public Header getHeader() {
+        return header;
+    }
 
-	public void setHeader(final Header header) {
-		this.header = header;
-	}
+    public void setHeader(final Header header) {
+        this.header = header;
+    }
 
-	public Payload getPayload() {
-		return payload;
-	}
+    public Payload getPayload() {
+        return payload;
+    }
 
-	public void setPayload(final Payload payload) {
-		this.payload = payload;
-	}
+    public void setPayload(final Payload payload) {
+        this.payload = payload;
+    }
 
 
-	@XStreamAlias("Article")
-	public static class Article {
+    @XStreamAlias("Article")
+    public static class Article {
 
-		@XStreamAlias("SiteNo")
-		private String siteNo;
+        @XStreamAlias("SiteNo")
+        private String siteNo;
 
-		@XStreamAlias("ArticleNo")
-		private String articleNo;
+        @XStreamAlias("ArticleNo")
+        private String articleNo;
 
-		@XStreamImplicit
-		private List<I0165Message.Uom> uom;
+        @XStreamImplicit
+        private List<I0165Message.Uom> uom;
 
-		@XStreamAlias("BaseUOM")
-		private String baseUom;
+        @XStreamAlias("BaseUOM")
+        private String baseUom;
 
-		public String getSiteNo() {
-			return siteNo;
-		}
+        @XStreamAlias("AssortListChangeInd")
+        private String assortmentListChangeIndicator;
 
-		public void setSiteNo(final String siteNo) {
-			this.siteNo = siteNo;
-		}
+        public String getSiteNo() {
+            return siteNo;
+        }
 
-		public String getArticleNo() {
-			return articleNo;
-		}
+        public void setSiteNo(final String siteNo) {
+            this.siteNo = siteNo;
+        }
 
-		public void setArticleNo(final String articleNo) {
-			this.articleNo = articleNo;
-		}
+        public String getArticleNo() {
+            return articleNo;
+        }
 
-		public List<Uom> getUom() {
-			return uom;
-		}
+        public void setArticleNo(final String articleNo) {
+            this.articleNo = articleNo;
+        }
 
-		public void setUom(final List<Uom> uom) {
-			this.uom = uom;
-		}
+        public List<Uom> getUom() {
+            return uom;
+        }
 
-		public String getBaseUom() {
-			return baseUom;
-		}
+        public void setUom(final List<Uom> uom) {
+            this.uom = uom;
+        }
 
-		public void setBaseUom(final String baseUom) {
-			this.baseUom = baseUom;
-		}
+        public String getBaseUom() {
+            return baseUom;
+        }
 
-	}
+        public void setBaseUom(final String baseUom) {
+            this.baseUom = baseUom;
+        }
 
-	@XStreamAlias("UOM")
-	public static class Uom {
+        public String getAssortmentListChangeIndicator() {
+            return assortmentListChangeIndicator;
+        }
 
-		@XStreamAlias("StdUOM")
-		private String stdUom;
+        public void setAssortmentListChangeIndicator(final String assortmentListChangeIndicator) {
+            this.assortmentListChangeIndicator = assortmentListChangeIndicator;
+        }
+    }
 
-		@XStreamImplicit
-		private List<I0165Message.Promotion> promotion;
+    @XStreamAlias("UOM")
+    public static class Uom {
 
-		public String getStdUom() {
-			return stdUom;
-		}
+        @XStreamAlias("StdUOM")
+        private String stdUom;
 
-		public void setStdUom(final String stdUom) {
-			this.stdUom = stdUom;
-		}
+        @XStreamImplicit
+        private List<I0165Message.Promotion> promotion;
 
-		public List<Promotion> getPromotion() {
-			return promotion;
-		}
+        public String getStdUom() {
+            return stdUom;
+        }
 
-		public void setPromotion(final List<Promotion> promotion) {
-			this.promotion = promotion;
-		}
+        public void setStdUom(final String stdUom) {
+            this.stdUom = stdUom;
+        }
 
-	}
+        public List<Promotion> getPromotion() {
+            return promotion;
+        }
 
-	@XStreamAlias("Promotion")
-	public static class Promotion {
+        public void setPromotion(final List<Promotion> promotion) {
+            this.promotion = promotion;
+        }
 
-		@XStreamAlias("ConditionType")
-		private String conditionType;
+    }
 
-		@XStreamAlias("ValidFromDate")
-		private String validFromDate;
+    @XStreamAlias("Promotion")
+    public static class Promotion {
 
-		@XStreamAlias("ValidToDate")
-		private String validToDate;
+        @XStreamAlias("ConditionType")
+        private String conditionType;
 
-		@XStreamImplicit
-		private List<I0165Message.Price> prices;
+        @XStreamAlias("ValidFromDate")
+        private String validFromDate;
 
-		@XStreamAlias("MarkDownInd")
-		private String markdownIndicator;
+        @XStreamAlias("ValidToDate")
+        private String validToDate;
 
-		public String getConditionType() {
-			return conditionType;
-		}
+        @XStreamImplicit
+        private List<I0165Message.Price> prices;
 
-		public void setConditionType(final String conditionType) {
-			this.conditionType = conditionType;
-		}
+        @XStreamAlias("MarkDownInd")
+        private String markdownIndicator;
 
-		public String getValidFromDate() {
-			return validFromDate;
-		}
+        public String getConditionType() {
+            return conditionType;
+        }
 
-		public void setValidFromDate(final String validFromDate) {
-			this.validFromDate = validFromDate;
-		}
+        public void setConditionType(final String conditionType) {
+            this.conditionType = conditionType;
+        }
 
-		public String getValidToDate() {
-			return validToDate;
-		}
+        public String getValidFromDate() {
+            return validFromDate;
+        }
 
-		public void setValidToDate(final String validToDate) {
-			this.validToDate = validToDate;
-		}
+        public void setValidFromDate(final String validFromDate) {
+            this.validFromDate = validFromDate;
+        }
 
-		public List<Price> getPrices() {
-			return prices;
-		}
+        public String getValidToDate() {
+            return validToDate;
+        }
 
-		public void setPrices(final List<Price> prices) {
-			this.prices = prices;
-		}
+        public void setValidToDate(final String validToDate) {
+            this.validToDate = validToDate;
+        }
 
-		public String getMarkdownIndicator() {
-			return markdownIndicator;
-		}
+        public List<Price> getPrices() {
+            return prices;
+        }
 
-		public void setMarkdownIndicator(final String markdownIndicator) {
-			this.markdownIndicator = markdownIndicator;
-		}
+        public void setPrices(final List<Price> prices) {
+            this.prices = prices;
+        }
 
-	}
+        public String getMarkdownIndicator() {
+            return markdownIndicator;
+        }
 
-	@XStreamAlias("Price")
-	public static class Price {
+        public void setMarkdownIndicator(final String markdownIndicator) {
+            this.markdownIndicator = markdownIndicator;
+        }
 
-		@XStreamAlias("SellingPrice")
-		private String sellingPrice;
+    }
 
-		@XStreamAlias("ConditionPricingUnit")
-		private String conditionPricingUnit;
+    @XStreamAlias("Price")
+    public static class Price {
 
-		@XStreamAlias("CurrencyCode")
-		private String currencyCode;
+        @XStreamAlias("SellingPrice")
+        private String sellingPrice;
 
-		public String getSellingPrice() {
-			return sellingPrice;
-		}
+        @XStreamAlias("ConditionPricingUnit")
+        private String conditionPricingUnit;
 
-		public void setSellingPrice(final String sellingPrice) {
-			this.sellingPrice = sellingPrice;
-		}
+        @XStreamAlias("CurrencyCode")
+        private String currencyCode;
 
-		public String getConditionPricingUnit() {
-			return conditionPricingUnit;
-		}
+        public String getSellingPrice() {
+            return sellingPrice;
+        }
 
-		public void setConditionPricingUnit(final String conditionPricingUnit) {
-			this.conditionPricingUnit = conditionPricingUnit;
-		}
+        public void setSellingPrice(final String sellingPrice) {
+            this.sellingPrice = sellingPrice;
+        }
 
-		public String getCurrencyCode() {
-			return currencyCode;
-		}
+        public String getConditionPricingUnit() {
+            return conditionPricingUnit;
+        }
 
-		public void setCurrencyCode(final String currencyCode) {
-			this.currencyCode = currencyCode;
-		}
+        public void setConditionPricingUnit(final String conditionPricingUnit) {
+            this.conditionPricingUnit = conditionPricingUnit;
+        }
 
-	}
+        public String getCurrencyCode() {
+            return currencyCode;
+        }
 
-	public static class Payload {
+        public void setCurrencyCode(final String currencyCode) {
+            this.currencyCode = currencyCode;
+        }
 
-		@XStreamAlias("Pricing")
-		private I0165Message.Pricing pricing;
+    }
 
-		public Pricing getPricing() {
-			return pricing;
-		}
+    public static class Payload {
 
-		public void setPricing(final Pricing pricing) {
-			this.pricing = pricing;
-		}
-	}
+        @XStreamAlias("Pricing")
+        private I0165Message.Pricing pricing;
 
-	public static class Pricing {
+        public Pricing getPricing() {
+            return pricing;
+        }
 
-		@XStreamImplicit
-		private List<I0165Message.Article> articles;
+        public void setPricing(final Pricing pricing) {
+            this.pricing = pricing;
+        }
+    }
 
-		public List<Article> getArticles() {
-			return articles;
-		}
+    public static class Pricing {
 
-		public void setArticles(final List<Article> articles) {
-			this.articles = articles;
-		}
-	}
+        @XStreamImplicit
+        private List<I0165Message.Article> articles;
 
-	public static class Header {
-		@XStreamAlias("CreatedTimestamp")
-		private Instant createdAt;
+        public List<Article> getArticles() {
+            return articles;
+        }
 
-		@XStreamAlias("MessageId")
-		private String messageId;
+        public void setArticles(final List<Article> articles) {
+            this.articles = articles;
+        }
+    }
 
-		public Instant getCreatedAt() {
-			return createdAt;
-		}
+    public static class Header {
+        @XStreamAlias("CreatedTimestamp")
+        private Instant createdAt;
 
-		public void setCreatedAt(final Instant createdAt) {
-			this.createdAt = createdAt;
-		}
+        @XStreamAlias("MessageId")
+        private String messageId;
 
-		public String getMessageId() {
-			return messageId;
-		}
+        public Instant getCreatedAt() {
+            return createdAt;
+        }
 
-		public void setMessageId(final String messageId) {
-			this.messageId = messageId;
-		}
-	}
+        public void setCreatedAt(final Instant createdAt) {
+            this.createdAt = createdAt;
+        }
+
+        public String getMessageId() {
+            return messageId;
+        }
+
+        public void setMessageId(final String messageId) {
+            this.messageId = messageId;
+        }
+    }
 }
+

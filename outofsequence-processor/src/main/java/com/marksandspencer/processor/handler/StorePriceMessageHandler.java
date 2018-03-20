@@ -48,12 +48,11 @@ public class StorePriceMessageHandler {
                 logMessageId(i0165Message);
 
                 List<Price> priceList = generatePriceFromI0165Message(i0165Message);
-                storePriceMessageUpdateHandler.processPrice(priceList, record.topic(), Long.valueOf(record.offset()).toString());
+                storePriceMessageUpdateHandler.processPrice(priceList, getMessageId(i0165Message), record.topic(), Long.valueOf(record.offset()).toString());
                 offsetList.remove(offset);
                 outOfSequenceOffset.setOffset(offsetList);
                 outOfSequenceOffsetRepository.save(outOfSequenceOffset);
-            }
-            else{
+            } else {
                 //TODO
                 logger.info("Not an out of sequence message");
             }
@@ -80,17 +79,26 @@ public class StorePriceMessageHandler {
 		return i0165Message;
 	}
 
-	private void logMessageId(I0165Message i0165Message) {
-		String messageId = "";
+    private void logMessageId(I0165Message i0165Message) {
+        String messageId = getMessageId(i0165Message);
+        if (messageId.isEmpty()) {
+            logger.info("Parsing message. No Message ID found");
+        } else {
+            MDC.put("messageId", messageId);
+            logger.info("Parsing message");
+        }
 
-		if (i0165Message != null && i0165Message.getHeader() != null) {
-			messageId = i0165Message.getHeader().getMessageId();
-			MDC.put("messageId", messageId);
-			logger.info("Parsing message");
-		} else {
-			logger.info("Parsing message. No Message ID found");
-		}
-	}
+    }
+
+    private String getMessageId(final I0165Message i0165Message) {
+        String messageId = "";
+
+        if (i0165Message != null && i0165Message.getHeader() != null) {
+            messageId = i0165Message.getHeader().getMessageId();
+
+        }
+        return messageId;
+    }
 
 	private List<Price> generatePriceFromI0165Message(I0165Message i0165Message) {
 		List<Price> priceList = Collections.emptyList();

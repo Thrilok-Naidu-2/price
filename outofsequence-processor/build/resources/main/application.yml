@@ -38,7 +38,7 @@ kafka:
     topic: I0020
   i0165:
     topic: I0165
-  group: local_priceextractor_01_outofseq_04
+  group: local_priceextractor_01_outofseq_05
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
 eventhub:

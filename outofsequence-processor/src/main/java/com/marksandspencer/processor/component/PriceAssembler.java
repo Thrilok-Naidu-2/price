@@ -17,69 +17,56 @@ import java.util.List;
 
 @Component
 public class PriceAssembler {
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Autowired
-	private PriceHelper priceHelper;
+    @Autowired
+    private PriceHelper priceHelper;
 
-	public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice) {
-		List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
-		List<PriceInfo> updatedPriceInfo = priceHelper.arrangeDatesInSequence(newPriceInfo, newPrice.getCreatedTimeStamp());
-		Price updatedPrice = createPrice(newPrice, updatedPriceInfo);
-		return updatedPrice;
-	}
+    public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice, String messageId) {
+        List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
+        List<PriceInfo> updatedPriceInfo = priceHelper.arrangeDatesInSequence(newPriceInfo, newPrice.getCreatedTimeStamp());
+        Price updatedPrice = createPrice(newPrice, updatedPriceInfo, messageId);
+        return updatedPrice;
+    }
 
-	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice) {
-		List<PriceInfo> newPriceInfo = getPriceInfoForNewPrice(newPrice, existingPrice);
-		List<PriceInfo> existingPriceInfo = getPriceInfo(existingPrice);
-		List<PriceInfo> updatePriceInfo = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
-		Price updatedPrice = createPrice(newPrice, updatePriceInfo);
-		return updatedPrice;
-	}
-
-	private List<PriceInfo> getPriceInfoForNewPrice(final Price newPrice, final Price existingPrice) {
-		List<PriceInfo> newPriceInfo = compareAndUpdateNewPriceStartDate(newPrice, existingPrice);
-		return newPriceInfo;
-	}
+    public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice, String messageId) {
+        List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
+        List<PriceInfo> existingPriceInfo = getPriceInfo(existingPrice);
+        List<PriceInfo> updatePriceInfo = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
+        Price updatedPrice = createPrice(newPrice, updatePriceInfo, messageId);
+        return updatedPrice;
+    }
 
     private List<PriceInfo> getPriceInfo(final Price newPrice) {
-        List<PriceInfo> newPriceInfo = compareAndUpdatePriceStartDate(newPrice);
+        List<PriceInfo> newPriceInfo = compareAndUpdateNewPriceStartDate(newPrice);
         return newPriceInfo;
     }
 
-	private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo) {
-		Price price = new Price();
-		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
-		price.setProductId(newPrice.getProductId());
-		price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfo, newPrice.getPriceHierarchies().get(0)));
-		return price;
-	}
-
-	private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo, final PriceHierarchy newPriceHierarchy) {
-		List<PriceHierarchy> priceHierarchies = new ArrayList<>();
-		PriceHierarchy priceHierarchy = new PriceHierarchy();
-		priceHierarchy.setNodeId(newPriceHierarchy.getNodeId());
-		priceHierarchy.setLevel(newPriceHierarchy.getLevel());
-		priceHierarchy.setPriceInfoList(updatedPriceInfo);
-		priceHierarchies.add(priceHierarchy);
-		return priceHierarchies;
-	}
-
-	private List<PriceInfo> compareAndUpdateNewPriceStartDate(final Price newPrice, final Price existingPrice) {
-		List<PriceInfo> newPriceInfoList = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
-		PriceInfo priceInfo = newPriceInfoList.get(0);
-        List<PriceInfo> existingPriceInfoList = new ArrayList<>(existingPrice.getPriceHierarchies().get(0).getPriceInfoList());
-        PriceInfo existingPriceInfo = existingPriceInfoList.get(0);
-		LocalDate createdTimestamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
-		if(priceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom())) {
-            if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
-                priceInfo.setValidFrom(createdTimestamp);
-            }
+    private Price createPrice(final Price newPrice, List<PriceInfo> priceInfoList, String messageId) {
+        Price price = new Price();
+        List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
+        price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
+        for (PriceInfo priceInfo:priceInfoList) {
+            priceInfo.setLastUpdated(price.getCreatedTimeStamp());
+            priceInfo.setMessageId(messageId);
+            updatedPriceInfoList.add(priceInfo);
         }
-		return newPriceInfoList;
-	}
+        price.setProductId(newPrice.getProductId());
+        price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfoList, newPrice.getPriceHierarchies().get(0)));
+        return price;
+    }
 
-    private List<PriceInfo> compareAndUpdatePriceStartDate(final Price newPrice) {
+    private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo, final PriceHierarchy newPriceHierarchy) {
+        List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        PriceHierarchy priceHierarchy = new PriceHierarchy();
+        priceHierarchy.setNodeId(newPriceHierarchy.getNodeId());
+        priceHierarchy.setLevel(newPriceHierarchy.getLevel());
+        priceHierarchy.setPriceInfoList(updatedPriceInfo);
+        priceHierarchies.add(priceHierarchy);
+        return priceHierarchies;
+    }
+
+    private List<PriceInfo> compareAndUpdateNewPriceStartDate(final Price newPrice) {
         List<PriceInfo> newPriceInfo = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
         PriceInfo priceInfo = newPriceInfo.get(0);
         LocalDate createdTimestamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
@@ -89,9 +76,9 @@ public class PriceAssembler {
         return newPriceInfo;
     }
 
-	private LocalDate convertInstantToLocalDate(Instant instant) {
-		LocalDate localDate = LocalDateTime.ofInstant(instant, ZoneOffset.UTC).toLocalDate();
-		return localDate;
-	}
-	
+    private LocalDate convertInstantToLocalDate(Instant instant) {
+        LocalDate localDate = LocalDateTime.ofInstant(instant, ZoneOffset.UTC).toLocalDate();
+        return localDate;
+    }
+
 }

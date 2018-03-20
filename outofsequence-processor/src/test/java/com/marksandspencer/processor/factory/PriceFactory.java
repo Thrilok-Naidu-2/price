@@ -9,7 +9,6 @@ import com.marksandspencer.utils.datetime.InstantUtils;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 
 public class PriceFactory {
@@ -131,55 +130,55 @@ public class PriceFactory {
 
 	public static Price getPriceListPrice() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_FROM_DATE_1)
                 .validTo(VALID_TO_DATE_1)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_10))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_1)
                 .validTo(VALID_TO_DATE_2)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_20))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_2)
                 .validTo(VALID_TO_DATE_3)
                 .creationDate(CREATED_TIMESTAMP2)
                 .amount(new BigDecimal(AMOUNT_25))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_3)
                 .validTo(VALID_TO_DATE_4)
                 .creationDate(CREATED_TIMESTAMP2)
                 .amount(new BigDecimal(AMOUNT_26))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_4)
                 .validTo(VALID_TO_DATE_5)
                 .creationDate(CREATED_TIMESTAMP2)
                 .amount(new BigDecimal(AMOUNT_27))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_5)
                 .validTo(VALID_TO_DATE_6)
                 .creationDate(CREATED_TIMESTAMP2)
                 .amount(new BigDecimal(AMOUNT_28))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_6)
                 .validTo(VALID_TO_DATE_7)
                 .creationDate(CREATED_TIMESTAMP2)
                 .amount(new BigDecimal(AMOUNT_30))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_7)
                 .validTo(VALID_TO_DATE_8)
                 .creationDate(CREATED_TIMESTAMP1)
                 .amount(new BigDecimal(AMOUNT_28))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_8)
                 .validTo(VALID_TO_DATE_9)
                 .creationDate(CREATED_TIMESTAMP1)

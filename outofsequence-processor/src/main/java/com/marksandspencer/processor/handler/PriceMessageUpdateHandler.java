@@ -1,6 +1,5 @@
 package com.marksandspencer.processor.handler;
 
-import com.marksandspencer.processor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.processor.domain.persistence.Price;
 import com.marksandspencer.processor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.processor.repository.PriceRepository;
@@ -28,7 +27,7 @@ public class PriceMessageUpdateHandler {
 
 
 
-	public void processPrice(List<Price> priceList, String topic, String offset) {
+	public void processPrice(List<Price> priceList, String messageId, String topic, String offset) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
 
 		logger.info(priceSize + " prices found.");
@@ -39,24 +38,23 @@ public class PriceMessageUpdateHandler {
 			for (Price price: priceList) {
 				MDC.put("productID", price.getProductId());
 				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
-				processLatestPrices(price, topic, offset);
-				index++;
+                processLatestPrices(price, messageId, topic, offset);
+                index++;
 			}
 		}
 	}
 
-	private void processLatestPrices(final Price newPrice, String topic, String offset) {
+    private void processLatestPrices(final Price newPrice, String messageId, String topic, String offset) {
 		try {
             logger.info("ProductId out of sequence processing*****");
       		final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
             if (existingPrice != null) {
-                if(!existingPrice.getCreatedTimeStamp().equals(newPrice.getCreatedTimeStamp())) {
+                if (!existingPrice.getCreatedTimeStamp().equals(newPrice.getCreatedTimeStamp())) {
                   //  final Price existingPriceForHierarchy = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getNodeId());
 
-                    outofSequencePriceHandler.processPrice(existingPrice, newPrice);
+                    outofSequencePriceHandler.processPrice(existingPrice, newPrice, messageId);
                 }
-            }
-            else{
+            } else {
                 //TODO what when there is no existing price for this product
                 logger.warn("Error getting existing price");
             }

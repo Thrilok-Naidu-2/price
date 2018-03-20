@@ -48,7 +48,7 @@ public class PriceMessageHandler {
 
 				List<Price> priceList = generatePriceFromI0020Message(i0020Message);
 
-				priceMessageUpdateHandler.processPrice(priceList, record.topic(), Long.valueOf(record.offset()).toString());
+				priceMessageUpdateHandler.processPrice(priceList, getMessageId(i0020Message), record.topic(), Long.valueOf(record.offset()).toString());
                 offsetList.remove(offset);
                 outOfSequenceOffset.setOffset(offsetList);
                 outOfSequenceOffsetRepository.save(outOfSequenceOffset);
@@ -80,17 +80,26 @@ public class PriceMessageHandler {
 		return i0020Message;
 	}
 
-	private void logMessageId(I0020Message i0020Message) {
-		String messageId = "";
+    private void logMessageId(I0020Message i0020Message) {
+        String messageId = getMessageId(i0020Message);
+        if (messageId.isEmpty()) {
+            logger.info("Parsing message. No Message ID found");
+        } else {
+            MDC.put("messageId", messageId);
+            logger.info("Parsing message");
+        }
 
-		if (i0020Message != null && i0020Message.getHeader() != null) {
-			messageId = i0020Message.getHeader().getMessageId();
-			MDC.put("messageId", messageId);
-			logger.info("Parsing message");
-		} else {
-			logger.info("Parsing message. No Message ID found");
-		}
-	}
+    }
+
+    private String getMessageId(final I0020Message i0020Message) {
+        String messageId = "";
+
+        if (i0020Message != null && i0020Message.getHeader() != null) {
+            messageId = i0020Message.getHeader().getMessageId();
+
+        }
+        return messageId;
+    }
 
 	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {
 		List<Price> priceList = Collections.emptyList();

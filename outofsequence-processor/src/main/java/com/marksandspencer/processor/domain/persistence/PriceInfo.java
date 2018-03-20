@@ -11,139 +11,153 @@ import java.util.List;
 
 public class PriceInfo {
 
-	@JsonProperty
-	private LocalDate validFrom;
+    @JsonProperty
+    private LocalDate validFrom;
 
-	@JsonProperty
-	private LocalDate validTo;
+    @JsonProperty
+    private LocalDate validTo;
 
-	@JsonProperty
-	private Instant creationDate;
+    @JsonProperty
+    private Instant lastUpdated;
 
-	@JsonProperty
-	private PriceEnums.ConditionType conditionType;
+    @JsonProperty
+    private String messageId;
 
-	@JsonProperty
-	private List<PriceByCurrency> priceByCurrencyList;
+    @JsonProperty
+    private PriceEnums.ConditionType conditionType;
 
-	@JsonProperty
-	private PriceEnums.UnitOfPrice unitOfPrice;
+    @JsonProperty
+    private List<PriceByCurrency> priceByCurrencyList;
 
-	@JsonProperty
-	private boolean markdownIndicator;
+    @JsonProperty
+    private PriceEnums.UnitOfPrice unitOfPrice;
 
-	@JsonProperty
-	private PriceEnums.ConditionTypeSap conditionTypeSap;
+    @JsonProperty
+    private boolean markdownIndicator;
 
-	public LocalDate getValidFrom() {
-		return validFrom;
-	}
+    @JsonProperty
+    private PriceEnums.ConditionTypeSap conditionTypeSap;
 
-	public void setValidFrom(final LocalDate validFrom) {
-		this.validFrom = validFrom;
-	}
+    public LocalDate getValidFrom() {
+        return validFrom;
+    }
 
-	public LocalDate getValidTo() {
-		return validTo;
-	}
+    public void setValidFrom(final LocalDate validFrom) {
+        this.validFrom = validFrom;
+    }
 
-	public void setValidTo(final LocalDate validTo) {
-		this.validTo = validTo;
-	}
+    public LocalDate getValidTo() {
+        return validTo;
+    }
 
-	public List<PriceByCurrency> getPriceByCurrencyList() {
-		return priceByCurrencyList;
-	}
+    public void setValidTo(final LocalDate validTo) {
+        this.validTo = validTo;
+    }
 
-	public void setPriceByCurrencyList(final List<PriceByCurrency> priceByCurrencyList) {
-		this.priceByCurrencyList = priceByCurrencyList;
-	}
+    public List<PriceByCurrency> getPriceByCurrencyList() {
+        return priceByCurrencyList;
+    }
 
-	public PriceEnums.UnitOfPrice getUnitOfPrice() {
-		return unitOfPrice;
-	}
+    public void setPriceByCurrencyList(final List<PriceByCurrency> priceByCurrencyList) {
+        this.priceByCurrencyList = priceByCurrencyList;
+    }
 
-	public void setUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
-		this.unitOfPrice = unitOfPrice;
-	}
+    public PriceEnums.UnitOfPrice getUnitOfPrice() {
+        return unitOfPrice;
+    }
 
-	public PriceEnums.ConditionType getConditionType() {
-		return conditionType;
-	}
+    public void setUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
+        this.unitOfPrice = unitOfPrice;
+    }
 
-	public void setConditionType(final PriceEnums.ConditionType priceTypeCondition) {
-		this.conditionType = priceTypeCondition;
-	}
+    public PriceEnums.ConditionType getConditionType() {
+        return conditionType;
+    }
 
-	public boolean isMarkdownIndicator() {
-		return markdownIndicator;
-	}
+    public void setConditionType(final PriceEnums.ConditionType priceTypeCondition) {
+        this.conditionType = priceTypeCondition;
+    }
 
-	public void setMarkdownIndicator(final boolean markdownIndicator) {
-		this.markdownIndicator = markdownIndicator;
-	}
+    public boolean isMarkdownIndicator() {
+        return markdownIndicator;
+    }
 
-	public PriceEnums.ConditionTypeSap getConditionTypeSap() {
-		return conditionTypeSap;
-	}
+    public void setMarkdownIndicator(final boolean markdownIndicator) {
+        this.markdownIndicator = markdownIndicator;
+    }
 
-	public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
-		this.conditionTypeSap = conditionTypeSap;
-	}
+    public PriceEnums.ConditionTypeSap getConditionTypeSap() {
+        return conditionTypeSap;
+    }
 
-	public Instant getCreationDate() {
-		return creationDate;
-	}
+    public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
+        this.conditionTypeSap = conditionTypeSap;
+    }
 
-	public void setCreationDate(Instant creationDate) {
-		this.creationDate = creationDate;
-	}
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
 
-	@Override
-	public String toString() {
-		return "PriceInfo{"
-				+ "validFrom='" + validFrom + '\''
-				+ ", validTo='" + validTo.toString() + '\''
-				+ ", creationDate='" + creationDate + '\''
-				+ ", conditionType='" + conditionType + '\''
-				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
-				+ ", unitOfPrice='" + unitOfPrice + '\''
-				+ ", markdownIndicator='" + markdownIndicator + '\''
-				+ ", conditionTypeSap='" + conditionTypeSap + '\''
-				+ '}';
-	}
+    public void setLastUpdated(final Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
+    }
 
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) return true;
+    public String getMessageId() {
+        return messageId;
+    }
 
-		if (o == null || getClass() != o.getClass()) return false;
+    public void setMessageId(final String messageId) {
+        this.messageId = messageId;
+    }
 
-		final PriceInfo priceInfo = (PriceInfo) o;
+    @Override
+    public String toString() {
+        return "PriceInfo{"
+            + "validFrom='" + validFrom + '\''
+            + ", validTo='" + validTo.toString() + '\''
+            + ", lastUpdated='" + lastUpdated.toString() + '\''
+            + ", messageId='" + messageId.toString() + '\''
+            + ", conditionType='" + conditionType + '\''
+            + ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
+            + ", unitOfPrice='" + unitOfPrice + '\''
+            + ", markdownIndicator='" + markdownIndicator + '\''
+            + ", conditionTypeSap='" + conditionTypeSap + '\''
+            + '}';
+    }
 
-		return new EqualsBuilder()
-				.append(validFrom, priceInfo.validFrom)
-				.append(validTo, priceInfo.validTo)
-				.append(creationDate, priceInfo.creationDate)
-				.append(conditionType, priceInfo.conditionType)
-				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
-				.append(unitOfPrice, priceInfo.unitOfPrice)
-				.append(markdownIndicator, priceInfo.markdownIndicator)
-				.append(conditionTypeSap, priceInfo.conditionTypeSap)
-				.isEquals();
-	}
+    @Override
+    public boolean equals(final Object o) {
+        if (this == o) return true;
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(validFrom)
-				.append(validTo)
-				.append(creationDate)
-				.append(conditionType)
-				.append(priceByCurrencyList)
-				.append(unitOfPrice)
-				.append(markdownIndicator)
-				.append(conditionTypeSap)
-				.toHashCode();
-	}
+        if (o == null || getClass() != o.getClass()) return false;
+
+        final PriceInfo priceInfo = (PriceInfo) o;
+
+        return new EqualsBuilder()
+            .append(validFrom, priceInfo.validFrom)
+            .append(validTo, priceInfo.validTo)
+            .append(lastUpdated, priceInfo.lastUpdated)
+            .append(messageId, priceInfo.messageId)
+            .append(conditionType, priceInfo.conditionType)
+            .append(priceByCurrencyList, priceInfo.priceByCurrencyList)
+            .append(unitOfPrice, priceInfo.unitOfPrice)
+            .append(markdownIndicator, priceInfo.markdownIndicator)
+            .append(conditionTypeSap, priceInfo.conditionTypeSap)
+            .isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+            .append(validFrom)
+            .append(validTo)
+            .append(lastUpdated)
+            .append(messageId)
+            .append(conditionType)
+            .append(priceByCurrencyList)
+            .append(unitOfPrice)
+            .append(markdownIndicator)
+            .append(conditionTypeSap)
+            .toHashCode();
+    }
 }

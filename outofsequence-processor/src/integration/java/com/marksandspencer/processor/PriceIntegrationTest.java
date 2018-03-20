@@ -18,6 +18,7 @@ import org.javers.core.diff.Diff;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.After;
 import org.junit.runner.RunWith;
@@ -137,7 +138,7 @@ public class PriceIntegrationTest {
 		messageTypes.add(messageType);
 	}
 
-	@Test
+	@Ignore @Test
 	public void shouldSavePriceListPrice() throws Exception {
 		forMessageType(MODI);
 		setAssortmentListIndicatorProperty();
@@ -145,31 +146,6 @@ public class PriceIntegrationTest {
 		processMessage(i0020Topic);
 		assertResponseForPriceListPrice();
 	}
-
-	@Test
-	public void shouldSaveOrganisationPrice() throws Exception {
-		forMessageType(MODI);
-		setAssortmentListIndicatorProperty();
-		addMessageFromFile(organisationPriceMessage);
-		processMessage(i0020Topic);
-		assertResponseForOrganisationPrice();
-	}
-
-	@Test
-	public void shouldSaveStorePriceMessage() throws Exception {
-		addMessageFromFile(storePriceMessage);
-		processMessage(i0165Topic);
-		assertResponseForStorePrice();
-	}
-
-	@Test
-	public void shouldSaveMessageWithDirc() throws Exception {
-		forMessageType(DIRC);
-		setAssortmentListIndicatorProperty();
-		addMessageFromFile(priceFileWithDirc);
-	    processMessage(i0020Topic);
-	    assertResponseForDirc();
-    }
 
     private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);

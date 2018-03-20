@@ -37,10 +37,6 @@ public class PriceMessageUpdateHandler {
 	@Autowired
 	private PriceAssembler priceAssembler;
 
-	@Autowired
-	private OutofSequencePriceHandler outofSequencePriceHandler;
-
-
 	public void processPrice(List<Price> priceList, String messageId, String topic, String offset) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
 
@@ -76,17 +72,16 @@ public class PriceMessageUpdateHandler {
                 List<String> offsetList = new ArrayList<>();
 
                 OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(topic);
-				if(outOfSequenceOffset != null){
+				if (outOfSequenceOffset != null) {
 				    offsetList = outOfSequenceOffset.getOffset();
-				    if(!offsetList.contains(offset)){
+				    if (!offsetList.contains(offset)) {
                         saveOffset(offset, offsetList, outOfSequenceOffset);
                     }
 
-                }
-                else{
-                     outOfSequenceOffset = new OutOfSequenceOffset();
-                     outOfSequenceOffset.setTopic(topic);
-                     saveOffset(offset, offsetList, outOfSequenceOffset);
+                } else {
+                    outOfSequenceOffset = new OutOfSequenceOffset();
+                    outOfSequenceOffset.setTopic(topic);
+                    saveOffset(offset, offsetList, outOfSequenceOffset);
                 }
 
 				//  outofSequencePriceHandler.processPrice(existingPrice, newPrice);
