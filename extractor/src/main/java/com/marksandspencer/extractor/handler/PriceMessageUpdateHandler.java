@@ -90,11 +90,7 @@ public class PriceMessageUpdateHandler {
                      saveOffset(offset, offsetList, outOfSequenceOffset);
                 }
 
-				//TODO
-                 outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(topic);
-                 System.out.println("ID..."+outOfSequenceOffset.getOffset());
-
-                 outofSequencePriceHandler.processPrice(existingPrice, newPrice);
+				//  outofSequencePriceHandler.processPrice(existingPrice, newPrice);
 			}
 		} catch (Exception exception) {
 			logger.error("Exception while saving or updating Price", exception);
@@ -111,15 +107,23 @@ public class PriceMessageUpdateHandler {
     private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
 		List<PriceHierarchy> priceHierarchies =  priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
 		if (priceHierarchies.size() > 0) {
-			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice);
-			//logger.info("priceWithMergedDates : " + priceWithMergedDates);
+		    try {
+                Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice);
+                //logger.info("priceWithMergedDates : " + priceWithMergedDates);
 
-			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
-			priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
-		} else {
+                priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
+                priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
+                logger.info("Price Updated Successfully***");
+            }catch (Exception e){
+		        System.out.println(e);
+            }
+
+        } else {
 			priceRepositoryImpl.updateHierarchy(updatedNewPrice);
+            logger.info("Price Updated Successfully...");
 		}
-		logger.info("Price Updated Successfully");
+        logger.info("Price Updated Successfully");
+
 	}
 
 }

@@ -57,6 +57,7 @@ public class PriceHelper {
 					existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
 					status = false;
 				}
+
 				updatedPriceInfo.add(existingPriceInfo);
 			}
 		}

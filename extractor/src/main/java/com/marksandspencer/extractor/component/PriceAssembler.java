@@ -42,11 +42,16 @@ public class PriceAssembler {
 		return newPriceInfo;
 	}
 
-	private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo) {
+	private Price createPrice(final Price newPrice, List<PriceInfo> priceInfoList) {
 		Price price = new Price();
+		List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
 		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
+		for (PriceInfo priceInfo:priceInfoList) {
+		    priceInfo.setCreationDate(price.getCreatedTimeStamp());
+            updatedPriceInfoList.add(priceInfo);
+        }
 		price.setProductId(newPrice.getProductId());
-		price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfo, newPrice.getPriceHierarchies().get(0)));
+		price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfoList, newPrice.getPriceHierarchies().get(0)));
 		return price;
 	}
 

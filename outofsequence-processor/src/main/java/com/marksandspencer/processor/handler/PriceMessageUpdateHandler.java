@@ -1,5 +1,6 @@
 package com.marksandspencer.processor.handler;
 
+import com.marksandspencer.processor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.processor.domain.persistence.Price;
 import com.marksandspencer.processor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.processor.repository.PriceRepository;
@@ -46,11 +47,19 @@ public class PriceMessageUpdateHandler {
 
 	private void processLatestPrices(final Price newPrice, String topic, String offset) {
 		try {
-			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
+            logger.info("ProductId out of sequence processing*****");
+      		final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
+            if (existingPrice != null) {
+                if(!existingPrice.getCreatedTimeStamp().equals(newPrice.getCreatedTimeStamp())) {
+                  //  final Price existingPriceForHierarchy = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getNodeId());
 
-			logger.warn("ProductId out of sequence*****");
-            outofSequencePriceHandler.processPrice(existingPrice, newPrice);
-
+                    outofSequencePriceHandler.processPrice(existingPrice, newPrice);
+                }
+            }
+            else{
+                //TODO what when there is no existing price for this product
+                logger.warn("Error getting existing price");
+            }
 		} catch (Exception exception) {
 			logger.error("Exception while saving or updating Price", exception);
 

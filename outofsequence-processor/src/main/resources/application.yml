@@ -12,8 +12,8 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_v1_outofseq_v2
-      offsetCollectionName: Out_of_sequence_offset_v3
+      collectionName: Price_outofsequence_v4
+      offsetCollectionName: Out_of_sequence_offset_v4
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
   log4j.category.org.springframework.data.document.mongodb: debug
@@ -38,7 +38,7 @@ kafka:
     topic: I0020
   i0165:
     topic: I0165
-  group: local_priceextractor_01_outofseq_05
+  group: local_priceextractor_01_outofseq_08
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
 eventhub:

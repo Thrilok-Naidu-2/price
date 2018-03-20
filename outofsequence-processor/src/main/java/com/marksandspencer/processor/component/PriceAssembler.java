@@ -30,17 +30,22 @@ public class PriceAssembler {
 	}
 
 	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice) {
-		List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
+		List<PriceInfo> newPriceInfo = getPriceInfoForNewPrice(newPrice, existingPrice);
 		List<PriceInfo> existingPriceInfo = getPriceInfo(existingPrice);
 		List<PriceInfo> updatePriceInfo = priceHelper.splitAndMergeDates(existingPriceInfo, newPriceInfo);
 		Price updatedPrice = createPrice(newPrice, updatePriceInfo);
 		return updatedPrice;
 	}
 
-	private List<PriceInfo> getPriceInfo(final Price newPrice) {
-		List<PriceInfo> newPriceInfo = compareAndUpdateNewPriceStartDate(newPrice);
+	private List<PriceInfo> getPriceInfoForNewPrice(final Price newPrice, final Price existingPrice) {
+		List<PriceInfo> newPriceInfo = compareAndUpdateNewPriceStartDate(newPrice, existingPrice);
 		return newPriceInfo;
 	}
+
+    private List<PriceInfo> getPriceInfo(final Price newPrice) {
+        List<PriceInfo> newPriceInfo = compareAndUpdatePriceStartDate(newPrice);
+        return newPriceInfo;
+    }
 
 	private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo) {
 		Price price = new Price();
@@ -60,15 +65,29 @@ public class PriceAssembler {
 		return priceHierarchies;
 	}
 
-	private List<PriceInfo> compareAndUpdateNewPriceStartDate(final Price newPrice) {
-		List<PriceInfo> newPriceInfo = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
-		PriceInfo priceInfo = newPriceInfo.get(0);
+	private List<PriceInfo> compareAndUpdateNewPriceStartDate(final Price newPrice, final Price existingPrice) {
+		List<PriceInfo> newPriceInfoList = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
+		PriceInfo priceInfo = newPriceInfoList.get(0);
+        List<PriceInfo> existingPriceInfoList = new ArrayList<>(existingPrice.getPriceHierarchies().get(0).getPriceInfoList());
+        PriceInfo existingPriceInfo = existingPriceInfoList.get(0);
 		LocalDate createdTimestamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
-		if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
-			priceInfo.setValidFrom(createdTimestamp);
-		}
-		return newPriceInfo;
+		if(priceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom())) {
+            if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
+                priceInfo.setValidFrom(createdTimestamp);
+            }
+        }
+		return newPriceInfoList;
 	}
+
+    private List<PriceInfo> compareAndUpdatePriceStartDate(final Price newPrice) {
+        List<PriceInfo> newPriceInfo = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
+        PriceInfo priceInfo = newPriceInfo.get(0);
+        LocalDate createdTimestamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
+        if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
+            priceInfo.setValidFrom(createdTimestamp);
+        }
+        return newPriceInfo;
+    }
 
 	private LocalDate convertInstantToLocalDate(Instant instant) {
 		LocalDate localDate = LocalDateTime.ofInstant(instant, ZoneOffset.UTC).toLocalDate();

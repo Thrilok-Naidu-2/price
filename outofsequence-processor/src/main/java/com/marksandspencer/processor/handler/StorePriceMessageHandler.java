@@ -42,13 +42,20 @@ public class StorePriceMessageHandler {
 
             OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(record.topic());
             List<String> offsetList = outOfSequenceOffset.getOffset();
-            if(offsetList.contains(offset)) {
+            if (offsetList.contains(offset)) {
                 I0165Message i0165Message = getI0165Message(record);
 
                 logMessageId(i0165Message);
 
                 List<Price> priceList = generatePriceFromI0165Message(i0165Message);
                 storePriceMessageUpdateHandler.processPrice(priceList, record.topic(), Long.valueOf(record.offset()).toString());
+                offsetList.remove(offset);
+                outOfSequenceOffset.setOffset(offsetList);
+                outOfSequenceOffsetRepository.save(outOfSequenceOffset);
+            }
+            else{
+                //TODO
+                logger.info("Not an out of sequence message");
             }
 		} finally {
 			MDC.clear();

@@ -63,7 +63,9 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_PRICELIST = "sample-price-pricelist.xml";
 
-	private static final String FILENAME_PRICES_PRICELIST_OLD = "sample-price-old.xml";
+    private static final String FILENAME_PRICES_PRICELIST_OOS = "sample-price-pricelist-outofseq.xml";
+
+    private static final String FILENAME_PRICES_PRICELIST_OLD = "sample-price-old.xml";
 
 	private static final String FILENAME_PRICES_PRICELIST_MULTIPLE_UOM = "sample-price-pricelist-multiple-uom.xml";
 
@@ -163,6 +165,17 @@ public class PriceAcceptanceTest {
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		addMessageFromFile(FILENAME_PRICES_ORGANISATION, organisationPriceMessageList);
 	}
+
+    @Test
+    public void shouldNotSaveOutofSequencePrice() throws Exception {
+        addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+        addMessageFromFile(FILENAME_PRICES_PRICELIST_OOS, priceListMessageList);
+        processMessage(i0020Topic, priceListMessageList);
+
+        expect(PriceFactory.getPriceListPrice());
+
+        assertActualIsExpected();
+    }
 
 	@Test
 	public void testMessagesWithMainchainAndMultipleCurrencies() throws Exception {
@@ -313,6 +326,7 @@ public class PriceAcceptanceTest {
 
 	private void mockPriceListReferenceData() throws Exception {
 		mockM031(SITE_NO_PRICELIST, NODE_ID_PRICELIST);
+        mockM031("Z223", "23");
 		mockM032(NODE_ID_PRICELIST, false);
 	}
 

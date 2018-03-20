@@ -35,6 +35,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	private MongoTemplate mongoTemplate;
 
 	public void updateHierarchy(final Price price) {
+	    logger.info("Inside impl");
 		final BasicDBObject queryDbo = new BasicDBObject();
 		queryDbo.put("_id", price.getProductId());
 

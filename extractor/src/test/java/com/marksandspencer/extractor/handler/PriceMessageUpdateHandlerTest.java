@@ -48,7 +48,7 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
-		priceMessageUpdateHandler.processPrice(priceList);
+		priceMessageUpdateHandler.processPrice(priceList, "", "");
 		verify(priceRepository, times(1)).save(newPrice);
 	}
 
@@ -63,7 +63,7 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(newPrice);
 
-		priceMessageUpdateHandler.processPrice(priceList);
+		priceMessageUpdateHandler.processPrice(priceList, "", "");
 
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(newPrice);
 	}
@@ -81,7 +81,7 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(newPrice);
 
-		priceMessageUpdateHandler.processPrice(priceList);
+		priceMessageUpdateHandler.processPrice(priceList, "", "");
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(anyString(), anyString());
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(newPrice);

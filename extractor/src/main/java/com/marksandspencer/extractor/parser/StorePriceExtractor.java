@@ -38,12 +38,12 @@ public class StorePriceExtractor {
 		MDC.put("productID", article.getArticleNo());
 		price.setProductId(article.getArticleNo());
 		price.setCreatedTimeStamp(createdTimeStamp);
-		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(article, nodeId);
+		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(article, nodeId, price.getCreatedTimeStamp());
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
 
-	private  List<PriceHierarchy> createPriceHierarchy(I0165Message.Article article, String nodeId) {
+	private  List<PriceHierarchy> createPriceHierarchy(I0165Message.Article article, String nodeId, final Instant createdTimeStamp) {
 		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		MDC.put("nodeId", nodeId);
@@ -51,7 +51,7 @@ public class StorePriceExtractor {
 		priceHierarchy.setLevel(PriceEnums.Level.STORE);
 		final List<I0165Message.Uom> uoms = article.getUom();
 		final String baseUom = article.getBaseUom();
-		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo((uom))).findFirst().orElse(null);
+		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo(uom, createdTimeStamp)).findFirst().orElse(null);
 		priceHierarchy.setPriceInfoList(priceInfoList);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
@@ -61,7 +61,7 @@ public class StorePriceExtractor {
 		return uom.getStdUom().equalsIgnoreCase(baseUom);
 	}
 
-	private static List<PriceInfo> createPriceInfo(I0165Message.Uom uom) {
+	private static List<PriceInfo> createPriceInfo(I0165Message.Uom uom, final Instant createdTimeStamp) {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
 		final String unitOfPrice = uom.getStdUom();
 		boolean markdownIndicator = false;
@@ -88,7 +88,7 @@ public class StorePriceExtractor {
 				priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 				priceInfo.setValidFrom(LocalDate.parse(promotion.getValidFromDate(), DateTimeFormatter.ISO_DATE));
 				priceInfo.setValidTo(LocalDate.parse(promotion.getValidToDate(), DateTimeFormatter.ISO_DATE));
-
+                priceInfo.setCreationDate(createdTimeStamp);
 				priceInfo.setMarkdownIndicator(markdownIndicator);
 				priceInfoList.add(priceInfo);
 			}

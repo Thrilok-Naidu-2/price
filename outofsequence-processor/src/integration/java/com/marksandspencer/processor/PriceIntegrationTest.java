@@ -4,7 +4,7 @@ import com.marksandspencer.processor.configuration.AssortmentListIndicatorConfig
 import com.marksandspencer.processor.domain.persistence.Price;
 import com.marksandspencer.processor.factory.M031RecordFactory;
 import com.marksandspencer.processor.factory.M032RecordFactory;
-import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.processor.factory.PriceFactory;
 import com.marksandspencer.processor.kafka.Listener;
 import com.marksandspencer.processor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;

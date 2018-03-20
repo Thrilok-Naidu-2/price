@@ -71,7 +71,7 @@ public class PriceExtractor {
 		MDC.put("productID", assortmentList.getArticleNo());
 		price.setProductId(assortmentList.getArticleNo());
 		price.setCreatedTimeStamp(createdTimeStamp);
-		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(assortmentList, nodeId, createdTimeStamp);
+		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(assortmentList, nodeId, price.getCreatedTimeStamp());
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}

@@ -7,8 +7,11 @@ import com.marksandspencer.processor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.processor.domain.persistence.PriceInfo;
 import com.marksandspencer.processor.exception.DataAccessException;
 import com.marksandspencer.processor.repository.PriceRepositoryCustom;
+import com.mongodb.BasicDBList;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
+import com.mongodb.DBCursor;
+import com.mongodb.DBObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -81,8 +84,23 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		try {
 			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
 			priceCollection.update(queryDbo, updateDbo, false, true);
+
+            DBCursor cursor = priceCollection.find(queryDbo);
+            while (cursor.hasNext()) {
+                DBObject theObj = cursor.next();
+                //How to get the DBObject value to ArrayList of Java Object?
+                BasicDBList priceHierList = (BasicDBList) theObj.get("priceHierarchies");
+                for (int i = 0; i < priceHierList.size(); i++) {
+                    BasicDBObject priceHierObj = (BasicDBObject) priceHierList.get(i);
+                    BasicDBList priceInfList = (BasicDBList) priceHierObj.get("priceInfoList");
+                    logger.debug("Checking size now " + priceInfList.size());
+                    logger.info("yaaay updated!!!!!!!");
+                }
+            }
 		} catch (Exception exception) {
-			throw new DataAccessException("Exception while updating price", exception);
+		    System.out.println(exception);
+			logger.error(exception.getLocalizedMessage());
+		    throw new DataAccessException("Exception while updating price", exception);
 		}
 	}
 

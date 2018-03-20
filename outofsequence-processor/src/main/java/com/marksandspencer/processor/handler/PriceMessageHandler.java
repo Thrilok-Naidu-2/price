@@ -13,7 +13,10 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.util.*;
+import java.util.List;
+import java.util.Objects;
+import java.util.Collections;
+import java.util.UUID;
 
 @Component
 public class PriceMessageHandler {
@@ -38,7 +41,7 @@ public class PriceMessageHandler {
 
 			OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(record.topic());
 			List<String> offsetList = outOfSequenceOffset.getOffset();
-			if(offsetList.contains(offset)){
+			if (offsetList.contains(offset)) {
 				I0020Message i0020Message = getI0020Message(record);
 
 				logMessageId(i0020Message);
@@ -46,8 +49,13 @@ public class PriceMessageHandler {
 				List<Price> priceList = generatePriceFromI0020Message(i0020Message);
 
 				priceMessageUpdateHandler.processPrice(priceList, record.topic(), Long.valueOf(record.offset()).toString());
+                offsetList.remove(offset);
+                outOfSequenceOffset.setOffset(offsetList);
+                outOfSequenceOffsetRepository.save(outOfSequenceOffset);
 
-			}
+			} else {
+			    logger.info("Not processing as it is not an out of sequence message.");
+            }
 
 		} finally {
 			MDC.clear();
