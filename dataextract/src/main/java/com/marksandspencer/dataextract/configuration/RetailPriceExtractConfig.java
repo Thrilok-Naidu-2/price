@@ -4,42 +4,33 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.Price;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
+import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.domain.WholesalePrice;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
+import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.RetailPriceRepository;
-import com.marksandspencer.dataextract.service.DataExtractService;
-import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.DataExtractorAsync;
-import com.marksandspencer.dataextract.service.PriceFilterPostProcessor;
-import com.marksandspencer.dataextract.service.PriceProcessorHelper;
+import com.marksandspencer.dataextract.repository.RetailPriceExtractQueries;
+import com.marksandspencer.dataextract.service.*;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@ComponentScan("com.marksandspencer.utils.middleware")
 public class RetailPriceExtractConfig {
 
-	private static final String RETAIL_PRICE_TEMP_JSON_FILE_NAME = "retailprice.json";
+	private static final String TEMP_FILE_PREFIX = "retail_price_";
 
 	//This is a global name that needs to be unique across all services.
-	public static final String RETAIL_PRICE_EXTRACT_STATUS_RECORD_NAME = "Retail";
+	public static final String EXTRACT_STATUS_RECORD_NAME = "retailprice";
 
 	@Bean
-	public BlobContext retailPriceBlobContext(@Value("${storage.blob.resourceContext.retailPriceExtract.blobName}") final String blobName,
-											  @Value("${storage.blob.resourceContext.retailPriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-											  @Value("${storage.blob.resourceContext.retailPriceExtract.containerName}") final String containerName,
-											  @Value("${storage.blob.resourceContext.retailPriceExtract.extractInterval}") final int extractInterval) {
-		return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
-	}
-
-	private int getAccessPolicyDuration(int extractInterval) {
-		//We keep the access policy valid longer than the extract interval to avoid access problems due to system clock differences
-		return extractInterval + 1;
+	public DataExtractBlobContext retailPriceBlobContext(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}") final String blobName,
+															@Value("${storage.blob.resourceContext.wholesalePriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+															@Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}") final String containerName,
+															RetailPriceExtractProcessingConfig	processingConfig) {
+		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean
@@ -48,46 +39,71 @@ public class RetailPriceExtractConfig {
 	}
 
 	@Bean
-	public ExtractUtility retailPriceExtractUtility(@Value("${java.io.tmpdir}") String tempDir) {
-		return new ExtractUtility(tempDir, RETAIL_PRICE_TEMP_JSON_FILE_NAME);
+	public DataExtractTimeUtils retailPriceExtractDataExtractTimeUtils(RetailPriceExtractProcessingConfig processingConfig) {
+		return new DataExtractTimeUtils(processingConfig);
 	}
 
 	@Bean
-	public ExtractTimeUtils retailPriceExtractTimeUtils(
-			@Value("${storage.blob.resourceContext.retailPriceExtract.extractInterval}") int extractInterval,
-			@Value("${storage.blob.resourceContext.retailPriceExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec) {
-		return new ExtractTimeUtils(extractInterval, estimatedTimeToCreateInSec);
+	public DataExtractUtils retailPriceExtractDataExtractUtils() {
+		return new DataExtractUtils(TEMP_FILE_PREFIX);
 	}
 
 	@Bean
-	public DataExtractStatusHelper retailPriceDataExtractStatusHelper(
+	public ResponseBuilder retailPriceResponseBuilder(DataExtractTimeUtils retailPriceExtractDataExtractTimeUtils, BlobManager retailPriceBlobManager) {
+		return new ResponseBuilder(retailPriceExtractDataExtractTimeUtils, retailPriceBlobManager);
+	}
+
+	@Bean
+	public DataExtractStatusHelper retailPriceExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
-			ExtractTimeUtils retailPriceExtractTimeUtils) {
+			DataExtractTimeUtils retailPriceExtractDataExtractTimeUtils) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, retailPriceExtractTimeUtils, RETAIL_PRICE_EXTRACT_STATUS_RECORD_NAME);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, retailPriceExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME);
 	}
 
 	@Bean
-	public DataExtractorAsync<Price> retailPriceDataExtractorAsync(
-			RetailPriceRepository retailPriceRepository,
+	public FailSafeProcessor retailPriceExtractFailSafeProcessor(RetailPriceExtractProcessingConfig processingConfig) {
+		return new FailSafeProcessor(processingConfig);
+	}
+
+	@Bean
+	public FailSafeDataExtractStatusHelper retailPriceExtractFailSafeDataExtractStatusHelper(
+			DataExtractStatusHelper retailPriceExtractDataExtractStatusHelper,
+			FailSafeProcessor retailPriceExtractFailSafeProcessor) {
+
+		return new FailSafeDataExtractStatusHelper(retailPriceExtractDataExtractStatusHelper, retailPriceExtractFailSafeProcessor);
+	}
+
+	@Bean
+	public Chunker<RetailPrice> wholesalePriceExtractChunker(RetailPriceExtractQueries dataExtractQueries, RetailPriceExtractProcessingConfig processingConfig) {
+		return new Chunker<>(dataExtractQueries, processingConfig);
+	}
+
+	@Bean
+	public ChunkExtractor<RetailPrice> wholesalePriceExtractChunkExtractor(RetailPriceExtractQueries dataExtractQueries, DataExtractUtils retailPriceExtractDataExtractTimeUtils) {
+		return new ChunkExtractor<>(dataExtractQueries, retailPriceExtractDataExtractTimeUtils);
+	}
+
+	@Bean
+	public FailSafeChunkExtractor<RetailPrice> wholesalePriceExtractFailSafeChunkExtractor(ChunkExtractor<RetailPrice> retailPriceExtractChunkExtractor, FailSafeProcessor retailPriceExtractFailSafeProcessor) {
+		return new FailSafeChunkExtractor<>(retailPriceExtractChunkExtractor, retailPriceExtractFailSafeProcessor);
+	}
+
+	@Bean
+	public ChunkedAsyncExtractor<RetailPrice> retailPriceExtractChunkedAsyncExtractor(
 			BlobManager retailPriceBlobManager,
-			ExtractUtility retailPriceExtractUtility,
-			DataExtractStatusHelper retailPriceDataExtractStatusHelper,
-			PriceProcessorHelper priceProcessorHelper,
-			PriceFilterPostProcessor priceFilterPostProcessor) {
-		return new DataExtractorAsync<>(retailPriceRepository, retailPriceBlobManager, retailPriceExtractUtility, retailPriceDataExtractStatusHelper, priceProcessorHelper, priceFilterPostProcessor);
+			FailSafeDataExtractStatusHelper retailPriceExtractFailSafeDataExtractStatusHelper,
+			DataExtractUtils retailPriceExtractDataExtractUtils,
+			Chunker<RetailPrice> retailPriceExtractChunker,
+			FailSafeChunkExtractor<RetailPrice> retailPriceExtractFailSafeChunkExtractor,
+			RetailPriceExtractProcessingConfig processingConfig) {
+		return new ChunkedAsyncExtractor<>(retailPriceBlobManager, retailPriceExtractFailSafeDataExtractStatusHelper, retailPriceExtractDataExtractUtils, retailPriceExtractChunker, retailPriceExtractFailSafeChunkExtractor, processingConfig);
 	}
 
 	@Bean
-	public DataExtractService retailPriceDataExtractService(
-			DataExtractStatusHelper retailPriceDataExtractStatusHelper,
-			DataExtractorAsync retailPriceDataExtractorAsync) {
-		return new DataExtractServiceImpl(retailPriceDataExtractStatusHelper, retailPriceDataExtractorAsync);
+	public DataExtractService retailPriceExtractDataExtractService(
+			DataExtractStatusHelper retailPriceExtractDataExtractStatusHelper,
+			ChunkedAsyncExtractor<RetailPrice> retailPriceExtractChunkedAsyncExtractor) {
+		return new DataExtractServiceImpl(retailPriceExtractDataExtractStatusHelper, retailPriceExtractChunkedAsyncExtractor);
 	}
-
-	@Bean
-	public ResponseBuilder retailPriceResponseBuilder(ExtractTimeUtils retailPriceExtractTimeUtils, BlobManager retailPriceBlobManager) {
-		return new ResponseBuilder(retailPriceExtractTimeUtils, retailPriceBlobManager);
-	}
-
 }

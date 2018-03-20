@@ -5,5 +5,5 @@ import org.springframework.context.annotation.Configuration;
 
 @ConfigurationProperties(prefix = "processing.retailPriceExtract")
 @Configuration
-public class RetailPriceExtractProcessingConfig {
+public class RetailPriceExtractProcessingConfig extends ChunkedProcessingConfig {
 }
