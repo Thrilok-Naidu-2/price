@@ -350,7 +350,6 @@ public class PriceAcceptanceTest {
 
 	private void mockPriceListReferenceData() throws Exception {
 		mockM031(SITE_NO_PRICELIST, NODE_ID_PRICELIST);
-        mockM031("Z223", "23");
 		mockM032(NODE_ID_PRICELIST, false);
 	}
 

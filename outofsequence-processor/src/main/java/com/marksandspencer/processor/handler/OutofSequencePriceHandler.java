@@ -82,7 +82,9 @@ public class OutofSequencePriceHandler {
 
     private Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Instant createdTimeStamp, final List<PriceHierarchy> existingPriceHierarchies) {
         List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
-        List<PriceInfo> existingPriceInfo = compareAndUpdateExistingPriceStartDate(createdTimeStamp, existingPriceHierarchies);
+        List<PriceInfo> existingPriceInfo = new ArrayList<>(existingPriceHierarchies.get(0).getPriceInfoList());
+
+        // List<PriceInfo> existingPriceInfo = compareAndUpdateExistingPriceStartDate(createdTimeStamp, existingPriceHierarchies);
         List<PriceInfo> updatePriceInfo = splitAndMergeDates(existingPriceInfo, newPriceInfo);
         Price updatedPrice = null;
         if (updatePriceInfo.size() > 0) {
@@ -127,29 +129,39 @@ public class OutofSequencePriceHandler {
     private List<PriceInfo> splitAndMergeDates(final List<PriceInfo> existingPricePriceInfoList, final List<PriceInfo> newPriceInfoList) {
         List<PriceInfo> priceInfoList = new ArrayList<>();
         priceInfoList.addAll(newPriceInfoList);
-        boolean status = true;
+
         boolean addExistingPrice = false;
         final PriceInfo newPriceInfo = newPriceInfoList.get(0);
         List<PriceInfo> pastDatesList = new ArrayList<>();
         List<PriceInfo> futureDatesList = new ArrayList<>();
-        List<PriceInfo> updatedPriceInfo = new ArrayList<>();
+
 
         for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
             if (existingPriceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
                 priceInfoList.remove(newPriceInfo);
                 priceInfoList.add(existingPriceInfo);
                 continue;
-            } else if (existingPriceInfo.getLastUpdated().isBefore(newPriceInfo.getLastUpdated())) {
+            } else if (compareLastUpdated(existingPriceInfo, newPriceInfo)) {
                 pastDatesList.add(existingPriceInfo);
             } else {
                 futureDatesList.add(existingPriceInfo);
             }
         }
 
+        processPastDates(priceInfoList, addExistingPrice, newPriceInfo, pastDatesList);
+        List<PriceInfo> updatedPriceInfo = processFutureDates(priceInfoList, newPriceInfo, futureDatesList);
+
+        Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+        return updatedPriceInfo;
+    }
+
+    private List<PriceInfo> processPastDates(final List<PriceInfo> newPriceInfoList, boolean addExistingPrice, final PriceInfo newPriceInfo, final List<PriceInfo> pastDatesList) {
+        boolean status = true;
+        List<PriceInfo> priceInfoList = newPriceInfoList;
         for (PriceInfo existingPriceInfo : pastDatesList) {
 
             if (isDateMatchingDate(newPriceInfo, existingPriceInfo)) {
-                if (newPriceInfo.getLastUpdated().isBefore(existingPriceInfo.getLastUpdated())) {
+                if (compareLastUpdated(newPriceInfo, existingPriceInfo)) {
                     priceInfoList.remove(newPriceInfo);
                 }
                 break;
@@ -159,22 +171,18 @@ public class OutofSequencePriceHandler {
                     existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
                     status = false;
                     addExistingPrice = true;
-
-                    //  priceInfoList.add(existingPriceInfo);
                 } else if (checkExistingPriceDatesIsBeforeNewPrice(newPriceInfo, existingPriceInfo)) {
                     addExistingPrice = true;
                 } else if (checkNewPriceEndDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
                     // if (newPriceInfo.getCreationDate().isBefore(existingPriceInfo.getCreationDate())) {
                     //  if (checkNewPriceEndDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
-                    if (newPriceInfo.getLastUpdated().isBefore(existingPriceInfo.getLastUpdated())) {
+                    if (compareLastUpdated(newPriceInfo, existingPriceInfo)) {
                         priceInfoList.remove(newPriceInfo);
                         newPriceInfo.setValidTo(existingPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
                         priceInfoList.add(newPriceInfo);
                         status = false;
                         addExistingPrice = true;
-
-                        // priceInfoList.add(existingPriceInfo);
-                    } else if (newPriceInfo.getLastUpdated().isAfter(existingPriceInfo.getLastUpdated())) {
+                    } else if (newPriceInfo.getLastUpdated().isAfter(existingPriceInfo.getLastUpdated()) && (!newPriceInfo.getValidTo().isEqual(existingPriceInfo.getValidTo()))) {
                         addExistingPrice = true;
                     }
                 }
@@ -184,8 +192,12 @@ public class OutofSequencePriceHandler {
             if (addExistingPrice) {
                 priceInfoList.add(existingPriceInfo);
             }
-            //  }
         }
+        return priceInfoList;
+    }
+
+    private List<PriceInfo> processFutureDates(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo, final List<PriceInfo> futureDatesList) {
+        List<PriceInfo> updatedPriceInfo = new ArrayList<>();
         if (!futureDatesList.isEmpty()) {
             boolean fromDateFound = false;
             boolean toDateFound = false;
@@ -203,14 +215,11 @@ public class OutofSequencePriceHandler {
             } else {
                 PriceInfo futurePriceInfo = futureDatesList.get(0);
                 for (PriceInfo priceInfo : priceInfoList) {
-                    if (priceInfo.getValidFrom().isBefore(convertInstantToLocalDate(futurePriceInfo.getLastUpdated()))) {
-
+                    if (checkNewPriceFromDateIsBeforeFutureDate(futurePriceInfo, priceInfo)) {
                         if (priceInfo.getValidTo().isEqual(futurePriceInfo.getValidTo())) {
                             priceInfo.setValidTo(futurePriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
                         }
                         updatedPriceInfo.add(priceInfo);
-
-
                     }
                 }
                 updatedPriceInfo.addAll(futureDatesList);
@@ -218,9 +227,15 @@ public class OutofSequencePriceHandler {
         } else {
             updatedPriceInfo.addAll(priceInfoList);
         }
+        return  updatedPriceInfo;
+    }
 
-        Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
-        return updatedPriceInfo;
+    private boolean checkNewPriceFromDateIsBeforeFutureDate(final PriceInfo futurePriceInfo, final PriceInfo priceInfo) {
+        return priceInfo.getValidFrom().isBefore(convertInstantToLocalDate(futurePriceInfo.getLastUpdated())) && priceInfo.getValidFrom().isBefore(futurePriceInfo.getValidFrom());
+    }
+
+    private boolean compareLastUpdated(final PriceInfo priceInfo1, final PriceInfo priceInfo2) {
+        return priceInfo1.getLastUpdated().isBefore(priceInfo2.getLastUpdated());
     }
 
     private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo, final Instant createdTimeStamp) {
