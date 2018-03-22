@@ -23,7 +23,7 @@ public class PriceMessageUpdateHandler {
 	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
     @Autowired
-    private OutofSequencePriceHandler outofSequencePriceHandler;
+    private OutOfSequencePriceHandler outOfSequencePriceHandler;
 
 
 
@@ -52,7 +52,7 @@ public class PriceMessageUpdateHandler {
                 if (!existingPrice.getCreatedTimeStamp().equals(newPrice.getCreatedTimeStamp())) {
                   //  final Price existingPriceForHierarchy = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getNodeId());
 
-                    outofSequencePriceHandler.processPrice(existingPrice, newPrice, messageId);
+                    outOfSequencePriceHandler.processPrice(existingPrice, newPrice, messageId);
                 }
             } else {
                 //TODO what when there is no existing price for this product

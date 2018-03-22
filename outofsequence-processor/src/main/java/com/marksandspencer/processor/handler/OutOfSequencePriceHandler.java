@@ -19,10 +19,12 @@ import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component
-public class OutofSequencePriceHandler {
+public class OutOfSequencePriceHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -134,12 +136,10 @@ public class OutofSequencePriceHandler {
         final PriceInfo newPriceInfo = newPriceInfoList.get(0);
         List<PriceInfo> pastDatesList = new ArrayList<>();
         List<PriceInfo> futureDatesList = new ArrayList<>();
-
-
+        Map<PriceInfo,PriceInfo> priceInfoMap = new HashMap<>();
         for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
             if (existingPriceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
-                priceInfoList.remove(newPriceInfo);
-                priceInfoList.add(existingPriceInfo);
+                priceInfoMap.put(newPriceInfo, existingPriceInfo);
                 continue;
             } else if (compareLastUpdated(existingPriceInfo, newPriceInfo)) {
                 pastDatesList.add(existingPriceInfo);
@@ -148,11 +148,24 @@ public class OutofSequencePriceHandler {
             }
         }
 
-        processPastDates(priceInfoList, addExistingPrice, newPriceInfo, pastDatesList);
-        List<PriceInfo> updatedPriceInfo = processFutureDates(priceInfoList, newPriceInfo, futureDatesList);
+        List<PriceInfo> priceInfoList1 = removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(priceInfoList, newPriceInfo, priceInfoMap);
+
+        List<PriceInfo> tempPriceInfoList  = processPastDates(priceInfoList1, addExistingPrice, newPriceInfo, pastDatesList);
+
+        List<PriceInfo> updatedPriceInfo = processFutureDates(tempPriceInfoList, newPriceInfo, futureDatesList);
 
         Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
         return updatedPriceInfo;
+    }
+
+    private List<PriceInfo> removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo, final Map<PriceInfo, PriceInfo> priceInfoMap) {
+        List<PriceInfo> priceInfoList1 = priceInfoList;
+        for(PriceInfo priceInfo : priceInfoMap.keySet()){
+            priceInfoList1.remove(priceInfo);
+            priceInfoList1.add(priceInfoMap.get(newPriceInfo));
+
+        }
+        return priceInfoList1;
     }
 
     private List<PriceInfo> processPastDates(final List<PriceInfo> newPriceInfoList, boolean addExistingPrice, final PriceInfo newPriceInfo, final List<PriceInfo> pastDatesList) {
@@ -160,7 +173,7 @@ public class OutofSequencePriceHandler {
         List<PriceInfo> priceInfoList = newPriceInfoList;
         for (PriceInfo existingPriceInfo : pastDatesList) {
 
-            if (isDateMatchingDate(newPriceInfo, existingPriceInfo)) {
+            if (checkIfFromDatesAreEqual(newPriceInfo, existingPriceInfo)) {
                 if (compareLastUpdated(newPriceInfo, existingPriceInfo)) {
                     priceInfoList.remove(newPriceInfo);
                 }
@@ -256,7 +269,7 @@ public class OutofSequencePriceHandler {
         return priceHierarchies;
     }
 
-    private boolean isDateMatchingDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+    private boolean checkIfFromDatesAreEqual(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
         return newPriceInfo.getValidFrom().isEqual(existingPriceInfo.getValidFrom());
     }
 
