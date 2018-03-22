@@ -4,7 +4,6 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.AsyncExtractor;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.DataExtractorAsync;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

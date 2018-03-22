@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.repository;
 
-import com.marksandspencer.dataextract.domain.RetailPrice;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -13,5 +12,5 @@ public interface DataExtractQueries<T> {
 
 	Page<T> findAll(Pageable pageable);
 
-	Page<T> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores);
+	Page<T> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores, Pageable pageable);
 }

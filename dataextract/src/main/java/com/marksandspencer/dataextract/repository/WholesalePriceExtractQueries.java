@@ -30,8 +30,8 @@ public class WholesalePriceExtractQueries implements DataExtractQueries<Wholesal
 	}
 
 	@Override
-	public  Page<WholesalePrice> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores) {
-		return wholesalePriceRepository.findPriceBySalesOrgAndPriceListForDate(nodeId, level, date, stores);
+	public  Page<WholesalePrice> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores, Pageable pageable) {
+		return wholesalePriceRepository.findPriceBySalesOrgAndPriceListForDate(nodeId, level, date, stores, pageable);
 	}
 }
 

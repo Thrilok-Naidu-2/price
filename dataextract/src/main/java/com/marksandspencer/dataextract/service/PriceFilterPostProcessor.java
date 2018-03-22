@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.service;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.PriceInfo;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -12,17 +13,17 @@ import java.util.stream.Collectors;
 @Component
 public class PriceFilterPostProcessor {
 
-	public List<? extends Price> filterPrices(List<? extends Price> prices, String salesOrg, String priceList, List<String> stores) {
+	public <T extends Price> List<T> filterPrices(List<T> pagedChunk, String salesOrg, String priceList, List<String> stores) {
 		// remove unwanted price hierarchies
-		prices = prices.stream().map(price -> filterPriceForRequiredNodeIds(price, salesOrg, priceList, stores)).collect(Collectors.toList());
 
-		// remove historic prices
-		prices =  prices.stream().map(price -> filterPriceListForCurrentPrices(price)).collect(Collectors.toList());
+		List<T> filteredPrices = pagedChunk.stream().map(price -> filterPriceForRequiredNodeIds(price, salesOrg, priceList, stores)).collect(Collectors.toList());
+
+		List<T>  prices =  filteredPrices.stream().map(price -> filterPriceListForCurrentPrices(price)).collect(Collectors.toList());
 
 		return prices;
 	}
 
-	private Price filterPriceForRequiredNodeIds(final Price price, String salesOrg, String priceList, List<String> stores) {
+	private <T extends Price> T filterPriceForRequiredNodeIds(final T price, String salesOrg, String priceList, List<String> stores) {
 		List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().filter(ph -> containsCorrectNodeId(ph, salesOrg, priceList, stores)).collect(Collectors.toList());
 		price.setPriceHierarchies(newPriceHierarchyList);
 		return price;
@@ -32,7 +33,7 @@ public class PriceFilterPostProcessor {
 		return (ph.getNodeId().equalsIgnoreCase(salesOrg) || ph.getNodeId().equalsIgnoreCase(priceList) || stores.stream().anyMatch(ph.getNodeId()::equalsIgnoreCase));
 	}
 
-	private Price filterPriceListForCurrentPrices(final Price price) {
+	private <T extends Price> T filterPriceListForCurrentPrices(final T price) {
 		price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isCurrentPrice(priceInfo)).collect(Collectors.toList())));
 		List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().filter(priceHierarchy -> !priceHierarchy.getPriceInfoList().isEmpty()).collect(Collectors.toList());
 		price.setPriceHierarchies(newPriceHierarchyList);

@@ -4,7 +4,6 @@ import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.PriceDataExtractRepository;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;

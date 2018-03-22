@@ -77,8 +77,8 @@ public class WholesalePriceExtractConfig {
 	}
 
 	@Bean
-	public ChunkExtractor<WholesalePrice> wholesalePriceExtractChunkExtractor(WholesalePriceExtractQueries dataExtractQueries, DataExtractUtils wholesalePriceExtractDataExtractTimeUtils) {
-		return new ChunkExtractor<>(dataExtractQueries, wholesalePriceExtractDataExtractTimeUtils);
+	public ChunkExtractor<WholesalePrice> wholesalePriceExtractChunkExtractor(WholesalePriceExtractQueries dataExtractQueries, DataExtractUtils wholesalePriceExtractDataExtractTimeUtils, PriceFilterPostProcessor priceFilterPostProcessor) {
+		return new ChunkExtractor<>(dataExtractQueries, wholesalePriceExtractDataExtractTimeUtils, priceFilterPostProcessor);
 	}
 
 	@Bean
@@ -93,8 +93,10 @@ public class WholesalePriceExtractConfig {
 			DataExtractUtils wholesalePriceExtractDataExtractUtils,
 			Chunker<WholesalePrice> wholesalePriceExtractChunker,
 			FailSafeChunkExtractor<WholesalePrice> wholesalePriceExtractFailSafeChunkExtractor,
-			WholesalePriceExtractProcessingConfig processingConfig) {
-		return new ChunkedAsyncExtractor<>(wholesalePriceBlobManager, wholesalePriceExtractFailSafeDataExtractStatusHelper, wholesalePriceExtractDataExtractUtils, wholesalePriceExtractChunker, wholesalePriceExtractFailSafeChunkExtractor, processingConfig);
+			WholesalePriceExtractProcessingConfig processingConfig,
+			PriceProcessorHelper priceProcessorHelper) {
+		return new ChunkedAsyncExtractor<>(wholesalePriceBlobManager, wholesalePriceExtractFailSafeDataExtractStatusHelper, wholesalePriceExtractDataExtractUtils,
+				wholesalePriceExtractChunker, wholesalePriceExtractFailSafeChunkExtractor, processingConfig, priceProcessorHelper);
 	}
 
 	@Bean

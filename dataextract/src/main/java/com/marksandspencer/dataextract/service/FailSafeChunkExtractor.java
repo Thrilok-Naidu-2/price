@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.helper.FailSafeTask;
 import org.springframework.data.domain.Pageable;
@@ -8,7 +9,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class FailSafeChunkExtractor<T> {
+public class FailSafeChunkExtractor<T extends Price> {
 
 	private final ChunkExtractor<T> chunkExtractor;
 
@@ -24,7 +25,7 @@ public class FailSafeChunkExtractor<T> {
 		failSafeProcessor.execTaskRetryIfFails(new FailSafeTask() {
 			@Override
 			public void execute() {
-				chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles);
+				chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, salesOrg, priceList, yesterday, stores);
 			}
 
 			@Override

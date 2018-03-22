@@ -38,8 +38,6 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final PriceProcessorHelper priceProcessorHelper;
 
-	private final PriceFilterPostProcessor priceFilterPostProcessor;
-
 	public ChunkedAsyncExtractor(
 			BlobManager blobManager,
 			FailSafeDataExtractStatusHelper statusHelper,
@@ -47,8 +45,7 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 			Chunker<T> chunker,
 			FailSafeChunkExtractor<T> chunkExtractor,
 			ChunkedProcessingConfig chunkedProcessingConfig,
-			PriceProcessorHelper priceProcessorHelper,
-			PriceFilterPostProcessor priceFilterPostProcessor) {
+			PriceProcessorHelper priceProcessorHelper) {
 		this.blobManager = blobManager;
 		this.statusHelper = statusHelper;
 		this.dataExtractUtils = dataExtractUtils;
@@ -56,7 +53,6 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 		this.chunkExtractor = chunkExtractor;
 		this.chunkedProcessingConfig = chunkedProcessingConfig;
 		this.priceProcessorHelper = priceProcessorHelper;
-		this.priceFilterPostProcessor = priceFilterPostProcessor;
 	}
 
 	@Async

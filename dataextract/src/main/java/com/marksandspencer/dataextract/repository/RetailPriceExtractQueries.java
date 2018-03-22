@@ -28,7 +28,7 @@ public class RetailPriceExtractQueries implements DataExtractQueries<RetailPrice
     }
 
     @Override
-    public Page<RetailPrice> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores) {
-        return retailPriceRepository.findPriceBySalesOrgAndPriceListForDate(nodeId, level, date, stores);
+    public Page<RetailPrice> findPriceBySalesOrgAndPriceListForDate(String nodeId, String level, Date date, List<String> stores, Pageable pageable) {
+        return retailPriceRepository.findPriceBySalesOrgAndPriceListForDate(nodeId, level, date, stores, pageable);
     }
 }
