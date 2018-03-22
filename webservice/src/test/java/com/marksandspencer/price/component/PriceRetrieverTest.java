@@ -101,6 +101,16 @@ public class PriceRetrieverTest {
     }
 
     @Test
+    public void shouldNotGetAvailableHigherHierarchyPriceRecordsWhenPriceListIsNotAvailable() {
+        mockOrganisation(PRODUCT_ID);
+        mockPriceListWithoutPrice(PRODUCT_ID);
+
+        final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST);
+
+        assertNull(actual);
+    }
+
+    @Test
     public void shouldGetStorePrice() {
         mockStore(PRODUCT_ID);
 
@@ -132,6 +142,17 @@ public class PriceRetrieverTest {
         final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertThat(actual, is(PRICE_ORGANISATION));
+    }
+
+    @Test
+    public void shouldNotGetAvailableHigherHierarchyPriceRecordsWhenStorePriceIsNotAvailable() {
+        mockOrganisation(PRODUCT_ID);
+        mockPriceListWithoutPrice(PRODUCT_ID);
+        mockStoreWithoutPrice(PRODUCT_ID);
+
+        final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
+
+        assertNull(actual);
     }
 
     @Test
