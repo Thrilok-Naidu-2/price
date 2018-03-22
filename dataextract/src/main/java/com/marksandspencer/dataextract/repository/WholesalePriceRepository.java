@@ -16,6 +16,23 @@ public interface WholesalePriceRepository extends MongoRepository<WholesalePrice
     @Query(value =
             "{ $or:["
                     + "{$and:["
+                      + "{priceHierarchies : {$elemMatch : {level : \'ORGANISATION\'}}}, "
+                      + "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+                    + "]},"
+                    + "{$and:["
+                      + "{priceHierarchies : {$elemMatch : {level : \'PRICELIST\'}}}, "
+                      + "{priceHierarchies : {$elemMatch : {nodeId : ?1,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+                    + "]},"
+                    + "{$and:["
+                       + "{priceHierarchies : {$elemMatch : {level : \'STORE\'}}}, "
+                       + "{priceHierarchies : {$elemMatch : {nodeId : {$in :  ?3 },  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
+                    + "]}"
+                    + "]}", count = true)
+    long count();
+
+    @Query(value =
+            "{ $or:["
+                    + "{$and:["
                         + "{priceHierarchies : {$elemMatch : {level : \'ORGANISATION\'}}}, "
                         + "{priceHierarchies : {$elemMatch : {nodeId : ?0,  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
                     + "]},"
