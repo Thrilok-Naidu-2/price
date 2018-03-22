@@ -50,21 +50,6 @@ public class OutOfSequencePriceHandler {
 
     }
 
-//    public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice) {
-//        List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
-//        List<PriceInfo> updatedPriceInfo = priceHelper.arrangeDatesInSequence(newPriceInfo, newPrice.getCreatedTimeStamp());
-//        Price updatedPrice = createPrice(newPrice, updatedPriceInfo);
-//        return updatedPrice;
-//    }
-
-//    private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo) {
-//        Price price = new Price();
-//        price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
-//        price.setProductId(newPrice.getProductId());
-//        price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfo, newPrice.getPriceHierarchies().get(0)));
-//        return price;
-//    }
-
     private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
         List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
         if (priceHierarchies.size() > 0) {
@@ -81,12 +66,10 @@ public class OutOfSequencePriceHandler {
         logger.info("Price Updated Successfully");
     }
 
-
     private Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Instant createdTimeStamp, final List<PriceHierarchy> existingPriceHierarchies) {
         List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
         List<PriceInfo> existingPriceInfo = new ArrayList<>(existingPriceHierarchies.get(0).getPriceInfoList());
 
-        // List<PriceInfo> existingPriceInfo = compareAndUpdateExistingPriceStartDate(createdTimeStamp, existingPriceHierarchies);
         List<PriceInfo> updatePriceInfo = splitAndMergeDates(existingPriceInfo, newPriceInfo);
         Price updatedPrice = null;
         if (updatePriceInfo.size() > 0) {
@@ -148,11 +131,11 @@ public class OutOfSequencePriceHandler {
             }
         }
 
-        List<PriceInfo> priceInfoList1 = removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(priceInfoList, newPriceInfo, priceInfoMap);
+        List<PriceInfo> priceInfoWithDuplicatesRemovedList = removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(priceInfoList, newPriceInfo, priceInfoMap);
 
-        List<PriceInfo> tempPriceInfoList  = processPastDates(priceInfoList1, addExistingPrice, newPriceInfo, pastDatesList);
+        List<PriceInfo> priceInfoWithPastDatesList  = processPastDates(priceInfoWithDuplicatesRemovedList, addExistingPrice, newPriceInfo, pastDatesList);
 
-        List<PriceInfo> updatedPriceInfo = processFutureDates(tempPriceInfoList, newPriceInfo, futureDatesList);
+        List<PriceInfo> updatedPriceInfo = processFutureDates(priceInfoWithPastDatesList, newPriceInfo, futureDatesList);
 
         Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
         return updatedPriceInfo;
@@ -187,8 +170,6 @@ public class OutOfSequencePriceHandler {
                 } else if (checkExistingPriceDatesIsBeforeNewPrice(newPriceInfo, existingPriceInfo)) {
                     addExistingPrice = true;
                 } else if (checkNewPriceEndDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
-                    // if (newPriceInfo.getCreationDate().isBefore(existingPriceInfo.getCreationDate())) {
-                    //  if (checkNewPriceEndDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
                     if (compareLastUpdated(newPriceInfo, existingPriceInfo)) {
                         priceInfoList.remove(newPriceInfo);
                         newPriceInfo.setValidTo(existingPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
@@ -199,8 +180,6 @@ public class OutOfSequencePriceHandler {
                         addExistingPrice = true;
                     }
                 }
-
-
             }
             if (addExistingPrice) {
                 priceInfoList.add(existingPriceInfo);
