@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
+import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import org.apache.commons.logging.Log;
@@ -32,7 +33,7 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final Chunker<T> chunker;
 
-	private final FailSafeChunkExtractor<T> chunkExtractor;
+	private final FailSafeChunkExtractor chunkExtractor;
 
 	private final ChunkedProcessingConfig chunkedProcessingConfig;
 
@@ -43,7 +44,7 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 			FailSafeDataExtractStatusHelper statusHelper,
 			DataExtractUtils dataExtractUtils,
 			Chunker<T> chunker,
-			FailSafeChunkExtractor<T> chunkExtractor,
+			FailSafeChunkExtractor chunkExtractor,
 			ChunkedProcessingConfig chunkedProcessingConfig,
 			PriceProcessorHelper priceProcessorHelper) {
 		this.blobManager = blobManager;
