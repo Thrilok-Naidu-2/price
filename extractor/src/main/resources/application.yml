@@ -46,7 +46,8 @@ eventhub:
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
 assortmentListIndicator:
-  - MODI
+  - INIT
+  - DIRC
 ---
 spring:
   profiles: dev
@@ -118,7 +119,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v7
+      collectionName: Price_v8_DIRC
 
 
 kafka:
@@ -126,7 +127,7 @@ kafka:
   timeout: 10000
   i0020:
     topic: I0020
-  group: prod_priceextractor_v7_MODI
+  group: prod_priceextractor_v8_DIRC
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
