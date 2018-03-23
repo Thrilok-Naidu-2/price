@@ -1,13 +1,13 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -18,10 +18,7 @@ import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
 
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.*;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.when;
 
@@ -52,7 +49,7 @@ public class ResponseBuilderTest {
     DataExtractStatus dataExtractStatus;
 
     @Mock
-    private ExtractTimeUtils extractTimeUtils;
+    private DataExtractTimeUtils dataExtractTimeUtils;
 
     @Mock
     private BlobManager blobManager;
@@ -71,9 +68,9 @@ public class ResponseBuilderTest {
     }
 
     private void testOngoingResponseCreation(ExtractStatus extractStatus) {
-        DataExtractStatus  dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus);
 
-        when(extractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
+        when(dataExtractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
         when(blobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
@@ -84,9 +81,9 @@ public class ResponseBuilderTest {
 
     @Test
     public void createCompletedReponse() {
-        DataExtractStatus  dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED);
 
-        when(extractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
+        when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
         when(blobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
@@ -97,7 +94,7 @@ public class ResponseBuilderTest {
 
     @Test(expected = NotImplementedException.class)
     public void createReponseNotImplementedForFailedStatus() {
-        DataExtractStatus  dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED);
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
     }

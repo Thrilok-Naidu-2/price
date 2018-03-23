@@ -77,8 +77,8 @@ public class WholesalePriceExtractConfig {
 	}
 
 	@Bean
-	public ChunkExtractor<WholesalePrice> wholesalePriceExtractChunkExtractor(WholesalePriceExtractQueries dataExtractQueries, DataExtractUtils wholesalePriceExtractDataExtractTimeUtils, PriceFilterPostProcessor priceFilterPostProcessor) {
-		return new ChunkExtractor<>(dataExtractQueries, wholesalePriceExtractDataExtractTimeUtils, priceFilterPostProcessor);
+	public ChunkExtractor<WholesalePrice> wholesalePriceExtractChunkExtractor(WholesalePriceExtractQueries dataExtractQueries, DataExtractUtils wholesalePriceExtractDataExtractUtils, PriceFilterPostProcessor priceFilterPostProcessor) {
+		return new ChunkExtractor<>(dataExtractQueries, wholesalePriceExtractDataExtractUtils, priceFilterPostProcessor);
 	}
 
 	@Bean

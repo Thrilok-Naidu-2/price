@@ -5,7 +5,6 @@ import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.domain.RetailPrice;
-import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
@@ -75,17 +74,17 @@ public class RetailPriceExtractConfig {
 	}
 
 	@Bean
-	public Chunker<RetailPrice> wholesalePriceExtractChunker(RetailPriceExtractQueries dataExtractQueries, RetailPriceExtractProcessingConfig processingConfig) {
+	public Chunker<RetailPrice> retailPriceExtractChunker(RetailPriceExtractQueries dataExtractQueries, RetailPriceExtractProcessingConfig processingConfig) {
 		return new Chunker<>(dataExtractQueries, processingConfig);
 	}
 
 	@Bean
-	public ChunkExtractor<RetailPrice> wholesalePriceExtractChunkExtractor(RetailPriceExtractQueries dataExtractQueries, DataExtractUtils retailPriceExtractDataExtractTimeUtils, PriceFilterPostProcessor priceFilterPostProcessor) {
-		return new ChunkExtractor<>(dataExtractQueries, retailPriceExtractDataExtractTimeUtils, priceFilterPostProcessor);
+	public ChunkExtractor<RetailPrice> retailPriceExtractChunkExtractor(RetailPriceExtractQueries dataExtractQueries, DataExtractUtils retailPriceExtractDataExtractUtils, PriceFilterPostProcessor priceFilterPostProcessor) {
+		return new ChunkExtractor<>(dataExtractQueries, retailPriceExtractDataExtractUtils, priceFilterPostProcessor);
 	}
 
 	@Bean
-	public FailSafeChunkExtractor<RetailPrice> wholesalePriceExtractFailSafeChunkExtractor(ChunkExtractor<RetailPrice> retailPriceExtractChunkExtractor, FailSafeProcessor retailPriceExtractFailSafeProcessor) {
+	public FailSafeChunkExtractor<RetailPrice> retailPriceExtractFailSafeChunkExtractor(ChunkExtractor<RetailPrice> retailPriceExtractChunkExtractor, FailSafeProcessor retailPriceExtractFailSafeProcessor) {
 		return new FailSafeChunkExtractor<>(retailPriceExtractChunkExtractor, retailPriceExtractFailSafeProcessor);
 	}
 
