@@ -113,32 +113,52 @@ public class OutOfSequencePriceHandler {
 
     private List<PriceInfo> splitAndMergeDates(final List<PriceInfo> existingPricePriceInfoList, final List<PriceInfo> newPriceInfoList) {
         List<PriceInfo> priceInfoList = new ArrayList<>();
-        priceInfoList.addAll(newPriceInfoList);
+       // priceInfoList.addAll(newPriceInfoList);
 
         boolean addExistingPrice = false;
         final PriceInfo newPriceInfo = newPriceInfoList.get(0);
         List<PriceInfo> pastDatesList = new ArrayList<>();
         List<PriceInfo> futureDatesList = new ArrayList<>();
-        Map<PriceInfo,PriceInfo> priceInfoMap = new HashMap<>();
         for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
             if (existingPriceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
-                priceInfoMap.put(newPriceInfo, existingPriceInfo);
-                continue;
-            } else if (compareLastUpdated(existingPriceInfo, newPriceInfo)) {
+               priceInfoList.add(existingPriceInfo);
+             } else if (compareLastUpdated(existingPriceInfo, newPriceInfo)) {
                 pastDatesList.add(existingPriceInfo);
             } else {
                 futureDatesList.add(existingPriceInfo);
             }
         }
 
-        List<PriceInfo> priceInfoWithDuplicatesRemovedList = removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(priceInfoList, newPriceInfo, priceInfoMap);
+        List<PriceInfo> priceInfoWithNewPricesList = addNewPricesIfLastUpdatedNotEqualsExistingPrice(newPriceInfoList, priceInfoList, newPriceInfo);
 
-        List<PriceInfo> priceInfoWithPastDatesList  = processPastDates(priceInfoWithDuplicatesRemovedList, addExistingPrice, newPriceInfo, pastDatesList);
+        //  List<PriceInfo> priceInfoWithDuplicatesRemovedList = removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(priceInfoList, newPriceInfo, priceInfoMap);
+
+        List<PriceInfo> priceInfoWithPastDatesList  = processPastDates(priceInfoWithNewPricesList, addExistingPrice, newPriceInfo, pastDatesList);
 
         List<PriceInfo> updatedPriceInfo = processFutureDates(priceInfoWithPastDatesList, newPriceInfo, futureDatesList);
 
         Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
         return updatedPriceInfo;
+    }
+
+    private List<PriceInfo> addNewPricesIfLastUpdatedNotEqualsExistingPrice(final List<PriceInfo> newPriceInfoList, final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo) {
+        List<PriceInfo> updatedNewPriceInfoList = new ArrayList<>();
+        updatedNewPriceInfoList.addAll(priceInfoList);
+        if(updatedNewPriceInfoList.size() > 0) {
+            for (PriceInfo priceInfo : newPriceInfoList) {
+                if (!priceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
+                    updatedNewPriceInfoList.add(priceInfo);
+                }
+            }
+        }
+        else{
+            updatedNewPriceInfoList.addAll(newPriceInfoList);
+        }
+        return updatedNewPriceInfoList;
+    }
+
+    private boolean checkIfNewAndExistingDatesAreSame(final PriceInfo newPriceInfo, final PriceInfo existingPriceInfo) {
+        return existingPriceInfo.getValidFrom().isEqual(newPriceInfo.getValidFrom()) && existingPriceInfo.getValidTo().isEqual(newPriceInfo.getValidTo());
     }
 
     private List<PriceInfo> removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo, final Map<PriceInfo, PriceInfo> priceInfoMap) {
