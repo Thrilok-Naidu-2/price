@@ -47,7 +47,7 @@ public class PriceMessageUpdateHandler {
     private void processLatestPrices(final Price newPrice, String messageId, String topic, String offset) {
 		try {
             logger.info("ProductId out of sequence processing*****");
-      		final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
+            Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
             if (existingPrice != null) {
                 if (!existingPrice.getCreatedTimeStamp().equals(newPrice.getCreatedTimeStamp())) {
                   //  final Price existingPriceForHierarchy = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getNodeId());
@@ -55,12 +55,10 @@ public class PriceMessageUpdateHandler {
                     outOfSequencePriceHandler.processPrice(existingPrice, newPrice, messageId);
                 }
             } else {
-                //TODO what when there is no existing price for this product
                 logger.warn("Error getting existing price");
             }
 		} catch (Exception exception) {
 			logger.error("Exception while saving or updating Price", exception);
-
 		}
 	}
 

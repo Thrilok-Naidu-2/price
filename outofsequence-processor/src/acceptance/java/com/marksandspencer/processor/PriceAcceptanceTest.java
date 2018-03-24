@@ -79,7 +79,17 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST = "sample-price-out-of-sequence-pricelist.xml";
 
-	private static final String SITE_NO_ORGANISATION = "Z205";
+    private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING = "out-of-sequence-same_dates_different_price-pricelist.xml";
+
+    private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_DIFF_LAST_UPDATED_DATES_AS_EXISTING = "out-of-sequence-different-last-updated_dates-pricelist.xml";
+
+    private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_DATE_RANGE_AS_EXISTING = "out-of-sequence-with-same-date-range-as-existing-pricelist.xml";
+
+    private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE = "out-of-sequence-earlier-dates-with-different-date-range-pricelist.xml";
+
+    private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_FROM_DATE_EARLIER_THAN_EXISTING = "out-of-sequence-dates-with-from_date_earlier_than_existing-pricelist.xml";
+
+    private static final String SITE_NO_ORGANISATION = "Z205";
 
 	private static final String NODE_ID_ORGANISATION = "1000";
 
@@ -126,7 +136,7 @@ public class PriceAcceptanceTest {
 
 	private static KafkaTemplate<Price, String> template;
 
-	final List<String> priceListMessageList = new ArrayList<>();
+	private List<String> priceListMessageList = null;
 
 	final List<String> messageTypes = new ArrayList<>();
 
@@ -143,30 +153,78 @@ public class PriceAcceptanceTest {
 	// Use this when testing in embedded mongo to put values into the lookup collection
 	@Before
 	public void setUpBeforeTest() throws Exception {
+        priceListMessageList = new ArrayList<>();
 		mockReferenceData();
 	}
 
 	@After
 	public void teardown() {
 	    priceRepository.delete(articleNo);
-		priceRepository.delete(articleNoDIRC);
+		//priceRepository.delete(articleNoDIRC);
 	}
 
 	private void forMessageType(final String messageType) {
 		messageTypes.add(messageType);
 	}
 
+    @Test
+    public void testOutOfSequenceMessagesWithSameLastUpdatedDatesAsExisting() throws Exception {
+        priceListMessageList = new ArrayList<>();
+        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
+        priceRepository.findByProductId(articleNo);
+        processMessage(i0020Topic, priceListMessageList);
+        expect(PriceFactory.getPriceListWithSameLastUpdatedDatesAsExistingPrice());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveOutOfSequencePrice_PriceList() throws Exception {
-
+    @Test
+    public void shouldSaveOutOfSequencePrice() throws Exception {
+        priceListMessageList = new ArrayList<>();
         addMessageFromFile(FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST, priceListMessageList);
         processMessage(i0020Topic, priceListMessageList);
-		expect(PriceFactory.getPriceListPrice());
-		assertActualIsExpected();
-	}
+        expect(PriceFactory.getPriceListPrice());
+        assertActualIsExpected();
+    }
 
-	private void mockReferenceData() throws Exception {
+
+    @Test
+    public void shouldSaveOutOfSequenceMessagesWithLastUpdatedDifferentThanExisting() throws Exception {
+        priceListMessageList = new ArrayList<>();
+       // addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
+        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_DIFF_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
+        processMessage(i0020Topic, priceListMessageList);
+        expect(PriceFactory.getPriceListWithDifferentLastUpdatedDatesAsExistingPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldNotSaveOutOfSequencePriceInTheSameDateRangeAsExisting() throws Exception {
+        priceListMessageList = new ArrayList<>();
+        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_DATE_RANGE_AS_EXISTING, priceListMessageList);
+        processMessage(i0020Topic, priceListMessageList);
+        expect(PriceFactory.getPriceListWithSameLastUpdatedDatesAsExistingPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldNotSaveOutOfSequencePriceWithDifferentDateRangeAsExisting() throws Exception {
+        priceListMessageList = new ArrayList<>();
+        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE, priceListMessageList);
+        processMessage(i0020Topic, priceListMessageList);
+        expect(PriceFactory.getPriceListWithSameLastUpdatedDatesAsExistingPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveOutOfSequencePriceWithFromDateEarlierThanExisting() throws Exception {
+        priceListMessageList = new ArrayList<>();
+        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_FROM_DATE_EARLIER_THAN_EXISTING, priceListMessageList);
+        processMessage(i0020Topic, priceListMessageList);
+        expect(PriceFactory.getPriceListWithFromDateEarlierThanExistingPrice());
+        assertActualIsExpected();
+    }
+
+    private void mockReferenceData() throws Exception {
 		mockOrganisationReferenceData();
 		mockPriceListReferenceData();
         mockOffsetData();
@@ -189,54 +247,9 @@ public class PriceAcceptanceTest {
     }
 
 
-    private void mockPriceData() throws Exception {
-        Price price = new Price();
-        price.setProductId(articleNo);
-        price.setCreatedTimeStamp(Instant.parse("2018-03-05T07:01:13Z"));
-        List<PriceHierarchy> priceHierarchies = new ArrayList<>();
-        PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setLevel(PriceEnums.Level.fromValue(LEVEL));
-        priceHierarchy.setNodeId(NODE_ID_PRICELIST);
-        List<PriceInfo> priceInfoList = new ArrayList<>();
-        PriceInfo priceInfo = createPriceInfo("2018-02-22", "2018-02-23", CREATION_DATE, "10");
-        priceInfoList.add(priceInfo);
-        priceInfo = createPriceInfo("2018-02-23", "2018-02-24", CREATION_DATE, "20");
-        priceInfoList.add(priceInfo);
-        priceInfo = createPriceInfo("2018-02-24", "2018-02-28", CREATION_DATE, "30");
-        priceInfoList.add(priceInfo);
-        priceInfo = createPriceInfo("2018-02-28", "2018-03-01", CREATION_DATE, "32");
-        priceInfoList.add(priceInfo);
-        priceInfo = createPriceInfo("2018-03-01", "2018-03-05", CREATION_DATE, "33");
-        priceInfoList.add(priceInfo);
-        priceInfo = createPriceInfo("2018-03-05", "2018-03-06", "2018-03-05T07:01:13.000Z", "28");
-        priceInfoList.add(priceInfo);
-        priceInfo = createPriceInfo("2018-03-06", "9999-12-31", "2018-03-05T07:01:13.000Z", "38");
-        priceInfoList.add(priceInfo);
-        priceHierarchy.setPriceInfoList(priceInfoList);
-        priceHierarchies.add(priceHierarchy);
-        price.setPriceHierarchies(priceHierarchies);
+    private void mockPriceData() {
+        Price price = PriceFactory.buildExistingPrice();
         priceRepository.save(price);
-    }
-
-    private PriceInfo createPriceInfo(String fromDate, String toDate, String creationDate, String amount) {
-        PriceInfo priceInfo = new PriceInfo();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        priceInfo.setValidFrom(LocalDate.parse(fromDate, formatter));
-        priceInfo.setValidTo(LocalDate.parse(toDate, formatter));
-        priceInfo.setLastUpdated(Instant.parse(creationDate));
-        priceInfo.setMessageId(MESSAGE_ID);
-        priceInfo.setUnitOfPrice(PriceEnums.UnitOfPrice.fromValue(UNIT_PRICE));
-        priceInfo.setMarkdownIndicator(MARK_DOWN_INDICATOR);
-        priceInfo.setConditionType(PriceEnums.ConditionType.fromValue(CONDITION_TYPE));
-        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.fromValue(CONDITION_TYPE_SAP));
-        List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-        PriceByCurrency priceByCurrency = new PriceByCurrency();
-        priceByCurrency.setAmount(new BigDecimal(amount));
-        priceByCurrency.setCurrency(CURRENCY);
-        priceByCurrency.setUnitQty(UNIT_QTY);
-        priceByCurrencyList.add(priceByCurrency);
-        priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-        return priceInfo;
     }
 
     private void mockPriceListReferenceData() throws Exception {

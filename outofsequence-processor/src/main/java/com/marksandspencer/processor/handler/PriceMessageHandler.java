@@ -53,9 +53,10 @@ public class PriceMessageHandler {
                 outOfSequenceOffset.setOffset(offsetList);
                 outOfSequenceOffsetRepository.save(outOfSequenceOffset);
 
-			} else {
-			    logger.info("Not processing as it is not an out of sequence message.");
-            }
+			}
+//			else {
+//			    logger.info("Not processing as it is not an out of sequence message.");
+//            }
 
 		} finally {
 			MDC.clear();

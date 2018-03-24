@@ -1,11 +1,14 @@
 package com.marksandspencer.processor;
 
 import com.marksandspencer.processor.configuration.AssortmentListIndicatorConfig;
+import com.marksandspencer.processor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.processor.domain.persistence.Price;
 import com.marksandspencer.processor.factory.M031RecordFactory;
 import com.marksandspencer.processor.factory.M032RecordFactory;
+import com.marksandspencer.processor.factory.OutOfSequenceOffsetFactory;
 import com.marksandspencer.processor.factory.PriceFactory;
 import com.marksandspencer.processor.kafka.Listener;
+import com.marksandspencer.processor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.processor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.domain.M031;
@@ -18,13 +21,13 @@ import org.javers.core.diff.Diff;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.After;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
@@ -38,6 +41,7 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -59,21 +63,16 @@ public class PriceIntegrationTest {
 	@Autowired
 	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
+    @Autowired
+    private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
+
 	private static String articleNo = "000000060121084006";
 
-	private final String priceListPriceMessage = "sample-price-pricelist.xml";
-
-	private final String storePriceMessage = "sample-price-store.xml";
-
-    private static String articleNoDIRC = "000000000022335090";
-
-	private final String organisationPriceMessage = "sample-price-organisation.xml";
-
-	private final String priceFileWithDirc = "sample-price-dirc.xml";
+	private final String priceListPriceMessage = "sample-price-out-of-sequence-pricelist.xml";
 
 	private static final String MODI = "MODI";
 
-	private static final String DIRC = "DIRC";
+
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -106,6 +105,8 @@ public class PriceIntegrationTest {
 	public void setUpBeforeTest() {
 		prepareM031Service();
 		prepareM032Service();
+        prepareOffsetData();
+        preparePriceData();
 	}
 
 	private void prepareM031Service() {
@@ -124,6 +125,20 @@ public class PriceIntegrationTest {
 		m032Service.save(new ArrayList<M032.M032Record>(recordList));
 	}
 
+	private void preparePriceData() {
+	    Price price = PriceFactory.buildExistingPrice();
+	    priceRepository.save(price);
+    }
+
+    private void prepareOffsetData()  {
+        OutOfSequenceOffset outOfSequenceOffset = OutOfSequenceOffsetFactory.buildOutOfSequenceOffset();
+        outOfSequenceOffsetRepository.save(outOfSequenceOffset);
+	}
+
+    private void mockOutOfSeqOffsetRepository(final String topic, final OutOfSequenceOffset outOfSequenceOffset) throws Exception {
+        when(outOfSequenceOffsetRepository.findOne(topic)).thenReturn(outOfSequenceOffset);
+    }
+
 	private void setAssortmentListIndicatorProperty() {
 		assortmentListIndicatorConfig.setAssortmentListIndicator(messageTypes);
 	}
@@ -131,15 +146,14 @@ public class PriceIntegrationTest {
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
-        priceRepository.delete(articleNoDIRC);
 	}
 
 	private void forMessageType(final String messageType) {
 		messageTypes.add(messageType);
 	}
 
-	@Ignore @Test
-	public void shouldSavePriceListPrice() throws Exception {
+	@Test
+	public void shouldSaveOutOfSequencePrice() throws Exception {
 		forMessageType(MODI);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(priceListPriceMessage);
@@ -167,25 +181,7 @@ public class PriceIntegrationTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertResponseForOrganisationPrice() {
-		final Price expectedPrice = PriceFactory.getOrganisationPrice();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-	private void assertResponseForStorePrice() {
-		final Price expectedPrice = PriceFactory.getStorePrice();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
-
-    private void assertResponseForDirc() {
-        final Price expectedPrice = PriceFactory.getPriceWithDirc();
-        final Price actuPrice = findByArticleNo(articleNoDIRC);
-        assertObjectsHaveSameData(expectedPrice, actuPrice);
-    }
-
-    private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
+	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
 		assertThat(diff.getChanges()).hasSize(0);

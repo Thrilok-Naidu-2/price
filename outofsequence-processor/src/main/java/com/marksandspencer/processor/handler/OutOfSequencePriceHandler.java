@@ -19,7 +19,6 @@ import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -121,8 +120,8 @@ public class OutOfSequencePriceHandler {
         List<PriceInfo> futureDatesList = new ArrayList<>();
         for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
             if (existingPriceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
-               priceInfoList.add(existingPriceInfo);
-             } else if (compareLastUpdated(existingPriceInfo, newPriceInfo)) {
+                priceInfoList.add(existingPriceInfo);
+            } else if (compareLastUpdated(existingPriceInfo, newPriceInfo)) {
                 pastDatesList.add(existingPriceInfo);
             } else {
                 futureDatesList.add(existingPriceInfo);
@@ -144,14 +143,13 @@ public class OutOfSequencePriceHandler {
     private List<PriceInfo> addNewPricesIfLastUpdatedNotEqualsExistingPrice(final List<PriceInfo> newPriceInfoList, final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo) {
         List<PriceInfo> updatedNewPriceInfoList = new ArrayList<>();
         updatedNewPriceInfoList.addAll(priceInfoList);
-        if(updatedNewPriceInfoList.size() > 0) {
+        if (updatedNewPriceInfoList.size() > 0) {
             for (PriceInfo priceInfo : newPriceInfoList) {
                 if (!priceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
                     updatedNewPriceInfoList.add(priceInfo);
                 }
             }
-        }
-        else{
+        } else {
             updatedNewPriceInfoList.addAll(newPriceInfoList);
         }
         return updatedNewPriceInfoList;
@@ -163,7 +161,7 @@ public class OutOfSequencePriceHandler {
 
     private List<PriceInfo> removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo, final Map<PriceInfo, PriceInfo> priceInfoMap) {
         List<PriceInfo> priceInfoList1 = priceInfoList;
-        for(PriceInfo priceInfo : priceInfoMap.keySet()){
+        for (PriceInfo priceInfo : priceInfoMap.keySet()) {
             priceInfoList1.remove(priceInfo);
             priceInfoList1.add(priceInfoMap.get(newPriceInfo));
 
@@ -179,6 +177,7 @@ public class OutOfSequencePriceHandler {
             if (checkIfFromDatesAreEqual(newPriceInfo, existingPriceInfo)) {
                 if (compareLastUpdated(newPriceInfo, existingPriceInfo)) {
                     priceInfoList.remove(newPriceInfo);
+              //      addExistingPrice = true;
                 }
                 break;
             }
@@ -222,7 +221,7 @@ public class OutOfSequencePriceHandler {
                 }
             }
             if (fromDateFound && toDateFound) {
-                updatedPriceInfo.remove(newPriceInfo);
+              //  updatedPriceInfo.remove(newPriceInfo);
                 updatedPriceInfo.addAll(futureDatesList);
             } else {
                 PriceInfo futurePriceInfo = futureDatesList.get(0);

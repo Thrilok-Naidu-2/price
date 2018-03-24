@@ -32,22 +32,11 @@ public class PriceHierarchyFactory {
         return priceHierarchy;
     }
 
-    public static PriceHierarchy buildFilteredPriceWithOutletSite() {
-        return buildPriceHierarchy(NODE_ID_Z205, PriceInfoFactory.buildPriceInfo());
-    }
 
     public static PriceHierarchy buildPriceListPriceHierarchy(final PriceInfo... priceInfos) {
         return buildPriceHierarchy(NODE_ID_Z205, PriceEnums.Level.PRICELIST, priceInfos);
     }
 
-    public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final PriceInfo... priceInfos) {
-        return buildPriceHierarchy(hierarchyType, PriceEnums.Level.STORE, priceInfos);
 
-    }
-
-    public static PriceHierarchy buildOrganisationPriceHierarchy(final PriceInfo... priceInfos) {
-        return buildPriceHierarchy(NODE_ID_Z200,  PriceEnums.Level.ORGANISATION, priceInfos);
-
-    }
 
 }
