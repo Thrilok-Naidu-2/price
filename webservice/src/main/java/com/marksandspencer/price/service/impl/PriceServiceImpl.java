@@ -54,7 +54,7 @@ public class PriceServiceImpl implements PriceService {
 
 	@Override
 	public Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
-		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level);
+		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final Price nodePrice = priceRetriever.getPrice(productId, nodeId);
 
 		final Price filteredPrice = filterPriceListByDate(nodePrice, startDate, endDate);
@@ -66,7 +66,7 @@ public class PriceServiceImpl implements PriceService {
 
 	@Override
 	public List<Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
-		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level);
+		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final List<Price> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
 			return nodePrices;
