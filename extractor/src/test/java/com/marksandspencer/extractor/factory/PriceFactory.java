@@ -28,6 +28,8 @@ public class PriceFactory {
 
 	private static final Instant CREATED_TIMESTAMP_RETAIL_TPR = InstantUtils.fromIsoDateTime("2017-12-13T07:01:13Z");
 
+	private static final LocalDate VALID_FROM_CREATED_TIMESTAMP_RETAIL_TPR = LocalDate.parse("2017-12-13");
+
 	private static final Instant CREATED_TIMESTAMP_DIRC = InstantUtils.fromIsoDateTime("2017-06-20T08:26:11Z");
 
 	private static final Instant CREATED_TIMESTAMP_PAST = CREATED_TIMESTAMP_DEFAULT.minusSeconds(SECONDS_IN_HOUR);
@@ -222,7 +224,10 @@ public class PriceFactory {
 	}
 
 	public static Price getExistingPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205, PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("EA", true,
+					PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20))
+		);
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
@@ -234,25 +239,27 @@ public class PriceFactory {
 	//Factory to Test Date Split
 	public static Price getPriceWithMainChainHierarchyTypeAndPastAndFutureDates() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_DEFAULT)
-						.validTo(VALID_TO_DATE_1)
-						.amount(new BigDecimal(AMOUNT_13))
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_2)
-						.validTo(VALID_TO_DATE_2)
-						.amount(new BigDecimal(AMOUNT_23))
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_3)
-						.validTo(VALID_TO_DATE_3)
-						.amount(new BigDecimal(AMOUNT_13))
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_4)
-						.amount(new BigDecimal(AMOUNT_23))
-						.build()
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("EA", true,
+					new PriceInfoBuilder()
+							.validFrom(VALID_FROM_DATE_DEFAULT)
+							.validTo(VALID_TO_DATE_1)
+							.amount(new BigDecimal(AMOUNT_13))
+							.build(),
+					new PriceInfoBuilder()
+							.validFrom(VALID_FROM_DATE_2)
+							.validTo(VALID_TO_DATE_2)
+							.amount(new BigDecimal(AMOUNT_23))
+							.build(),
+					new PriceInfoBuilder()
+							.validFrom(VALID_FROM_DATE_3)
+							.validTo(VALID_TO_DATE_3)
+							.amount(new BigDecimal(AMOUNT_13))
+							.build(),
+					new PriceInfoBuilder()
+							.validFrom(VALID_FROM_DATE_4)
+							.amount(new BigDecimal(AMOUNT_23))
+							.build()
+				)
 		);
 
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_FUTURE, priceHierarchy);
@@ -302,6 +309,24 @@ public class PriceFactory {
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_RETAIL_TPR, priceHierarchy);
 	}
 
+	public static Price getPriceWithTimestampUpdatedValidityDatesWithMainChainSiteAndRetailAndTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_CREATED_TIMESTAMP_RETAIL_TPR)
+						.validTo(VALID_TO_DATE_5)
+						.amount(new BigDecimal(AMOUNT_13))
+						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_1)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_23))
+						.build()
+		);
+
+		return PriceFactory.buildPrice(CREATED_TIMESTAMP_RETAIL_TPR, priceHierarchy);
+	}
+
 	public static Price getExpectedPriceWithMainChainSiteAndRetailAndTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
@@ -322,27 +347,29 @@ public class PriceFactory {
 
 	public static Price getPriceWithDirc() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
-				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_FROM_DIRC_1)
-						.validTo(VALID_TO_DATE_TO_DIRC_1)
-						.amount(new BigDecimal(DIRC_AMOUNT))
-						.priceTypeCondition(RETAIL)
-						.markdownIndicator(false)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_FROM_DIRC_2)
-						.validTo(VALID_TO_DATE_TO_DIRC_2)
-						.amount(new BigDecimal(DIRC_AMOUNT))
-						.priceTypeCondition(RETAIL)
-						.markdownIndicator(false)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_FROM_DIRC_3)
-						.validTo(VALID_TO_DATE_TO_DIRC_3)
-						.amount(new BigDecimal(DIRC_AMOUNT))
-						.priceTypeCondition(RETAIL)
-		                .markdownIndicator(false)
-						.build()
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("EA", true,
+					new PriceInfoBuilder()
+							.validFrom(VALID_TO_DATE_FROM_DIRC_1)
+							.validTo(VALID_TO_DATE_TO_DIRC_1)
+							.amount(new BigDecimal(DIRC_AMOUNT))
+							.priceTypeCondition(RETAIL)
+							.markdownIndicator(false)
+							.build(),
+					new PriceInfoBuilder()
+							.validFrom(VALID_TO_DATE_FROM_DIRC_2)
+							.validTo(VALID_TO_DATE_TO_DIRC_2)
+							.amount(new BigDecimal(DIRC_AMOUNT))
+							.priceTypeCondition(RETAIL)
+							.markdownIndicator(false)
+							.build(),
+					new PriceInfoBuilder()
+							.validFrom(VALID_TO_DATE_FROM_DIRC_3)
+							.validTo(VALID_TO_DATE_TO_DIRC_3)
+							.amount(new BigDecimal(DIRC_AMOUNT))
+							.priceTypeCondition(RETAIL)
+							.markdownIndicator(false)
+							.build()
+				)
 		);
 		priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
 		priceHierarchy.setNodeId(NODE_ID_Z205);

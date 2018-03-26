@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
@@ -89,30 +90,49 @@ public class PriceExtractor {
 
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
-		final List<I0020Message.Uom> uomsWithPrices = filterUomsForPrices(uoms, assortmentList);
+		final String activeUom = getActiveUom(assortmentList);
 
-		final List<PriceInfo> priceInfoList = uomsWithPrices.stream().map(uom -> createPriceInfo(uom)).findFirst().orElse(null);
-		priceHierarchy.setPriceInfoList(priceInfoList);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
+				.filter(this::isPricedUom)
+				.map(uom -> createPriceByUnitOfPrice(assortmentList, uom, activeUom))
+				.collect(Collectors.toList());
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}
 
-	private List<I0020Message.Uom> filterUomsForPrices(final List<I0020Message.Uom> uoms, final I0020Message.AssortmentList assortmentList) {
-		final String priceUom = getPricedUom(assortmentList);
-		return uoms.stream().filter(uom -> isEqualUom(uom, priceUom)).collect(Collectors.toList());
+	private String getActiveUom(final I0020Message.AssortmentList assortmentList) {
+		return isKgmUnitType(assortmentList.getUnitTypeCode()) ? Constant.KGM : assortmentList.getBaseUom();
 	}
 
-	private String getPricedUom(final I0020Message.AssortmentList assortmentList) {
-		return isKgmUnitType(assortmentList.getUnitTypeCode()) ? Constant.KGM : assortmentList.getBaseUom();
+	private boolean isPricedUom(final I0020Message.Uom uom) {
+		final String uomName = uom.getUom();
+		return uomName.equalsIgnoreCase(Constant.KGM) || uomName.equalsIgnoreCase(Constant.EA);
+	}
+
+	private PriceByUnitOfPrice createPriceByUnitOfPrice(final I0020Message.AssortmentList assortmentList, final I0020Message.Uom uom, final String activeUom) {
+		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+		priceByUnitOfPrice.setUnitOfPrice(uom.getUom());
+
+		final boolean isActive = uom.getUom().equalsIgnoreCase(activeUom);
+		priceByUnitOfPrice.setIsActive(isActive);
+
+		final List<PriceInfo> priceInfoList = createPriceInfo(uom);
+		priceByUnitOfPrice.setPriceInfoList(priceInfoList);
+
+		return priceByUnitOfPrice;
+	}
+
+	private List<I0020Message.Uom> filterUomsForPrices(final List<I0020Message.Uom> uoms) {
+		return uoms.stream()
+				.filter(this::isPricedUom)
+				.collect(Collectors.toList());
 	}
 
 	private boolean isKgmUnitType(final String unitTypeCode) {
 		return unitTypeCode != null && unitTypeCode.equals(Constant.UNIT_TYPE_CODE_CW);
-	}
-
-	private boolean isEqualUom(final I0020Message.Uom uom, final String uom2) {
-		return uom.getUom().equalsIgnoreCase(uom2);
 	}
 
 	private PriceEnums.Level getPriceLevel(final String nodeId) {
@@ -122,10 +142,6 @@ public class PriceExtractor {
 		} catch (final Exception e) {
 			throw new RuntimeException("Exception While getting price level from M032 ", e);
 		}
-	}
-
-	private boolean isUomMatchingBaseUom(I0020Message.Uom uom, final String baseUom) {
-		return uom.getUom().equalsIgnoreCase(baseUom);
 	}
 
 	private List<PriceInfo> createPriceInfo(I0020Message.Uom uom) {

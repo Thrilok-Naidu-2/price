@@ -17,7 +17,14 @@ public class I0020MessageAssembly {
 
 	private static final String outlet_siteNo = "Z205";
 
-	private static final String baseUom = "EA";
+	private static final String UOM_EA = "EA";
+
+	private static final String UOM_KGM = "KGM";
+
+	private static final String UNIT_TYPE_CODE_USED_FOR_KGM = "CW";
+
+	// just a sample value used here
+	private static final String UNIT_TYPE_CODE_USED_FOR_EA = "TP";
 
 	private static final String fullPriceConditionType = "VKP0";
 
@@ -41,8 +48,8 @@ public class I0020MessageAssembly {
 
 	public I0020Message assembleDataForMainChain(final List<String> assortmentListChangeIndicator) {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice(), createConditionValueDataForSinglePriceListwithFullPrice());
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
-		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList, assortmentListChangeIndicator.get(0));
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
 
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
@@ -58,8 +65,8 @@ public class I0020MessageAssembly {
 
 	public I0020Message assembleDataForMainChainWithMultipleCurrencies(final List<String> assortmentListChangeIndicator) {
 		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice(), createMultipleConditionValueDataForSinglePriceListwithFullPrice());
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
-		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList, assortmentListChangeIndicator.get(0));
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
 
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
@@ -79,8 +86,8 @@ public class I0020MessageAssembly {
 		List<I0020Message.Condition> markDownPriceCondition = i0020MessageCreation.createCondition(createConditionDataWithMarkDownPrice(), createConditionValueDataForMarkDownPrice());
 		conditionList.addAll(fullPriceCondition);
 		conditionList.addAll(markDownPriceCondition);
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
-		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, baseUom, uomList, assortmentListChangeIndicator.get(0));
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
 
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
@@ -99,13 +106,30 @@ public class I0020MessageAssembly {
 		List<I0020Message.Condition> markDownPriceCondition = i0020MessageCreation.createCondition(createConditionDataWithMarkDownPrice(), createConditionValueDataForMarkDownPrice());
 		conditionList.addAll(fullPriceCondition);
 		conditionList.addAll(markDownPriceCondition);
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(baseUom, conditionList);
-		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, baseUom, uomList, assortmentListChangeIndicator.get(0));
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, outlet_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
 
 		final I0020Message.Header header = new I0020Message.Header();
 		header.setCreatedAt(Instant.now());
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
+
+		final I0020Message i0020Message = new I0020Message();
+		i0020Message.setHeader(header);
+		i0020Message.setPayload(payload);
+		return i0020Message;
+	}
+
+	public I0020Message assembleDataWithKgmPrices(final List<String> assortmentListChangeIndicator) {
+		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice(), createConditionValueDataForSinglePriceListwithFullPrice());
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_KGM, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(articleNo, mainchain_siteNo, UOM_KGM, UNIT_TYPE_CODE_USED_FOR_KGM, uomList, assortmentListChangeIndicator.get(0));
+
+		final I0020Message.Payload payload = new I0020Message.Payload();
+		payload.setAssortmentList(assortmentList);
+
+		final I0020Message.Header header = new I0020Message.Header();
+		header.setCreatedAt(Instant.now());
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);

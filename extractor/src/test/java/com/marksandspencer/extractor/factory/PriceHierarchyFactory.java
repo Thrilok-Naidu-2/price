@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.configuration.Constant;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
@@ -11,42 +13,50 @@ public class PriceHierarchyFactory {
 
     private static final String NODE_ID_Z205 = "05";
 
-    public static PriceHierarchy buildPriceHierarchy(final PriceInfo... priceInfos) {
+    private static final String UNIT_OF_PRICE = Constant.EA;
+
+    private static final boolean IS_ACTIVE_PRICE = true;
+
+    public static PriceHierarchy buildPriceHierarchy(final PriceByUnitOfPrice... pricesByUnitOfPrice) {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         priceHierarchy.setNodeId(NODE_ID_Z205);
         priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
-        priceHierarchy.setPriceInfoList(Arrays.asList(priceInfos));
+        priceHierarchy.setPriceByUnitOfPriceList(Arrays.asList(pricesByUnitOfPrice));
         return priceHierarchy;
     }
 
-    private static PriceHierarchy buildPriceHierarchy(final String nodeId, final PriceEnums.Level level, final PriceInfo... priceInfos) {
-        final PriceHierarchy priceHierarchy = buildPriceHierarchy(priceInfos);
+    private static PriceHierarchy buildPriceHierarchy(final String nodeId, final PriceEnums.Level level, final PriceByUnitOfPrice... pricesByUnitOfPrice) {
+        final PriceHierarchy priceHierarchy = buildPriceHierarchy(pricesByUnitOfPrice);
         priceHierarchy.setNodeId(nodeId);
         priceHierarchy.setLevel(level);
         return priceHierarchy;
     }
 
-    public static PriceHierarchy buildPriceHierarchy(final String hierarchyType, final PriceInfo... priceInfos) {
-        final PriceHierarchy priceHierarchy = buildPriceHierarchy(priceInfos);
+    public static PriceHierarchy buildPriceHierarchy(final String hierarchyType, final PriceByUnitOfPrice... pricesByUnitOfPrice) {
+        final PriceHierarchy priceHierarchy = buildPriceHierarchy(pricesByUnitOfPrice);
         priceHierarchy.setNodeId(hierarchyType);
         return priceHierarchy;
     }
 
     public static PriceHierarchy buildFilteredPriceWithOutletSite() {
-        return buildPriceHierarchy(NODE_ID_Z205, PriceInfoFactory.buildPriceInfo());
+        final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, PriceInfoFactory.buildPriceInfo());
+        return buildPriceHierarchy(NODE_ID_Z205, priceByUnitOfPrice);
     }
 
     public static PriceHierarchy buildPriceListPriceHierarchy(final PriceInfo... priceInfos) {
-        return buildPriceHierarchy(NODE_ID_Z205, PriceEnums.Level.PRICELIST, priceInfos);
+        final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceInfos);
+        return buildPriceHierarchy(NODE_ID_Z205, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);
     }
 
     public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final PriceInfo... priceInfos) {
-        return buildPriceHierarchy(hierarchyType, PriceEnums.Level.STORE, priceInfos);
+        final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceInfos);
+        return buildPriceHierarchy(hierarchyType, PriceEnums.Level.STORE, priceByUnitOfPrice);
 
     }
 
     public static PriceHierarchy buildOrganisationPriceHierarchy(final PriceInfo... priceInfos) {
-        return buildPriceHierarchy(NODE_ID_Z200,  PriceEnums.Level.ORGANISATION, priceInfos);
+        final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceInfos);
+        return buildPriceHierarchy(NODE_ID_Z200,  PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
 
     }
 

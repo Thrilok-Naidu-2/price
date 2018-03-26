@@ -4,9 +4,10 @@ import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import org.apache.commons.lang.StringUtils;
 import org.slf4j.MDC;
@@ -18,6 +19,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 @Component
@@ -59,7 +61,14 @@ public class StorePriceExtractor {
 		final List<I0165Message.Uom> uoms = article.getUom();
 		final String baseUom = article.getBaseUom();
 		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo((uom))).findFirst().orElse(null);
-		priceHierarchy.setPriceInfoList(priceInfoList);
+
+		// todo store price
+		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+		priceByUnitOfPrice.setIsActive(true);
+		priceByUnitOfPrice.setUnitOfPrice("EA");
+		priceByUnitOfPrice.setPriceInfoList(priceInfoList);
+
+		priceHierarchy.setPriceByUnitOfPriceList(Arrays.asList(priceByUnitOfPrice));
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
 	}

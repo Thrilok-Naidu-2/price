@@ -23,10 +23,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.marksandspencer.extractor.configuration.Constant.DIRC;
 import static com.marksandspencer.extractor.configuration.Constant.GBP;
-import static com.marksandspencer.extractor.configuration.Constant.INIT;
-import static com.marksandspencer.extractor.configuration.Constant.MODI;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
@@ -34,7 +31,7 @@ import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.when;
 
 
-public class PriceExtractorTest {
+public abstract class PriceExtractorTest {
 
 	private static final String articleNo = "10010001";
 
@@ -108,65 +105,49 @@ public class PriceExtractorTest {
 		messageTypes.add(type);
 	}
 
+	protected abstract String getMessageType();
+
 	@Test
-	public void shouldReturnFullPriceForMainChainSiteModi() throws Exception {
-		forMessageType(MODI);
+	public void shouldReturnFullPriceForMainChainSite() throws Exception {
+		forMessageType(getMessageType());
 		validateShouldReturnFullPriceForMainChainSite();
 	}
 
 	@Test
-	public void shouldReturnFullPriceForMainChainSiteDirc() throws Exception {
-		forMessageType(DIRC);
-		validateShouldReturnFullPriceForMainChainSite();
-	}
-
-	@Test
-	public void shouldReturnPriceListWithFullPriceAndMarkDownPriceModi() throws Exception {
-		forMessageType(MODI);
+	public void shouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
+		forMessageType(getMessageType());
 		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice();
 	}
 
 	@Test
-	public void shouldReturnPriceListWithFullPriceAndMarkDownPriceDirc() throws Exception {
-		forMessageType(DIRC);
-		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice();
-	}
-
-	@Test
-	public void shouldReturnFullPriceForOutletSiteModi() throws Exception {
-		forMessageType(MODI);
-		validateShouldReturnFullPriceForOutletSite();
-	}
-
-	@Test
-	public void shouldReturnFullPriceForOutletSiteDirc() throws Exception {
-		forMessageType(DIRC);
+	public void shouldReturnFullPriceForOutletSite() throws Exception {
+		forMessageType(getMessageType());
 		validateShouldReturnFullPriceForOutletSite();
 	}
 
 	@Test
 	public void shouldReturnStorePrice() throws Exception {
-		forMessageType(MODI);
+		forMessageType(getMessageType());
 		validateShouldReturnStorePrice();
 	}
 
 	@Test
-	public void shouldReturnStorePriceDirc() throws Exception {
-		forMessageType(DIRC);
-		validateShouldReturnStorePrice();
-	}
-
-	@Test
-	public void shouldReturnStorePriceInit() throws Exception {
-		forMessageType(INIT);
-		validateShouldReturnStorePrice();
-	}
-
-	@Test
-	public void shouldReturnFullPriceForMainChainDircWithMultipleCurrencies() throws Exception {
-		forMessageType(DIRC);
+	public void shouldReturnFullPriceForMainChainWithMultipleCurrencies() throws Exception {
+		forMessageType(getMessageType());
 		validateShouldReturnFullPriceForMainChainWithMultipleCurrencies();
 	}
+//
+//	@Test
+//	public void shouldProcessKgmPrices() throws Exception {
+//		forMessageType(DIRC);
+//
+//		final I0020Message i0020Message = i0020MessageAssembly.assembleDataWithKgmPrices(messageTypes);
+//		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
+//		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
+//		final List<Price> priceList = priceExtractor.parse(i0020Message);
+//		assertPriceResponse(priceList, PRICE_LIST_KGM);
+//
+//	}
 
 	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(messageTypes);
@@ -213,7 +194,6 @@ public class PriceExtractorTest {
 
 	private void assertResponseForMainChainWithMultipleCurrencies(final List<Price> priceList) {
 		assertPriceResponseForMultipleCurrencies(priceList, pricelist_Z200);
-
 	}
 
 	private void assertResponseForOutletSite(final List<Price> priceList) {
@@ -332,7 +312,7 @@ public class PriceExtractorTest {
 			assertThat(price.getProductId(), is(articleNo));
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
 			assertThat(priceHierarchies.get(0).getNodeId(), is(nodeId));
-			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
+			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList();
 			assertPriceInfoResponse(priceInfos);
 		}
 	}
@@ -343,7 +323,7 @@ public class PriceExtractorTest {
 			assertThat(price.getProductId(), is(articleNo));
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
 			assertThat(priceHierarchies.get(0).getNodeId(), is(nodeId));
-			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceInfoList();
+			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList();
 			assertPriceInfoWithMultipleCurrenciesResponse(priceInfos);
 		}
 	}
