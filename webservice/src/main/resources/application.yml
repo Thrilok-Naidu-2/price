@@ -45,7 +45,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v8_MODI
+      collectionName: Price_v10_MODI
 
 security:
   azureConn: true
@@ -61,7 +61,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v6
+      collectionName: Price_v7
 
 security:
   azureConn: true
