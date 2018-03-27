@@ -15,12 +15,12 @@ public class OutOfSequenceOffsetFactory {
 
     public static OutOfSequenceOffset buildOutOfSequenceOffset() {
 
-    OutOfSequenceOffset outOfSequenceOffset =  new OutOfSequenceOffset();
-    ArrayList<String> offsetList = new ArrayList<>();
-    offsetList.add(OUT_OF_SEQ_OFFSET);
-    outOfSequenceOffset.setOffset(offsetList);
-    outOfSequenceOffset.setTopic(OUT_OF_SEQ_TOPIC);
-    return outOfSequenceOffset;
+        OutOfSequenceOffset outOfSequenceOffset =  new OutOfSequenceOffset();
+        ArrayList<String> offsetList = new ArrayList<>();
+        offsetList.add(OUT_OF_SEQ_OFFSET);
+        outOfSequenceOffset.setOffset(offsetList);
+        outOfSequenceOffset.setTopic(OUT_OF_SEQ_TOPIC);
+        return outOfSequenceOffset;
     }
 
 }

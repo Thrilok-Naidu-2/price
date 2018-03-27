@@ -2,10 +2,7 @@ package com.marksandspencer.processor;
 
 import com.marksandspencer.processor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.processor.domain.persistence.OutOfSequenceOffset;
-import com.marksandspencer.processor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.processor.domain.persistence.PriceEnums;
-import com.marksandspencer.processor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.processor.domain.persistence.PriceInfo;
+import com.marksandspencer.processor.domain.persistence.Price;
 import com.marksandspencer.processor.factory.PriceFactory;
 import com.marksandspencer.processor.kafka.Listener;
 import com.marksandspencer.processor.repository.OutOfSequenceOffsetRepository;
@@ -14,12 +11,12 @@ import com.marksandspencer.processor.repository.impl.PriceRepositoryImpl;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
-import com.marksandspencer.processor.domain.persistence.Price;
 import org.junit.After;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,10 +30,6 @@ import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -176,6 +169,7 @@ public class PriceAcceptanceTest {
         assertActualIsExpected();
     }
 
+    @Ignore
     @Test
     public void shouldSaveOutOfSequencePriceWithFromDateEarlierThanExisting() throws Exception {
         priceListMessageList = new ArrayList<>();
