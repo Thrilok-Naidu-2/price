@@ -160,22 +160,12 @@ public class PriceAcceptanceTest {
 	@After
 	public void teardown() {
 	    priceRepository.delete(articleNo);
-		//priceRepository.delete(articleNoDIRC);
 	}
 
 	private void forMessageType(final String messageType) {
 		messageTypes.add(messageType);
 	}
 
-    @Test
-    public void testOutOfSequenceMessagesWithSameLastUpdatedDatesAsExisting() throws Exception {
-        priceListMessageList = new ArrayList<>();
-        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
-        priceRepository.findByProductId(articleNo);
-        processMessage(i0020Topic, priceListMessageList);
-        expect(PriceFactory.getPriceListWithSameLastUpdatedDatesAsExistingPrice());
-        assertActualIsExpected();
-    }
 
     @Test
     public void shouldSaveOutOfSequencePrice() throws Exception {
@@ -186,6 +176,24 @@ public class PriceAcceptanceTest {
         assertActualIsExpected();
     }
 
+    @Test
+    public void shouldSaveOutOfSequencePriceWithFromDateEarlierThanExisting() throws Exception {
+        priceListMessageList = new ArrayList<>();
+        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_FROM_DATE_EARLIER_THAN_EXISTING, priceListMessageList);
+        processMessage(i0020Topic, priceListMessageList);
+        expect(PriceFactory.getPriceListWithFromDateEarlierThanExistingPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void testOutOfSequenceMessagesWithSameLastUpdatedDatesAsExisting() throws Exception {
+        priceListMessageList = new ArrayList<>();
+        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
+        priceRepository.findByProductId(articleNo);
+        processMessage(i0020Topic, priceListMessageList);
+        expect(PriceFactory.getPriceListWithSameLastUpdatedDatesAsExistingPrice());
+        assertActualIsExpected();
+    }
 
     @Test
     public void shouldSaveOutOfSequenceMessagesWithLastUpdatedDifferentThanExisting() throws Exception {
@@ -212,15 +220,6 @@ public class PriceAcceptanceTest {
         addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE, priceListMessageList);
         processMessage(i0020Topic, priceListMessageList);
         expect(PriceFactory.getPriceListWithSameLastUpdatedDatesAsExistingPrice());
-        assertActualIsExpected();
-    }
-
-    @Test
-    public void shouldSaveOutOfSequencePriceWithFromDateEarlierThanExisting() throws Exception {
-        priceListMessageList = new ArrayList<>();
-        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_FROM_DATE_EARLIER_THAN_EXISTING, priceListMessageList);
-        processMessage(i0020Topic, priceListMessageList);
-        expect(PriceFactory.getPriceListWithFromDateEarlierThanExistingPrice());
         assertActualIsExpected();
     }
 

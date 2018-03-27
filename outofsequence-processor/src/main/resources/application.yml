@@ -12,9 +12,9 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_v1_outofseq_v2
-      offsetCollectionName: Out_of_sequence_offset_v3
-      maxConnectionIdleTimeInMs: 1740000
+      collectionName: Price_out_of_sequence_v1
+      offsetCollectionName: Out_of_sequence_offset_v1
+      maxConnectionIdleTimeInMs: 60000
       nativeMongo: true
   log4j.category.org.springframework.data.document.mongodb: debug
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -32,13 +32,13 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: DEBUG
 kafka:
-  bootstrap-server: 51.140.97.12:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
   i0020:
     topic: I0020
   i0165:
     topic: I0165
-  group: local_priceextractor_01_outofseq_05
+  group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
 eventhub:
@@ -59,8 +59,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v1_outofseq_v2
-      offsetCollectionName: Out_of_sequence_offset_v3
+      collectionName: Price_out_of_sequence_v1_test
+      offsetCollectionName: Out_of_sequence_offset_v1_test
 
 security:
   azureConn: true
@@ -70,7 +70,7 @@ kafka:
   i0020:
     topic: I0020
   timeout: 10000
-  group: dev_priceextractor_08_MODI
+  group: dev_priceextractor_11_MODI
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
 
@@ -94,7 +94,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v11_outofseq
+      collectionName: Price_out_of_sequence_v1
+      offsetCollectionName: Out_of_sequence_offset_v1
 
 security:
   azureConn: true
@@ -102,7 +103,7 @@ security:
 kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: stage_priceextractor_v6_MODI
+  group: stage_priceextractor_v7_DIRC
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
@@ -121,7 +122,8 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v11_outofseq
+      collectionName: Price_out_of_sequence_v1
+      offsetCollectionName: Out_of_sequence_offset_v1
 
 
 kafka:
@@ -129,7 +131,7 @@ kafka:
   timeout: 10000
   i0020:
     topic: I0020
-  group: prod_priceextractor_v6_MODI
+  group: prod_priceextractor_v7_MODI
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
