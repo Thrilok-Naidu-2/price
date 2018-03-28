@@ -12,7 +12,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_out_of_sequence_v1
+      collectionName: Price_v11
       offsetCollectionName: Out_of_sequence_offset_v1
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
@@ -58,8 +58,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_out_of_sequence_v1_test
-      offsetCollectionName: Out_of_sequence_offset_v1_test
+      collectionName: Price_v10
+      offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
 
@@ -92,7 +92,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_out_of_sequence_v1
+      collectionName: Price_v7
       offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
@@ -100,7 +100,7 @@ security:
 kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: stage_priceextractor_v7_DIRC
+  group: stage_priceextractor_v7_MODI
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
@@ -119,16 +119,15 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_out_of_sequence_v1
+      collectionName: Price_v8
       offsetCollectionName: Out_of_sequence_offset_v1
-
 
 kafka:
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   i0020:
     topic: I0020
-  group: prod_priceextractor_v7_MODI
+  group: prod_priceextractor_v8_MODI
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
