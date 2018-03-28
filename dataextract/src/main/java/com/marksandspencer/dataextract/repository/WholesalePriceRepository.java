@@ -28,7 +28,7 @@ public interface WholesalePriceRepository extends MongoRepository<WholesalePrice
                        + "{priceHierarchies : {$elemMatch : {nodeId : {$in :  ?3 },  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
                     + "]}"
                     + "]}", count = true)
-    long count();
+    long count(String nodeId, String level, Date date, List<String> stores);
 
     @Query(value =
             "{ $or:["

@@ -20,8 +20,8 @@ public class WholesalePriceExtractQueries implements DataExtractQueries<Wholesal
 	}
 
 	@Override
-	public long count() {
-		return wholesalePriceRepository.count();
+	public long count(String nodeId, String level, Date date, List<String> stores) {
+		return wholesalePriceRepository.count(nodeId, level, date, stores);
 	}
 
 	@Override

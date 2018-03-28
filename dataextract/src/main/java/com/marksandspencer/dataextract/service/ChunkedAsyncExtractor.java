@@ -67,7 +67,7 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 			List<String> stores = priceProcessorHelper.getStoresForPriceList(priceList);
 			Date yesterday = priceProcessorHelper.getYesterday();
 
-			final List<Pageable> chunkRequests = chunker.getChunkRequests();
+			final List<Pageable> chunkRequests = chunker.getChunkRequests(salesOrg, priceList, yesterday, stores);
 
 			final ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>(chunkRequests.size());
 

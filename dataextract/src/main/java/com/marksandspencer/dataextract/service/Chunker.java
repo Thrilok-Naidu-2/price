@@ -28,8 +28,8 @@ public class Chunker<T> {
         this.chunkedProcessingConfig = chunkedProcessingConfig;
     }
 
-    public List<Pageable> getChunkRequests() {
-        long count = dataExtractQueries.count();
+    public List<Pageable> getChunkRequests(final String nodeId, final String priceList, final Date yesterday, final List<String> stores) {
+        long count = dataExtractQueries.count(nodeId, priceList, yesterday, stores);
 
         int chunkSize = chunkedProcessingConfig.getChunkSize();
 

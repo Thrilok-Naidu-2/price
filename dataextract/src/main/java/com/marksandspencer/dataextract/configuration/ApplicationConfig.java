@@ -18,7 +18,7 @@ import org.springframework.context.annotation.Configuration;
 import java.util.Collection;
 
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.dataextract"})
+@ComponentScan("com.marksandspencer.utils.middleware")
 public class ApplicationConfig {
 
 	@Value("${spring.data.mongodb.retailCollectionName}")
@@ -52,8 +52,6 @@ public class ApplicationConfig {
 		springBootMetricsCollector.register();
 		return springBootMetricsCollector;
 	}
-
-
 
 	/**
 	 * Servlet registration bean.

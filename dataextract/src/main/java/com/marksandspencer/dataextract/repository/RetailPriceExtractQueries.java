@@ -18,8 +18,8 @@ public class RetailPriceExtractQueries implements DataExtractQueries<RetailPrice
     }
 
     @Override
-    public long count() {
-        return retailPriceRepository.count();
+    public long count(String nodeId, String level, Date date, List<String> stores) {
+        return retailPriceRepository.count(nodeId, level, date, stores);
     }
 
     @Override

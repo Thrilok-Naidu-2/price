@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface DataExtractQueries<T> {
 
-	long count();
+	long count(String nodeId, String level, Date date, List<String> stores);
 
 	Page<T> findAll(Pageable pageable);
 

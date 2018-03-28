@@ -13,6 +13,12 @@ import java.util.List;
 @Repository
 public interface RetailPriceRepository extends MongoRepository<RetailPrice, String> {
 
+	/**
+
+	@Query(value = "{_id : \"000000000021034005\"}}", count = true)
+	long count();
+	 **/
+
 	@Query(value =
 			"{ $or:["
 					+ "{$and:["
@@ -28,7 +34,7 @@ public interface RetailPriceRepository extends MongoRepository<RetailPrice, Stri
 						+ "{priceHierarchies : {$elemMatch : {nodeId : {$in :  ?3 },  priceInfoList : { $elemMatch : { validTo : {$gt :  ?2 } } }}}}"
 					+ "]}"
 					+ "]}", count = true)
-	long count();
+	long count(String nodeId, String level, Date date, List<String> stores);
 
 	@Query(value =
 			"{ $or:["
