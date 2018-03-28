@@ -140,6 +140,42 @@ public class I0020MessageAssembly {
 		return i0020Message;
 	}
 
+	public I0020Message assembleDataWithEaPrices(final List<String> assortmentListChangeIndicator) {
+		I0020Message.Condition condition = ConditionFactory.createConditionForFullPrice();
+		final List<I0020Message.Condition> conditionList = Arrays.asList(condition);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, mainchain_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
+
+		final I0020Message.Payload payload = new I0020Message.Payload();
+		payload.setAssortmentList(assortmentList);
+
+		final I0020Message.Header header = new I0020Message.Header();
+		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
+
+		final I0020Message i0020Message = new I0020Message();
+		i0020Message.setHeader(header);
+		i0020Message.setPayload(payload);
+		return i0020Message;
+	}
+
+	public I0020Message assembleDataWithKgmPricesAndBaseUomIsEa(final List<String> assortmentListChangeIndicator) {
+		I0020Message.Condition condition = ConditionFactory.createConditionForFullPrice();
+		final List<I0020Message.Condition> conditionList = Arrays.asList(condition);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, mainchain_siteNo, UOM_KGM, UNIT_TYPE_CODE_USED_FOR_KGM, uomList, assortmentListChangeIndicator.get(0));
+
+		final I0020Message.Payload payload = new I0020Message.Payload();
+		payload.setAssortmentList(assortmentList);
+
+		final I0020Message.Header header = new I0020Message.Header();
+		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
+
+		final I0020Message i0020Message = new I0020Message();
+		i0020Message.setHeader(header);
+		i0020Message.setPayload(payload);
+		return i0020Message;
+	}
+
 	private List<Map<String, String>> createConditionDataForSinglePriceListwithFullPrice() {
 		final Map<String, String> conditionData = new HashMap();
 		conditionData.put("conditionType", fullPriceConditionType);

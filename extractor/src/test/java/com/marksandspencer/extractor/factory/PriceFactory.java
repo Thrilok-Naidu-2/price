@@ -371,9 +371,9 @@ public class PriceFactory {
 		return buildPrice(CREATED_TIMESTAMP_DIRC, PRODUCT_ID_DIRC, priceHierarchy);
 	}
 
-	public static Price getPriceWithUom(final String uom) {
+	public static Price getPriceWithUom(final String uom, final boolean isActive) {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
-				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, true,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, isActive,
 						PriceInfoFactory.buildPriceInfo()
 				)
 		);

@@ -85,7 +85,15 @@ public abstract class PriceExtractorTest {
 
 	private Price expected;
 
-	private static final Price PRICE_KGM = PriceFactory.getPriceWithUom("KGM");
+	private I0020Message message;
+
+	private List<Price> actual;
+
+	private static final Price PRICE_KGM = PriceFactory.getPriceWithUom("KGM", true);
+
+	private static final Price PRICE_EA = PriceFactory.getPriceWithUom("EA", true);
+
+	private static final Price PRICE_INACTIVE_EA = PriceFactory.getPriceWithUom("EA", false);
 
 	@Before
 	public void setup() throws Exception {
@@ -99,6 +107,7 @@ public abstract class PriceExtractorTest {
 		markdownPriceInfoWithMultipleCurrencies = createMarkDownPriceInfoWithMultipleCurrenciesForAssertion();
 
 		forMessageType(getMessageType());
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
 	}
 
 	private void forMessageType(final String type) {
@@ -134,24 +143,60 @@ public abstract class PriceExtractorTest {
 
 	@Test
 	public void shouldProcessKgmPrices() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataWithKgmPrices(messageTypes);
-		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message);
+		usingMessage(i0020MessageAssembly.assembleDataWithKgmPrices(messageTypes));
+		forPriceList(pricelist_Z200);
 
 		expect(PRICE_KGM);
 
-		assertThat(priceList.size(), is(1));
-		assertThat(priceList.get(0), is(expected));
+		parseMessage();
+
+		assertActualIsAsExpected();
+	}
+
+	@Test
+	public void shouldProcessKgmPricesWhenBaseUomIsEaAndUnitTypeCodeIsForKgm() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesAndBaseUomIsEa(messageTypes));
+		forPriceList(pricelist_Z200);
+
+		expect(PRICE_INACTIVE_EA);
+
+		parseMessage();
+
+		assertActualIsAsExpected();
+	}
+
+	@Test
+	public void shouldProcessEaPrices() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithEaPrices(messageTypes));
+		forPriceList(pricelist_Z200);
+		expect(PRICE_EA);
+		parseMessage();
+		assertActualIsAsExpected();
+	}
+
+	private void usingMessage(final I0020Message message) {
+		this.message = message;
+	}
+
+	private void forPriceList(final String priceList) throws Exception {
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(priceList);
 	}
 
 	private void expect(final Price expected) {
 		this.expected = expected;
 	}
 
+	private void parseMessage() {
+		actual = priceExtractor.parse(message);
+	}
+
+	private void assertActualIsAsExpected() {
+		assertThat(actual.size(), is(1));
+		assertThat(actual.get(0), is(expected));
+	}
+
 	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(messageTypes);
-		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertPriceListResponseForPromotionalPrice(priceList);
@@ -159,7 +204,6 @@ public abstract class PriceExtractorTest {
 
 	private void validateShouldReturnFullPriceForOutletSite() throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet(messageTypes);
-		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z205);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForOutletSite(priceList);
@@ -167,7 +211,6 @@ public abstract class PriceExtractorTest {
 
 	private void validateShouldReturnFullPriceForMainChainSite() throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain(messageTypes);
-		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForMainChainSite(priceList);
@@ -175,7 +218,6 @@ public abstract class PriceExtractorTest {
 
 	private void validateShouldReturnFullPriceForMainChainWithMultipleCurrencies() throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChainWithMultipleCurrencies(messageTypes);
-		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
 		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
 		final List<Price> priceList = priceExtractor.parse(i0020Message);
 		assertResponseForMainChainWithMultipleCurrencies(priceList);
