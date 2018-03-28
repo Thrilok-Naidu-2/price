@@ -117,7 +117,7 @@ public class PriceExtractor {
 		priceByUnitOfPrice.setUnitOfPrice(uom.getUom());
 
 		final boolean isActive = uom.getUom().equalsIgnoreCase(activeUom);
-		priceByUnitOfPrice.setIsActive(isActive);
+		priceByUnitOfPrice.setActive(isActive);
 
 		final List<PriceInfo> priceInfoList = createPriceInfo(uom);
 		priceByUnitOfPrice.setPriceInfoList(priceInfoList);

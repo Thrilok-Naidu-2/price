@@ -88,7 +88,7 @@ public class PriceAssembler {
 	private PriceByUnitOfPrice createPriceByUnitOfPrice(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceInfo> updatedPriceInfoList) {
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 		priceByUnitOfPrice.setUnitOfPrice(existingPriceByUnitOfPrice.getUnitOfPrice());
-		priceByUnitOfPrice.setIsActive(existingPriceByUnitOfPrice.isActive());
+		priceByUnitOfPrice.setActive(existingPriceByUnitOfPrice.isActive());
 		priceByUnitOfPrice.setPriceInfoList(updatedPriceInfoList);
 
 		return priceByUnitOfPrice;

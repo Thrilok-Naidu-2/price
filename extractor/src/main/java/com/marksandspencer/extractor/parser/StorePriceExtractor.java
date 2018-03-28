@@ -64,7 +64,7 @@ public class StorePriceExtractor {
 
 		// todo store price
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
-		priceByUnitOfPrice.setIsActive(true);
+		priceByUnitOfPrice.setActive(true);
 		priceByUnitOfPrice.setUnitOfPrice("EA");
 		priceByUnitOfPrice.setPriceInfoList(priceInfoList);
 
