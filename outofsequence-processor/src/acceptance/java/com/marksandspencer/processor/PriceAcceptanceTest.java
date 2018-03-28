@@ -43,8 +43,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("test")
 public class PriceAcceptanceTest {
 
-    public static final String CREATION_DATE = "2018-02-22T10:44:40.000Z";
-
     @Autowired
 	private Listener listener;
 
@@ -67,8 +65,6 @@ public class PriceAcceptanceTest {
 	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
 	private static String articleNo = "000000060121084006";
-
-	private static String articleNoDIRC = "000000000022335090";
 
 	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST = "sample-price-out-of-sequence-pricelist.xml";
 
@@ -94,25 +90,7 @@ public class PriceAcceptanceTest {
 
     private static final String OUT_OF_SEQ_OFFSET = "0";
 
-    private static final String LEVEL = "PRICELIST";
-
     private static final String MODI = "MODI";
-
-	private static final String CURRENCY = "GBP";
-
-    private static final int UNIT_QTY = 1;
-
-    private static final String UNIT_PRICE = "EA";
-
-    private static final boolean MARK_DOWN_INDICATOR = false;
-
-    private static final String CONDITION_TYPE = "RETAIL";
-
-    private static final String CONDITION_TYPE_SAP = "VKP0";
-
-    private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
-
-
 
     @ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -168,14 +146,12 @@ public class PriceAcceptanceTest {
         expect(PriceFactory.getPriceListPrice());
         assertActualIsExpected();
     }
-
-    @Ignore
     @Test
     public void shouldSaveOutOfSequencePriceWithFromDateEarlierThanExisting() throws Exception {
         priceListMessageList = new ArrayList<>();
-        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_FROM_DATE_EARLIER_THAN_EXISTING, priceListMessageList);
+        addMessageFromFile(FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST, priceListMessageList);
         processMessage(i0020Topic, priceListMessageList);
-        expect(PriceFactory.getPriceListWithFromDateEarlierThanExistingPrice());
+        expect(PriceFactory.getPriceListPrice());
         assertActualIsExpected();
     }
 
