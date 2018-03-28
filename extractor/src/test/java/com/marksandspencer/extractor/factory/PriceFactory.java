@@ -18,26 +18,21 @@ public class PriceFactory {
 
 	private static final LocalDate VALID_TO_DATE_DEFAULT = LocalDate.parse("9999-12-31");
 
-	private static final String PRODUCT_ID_DEFAULT = "000000060121084006";
-
 	private static final String PRODUCT_ID_DIRC = "000000000022335090";
 
 	private static final int SECONDS_IN_HOUR = 3600;
-
-	private static final Instant CREATED_TIMESTAMP_DEFAULT = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13Z");
-
+	
 	private static final Instant CREATED_TIMESTAMP_RETAIL_TPR = InstantUtils.fromIsoDateTime("2017-12-13T07:01:13Z");
 
 	private static final LocalDate VALID_FROM_CREATED_TIMESTAMP_RETAIL_TPR = LocalDate.parse("2017-12-13");
 
 	private static final Instant CREATED_TIMESTAMP_DIRC = InstantUtils.fromIsoDateTime("2017-06-20T08:26:11Z");
 
-	private static final Instant CREATED_TIMESTAMP_PAST = CREATED_TIMESTAMP_DEFAULT.minusSeconds(SECONDS_IN_HOUR);
+	private static final Instant CREATED_TIMESTAMP_PAST = PriceValues.CREATED_TIMESTAMP.minusSeconds(SECONDS_IN_HOUR);
 
-	private static final Instant CREATED_TIMESTAMP_FUTURE = CREATED_TIMESTAMP_DEFAULT.plusSeconds(SECONDS_IN_HOUR);
+	private static final Instant CREATED_TIMESTAMP_FUTURE = PriceValues.CREATED_TIMESTAMP.plusSeconds(SECONDS_IN_HOUR);
 
 	private static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
-
 
 	private static final String AMOUNT_13 = "13.00";
 
@@ -128,14 +123,14 @@ public class PriceFactory {
 	}
 
 	private static Price buildPrice(final Instant createdTimestamp, final PriceHierarchy... priceHierarchies) {
-		final Price price = buildPrice(createdTimestamp, PRODUCT_ID_DEFAULT, priceHierarchies);
+		final Price price = buildPrice(createdTimestamp, PriceValues.ARTICLE_NUMBER, priceHierarchies);
 
 		return price;
 	}
 
 	public static Price getPriceListPrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
-		return buildPrice(CREATED_TIMESTAMP_DEFAULT, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
 	public static Price getPriceListPriceWithTpr() {
@@ -151,23 +146,23 @@ public class PriceFactory {
 						.validFrom(VALID_FROM_DATE_2)
 						.amount(new BigDecimal(AMOUNT_23))
 						.build());
-		return buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainSite() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
-		return buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainAndMultipleCurrencies() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES);
-		return buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
 	public static Price getPriceWithMultipleCurrenciesInSameDateRange() {
 		final PriceHierarchy priceHierarchy1 = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE1, PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE2);
 		final PriceHierarchy priceHierarchy2 = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE3);
-		return buildPrice(CREATED_TIMESTAMP_MULTIPLE_CURRENCIES, PRODUCT_ID_DEFAULT, priceHierarchy1, priceHierarchy2);
+		return buildPrice(CREATED_TIMESTAMP_MULTIPLE_CURRENCIES, PriceValues.ARTICLE_NUMBER, priceHierarchy1, priceHierarchy2);
 	}
 
 
@@ -186,7 +181,7 @@ public class PriceFactory {
 						.build()
 		);
 
-		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
 	public static Price getPriceListPriceWithCurrentAndFutureDatedRecords() {
@@ -208,7 +203,7 @@ public class PriceFactory {
 		final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE);
 
-		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, priceListPriceHierarchy, organisationPriceHierarchy);
+		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, priceListPriceHierarchy, organisationPriceHierarchy);
 	}
 
 	public static Price getPriceListAndOutOfSequenceOrganisationPrice() {
@@ -228,12 +223,12 @@ public class PriceFactory {
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("EA", true,
 					PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20))
 		);
-		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
 	public static Price getExistingPriceWithSameHierarchyType() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
-		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, priceHierarchy);
+		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
 	//Factory to Test Date Split
@@ -267,7 +262,7 @@ public class PriceFactory {
 
 	public static Price getOrganisationPrice() {
 		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE);
-		return PriceFactory.buildPrice(CREATED_TIMESTAMP_DEFAULT, organisationPriceHierarchy);
+		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, organisationPriceHierarchy);
 	}
 
 	public static Price getStorePrice() {
@@ -374,5 +369,15 @@ public class PriceFactory {
 		priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
 		priceHierarchy.setNodeId(NODE_ID_Z205);
 		return buildPrice(CREATED_TIMESTAMP_DIRC, PRODUCT_ID_DIRC, priceHierarchy);
+	}
+
+	public static Price getPriceWithUom(final String uom) {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, true,
+						PriceInfoFactory.buildPriceInfo()
+				)
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
 	}
 }

@@ -1,0 +1,33 @@
+package com.marksandspencer.extractor.factory;
+
+import com.marksandspencer.utils.datetime.DateUtils;
+import com.marksandspencer.utils.datetime.InstantUtils;
+
+import java.time.Instant;
+import java.time.LocalDate;
+
+public final class PriceValues {
+
+    public static final String ARTICLE_NUMBER = "000000060121084006";
+
+    private static final String CREATED_TIMESTAMP_STRING = "2017-05-12T07:01:13Z";
+
+    public static final Instant CREATED_TIMESTAMP = InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP_STRING);
+
+    public static final String VALID_FROM_STRING = "20170512";
+
+    public static final LocalDate VALID_FROM = DateUtils.parseStringIntoLocalDate(VALID_FROM_STRING);
+
+    public static final String VALID_TO_STRING = "20170729";
+
+    public static final LocalDate VALID_TO = DateUtils.parseStringIntoLocalDate(VALID_TO_STRING);
+
+    public static final String AMOUNT = "33.00";
+
+    public static final String CURRENCY = "GBP";
+
+    public static final String QUANTITY = "1";
+
+    private PriceValues() {}
+
+}

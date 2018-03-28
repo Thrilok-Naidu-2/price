@@ -79,14 +79,12 @@ public class StorePriceExtractor {
 
 	private static List<PriceInfo> createPriceInfo(I0165Message.Uom uom) {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
-		final String unitOfPrice = uom.getStdUom();
 		boolean markdownIndicator = false;
 
 		List<I0165Message.Promotion> promotions = uom.getPromotion();
 		try {
 			for (I0165Message.Promotion promotion : promotions) {
 				final PriceInfo priceInfo = new PriceInfo();
-				priceInfo.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(unitOfPrice));
 				priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(promotion.getConditionType()));
 				if (promotion.getMarkdownIndicator() != null) {
 					markdownIndicator = promotion.getMarkdownIndicator().equalsIgnoreCase("Y");

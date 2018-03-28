@@ -11,32 +11,27 @@ import java.util.ArrayList;
 
 public class PriceInfoBuilder {
 
-    private LocalDate validFrom;
+    private LocalDate validFrom = PriceValues.VALID_FROM;
 
-    private LocalDate validTo = LocalDate.parse("9999-12-31");
+    private LocalDate validTo = PriceValues.VALID_TO;
 
-    private BigDecimal amount = new BigDecimal("30.00");
+    private BigDecimal amount = new BigDecimal(PriceValues.AMOUNT);
 
     private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
     private static final BigDecimal AMOUNT_2 = new BigDecimal("2.10");
 
-
-
     private PriceEnums.ConditionType priceTypeCondition = PriceEnums.ConditionType.RETAIL;
 
-    private String currency = "GBP";
+    private String currency = PriceValues.CURRENCY;
 
     private static final String CURRENCY_EURO = "EUR";
 
-    private int unitQty = 1;
-
-    private PriceEnums.UnitOfPrice unitOfPrice = PriceEnums.UnitOfPrice.EA;
+    private int unitQty = Integer.parseInt(PriceValues.QUANTITY);
 
     private boolean markdownIndicator;
 
     private PriceEnums.ConditionTypeSap conditionTypeSap = PriceEnums.ConditionTypeSap.VKP0;
-
 
     public PriceInfoBuilder validFrom(final LocalDate date) {
         this.validFrom = date;
@@ -68,11 +63,6 @@ public class PriceInfoBuilder {
         return this;
     }
 
-    public PriceInfoBuilder unitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice) {
-        this.unitOfPrice = unitOfPrice;
-        return this;
-    }
-
     public PriceInfoBuilder markdownIndicator(final boolean markdownIndicator) {
         this.markdownIndicator = markdownIndicator;
         return this;
@@ -96,7 +86,6 @@ public class PriceInfoBuilder {
         priceByCurrency.setCurrency(currency);
         priceByCurrencyList.add(priceByCurrency);
         priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-        priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         priceInfo.setConditionTypeSap(conditionTypeSap);
         return priceInfo;
@@ -107,7 +96,6 @@ public class PriceInfoBuilder {
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
         priceInfo.setConditionType(priceTypeCondition);
-        priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
         final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
@@ -131,7 +119,6 @@ public class PriceInfoBuilder {
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
         priceInfo.setConditionType(priceTypeCondition);
-        priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
         final PriceByCurrency priceByCurrency1 = new PriceByCurrency();

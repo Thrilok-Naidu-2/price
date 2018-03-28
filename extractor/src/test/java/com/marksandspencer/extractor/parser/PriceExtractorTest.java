@@ -8,8 +8,9 @@ import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.factory.I0020MessageAssembly;
+import com.marksandspencer.extractor.factory.messages.retail.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.I0165MessageAssembly;
+import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import org.junit.Before;
@@ -38,12 +39,6 @@ public abstract class PriceExtractorTest {
 	private static final String pricelist_Z200 = "1000";
 
 	private static final String pricelist_Z205 = "05";
-
-	private static final String mainchain = "MAINCHAIN";
-
-	private static final String outlet = "OUTLET";
-
-	private static final String TEMPORARY_PRICE_REDUCTION = "TPR";
 
 	private static final String fromDate = "2017-05-09";
 
@@ -88,6 +83,10 @@ public abstract class PriceExtractorTest {
 
 	private List<String> messageTypes = new ArrayList<>();
 
+	private Price expected;
+
+	private static final Price PRICE_KGM = PriceFactory.getPriceWithUom("KGM");
+
 	@Before
 	public void setup() throws Exception {
 		MockitoAnnotations.initMocks(this);
@@ -99,6 +98,7 @@ public abstract class PriceExtractorTest {
 		markdownPriceInfo = createMarkDownPriceInfoForAssertion();
 		markdownPriceInfoWithMultipleCurrencies = createMarkDownPriceInfoWithMultipleCurrenciesForAssertion();
 
+		forMessageType(getMessageType());
 	}
 
 	private void forMessageType(final String type) {
@@ -109,45 +109,45 @@ public abstract class PriceExtractorTest {
 
 	@Test
 	public void shouldReturnFullPriceForMainChainSite() throws Exception {
-		forMessageType(getMessageType());
 		validateShouldReturnFullPriceForMainChainSite();
 	}
 
 	@Test
 	public void shouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
-		forMessageType(getMessageType());
 		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice();
 	}
 
 	@Test
 	public void shouldReturnFullPriceForOutletSite() throws Exception {
-		forMessageType(getMessageType());
 		validateShouldReturnFullPriceForOutletSite();
 	}
 
 	@Test
 	public void shouldReturnStorePrice() throws Exception {
-		forMessageType(getMessageType());
 		validateShouldReturnStorePrice();
 	}
 
 	@Test
 	public void shouldReturnFullPriceForMainChainWithMultipleCurrencies() throws Exception {
-		forMessageType(getMessageType());
 		validateShouldReturnFullPriceForMainChainWithMultipleCurrencies();
 	}
-//
-//	@Test
-//	public void shouldProcessKgmPrices() throws Exception {
-//		forMessageType(DIRC);
-//
-//		final I0020Message i0020Message = i0020MessageAssembly.assembleDataWithKgmPrices(messageTypes);
-//		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
-//		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-//		final List<Price> priceList = priceExtractor.parse(i0020Message);
-//		assertPriceResponse(priceList, PRICE_LIST_KGM);
-//
-//	}
+
+	@Test
+	public void shouldProcessKgmPrices() throws Exception {
+		final I0020Message i0020Message = i0020MessageAssembly.assembleDataWithKgmPrices(messageTypes);
+		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
+		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
+		final List<Price> priceList = priceExtractor.parse(i0020Message);
+
+		expect(PRICE_KGM);
+
+		assertThat(priceList.size(), is(1));
+		assertThat(priceList.get(0), is(expected));
+	}
+
+	private void expect(final Price expected) {
+		this.expected = expected;
+	}
 
 	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
 		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(messageTypes);
@@ -252,7 +252,6 @@ public abstract class PriceExtractorTest {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(LocalDate.parse(fromDate));
 		priceInfo.setValidTo(LocalDate.parse(todate));
-		priceInfo.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
 		return priceInfo;
 	}
 

@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
-import com.marksandspencer.extractor.factory.I0020MessageAssembly;
+import com.marksandspencer.extractor.factory.messages.retail.I0020MessageAssembly;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import org.junit.Before;

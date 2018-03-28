@@ -18,7 +18,6 @@ public class PriceInfoFactory {
 
 	private static final LocalDate VALID_TO_DATE_2 = LocalDate.parse("2025-12-31");
 
-
 	private static final PriceEnums.ConditionType TEMP_PRICE_REDUCTION = PriceEnums.ConditionType.TPR;
 
 	private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");

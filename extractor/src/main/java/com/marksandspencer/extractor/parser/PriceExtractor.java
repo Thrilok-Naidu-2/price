@@ -146,14 +146,12 @@ public class PriceExtractor {
 
 	private List<PriceInfo> createPriceInfo(I0020Message.Uom uom) {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
-		final String unitOfPrice = uom.getUom();
 		boolean markdownIndicator = false;
 
 		List<I0020Message.Condition> uomConditions = uom.getConditions();
 		try {
 			for (I0020Message.Condition condition : uomConditions) {
 				final PriceInfo priceInfo = new PriceInfo();
-				priceInfo.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(unitOfPrice));
 				priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
 				if (condition.getMarkdownIndicator() != null) {
 					markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");

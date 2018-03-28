@@ -23,9 +23,6 @@ public class PriceInfo {
 	private List<PriceByCurrency> priceByCurrencyList;
 
 	@JsonProperty
-	private PriceEnums.UnitOfPrice unitOfPrice;
-
-	@JsonProperty
 	private boolean markdownIndicator;
 
 	@JsonProperty
@@ -53,14 +50,6 @@ public class PriceInfo {
 
 	public void setPriceByCurrencyList(final List<PriceByCurrency> priceByCurrencyList) {
 		this.priceByCurrencyList = priceByCurrencyList;
-	}
-
-	public PriceEnums.UnitOfPrice getUnitOfPrice() {
-		return unitOfPrice;
-	}
-
-	public void setUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
-		this.unitOfPrice = unitOfPrice;
 	}
 
 	public PriceEnums.ConditionType getConditionType() {
@@ -95,7 +84,6 @@ public class PriceInfo {
 				+ ", validTo='" + validTo.toString() + '\''
 				+ ", conditionType='" + conditionType + '\''
 				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
-				+ ", unitOfPrice='" + unitOfPrice + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
 				+ ", conditionTypeSap='" + conditionTypeSap + '\''
 				+ '}';
@@ -114,7 +102,6 @@ public class PriceInfo {
 				.append(validTo, priceInfo.validTo)
 				.append(conditionType, priceInfo.conditionType)
 				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
-				.append(unitOfPrice, priceInfo.unitOfPrice)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
 				.append(conditionTypeSap, priceInfo.conditionTypeSap)
 				.isEquals();
@@ -127,7 +114,6 @@ public class PriceInfo {
 				.append(validTo)
 				.append(conditionType)
 				.append(priceByCurrencyList)
-				.append(unitOfPrice)
 				.append(markdownIndicator)
 				.append(conditionTypeSap)
 				.toHashCode();
