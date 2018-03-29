@@ -103,9 +103,11 @@ public class PriceFactory {
 
 	private static final String UNIT_OF_PRICE_EA = "EA";
 
-	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).build();
+	private static PriceInfo PRICE_INFO_FULL_PRICE = new PriceInfoBuilder().build();
 
-	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).buildWithMultipleCurrencies();
+	private static PriceInfo PRICE_INFO_MARKDOWN_PRICE = new PriceInfoBuilder().isMarkdownPrice().build();
+
+	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES = new PriceInfoBuilder().buildWithMultipleCurrencies();
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE1 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).validTo(VALID_TO_DATE_8).amount(AMOUNT_30).buildWithMultipleCurrencies();
 
@@ -149,13 +151,23 @@ public class PriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
-	public static Price getPriceWithMainChainSite() {
+	public static Price getPriceWithFullAndMarkdown() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE, PRICE_INFO_MARKDOWN_PRICE);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
+	public static Price getOutletPrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
+	public static Price getPriceWithMainChainSite() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
 	public static Price getPriceWithMainChainAndMultipleCurrencies() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 

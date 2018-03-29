@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.ConditionFactory;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -56,7 +55,7 @@ public class I0020MessageAssembly {
 		payload.setAssortmentList(assortmentList);
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -73,7 +72,7 @@ public class I0020MessageAssembly {
 		payload.setAssortmentList(assortmentList);
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -89,7 +88,7 @@ public class I0020MessageAssembly {
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
 
 		final I0020Message i0020Message = new I0020Message();
 		i0020Message.setHeader(header);
@@ -98,13 +97,13 @@ public class I0020MessageAssembly {
 	}
 
 	public I0020Message assembleDataForOutlet(final List<String> assortmentListChangeIndicator) {
-		final List<I0020Message.Condition> conditionList = Arrays.asList(ConditionFactory.createConditionForFullPrice(), ConditionFactory.createConditionForMarkdownPrice());
+		final List<I0020Message.Condition> conditionList = Arrays.asList(ConditionFactory.createConditionForFullPrice());
 
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, outlet_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
 
 		final I0020Message.Header header = new I0020Message.Header();
-		header.setCreatedAt(Instant.now());
+		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
 		final I0020Message.Payload payload = new I0020Message.Payload();
 		payload.setAssortmentList(assortmentList);
 

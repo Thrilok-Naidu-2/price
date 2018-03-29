@@ -20,7 +20,7 @@ public class PriceHierarchyFactory {
     public static PriceHierarchy buildPriceHierarchy(final PriceByUnitOfPrice... pricesByUnitOfPrice) {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         priceHierarchy.setNodeId(NODE_ID_Z200);
-        priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
+        priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
         priceHierarchy.setPriceByUnitOfPriceList(Arrays.asList(pricesByUnitOfPrice));
         return priceHierarchy;
     }

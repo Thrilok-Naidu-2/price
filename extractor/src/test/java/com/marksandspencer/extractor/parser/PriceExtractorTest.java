@@ -89,6 +89,14 @@ public abstract class PriceExtractorTest {
 
 	private List<Price> actual;
 
+	private static final Price PRICE_FULL = PriceFactory.getPriceWithMainChainSite();
+
+	private static final Price PRICE_FULL_AND_MARKDOWN = PriceFactory.getPriceWithFullAndMarkdown();
+
+	private static final Price PRICE_OUTLET = PriceFactory.getOutletPrice();
+
+	private static final Price PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
+
 	private static final Price PRICE_KGM = PriceFactory.getPriceWithUom("KGM", true);
 
 	private static final Price PRICE_EA = PriceFactory.getPriceWithUom("EA", true);
@@ -98,7 +106,8 @@ public abstract class PriceExtractorTest {
 	@Before
 	public void setup() throws Exception {
 		MockitoAnnotations.initMocks(this);
-		when(m032Service.contains(anyString())).thenReturn(false);
+		when(m032Service.contains("05")).thenReturn(false);
+		when(m032Service.contains("1000")).thenReturn(true);
 		i0020MessageAssembly = new I0020MessageAssembly();
 		i0165MessageAssembly = new I0165MessageAssembly();
 		fullPriceInfo = createFullPriceInfoForAssertion();
@@ -118,17 +127,37 @@ public abstract class PriceExtractorTest {
 
 	@Test
 	public void shouldReturnFullPriceForMainChainSite() throws Exception {
-		validateShouldReturnFullPriceForMainChainSite();
+		usingMessage(i0020MessageAssembly.assembleDataForMainChain(messageTypes));
+		forPriceList(pricelist_Z200);
+
+		expect(PRICE_FULL);
+
+		parseMessage();
+
+		assertActualIsAsExpected();
+
 	}
 
 	@Test
 	public void shouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
-		validateShouldReturnPriceListWithFullPriceAndMarkDownPrice();
+		usingMessage(i0020MessageAssembly.assembleDataForPriceMarkDown(messageTypes));
+		forPriceList(pricelist_Z200);
+
+		expect(PRICE_FULL_AND_MARKDOWN);
+
+		parseMessage();
+		assertActualIsAsExpected();
 	}
 
 	@Test
 	public void shouldReturnFullPriceForOutletSite() throws Exception {
-		validateShouldReturnFullPriceForOutletSite();
+		usingMessage(i0020MessageAssembly.assembleDataForOutlet(messageTypes));
+		forPriceList(pricelist_Z205);
+
+		expect(PRICE_OUTLET);
+
+		parseMessage();
+		assertActualIsAsExpected();
 	}
 
 	@Test
@@ -138,7 +167,13 @@ public abstract class PriceExtractorTest {
 
 	@Test
 	public void shouldReturnFullPriceForMainChainWithMultipleCurrencies() throws Exception {
-		validateShouldReturnFullPriceForMainChainWithMultipleCurrencies();
+		usingMessage(i0020MessageAssembly.assembleDataForMainChainWithMultipleCurrencies(messageTypes));
+		forPriceList(pricelist_Z200);
+
+		expect(PRICE_MULTIPLE_CURRENCIES);
+
+		parseMessage();
+		assertActualIsAsExpected();
 	}
 
 	@Test
@@ -193,34 +228,6 @@ public abstract class PriceExtractorTest {
 	private void assertActualIsAsExpected() {
 		assertThat(actual.size(), is(1));
 		assertThat(actual.get(0), is(expected));
-	}
-
-	private void validateShouldReturnPriceListWithFullPriceAndMarkDownPrice() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForPriceMarkDown(messageTypes);
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message);
-		assertPriceListResponseForPromotionalPrice(priceList);
-	}
-
-	private void validateShouldReturnFullPriceForOutletSite() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForOutlet(messageTypes);
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z205);
-		final List<Price> priceList = priceExtractor.parse(i0020Message);
-		assertResponseForOutletSite(priceList);
-	}
-
-	private void validateShouldReturnFullPriceForMainChainSite() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChain(messageTypes);
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message);
-		assertResponseForMainChainSite(priceList);
-	}
-
-	private void validateShouldReturnFullPriceForMainChainWithMultipleCurrencies() throws Exception {
-		final I0020Message i0020Message = i0020MessageAssembly.assembleDataForMainChainWithMultipleCurrencies(messageTypes);
-		when(m031Service.getPriceListFromSiteRef(anyString())).thenReturn(pricelist_Z200);
-		final List<Price> priceList = priceExtractor.parse(i0020Message);
-		assertResponseForMainChainWithMultipleCurrencies(priceList);
 	}
 
 	private  void validateShouldReturnStorePrice() throws Exception {

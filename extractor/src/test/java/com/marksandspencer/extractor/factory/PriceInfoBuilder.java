@@ -73,6 +73,12 @@ public class PriceInfoBuilder {
         return this;
     }
 
+    public PriceInfoBuilder isMarkdownPrice() {
+        return amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
+                .priceTypeCondition(PriceEnums.ConditionType.TPR)
+                .conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
+    }
+
     public PriceInfo build() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
