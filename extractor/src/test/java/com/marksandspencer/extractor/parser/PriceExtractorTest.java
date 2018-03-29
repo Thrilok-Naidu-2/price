@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import org.junit.Test;
 
@@ -12,19 +11,11 @@ public class PriceExtractorTest extends AbstractPriceExtractorTest {
 
 //	private I0165MessageAssembly i0165MessageAssembly;
 
-	private static final Price PRICE_FULL = PriceFactory.getPriceWithMainChainSite();
-
-	private static final Price PRICE_FULL_AND_MARKDOWN = PriceFactory.getPriceWithFullAndMarkdown();
-
-	private static final Price PRICE_OUTLET = PriceFactory.getOutletPrice();
-
-	private static final Price PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
-
 	@Test
-	public void shouldReturnPriceForMainchainMessage() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleDataForMainChain(messageTypes));
+	public void shouldReturnPriceForOrganisationMessage() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleOrganisationData(messageTypes));
 
-		expect(PRICE_FULL);
+		expect(PriceFactory.getPriceWithMainChainSite());
 
 		parseMessage();
 
@@ -33,9 +24,9 @@ public class PriceExtractorTest extends AbstractPriceExtractorTest {
 
 	@Test
 	public void shouldReturnPricesForPriceListMessageWithFullPriceAndMarkdownPrice() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleDataForPriceMarkDown(messageTypes));
+		usingMessage(i0020MessageAssembly.assembleDataWithFullPriceAndMarkdown(messageTypes));
 
-		expect(PRICE_FULL_AND_MARKDOWN);
+		expect(PriceFactory.getPriceWithFullAndMarkdown());
 
 		parseMessage();
 		assertActualIsAsExpected();
@@ -43,9 +34,9 @@ public class PriceExtractorTest extends AbstractPriceExtractorTest {
 
 	@Test
 	public void shouldReturnPriceForPriceListMessageWithFullPrice() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleDataForOutlet(messageTypes));
+		usingMessage(i0020MessageAssembly.assemblePriceListData(messageTypes));
 
-		expect(PRICE_OUTLET);
+		expect(PriceFactory.getOutletPrice());
 
 		parseMessage();
 		assertActualIsAsExpected();
@@ -58,9 +49,9 @@ public class PriceExtractorTest extends AbstractPriceExtractorTest {
 
 	@Test
 	public void shouldReturnPriceForMainchainMessageWithMultipleCurrencies() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleDataForMainChainWithMultipleCurrencies(messageTypes));
+		usingMessage(i0020MessageAssembly.assembleOrganisationDataWithMultipleCurrencies(messageTypes));
 
-		expect(PRICE_MULTIPLE_CURRENCIES);
+		expect(PriceFactory.getPriceWithMainChainAndMultipleCurrencies());
 
 		parseMessage();
 		assertActualIsAsExpected();
