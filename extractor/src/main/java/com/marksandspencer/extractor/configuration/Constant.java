@@ -14,4 +14,8 @@ public class Constant {
 
 	public static final String MODI = "MODI";
 
+	public static final String DIRC = "DIRC";
+
+	public static final String INIT = "INIT";
+
 }
