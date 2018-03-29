@@ -43,6 +43,10 @@ public class PriceInfoBuilder {
         return this;
     }
 
+    public PriceInfoBuilder validToEndOfTime() {
+        return validTo(PriceValues.END_OF_TIME);
+    }
+
     public PriceInfoBuilder amount(final BigDecimal amount) {
         this.amount = amount;
         return this;

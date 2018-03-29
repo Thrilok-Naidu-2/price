@@ -2,9 +2,12 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import org.junit.Test;
 
-public class UnitOfMeasurePriceExtractorTest extends AbstractPriceExtractorTest {
+public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtractorTest {
+
+    private final I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
 
     @Test
     public void shouldReturnPriceWithKgmUom() throws Exception {

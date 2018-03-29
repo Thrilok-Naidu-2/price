@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
+import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
@@ -19,8 +20,8 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class StorePriceExtractor {
@@ -59,18 +60,44 @@ public class StorePriceExtractor {
 		priceHierarchy.setNodeId(nodeId);
 		priceHierarchy.setLevel(PriceEnums.Level.STORE);
 		final List<I0165Message.Uom> uoms = article.getUom();
-		final String baseUom = article.getBaseUom();
-		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo((uom))).findFirst().orElse(null);
 
-		// todo store price
-		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
-		priceByUnitOfPrice.setActive(true);
-		priceByUnitOfPrice.setUnitOfPrice("EA");
-		priceByUnitOfPrice.setPriceInfoList(priceInfoList);
+		final String activeUom = getActiveUom(article);
 
-		priceHierarchy.setPriceByUnitOfPriceList(Arrays.asList(priceByUnitOfPrice));
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
+				.filter(this::isPricedUom)
+				.map(uom -> createPriceByUnitOfPrice(uom, activeUom))
+				.collect(Collectors.toList());
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
+	}
+
+	private boolean isPricedUom(final I0165Message.Uom uom) {
+		final String uomName = uom.getStdUom();
+		return uomName.equalsIgnoreCase(Constant.KGM) || uomName.equalsIgnoreCase(Constant.EA);
+	}
+
+	private PriceByUnitOfPrice createPriceByUnitOfPrice(final I0165Message.Uom uom, final String activeUom) {
+		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+		priceByUnitOfPrice.setUnitOfPrice(uom.getStdUom());
+
+		final boolean isActive = uom.getStdUom().equalsIgnoreCase(activeUom);
+		priceByUnitOfPrice.setActive(isActive);
+
+		final List<PriceInfo> priceInfoList = createPriceInfo(uom);
+		priceByUnitOfPrice.setPriceInfoList(priceInfoList);
+
+		return priceByUnitOfPrice;
+	}
+
+	private String getActiveUom(final I0165Message.Article article) {
+		return isKgmUnitType(article.getUnitTypeCode()) ? Constant.KGM : article.getBaseUom();
+	}
+
+	private boolean isKgmUnitType(final String unitTypeCode) {
+		return unitTypeCode != null && unitTypeCode.equals(Constant.UNIT_TYPE_CODE_CW);
 	}
 
 	private boolean isUomMatchingBaseUom(I0165Message.Uom uom, final String baseUom) {

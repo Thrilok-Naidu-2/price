@@ -1,15 +1,17 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import org.junit.Test;
 
-
-public class PriceExtractorTest extends AbstractPriceExtractorTest {
+public class PriceExtractorTest extends AbstractRetailPriceExtractorTest {
 
 //	@InjectMocks
 //	private StorePriceExtractor storePriceExtractor;
 
 //	private I0165MessageAssembly i0165MessageAssembly;
+
+	private I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
 
 	@Test
 	public void shouldReturnPriceForOrganisationMessage() throws Exception {

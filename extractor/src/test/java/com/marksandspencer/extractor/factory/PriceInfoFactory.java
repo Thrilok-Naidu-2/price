@@ -32,9 +32,17 @@ public class PriceInfoFactory {
 				.build();
 	}
 
+	public static PriceInfo buildPriceInfoValidToEndOfTime() {
+		return new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_1)
+				.validToEndOfTime()
+				.build();
+	}
+
 	public static PriceInfo buildUpdatedPriceInfo() {
 		return new PriceInfoBuilder()
 				.validFrom(LocalDate.now().plusDays(2))
+				.validToEndOfTime()
 				.amount(AMOUNT_13)
 				.build();
 	}
@@ -56,6 +64,7 @@ public class PriceInfoFactory {
 	private static PriceInfo buildMergedPriceInfo2() {
 		return new PriceInfoBuilder()
 				.validFrom(LocalDate.now().plusDays(2))
+				.validToEndOfTime()
 				.amount(AMOUNT_13)
 				.build();
 	}
@@ -171,12 +180,12 @@ public class PriceInfoFactory {
 
 	public static PriceInfo buildStorePriceInfoList() {
 		return new PriceInfoBuilder()
-				.validFrom(VALID_FROM_DATE_3)
-				.validTo(VALID_TO_DATE_2)
+				.validFrom(PriceValues.VALID_FROM)
+				.validTo(PriceValues.VALID_TO)
 				.priceTypeCondition(TEMP_PRICE_REDUCTION)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
-				.amount(AMOUNT_14)
-				.currency("EUR")
+				.amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
+				.currency(PriceValues.CURRENCY)
 				.build();
 	}
 

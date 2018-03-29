@@ -2,16 +2,13 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.configuration.Constant;
-import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceValues;
-import com.marksandspencer.extractor.factory.messages.retail.I0020MessageAssembly;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import org.junit.Before;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
@@ -34,18 +31,11 @@ public abstract class AbstractPriceExtractorTest {
     @Mock
     private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
-    @InjectMocks
-    private PriceExtractor priceExtractor;
-
     private Price expected;
-
-    private I0020Message message;
 
     protected List<String> messageTypes = new ArrayList<>();
 
-    private List<Price> actual;
-
-    protected I0020MessageAssembly i0020MessageAssembly;
+    protected List<Price> actual;
 
     @Parameterized.Parameter
     public String messageType;
@@ -64,8 +54,6 @@ public abstract class AbstractPriceExtractorTest {
         MockitoAnnotations.initMocks(this);
         setupM032Service();
         setupM031Service();
-        i0020MessageAssembly = new I0020MessageAssembly();
-//		i0165MessageAssembly = new I0165MessageAssembly();
 
         forMessageType(messageType);
         when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
@@ -85,16 +73,8 @@ public abstract class AbstractPriceExtractorTest {
         messageTypes.add(type);
     }
 
-    protected void usingMessage(final I0020Message message) {
-        this.message = message;
-    }
-
     protected void expect(final Price expected) {
         this.expected = expected;
-    }
-
-    protected void parseMessage() {
-        actual = priceExtractor.parse(message);
     }
 
     protected void assertActualIsAsExpected() {

@@ -31,7 +31,7 @@ public class PriceHelperTest {
 
 	@Test
 	public void shouldReturnPriceInfoWithSplitandMergedDates() {
-		List<PriceInfo> priceInfoList = Arrays.asList(PriceInfoFactory.buildPriceInfo());
+		List<PriceInfo> priceInfoList = Arrays.asList(PriceInfoFactory.buildPriceInfoValidToEndOfTime());
 		List<PriceInfo> updatedPriceInfoList = Arrays.asList(PriceInfoFactory.buildUpdatedPriceInfo());
 		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.buildMergedPriceInfoList();
 		List<PriceInfo> mergedPriceInfoDates = priceHelper.splitAndMergeDates(priceInfoList, updatedPriceInfoList);

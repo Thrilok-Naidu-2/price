@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.factory.messages.retail;
+package com.marksandspencer.extractor.factory.messages.assembler.retail;
 
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
