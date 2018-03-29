@@ -48,7 +48,7 @@ public class I0020MessageAssembly {
 	I0020MessageCreation i0020MessageCreation = new I0020MessageCreation();
 
 	public I0020Message assembleDataForMainChain(final List<String> assortmentListChangeIndicator) {
-		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice(), createConditionValueDataForSinglePriceListwithFullPrice());
+		final List<I0020Message.Condition> conditionList = Arrays.asList(ConditionFactory.createConditionForFullPrice());
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, mainchain_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
 
@@ -65,7 +65,7 @@ public class I0020MessageAssembly {
 	}
 
 	public I0020Message assembleDataForMainChainWithMultipleCurrencies(final List<String> assortmentListChangeIndicator) {
-		final List<I0020Message.Condition> conditionList = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice(), createMultipleConditionValueDataForSinglePriceListwithFullPrice());
+		final List<I0020Message.Condition> conditionList = Arrays.asList(ConditionFactory.createConditionForFullPriceWithMultipleCurrencies());
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, mainchain_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
 
@@ -82,11 +82,7 @@ public class I0020MessageAssembly {
 	}
 
 	public I0020Message assembleDataForPriceMarkDown(final List<String> assortmentListChangeIndicator) {
-		final List<I0020Message.Condition> conditionList = new ArrayList<>();
-		List<I0020Message.Condition> fullPriceCondition = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice(), createConditionValueDataForSinglePriceListwithFullPrice());
-		List<I0020Message.Condition> markDownPriceCondition = i0020MessageCreation.createCondition(createConditionDataWithMarkDownPrice(), createConditionValueDataForMarkDownPrice());
-		conditionList.addAll(fullPriceCondition);
-		conditionList.addAll(markDownPriceCondition);
+		final List<I0020Message.Condition> conditionList = Arrays.asList(ConditionFactory.createConditionForFullPrice(), ConditionFactory.createConditionForMarkdownPrice());
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, mainchain_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
 
@@ -102,11 +98,8 @@ public class I0020MessageAssembly {
 	}
 
 	public I0020Message assembleDataForOutlet(final List<String> assortmentListChangeIndicator) {
-		final List<I0020Message.Condition> conditionList = new ArrayList<>();
-		List<I0020Message.Condition> fullPriceCondition = i0020MessageCreation.createCondition(createConditionDataForSinglePriceListwithFullPrice(), createConditionValueDataForSinglePriceListwithFullPrice());
-		List<I0020Message.Condition> markDownPriceCondition = i0020MessageCreation.createCondition(createConditionDataWithMarkDownPrice(), createConditionValueDataForMarkDownPrice());
-		conditionList.addAll(fullPriceCondition);
-		conditionList.addAll(markDownPriceCondition);
+		final List<I0020Message.Condition> conditionList = Arrays.asList(ConditionFactory.createConditionForFullPrice(), ConditionFactory.createConditionForMarkdownPrice());
+
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(UOM_EA, conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, outlet_siteNo, UOM_EA, UNIT_TYPE_CODE_USED_FOR_EA, uomList, assortmentListChangeIndicator.get(0));
 

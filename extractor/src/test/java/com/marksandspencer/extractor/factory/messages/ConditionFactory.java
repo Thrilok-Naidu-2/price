@@ -9,22 +9,67 @@ public class ConditionFactory {
 
     private static final String CONDITION_TYPE_FULL_PRICE = "VKP0";
 
-    public static I0020Message.Condition createConditionForFullPrice() {
-        final I0020Message.Condition condition = new I0020Message.Condition();
-        condition.setConditionType(CONDITION_TYPE_FULL_PRICE);
-        condition.setValidFromDate(PriceValues.VALID_FROM_STRING);
-        condition.setValidToDate(PriceValues.VALID_TO_STRING);
+    private static final String CONDITION_TYPE_MARKDOWN_PRICE = "VKA0";
 
-        final I0020Message.ConditionValue conditionValue = createConditionValueForFullPrice();
+    public static I0020Message.Condition createConditionForFullPrice() {
+        final I0020Message.Condition condition = getConditionForFullPrice();
+
+        final I0020Message.ConditionValue conditionValue = createConditionValueForFullPrice(PriceValues.CURRENCY);
         condition.setConditionValues(Arrays.asList(conditionValue));
 
         return condition;
     }
 
-    private static I0020Message.ConditionValue createConditionValueForFullPrice() {
+    public static I0020Message.Condition createConditionForFullPriceWithMultipleCurrencies() {
+        final I0020Message.Condition condition = getConditionForFullPrice();
+
+        final I0020Message.ConditionValue conditionValueGbp = createConditionValueForFullPrice(PriceValues.CURRENCY);
+        final I0020Message.ConditionValue conditionValueEur = createConditionValueForFullPrice("EUR");
+        condition.setConditionValues(Arrays.asList(conditionValueGbp, conditionValueEur));
+
+        return condition;
+    }
+
+    public static I0020Message.Condition createConditionForMarkdownPrice() {
+        final I0020Message.Condition condition = getConditionForMarkdownPrice();
+
+        final I0020Message.ConditionValue conditionValue = createConditionValueForMarkdownPrice(PriceValues.CURRENCY);
+        condition.setConditionValues(Arrays.asList(conditionValue));
+
+        return condition;
+    }
+
+    private static I0020Message.Condition getConditionForFullPrice() {
+        final I0020Message.Condition condition = new I0020Message.Condition();
+        condition.setConditionType(CONDITION_TYPE_FULL_PRICE);
+        condition.setValidFromDate(PriceValues.VALID_FROM_STRING);
+        condition.setValidToDate(PriceValues.VALID_TO_STRING);
+
+        return condition;
+    }
+
+    private static I0020Message.Condition getConditionForMarkdownPrice() {
+        final I0020Message.Condition condition = new I0020Message.Condition();
+        condition.setConditionType(CONDITION_TYPE_MARKDOWN_PRICE);
+        condition.setValidFromDate(PriceValues.VALID_FROM_STRING);
+        condition.setValidToDate(PriceValues.VALID_TO_STRING);
+
+        return condition;
+    }
+
+    private static I0020Message.ConditionValue createConditionValueForFullPrice(final String currency) {
         final I0020Message.ConditionValue conditionValue = new I0020Message.ConditionValue();
         conditionValue.setAmount(PriceValues.AMOUNT);
-        conditionValue.setCurrencyKey(PriceValues.CURRENCY);
+        conditionValue.setCurrencyKey(currency);
+        conditionValue.setQuantity(PriceValues.QUANTITY);
+
+        return conditionValue;
+    }
+
+    private static I0020Message.ConditionValue createConditionValueForMarkdownPrice(final String currency) {
+        final I0020Message.ConditionValue conditionValue = new I0020Message.ConditionValue();
+        conditionValue.setAmount(PriceValues.AMOUNT_MARKDOWN);
+        conditionValue.setCurrencyKey(currency);
         conditionValue.setQuantity(PriceValues.QUANTITY);
 
         return conditionValue;

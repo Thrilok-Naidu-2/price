@@ -24,6 +24,8 @@ public final class PriceValues {
 
     public static final String AMOUNT = "33.00";
 
+    public static final String AMOUNT_MARKDOWN = "13.00";
+
     public static final String CURRENCY = "GBP";
 
     public static final String QUANTITY = "1";

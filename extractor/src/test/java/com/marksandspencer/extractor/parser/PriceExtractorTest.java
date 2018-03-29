@@ -8,9 +8,10 @@ import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.factory.messages.retail.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.I0165MessageAssembly;
 import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.extractor.factory.messages.retail.I0020MessageAssembly;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import org.junit.Before;
@@ -20,7 +21,6 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -292,8 +292,8 @@ public abstract class PriceExtractorTest {
 
 	private PriceInfo createPriceInfoForAssertion() {
 		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setValidFrom(LocalDate.parse(fromDate));
-		priceInfo.setValidTo(LocalDate.parse(todate));
+		priceInfo.setValidFrom(PriceValues.VALID_FROM);
+		priceInfo.setValidTo(PriceValues.VALID_TO);
 		return priceInfo;
 	}
 
@@ -310,9 +310,9 @@ public abstract class PriceExtractorTest {
 	private List<PriceByCurrency> createFullPriceWithMultipleCurrenciesForAssertion() {
 		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 		final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
-		priceByCurrency1.setCurrency(GBP);
-		priceByCurrency1.setUnitQty(UNIT_QUANTITY);
-		priceByCurrency1.setAmount(new BigDecimal(fullpriceAmount));
+		priceByCurrency1.setCurrency(PriceValues.CURRENCY);
+		priceByCurrency1.setUnitQty(Integer.parseInt(PriceValues.QUANTITY));
+		priceByCurrency1.setAmount(new BigDecimal(PriceValues.AMOUNT));
 		priceByCurrencyList.add(priceByCurrency1);
 //		final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
 //		priceByCurrency2.setCurrency(CURRENCY_EURO);
@@ -325,9 +325,9 @@ public abstract class PriceExtractorTest {
 	private List<PriceByCurrency> createMarkDownPriceByCurrencyForAssertion() {
 		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
-		priceByCurrency.setCurrency(GBP);
-		priceByCurrency.setUnitQty(UNIT_QUANTITY);
-		priceByCurrency.setAmount(new BigDecimal(markdownAmount));
+		priceByCurrency.setCurrency(PriceValues.CURRENCY);
+		priceByCurrency.setUnitQty(Integer.parseInt(PriceValues.QUANTITY));
+		priceByCurrency.setAmount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN));
 		priceByCurrencyList.add(priceByCurrency);
 		return priceByCurrencyList;
 	}
@@ -350,7 +350,7 @@ public abstract class PriceExtractorTest {
 	private void assertPriceResponse(final List<Price> priceList, String nodeId) {
 		assertTrue(priceList.size() > 0);
 		for (Price price: priceList) {
-			assertThat(price.getProductId(), is(articleNo));
+			assertThat(price.getProductId(), is(PriceValues.ARTICLE_NUMBER));
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
 			assertThat(priceHierarchies.get(0).getNodeId(), is(nodeId));
 			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList();
@@ -361,7 +361,7 @@ public abstract class PriceExtractorTest {
 	private void assertPriceResponseForMultipleCurrencies(final List<Price> priceList, String nodeId) {
 		assertTrue(priceList.size() > 0);
 		for (Price price: priceList) {
-			assertThat(price.getProductId(), is(articleNo));
+			assertThat(price.getProductId(), is(PriceValues.ARTICLE_NUMBER));
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies();
 			assertThat(priceHierarchies.get(0).getNodeId(), is(nodeId));
 			final List<PriceInfo> priceInfos = priceHierarchies.get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList();
