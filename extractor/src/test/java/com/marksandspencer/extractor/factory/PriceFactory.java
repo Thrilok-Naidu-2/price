@@ -244,29 +244,27 @@ public class PriceFactory {
 	}
 
 	//Factory to Test Date Split
-	public static Price getPriceWithMainChainHierarchyTypeAndPastAndFutureDates() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
-				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("EA", true,
-					new PriceInfoBuilder()
-							.validFrom(VALID_FROM_DATE_DEFAULT)
-							.validTo(VALID_TO_DATE_1)
-							.amount(new BigDecimal(AMOUNT_13))
-							.build(),
-					new PriceInfoBuilder()
-							.validFrom(VALID_FROM_DATE_2)
-							.validTo(VALID_TO_DATE_2)
-							.amount(new BigDecimal(AMOUNT_23))
-							.build(),
-					new PriceInfoBuilder()
-							.validFrom(VALID_FROM_DATE_3)
-							.validTo(VALID_TO_DATE_3)
-							.amount(new BigDecimal(AMOUNT_13))
-							.build(),
-					new PriceInfoBuilder()
-							.validFrom(VALID_FROM_DATE_4)
-							.amount(new BigDecimal(AMOUNT_23))
-							.build()
-				)
+	public static Price getPriceWithPriceListHierarchyTypeAndPastAndFutureDates() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_DEFAULT)
+						.validTo(VALID_TO_DATE_1)
+						.amount(new BigDecimal(AMOUNT_13))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_2)
+						.validTo(VALID_TO_DATE_2)
+						.amount(new BigDecimal(AMOUNT_23))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_3)
+						.validTo(VALID_TO_DATE_3)
+						.amount(new BigDecimal(AMOUNT_13))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_4)
+						.amount(new BigDecimal(AMOUNT_23))
+						.build()
 		);
 
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_FUTURE, priceHierarchy);

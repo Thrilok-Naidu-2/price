@@ -23,9 +23,9 @@ public final class PriceValues {
 
     public static final LocalDate VALID_FROM_ISO_DATE = LocalDate.parse(VALID_FROM_ISO_DATE_STRING, DateTimeFormatter.ISO_DATE);
 
-    public static final String VALID_TO_STRING = "20170729";
+    public static final String VALID_TO_STRING = "99991231";
 
-    public static final String VALID_TO_ISO_DATE_STRING = "2017-07-29";
+    public static final String VALID_TO_ISO_DATE_STRING = "9999-12-31";
 
     public static final LocalDate VALID_TO = DateUtils.parseStringIntoLocalDate(VALID_TO_STRING);
 
@@ -33,7 +33,7 @@ public final class PriceValues {
 
     public static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
 
-    public static final String AMOUNT = "33.00";
+    public static final String AMOUNT = "30.00";
 
     public static final String AMOUNT_MARKDOWN = "13.00";
 

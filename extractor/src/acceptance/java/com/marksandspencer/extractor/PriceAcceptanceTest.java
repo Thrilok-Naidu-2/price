@@ -93,11 +93,11 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_EMPTY = "empty-price.xml";
 
-	private static final String SITE_NO_ORGANISATION = "Z205";
+	private static final String SITE_NO_ORGANISATION = "Z200";
 
 	private static final String NODE_ID_ORGANISATION = "1000";
 
-	private static final String SITE_NO_PRICELIST = "Z200";
+	private static final String SITE_NO_PRICELIST = "Z205";
 
 	private static final String NODE_ID_PRICELIST = "05";
 
@@ -192,7 +192,7 @@ public class PriceAcceptanceTest {
 		addMessageFromFile(FILENAME_PRICES_PRICELIST_FUTURE_RECORDS, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 
-		expect(PriceFactory.getPriceWithMainChainHierarchyTypeAndPastAndFutureDates());
+		expect(PriceFactory.getPriceWithPriceListHierarchyTypeAndPastAndFutureDates());
 
 		assertActualIsExpected();
 	}

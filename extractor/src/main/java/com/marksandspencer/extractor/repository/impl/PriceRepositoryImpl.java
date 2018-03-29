@@ -76,6 +76,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				priceInfoDbo.put("markdownIndicator", priceInfo.isMarkdownIndicator());
 				priceInfoDboList.add(priceInfoDbo);
 			}
+			priceByUnitOfPriceDbo.put("priceInfoList", priceInfoDboList);
 			priceByUnitOfPriceDboList.add(priceByUnitOfPriceDbo);
 		}
 
