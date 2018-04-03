@@ -181,10 +181,11 @@ public class OutOfSequencePriceHandler {
                    // break;
               //      addExistingPrice = true;
                 }
-                if( newPriceInfoList.size() == 1 )
+                if ( newPriceInfoList.size() == 1 ) {
                     continue;
-                else
-                  break;
+                } else {
+                    break;
+                }
             }
             if (status) {
                 if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {

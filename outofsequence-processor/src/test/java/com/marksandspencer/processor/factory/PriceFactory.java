@@ -309,43 +309,43 @@ public class PriceFactory {
 
     public static Price getPriceListWithSameLastUpdatedDatesAsExistingPrice() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_FROM_DATE_1)
                 .validTo(VALID_TO_DATE_1)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_10))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_1)
                 .validTo(VALID_TO_DATE_2)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_20))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_2)
                 .validTo(VALID_TO_DATE_5)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_30))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_5)
                 .validTo(VALID_TO_DATE_11)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_32))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_11)
                 .validTo(VALID_TO_DATE_7)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_33))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_7)
                 .validTo(VALID_TO_DATE_8)
                 .creationDate(CREATED_TIMESTAMP1)
                 .amount(new BigDecimal(AMOUNT_28))
                 .build(),
-            new PriceInfoBuilder()
+                new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_8)
                 .validTo(VALID_TO_DATE_9)
                 .creationDate(CREATED_TIMESTAMP1)

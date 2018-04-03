@@ -202,19 +202,19 @@ public class PriceAcceptanceTest {
         assertActualIsExpected();
     }
 
-    /*
-	Out of sequence price :
-	validFrom: 2018-02-24 validTo: 2018-02-28 lastUpdated=2018-02-24T07:01:13Z
-	 */
-    @Test
-    public void shouldSaveOutOfSequenceMessagesWithLastUpdatedDifferentThanExisting() throws Exception {
-        priceListMessageList = new ArrayList<>();
-        // addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
-        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_DIFF_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
-        processMessage(i0020Topic, priceListMessageList);
-        expect(PriceFactory.getPriceListWithDifferentLastUpdatedDatesAsExistingPrice());
-        assertActualIsExpected();
-    }
+//    /*
+//	Out of sequence price :
+//	validFrom: 2018-02-24 validTo: 2018-02-28 lastUpdated=2018-02-24T07:01:13Z
+//	 */
+//    @Test
+//    public void shouldSaveOutOfSequenceMessagesWithLastUpdatedDifferentThanExisting() throws Exception {
+//        priceListMessageList = new ArrayList<>();
+//        // addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
+//        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_DIFF_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
+//        processMessage(i0020Topic, priceListMessageList);
+//        expect(PriceFactory.getPriceListWithDifferentLastUpdatedDatesAsExistingPrice());
+//        assertActualIsExpected();
+//    }
 
     /*
 	Out of sequence price :
