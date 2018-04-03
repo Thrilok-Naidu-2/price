@@ -16,21 +16,21 @@ public final class PriceValues {
 
     public static final String VALID_FROM_STRING = "20170512";
 
-    public static final String VALID_FROM_ISO_DATE_STRING = "2017-05-12";
-
     public static final LocalDate VALID_FROM = DateUtils.parseStringIntoLocalDate(VALID_FROM_STRING);
 
     public static final String VALID_FROM_STORE_STRING = "20170810";
+
+    public static final String VALID_FROM_STORE_ISO_DATE_STRING = "2017-08-10";
 
     public static final LocalDate VALID_FROM_STORE = DateUtils.parseStringIntoLocalDate(VALID_FROM_STORE_STRING);
 
     public static final String VALID_TO_STRING = "99991231";
 
-    public static final String VALID_TO_ISO_DATE_STRING = "9999-12-31";
-
     public static final LocalDate VALID_TO = DateUtils.parseStringIntoLocalDate(VALID_TO_STRING);
 
     public static final String VALID_TO_STORE_STRING = "20251231";
+
+    public static final String VALID_TO_STORE_ISO_DATE_STRING = "2025-12-31";
 
     public static final LocalDate VALID_TO_STORE = DateUtils.parseStringIntoLocalDate(VALID_TO_STORE_STRING);
 
