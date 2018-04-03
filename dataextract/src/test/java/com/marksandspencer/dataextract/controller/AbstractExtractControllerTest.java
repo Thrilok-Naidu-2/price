@@ -8,7 +8,6 @@ import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
@@ -41,6 +40,10 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
 
+	private static final String PRICELIST_VALUE = "21";
+
+	private static final String SALESORG_VALUE = "6000";
+
 	protected static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
 	protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
@@ -69,10 +72,9 @@ public abstract class AbstractExtractControllerTest {
 		mockMvc = MockMvcBuilders.standaloneSetup(getController()).build();
 	}
 
-	@Ignore
 	@Test
 	public void shouldReturnResponseBasedOnStatus() throws Exception {
-	//	when(dataExtractService.extractDataBySalesOrg()).thenReturn(dataExtractStatus);
+		when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE)).thenReturn(dataExtractStatus);
 		when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
 		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
@@ -82,11 +84,10 @@ public abstract class AbstractExtractControllerTest {
 				.andExpect(content().json(asJson(DUMMY_RESPONSE)));
 	}
 
-	@Ignore
 	@Test
 	public void shouldReturnErrorMessageForException() throws Exception {
 		Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-	//	when(dataExtractService.extractData()).thenThrow(throwable);
+		when(dataExtractService.extractDataBySalesOrg(SALESORG_VALUE, PRICELIST_VALUE)).thenThrow(throwable);
 		when(responseBuilder.createErrorReponse(anyString())).thenReturn(ERROR_RESPONSE);
 
 		mockMvc
@@ -97,8 +98,7 @@ public abstract class AbstractExtractControllerTest {
 		ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
 		verify(responseBuilder).createErrorReponse(argument.capture());
 		String message = argument.getValue();
-//		assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
-		//TODO: validate UUID
+		assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
 	}
 
 	protected String asJson(DataExtractResponse response) throws JsonProcessingException {

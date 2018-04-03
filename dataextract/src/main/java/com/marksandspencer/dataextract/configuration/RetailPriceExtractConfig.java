@@ -25,9 +25,9 @@ public class RetailPriceExtractConfig {
 	public static final String EXTRACT_STATUS_RECORD_NAME = "retailprice";
 
 	@Bean
-	public DataExtractBlobContext retailPriceBlobContext(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}") final String blobName,
-															@Value("${storage.blob.resourceContext.wholesalePriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-															@Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}") final String containerName,
+	public DataExtractBlobContext retailPriceBlobContext(@Value("${storage.blob.resourceContext.retailPriceExtract.blobName}") final String blobName,
+															@Value("${storage.blob.resourceContext.retailPriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+															@Value("${storage.blob.resourceContext.retailPriceExtract.containerName}") final String containerName,
 															RetailPriceExtractProcessingConfig	processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
