@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
@@ -38,16 +39,16 @@ public class PriceAssembler {
 	}
 
 	private PriceByUnitOfPrice arrangeDatesInSequence(final PriceByUnitOfPrice priceByUnitOfPrice) {
-		final List<PriceInfo> arrangedPriceInfos = priceHelper.arrangeDatesInSequence(priceByUnitOfPrice.getPriceInfoList());
-		return createPriceByUnitOfPrice(priceByUnitOfPrice, arrangedPriceInfos);
+		final List<PriceByCurrency> arrangedPriceByCurrency = priceHelper.arrangePriceByCurrencyDatesInSequence(priceByUnitOfPrice.getPriceByCurrencyList());
+		return createPriceByUnitOfPrice(priceByUnitOfPrice, arrangedPriceByCurrency);
 	}
 
 	private PriceInfo getFirstPriceInfo(final PriceByUnitOfPrice priceByUnitOfPrice) {
 		// temporary information for prices presumably empty due to multicurrency fix
-		if (priceByUnitOfPrice.getPriceInfoList() == null || priceByUnitOfPrice.getPriceInfoList().size() == 0) {
-			throw new RuntimeException("Price info list is empty");
-		}
-		return priceByUnitOfPrice.getPriceInfoList().get(0);
+//		if (priceByUnitOfPrice.getPriceInfoList() == null || priceByUnitOfPrice.getPriceInfoList().size() == 0) {
+//			throw new RuntimeException("Price info list is empty");
+//		}
+		return priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList().get(0);
 	}
 
 	private boolean isPriceInfoWithInaccurateValidFrom(final PriceInfo priceInfo, final LocalDate messageCreatedDate) {
@@ -80,16 +81,16 @@ public class PriceAssembler {
 	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
 		final PriceByUnitOfPrice newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
 
-		final List<PriceInfo> updatedPriceInfoList = priceHelper.splitAndMergeDates(existingPriceByUnitOfPrice.getPriceInfoList(), newPriceByUnitOfPrice.getPriceInfoList());
+		final List<PriceByCurrency> updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrencyList(), newPriceByUnitOfPrice.getPriceByCurrencyList());
 
-		return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceInfoList);
+		return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
 	}
 
-	private PriceByUnitOfPrice createPriceByUnitOfPrice(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceInfo> updatedPriceInfoList) {
+	private PriceByUnitOfPrice createPriceByUnitOfPrice(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByCurrency> updatedPriceByCurrencyList) {
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 		priceByUnitOfPrice.setUnitOfPrice(existingPriceByUnitOfPrice.getUnitOfPrice());
 		priceByUnitOfPrice.setActive(existingPriceByUnitOfPrice.isActive());
-		priceByUnitOfPrice.setPriceInfoList(updatedPriceInfoList);
+		priceByUnitOfPrice.setPriceByCurrencyList(updatedPriceByCurrencyList);
 
 		return priceByUnitOfPrice;
 	}
@@ -119,13 +120,18 @@ public class PriceAssembler {
 		final List<PriceByUnitOfPrice> updatedPriceByUnitOfPriceList = new ArrayList<>();
 		
 		for (PriceByUnitOfPrice priceByUnitOfPrice:priceByUnitOfPriceList) {
-			final List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
-			for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceInfoList()) {
-				priceInfo.setLastUpdated(price.getCreatedTimeStamp());
-				priceInfo.setMessageId(messageId);
-				updatedPriceInfoList.add(priceInfo);
+			final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+			for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrencyList()) {
+				final List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
+				for (PriceInfo priceInfo : priceByCurrency.getPriceInfoList()) {
+					priceInfo.setLastUpdated(price.getCreatedTimeStamp());
+					priceInfo.setMessageId(messageId);
+					updatedPriceInfoList.add(priceInfo);
+				}
+				priceByCurrency.setPriceInfoList(updatedPriceInfoList);
+				priceByCurrencyList.add(priceByCurrency);
 			}
-			priceByUnitOfPrice.setPriceInfoList(updatedPriceInfoList);
+			priceByUnitOfPrice.setPriceByCurrencyList(priceByCurrencyList);
 			updatedPriceByUnitOfPriceList.add(priceByUnitOfPrice);
 		}
 		price.setPriceHierarchies(createPriceHierarchy(updatedPriceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));

@@ -24,7 +24,7 @@ public class ConditionFactory {
         final I0020Message.Condition condition = getConditionForFullPrice();
 
         final I0020Message.ConditionValue conditionValueGbp = createConditionValueForFullPrice(PriceValues.CURRENCY);
-        final I0020Message.ConditionValue conditionValueEur = createConditionValueForFullPrice("EUR");
+        final I0020Message.ConditionValue conditionValueEur = createConditionValueForMarkdownPrice("EUR");
         condition.setConditionValues(Arrays.asList(conditionValueGbp, conditionValueEur));
 
         return condition;
