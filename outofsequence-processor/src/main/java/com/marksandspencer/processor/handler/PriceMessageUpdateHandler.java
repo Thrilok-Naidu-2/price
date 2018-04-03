@@ -19,7 +19,9 @@ public class PriceMessageUpdateHandler {
 	@Autowired
 	private PriceRepository priceRepository;
 
-	@Autowired
+    /*Modified for out of sequence processing */
+
+    @Autowired
 	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
     @Autowired
@@ -43,6 +45,8 @@ public class PriceMessageUpdateHandler {
 			}
 		}
 	}
+
+	/*Modified for out of sequence processing */
 
     private void processLatestPrices(final Price newPrice, String messageId, String topic, String offset) {
 		try {

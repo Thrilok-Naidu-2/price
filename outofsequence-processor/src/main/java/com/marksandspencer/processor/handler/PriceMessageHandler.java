@@ -29,7 +29,9 @@ public class PriceMessageHandler {
 	@Autowired
 	private PriceExtractor priceExtractor;
 
-	@Autowired
+    /*Modified for out of sequence processing */
+
+    @Autowired
 	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
 	@Autowired
@@ -37,7 +39,9 @@ public class PriceMessageHandler {
 
 	public void processMessage(final ConsumerRecord<?, ?> record) {
 		try {
-			String offset = Objects.toString(Long.valueOf(record.offset()));
+            /*Modified for out of sequence processing */
+
+            String offset = Objects.toString(Long.valueOf(record.offset()));
 
 			OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(record.topic());
 			List<String> offsetList = outOfSequenceOffset.getOffset();

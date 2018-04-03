@@ -21,6 +21,11 @@ public class PriceFactory {
 
     private static final Instant CREATED_TIMESTAMP3 = InstantUtils.fromIsoDateTime("2018-02-21T07:01:13Z");
 
+    private static final Instant CREATED_TIMESTAMP4 = InstantUtils.fromIsoDateTime("2018-02-22T10:44:40Z");
+
+    private static final Instant CREATED_TIMESTAMP5 = InstantUtils.fromIsoDateTime("2018-02-26T07:05:13Z");
+
+
     private static final String AMOUNT_10 = "10.00";
 
     private static final String AMOUNT_20 = "20.00";
@@ -255,13 +260,13 @@ public class PriceFactory {
     }
 
 
-    public static Price getPriceListWithSameLastUpdatedDatesAsExistingPrice() {
+    public static Price getPriceListWithDifferentDateRangeAsExistingPrice() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
                 new PriceInfoBuilder()
                 .validFrom(VALID_FROM_DATE_1)
                 .validTo(VALID_TO_DATE_1)
-                .creationDate(CREATED_TIMESTAMP_DEFAULT)
-                .amount(new BigDecimal(AMOUNT_10))
+                .creationDate(CREATED_TIMESTAMP4)
+                .amount(new BigDecimal(AMOUNT_25))
                 .build(),
                 new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_1)
@@ -277,12 +282,12 @@ public class PriceFactory {
                 .build(),
                 new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_5)
-                .validTo(VALID_TO_DATE_10)
+                .validTo(VALID_TO_DATE_11)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_32))
                 .build(),
                 new PriceInfoBuilder()
-                .validFrom(VALID_TO_DATE_10)
+                .validFrom(VALID_TO_DATE_11)
                 .validTo(VALID_TO_DATE_7)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_33))
@@ -294,6 +299,53 @@ public class PriceFactory {
                 .amount(new BigDecimal(AMOUNT_28))
                 .build(),
                 new PriceInfoBuilder()
+                .validFrom(VALID_TO_DATE_8)
+                .validTo(VALID_TO_DATE_9)
+                .creationDate(CREATED_TIMESTAMP1)
+                .amount(new BigDecimal(AMOUNT_38))
+                .build());
+        return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
+    }
+
+    public static Price getPriceListWithSameLastUpdatedDatesAsExistingPrice() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+            new PriceInfoBuilder()
+                .validFrom(VALID_FROM_DATE_1)
+                .validTo(VALID_TO_DATE_1)
+                .creationDate(CREATED_TIMESTAMP_DEFAULT)
+                .amount(new BigDecimal(AMOUNT_10))
+                .build(),
+            new PriceInfoBuilder()
+                .validFrom(VALID_TO_DATE_1)
+                .validTo(VALID_TO_DATE_2)
+                .creationDate(CREATED_TIMESTAMP_DEFAULT)
+                .amount(new BigDecimal(AMOUNT_20))
+                .build(),
+            new PriceInfoBuilder()
+                .validFrom(VALID_TO_DATE_2)
+                .validTo(VALID_TO_DATE_5)
+                .creationDate(CREATED_TIMESTAMP_DEFAULT)
+                .amount(new BigDecimal(AMOUNT_30))
+                .build(),
+            new PriceInfoBuilder()
+                .validFrom(VALID_TO_DATE_5)
+                .validTo(VALID_TO_DATE_11)
+                .creationDate(CREATED_TIMESTAMP_DEFAULT)
+                .amount(new BigDecimal(AMOUNT_32))
+                .build(),
+            new PriceInfoBuilder()
+                .validFrom(VALID_TO_DATE_11)
+                .validTo(VALID_TO_DATE_7)
+                .creationDate(CREATED_TIMESTAMP_DEFAULT)
+                .amount(new BigDecimal(AMOUNT_33))
+                .build(),
+            new PriceInfoBuilder()
+                .validFrom(VALID_TO_DATE_7)
+                .validTo(VALID_TO_DATE_8)
+                .creationDate(CREATED_TIMESTAMP1)
+                .amount(new BigDecimal(AMOUNT_28))
+                .build(),
+            new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_8)
                 .validTo(VALID_TO_DATE_9)
                 .creationDate(CREATED_TIMESTAMP1)
@@ -373,17 +425,17 @@ public class PriceFactory {
                 new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_2)
                 .validTo(VALID_TO_DATE_5)
-                .creationDate(CREATED_TIMESTAMP2)
+                .creationDate(CREATED_TIMESTAMP5)
                 .amount(new BigDecimal(AMOUNT_25))
                 .build(),
                 new PriceInfoBuilder()
                 .validFrom(VALID_TO_DATE_5)
-                .validTo(VALID_TO_DATE_10)
+                .validTo(VALID_TO_DATE_11)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_32))
                 .build(),
                 new PriceInfoBuilder()
-                .validFrom(VALID_TO_DATE_10)
+                .validFrom(VALID_TO_DATE_11)
                 .validTo(VALID_TO_DATE_7)
                 .creationDate(CREATED_TIMESTAMP_DEFAULT)
                 .amount(new BigDecimal(AMOUNT_33))

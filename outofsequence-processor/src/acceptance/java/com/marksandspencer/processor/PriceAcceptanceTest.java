@@ -16,7 +16,6 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -44,29 +43,29 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 public class PriceAcceptanceTest {
 
     @Autowired
-	private Listener listener;
+    private Listener listener;
 
-	@Autowired
-	private PriceRepository priceRepository;
-
-	@MockBean
-	private M031Service m031Service;
+    @Autowired
+    private PriceRepository priceRepository;
 
     @MockBean
-	private M032Service m032Service;
+    private M031Service m031Service;
 
-	@Autowired
-    private  PriceRepositoryImpl priceRepositoryImpl;
+    @MockBean
+    private M032Service m032Service;
 
-	@MockBean
+    @Autowired
+    private PriceRepositoryImpl priceRepositoryImpl;
+
+    @MockBean
     private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
-	@MockBean
-	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
+    @MockBean
+    private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
-	private static String articleNo = "000000060121084006";
+    private static String articleNo = "000000060121084006";
 
-	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST = "sample-price-out-of-sequence-pricelist.xml";
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST = "sample-price-out-of-sequence-pricelist.xml";
 
     private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING = "out-of-sequence-same_dates_different_price-pricelist.xml";
 
@@ -80,11 +79,11 @@ public class PriceAcceptanceTest {
 
     private static final String SITE_NO_ORGANISATION = "Z205";
 
-	private static final String NODE_ID_ORGANISATION = "1000";
+    private static final String NODE_ID_ORGANISATION = "1000";
 
-	private static final String SITE_NO_PRICELIST = "Z200";
+    private static final String SITE_NO_PRICELIST = "Z200";
 
-	private static final String NODE_ID_PRICELIST = "05";
+    private static final String NODE_ID_PRICELIST = "05";
 
     private static final String OUT_OF_SEQ_TOPIC = "I0020";
 
@@ -93,51 +92,85 @@ public class PriceAcceptanceTest {
     private static final String MODI = "MODI";
 
     @ClassRule
-	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
 
-	@Value("${kafka.i0020.topic}")
-	private String i0020Topic;
+    @Value("${kafka.i0020.topic}")
+    private String i0020Topic;
 
-	@Value("${kafka.i0165.topic}")
-	private String i0165Topic;
+    @Value("${kafka.i0165.topic}")
+    private String i0165Topic;
 
-	@Value("${kafka.timeout}")
-	private int kafkaTimeout;
+    @Value("${kafka.timeout}")
+    private int kafkaTimeout;
 
-	private static KafkaTemplate<Price, String> template;
+    private static KafkaTemplate<Price, String> template;
 
-	private List<String> priceListMessageList = null;
+    private List<String> priceListMessageList = null;
 
-	final List<String> messageTypes = new ArrayList<>();
+    final List<String> messageTypes = new ArrayList<>();
 
-	private Price expected;
+    private Price expected;
 
-	@BeforeClass
-	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
-	}
+    @BeforeClass
+    public static void setUpBeforeClass() throws Exception {
+        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+        final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        template = new KafkaTemplate<>(pf);
+    }
 
-	// Use this when testing in embedded mongo to put values into the lookup collection
-	@Before
-	public void setUpBeforeTest() throws Exception {
+    /*
+    All the tests use the existing price with the below sample data:
+    22 Feb
+    £10 22 - 23 Feb
+    £20 23 - 24 Feb
+    £30 24 - 28 Feb
+    £32 28 - 01 Mar
+    £33 01 - 05 Mar
+
+    05 Mar
+    £28 05 - 06 Mar
+    £38 06 - EOT
+    */
+
+    // Use this when testing in embedded mongo to put values into the lookup collection
+    @Before
+    public void setUpBeforeTest() throws Exception {
         priceListMessageList = new ArrayList<>();
-		mockReferenceData();
-	}
+        mockReferenceData();
+    }
 
-	@After
-	public void teardown() {
-	    priceRepository.delete(articleNo);
-	}
+    @After
+    public void teardown() {
+        priceRepository.delete(articleNo);
+        Price price = PriceFactory.buildExistingPrice();
+        priceRepository.delete(price);
 
-	private void forMessageType(final String messageType) {
-		messageTypes.add(messageType);
-	}
+    }
+
+    private void forMessageType(final String messageType) {
+        messageTypes.add(messageType);
+    }
 
 
+    /*
+	Out of sequence Price:
+	24 Feb
+	£25 24 - 25 Feb
+
+	£26 25 - 26 Feb
+
+	£27 26 - 28 Feb
+
+	£28 28 - 02 Mar
+
+	£30 02 - 05 Mar
+
+	£31 05 - 07 Mar
+
+	£35 07 - EOT
+	 */
     @Test
     public void shouldSaveOutOfSequencePrice() throws Exception {
         priceListMessageList = new ArrayList<>();
@@ -146,35 +179,47 @@ public class PriceAcceptanceTest {
         expect(PriceFactory.getPriceListPrice());
         assertActualIsExpected();
     }
-    @Test
-    public void shouldSaveOutOfSequencePriceWithFromDateEarlierThanExisting() throws Exception {
-        priceListMessageList = new ArrayList<>();
-        addMessageFromFile(FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST, priceListMessageList);
-        processMessage(i0020Topic, priceListMessageList);
-        expect(PriceFactory.getPriceListPrice());
-        assertActualIsExpected();
-    }
 
+//    @Test
+//    public void shouldSaveOutOfSequencePriceWithFromDateEarlierThanExisting() throws Exception {
+//        priceListMessageList = new ArrayList<>();
+//        addMessageFromFile(FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST, priceListMessageList);
+//        processMessage(i0020Topic, priceListMessageList);
+//        expect(PriceFactory.getPriceListPrice());
+//        assertActualIsExpected();
+//    }
+
+    /*
+	Out of sequence price :
+	validFrom: 2018-02-22 validTo: 2018-02-23 lastUpdated=2018-02021T07:01:13Z
+	 */
     @Test
     public void testOutOfSequenceMessagesWithSameLastUpdatedDatesAsExisting() throws Exception {
         priceListMessageList = new ArrayList<>();
         addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
-        priceRepository.findByProductId(articleNo);
         processMessage(i0020Topic, priceListMessageList);
         expect(PriceFactory.getPriceListWithSameLastUpdatedDatesAsExistingPrice());
         assertActualIsExpected();
     }
 
+    /*
+	Out of sequence price :
+	validFrom: 2018-02-24 validTo: 2018-02-28 lastUpdated=2018-02-24T07:01:13Z
+	 */
     @Test
     public void shouldSaveOutOfSequenceMessagesWithLastUpdatedDifferentThanExisting() throws Exception {
         priceListMessageList = new ArrayList<>();
-       // addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
+        // addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
         addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_DIFF_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
         processMessage(i0020Topic, priceListMessageList);
         expect(PriceFactory.getPriceListWithDifferentLastUpdatedDatesAsExistingPrice());
         assertActualIsExpected();
     }
 
+    /*
+	Out of sequence price :
+	validFrom: 2018-02-24 validTo: 2018-02-28 lastUpdated=2018-02021T07:01:13Z
+	 */
     @Test
     public void shouldNotSaveOutOfSequencePriceInTheSameDateRangeAsExisting() throws Exception {
         priceListMessageList = new ArrayList<>();
@@ -184,6 +229,10 @@ public class PriceAcceptanceTest {
         assertActualIsExpected();
     }
 
+    /*
+	Out of sequence price :
+	validFrom: 2018-02-24 validTo: 2018-02-27 lastUpdated=2018-02021T07:01:13Z
+	 */
     @Test
     public void shouldNotSaveOutOfSequencePriceWithDifferentDateRangeAsExisting() throws Exception {
         priceListMessageList = new ArrayList<>();
@@ -194,17 +243,17 @@ public class PriceAcceptanceTest {
     }
 
     private void mockReferenceData() throws Exception {
-		mockOrganisationReferenceData();
-		mockPriceListReferenceData();
+        mockOrganisationReferenceData();
+        mockPriceListReferenceData();
         mockOffsetData();
         mockPriceData();
         forMessageType(MODI);
-	}
+    }
 
-	private void mockOrganisationReferenceData() throws Exception {
-		mockM031(SITE_NO_ORGANISATION, NODE_ID_ORGANISATION);
-		mockM032(NODE_ID_ORGANISATION, true);
-	}
+    private void mockOrganisationReferenceData() throws Exception {
+        mockM031(SITE_NO_ORGANISATION, NODE_ID_ORGANISATION);
+        mockM032(NODE_ID_ORGANISATION, true);
+    }
 
     private void mockOffsetData() throws Exception {
         OutOfSequenceOffset outOfSequenceOffset = new OutOfSequenceOffset();
@@ -222,52 +271,53 @@ public class PriceAcceptanceTest {
     }
 
     private void mockPriceListReferenceData() throws Exception {
-		mockM031(SITE_NO_PRICELIST, NODE_ID_PRICELIST);
-		mockM032(NODE_ID_PRICELIST, false);
-	}
+        mockM031(SITE_NO_PRICELIST, NODE_ID_PRICELIST);
+        mockM032(NODE_ID_PRICELIST, false);
+    }
 
-	private void mockM031(final String siteNo, final String nodeId) throws Exception {
-		when(m031Service.getPriceListFromSiteRef(siteNo)).thenReturn(nodeId);
-	}
+    private void mockM031(final String siteNo, final String nodeId) throws Exception {
+        when(m031Service.getPriceListFromSiteRef(siteNo)).thenReturn(nodeId);
+    }
 
-	private void mockM032(final String nodeId, final boolean isInM032) throws Exception {
-		when(m032Service.contains(nodeId)).thenReturn(isInM032);
-	}
+    private void mockM032(final String nodeId, final boolean isInM032) throws Exception {
+        when(m032Service.contains(nodeId)).thenReturn(isInM032);
+    }
 
     private void mockOutOfSeqOffsetRepository(final String topic, final OutOfSequenceOffset outOfSequenceOffset) throws Exception {
         when(outOfSequenceOffsetRepository.findOne(topic)).thenReturn(outOfSequenceOffset);
     }
 
-	private void addMessageFromFile(final String message, List<String> messageList) throws Exception {
-		final String messageFromFile = FileUtils.readFile(message);
-		messageList.add(messageFromFile);
-	}
+    private void addMessageFromFile(final String message, List<String> messageList) throws Exception {
+        final String messageFromFile = FileUtils.readFile(message);
+        messageList.add(messageFromFile);
+    }
 
-	private void processMessage(String topic, List<String> messageList) throws Exception {
-		for (String messageFromFile:messageList) {
-			putMessageOnKafka(topic, messageFromFile);
-			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-			listener.resetLatch();
-			Thread.sleep(5000);
-		}
-	}
+    private void processMessage(String topic, List<String> messageList) throws Exception {
+        for (String messageFromFile : messageList) {
+            putMessageOnKafka(topic, messageFromFile);
+            listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            listener.resetLatch();
+            Thread.sleep(5000);
+        }
+    }
 
-	private void putMessageOnKafka(final String topic, final String message) throws Exception {
-		Thread.sleep(2000);
-		template.send(topic, message);
-	}
+    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+        Thread.sleep(2000);
+        template.send(topic, message);
+    }
 
-	private void assertActualIsExpected() {
-		final Price actual = findByArticleNo(articleNo);
-		Assert.assertEquals(expected.getPriceHierarchies().get(0).getPriceInfoList().size(), actual.getPriceHierarchies().get(0).getPriceInfoList().size());
-	}
+    private void assertActualIsExpected() {
+        final Price actual = findByArticleNo(articleNo);
+        Assert.assertEquals(expected.getPriceHierarchies().get(0).getPriceInfoList().size(), actual.getPriceHierarchies().get(0).getPriceInfoList().size());
+        Assert.assertEquals(expected, actual);
+    }
 
-	private Price findByArticleNo(final String productId) {
-		return priceRepository.findByProductId(productId);
-	}
+    private Price findByArticleNo(final String productId) {
+        return priceRepository.findByProductId(productId);
+    }
 
-	private void expect(final Price price) {
-		expected = price;
-	}
+    private void expect(final Price price) {
+        expected = price;
+    }
 
 }
