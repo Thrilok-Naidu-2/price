@@ -21,10 +21,21 @@ public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtracto
     }
 
     @Test
-    public void shouldReturnPriceWithKgmUomWhereUnitTypeCodeIsCwAndBaseUomIsEa() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesAndBaseUomIsEa(messageTypes));
+    public void shouldReturnPriceWithInactiveEaUomWhereUnitTypeCodeIsCwAndBaseUomIsEa() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleDataWithInactiveEaPrices(messageTypes));
 
         expect(PriceFactory.getPriceWithUom(Constant.EA, false));
+
+        parseMessage();
+
+        assertActualIsAsExpected();
+    }
+
+    @Test
+    public void shouldReturnPriceWithActiveKgmUomWhereUnitTypeCodeIsCwAndBaseUomIsEa() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithCwUnitTypeCode(messageTypes));
+
+        expect(PriceFactory.getPriceWithUom(Constant.KGM, true));
 
         parseMessage();
 

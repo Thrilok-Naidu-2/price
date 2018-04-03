@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
+import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -15,6 +16,7 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -92,6 +94,14 @@ public class PriceAcceptanceTest {
 	private static final String FILENAME_PRICES_STORE = "sample-price-store.xml";
 
 	private static final String FILENAME_PRICES_EMPTY = "empty-price.xml";
+
+	private static final String FILENAME_PRICES_KGM_UOM = "sample-price-kgm-uom.xml";
+
+	private static final String FILENAME_PRICES_EA_UOM = "sample-price-ea-uom.xml";
+
+	private static final String FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE = "sample-price-kgm-uom-cw-unit-type-code.xml";
+
+	private static final String FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE = "sample-price-ea-uom-cw-unit-type-code.xml";
 
 	private static final String SITE_NO_ORGANISATION = "Z200";
 
@@ -314,6 +324,57 @@ public class PriceAcceptanceTest {
 		addMessageFromFile(FILENAME_PRICES_EMPTY, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 		assertResponseForEmptyPrice();
+	}
+
+	@Test
+	public void shouldSavePriceWithKgmUom() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_KGM_UOM, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithUom(Constant.KGM, true));
+
+		assertActualIsExpected();
+
+	}
+
+	@Test
+	public void shouldSavePriceWithEaUom() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_EA_UOM, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithUom(Constant.EA, true));
+
+		assertActualIsExpected();
+
+	}
+
+	// TODO Currently expected to fail, as we don't have the expected attribute available in I0020.
+	@Test
+	@Ignore
+	public void shouldSaveKgmPriceAsActiveWithUnitTypeCodeCw() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithUom(Constant.KGM, true));
+
+		assertActualIsExpected();
+
+	}
+
+	// TODO Currently expected to fail, as we don't have the expected attributes
+	@Test
+	@Ignore
+	public void shouldSaveEaPriceAsInactiveWithUnitTypeCodeCw() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithUom(Constant.EA, false));
+
+		assertActualIsExpected();
 	}
 
 	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
