@@ -46,6 +46,10 @@ public class PriceAssembler {
 	}
 
 	private PriceInfo getFirstPriceInfo(final PriceByUnitOfPrice priceByUnitOfPrice) {
+		// temporary information for prices presumably empty due to multicurrency fix
+		if (priceByUnitOfPrice.getPriceInfoList() == null || priceByUnitOfPrice.getPriceInfoList().size() == 0) {
+			throw new RuntimeException("Price info list is empty");
+		}
 		return priceByUnitOfPrice.getPriceInfoList().get(0);
 	}
 

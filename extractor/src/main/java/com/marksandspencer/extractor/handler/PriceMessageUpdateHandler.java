@@ -65,6 +65,8 @@ public class PriceMessageUpdateHandler {
 			} else {
 				logger.warn("ProductId out of sequence");
 			}
+		} catch (RuntimeException exception) {
+			logger.error(exception.getMessage());
 		} catch (Exception exception) {
 			logger.error("Exception while saving or updating Price", exception);
 
