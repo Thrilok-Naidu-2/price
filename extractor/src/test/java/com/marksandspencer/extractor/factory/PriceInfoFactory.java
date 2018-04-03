@@ -180,8 +180,8 @@ public class PriceInfoFactory {
 
 	public static PriceInfo buildStorePriceInfoList() {
 		return new PriceInfoBuilder()
-				.validFrom(PriceValues.VALID_FROM)
-				.validTo(PriceValues.VALID_TO)
+				.validFrom(PriceValues.VALID_FROM_STORE)
+				.validTo(PriceValues.VALID_TO_STORE)
 				.priceTypeCondition(TEMP_PRICE_REDUCTION)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 				.amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))

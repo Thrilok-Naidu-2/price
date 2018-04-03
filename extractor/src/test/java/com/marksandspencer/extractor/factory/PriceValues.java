@@ -5,7 +5,6 @@ import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
 public final class PriceValues {
 
@@ -21,7 +20,9 @@ public final class PriceValues {
 
     public static final LocalDate VALID_FROM = DateUtils.parseStringIntoLocalDate(VALID_FROM_STRING);
 
-    public static final LocalDate VALID_FROM_ISO_DATE = LocalDate.parse(VALID_FROM_ISO_DATE_STRING, DateTimeFormatter.ISO_DATE);
+    public static final String VALID_FROM_STORE_STRING = "20170810";
+
+    public static final LocalDate VALID_FROM_STORE = DateUtils.parseStringIntoLocalDate(VALID_FROM_STORE_STRING);
 
     public static final String VALID_TO_STRING = "99991231";
 
@@ -29,7 +30,9 @@ public final class PriceValues {
 
     public static final LocalDate VALID_TO = DateUtils.parseStringIntoLocalDate(VALID_TO_STRING);
 
-    public static final LocalDate VALID_TO_ISO_DATE = LocalDate.parse(VALID_TO_ISO_DATE_STRING, DateTimeFormatter.ISO_DATE);
+    public static final String VALID_TO_STORE_STRING = "20251231";
+
+    public static final LocalDate VALID_TO_STORE = DateUtils.parseStringIntoLocalDate(VALID_TO_STORE_STRING);
 
     public static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
 

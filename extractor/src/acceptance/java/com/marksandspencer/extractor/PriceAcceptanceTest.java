@@ -168,6 +168,13 @@ public class PriceAcceptanceTest {
 	public void shouldSavePrice_PriceListOrganisation() throws Exception {
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		addMessageFromFile(FILENAME_PRICES_ORGANISATION, organisationPriceMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+		processMessage(i0020Topic, organisationPriceMessageList);
+
+		expect(PriceFactory.getPriceListAndOrganisationPrice());
+
+		assertActualIsExpected();
 	}
 
 	@Test

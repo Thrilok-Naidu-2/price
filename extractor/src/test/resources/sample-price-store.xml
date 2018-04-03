@@ -3,7 +3,7 @@
     <ns0:Header>
         <MessageId>a6627ad380d611e7a52700001a761956</MessageId>
         <CorrelationId/>
-        <CreatedTimestamp>2017-08-14T10:55:06</CreatedTimestamp>
+        <CreatedTimestamp>2017-05-12T07:01:13</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I165</InterfaceId>
         <InterfaceName>Food Temporary Price Reductions Distribution </InterfaceName>
@@ -76,9 +76,9 @@
                         <ValidFromTime>0000</ValidFromTime>
                         <ValidToTime>0000</ValidToTime>
                         <Price>
-                            <SellingPrice>2.10</SellingPrice>
+                            <SellingPrice>13.00</SellingPrice>
                             <ConditionPricingUnit>1</ConditionPricingUnit>
-                            <CurrencyCode>EUR</CurrencyCode>
+                            <CurrencyCode>GBP</CurrencyCode>
                         </Price>
                     </Promotion>
                     <Characteristics>
