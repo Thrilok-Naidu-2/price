@@ -2,8 +2,8 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.ChunkExtractException;
+import com.marksandspencer.dataextract.helper.DateUtility;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
-import org.joda.time.Instant;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -36,7 +36,7 @@ public class ChunkerTest {
 
 	private static final String SALESORG_VALUE = "6000";
 
-	private Date yesterday = Instant.now().toDate();
+	private Date yesterday = DateUtility.getYesterday();
 
 	private List<String> stores = Arrays.asList("Test Store");
 

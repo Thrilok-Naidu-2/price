@@ -2,16 +2,20 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
-import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.joda.time.LocalDate;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 
-import java.util.*;
+import java.util.Collection;
+import java.util.Date;
+import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
@@ -65,7 +69,8 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 		try {
 
 			List<String> stores = priceProcessorHelper.getStoresForPriceList(priceList);
-			Date yesterday = priceProcessorHelper.getYesterday();
+
+			Date yesterday = LocalDate.now().minusDays(1).toDate();
 
 			final List<Pageable> chunkRequests = chunker.getChunkRequests(salesOrg, priceList, yesterday, stores);
 
@@ -109,5 +114,4 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 			dataExtractUtils.deleteFilesIgnoreError(filesToDelete);
 		}
 	}
-
 }

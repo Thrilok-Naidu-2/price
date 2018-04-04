@@ -23,14 +23,6 @@ public class PriceProcessorHelper {
 		this.cacheLoader = cacheLoader;
 	}
 
-	public Date getYesterday() throws ParseException {
-		Calendar c = Calendar.getInstance();
-		c.add(Calendar.DATE, -1);
-		SimpleDateFormat sdf = new SimpleDateFormat(("yyyy-MM-dd"));
-		Date yesterdayWithoutTime = sdf.parse(sdf.format(c.getTime()));
-		return yesterdayWithoutTime;
-	}
-
 	public List<String> getStoresForPriceList(final String priceList) {
 		List<String> glnForPriceList = getGlnForPriceList(priceList);
 		List<String> stores = getStoresForGlns(glnForPriceList);

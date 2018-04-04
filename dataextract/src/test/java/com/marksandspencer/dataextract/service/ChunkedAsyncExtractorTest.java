@@ -4,7 +4,7 @@ import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
-import org.joda.time.Instant;
+import com.marksandspencer.dataextract.helper.DateUtility;
 import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
@@ -54,6 +54,9 @@ public class ChunkedAsyncExtractorTest {
     @Mock
     private ChunkedProcessingConfig chunkedProcessingConfig;
 
+    @Mock
+    private PriceProcessorHelper priceProcessorHelper;
+
     @InjectMocks
     private ChunkedAsyncExtractor<?> chunkedAsyncExtractor;
 
@@ -66,9 +69,9 @@ public class ChunkedAsyncExtractorTest {
     @Mock
     private Pageable chunkRequest3;
 
-    private Date yesterday = Instant.now().toDate();
+    private Date yesterday = DateUtility.getYesterday();
 
-    private List<String> stores = Arrays.asList("Test Store");
+    private List<String> stores = Arrays.asList("1090");
 
     private List<Pageable> chunkRequests;
 
@@ -86,13 +89,16 @@ public class ChunkedAsyncExtractorTest {
 
     private static final String SALESORG_VALUE = "6000";
 
+    private static final String PRICELIST = "21";
+
     @Before
     public void setup() throws ParseException {
         chunkRequests = asList(chunkRequest1, chunkRequest2, chunkRequest3);
     }
 
     @Test
-    public void successfulDataExtract() throws IOException {
+    public void successfulDataExtract() throws IOException, ParseException {
+        when(priceProcessorHelper.getStoresForPriceList(PRICELIST)).thenReturn(stores);
         defaultSetupForSuccessfulExecution();
 
         chunkedAsyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG_VALUE, PRICELIST_VALUE);
@@ -105,20 +111,22 @@ public class ChunkedAsyncExtractorTest {
         chunkRequests = emptyList();
         chunkExtractFilesInOrder = emptyList();
 
+        when(priceProcessorHelper.getStoresForPriceList(PRICELIST)).thenReturn(stores);
         defaultSetupForSuccessfulExecution();
 
         chunkedAsyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG_VALUE, PRICELIST_VALUE);
 
-        verify(chunkExtractor, never()).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class), SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores);
+        verify(chunkExtractor, never()).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class), eq(SALESORG_VALUE), eq(PRICELIST_VALUE), eq(yesterday), eq(stores));
 
         assertSuccessFor(false, true, true, true, true);
     }
 
     @Test
-    public void chunkExtractExceptionIsNotPropagated() throws IOException{
+    public void chunkExtractExceptionIsNotPropagated() throws IOException, ParseException {
+        when(priceProcessorHelper.getStoresForPriceList(PRICELIST)).thenReturn(stores);
         defaultSetupForSuccessfulExecution();
 
-        doThrow(new NullPointerException("Test")).when(chunkExtractor).extractChunkRetryIfFails(eq(chunkRequest2), any(ConcurrentHashMap.class), SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores);
+        doThrow(new NullPointerException("Test")).when(chunkExtractor).extractChunkRetryIfFails(eq(chunkRequest2), any(ConcurrentHashMap.class), eq(SALESORG_VALUE), eq(PRICELIST_VALUE), eq(yesterday), eq(stores));
 
         chunkedAsyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG_VALUE, PRICELIST_VALUE);
 
@@ -127,7 +135,8 @@ public class ChunkedAsyncExtractorTest {
     }
 
     @Test
-    public void verificationExceptionIsPropagated() throws IOException {
+    public void verificationExceptionIsPropagated() throws IOException, ParseException {
+        when(priceProcessorHelper.getStoresForPriceList(PRICELIST)).thenReturn(stores);
         defaultSetupForSuccessfulExecution();
 
         doThrow(new NullPointerException("Test")).when(chunker).verifyAllChunksSucceeded(eq(chunkRequests), any(ConcurrentHashMap.class));
@@ -161,10 +170,10 @@ public class ChunkedAsyncExtractorTest {
         InOrder inOrder = inOrder(chunkExtractor, chunker, blobManager, statusHelper, dataExtractUtils);
 
         if (forChunkExtractor) {
-            inOrder.verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class), SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores);
+            inOrder.verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest1), any(ConcurrentHashMap.class), eq(SALESORG_VALUE), eq(PRICELIST_VALUE), eq(yesterday), eq(stores));
             //Chunks order cannot be easily verified because of parallel execution
-            verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest2), any(ConcurrentHashMap.class), SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores);
-            verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest3), any(ConcurrentHashMap.class), SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores);
+            verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest2), any(ConcurrentHashMap.class), eq(SALESORG_VALUE), eq(PRICELIST_VALUE), eq(yesterday), eq(stores));
+            verify(chunkExtractor, times(1)).extractChunkRetryIfFails(eq(chunkRequest3), any(ConcurrentHashMap.class), eq(SALESORG_VALUE), eq(PRICELIST_VALUE), eq(yesterday), eq(stores));
         }
 
         if (forChunker) {
@@ -185,8 +194,4 @@ public class ChunkedAsyncExtractorTest {
             Assert.assertEquals(chunkExtractFilesInOrder.size() + 1, argument.getValue().size());
         }
     }
-
-
-    //TODO: would be good to have tests to verify the parallel execution but left for the future cause it is more complex. Does not fit in time.
-
 }

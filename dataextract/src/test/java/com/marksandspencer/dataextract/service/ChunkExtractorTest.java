@@ -1,8 +1,10 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.exception.RuntimeExceptionWrapper;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
+import com.marksandspencer.dataextract.helper.DateUtility;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -12,6 +14,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.io.IOException;
+import java.text.ParseException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -24,32 +30,56 @@ public class ChunkExtractorTest {
 	private static final String JSON_EXTRACT_FILE_PATH = "JSON_EXTRACT_FILE_PATH";
 
 	@Mock
-	private DataExtractQueries<String> dataExtractQueries;
+	private DataExtractQueries<RetailPrice> dataExtractQueries;
 
 	@Mock
 	private DataExtractUtils dataExtractUtils;
 
 	@InjectMocks
-	private ChunkExtractor<String> chunkExtractor;
+	private ChunkExtractor<RetailPrice> chunkExtractor;
 
 	@Mock
 	private	Pageable chunkRequest;
 
 	@Mock
-	private Page<String> dataChunk;
+	private Page<RetailPrice> dataChunk;
 
 	@Mock
-	private List<String> dataList;
+	private List<RetailPrice> dataList;
+
+	@Mock
+	private List<RetailPrice> elements;
+
+	@Mock
+	private PriceProcessorHelper priceProcessorHelper;
+
+	@Mock
+	private PriceFilterPostProcessor priceFilterPostProcessor;
+
+	@Mock
+	private ArrayList<RetailPrice> filteredPriceList;
 
 	private ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>();
 
-	@Test
-	public void extractChunk_success() throws IOException {
-		when(dataExtractQueries.findAll(chunkRequest)).thenReturn(dataChunk);
-		when(dataChunk.getContent()).thenReturn(dataList);
-		when(dataExtractUtils.createJsonFile(dataList)).thenReturn(JSON_EXTRACT_FILE_PATH);
+	private Date yesterday = DateUtility.getYesterday();
 
-		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles);
+	private List<String> stores = Arrays.asList("Test Store");
+
+	private static final String PRICELIST_VALUE = "21";
+
+	private static final String SALESORG_VALUE = "6000";
+
+	private static final String PRICELIST = "21";
+
+	@Test
+	public void extractChunk_success() throws IOException, ParseException {
+		when(priceProcessorHelper.getStoresForPriceList(PRICELIST)).thenReturn(stores);
+		when(dataExtractQueries.findPriceBySalesOrgAndPriceListForDate(SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores, chunkRequest)).thenReturn(dataChunk);
+		when(dataChunk.getContent()).thenReturn(dataList);
+		when(priceFilterPostProcessor.filterPrices(dataList, SALESORG_VALUE, PRICELIST, stores)).thenReturn(filteredPriceList);
+		when(dataExtractUtils.createJsonFile(filteredPriceList)).thenReturn(JSON_EXTRACT_FILE_PATH);
+
+		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores);
 
 		assertEquals(1, chunksWithExtractFiles.size());
 		assertEquals(JSON_EXTRACT_FILE_PATH, chunksWithExtractFiles.get(chunkRequest));
@@ -61,7 +91,7 @@ public class ChunkExtractorTest {
 		when(dataChunk.getContent()).thenReturn(dataList);
 		when(dataExtractUtils.createJsonFile(dataList)).thenThrow(new IOException("Test"));
 
-		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles);
+		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores);
 	}
 
 }
