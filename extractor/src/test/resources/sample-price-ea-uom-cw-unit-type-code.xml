@@ -77,6 +77,7 @@
             <PMPeriodInd>D</PMPeriodInd>
             <PrimRangeCode>ZH</PrimRangeCode>
             <PrimSizeIndex>06</PrimSizeIndex>
+            <UnitTypeCode>CW</UnitTypeCode>
             <UoM>
                 <UoM>DIS</UoM>
                 <BUoMConvNumerator>1</BUoMConvNumerator>

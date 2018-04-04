@@ -390,4 +390,15 @@ public class PriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 
 	}
+
+	public static Price getPriceWithEaAndKgmUoms() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("KGM", true,
+						PriceInfoFactory.buildPriceInfo()
+				), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("EA", false,
+						PriceInfoFactory.buildPriceInfo()
+				)
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
 }

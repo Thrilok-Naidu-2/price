@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.ConditionFactory;
+import org.apache.commons.collections.ListUtils;
 
 import java.util.Arrays;
 import java.util.List;
@@ -88,10 +89,22 @@ public class I0020MessageAssembly {
 		return buildI0020Message(assortmentList);
 	}
 
-	public I0020Message assembleDataWithKgmPricesWithCwUnitTypeCode(final List<String> assortmentListChangeIndicator) {
+	public I0020Message assembleDataWithKgmPricesWithUnitTypeCode(final List<String> assortmentListChangeIndicator, final String unitTypeCode) {
 		I0020Message.Condition condition = ConditionFactory.createConditionForFullPrice();
 		final List<I0020Message.Condition> conditionList = Arrays.asList(condition);
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(Constant.KGM, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, PriceValues.SITE_REFERENCE_ORGANISATION, com.marksandspencer.extractor.configuration.Constant.EA,
+				unitTypeCode, uomList, assortmentListChangeIndicator.get(0));
+
+		return buildI0020Message(assortmentList);
+	}
+
+	public I0020Message assembleDataWithKgmAndEaPrices(final List<String> assortmentListChangeIndicator) {
+		I0020Message.Condition condition = ConditionFactory.createConditionForFullPrice();
+		final List<I0020Message.Condition> conditionList = Arrays.asList(condition);
+		final List<I0020Message.Uom> kgmUomList = i0020MessageCreation.createUom(Constant.KGM, conditionList);
+		final List<I0020Message.Uom> eaUomList = i0020MessageCreation.createUom(Constant.EA, conditionList);
+		final List<I0020Message.Uom> uomList = ListUtils.union(kgmUomList, eaUomList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, PriceValues.SITE_REFERENCE_ORGANISATION, com.marksandspencer.extractor.configuration.Constant.EA,
 				UNIT_TYPE_CODE_USED_FOR_KGM, uomList, assortmentListChangeIndicator.get(0));
 

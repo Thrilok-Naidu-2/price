@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import org.junit.Test;
 
@@ -33,9 +34,31 @@ public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtracto
 
     @Test
     public void shouldReturnPriceWithActiveKgmUomWhereUnitTypeCodeIsCwAndBaseUomIsEa() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithCwUnitTypeCode(messageTypes));
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceValues.UNIT_TYPE_CODE_CW));
 
         expect(PriceFactory.getPriceWithUom(Constant.KGM, true));
+
+        parseMessage();
+
+        assertActualIsAsExpected();
+    }
+
+    @Test
+    public void shouldReturnPriceWithInactiveKgmUomWhereUnitTypeCodeIsSlAndBaseUomIsEa() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceValues.UNIT_TYPE_CODE_SL));
+
+        expect(PriceFactory.getPriceWithUom(Constant.KGM, false));
+
+        parseMessage();
+
+        assertActualIsAsExpected();
+    }
+
+    @Test
+    public void shouldReturnPriceWithInactiveKgmUomWhereUnitTypeCodeIsNullAndBaseUomIsEa() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, null));
+
+        expect(PriceFactory.getPriceWithUom(Constant.KGM, false));
 
         parseMessage();
 
@@ -47,6 +70,17 @@ public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtracto
         usingMessage(i0020MessageAssembly.assembleDataWithEaPrices(messageTypes));
 
         expect(PriceFactory.getPriceWithUom(Constant.EA, true));
+
+        parseMessage();
+
+        assertActualIsAsExpected();
+    }
+
+    @Test
+    public void shouldReturnPriceWithEaAndKgmUom() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(messageTypes));
+
+        expect(PriceFactory.getPriceWithEaAndKgmUoms());
 
         parseMessage();
 

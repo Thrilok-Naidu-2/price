@@ -54,6 +54,10 @@ public final class PriceValues {
 
     public static final String SITE_REFERENCE_PRICE_LIST = "Z205";
 
+    public static final String UNIT_TYPE_CODE_CW = "CW";
+
+    public static final String UNIT_TYPE_CODE_SL = "SL";
+
     private PriceValues() {}
 
 }
