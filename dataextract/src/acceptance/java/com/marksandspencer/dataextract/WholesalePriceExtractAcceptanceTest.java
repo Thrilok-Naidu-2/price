@@ -1,6 +1,9 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.PriceConfig;
+import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
+import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.WholesalePriceExtractConfig;
+import com.marksandspencer.dataextract.configuration.WholesalePriceExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
@@ -10,34 +13,32 @@ import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
-import io.restassured.parsing.Parser;
-import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Qualifier;
 
-import java.net.URI;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
-import static java.util.Arrays.asList;
-import static org.hamcrest.core.IsEqual.equalTo;
+import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
 
-public class WholesalePriceExtractAcceptanceTest extends BaseExtractAcceptanceTests {
+public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcceptanceTests {
 
-    private static final String EXTRACT_NAME = "Wholesale";
+    private static final String EXTRACT_NAME = WholesalePriceExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesalepricelist?salesOrg=6000&priceList=21";
 
-    private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
+    private static final int NUM_OF_WHOLESALE_PRICES = 3;
 
-    private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-price.schema.json";
+    protected static final String TEST_ID_BASE = "0000";
 
-    private static final String BP_PRODUCT_ID = "123456789";
+    protected static final String WHOLESALE_ID_BASE = TEST_ID_BASE + "1";
 
-    @Autowired
-    private PriceConfig priceConfig;
+    protected List<WholesalePrice> wholesalePrices = new ArrayList<>(NUM_OF_WHOLESALE_PRICES);
+
+    private WholesalePrice bpPrice;
 
     @Autowired
     private WholesalePriceRepository wholesalePriceRepository;
@@ -55,19 +56,12 @@ public class WholesalePriceExtractAcceptanceTest extends BaseExtractAcceptanceTe
 
     private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
-    @Value("${storage.blob.resourceContext.wholesalePriceExtract.extractInterval}")
-    private int extractInterval;
+    @Autowired
+    @Qualifier("wholesalePriceBlobContext")
+    private DataExtractBlobContext blobContext;
 
-    @Value("${storage.blob.resourceContext.wholesalePriceExtract.estimatedTimeToCreateInSec}")
-    private int estimatedTimeToCreateInSec;
-
-    @Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}")
-    private String containerName;
-
-    @Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}")
-    private String blobName;
-
-    private WholesalePrice bpPrice;
+    @Autowired
+    private WholesalePriceExtractProcessingConfig processingConfig;
 
     @Override
     protected String getExtractName() {
@@ -75,64 +69,63 @@ public class WholesalePriceExtractAcceptanceTest extends BaseExtractAcceptanceTe
     }
 
     @Override
-    protected String getExtractPath() {
+    protected String getRequestPath() {
         return DATA_EXTRACT_PATH;
     }
 
     @Override
-    protected URI getBaseUrl() {
-        return priceConfig.getEndpoint();
+    protected DataExtractBlobContext getBlobContext() {
+        return blobContext;
     }
 
     @Override
-    protected String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + containerName + "/" + blobName;
+    protected ProcessingConfig getProcessingConfig() {
+        return processingConfig;
     }
 
     @Override
-    protected String getExtractContentSchemaJson() {
-        return EXTRACT_CONTENT_SCHEMA_JSON;
+    protected Collection<WholesalePrice> getExpectedPrice() {
+        return allElementsOf(wholesalePrices);
     }
 
     @Override
-    protected int getExtractInterval() {
-        return extractInterval;
+    protected void assertEmptyCollection() {
+        long numOfProductsBeforeTest = wholesalePriceRepository.count();
+        assertThat(USAGE_MESSAGE, numOfProductsBeforeTest, is(0L));
     }
 
     @Override
-    protected int getEstimatedTimeToCreateInSec() {
-        return estimatedTimeToCreateInSec;
+    protected void clearUpTestFixure() {
+        deleteTestPrices();
+        ensureStatusEmpty();
     }
 
     @Override
-    protected void createTestEntities() {
-        bpPrice = PriceFactory.createDefaultWholesalePrice(BP_PRODUCT_ID, LocalDate.now().plusDays(2));
+    protected void buildTestFixture(){
+        createTestPrices(NUM_OF_WHOLESALE_PRICES, WHOLESALE_ID_BASE, wholesalePrices);
+        ensureStatusEmpty();
+    }
+
+    private WholesalePrice createTestWholesalePrice(String id) {
+        bpPrice = PriceFactory.createDefaultWholesalePrice(id, LocalDate.now().plusDays(2));
         wholesalePriceRepository.save(bpPrice);
-        System.out.println("saved prices to repo");
         glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.save(glnToPriceListCache);
         cacheLoader.refresh();
+        bpPrice = PriceFactory.createDefaultWholesalePrice(id, LocalDate.now().plusDays(2));
+        return wholesalePriceRepository.save(bpPrice);
     }
 
-    @Override
-    protected void deleteTestEntities() {
+    private void deleteTestPrices() {
         wholesalePriceRepository.delete(bpPrice.getProductId());
         glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.delete(glnToPriceListCache);
     }
 
-    @Override
-    protected void assertContentValues(ValidatableResponse blobContent) {
-        WholesalePrice[] prices =
-                blobContent
-                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(WholesalePrice[].class);
-
-        assertThat(prices.length, equalTo(1));
-        assertTrue((asList(prices).contains(bpPrice)));
+    private void createTestPrices(int number, String idBase, Collection<WholesalePrice> testWholesalePrices) {
+        for (int index = 0; index < number; index++) {
+            WholesalePrice testWholesalePrice = createTestWholesalePrice(idBase + (index + 1));
+            testWholesalePrices.add(testWholesalePrice);
+        }
     }
-
-
-
-
 }
