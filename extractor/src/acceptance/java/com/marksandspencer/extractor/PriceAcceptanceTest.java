@@ -64,7 +64,9 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_PRICELIST = "sample-price-pricelist.xml";
 
-	private static final String FILENAME_PRICES_PRICELIST_OLD = "sample-price-old.xml";
+    private static final String FILENAME_PRICES_PRICELIST_OOS = "sample-price-pricelist-outofseq.xml";
+
+    private static final String FILENAME_PRICES_PRICELIST_OLD = "sample-price-old.xml";
 
 	private static final String FILENAME_PRICES_PRICELIST_MULTIPLE_UOM = "sample-price-pricelist-multiple-uom.xml";
 
@@ -192,6 +194,17 @@ public class PriceAcceptanceTest {
 
 		assertActualIsExpected();
 	}
+
+    @Test
+    public void shouldNotSaveOutofSequencePrice() throws Exception {
+        addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
+        addMessageFromFile(FILENAME_PRICES_PRICELIST_OOS, priceListMessageList);
+        processMessage(i0020Topic, priceListMessageList);
+
+        expect(PriceFactory.getPriceListPrice());
+
+        assertActualIsExpected();
+    }
 
 	@Test
 	public void testMessagesWithMainchainAndMultipleCurrencies() throws Exception {

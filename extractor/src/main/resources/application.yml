@@ -13,6 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Price_v11
+      offsetCollectionName: Out_of_sequence_offset_v1
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
   log4j.category.org.springframework.data.document.mongodb: debug
@@ -58,7 +59,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Price_v10
-
+      offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
 
@@ -92,7 +93,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Price_v7
-
+      offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
 
@@ -119,7 +120,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Price_v8
-
+      offsetCollectionName: Out_of_sequence_offset_v1
 
 kafka:
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092

@@ -1,15 +1,14 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class PriceInfoBuilder {
 
@@ -19,7 +18,7 @@ public class PriceInfoBuilder {
 
     private BigDecimal amount = new BigDecimal(PriceValues.AMOUNT);
 
-    private Instant lastUpdated = InstantUtils.fromIsoDateTime("2017-05-12T07:01:13");
+    private Instant lastUpdated = PriceValues.CREATED_TIMESTAMP;
 
     private String messageId = "059e2cc936d011e78a8900001a7618f4";
 
