@@ -32,6 +32,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyBoolean;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -96,7 +97,7 @@ public class PriceServiceTest {
         START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidFrom();
         END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceInfoList().get(1).getValidTo();
 
-        when(priceRetrieverFactory.getPriceRetriever(any(PriceEnums.Level.class))).thenReturn(priceRetriever);
+        when(priceRetrieverFactory.getPriceRetriever(any(PriceEnums.Level.class), anyBoolean())).thenReturn(priceRetriever);
     }
 
     @Test
@@ -280,7 +281,7 @@ public class PriceServiceTest {
     }
 
     private void mockPriceRetrieverFactory() {
-        when(priceRetrieverFactory.getPriceRetriever(any())).thenReturn(priceRetriever);
+        when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
     }
 
     private void mockPriceRetrieverResponseForPrice() {

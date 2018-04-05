@@ -146,6 +146,9 @@ public class PriceAcceptanceTest {
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchLogLevel", "OFF");
+		System.setProperty("elasticSearchUrl", "");
 		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
 		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		template = new KafkaTemplate<>(pf);

@@ -13,8 +13,9 @@ public class I0020MessageAssembly {
 
 	private static final String UNIT_TYPE_CODE_USED_FOR_KGM = "CW";
 
-	// just a sample value used here
-	private static final String UNIT_TYPE_CODE_USED_FOR_EA = "TP";
+	private static final String UNIT_TYPE_CODE_USED_FOR_EA = "SL";
+
+	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
 
 	I0020MessageCreation i0020MessageCreation = new I0020MessageCreation();
 
@@ -121,6 +122,7 @@ public class I0020MessageAssembly {
 	private I0020Message.Header buildHeader() {
 		final I0020Message.Header header = new I0020Message.Header();
 		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
+		header.setMessageId(MESSAGE_ID);
 
 		return header;
 	}

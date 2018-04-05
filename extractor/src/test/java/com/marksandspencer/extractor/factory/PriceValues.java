@@ -3,16 +3,35 @@ package com.marksandspencer.extractor.factory;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.datetime.InstantUtils;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 
 public final class PriceValues {
+
+    private static final int SECONDS_IN_HOUR = 3600;
+
+    public static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
+
+    public static final String MESSAGE_ID_STORE = "a6627ad380d611e7a52700001a761956";
 
     public static final String ARTICLE_NUMBER = "000000060121084006";
 
     private static final String CREATED_TIMESTAMP_STRING = "2017-05-12T07:01:13Z";
 
     public static final Instant CREATED_TIMESTAMP = InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP_STRING);
+
+    public static final Instant CREATED_TIMESTAMP_PAST = PriceValues.CREATED_TIMESTAMP.minusSeconds(SECONDS_IN_HOUR);
+
+    public static final Instant CREATED_TIMESTAMP_FUTURE = PriceValues.CREATED_TIMESTAMP.plusSeconds(SECONDS_IN_HOUR);
+
+    public static final Instant CREATED_TIMESTAMP_FUTURE_DAY = CREATED_TIMESTAMP.plus(Duration.ofDays(1));
+
+    public static final Instant CREATED_TIMESTAMP_FAR_FUTURE = InstantUtils.fromIsoDateTime("2017-07-13T07:46:57");
+
+    public static final Instant CREATED_TIMESTAMP_DIRC = InstantUtils.fromIsoDateTime("2017-06-20T08:26:11Z");
+
+    public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
 
     public static final String VALID_FROM_STRING = "20170512";
 

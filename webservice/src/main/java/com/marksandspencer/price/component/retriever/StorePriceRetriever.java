@@ -10,10 +10,11 @@ public class StorePriceRetriever extends PriceRetriever {
 
     private static boolean REQUIRES_MAPPED_NODE_ID = true;
 
-    public StorePriceRetriever(final PriceRepository repository, final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory) {
+    public StorePriceRetriever(final PriceRepository repository, final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory, final boolean shouldGetParentHierarchyPrices) {
         this.repository = repository;
         this.priceHelper = priceHelper;
         this.priceRetrieverFactory = priceRetrieverFactory;
+        this.shouldGetParentHierarchyPrices = shouldGetParentHierarchyPrices;
     }
 
     protected boolean requiresMappedNodeId() {

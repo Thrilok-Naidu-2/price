@@ -3,13 +3,12 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import org.junit.Test;
+import org.mockito.InjectMocks;
 
 public class PriceExtractorTest extends AbstractRetailPriceExtractorTest {
 
-//	@InjectMocks
-//	private StorePriceExtractor storePriceExtractor;
-
-//	private I0165MessageAssembly i0165MessageAssembly;
+	@InjectMocks
+	private PriceExtractor priceExtractor;
 
 	private I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
 
@@ -44,11 +43,6 @@ public class PriceExtractorTest extends AbstractRetailPriceExtractorTest {
 		assertActualIsAsExpected();
 	}
 
-/*	@Test
-	public void shouldReturnStorePrice() throws Exception {
-		validateShouldReturnStorePrice();
-	}*/
-
 	@Test
 	public void shouldReturnPriceForMainchainMessageWithMultipleCurrencies() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleOrganisationDataWithMultipleCurrencies(messageTypes));
@@ -58,15 +52,5 @@ public class PriceExtractorTest extends AbstractRetailPriceExtractorTest {
 		parseMessage();
 		assertActualIsAsExpected();
 	}
-
-//	private  void validateShouldReturnStorePrice() throws Exception {
-//		final I0165Message i0165Message = i0165MessageAssembly.assembleData(messageTypes);
-//		final List<Price> priceList = storePriceExtractor.parse(i0165Message);
-//		assertResponseForStorePrice(priceList);
-//	}
-
-//	private void assertResponseForStorePrice(final List<Price> priceList) {
-//		assertPriceResponse(priceList, STORE_SITENO);
-//	}
 
 }

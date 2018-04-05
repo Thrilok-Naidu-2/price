@@ -57,7 +57,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v8_MODI
+      collectionName: Price_v10
 
 security:
   azureConn: true
@@ -67,7 +67,7 @@ kafka:
   i0020:
     topic: I0020
   timeout: 10000
-  group: dev_priceextractor_08_MODI
+  group: dev_priceextractor_10_DIRC
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
 
@@ -91,7 +91,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v6
+      collectionName: Price_v7
 
 security:
   azureConn: true
@@ -99,7 +99,7 @@ security:
 kafka:
   bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: stage_priceextractor_v6_MODI
+  group: stage_priceextractor_v7_MODI
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
@@ -118,7 +118,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v7
+      collectionName: Price_v8
 
 
 kafka:
@@ -126,7 +126,7 @@ kafka:
   timeout: 10000
   i0020:
     topic: I0020
-  group: prod_priceextractor_v7_MODI
+  group: prod_priceextractor_v8_MODI
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net

@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
@@ -14,7 +15,7 @@ public class PriceInfoFactory {
 
 	private static final LocalDate VALID_TO_DATE_1 = LocalDate.parse("2017-07-29");
 
-	private static final LocalDate VALID_FROM_DATE_2 = LocalDate.parse("2017-08-14");
+	private static final LocalDate VALID_FROM_DATE_2 = LocalDate.parse("2017-08-10");
 
 	private static final LocalDate VALID_TO_DATE_2 = LocalDate.parse("2025-12-31");
 
@@ -25,6 +26,10 @@ public class PriceInfoFactory {
 	private static final BigDecimal AMOUNT_14 = new BigDecimal("2.10");
 
 	private static final LocalDate VALID_FROM_DATE_3 = LocalDate.parse("2017-08-14");
+
+	private static final Instant LAST_UPDATED_TIMESTAMP = PriceValues.CREATED_TIMESTAMP;
+
+	private static final String STORE_PRICE_MESSAGE_ID = PriceValues.MESSAGE_ID_STORE;
 
 	public static PriceInfo buildPriceInfo() {
 		return new PriceInfoBuilder()
@@ -186,6 +191,8 @@ public class PriceInfoFactory {
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 				.amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
 				.currency(PriceValues.CURRENCY)
+				.lastUpdated(LAST_UPDATED_TIMESTAMP)
+				.messageId(STORE_PRICE_MESSAGE_ID)
 				.build();
 	}
 
@@ -195,6 +202,8 @@ public class PriceInfoFactory {
 				        .validTo(VALID_TO_DATE_2)
 				     	.priceTypeCondition(TEMP_PRICE_REDUCTION)
 						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+						.messageId(STORE_PRICE_MESSAGE_ID)
+						.lastUpdated(LAST_UPDATED_TIMESTAMP)
 						//	.amount(AMOUNT_14)
 						//.currency("EUR")
 						.buildStorePriceWithMultipleCurrencies();

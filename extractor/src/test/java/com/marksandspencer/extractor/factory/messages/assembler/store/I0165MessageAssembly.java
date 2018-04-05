@@ -21,6 +21,9 @@ public class I0165MessageAssembly {
 
 	I0165MessageCreation i0165MessageCreation = new I0165MessageCreation();
 
+	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
+
+
 	public I0165Message assembleData(final List<String> assortmentListChangeIndicator) {
 		final List<I0165Message.Promotion> promotion = i0165MessageCreation.createPromotionList(createPromotionData());
 		final List<I0165Message.Uom> uomList = i0165MessageCreation.createUom(baseUom, promotion);
@@ -34,7 +37,7 @@ public class I0165MessageAssembly {
 
 		final I0165Message.Header header = new I0165Message.Header();
 		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
-
+		header.setMessageId(PriceValues.MESSAGE_ID_STORE);
 		final I0165Message i0165Message = new I0165Message();
 		i0165Message.setHeader(header);
 		i0165Message.setPayload(payload);
@@ -52,6 +55,7 @@ public class I0165MessageAssembly {
 		payload.setPricing(pricing);
 		final I0165Message.Header header = new I0165Message.Header();
 		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
+		header.setMessageId(PriceValues.MESSAGE_ID);
 		final I0165Message i0165Message = new I0165Message();
 		i0165Message.setHeader(header);
 		i0165Message.setPayload(payload);

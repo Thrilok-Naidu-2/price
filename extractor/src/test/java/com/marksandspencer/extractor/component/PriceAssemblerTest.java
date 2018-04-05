@@ -27,6 +27,9 @@ public class PriceAssemblerTest {
 	@Mock
 	private PriceHelper priceHelper;
 
+	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
+
+
 	@Test
 	public void shouldReturnDatesInSequence() {
 		Price price = PriceFactory.getPriceWithMainChainSiteAndRetailAndTpr();
@@ -37,7 +40,7 @@ public class PriceAssemblerTest {
 		final Price priceWithValidityDatesUpdatedForTimestamp = PriceFactory.getPriceWithTimestampUpdatedValidityDatesWithMainChainSiteAndRetailAndTpr();
 
 		when(priceHelper.arrangeDatesInSequence(priceWithValidityDatesUpdatedForTimestamp.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList())).thenReturn(expectedPriceInfoList);
-		Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price);
+		Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price, MESSAGE_ID);
 
 		assertThat(updatedPrice, is(expectedPrice));
 

@@ -24,7 +24,7 @@ public class PriceAssembler {
 	@Autowired
 	private PriceHelper priceHelper;
 
-	public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice) {
+	public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice, final String messageId) {
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
 		final LocalDate createdTimeStamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
 		priceByUnitOfPriceList.stream()
@@ -36,7 +36,7 @@ public class PriceAssembler {
 				.map(priceByUnitOfPrice -> arrangeDatesInSequence(priceByUnitOfPrice))
 				.collect(Collectors.toList());
 
-		Price updatedPrice = createPrice(newPrice, arrangedPriceByUnitOfPriceList);
+		Price updatedPrice = createPrice(newPrice, arrangedPriceByUnitOfPriceList, messageId);
 		return updatedPrice;
 	}
 
@@ -57,7 +57,7 @@ public class PriceAssembler {
 		return priceInfo.getValidFrom().isBefore(messageCreatedDate) && priceInfo.getValidTo().isAfter(messageCreatedDate);
 	}
 
-	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice) {
+	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice, final String messageId) {
 		final LocalDate newPriceCreatedTimeStamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
 		final LocalDate existingPriceCreatedTimeStamp = convertInstantToLocalDate(existingPrice.getCreatedTimeStamp());
 
@@ -77,7 +77,7 @@ public class PriceAssembler {
 				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice))
 				.collect(Collectors.toList());
 
-		Price updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice);
+		Price updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice, messageId);
 		return updatedPrice;
 	}
 
@@ -115,11 +115,24 @@ public class PriceAssembler {
 		return filterResult;
 	}
 
-	private Price createPrice(final Price newPrice, List<PriceByUnitOfPrice> updatedPriceByUnitOfPrice) {
+	private Price createPrice(final Price newPrice, List<PriceByUnitOfPrice> priceByUnitOfPriceList, final String messageId) {
 		Price price = new Price();
 		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
 		price.setProductId(newPrice.getProductId());
-		price.setPriceHierarchies(createPriceHierarchy(updatedPriceByUnitOfPrice, newPrice.getPriceHierarchies().get(0)));
+		
+		final List<PriceByUnitOfPrice> updatedPriceByUnitOfPriceList = new ArrayList<>();
+		
+		for (PriceByUnitOfPrice priceByUnitOfPrice:priceByUnitOfPriceList) {
+			final List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
+			for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceInfoList()) {
+				priceInfo.setLastUpdated(price.getCreatedTimeStamp());
+				priceInfo.setMessageId(messageId);
+				updatedPriceInfoList.add(priceInfo);
+			}
+			priceByUnitOfPrice.setPriceInfoList(updatedPriceInfoList);
+			updatedPriceByUnitOfPriceList.add(priceByUnitOfPrice);
+		}
+		price.setPriceHierarchies(createPriceHierarchy(updatedPriceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));
 		return price;
 	}
 
