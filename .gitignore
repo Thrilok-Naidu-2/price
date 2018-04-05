@@ -16,11 +16,17 @@ stackTest/build
 stacktest/out
 dataextract/build
 dataextract/out
+extractor-wholesaleprice/build
+extractor-wholesaleprice/out
+outofsequence-processor/build
+outofsequence-processor/out
 .gradle
 /infra/k8s/staging-kubeconfig.yaml
 /infra/k8s/prod-kubeconfig.yaml
 /dataextract/src/main/resources/application-credentials.yml
 /extractor/src/main/resources/application-credentials.yml
+/extractor-wholesaleprice/src/main/resources/application-credentials.yml
+/outofsequence-processor/src/main/resources/application-credentials.yml
 /webservice/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/application-credentials.yml
 /infra/helm/price-service-jmsbridge/credentials_dev.yaml

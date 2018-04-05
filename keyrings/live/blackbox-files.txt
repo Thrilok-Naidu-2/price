@@ -13,3 +13,5 @@ infra/k8s/prod-kubeconfig.yaml
 infra/k8s/staging-kubeconfig.yaml
 stackTest/src/stackTest/resources/application-credentials.yml
 webservice/src/main/resources/application-credentials.yml
+outofsequence-processor/src/main/resources/application-credentials.yml
+
