@@ -90,8 +90,8 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
 
     @Override
     protected void assertEmptyCollection() {
-        long numOfProductsBeforeTest = retailPriceRepository.count();
-        assertThat(USAGE_MESSAGE, numOfProductsBeforeTest, is(0L));
+        long numOfRetailPricesBeforeTest = retailPriceRepository.count();
+        assertThat(USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
     }
 
     @Override

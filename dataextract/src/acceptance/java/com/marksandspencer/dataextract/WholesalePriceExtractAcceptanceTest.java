@@ -90,8 +90,8 @@ public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcc
 
     @Override
     protected void assertEmptyCollection() {
-        long numOfProductsBeforeTest = wholesalePriceRepository.count();
-        assertThat(USAGE_MESSAGE, numOfProductsBeforeTest, is(0L));
+        long numOfWholesalePricesBeforeTest = wholesalePriceRepository.count();
+        assertThat(USAGE_MESSAGE, numOfWholesalePricesBeforeTest, is(0L));
     }
 
     @Override
