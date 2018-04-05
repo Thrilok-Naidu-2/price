@@ -104,6 +104,8 @@ public abstract class AbstractPriceExtractAcceptanceTests {
 
     protected abstract void clearUpTestFixure();
 
+    protected abstract Price[] assertContentValues(ValidatableResponse blobContent);
+
     @Before
     public void setup() {
         setAuthentication();
@@ -199,10 +201,12 @@ public abstract class AbstractPriceExtractAcceptanceTests {
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
 
-        Price[] prices =
+      /**  Price[] prices =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(Price[].class);
+                        .extract().as(Price[].class); **/
+
+        Price[] prices =  assertContentValues(blobContent);
 
         Collection<Price> expectedPrices = getExpectedPrice();
 

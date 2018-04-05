@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.WholesalePriceExtractConfig;
 import com.marksandspencer.dataextract.configuration.WholesalePriceExtractProcessingConfig;
+import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
@@ -13,6 +14,8 @@ import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
+import io.restassured.parsing.Parser;
+import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 
@@ -106,6 +109,13 @@ public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcc
         ensureStatusEmpty();
     }
 
+    @Override
+    protected Price[] assertContentValues(ValidatableResponse blobContent) {
+        return blobContent
+                .defaultParser(Parser.JSON)
+                .extract().as(WholesalePrice[].class);
+    }
+
     private WholesalePrice createTestWholesalePrice(String id) {
         bpPrice = PriceFactory.createDefaultWholesalePrice(id, LocalDate.now().plusDays(2));
         wholesalePriceRepository.save(bpPrice);
@@ -117,7 +127,8 @@ public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcc
     }
 
     private void deleteTestPrices() {
-        wholesalePriceRepository.delete(bpPrice.getProductId());
+     //   wholesalePriceRepository.delete(bpPrice.getProductId());
+      wholesalePriceRepository.deleteAll();
         glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.delete(glnToPriceListCache);
     }

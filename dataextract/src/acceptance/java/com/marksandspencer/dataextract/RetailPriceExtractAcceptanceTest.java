@@ -4,7 +4,9 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.RetailPriceExtractConfig;
 import com.marksandspencer.dataextract.configuration.RetailPriceExtractProcessingConfig;
+import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
@@ -13,6 +15,8 @@ import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
+import io.restassured.parsing.Parser;
+import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 
@@ -106,6 +110,14 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
         ensureStatusEmpty();
     }
 
+    @Override
+    protected Price[] assertContentValues(ValidatableResponse blobContent) {
+        return blobContent
+                .defaultParser(Parser.JSON)
+                .extract().as(RetailPrice[].class);
+    }
+
+
     private RetailPrice createTestRetailPrice(String id) {
         bpPrice = PriceFactory.createSalesOrgPriceListPrice(id, LocalDate.now().plusDays(2));
         retailPriceRepository.save(bpPrice);
@@ -117,7 +129,7 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
     }
 
     private void deleteTestPrices() {
-        retailPriceRepository.delete(bpPrice.getProductId());
+        retailPriceRepository.deleteAll();
         glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.delete(glnToPriceListCache);
     }
