@@ -42,6 +42,7 @@ public class PriceMessageUpdateHandlerTest {
 
 	private List<Price> priceList = Arrays.asList(PriceFactory.getPriceListPrice());
 
+	private static final String EMPTY_STRING = "";
 
 	@Test
 	public void shouldSaveNewPrice() {
@@ -49,7 +50,7 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
 		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
-		priceMessageUpdateHandler.processPrice(priceList, any());
+		priceMessageUpdateHandler.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 		verify(priceRepository, times(1)).save(newPrice);
 	}
 
@@ -64,7 +65,7 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(newPrice);
 
-		priceMessageUpdateHandler.processPrice(priceList, any());
+		priceMessageUpdateHandler.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(newPrice);
 	}
@@ -82,7 +83,7 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(newPrice);
 
-		priceMessageUpdateHandler.processPrice(priceList, any());
+		priceMessageUpdateHandler.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(anyString(), anyString());
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(newPrice);

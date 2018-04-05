@@ -39,7 +39,7 @@ public class StorePriceMessageHandler {
 
 			List<Price> priceList = generatePriceFromI0165Message(i0165Message);
 
-			storePriceMessageUpdateHandler.processPrice(priceList, getMessageId(i0165Message));
+			storePriceMessageUpdateHandler.processPrice(priceList, getMessageId(i0165Message), record.topic(), Long.valueOf(record.offset()).toString());
 
 		} finally {
 			MDC.clear();
