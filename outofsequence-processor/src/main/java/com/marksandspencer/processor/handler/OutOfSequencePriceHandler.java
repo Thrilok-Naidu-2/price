@@ -24,272 +24,235 @@ import java.util.List;
 @Component
 public class OutOfSequencePriceHandler {
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @Autowired
-    private PriceHelper priceHelper;
+	@Autowired
+	private PriceHelper priceHelper;
 
-    @Autowired
-    private PriceRepositoryImpl priceRepositoryImpl;
+	@Autowired
+	private PriceRepositoryImpl priceRepositoryImpl;
 
-    @Autowired
-    private PriceRepository priceRepository;
+	@Autowired
+	private PriceRepository priceRepository;
 
-    @Autowired
-    private PriceAssembler priceAssembler;
-
-
-    public void processPrice(Price existingPrice, Price newPrice, String messageId) {
-
-        Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, messageId);
-
-        updateExistingPrice(updatedNewPrice, existingPrice);
-
-    }
-
-    private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
-        List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
-        if (priceHierarchies.size() > 0) {
-            Price priceWithMergedDates = returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice.getCreatedTimeStamp(), priceHierarchies);
-            if (priceWithMergedDates != null) {
-                priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
-                priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
-            } else {
-                logger.info("Not updating price as the dates are same");
-            }
-        } else {
-            priceRepositoryImpl.updateHierarchy(updatedNewPrice);
-        }
-        logger.info("Price Updated Successfully");
-    }
-
-    private Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Instant createdTimeStamp, final List<PriceHierarchy> existingPriceHierarchies) {
-        List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
-        List<PriceInfo> existingPriceInfo = new ArrayList<>(existingPriceHierarchies.get(0).getPriceInfoList());
-
-        List<PriceInfo> updatePriceInfo = splitAndMergeDates(existingPriceInfo, newPriceInfo);
-        Price updatedPrice = null;
-        if (updatePriceInfo.size() > 0) {
-            updatedPrice = createPrice(newPrice, updatePriceInfo, createdTimeStamp);
-        }
-        return updatedPrice;
-    }
-
-    private List<PriceInfo> getPriceInfo(final Price newPrice) {
-        List<PriceInfo> newPriceInfo = compareAndUpdatePriceStartDate(newPrice);
-        return newPriceInfo;
-    }
-
-    private List<PriceInfo> compareAndUpdatePriceStartDate(final Price newPrice) {
-        List<PriceInfo> newPriceInfo = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
-        PriceInfo priceInfo = newPriceInfo.get(0);
-        LocalDate createdTimestamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
-        if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
-            priceInfo.setValidFrom(createdTimestamp);
-        }
-        return newPriceInfo;
-    }
+	@Autowired
+	private PriceAssembler priceAssembler;
 
 
-//    private List<PriceInfo> compareAndUpdateExistingPriceStartDate(final Instant existingCreatedTimeStamp, final List<PriceHierarchy> existingPriceHierarchy) {
-//        List<PriceInfo> newPriceInfo = existingPriceHierarchy.get(0).getPriceInfoList();
-//        PriceInfo priceInfo = newPriceInfo.get(0);
-//        LocalDate createdTimestamp = convertInstantToLocalDate(existingCreatedTimeStamp);
-//        if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
-//            priceInfo.setValidFrom(createdTimestamp);
-//        }
-//        return newPriceInfo;
-//    }
+	public void processPrice(Price existingPrice, Price newPrice, String messageId) {
 
+		Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, messageId);
 
-    private LocalDate convertInstantToLocalDate(Instant instant) {
-        LocalDate localDate = LocalDateTime.ofInstant(instant, ZoneOffset.UTC).toLocalDate();
-        return localDate;
-    }
+		updateExistingPrice(updatedNewPrice, existingPrice);
 
-    private List<PriceInfo> splitAndMergeDates(final List<PriceInfo> existingPricePriceInfoList, final List<PriceInfo> newPriceInfoList) {
-        List<PriceInfo> priceInfoList = new ArrayList<>();
-       // priceInfoList.addAll(newPriceInfoList);
+	}
 
-        boolean addExistingPrice = false;
-        final PriceInfo newPriceInfo = newPriceInfoList.get(0);
-        List<PriceInfo> pastDatesList = new ArrayList<>();
-        List<PriceInfo> futureDatesList = new ArrayList<>();
-        for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
-            if (existingPriceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
-                priceInfoList.add(existingPriceInfo);
-            } else if (compareLastUpdated(existingPriceInfo, newPriceInfo)) {
-                pastDatesList.add(existingPriceInfo);
-            } else {
-                futureDatesList.add(existingPriceInfo);
-            }
-        }
+	private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
+		List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
+		if (priceHierarchies.size() > 0) {
+			Price priceWithMergedDates = returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice.getCreatedTimeStamp(), priceHierarchies);
+			if (priceWithMergedDates != null) {
+				priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
+				priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
+			} else {
+				logger.info("Not updating price as the dates are same");
+			}
+		} else {
+			priceRepositoryImpl.updateHierarchy(updatedNewPrice);
+		}
+		logger.info("Price Updated Successfully");
+	}
 
-        List<PriceInfo> priceInfoWithNewPricesList = addNewPricesIfLastUpdatedNotEqualsExistingPrice(newPriceInfoList, priceInfoList, newPriceInfo);
+	private Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Instant createdTimeStamp, final List<PriceHierarchy> existingPriceHierarchies) {
+		List<PriceInfo> newPriceInfo = getPriceInfo(newPrice);
+		List<PriceInfo> existingPriceInfo = new ArrayList<>(existingPriceHierarchies.get(0).getPriceInfoList());
 
-        //  List<PriceInfo> priceInfoWithDuplicatesRemovedList = removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(priceInfoList, newPriceInfo, priceInfoMap);
+		List<PriceInfo> updatePriceInfo = splitAndMergeDates(existingPriceInfo, newPriceInfo);
+		Price updatedPrice = null;
+		if (updatePriceInfo.size() > 0) {
+			updatedPrice = createPrice(newPrice, updatePriceInfo, createdTimeStamp);
+		}
+		return updatedPrice;
+	}
 
-        List<PriceInfo> priceInfoWithPastDatesList  = processPastDates(priceInfoWithNewPricesList, addExistingPrice, newPriceInfo, pastDatesList);
+	private List<PriceInfo> getPriceInfo(final Price newPrice) {
+		List<PriceInfo> newPriceInfo = compareAndUpdatePriceStartDate(newPrice);
+		return newPriceInfo;
+	}
 
-        List<PriceInfo> updatedPriceInfo = processFutureDates(priceInfoWithPastDatesList, newPriceInfo, futureDatesList);
+	private List<PriceInfo> compareAndUpdatePriceStartDate(final Price newPrice) {
+		List<PriceInfo> newPriceInfo = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceInfoList());
+		PriceInfo priceInfo = newPriceInfo.get(0);
+		LocalDate createdTimestamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
+		if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
+			priceInfo.setValidFrom(createdTimestamp);
+		}
+		return newPriceInfo;
+	}
 
-        List<PriceInfo> sortedPriceInfo = sortPrices(updatedPriceInfo);
-        return sortedPriceInfo;
-    }
+	private LocalDate convertInstantToLocalDate(Instant instant) {
+		LocalDate localDate = LocalDateTime.ofInstant(instant, ZoneOffset.UTC).toLocalDate();
+		return localDate;
+	}
 
-    private List<PriceInfo> sortPrices(final List<PriceInfo> priceInfo) {
-        Collections.sort(priceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
-        return priceInfo;
-    }
+	private List<PriceInfo> splitAndMergeDates(final List<PriceInfo> existingPricePriceInfoList, final List<PriceInfo> newPriceInfoList) {
+		List<PriceInfo> priceInfoList = new ArrayList<>();
+		boolean addExistingPrice = false;
+		final PriceInfo newPriceInfo = newPriceInfoList.get(0);
+		List<PriceInfo> pastDatesList = new ArrayList<>();
+		List<PriceInfo> futureDatesList = new ArrayList<>();
+		for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
+			if (existingPriceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
+				priceInfoList.add(existingPriceInfo);
+			} else if (compareLastUpdated(existingPriceInfo, newPriceInfo)) {
+				pastDatesList.add(existingPriceInfo);
+			} else {
+				futureDatesList.add(existingPriceInfo);
+			}
+		}
 
-    private List<PriceInfo> addNewPricesIfLastUpdatedNotEqualsExistingPrice(final List<PriceInfo> newPriceInfoList, final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo) {
-        List<PriceInfo> updatedNewPriceInfoList = new ArrayList<>(priceInfoList);
-        if (updatedNewPriceInfoList.size() > 0) {
-            for (PriceInfo priceInfo : newPriceInfoList) {
-                if (!priceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
-                    updatedNewPriceInfoList.add(priceInfo);
-                }
-            }
-        } else {
-            updatedNewPriceInfoList.addAll(newPriceInfoList);
-        }
-        return updatedNewPriceInfoList;
-    }
+		List<PriceInfo> priceInfoWithNewPricesList = addNewPricesIfLastUpdatedNotEqualsExistingPrice(newPriceInfoList, priceInfoList, newPriceInfo);
 
-//    private boolean checkIfNewAndExistingDatesAreSame(final PriceInfo newPriceInfo, final PriceInfo existingPriceInfo) {
-//        return existingPriceInfo.getValidFrom().isEqual(newPriceInfo.getValidFrom()) && existingPriceInfo.getValidTo().isEqual(newPriceInfo.getValidTo());
-//    }
+		List<PriceInfo> priceInfoWithPastDatesList = processPastDates(priceInfoWithNewPricesList, addExistingPrice, newPriceInfo, pastDatesList);
 
-//    private List<PriceInfo> removeNewPriceAndAddExistingPriceIfUpdatedDatesAreEqual(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo, final Map<PriceInfo, PriceInfo> priceInfoMap) {
-//        List<PriceInfo> priceInfoList1 = new ArrayList<>(priceInfoList);
-//        for (PriceInfo priceInfo : priceInfoMap.keySet()) {
-//            priceInfoList1.remove(priceInfo);
-//            priceInfoList1.add(priceInfoMap.get(newPriceInfo));
-//
-//        }
-//        return priceInfoList1;
-//    }
+		List<PriceInfo> updatedPriceInfo = processFutureDates(priceInfoWithPastDatesList, newPriceInfo, futureDatesList);
 
-    private List<PriceInfo> processPastDates(final List<PriceInfo> newPriceInfoList, boolean addExistingPrice, final PriceInfo newPriceInfo, final List<PriceInfo> pastDatesList) {
-        boolean status = true;
-        List<PriceInfo> priceInfoList = new ArrayList<>(newPriceInfoList);
-        for (PriceInfo existingPriceInfo : pastDatesList) {
+		List<PriceInfo> sortedPriceInfo = sortPrices(updatedPriceInfo);
+		return sortedPriceInfo;
+	}
 
-            if (checkIfFromDatesAreEqual(newPriceInfo, existingPriceInfo)) {
-                if (compareLastUpdated(newPriceInfo, existingPriceInfo)) {
-                    priceInfoList.remove(newPriceInfo);
-                   // break;
-              //      addExistingPrice = true;
-                }
-                if ( newPriceInfoList.size() == 1 ) {
-                    continue;
-                } else {
-                    break;
-                }
-            }
-            if (status) {
-                if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
-                    existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-                    status = false;
-                    addExistingPrice = true;
-                } else if (checkExistingPriceDatesIsBeforeNewPrice(newPriceInfo, existingPriceInfo)) {
-                    addExistingPrice = true;
-                } else if (checkNewPriceEndDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
-                    if (compareLastUpdated(newPriceInfo, existingPriceInfo)) {
-                        priceInfoList.remove(newPriceInfo);
-                        newPriceInfo.setValidTo(existingPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-                        priceInfoList.add(newPriceInfo);
-                        status = false;
-                        addExistingPrice = true;
-                    } else if (newPriceInfo.getLastUpdated().isAfter(existingPriceInfo.getLastUpdated()) && (!newPriceInfo.getValidTo().isEqual(existingPriceInfo.getValidTo()))) {
-                        addExistingPrice = true;
-                    }
-                }
-            }
-            if (addExistingPrice) {
-                priceInfoList.add(existingPriceInfo);
-            }
-        }
-        return priceInfoList;
-    }
+	private List<PriceInfo> sortPrices(final List<PriceInfo> priceInfo) {
+		Collections.sort(priceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+		return priceInfo;
+	}
 
-    private List<PriceInfo> processFutureDates(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo, final List<PriceInfo> futureDatesList) {
-        List<PriceInfo> updatedPriceInfo = new ArrayList<>();
-        if (!futureDatesList.isEmpty()) {
-            boolean fromDateFound = false;
-            boolean toDateFound = false;
-            for (PriceInfo futurePriceInfo : futureDatesList) {
-                if (newPriceInfo.getValidFrom().isEqual(futurePriceInfo.getValidFrom())) {
-                    fromDateFound = true;
-                }
-                if (newPriceInfo.getValidTo().isEqual(futurePriceInfo.getValidTo())) {
-                    toDateFound = true;
-                }
-            }
-            if (fromDateFound && toDateFound) {
-              //  updatedPriceInfo.remove(newPriceInfo);
-                updatedPriceInfo.addAll(futureDatesList);
-            } else {
-                PriceInfo futurePriceInfo = futureDatesList.get(0);
-                for (PriceInfo priceInfo : priceInfoList) {
-                    if (checkNewPriceFromDateIsBeforeFutureDate(futurePriceInfo, priceInfo)) {
-                        if (priceInfo.getValidTo().isEqual(futurePriceInfo.getValidTo())) {
-                            priceInfo.setValidTo(futurePriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-                        }
-                        updatedPriceInfo.add(priceInfo);
-                    }
-                }
-                updatedPriceInfo.addAll(futureDatesList);
-            }
-        } else {
-            updatedPriceInfo.addAll(priceInfoList);
-        }
-        return  updatedPriceInfo;
-    }
+	private List<PriceInfo> addNewPricesIfLastUpdatedNotEqualsExistingPrice(final List<PriceInfo> newPriceInfoList, final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo) {
+		List<PriceInfo> updatedNewPriceInfoList = new ArrayList<>(priceInfoList);
+		if (updatedNewPriceInfoList.size() > 0) {
+			for (PriceInfo priceInfo : newPriceInfoList) {
+				if (!priceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
+					updatedNewPriceInfoList.add(priceInfo);
+				}
+			}
+		} else {
+			updatedNewPriceInfoList.addAll(newPriceInfoList);
+		}
+		return updatedNewPriceInfoList;
+	}
 
-    private boolean checkNewPriceFromDateIsBeforeFutureDate(final PriceInfo futurePriceInfo, final PriceInfo priceInfo) {
-        return priceInfo.getValidFrom().isBefore(convertInstantToLocalDate(futurePriceInfo.getLastUpdated())) && priceInfo.getValidFrom().isBefore(futurePriceInfo.getValidFrom());
-    }
+	private List<PriceInfo> processPastDates(final List<PriceInfo> newPriceInfoList, boolean addExistingPrice, final PriceInfo newPriceInfo, final List<PriceInfo> pastDatesList) {
+		boolean status = true;
+		List<PriceInfo> priceInfoList = new ArrayList<>(newPriceInfoList);
+		for (PriceInfo existingPriceInfo : pastDatesList) {
 
-    private boolean compareLastUpdated(final PriceInfo priceInfo1, final PriceInfo priceInfo2) {
-        return priceInfo1.getLastUpdated().isBefore(priceInfo2.getLastUpdated());
-    }
+			if (checkIfFromDatesAreEqual(newPriceInfo, existingPriceInfo)) {
+				if (compareLastUpdated(newPriceInfo, existingPriceInfo)) {
+					priceInfoList.remove(newPriceInfo);
+				}
+				if (newPriceInfoList.size() == 1) {
+					continue;
+				} else {
+					break;
+				}
+			}
+			if (status) {
+				if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
+					existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+					status = false;
+					addExistingPrice = true;
+				} else if (checkExistingPriceDatesIsBeforeNewPrice(newPriceInfo, existingPriceInfo)) {
+					addExistingPrice = true;
+				} else if (checkNewPriceEndDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
+					if (compareLastUpdated(newPriceInfo, existingPriceInfo)) {
+						priceInfoList.remove(newPriceInfo);
+						newPriceInfo.setValidTo(existingPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+						priceInfoList.add(newPriceInfo);
+						status = false;
+						addExistingPrice = true;
+					} else if (newPriceInfo.getLastUpdated().isAfter(existingPriceInfo.getLastUpdated()) && (!newPriceInfo.getValidTo().isEqual(existingPriceInfo.getValidTo()))) {
+						addExistingPrice = true;
+					}
+				}
+			}
+			if (addExistingPrice) {
+				priceInfoList.add(existingPriceInfo);
+			}
+		}
+		return priceInfoList;
+	}
 
-    private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo, final Instant createdTimeStamp) {
-        Price price = new Price();
-        price.setCreatedTimeStamp(createdTimeStamp);
-        price.setProductId(newPrice.getProductId());
-        price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfo, newPrice.getPriceHierarchies().get(0)));
-        return price;
-    }
+	private List<PriceInfo> processFutureDates(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo, final List<PriceInfo> futureDatesList) {
+		List<PriceInfo> updatedPriceInfo = new ArrayList<>();
+		if (!futureDatesList.isEmpty()) {
+			boolean fromDateFound = false;
+			boolean toDateFound = false;
+			for (PriceInfo futurePriceInfo : futureDatesList) {
+				if (newPriceInfo.getValidFrom().isEqual(futurePriceInfo.getValidFrom())) {
+					fromDateFound = true;
+				}
+				if (newPriceInfo.getValidTo().isEqual(futurePriceInfo.getValidTo())) {
+					toDateFound = true;
+				}
+			}
+			if (fromDateFound && toDateFound) {
+				updatedPriceInfo.addAll(futureDatesList);
+			} else {
+				PriceInfo futurePriceInfo = futureDatesList.get(0);
+				for (PriceInfo priceInfo : priceInfoList) {
+					if (checkNewPriceFromDateIsBeforeFutureDate(futurePriceInfo, priceInfo)) {
+						if (priceInfo.getValidTo().isEqual(futurePriceInfo.getValidTo())) {
+							priceInfo.setValidTo(futurePriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+						}
+						updatedPriceInfo.add(priceInfo);
+					}
+				}
+				updatedPriceInfo.addAll(futureDatesList);
+			}
+		} else {
+			updatedPriceInfo.addAll(priceInfoList);
+		}
+		return updatedPriceInfo;
+	}
 
-    private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo, final PriceHierarchy newPriceHierarchy) {
-        List<PriceHierarchy> priceHierarchies = new ArrayList<>();
-        PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setNodeId(newPriceHierarchy.getNodeId());
-        priceHierarchy.setLevel(newPriceHierarchy.getLevel());
-        priceHierarchy.setPriceInfoList(updatedPriceInfo);
-        priceHierarchies.add(priceHierarchy);
-        return priceHierarchies;
-    }
+	private boolean checkNewPriceFromDateIsBeforeFutureDate(final PriceInfo futurePriceInfo, final PriceInfo priceInfo) {
+		return priceInfo.getValidFrom().isBefore(convertInstantToLocalDate(futurePriceInfo.getLastUpdated())) && priceInfo.getValidFrom().isBefore(futurePriceInfo.getValidFrom());
+	}
 
-    private boolean checkIfFromDatesAreEqual(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-        return newPriceInfo.getValidFrom().isEqual(existingPriceInfo.getValidFrom());
-    }
+	private boolean compareLastUpdated(final PriceInfo priceInfo1, final PriceInfo priceInfo2) {
+		return priceInfo1.getLastUpdated().isBefore(priceInfo2.getLastUpdated());
+	}
 
-    private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-        return (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo()));
-    }
+	private Price createPrice(final Price newPrice, List<PriceInfo> updatedPriceInfo, final Instant createdTimeStamp) {
+		Price price = new Price();
+		price.setCreatedTimeStamp(createdTimeStamp);
+		price.setProductId(newPrice.getProductId());
+		price.setPriceHierarchies(createPriceHierarchy(updatedPriceInfo, newPrice.getPriceHierarchies().get(0)));
+		return price;
+	}
 
-    private boolean checkExistingPriceDatesIsBeforeNewPrice(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-        return (existingPriceInfo.getValidFrom().isBefore(newPriceInfo.getValidFrom()) && existingPriceInfo.getValidTo().isBefore(newPriceInfo.getValidTo()));
-    }
+	private List<PriceHierarchy> createPriceHierarchy(List<PriceInfo> updatedPriceInfo, final PriceHierarchy newPriceHierarchy) {
+		List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		PriceHierarchy priceHierarchy = new PriceHierarchy();
+		priceHierarchy.setNodeId(newPriceHierarchy.getNodeId());
+		priceHierarchy.setLevel(newPriceHierarchy.getLevel());
+		priceHierarchy.setPriceInfoList(updatedPriceInfo);
+		priceHierarchies.add(priceHierarchy);
+		return priceHierarchies;
+	}
 
-//    private boolean checkNewPriceStartDateIsBetweenExistingPriceDate2(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-//        return ((newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) || newPriceInfo.getValidFrom().isEqual(existingPriceInfo.getValidFrom())) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo()));
-//    }
+	private boolean checkIfFromDatesAreEqual(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return newPriceInfo.getValidFrom().isEqual(existingPriceInfo.getValidFrom());
+	}
 
-    private boolean checkNewPriceEndDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-        return (newPriceInfo.getValidTo().isBefore(existingPriceInfo.getValidTo()) || newPriceInfo.getValidTo().isEqual(existingPriceInfo.getValidTo()));
-    }
+	private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo()));
+	}
+
+	private boolean checkExistingPriceDatesIsBeforeNewPrice(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return (existingPriceInfo.getValidFrom().isBefore(newPriceInfo.getValidFrom()) && existingPriceInfo.getValidTo().isBefore(newPriceInfo.getValidTo()));
+	}
+
+	private boolean checkNewPriceEndDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return (newPriceInfo.getValidTo().isBefore(existingPriceInfo.getValidTo()) || newPriceInfo.getValidTo().isEqual(existingPriceInfo.getValidTo()));
+	}
 }

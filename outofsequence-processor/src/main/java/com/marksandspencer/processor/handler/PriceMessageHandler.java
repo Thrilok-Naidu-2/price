@@ -29,9 +29,9 @@ public class PriceMessageHandler {
 	@Autowired
 	private PriceExtractor priceExtractor;
 
-    /*Modified for out of sequence processing */
+	/*Modified for out of sequence processing */
 
-    @Autowired
+	@Autowired
 	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
 	@Autowired
@@ -39,28 +39,32 @@ public class PriceMessageHandler {
 
 	public void processMessage(final ConsumerRecord<?, ?> record) {
 		try {
-            /*Modified for out of sequence processing */
+			/*Modified for out of sequence processing */
 
-            String offset = Objects.toString(Long.valueOf(record.offset()));
+			String offset = Objects.toString(Long.valueOf(record.offset()));
 
 			OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(record.topic());
-			List<String> offsetList = outOfSequenceOffset.getOffset();
-			if (offsetList.contains(offset)) {
-				I0020Message i0020Message = getI0020Message(record);
+			if (outOfSequenceOffset != null) {
+				List<String> offsetList = outOfSequenceOffset.getOffset();
+				if (offsetList.contains(offset)) {
+					I0020Message i0020Message = getI0020Message(record);
 
-				logMessageId(i0020Message);
+					logMessageId(i0020Message);
 
-				List<Price> priceList = generatePriceFromI0020Message(i0020Message);
+					List<Price> priceList = generatePriceFromI0020Message(i0020Message);
 
-				priceMessageUpdateHandler.processPrice(priceList, getMessageId(i0020Message), record.topic(), Long.valueOf(record.offset()).toString());
-                offsetList.remove(offset);
-                outOfSequenceOffset.setOffset(offsetList);
-                outOfSequenceOffsetRepository.save(outOfSequenceOffset);
+					priceMessageUpdateHandler.processPrice(priceList, getMessageId(i0020Message), record.topic(), Long.valueOf(record.offset()).toString());
+					offsetList.remove(offset);
+					outOfSequenceOffset.setOffset(offsetList);
+					outOfSequenceOffsetRepository.save(outOfSequenceOffset);
 
-			}
+				}
 //			else {
 //			    logger.info("Not processing as it is not an out of sequence message.");
 //            }
+			} else {
+				logger.info("No data exists for this topic in db");
+			}
 
 		} finally {
 			MDC.clear();
@@ -85,26 +89,26 @@ public class PriceMessageHandler {
 		return i0020Message;
 	}
 
-    private void logMessageId(I0020Message i0020Message) {
-        String messageId = getMessageId(i0020Message);
-        if (messageId.isEmpty()) {
-            logger.info("Parsing message. No Message ID found");
-        } else {
-            MDC.put("messageId", messageId);
-            logger.info("Parsing message");
-        }
+	private void logMessageId(I0020Message i0020Message) {
+		String messageId = getMessageId(i0020Message);
+		if (messageId.isEmpty()) {
+			logger.info("Parsing message. No Message ID found");
+		} else {
+			MDC.put("messageId", messageId);
+			logger.info("Parsing message");
+		}
 
-    }
+	}
 
-    private String getMessageId(final I0020Message i0020Message) {
-        String messageId = "";
+	private String getMessageId(final I0020Message i0020Message) {
+		String messageId = "";
 
-        if (i0020Message != null && i0020Message.getHeader() != null) {
-            messageId = i0020Message.getHeader().getMessageId();
+		if (i0020Message != null && i0020Message.getHeader() != null) {
+			messageId = i0020Message.getHeader().getMessageId();
 
-        }
-        return messageId;
-    }
+		}
+		return messageId;
+	}
 
 	private List<Price> generatePriceFromI0020Message(I0020Message i0020Message) {
 		List<Price> priceList = Collections.emptyList();
