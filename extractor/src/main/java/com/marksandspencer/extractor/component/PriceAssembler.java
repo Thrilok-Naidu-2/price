@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import org.slf4j.Logger;
@@ -98,7 +99,7 @@ public class PriceAssembler {
 		return priceByUnitOfPrice;
 	}
 
-	private PriceByUnitOfPrice filterUnitOfPriceList(final String unitOfPrice, final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+	private PriceByUnitOfPrice filterUnitOfPriceList(final PriceEnums.UnitOfPrice unitOfPrice, final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
 		final List<PriceByUnitOfPrice> filterResultList = priceByUnitOfPriceList.stream()
 				.filter(priceByUnitOfPrice -> priceByUnitOfPrice.getUnitOfPrice().equals(unitOfPrice))
 				.collect(Collectors.toList());

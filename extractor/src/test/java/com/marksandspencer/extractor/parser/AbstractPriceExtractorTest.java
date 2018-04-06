@@ -1,11 +1,11 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import org.junit.Before;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -33,19 +33,19 @@ public abstract class AbstractPriceExtractorTest {
 
     private Price expected;
 
-    protected List<String> messageTypes = new ArrayList<>();
+    protected List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
     protected List<Price> actual;
 
     @Parameterized.Parameter
-    public String messageType;
+    public PriceEnums.AssortmentListIndicator messageType;
 
     @Parameterized.Parameters(name = "{index}: assortmentListIndicator: {0}")
     public static Object[] data() {
         return new Object[]{
-                Constant.MODI,
-                Constant.DIRC,
-                Constant.INIT
+                PriceEnums.AssortmentListIndicator.DIRC,
+                PriceEnums.AssortmentListIndicator.INIT,
+                PriceEnums.AssortmentListIndicator.MODI,
         };
     }
 
@@ -69,7 +69,7 @@ public abstract class AbstractPriceExtractorTest {
         when(m031Service.getPriceListFromSiteRef(PriceValues.SITE_REFERENCE_ORGANISATION)).thenReturn(PriceValues.NODE_ID_ORGANISATION);
     }
 
-    private void forMessageType(final String type) {
+    private void forMessageType(final PriceEnums.AssortmentListIndicator type) {
         messageTypes.add(type);
     }
 

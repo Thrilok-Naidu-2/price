@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.factory.messages.assembler.store;
 
 
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -62,23 +63,23 @@ public class I0165MessageCreation {
 		return promotionList;
 	}
 
-	public List<I0165Message.Uom>  createUom(final String uom, final List<I0165Message.Promotion> promotionList) {
+	public List<I0165Message.Uom>  createUom(final PriceEnums.UnitOfPrice uom, final List<I0165Message.Promotion> promotionList) {
 		final List<I0165Message.Uom> uomList = new ArrayList<>();
 		final I0165Message.Uom uoms = new I0165Message.Uom();
-		uoms.setStdUom(uom);
+		uoms.setStdUom(uom.toString());
 		uoms.setPromotion(promotionList);
 		uomList.add(uoms);
 		return uomList;
 	}
 
-	public List<I0165Message.Article> createArticleList(final String articleNo, final String siteNo, final String baseUom, final List<I0165Message.Uom> uomList, final String assortmentListChangeIndicator) {
+	public List<I0165Message.Article> createArticleList(final String articleNo, final String siteNo, final PriceEnums.UnitOfPrice baseUom, final List<I0165Message.Uom> uomList, final PriceEnums.AssortmentListIndicator assortmentListChangeIndicator) {
 		final List<I0165Message.Article> assortmentLists = new ArrayList<>();
 		final I0165Message.Article articleList = new I0165Message.Article();
 		articleList.setArticleNo(articleNo);
 		articleList.setSiteNo(siteNo);
-		articleList.setBaseUom(baseUom);
+		articleList.setBaseUom(baseUom.toString());
 		articleList.setUom(uomList);
-		articleList.setAssortmentListChangeIndicator(assortmentListChangeIndicator);
+		articleList.setAssortmentListChangeIndicator(assortmentListChangeIndicator.toString());
 		assortmentLists.add(articleList);
 		return assortmentLists;
 	}

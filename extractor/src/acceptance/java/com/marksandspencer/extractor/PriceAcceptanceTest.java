@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -116,10 +116,6 @@ public class PriceAcceptanceTest {
 
 	private static final String NODE_ID_PRICELIST = "05";
 
-	private static final String MODI = "MODI";
-
-	private static final String DIRC = "DIRC";
-
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
@@ -141,7 +137,7 @@ public class PriceAcceptanceTest {
 
 	final List<String> organisationPriceMessageList = new ArrayList<>();
 
-	final List<String> messageTypes = new ArrayList<>();
+	final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
 	private Price expected;
 
@@ -168,7 +164,7 @@ public class PriceAcceptanceTest {
 		priceRepository.delete(articleNoDIRC);
 	}
 
-	private void forMessageType(final String messageType) {
+	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
 		messageTypes.add(messageType);
 	}
 
@@ -313,7 +309,7 @@ public class PriceAcceptanceTest {
 
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
-		forMessageType(DIRC);
+		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		addMessageFromFile(FILENAME_PRICES_DIRC, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
@@ -351,7 +347,7 @@ public class PriceAcceptanceTest {
 
 		processMessage(i0020Topic, priceListMessageList);
 
-		expect(PriceFactory.getPriceWithUom(Constant.KGM, true));
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
 
 		assertActualIsExpected();
 
@@ -363,7 +359,7 @@ public class PriceAcceptanceTest {
 
 		processMessage(i0020Topic, priceListMessageList);
 
-		expect(PriceFactory.getPriceWithUom(Constant.EA, true));
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
 
 		assertActualIsExpected();
 
@@ -386,7 +382,7 @@ public class PriceAcceptanceTest {
 
 		processMessage(i0020Topic, priceListMessageList);
 
-		expect(PriceFactory.getPriceWithUom(Constant.KGM, true));
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
 
 		assertActualIsExpected();
 
@@ -398,7 +394,7 @@ public class PriceAcceptanceTest {
 
 		processMessage(i0020Topic, priceListMessageList);
 
-		expect(PriceFactory.getPriceWithUom(Constant.EA, false));
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, false));
 
 		assertActualIsExpected();
 	}
@@ -409,7 +405,7 @@ public class PriceAcceptanceTest {
 
 		processMessage(i0020Topic, priceListMessageList);
 
-		expect(PriceFactory.getPriceWithUom(Constant.EA, true));
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
 
 		assertActualIsExpected();
 	}
@@ -429,7 +425,7 @@ public class PriceAcceptanceTest {
 	private void mockReferenceData() throws Exception {
 		mockOrganisationReferenceData();
 		mockPriceListReferenceData();
-		forMessageType(MODI);
+		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
 	}
 
 	private void mockOrganisationReferenceData() throws Exception {
@@ -450,7 +446,7 @@ public class PriceAcceptanceTest {
 		when(m032Service.contains(nodeId)).thenReturn(isInM032);
 	}
 
-	private void mockAssortmentListIndicator(final List<String> assortmentListIndicator) {
+	private void mockAssortmentListIndicator(final List<PriceEnums.AssortmentListIndicator> assortmentListIndicator) {
 		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListIndicator);
 	}
 

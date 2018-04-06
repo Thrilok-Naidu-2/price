@@ -1,8 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.configuration.Constant;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceFactory;
-import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import org.junit.Test;
 
@@ -14,7 +13,7 @@ public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtracto
     public void shouldReturnPriceWithKgmUom() throws Exception {
         usingMessage(i0020MessageAssembly.assembleDataWithKgmPrices(messageTypes));
 
-        expect(PriceFactory.getPriceWithUom(Constant.KGM, true));
+        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
 
         parseMessage();
 
@@ -25,7 +24,7 @@ public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtracto
     public void shouldReturnPriceWithInactiveEaUomWhereUnitTypeCodeIsCwAndBaseUomIsEa() throws Exception {
         usingMessage(i0020MessageAssembly.assembleDataWithInactiveEaPrices(messageTypes));
 
-        expect(PriceFactory.getPriceWithUom(Constant.EA, false));
+        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, false));
 
         parseMessage();
 
@@ -34,9 +33,9 @@ public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtracto
 
     @Test
     public void shouldReturnPriceWithActiveKgmUomWhereUnitTypeCodeIsCwAndBaseUomIsEa() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceValues.UNIT_TYPE_CODE_CW));
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceEnums.UnitTypeCode.CW));
 
-        expect(PriceFactory.getPriceWithUom(Constant.KGM, true));
+        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
 
         parseMessage();
 
@@ -45,9 +44,9 @@ public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtracto
 
     @Test
     public void shouldReturnPriceWithInactiveKgmUomWhereUnitTypeCodeIsSlAndBaseUomIsEa() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceValues.UNIT_TYPE_CODE_SL));
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceEnums.UnitTypeCode.SL));
 
-        expect(PriceFactory.getPriceWithUom(Constant.KGM, false));
+        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, false));
 
         parseMessage();
 
@@ -55,10 +54,10 @@ public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtracto
     }
 
     @Test
-    public void shouldReturnPriceWithInactiveKgmUomWhereUnitTypeCodeIsNullAndBaseUomIsEa() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, null));
+    public void shouldReturnPriceWithInactiveKgmUomWhereUnitTypeCodeIsNotDefinedAndBaseUomIsEa() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceEnums.UnitTypeCode.NOT_DEFINED));
 
-        expect(PriceFactory.getPriceWithUom(Constant.KGM, false));
+        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, false));
 
         parseMessage();
 
@@ -69,7 +68,7 @@ public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtracto
     public void shouldReturnPriceWithEaUom() throws Exception {
         usingMessage(i0020MessageAssembly.assembleDataWithEaPrices(messageTypes));
 
-        expect(PriceFactory.getPriceWithUom(Constant.EA, true));
+        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
 
         parseMessage();
 

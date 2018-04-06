@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.configuration.Constant;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
@@ -13,7 +12,7 @@ public class PriceHierarchyFactory {
 
     private static final String NODE_ID_Z205 = "05";
 
-    private static final String UNIT_OF_PRICE = Constant.EA;
+    private static final PriceEnums.UnitOfPrice UNIT_OF_PRICE = PriceEnums.UnitOfPrice.EA;
 
     private static final boolean IS_ACTIVE_PRICE = true;
 

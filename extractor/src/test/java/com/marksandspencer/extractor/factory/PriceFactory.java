@@ -234,7 +234,7 @@ public class PriceFactory {
 
 	public static Price getExistingPrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205,
-				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("EA", true,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
 					PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20))
 		);
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
@@ -358,7 +358,7 @@ public class PriceFactory {
 
 	public static Price getPriceWithDirc() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
-				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("EA", true,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
 					new PriceInfoBuilder()
 							.validFrom(VALID_TO_DATE_FROM_DIRC_1)
 							.validTo(VALID_TO_DATE_TO_DIRC_1)
@@ -393,7 +393,7 @@ public class PriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_DIRC, PRODUCT_ID_DIRC, priceHierarchy);
 	}
 
-	public static Price getPriceWithUom(final String uom, final boolean isActive) {
+	public static Price getPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean isActive) {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, isActive,
 						PriceInfoFactory.buildPriceInfo()
@@ -405,9 +405,9 @@ public class PriceFactory {
 
 	public static Price getPriceWithEaAndKgmUoms() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
-				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("KGM", true,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
 						PriceInfoFactory.buildPriceInfo()
-				), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice("EA", false,
+				), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
 						PriceInfoFactory.buildPriceInfo()
 				)
 		);

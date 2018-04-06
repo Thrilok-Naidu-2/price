@@ -12,7 +12,7 @@ public class PriceByUnitOfPrice {
     private boolean isActive;
 
     @JsonProperty
-    private String unitOfPrice;
+    private PriceEnums.UnitOfPrice unitOfPrice;
 
     @JsonProperty
     private List<PriceInfo> priceInfoList;
@@ -25,11 +25,11 @@ public class PriceByUnitOfPrice {
         isActive = active;
     }
 
-    public String getUnitOfPrice() {
+    public PriceEnums.UnitOfPrice getUnitOfPrice() {
         return unitOfPrice;
     }
 
-    public void setUnitOfPrice(String unitOfPrice) {
+    public void setUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
         this.unitOfPrice = unitOfPrice;
     }
 
