@@ -34,7 +34,7 @@
     </NS1:Header>
     <NS1:Payload>
         <NS1:AssortmentList>
-            <SiteNo>Z205</SiteNo>
+            <SiteNo>Z200</SiteNo>
             <ArticleNo>000000060121084006</ArticleNo>
             <ChangeValidFrom>20170511</ChangeValidFrom>
             <AssortListChangeInd>MODI</AssortListChangeInd>

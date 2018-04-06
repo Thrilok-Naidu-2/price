@@ -1,13 +1,14 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
-import com.marksandspencer.extractor.domain.persistence.Price;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
@@ -95,17 +96,25 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_EMPTY = "empty-price.xml";
 
-	private static final String SITE_NO_ORGANISATION = "Z205";
+	private static final String FILENAME_PRICES_KGM_UOM = "sample-price-kgm-uom.xml";
+
+	private static final String FILENAME_PRICES_EA_UOM = "sample-price-ea-uom.xml";
+
+	private static final String FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE = "sample-price-kgm-uom-cw-unit-type-code.xml";
+
+	private static final String FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE = "sample-price-ea-uom-cw-unit-type-code.xml";
+
+	private static final String FILENAME_PRICES_EA_UOM_SL_UNIT_TYPE_CODE = "sample-price-ea-uom-sl-unit-type-code.xml";
+
+	private static final String FILENAME_PRICES_KGM_EA_UOM = "sample-price-ea-and-kgm-uom-cw-unit-type.xml";
+
+	private static final String SITE_NO_ORGANISATION = "Z200";
 
 	private static final String NODE_ID_ORGANISATION = "1000";
 
-	private static final String SITE_NO_PRICELIST = "Z200";
+	private static final String SITE_NO_PRICELIST = "Z205";
 
 	private static final String NODE_ID_PRICELIST = "05";
-
-	private static final String MODI = "MODI";
-
-	private static final String DIRC = "DIRC";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -128,7 +137,7 @@ public class PriceAcceptanceTest {
 
 	final List<String> organisationPriceMessageList = new ArrayList<>();
 
-	final List<String> messageTypes = new ArrayList<>();
+	final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
 	private Price expected;
 
@@ -155,7 +164,7 @@ public class PriceAcceptanceTest {
 		priceRepository.delete(articleNoDIRC);
 	}
 
-	private void forMessageType(final String messageType) {
+	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
 		messageTypes.add(messageType);
 	}
 
@@ -173,6 +182,13 @@ public class PriceAcceptanceTest {
 	public void shouldSavePrice_PriceListOrganisation() throws Exception {
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		addMessageFromFile(FILENAME_PRICES_ORGANISATION, organisationPriceMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+		processMessage(i0020Topic, organisationPriceMessageList);
+
+		expect(PriceFactory.getPriceListAndOrganisationPrice());
+
+		assertActualIsExpected();
 	}
 
     @Test
@@ -208,7 +224,7 @@ public class PriceAcceptanceTest {
 		addMessageFromFile(FILENAME_PRICES_PRICELIST_FUTURE_RECORDS, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
 
-		expect(PriceFactory.getPriceWithMainChainHierarchyTypeAndPastAndFutureDates());
+		expect(PriceFactory.getPriceWithPriceListHierarchyTypeAndPastAndFutureDates());
 
 		assertActualIsExpected();
 	}
@@ -293,7 +309,7 @@ public class PriceAcceptanceTest {
 
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
-		forMessageType(DIRC);
+		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		addMessageFromFile(FILENAME_PRICES_PRICELIST, priceListMessageList);
 		addMessageFromFile(FILENAME_PRICES_DIRC, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
@@ -325,6 +341,75 @@ public class PriceAcceptanceTest {
 		assertResponseForEmptyPrice();
 	}
 
+	@Test
+	public void shouldSavePriceWithKgmUom() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_KGM_UOM, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
+
+		assertActualIsExpected();
+
+	}
+
+	@Test
+	public void shouldSavePriceWithEaUom() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_EA_UOM, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
+
+		assertActualIsExpected();
+
+	}
+
+	@Test
+	public void shouldSavePriceWithKgmAndEaUom() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_KGM_EA_UOM, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithEaAndKgmUoms());
+
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSaveKgmPriceAsActiveWithUnitTypeCodeCw() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
+
+		assertActualIsExpected();
+
+	}
+
+	@Test
+	public void shouldSaveEaPriceAsInactiveWithUnitTypeCodeCw() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, false));
+
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSavePriceWithBaseUomWithUnitTypeCodeSl() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_EA_UOM_SL_UNIT_TYPE_CODE, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
+
+		assertActualIsExpected();
+	}
+
 	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
 		final Price actualPrice = findByArticleNo(articleNo);
@@ -340,7 +425,7 @@ public class PriceAcceptanceTest {
 	private void mockReferenceData() throws Exception {
 		mockOrganisationReferenceData();
 		mockPriceListReferenceData();
-		forMessageType(MODI);
+		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
 	}
 
 	private void mockOrganisationReferenceData() throws Exception {
@@ -361,7 +446,7 @@ public class PriceAcceptanceTest {
 		when(m032Service.contains(nodeId)).thenReturn(isInM032);
 	}
 
-	private void mockAssortmentListIndicator(final List<String> assortmentListIndicator) {
+	private void mockAssortmentListIndicator(final List<PriceEnums.AssortmentListIndicator> assortmentListIndicator) {
 		when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListIndicator);
 	}
 

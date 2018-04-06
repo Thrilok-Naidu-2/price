@@ -30,4 +30,12 @@ public class PriceEnumUtil {
 		return PriceEnums.ConditionTypeSap.fromValue(conditionTypeSap);
 
 	}
+
+	public static PriceEnums.AssortmentListIndicator parseAssortmentListChangeIndicator(final String assortmentListChangeIndicator) {
+		if (StringUtils.isBlank(assortmentListChangeIndicator)) {
+			return PriceEnums.AssortmentListIndicator.NOT_DEFINED;
+		}
+		return PriceEnums.AssortmentListIndicator.fromValue(assortmentListChangeIndicator);
+
+	}
 }

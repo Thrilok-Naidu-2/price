@@ -52,6 +52,9 @@ public class I0165Message {
 		@XStreamAlias("AssortListChangeInd")
 		private String assortmentListChangeIndicator;
 
+		@XStreamAlias("UnitTypeCode")
+		public String unitTypeCode;
+
 		public String getSiteNo() {
 			return siteNo;
 		}
@@ -91,6 +94,15 @@ public class I0165Message {
 		public void setAssortmentListChangeIndicator(final String assortmentListChangeIndicator) {
 			this.assortmentListChangeIndicator = assortmentListChangeIndicator;
 		}
+
+		public String getUnitTypeCode() {
+			return unitTypeCode;
+		}
+
+		public void setUnitTypeCode(String unitTypeCode) {
+			this.unitTypeCode = unitTypeCode;
+		}
+
 	}
 
 	@XStreamAlias("UOM")

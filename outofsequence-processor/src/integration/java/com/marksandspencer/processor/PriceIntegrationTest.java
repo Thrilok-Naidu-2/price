@@ -69,10 +69,6 @@ public class PriceIntegrationTest {
 
 	private final String priceListPriceMessage = "sample-price-out-of-sequence-pricelist.xml";
 
-	private static final String MODI = "MODI";
-
-
-
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
