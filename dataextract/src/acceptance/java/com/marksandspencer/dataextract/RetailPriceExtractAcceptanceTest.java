@@ -6,7 +6,6 @@ import com.marksandspencer.dataextract.configuration.RetailPriceExtractConfig;
 import com.marksandspencer.dataextract.configuration.RetailPriceExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.RetailPrice;
-import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
@@ -105,7 +104,7 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
     }
 
     @Override
-    protected void buildTestFixture(){
+    protected void buildTestFixture() {
         createTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, retailPrices);
         ensureStatusEmpty();
     }

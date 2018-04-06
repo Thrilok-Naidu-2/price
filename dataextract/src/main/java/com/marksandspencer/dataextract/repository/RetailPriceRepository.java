@@ -13,12 +13,6 @@ import java.util.List;
 @Repository
 public interface RetailPriceRepository extends MongoRepository<RetailPrice, String> {
 
-	/**
-
-	@Query(value = "{_id : \"000000000021034005\"}}", count = true)
-	long count();
-	 **/
-
 	@Query(value =
 			"{ $or:["
 					+ "{$and:["

@@ -6,7 +6,7 @@ import java.util.Date;
 
 public class DateUtility {
 
-    public static Date getYesterday(){
+    public static Date getYesterday() {
         return LocalDate.now().minusDays(1).toDate();
     }
 }

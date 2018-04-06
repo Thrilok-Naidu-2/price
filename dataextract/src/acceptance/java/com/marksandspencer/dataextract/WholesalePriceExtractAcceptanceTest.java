@@ -104,7 +104,7 @@ public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcc
     }
 
     @Override
-    protected void buildTestFixture(){
+    protected void buildTestFixture() {
         createTestPrices(NUM_OF_WHOLESALE_PRICES, WHOLESALE_ID_BASE, wholesalePrices);
         ensureStatusEmpty();
     }
@@ -127,8 +127,7 @@ public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcc
     }
 
     private void deleteTestPrices() {
-     //   wholesalePriceRepository.delete(bpPrice.getProductId());
-      wholesalePriceRepository.deleteAll();
+        wholesalePriceRepository.deleteAll();
         glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
         glnToPriceListCacheRepository.delete(glnToPriceListCache);
     }
