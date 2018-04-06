@@ -9,7 +9,7 @@ import java.util.List;
 public class PriceByUnitOfPrice {
 
     @JsonProperty
-    private boolean isActive;
+    private boolean active;
 
     @JsonProperty
     private PriceEnums.UnitOfPrice unitOfPrice;
@@ -18,11 +18,11 @@ public class PriceByUnitOfPrice {
     private List<PriceInfo> priceInfoList;
 
     public boolean isActive() {
-        return isActive;
+        return active;
     }
 
     public void setActive(boolean active) {
-        isActive = active;
+        this.active = active;
     }
 
     public PriceEnums.UnitOfPrice getUnitOfPrice() {
@@ -44,7 +44,7 @@ public class PriceByUnitOfPrice {
     @Override
     public String toString() {
         return "PriceByUnitOfPrice{"
-                + "isActive='" + isActive + '\''
+                + "active='" + active + '\''
                 + "unitOfPrice='" + unitOfPrice + '\''
                 + ", priceInfoList='" + priceInfoList + '\''
                 + '}';
@@ -59,7 +59,7 @@ public class PriceByUnitOfPrice {
         final PriceByUnitOfPrice priceByUnitOfPrice = (PriceByUnitOfPrice) o;
 
         return new EqualsBuilder()
-                .append(isActive, priceByUnitOfPrice.isActive)
+                .append(active, priceByUnitOfPrice.active)
                 .append(unitOfPrice, priceByUnitOfPrice.unitOfPrice)
                 .append(priceInfoList, priceByUnitOfPrice.priceInfoList)
                 .isEquals();
@@ -69,7 +69,7 @@ public class PriceByUnitOfPrice {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(isActive)
+                .append(active)
                 .append(unitOfPrice)
                 .append(priceInfoList)
                 .toHashCode();

@@ -52,7 +52,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			final BasicDBObject priceByUnitOfPriceDbo = new BasicDBObject();
 			final PriceByUnitOfPrice priceByUnitOfPrice = priceByUnitOfPriceList.get(0);
 			priceByUnitOfPriceDbo.put("unitOfPrice", priceByUnitOfPrice.getUnitOfPrice().name());
-			priceByUnitOfPriceDbo.put("isActive", priceByUnitOfPrice.isActive());
+			priceByUnitOfPriceDbo.put("active", priceByUnitOfPrice.isActive());
 			final List<PriceInfo> priceInfoList = priceByUnitOfPrice.getPriceInfoList();
 			final List<BasicDBObject> priceInfoDboList = new ArrayList<>();
 			for (int j = 0; j < priceInfoList.size(); j++) {

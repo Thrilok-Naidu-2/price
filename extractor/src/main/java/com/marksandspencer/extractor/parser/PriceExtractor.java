@@ -121,8 +121,8 @@ public class PriceExtractor {
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 		priceByUnitOfPrice.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(uom.getUom()));
 
-		final boolean isActive = uom.getUom().equalsIgnoreCase(activeUom);
-		priceByUnitOfPrice.setActive(isActive);
+		final boolean active = uom.getUom().equalsIgnoreCase(activeUom);
+		priceByUnitOfPrice.setActive(active);
 
 		final List<PriceInfo> priceInfoList = createPriceInfo(uom, createdTimeStamp, messageId);
 		priceByUnitOfPrice.setPriceInfoList(priceInfoList);

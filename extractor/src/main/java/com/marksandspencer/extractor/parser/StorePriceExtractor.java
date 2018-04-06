@@ -84,8 +84,8 @@ public class StorePriceExtractor {
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 		priceByUnitOfPrice.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(uom.getStdUom()));
 
-		final boolean isActive = uom.getStdUom().equalsIgnoreCase(activeUom);
-		priceByUnitOfPrice.setActive(isActive);
+		final boolean active = uom.getStdUom().equalsIgnoreCase(activeUom);
+		priceByUnitOfPrice.setActive(active);
 
 		final List<PriceInfo> priceInfoList = createPriceInfo(uom, createdTimeStamp, messageId);
 		priceByUnitOfPrice.setPriceInfoList(priceInfoList);

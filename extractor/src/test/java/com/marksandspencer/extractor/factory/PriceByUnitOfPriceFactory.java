@@ -8,10 +8,10 @@ import java.util.Arrays;
 
 public class PriceByUnitOfPriceFactory {
 
-    public static PriceByUnitOfPrice buildPriceByUnitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice, final boolean isActive, final PriceInfo... priceInfos) {
+    public static PriceByUnitOfPrice buildPriceByUnitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice, final boolean active, final PriceInfo... priceInfos) {
         final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
         priceByUnitOfPrice.setUnitOfPrice(unitOfPrice);
-        priceByUnitOfPrice.setActive(isActive);
+        priceByUnitOfPrice.setActive(active);
         priceByUnitOfPrice.setPriceInfoList(Arrays.asList(priceInfos));
 
         return priceByUnitOfPrice;
