@@ -35,7 +35,7 @@ kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
   i0020:
-    topic: I0020_V1
+    topic: I0020
   i0165:
     topic: I0165
   group: local_priceextractor_01
