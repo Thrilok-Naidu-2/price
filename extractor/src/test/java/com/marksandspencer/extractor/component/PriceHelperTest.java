@@ -14,8 +14,6 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.runners.MockitoJUnitRunner;
 
-
-import java.time.Instant;
 import java.util.Arrays;
 import java.util.List;
 
@@ -33,7 +31,7 @@ public class PriceHelperTest {
 
 	@Test
 	public void shouldReturnPriceInfoWithSplitandMergedDates() {
-		List<PriceInfo> priceInfoList = Arrays.asList(PriceInfoFactory.buildPriceInfo());
+		List<PriceInfo> priceInfoList = Arrays.asList(PriceInfoFactory.buildPriceInfoValidToEndOfTime());
 		List<PriceInfo> updatedPriceInfoList = Arrays.asList(PriceInfoFactory.buildUpdatedPriceInfo());
 		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.buildMergedPriceInfoList();
 		List<PriceInfo> mergedPriceInfoDates = priceHelper.splitAndMergeDates(priceInfoList, updatedPriceInfoList);
@@ -84,7 +82,7 @@ public class PriceHelperTest {
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsHavingTwoRetailPriceAndOneTemporaryPriceReduction() {
 		List<PriceInfo> newPriceInfoList = PriceInfoFactory.buildNewPriceInfoList();
-		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList, Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList);
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.buildExpectedArrangedPriceInfoList();
 
 		assertEquals(expectedDatesinSequence, actualDatesInSequence);
@@ -93,7 +91,7 @@ public class PriceHelperTest {
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsHavingOneTemporaryPriceReductionAndOneRetailPrice() {
 		List<PriceInfo> newPriceInfoList = PriceInfoFactory.buildNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPriceList();
-		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList, Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList);
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.buildExpectedNewPriceInfoWithOneTemporaryPriceReductionAndOneRetailPriceList();
 
 		assertEquals(expectedDatesinSequence, actualDatesInSequence);
@@ -102,7 +100,7 @@ public class PriceHelperTest {
 	@Test
 	public void shouldArrangedDatesInSequenceforProductsStartingWithOneTemporaryPriceReductionAndTwoRetailPrice() {
 		List<PriceInfo> newPriceInfoList = PriceInfoFactory.buildNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPriceList();
-		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList, Instant.now());
+		List<PriceInfo> actualDatesInSequence = priceHelper.arrangeDatesInSequence(newPriceInfoList);
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.buildExpectedNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPriceList();
 
 		assertEquals(expectedDatesinSequence, actualDatesInSequence);

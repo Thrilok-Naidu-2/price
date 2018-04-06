@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
@@ -24,6 +25,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 @ComponentScan(value = {"com.marksandspencer.utils"})
@@ -47,7 +49,7 @@ public class PriceExtractor {
 		Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
 		String messageId = i0020Message.getHeader().getMessageId();
 		for (I0020Message.AssortmentList assortmentList : assortmentLists) {
-			if ((assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()) || isAssortmentListIndicatorToParse(assortmentList.getAssortmentListChangeIndicator()))) {
+			if ((assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()) || isAssortmentListIndicatorToParse(PriceEnumUtil.parseAssortmentListChangeIndicator(assortmentList.getAssortmentListChangeIndicator())))) {
 				String nodeId = null;
 				try {
 					nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
@@ -75,7 +77,7 @@ public class PriceExtractor {
 		MDC.put("productID", assortmentList.getArticleNo());
 		price.setProductId(assortmentList.getArticleNo());
 		price.setCreatedTimeStamp(createdTimeStamp);
-		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(assortmentList, nodeId, price.getCreatedTimeStamp(), messageId);
+		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(assortmentList, nodeId, createdTimeStamp, messageId);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -93,11 +95,43 @@ public class PriceExtractor {
 
 		final List<I0020Message.Uom> uoms = assortmentList.getUoms();
 
-		final List<PriceInfo> priceInfoList = uoms.stream().filter(uom -> isUomMatchingBaseUom(uom, baseUom)).map(uom -> createPriceInfo(uom, createdTimeStamp, messageId)).findFirst().orElse(null);
-		priceHierarchy.setPriceInfoList(priceInfoList);
+		final String activeUom = getActiveUom(assortmentList);
+
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
+				.filter(this::isPricedUom)
+				.map(uom -> createPriceByUnitOfPrice(uom, activeUom, createdTimeStamp, messageId))
+				.collect(Collectors.toList());
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
+	}
+
+	private String getActiveUom(final I0020Message.AssortmentList assortmentList) {
+		return isKgmUnitType(assortmentList.getUnitTypeCode()) ? PriceEnums.UnitOfPrice.KGM.toString() : assortmentList.getBaseUom();
+	}
+
+	private boolean isPricedUom(final I0020Message.Uom uom) {
+		final String uomName = uom.getUom();
+		return uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.KGM.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.EA.toString());
+	}
+
+	private PriceByUnitOfPrice createPriceByUnitOfPrice(final I0020Message.Uom uom, final String activeUom, final Instant createdTimeStamp, final String messageId) {
+		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+		priceByUnitOfPrice.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(uom.getUom()));
+
+		final boolean active = uom.getUom().equalsIgnoreCase(activeUom);
+		priceByUnitOfPrice.setActive(active);
+
+		final List<PriceInfo> priceInfoList = createPriceInfo(uom, createdTimeStamp, messageId);
+		priceByUnitOfPrice.setPriceInfoList(priceInfoList);
+
+		return priceByUnitOfPrice;
+	}
+
+	private boolean isKgmUnitType(final String unitTypeCode) {
+		return PriceEnums.UnitTypeCode.CW.toString().equals(unitTypeCode);
 	}
 
 	private PriceEnums.Level getPriceLevel(final String nodeId) {
@@ -115,45 +149,39 @@ public class PriceExtractor {
 
 	private List<PriceInfo> createPriceInfo(I0020Message.Uom uom, final Instant createdTimeStamp, final String messageId) {
 		final List<PriceInfo> priceInfoList = new ArrayList<>();
-		final String unitOfPrice = uom.getUom();
 		boolean markdownIndicator = false;
 
 		List<I0020Message.Condition> uomConditions = uom.getConditions();
 		try {
-			if (uomConditions == null) {
-				logger.warn("No uomConditions exist for product with unit of price: " + unitOfPrice);
-			} else {
-				for (I0020Message.Condition condition : uomConditions) {
-					final PriceInfo priceInfo = new PriceInfo();
-					priceInfo.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(unitOfPrice));
-					priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
-					if (condition.getMarkdownIndicator() != null) {
-						markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
-					}
-					priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
-					final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-					List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
-					for (I0020Message.ConditionValue conditionValue : conditionValues) {
-						if (conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
-							PriceByCurrency priceByCurrency = new PriceByCurrency();
-							priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
-							priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
-							priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
-							priceByCurrencyList.add(priceByCurrency);
-						}
-
-					}
-					priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-
-					priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
-					priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
-					priceInfo.setLastUpdated(createdTimeStamp);
-					priceInfo.setMessageId(messageId);
-					priceInfo.setMarkdownIndicator(markdownIndicator);
-					if (priceByCurrencyList.size() > 0) {
-						priceInfoList.add(priceInfo);
+			for (I0020Message.Condition condition : uomConditions) {
+				final PriceInfo priceInfo = new PriceInfo();
+				priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
+				if (condition.getMarkdownIndicator() != null) {
+					markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
+				}
+				priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
+				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+				List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
+				for (I0020Message.ConditionValue conditionValue : conditionValues) {
+					if (conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
+						PriceByCurrency priceByCurrency = new PriceByCurrency();
+						priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
+						priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
+						priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+						priceByCurrencyList.add(priceByCurrency);
 					}
 
+				}
+
+				priceInfo.setPriceByCurrencyList(priceByCurrencyList);
+
+				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
+				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
+				priceInfo.setLastUpdated(createdTimeStamp);
+				priceInfo.setMessageId(messageId);
+				priceInfo.setMarkdownIndicator(markdownIndicator);
+				if (priceByCurrencyList.size() > 0) {
+					priceInfoList.add(priceInfo);
 				}
 			}
 		} catch (Exception exception) {
@@ -168,11 +196,11 @@ public class PriceExtractor {
 	 * @param assortmentListIndicator MODI/INIT/DIRC Flag
 	 * @return if assortmentListIndicator is null
 	 */
-	private boolean assortIndicatorListCheck(List<String> assortmentListIndicator) {
+	private boolean assortIndicatorListCheck(List<PriceEnums.AssortmentListIndicator> assortmentListIndicator) {
 		return assortmentListIndicator == null || assortmentListIndicator.isEmpty();
 	}
 
-	private boolean isAssortmentListIndicatorToParse(final String assortmentListIndicator) {
+	private boolean isAssortmentListIndicatorToParse(final PriceEnums.AssortmentListIndicator assortmentListIndicator) {
 		return assortmentListIndicator == null || assortmentListIndicatorConfig.getAssortmentListIndicator().contains(assortmentListIndicator);
 	}
 
@@ -185,7 +213,15 @@ public class PriceExtractor {
 	}
 
 	private boolean isPriceHierarchyWithPriceInfos(final PriceHierarchy priceHierarchy) {
-		return priceHierarchy != null && !CollectionUtils.isEmpty(priceHierarchy.getPriceInfoList());
+		return priceHierarchy != null && isPriceByUnitOfPriceListWithPriceInfos(priceHierarchy.getPriceByUnitOfPriceList());
+	}
+
+	private boolean isPriceByUnitOfPriceListWithPriceInfos(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+		return priceByUnitOfPriceList != null && priceByUnitOfPriceList.stream().anyMatch(priceByUnitOfPrice -> isPriceByUnitOfPriceWithPriceInfos(priceByUnitOfPrice));
+	}
+
+	private boolean isPriceByUnitOfPriceWithPriceInfos(final PriceByUnitOfPrice priceByUnitOfPrice) {
+		return priceByUnitOfPrice != null && !CollectionUtils.isEmpty(priceByUnitOfPrice.getPriceInfoList());
 	}
 
 }
