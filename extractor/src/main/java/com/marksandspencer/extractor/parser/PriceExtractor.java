@@ -153,36 +153,40 @@ public class PriceExtractor {
 
 		List<I0020Message.Condition> uomConditions = uom.getConditions();
 		try {
-			for (I0020Message.Condition condition : uomConditions) {
-				final PriceInfo priceInfo = new PriceInfo();
-				priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
-				if (condition.getMarkdownIndicator() != null) {
-					markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
-				}
-				priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
-				final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-				List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
-				for (I0020Message.ConditionValue conditionValue : conditionValues) {
-					if (conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
-						PriceByCurrency priceByCurrency = new PriceByCurrency();
-						priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
-						priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
-						priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
-						priceByCurrencyList.add(priceByCurrency);
+			if (uomConditions != null) {
+				for (I0020Message.Condition condition : uomConditions) {
+					final PriceInfo priceInfo = new PriceInfo();
+					priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
+					if (condition.getMarkdownIndicator() != null) {
+						markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
+					}
+					priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
+					final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+					List<I0020Message.ConditionValue> conditionValues = condition.getConditionValues();
+					for (I0020Message.ConditionValue conditionValue : conditionValues) {
+						if (conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
+							PriceByCurrency priceByCurrency = new PriceByCurrency();
+							priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
+							priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
+							priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+							priceByCurrencyList.add(priceByCurrency);
+						}
+
 					}
 
-				}
+					priceInfo.setPriceByCurrencyList(priceByCurrencyList);
 
-				priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-
-				priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
-				priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
-				priceInfo.setLastUpdated(createdTimeStamp);
-				priceInfo.setMessageId(messageId);
-				priceInfo.setMarkdownIndicator(markdownIndicator);
-				if (priceByCurrencyList.size() > 0) {
-					priceInfoList.add(priceInfo);
+					priceInfo.setValidFrom(DateUtils.parseStringIntoLocalDate(condition.getValidFromDate()));
+					priceInfo.setValidTo(DateUtils.parseStringIntoLocalDate(condition.getValidToDate()));
+					priceInfo.setLastUpdated(createdTimeStamp);
+					priceInfo.setMessageId(messageId);
+					priceInfo.setMarkdownIndicator(markdownIndicator);
+					if (priceByCurrencyList.size() > 0) {
+						priceInfoList.add(priceInfo);
+					}
 				}
+			} else {
+				logger.warn("No price conditions found for unit of measure: " + uom.getUom());
 			}
 		} catch (Exception exception) {
 			throw new RuntimeException("Exception While creating price info from uomCondition : " + exception);
