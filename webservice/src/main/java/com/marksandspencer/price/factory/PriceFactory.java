@@ -154,10 +154,10 @@ public class PriceFactory {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 
-		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.OUTLET_PRICELISTID);
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.MAINCHAIN_PRICELISTID);
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
 		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -180,10 +180,10 @@ public class PriceFactory {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceWithMultipleCurrencies();
 
-		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.OUTLET_PRICELISTID);
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.MAINCHAIN_PRICELISTID);
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
 		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -202,10 +202,10 @@ public class PriceFactory {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceWithMultipleUnitOfPrices();
 
-		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.OUTLET_PRICELISTID);
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.MAINCHAIN_PRICELISTID);
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
 		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
