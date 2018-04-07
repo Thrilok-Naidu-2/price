@@ -154,10 +154,10 @@ public class PriceFactory {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 
-		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, "05");
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.OUTLET_PRICELISTID);
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, "1000");
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.MAINCHAIN_PRICELISTID);
 		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -180,10 +180,10 @@ public class PriceFactory {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceWithMultipleCurrencies();
 
-		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, "05");
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.OUTLET_PRICELISTID);
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, "1000");
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.MAINCHAIN_PRICELISTID);
 		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -202,10 +202,10 @@ public class PriceFactory {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceWithMultipleUnitOfPrices();
 
-		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, "05");
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.OUTLET_PRICELISTID);
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, "1000");
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.MAINCHAIN_PRICELISTID);
 		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -226,7 +226,7 @@ public class PriceFactory {
 		List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 		priceByCurrency.setAmount("10000");
-		priceByCurrency.setCurrency("Euro");
+		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
 		priceByCurrency.setUnitQty(1);
 		priceByCurrencies.add(priceByCurrency);
 		priceInfo.setPriceByCurrency(priceByCurrencies);
@@ -240,7 +240,7 @@ public class PriceFactory {
 		List<PriceByCurrency> priceByCurrencies2 = new ArrayList<>();
 		final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
 		priceByCurrency2.setAmount("10030");
-		priceByCurrency2.setCurrency("Euro");
+		priceByCurrency2.setCurrency(Constant.CURRENCY_EUR);
 		priceByCurrency2.setUnitQty(1);
 		priceByCurrencies2.add(priceByCurrency2);
 		priceInfo2.setPriceByCurrency(priceByCurrencies2);
@@ -262,13 +262,13 @@ public class PriceFactory {
 		List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 		priceByCurrency.setAmount("10000");
-		priceByCurrency.setCurrency("GBP");
+		priceByCurrency.setCurrency(Constant.CURRENCY_GBP);
 		priceByCurrency.setUnitQty(1);
 		priceByCurrencies.add(priceByCurrency);
 
 		final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
 		priceByCurrency2.setAmount("10030");
-		priceByCurrency2.setCurrency("Euro");
+		priceByCurrency2.setCurrency(Constant.CURRENCY_EUR);
 		priceByCurrency2.setUnitQty(1);
 		priceByCurrencies.add(priceByCurrency2);
 		priceInfo.setPriceByCurrency(priceByCurrencies);
@@ -292,7 +292,7 @@ public class PriceFactory {
 
 	public static List<PriceByUnitOfPrice> createPriceByUnitOfPriceForSingleCurrency() {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
-		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceInfo> priceInfoList = createPriceInfo();
 		priceByUnitOfPrice.setPriceInfoList(priceInfoList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
@@ -301,7 +301,7 @@ public class PriceFactory {
 
 	public static List<PriceByUnitOfPrice> createPriceByUnitOfPriceWithMultipleCurrencies() {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
-		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceInfo> priceInfoList = createPriceInfoWithMultipleCurrencies();
 		priceByUnitOfPrice.setPriceInfoList(priceInfoList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
@@ -310,21 +310,21 @@ public class PriceFactory {
 
 	public static List<PriceByUnitOfPrice> createPriceWithMultipleUnitOfPrices() {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
-		PriceByUnitOfPrice priceByUnitOfPrice1 = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+		PriceByUnitOfPrice priceByUnitOfPrice1 = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceInfo> priceInfoList = createPriceInfo();
 		priceByUnitOfPrice1.setPriceInfoList(priceInfoList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice1);
 
-		PriceByUnitOfPrice priceByUnitOfPrice2 = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM);
+		PriceByUnitOfPrice priceByUnitOfPrice2 = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false);
 		priceByUnitOfPrice2.setPriceInfoList(priceInfoList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice2);
 
 		return priceByUnitOfPriceList;
 	}
 
-	private static PriceByUnitOfPrice createPriceByUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
+	private static PriceByUnitOfPrice createPriceByUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice, boolean active) {
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
-		priceByUnitOfPrice.setActive(true);
+		priceByUnitOfPrice.setActive(active);
 		priceByUnitOfPrice.setUnitOfPrice(unitOfPrice);
 		return priceByUnitOfPrice;
 	}

@@ -14,6 +14,8 @@ import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.CommonUtils;
 import com.marksandspencer.price.utility.DateUtility;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -30,6 +32,9 @@ public class PriceServiceImpl implements PriceService {
 	private final PriceHelper priceHelper;
 
 	private final PriceRetrieverFactory priceRetrieverFactory;
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
 
 	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory) {
 		this.priceRepository = priceRepository;
@@ -122,6 +127,9 @@ public class PriceServiceImpl implements PriceService {
 
 	private PriceHierarchy filterUnitOfPriceByActiveStatus(final PriceHierarchy priceHierarchy) {
 		final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+		if (filteredUnitOfPriceList.size() > 1) {
+			logger.warn("More than one active unit of price found");
+		}
 		priceHierarchy.setPriceByUnitOfPriceList(filteredUnitOfPriceList);
 		return priceHierarchy;
 	}

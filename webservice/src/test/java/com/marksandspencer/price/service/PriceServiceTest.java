@@ -144,15 +144,14 @@ public class PriceServiceTest {
 		assertThat(price.getProductId(), is(PRODUCT_ID));
 		final PriceHierarchy priceHierarchy = price.getPriceHierarchies().get(0);
 		final PriceInfo priceInfo = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0);
-		assertThat(priceHierarchy.getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), is(PriceEnums.UnitOfPrice.EA));
-		assertThat(priceHierarchy.getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), is(PriceEnums.UnitOfPrice.KGM));
 
-		assertThat(priceInfo.getValidFrom(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidFrom(), PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(1).getValidFrom()));
-		assertThat(priceInfo.getValidTo(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidTo(), PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(1).getValidTo()));
-		String amount1 = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount();
-		String amount2 = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(1).getPriceByCurrency().get(0).getAmount();
+		assertThat(priceHierarchy.getPriceByUnitOfPriceList().size(), is(1));
+		assertThat(priceHierarchy.getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), is(PriceEnums.UnitOfPrice.EA));
+
+		assertThat(priceInfo.getValidFrom(), is(PRICE_MULTIPLE_UNIT_OF_PRICES.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidFrom()));
+		assertThat(priceInfo.getValidTo(), is(PRICE_MULTIPLE_UNIT_OF_PRICES.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidTo()));
 		assertThat(priceInfo.getPriceByCurrency().get(0).getAmount(),
-				isOneOf(amount1, amount2));
+				is(PRICE_MULTIPLE_UNIT_OF_PRICES.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount()));
 	}
 
 

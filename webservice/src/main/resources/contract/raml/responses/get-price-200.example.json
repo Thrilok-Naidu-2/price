@@ -3,78 +3,55 @@
     "productId": "000000060121084016",
     "priceHierarchies": [
       {
-        "level": "OUTLET",
-        "priceByUnitOfPriceList": [
-          {
-            "active" : "true",
-            "unitOfPrice":"EA",
-            "priceInfoList": [
-              {
-                "validFrom": "2017-05-08",
-                "validTo": "2017-05-27",
-                "conditionType": "TPR",
-                "priceByCurrency": [
-                  {
-                    "currency": "GBP",
-                    "amount": "13.00"
-                  }
-                ],
-                "markdownIndicator":"false"
-              },
-              {
-                "validFrom": "2017-05-28",
-                "validTo": "2017-06-27",
-                "conditionType": "RETAIL",
-                "priceByCurrency": [
-                  {
-                    "currency": "GBP",
-                    "amount": "23.00",
-                    "unitQty":"1"
-                  }
-                ],
-                "markdownIndicator":"false"
-              },
-              {
-                "validFrom": "2017-06-28",
-                "validTo": "2017-07-28",
-                "conditionType": "TPR",
-                "priceByCurrency": [
-                  {
-                    "currency": "GBP",
-                    "amount": "13.00"
-                  }
-                ],
-                "markdownIndicator":"false"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "level": "MAINCHAIN",
+        "level": "ORGANISATION",
+        "nodeId": "1000",
         "priceInfoList": [
           {
             "validFrom": "2017-05-08",
             "validTo": "2017-05-27",
-            "conditionType": "TPR",
-            "priceByCurrency": [
-              {
-                "currency": "GBP",
-                "amount": "23.00"
-              }
-            ],
+            "amount": "13.00",
+            "priceTypeCondition": "TPR",
+            "currency": "GBP",
             "markdownIndicator":"false"
           },
           {
             "validFrom": "2017-05-28",
             "validTo": "2017-06-27",
-            "conditionType": "RETAIL",
-            "priceByCurrency": [
-              {
-                "currency": "GBP",
-                "amount": "25.00"
-              }
-            ],
+            "amount": "23.00",
+            "priceTypeCondition": "RETAIL",
+            "currency": "GBP",
+            "markdownIndicator":"false",
+            "unitQty":"1",
+            "unitOfPrice":"EA"
+          },
+          {
+            "validFrom": "2017-06-28",
+            "validTo": "2017-07-28",
+            "amount": "13.00",
+            "priceTypeCondition": "TPR",
+            "currency": "GBP",
+            "markdownIndicator":"false"
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "05",
+        "priceInfoList": [
+          {
+            "validFrom": "2017-05-08",
+            "validTo": "2017-05-27",
+            "amount": "23.00",
+            "priceTypeCondition": "TPR",
+            "currency": "GBP",
+            "markdownIndicator":"false"
+          },
+          {
+            "validFrom": "2017-05-28",
+            "validTo": "2017-06-27",
+            "amount": "25.00",
+            "priceTypeCondition": "RETAIL",
+            "currency": "GBP",
             "markdownIndicator":"false"
           }
         ]
