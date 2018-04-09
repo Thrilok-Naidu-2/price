@@ -4,7 +4,9 @@ import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.exception.NoPriceFoundException;
@@ -12,6 +14,8 @@ import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.CommonUtils;
 import com.marksandspencer.price.utility.DateUtility;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -28,6 +32,9 @@ public class PriceServiceImpl implements PriceService {
 	private final PriceHelper priceHelper;
 
 	private final PriceRetrieverFactory priceRetrieverFactory;
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
 
 	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory) {
 		this.priceRepository = priceRepository;
@@ -46,18 +53,21 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public Price getPrice(final String productId) {
 		Price price = priceRepository.findByProductId(productId);
-		if (price == null) {
+		Price filteredPrice = null;
+		if (price != null) {
+			filteredPrice = filterPriceByActiveUnitofPrice(price);
+		} else {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
-		return price;
+		return filteredPrice;
 	}
 
 	@Override
 	public Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final Price nodePrice = priceRetriever.getPrice(productId, nodeId);
-
-		final Price filteredPrice = filterPriceListByDate(nodePrice, startDate, endDate);
+		final Price activeUnitOfPrice = filterPriceByActiveUnitofPrice(nodePrice);
+		final Price filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
 		if (filteredPrice == null) {
 			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
@@ -68,6 +78,8 @@ public class PriceServiceImpl implements PriceService {
 	public List<Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final List<Price> nodePrices = priceRetriever.getPrices(productIds, nodeId);
+		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
+
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
 			return nodePrices;
 		} else {
@@ -77,9 +89,15 @@ public class PriceServiceImpl implements PriceService {
 
 	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {
 		if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
-			price.getPriceHierarchies().forEach(priceHierarchy -> priceHierarchy.setPriceInfoList(priceHierarchy.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
+			price.getPriceHierarchies().forEach(priceHierarchy -> processPriceByUnitOfPriceList(priceHierarchy, startDate, endDate));
+
 		}
 		return price;
+	}
+
+	private PriceHierarchy processPriceByUnitOfPriceList(PriceHierarchy priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
+		priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> priceByUnitOfPrice.setPriceInfoList(priceByUnitOfPrice.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
+		return priceHierarchy;
 	}
 
 	private boolean isPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
@@ -98,4 +116,24 @@ public class PriceServiceImpl implements PriceService {
 		boolean startDateIsAfterValidTo = DateUtility.dateIsAfterGivenDate(priceInfo.getValidTo(), startDate);
 		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
 	}
+
+	private Price filterPriceByActiveUnitofPrice(final Price price) {
+		if ( price != null ) {
+			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByActiveStatus(priceHierarchy)).collect(Collectors.toList());
+			price.setPriceHierarchies(priceHierarchies);
+		}
+		return price;
+	}
+
+	private PriceHierarchy filterUnitOfPriceByActiveStatus(final PriceHierarchy priceHierarchy) {
+		final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+		if (filteredUnitOfPriceList.size() > 1) {
+			logger.error("More than one active unit of price found");
+			throw new RuntimeException("Internal Server Error");
+		} else {
+			priceHierarchy.setPriceByUnitOfPriceList(filteredUnitOfPriceList);
+		}
+		return priceHierarchy;
+	}
+
 }
