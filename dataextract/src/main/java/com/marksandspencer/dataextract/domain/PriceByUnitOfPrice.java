@@ -1,20 +1,14 @@
-package com.marksandspencer.price.domain;
+package com.marksandspencer.dataextract.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "unitOfPrice",
-        "priceInfoList"
-        })
+
 public class PriceByUnitOfPrice {
 
     @JsonIgnore
@@ -22,11 +16,9 @@ public class PriceByUnitOfPrice {
     private boolean active;
 
     @JsonProperty
-    @Field(value = "unitOfPrice")
     private PriceEnums.UnitOfPrice unitOfPrice;
 
     @JsonProperty
-    @Field(value = "priceInfoList")
     private List<PriceInfo> priceInfoList;
 
     public boolean isActive() {

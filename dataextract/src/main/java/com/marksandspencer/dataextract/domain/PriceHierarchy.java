@@ -17,7 +17,7 @@ public class PriceHierarchy {
 	private String nodeId;
 
 	@JsonProperty
-	private List<PriceInfo> priceInfoList;
+	private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
 
 	public String getLevel() {
 		return level;
@@ -35,12 +35,12 @@ public class PriceHierarchy {
 		this.nodeId = nodeId;
 	}
 
-	public List<PriceInfo> getPriceInfoList() {
-		return priceInfoList;
+	public List<PriceByUnitOfPrice> getPriceByUnitOfPriceList() {
+		return priceByUnitOfPriceList;
 	}
 
-	public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
-		this.priceInfoList = priceInfoList;
+	public void setPriceByUnitOfPriceList(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+		this.priceByUnitOfPriceList = priceByUnitOfPriceList;
 	}
 
 	@Override
@@ -48,7 +48,7 @@ public class PriceHierarchy {
 		return "PriceHierarchy{"
 				+ "level='" + level + '\''
 				+ "nodeId='" + nodeId + '\''
-				+ ", priceInfo='" + priceInfoList.toString() + '\''
+				+ ", priceByUnitOfPriceList='" + priceByUnitOfPriceList.toString() + '\''
 				+ '}';
 	}
 
@@ -63,7 +63,7 @@ public class PriceHierarchy {
 		return new EqualsBuilder()
 				.append(level, price.level)
 				.append(nodeId, price.nodeId)
-				.append(priceInfoList, price.priceInfoList)
+				.append(priceByUnitOfPriceList, price.priceByUnitOfPriceList)
 				.isEquals();
 	}
 
@@ -72,7 +72,7 @@ public class PriceHierarchy {
 		return new HashCodeBuilder(17, 37)
 				.append(level)
 				.append(nodeId)
-				.append(priceInfoList)
+				.append(priceByUnitOfPriceList)
 				.toHashCode();
 	}
 
