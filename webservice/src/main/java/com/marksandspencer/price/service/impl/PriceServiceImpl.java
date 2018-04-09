@@ -128,9 +128,11 @@ public class PriceServiceImpl implements PriceService {
 	private PriceHierarchy filterUnitOfPriceByActiveStatus(final PriceHierarchy priceHierarchy) {
 		final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> priceByUnitOfPrice.isActive()).collect(Collectors.toList());
 		if (filteredUnitOfPriceList.size() > 1) {
-			logger.warn("More than one active unit of price found");
+			logger.error("More than one active unit of price found");
+			throw new RuntimeException("Internal Server Error");
+		} else {
+			priceHierarchy.setPriceByUnitOfPriceList(filteredUnitOfPriceList);
 		}
-		priceHierarchy.setPriceByUnitOfPriceList(filteredUnitOfPriceList);
 		return priceHierarchy;
 	}
 
