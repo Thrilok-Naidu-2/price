@@ -246,36 +246,3 @@ traits: !include common/common-traits.yaml
               application/json:
                 schema: !include responses/get-dataextract-ongoing-response.schema.json
                 example: !include responses/get-dataextract-ongoing-response.example.json
-  /wholesalepricelist:
-    displayName: Extract_wholesale_prices
-    description: Extracting wholesale prices
-    type: general-types
-    get:
-        displayName: GET_wholesale_prices_extract
-        description: Getting the wholesale prices extract
-        securedBy: basic
-        is: [with-common-error-responses-json]
-        queryParameters:
-            salesOrg:
-              displayName: Sales Org
-              description: Sales Organization
-              type: string
-              required: true
-              example: '6000'
-            priceList:
-              displayName: Price List
-              description: Price List
-              type: string
-              required: true
-              example: '21'
-        responses:
-          201:
-            body:
-              application/json:
-                schema: !include responses/get-dataextract-completed-response.schema.json
-                example: !include responses/get-dataextract-completed-response.example.json
-          202:
-            body:
-              application/json:
-                schema: !include responses/get-dataextract-ongoing-response.schema.json
-                example: !include responses/get-dataextract-ongoing-response.example.json
