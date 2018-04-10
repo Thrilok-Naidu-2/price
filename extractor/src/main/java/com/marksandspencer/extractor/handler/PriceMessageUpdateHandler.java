@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.factory.OutOfSequenceOffsetFactory;
 import com.marksandspencer.extractor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
@@ -37,6 +38,11 @@ public class PriceMessageUpdateHandler {
     @Autowired
     private PriceAssembler priceAssembler;
 
+    @Autowired
+    private OutOfSequenceOffsetFactory outOfSequenceOffsetFactory;
+
+    private OutOfSequenceOffset outOfSequenceOffset;
+
     public void processPrice(List<Price> priceList, String messageId, String topic, String offset) {
         final int priceSize = (priceList != null ? priceList.size() : 0);
 
@@ -45,6 +51,7 @@ public class PriceMessageUpdateHandler {
         if (priceSize > 0) {
             logger.info("Now attempting to save all " + priceSize + " prices found");
             int index = 1;
+            setOutOfSequenceOffset(topic);
             for (Price price : priceList) {
                 MDC.put("productID", price.getProductId());
                 logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
@@ -57,7 +64,7 @@ public class PriceMessageUpdateHandler {
     private void processLatestPrices(final Price newPrice, String messageId, String topic, String offset) {
         try {
             final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
-            if (priceHelper.checkPriceIsLatest(newPrice)) {
+            if (priceHelper.checkPriceIsLatest(newPrice, existingPrice)) {
                 Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, messageId);
                 //logger.info("updatedPrice : " + updatedNewPrice);
 
@@ -79,11 +86,9 @@ public class PriceMessageUpdateHandler {
     }
 
     private void saveOrUpdateOutOfSequenceOffset(final String topic, final String offset) {
-        List<String> offsetList = new ArrayList<>();
-
-        OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(topic);
+        OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetFactory.getOutOfSequenceOffset(topic);
         if (outOfSequenceOffset != null) {
-            offsetList = outOfSequenceOffset.getOffset();
+            final List<String> offsetList = outOfSequenceOffset.getOffset();
             if (!offsetList.contains(offset)) {
                 saveOffset(offset, offsetList, outOfSequenceOffset);
             }
@@ -91,7 +96,7 @@ public class PriceMessageUpdateHandler {
         } else {
             outOfSequenceOffset = new OutOfSequenceOffset();
             outOfSequenceOffset.setTopic(topic);
-            saveOffset(offset, offsetList, outOfSequenceOffset);
+            saveOffset(offset, new ArrayList<>(), outOfSequenceOffset);
         }
     }
 
@@ -99,6 +104,15 @@ public class PriceMessageUpdateHandler {
         offsetList.add(offset);
         outOfSequenceOffset.setOffset(offsetList);
         outOfSequenceOffsetRepository.save(outOfSequenceOffset);
+    }
+
+    public void setOutOfSequenceOffset(final String topic) {
+        outOfSequenceOffset = outOfSequenceOffsetFactory.getOutOfSequenceOffset(topic);
+        if (outOfSequenceOffset == null) {
+            final OutOfSequenceOffset newOutOfSequenceOffset = new OutOfSequenceOffset();
+            newOutOfSequenceOffset.setOffset(new ArrayList<>());
+            outOfSequenceOffset = newOutOfSequenceOffset;
+        }
     }
 
     private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice, String messageId) {
