@@ -12,7 +12,7 @@ import java.util.List;
 public class PriceByUnitOfPrice {
 
     @JsonIgnore
-    @Field(value = "isActive")
+    @Field(value = "active")
     private boolean active;
 
     @JsonProperty
