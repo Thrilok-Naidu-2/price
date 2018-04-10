@@ -30,9 +30,6 @@ public class PriceInfo {
 	private List<PriceByCurrency> priceByCurrencyList;
 
 	@JsonProperty
-	private String unitOfPrice;
-
-	@JsonProperty
 	private boolean markdownIndicator;
 
 	public LocalDate getValidFrom() {
@@ -57,14 +54,6 @@ public class PriceInfo {
 
 	public void setPriceByCurrencyList(final List<PriceByCurrency> priceByCurrencyList) {
 		this.priceByCurrencyList = priceByCurrencyList;
-	}
-
-	public String getUnitOfPrice() {
-		return unitOfPrice;
-	}
-
-	public void setUnitOfPrice(String unitOfPrice) {
-		this.unitOfPrice = unitOfPrice;
 	}
 
 	public String getConditionType() {
@@ -100,7 +89,6 @@ public class PriceInfo {
 				+ ", conditionType='" + conditionType + '\''
 				+ ", conditionTypeSAP='" + conditionTypeSap + '\''
 				+ ", priceByCurrencyList=" + priceByCurrencyList
-				+ ", unitOfPrice='" + unitOfPrice + '\''
 				+ ", markdownIndicator=" + markdownIndicator
 				+ '}';
 	}
@@ -119,7 +107,6 @@ public class PriceInfo {
 				.append(conditionType, priceInfo.conditionType)
 				.append(conditionTypeSap, priceInfo.conditionTypeSap)
 				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
-     			.append(unitOfPrice, priceInfo.unitOfPrice)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
 				.isEquals();
 	}
@@ -132,7 +119,6 @@ public class PriceInfo {
 				.append(conditionType)
 				.append(conditionTypeSap)
 				.append(priceByCurrencyList)
-				.append(unitOfPrice)
 				.append(markdownIndicator)
 				.toHashCode();
 	}
