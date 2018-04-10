@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.factory.OutOfSequenceOffsetFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
@@ -37,6 +38,9 @@ public class PriceMessageUpdateHandlerTest {
 	@Mock
 	private PriceAssembler priceAssembler;
 
+	@Mock
+	private OutOfSequenceOffsetFactory outOfSequenceOffsetFactory;
+
 	@InjectMocks
 	private PriceMessageUpdateHandler priceMessageUpdateHandler;
 
@@ -48,8 +52,9 @@ public class PriceMessageUpdateHandlerTest {
 	public void shouldSaveNewPrice() {
 		final Price newPrice = PriceFactory.getPriceListPrice();
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
-		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
+		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
+		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
 		priceMessageUpdateHandler.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 		verify(priceRepository, times(1)).save(newPrice);
 	}
@@ -60,7 +65,8 @@ public class PriceMessageUpdateHandlerTest {
 		final Price newPrice = PriceFactory.getPriceListPrice();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
-		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
+		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
+		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
 
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(newPrice);
@@ -77,7 +83,8 @@ public class PriceMessageUpdateHandlerTest {
 		final Price newPrice = PriceFactory.getPriceListPrice();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
-		when(priceHelper.checkPriceIsLatest(any())).thenReturn(true);
+		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
+		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
 
 		when(priceHelper.filterExistingPriceByNodeId(existingPrice, newPrice)).thenReturn(priceHierarchies);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);

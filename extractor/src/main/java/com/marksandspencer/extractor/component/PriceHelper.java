@@ -72,9 +72,10 @@ public class PriceHelper {
 		return filterByNodeId(existingPrice, nodeId);
 	}
 
-	public boolean checkPriceIsLatest(final Price newPrice) {
-		final Price existingPrice = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getNodeId());
-		if (existingPrice == null) {
+	public boolean checkPriceIsLatest(final Price newPrice, final Price existingPrice) {
+		final String newNodeId = newPrice.getPriceHierarchies().get(0).getNodeId();
+
+		if (existingPrice == null || existingPrice.getPriceHierarchies().stream().noneMatch(priceHierarchy -> priceHierarchy.getNodeId().equals(newNodeId))) {
 			return true;
 		}
 		return newPrice.getCreatedTimeStamp().isAfter(existingPrice.getCreatedTimeStamp());
