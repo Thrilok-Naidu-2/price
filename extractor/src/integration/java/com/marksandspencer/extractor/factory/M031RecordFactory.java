@@ -6,11 +6,11 @@ public class M031RecordFactory {
 
     private static String ID_PRICELIST = "05";
 
-    private static String SITEID_PRICELIST = "Z200";
+    private static String SITEID_PRICELIST = "Z205";
 
     private static String ID_ORGANISATION = "1000";
 
-    private static String SITEID_ORGANISATION = "Z205";
+    private static String SITEID_ORGANISATION = "Z200";
 
     private static String DESCRIPTION = "Retail";
 

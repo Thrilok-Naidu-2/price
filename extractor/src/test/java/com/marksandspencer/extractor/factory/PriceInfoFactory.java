@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -16,7 +15,7 @@ public class PriceInfoFactory {
 
 	private static final LocalDate VALID_TO_DATE_1 = LocalDate.parse("2017-07-29");
 
-	private static final LocalDate VALID_FROM_DATE_2 = LocalDate.parse("2017-08-14");
+	private static final LocalDate VALID_FROM_DATE_2 = LocalDate.parse("2017-08-10");
 
 	private static final LocalDate VALID_TO_DATE_2 = LocalDate.parse("2025-12-31");
 
@@ -28,9 +27,9 @@ public class PriceInfoFactory {
 
 	private static final LocalDate VALID_FROM_DATE_3 = LocalDate.parse("2017-08-14");
 
-	private static final Instant LAST_UPDATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2017-08-14T10:55:06");
+	private static final Instant LAST_UPDATED_TIMESTAMP = PriceValues.CREATED_TIMESTAMP;
 
-	private static final String STORE_PRICE_MESSAGE_ID = "a6627ad380d611e7a52700001a761956";
+	private static final String STORE_PRICE_MESSAGE_ID = PriceValues.MESSAGE_ID_STORE;
 
 	public static PriceInfo buildPriceInfo() {
 		return new PriceInfoBuilder()
@@ -38,9 +37,17 @@ public class PriceInfoFactory {
 				.build();
 	}
 
+	public static PriceInfo buildPriceInfoValidToEndOfTime() {
+		return new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_1)
+				.validToEndOfTime()
+				.build();
+	}
+
 	public static PriceInfo buildUpdatedPriceInfo() {
 		return new PriceInfoBuilder()
 				.validFrom(LocalDate.now().plusDays(2))
+				.validToEndOfTime()
 				.amount(AMOUNT_13)
 				.build();
 	}
@@ -62,6 +69,7 @@ public class PriceInfoFactory {
 	private static PriceInfo buildMergedPriceInfo2() {
 		return new PriceInfoBuilder()
 				.validFrom(LocalDate.now().plusDays(2))
+				.validToEndOfTime()
 				.amount(AMOUNT_13)
 				.build();
 	}
@@ -177,15 +185,14 @@ public class PriceInfoFactory {
 
 	public static PriceInfo buildStorePriceInfoList() {
 		return new PriceInfoBuilder()
-				.validFrom(VALID_FROM_DATE_3)
-				.validTo(VALID_TO_DATE_2)
+				.validFrom(PriceValues.VALID_FROM_STORE)
+				.validTo(PriceValues.VALID_TO_STORE)
 				.priceTypeCondition(TEMP_PRICE_REDUCTION)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
-				.amount(AMOUNT_14)
+				.amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
+				.currency(PriceValues.CURRENCY)
 				.lastUpdated(LAST_UPDATED_TIMESTAMP)
 				.messageId(STORE_PRICE_MESSAGE_ID)
-				//.currency("EUR")
-				.currency("GBP")
 				.build();
 	}
 

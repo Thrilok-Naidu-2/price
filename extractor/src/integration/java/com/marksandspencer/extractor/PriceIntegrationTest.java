@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
@@ -74,12 +75,6 @@ public class PriceIntegrationTest {
 
 	private final String priceFileWithDirc = "sample-price-dirc.xml";
 
-	private static final String MODI = "MODI";
-
-	private static final String DIRC = "DIRC";
-
-	private static final String INIT = "INIT";
-
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
@@ -96,14 +91,14 @@ public class PriceIntegrationTest {
 
 	final List<String> priceMessage = new ArrayList<>();
 
-	final List<String> messageTypes = new ArrayList<>();
+	final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		System.setProperty("appender","logstashConsoleAppender");
-		System.setProperty("elasticSearchLogLevel","OFF");
-		System.setProperty("elasticSearchUrl","");
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchLogLevel", "OFF");
+		System.setProperty("elasticSearchUrl", "");
 		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
 		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		template = new KafkaTemplate<>(pf);
@@ -142,13 +137,13 @@ public class PriceIntegrationTest {
         priceRepository.delete(articleNoDIRC);
 	}
 
-	private void forMessageType(final String messageType) {
+	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
 		messageTypes.add(messageType);
 	}
 
 	@Test
 	public void shouldSavePriceListPrice() throws Exception {
-		forMessageType(MODI);
+		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(priceListPriceMessage);
 		processMessage(i0020Topic);
@@ -157,7 +152,7 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveOrganisationPrice() throws Exception {
-		forMessageType(MODI);
+		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(organisationPriceMessage);
 		processMessage(i0020Topic);
@@ -166,7 +161,7 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveStorePriceMessageModi() throws Exception {
-		forMessageType(MODI);
+		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(storePriceMessage);
 		processMessage(i0165Topic);
@@ -175,7 +170,7 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveStorePriceMessageDirc() throws Exception {
-		forMessageType(DIRC);
+		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(storePriceMessageDirc);
 		processMessage(i0165Topic);
@@ -184,7 +179,7 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveStorePriceMessageInit() throws Exception {
-		forMessageType(INIT);
+		forMessageType(PriceEnums.AssortmentListIndicator.INIT);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(storePriceMessageInit);
 		processMessage(i0165Topic);
@@ -193,7 +188,7 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveMessageWithDirc() throws Exception {
-		forMessageType(DIRC);
+		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(priceFileWithDirc);
 	    processMessage(i0020Topic);

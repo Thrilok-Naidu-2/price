@@ -37,7 +37,7 @@
 	</NS1:Header>
 	<NS1:Payload>
 <NS1:AssortmentList>
-			<SiteNo>Z200</SiteNo>
+			<SiteNo>Z205</SiteNo>
 			<ArticleNo>000000000022335090</ArticleNo>
 			<ChangeValidFrom>10000101</ChangeValidFrom>
 			<AssortListChangeInd>DIRC</AssortListChangeInd>
