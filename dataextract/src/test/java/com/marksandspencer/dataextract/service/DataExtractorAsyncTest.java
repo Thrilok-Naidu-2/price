@@ -1,15 +1,10 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.dataextract.domain.Price;
-import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
-import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
-import com.marksandspencer.dataextract.repository.PriceRepository;
-import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
-import com.marksandspencer.dataextract.testdata.PriceFactory;
+import com.marksandspencer.dataextract.repository.PriceDataExtractRepository;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -19,14 +14,16 @@ import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import java.io.IOException;
+import java.text.ParseException;
+import java.util.Date;
 import java.util.List;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
-import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyList;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -38,8 +35,16 @@ public class DataExtractorAsyncTest {
 
     private static final String JSON_FILE_PATH = "jsonFilePath";
 
+    private static final String SALESORG = "6000";
+
+    private static final String PRICELIST = "21";
+
+    private static final String TEST_EXCEPTION = "Test exception";
+
+    private static final String SHOULD_RECIVE_EXCEPTION = "Should receive exception.";
+
     @Mock
-    private PriceRepository repository;
+    private PriceDataExtractRepository priceRepository;
 
     @Mock
     private BlobManager blobManager;
@@ -50,26 +55,36 @@ public class DataExtractorAsyncTest {
     @Mock
     private DataExtractStatusHelper statusHelper;
 
+    @Mock
+    private PriceProcessorHelper priceProcessorHelper;
+
+    @Mock
+    private PriceFilterPostProcessor priceFilterPostProcessor;
+
     @InjectMocks
     private DataExtractorAsync asyncExtractor;
 
     @Mock
-    private CacheLoader cacheLoader;
+    private Date yesterday;
 
-    private List<Price> priceDataList = PriceFactory.buildPriceDataAsList();
+    @Mock
+    private List<? extends Price> retrievedPriceList;
 
-    private List<GlnToPriceListCache> glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
+    @Mock
+    private List<? extends Price> filteredPriceList;
 
-    private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
+    @Mock
+    private List<String> stores;
 
     @Test
-    public void startDataExtractForSalesOrgAndPriceList() throws IOException {
-        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), any(), anyList())).thenReturn(priceDataList);
-        when(extractUtility.createJsonFile(priceDataList)).thenReturn(JSON_FILE_PATH);
-        when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
-        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
+    public void startDataExtractForRetailPriceSalesOrgAndPriceList() throws IOException, ParseException {
+        when(priceProcessorHelper.getStoresForPriceList(PRICELIST)).thenReturn(stores);
+        when(priceProcessorHelper.getYesterday()).thenReturn(yesterday);
+        doReturn(retrievedPriceList).when(priceRepository).findPriceBySalesOrgAndPriceListForDate(SALESORG, PRICELIST, yesterday, stores);
+        doReturn(filteredPriceList).when(priceFilterPostProcessor).filterPrices(retrievedPriceList, SALESORG, PRICELIST, stores);
+        when(extractUtility.createJsonFile(filteredPriceList)).thenReturn(JSON_FILE_PATH);
 
-        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "21");
+        asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG, PRICELIST);
 
         InOrder inOrder = inOrder(blobManager, statusHelper);
 
@@ -78,12 +93,12 @@ public class DataExtractorAsyncTest {
     }
 
     @Test
-    public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingData() throws IOException {
-        when(repository.findBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException("Test exception"));
+    public void shouldSetStatusFailedIfThereIsExceptionWhenExtractingRetailPriceData() throws IOException {
+        when(priceRepository.findPriceBySalesOrgAndPriceListForDate(anyString(), anyString(), anyObject(), anyList())).thenThrow(new IllegalArgumentException(TEST_EXCEPTION));
 
         try {
-            asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync("6000", "22");
-            Assert.fail("Should receive exception.");
+            asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG, PRICELIST);
+            Assert.fail(SHOULD_RECIVE_EXCEPTION);
         } catch (NoExtractCreatedException e) {
             //nop
         }

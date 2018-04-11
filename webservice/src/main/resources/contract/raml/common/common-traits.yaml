@@ -125,94 +125,6 @@ with-common-error-responses-json:
             schema: common-error-response-json
             example: |
               { "message": "Internal processing error" }
-with-common-error-responses-xml:
-    responses:
-      400:
-        description: |
-          Bad Request:
-          The request could not be understood by the server due to malformed syntax. 
-          The client SHOULD NOT repeat the request without modifications.
-        body: 
-          application/xml: 
-            schema: common-error-response-xml
-            example: |
-              <message>Bad request</message>
-      401:
-        description: |
-          Unauthorized:
-          The request requires user authentication. 
-          The response MUST include a WWW-Authenticate header field containing a challenge applicable to the requested resource. 
-          The client MAY repeat the request with a suitable Authorization header field. 
-          If the request already included Authorization credentials, then the 401 response indicates that authorization has been refused for those credentials. 
-          If the 401 response contains the same challenge as the prior response, and the user agent has already attempted authentication at least once, 
-          then the user SHOULD be presented the entity that was given in the response, since that entity might include relevant diagnostic information. 
-        body: 
-          application/xml:
-            schema: common-error-response-xml
-            example: |
-              <message>Unauthorized</message>
-      404:
-        description: |
-          Not Found:
-          The server has not found anything matching the Request-URI. 
-          No indication is given of whether the condition is temporary or permanent. 
-          The 410 (Gone) status code SHOULD be used if the server knows, through some internally configurable mechanism, that an old resource is permanently unavailable and has no forwarding address. 
-          This status code is commonly used when the server does not wish to reveal exactly why the request has been refused, or when no other response is applicable.
-        body: 
-          application/xml: 
-            schema: common-error-response-xml
-            example: |
-              <message>Resource not found</message>
-      405:
-        description: |
-          Method Not Allowed:
-          The method specified in the Request-Line is not allowed for the resource identified by the Request-URI. 
-          The response MUST include an Allow header containing a list of valid methods for the requested resource.
-        body: 
-          application/xml: 
-            schema: common-error-response-xml
-            example: |
-              <message>Method not allowed</message>
-      406:
-        description: |
-          Not Acceptable:
-          The resource identified by the request is only capable of generating response entities which have content characteristics not acceptable according to the accept headers sent in the request.
-        body: 
-          application/xml: 
-            schema: common-error-response-xml
-            example: |
-              <message>Not acceptable</message>
-      409:
-        description: |
-          Conflict:
-          The request could not be completed due to a conflict with the current state of the resource. 
-          This code is only allowed in situations where it is expected that the user might be able to resolve the conflict and resubmit the request. 
-          The response body SHOULD include enough information for the user to recognize the source of the conflict. 
-          Ideally, the response entity would include enough information for the user or user agent to fix the problem; 
-          however, that might not be possible and is not required.
-        body: 
-          application/xml: 
-            schema: common-error-response-xml
-            example: |
-              <message>Internal mapping error</message>
-      415:
-        description: |
-          Unsupported Media Type:
-          The server is refusing to service the request because the entity of the request is in a format not supported by the requested resource for the requested method.
-        body: 
-          application/xml: 
-            schema: common-error-response-xml
-            example: |
-              <message>Unsupported media type</message>
-      500:
-        description: |
-          Internal Server Error:
-          The server encountered an unexpected condition which prevented it from fulfilling the request.
-        body: 
-          application/xml: 
-            schema: common-error-response-xml
-            example: |
-              <message>Internal processing error</message>
 with-nocontent-price-json:
       responses:
         202:
@@ -227,30 +139,6 @@ with-nocontent-price-json:
                   "price": "https://fl3x.io/order/api/1/orders"
                   "until": "2015-10-13T01:01:01"  
                 }
-with-nocontent-price-xml:
-    responses:
-      202:
-        description: |
-          The request has been accepted for processing, but the processing has not been completed. The request might or might not eventually be acted upon, as it might be disallowed when processing actually takes place. There is no facility for re-sending a status code from an asynchronous operation such as this.
-          A price will be provided where the status can be checked.
-        body:
-          application/xml:
-            example: |
-              <message>
-                <status>pending</status>
-                <price>https://fl3x.io/order/api/1/orders</price>
-                <until>2015-10-13T01:01:01</until>
-              </message>
-              
-with-common-put-response-xml:
-    responses:
-      200:
-        description: |
-          The request to create (put) is successfully processed. The resource is located at the url.
-        body:
-          application/xml:
-            example: |
-              <price>https://sys.canon.io/price/{id}</price>
 with-common-put-response-json:
     responses:
       200:

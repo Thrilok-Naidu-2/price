@@ -1,21 +1,26 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class PriceInfoBuilder {
 
-    private LocalDate validFrom;
+    private LocalDate validFrom = PriceValues.VALID_FROM;
 
-    private LocalDate validTo = LocalDate.parse("9999-12-31");
+    private LocalDate validTo = PriceValues.VALID_TO;
 
-    private BigDecimal amount = new BigDecimal("30.00");
+    private BigDecimal amount = new BigDecimal(PriceValues.AMOUNT);
+
+    private Instant lastUpdated = PriceValues.CREATED_TIMESTAMP;
+
+    private String messageId = "059e2cc936d011e78a8900001a7618f4";
 
     private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
@@ -23,18 +28,15 @@ public class PriceInfoBuilder {
 
     private PriceEnums.ConditionType priceTypeCondition = PriceEnums.ConditionType.RETAIL;
 
-    private String currency = "GBP";
+    private String currency = PriceValues.CURRENCY;
 
     private static final String CURRENCY_EURO = "EUR";
 
-    private int unitQty = 1;
-
-    private PriceEnums.UnitOfPrice unitOfPrice = PriceEnums.UnitOfPrice.EA;
+    private int unitQty = Integer.parseInt(PriceValues.QUANTITY);
 
     private boolean markdownIndicator;
 
     private PriceEnums.ConditionTypeSap conditionTypeSap = PriceEnums.ConditionTypeSap.VKP0;
-
 
     public PriceInfoBuilder validFrom(final LocalDate date) {
         this.validFrom = date;
@@ -43,6 +45,20 @@ public class PriceInfoBuilder {
 
     public PriceInfoBuilder validTo(final LocalDate date) {
         this.validTo = date;
+        return this;
+    }
+
+    public PriceInfoBuilder validToEndOfTime() {
+        return validTo(PriceValues.END_OF_TIME);
+    }
+
+    public PriceInfoBuilder lastUpdated(final Instant date) {
+        this.lastUpdated = date;
+        return this;
+    }
+
+    public PriceInfoBuilder messageId(final String messageId) {
+        this.messageId = messageId;
         return this;
     }
 
@@ -66,11 +82,6 @@ public class PriceInfoBuilder {
         return this;
     }
 
-    public PriceInfoBuilder unitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice) {
-        this.unitOfPrice = unitOfPrice;
-        return this;
-    }
-
     public PriceInfoBuilder markdownIndicator(final boolean markdownIndicator) {
         this.markdownIndicator = markdownIndicator;
         return this;
@@ -81,10 +92,18 @@ public class PriceInfoBuilder {
         return this;
     }
 
+    public PriceInfoBuilder isMarkdownPrice() {
+        return amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
+                .priceTypeCondition(PriceEnums.ConditionType.TPR)
+                .conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
+    }
+
     public PriceInfo build() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
+        priceInfo.setMessageId(messageId);
+        priceInfo.setLastUpdated(lastUpdated);
         priceInfo.setConditionType(priceTypeCondition);
 
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
@@ -94,7 +113,6 @@ public class PriceInfoBuilder {
         priceByCurrency.setCurrency(currency);
         priceByCurrencyList.add(priceByCurrency);
         priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-        priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         priceInfo.setConditionTypeSap(conditionTypeSap);
         return priceInfo;
@@ -104,8 +122,9 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
+        priceInfo.setMessageId(messageId);
+        priceInfo.setLastUpdated(lastUpdated);
         priceInfo.setConditionType(priceTypeCondition);
-        priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
         final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
@@ -113,11 +132,11 @@ public class PriceInfoBuilder {
         priceByCurrency1.setUnitQty(unitQty);
         priceByCurrency1.setCurrency(currency);
         priceByCurrencyList.add(priceByCurrency1);
-        final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
-        priceByCurrency2.setAmount(AMOUNT_13);
-        priceByCurrency2.setUnitQty(unitQty);
-        priceByCurrency2.setCurrency(CURRENCY_EURO);
-        priceByCurrencyList.add(priceByCurrency2);
+//        final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
+//        priceByCurrency2.setAmount(AMOUNT_13);
+//        priceByCurrency2.setUnitQty(unitQty);
+//        priceByCurrency2.setCurrency(CURRENCY_EURO);
+//        priceByCurrencyList.add(priceByCurrency2);
         priceInfo.setPriceByCurrencyList(priceByCurrencyList);
         priceInfo.setConditionTypeSap(conditionTypeSap);
 
@@ -128,15 +147,16 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
+        priceInfo.setMessageId(messageId);
+        priceInfo.setLastUpdated(lastUpdated);
         priceInfo.setConditionType(priceTypeCondition);
-        priceInfo.setUnitOfPrice(unitOfPrice);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-        final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
-        priceByCurrency1.setAmount(AMOUNT_2);
-        priceByCurrency1.setUnitQty(unitQty);
-        priceByCurrency1.setCurrency(CURRENCY_EURO);
-        priceByCurrencyList.add(priceByCurrency1);
+//        final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
+//        priceByCurrency1.setAmount(AMOUNT_2);
+//        priceByCurrency1.setUnitQty(unitQty);
+//        priceByCurrency1.setCurrency(CURRENCY_EURO);
+//        priceByCurrencyList.add(priceByCurrency1);
         final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
         priceByCurrency2.setAmount(AMOUNT_13);
         priceByCurrency2.setUnitQty(unitQty);

@@ -19,16 +19,11 @@ import java.util.Collection;
 @Configuration
 public class ApplicationConfig {
 
-	@Value("${spring.data.mongodb.collectionName}")
-	private String collectionName;
+	@Value("${spring.data.mongodb.retailCollectionName}")
+	private String retailCollectionName;
 
-	public String getCollectionName() {
-		return collectionName;
-	}
-
-	public void setCollectionName(final String collectionName) {
-		this.collectionName = collectionName;
-	}
+	@Value("${spring.data.mongodb.wholesaleCollectionName}")
+	private String wholesaleCollectionName;
 
 	@Bean
 	public FilterRegistrationBean filterBean() {
@@ -66,5 +61,21 @@ public class ApplicationConfig {
 	ServletRegistrationBean servletRegistrationBean() {
 		DefaultExports.initialize();
 		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
+	}
+
+	public String getRetailCollectionName() {
+		return retailCollectionName;
+	}
+
+	public void setRetailCollectionName(String retailCollectionName) {
+		this.retailCollectionName = retailCollectionName;
+	}
+
+	public String getWholesaleCollectionName() {
+		return wholesaleCollectionName;
+	}
+
+	public void setWholesaleCollectionName(String wholesaleCollectionName) {
+		this.wholesaleCollectionName = wholesaleCollectionName;
 	}
 }

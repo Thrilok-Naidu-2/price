@@ -3,7 +3,8 @@
     "productId": "000000060121084016",
     "priceHierarchies": [
       {
-        "hierarchyType": "OUTLET",
+        "level": "ORGANISATION",
+        "nodeId": "1000",
         "priceInfoList": [
           {
             "validFrom": "2017-05-08",
@@ -21,7 +22,7 @@
             "currency": "GBP",
             "markdownIndicator":"false",
             "unitQty":"1",
-            "unitOfPrice":"EA",
+            "unitOfPrice":"EA"
           },
           {
             "validFrom": "2017-06-28",
@@ -34,7 +35,8 @@
         ]
       },
       {
-        "hierarchyType": "MAINCHAIN",
+        "level": "PRICELIST",
+        "nodeId": "05",
         "priceInfoList": [
           {
             "validFrom": "2017-05-08",

@@ -52,10 +52,6 @@ public class PriceInfo {
     private boolean markdownIndicator;
 
     @JsonProperty
-    @Field(value = "unitOfPrice")
-    private PriceEnums.UnitOfPrice unitOfPrice;
-
-    @JsonProperty
     @Field(value = "conditionTypeSap")
     private PriceEnums.ConditionTypeSap conditionTypeSap;
 
@@ -99,14 +95,6 @@ public class PriceInfo {
         this.markdownIndicator = markdownIndicator;
     }
 
-    public PriceEnums.UnitOfPrice getUnitOfPrice() {
-        return unitOfPrice;
-    }
-
-    public void setUnitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice) {
-        this.unitOfPrice = unitOfPrice;
-    }
-
     public PriceEnums.ConditionTypeSap getConditionTypeSap() {
         return conditionTypeSap;
     }
@@ -129,7 +117,6 @@ public class PriceInfo {
                 .append(conditionType, priceInfo.conditionType)
                 .append(priceByCurrency, priceInfo.priceByCurrency)
                 .append(markdownIndicator, priceInfo.markdownIndicator)
-                .append(unitOfPrice, priceInfo.unitOfPrice)
                 .append(conditionTypeSap, priceInfo.conditionTypeSap)
                 .isEquals();
     }
@@ -142,7 +129,6 @@ public class PriceInfo {
                 .append(conditionType)
                 .append(priceByCurrency)
                 .append(markdownIndicator)
-                .append(unitOfPrice)
                 .append(conditionTypeSap)
                 .toHashCode();
     }
@@ -155,7 +141,6 @@ public class PriceInfo {
                 + ", conditionType='" + conditionType + '\''
                 + ", priceByCurrency='" + priceByCurrency.toString() + '\''
                 + ", markdownIndicator='" + markdownIndicator + '\''
-                + ", unitOfPrice='" + unitOfPrice + '\''
                 + ", conditionTypeSap='" + conditionTypeSap + '\''
                 + '}';
     }

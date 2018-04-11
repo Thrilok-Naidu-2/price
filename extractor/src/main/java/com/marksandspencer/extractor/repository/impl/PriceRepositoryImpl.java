@@ -2,8 +2,9 @@ package com.marksandspencer.extractor.repository.impl;
 
 
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
@@ -38,40 +39,50 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		final BasicDBObject queryDbo = new BasicDBObject();
 		queryDbo.put("_id", price.getProductId());
 
-		final List<BasicDBObject> priceInfoDboList = new ArrayList<>();
-
 		final BasicDBObject hierarchyDbo = new BasicDBObject();
 
 		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
 
 		hierarchyDbo.put("nodeId", priceHierarchyList.get(0).getNodeId());
 		hierarchyDbo.put("level", priceHierarchyList.get(0).getLevel().name());
-		final List<PriceInfo> priceInfoList = priceHierarchyList.get(0).getPriceInfoList();
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = priceHierarchyList.get(0).getPriceByUnitOfPriceList();
 
-		for (int j = 0; j < priceInfoList.size(); j++) {
-			final BasicDBObject priceInfoDbo = new BasicDBObject();
-			final PriceInfo priceInfo = priceInfoList.get(j);
-			final List<PriceByCurrency> priceByCurrencyList = priceInfo.getPriceByCurrencyList();
-			final List<BasicDBObject> priceByCurrencyDboList = new ArrayList<>();
-			for (int k = 0; k < priceByCurrencyList.size(); k++) {
-				final BasicDBObject priceByCurrencyDbo = new BasicDBObject();
-				final PriceByCurrency priceByCurrency = priceByCurrencyList.get(k);
-				priceByCurrencyDbo.put("currency", priceByCurrency.getCurrency());
-				priceByCurrencyDbo.put("amount", priceByCurrency.getAmount().toString());
-				priceByCurrencyDbo.put("unitQty", priceByCurrency.getUnitQty());
-				priceByCurrencyDboList.add(priceByCurrencyDbo);
+		final List<BasicDBObject> priceByUnitOfPriceDboList = new ArrayList<>();
+		for (int i = 0; i < priceByUnitOfPriceList.size(); i++) {
+			final BasicDBObject priceByUnitOfPriceDbo = new BasicDBObject();
+			final PriceByUnitOfPrice priceByUnitOfPrice = priceByUnitOfPriceList.get(i);
+			priceByUnitOfPriceDbo.put("unitOfPrice", priceByUnitOfPrice.getUnitOfPrice().name());
+			priceByUnitOfPriceDbo.put("active", priceByUnitOfPrice.isActive());
+			final List<PriceInfo> priceInfoList = priceByUnitOfPrice.getPriceInfoList();
+			final List<BasicDBObject> priceInfoDboList = new ArrayList<>();
+			for (int j = 0; j < priceInfoList.size(); j++) {
+				final BasicDBObject priceInfoDbo = new BasicDBObject();
+				final PriceInfo priceInfo = priceInfoList.get(j);
+				final List<PriceByCurrency> priceByCurrencyList = priceInfo.getPriceByCurrencyList();
+				final List<BasicDBObject> priceByCurrencyDboList = new ArrayList<>();
+				for (int k = 0; k < priceByCurrencyList.size(); k++) {
+					final BasicDBObject priceByCurrencyDbo = new BasicDBObject();
+					final PriceByCurrency priceByCurrency = priceByCurrencyList.get(k);
+					priceByCurrencyDbo.put("currency", priceByCurrency.getCurrency());
+					priceByCurrencyDbo.put("amount", priceByCurrency.getAmount().toString());
+					priceByCurrencyDbo.put("unitQty", priceByCurrency.getUnitQty());
+					priceByCurrencyDboList.add(priceByCurrencyDbo);
+				}
+				priceInfoDbo.put("priceByCurrencyList", priceByCurrencyDboList);
+				priceInfoDbo.put("conditionType", priceInfo.getConditionType().name());
+				priceInfoDbo.put("conditionTypeSap", priceInfo.getConditionTypeSap().name());
+				priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfo.getValidFrom()));
+				priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfo.getValidTo()));
+				priceInfoDbo.put("markdownIndicator", priceInfo.isMarkdownIndicator());
+				priceInfoDbo.put("lastUpdated", convertInstantToMongoDate(priceInfo.getLastUpdated()));
+				priceInfoDbo.put("messageId", priceInfo.getMessageId());
+				priceInfoDboList.add(priceInfoDbo);
 			}
-			priceInfoDbo.put("priceByCurrencyList", priceByCurrencyDboList);
-			priceInfoDbo.put("conditionType", priceInfo.getConditionType().name());
-			priceInfoDbo.put("conditionTypeSap", priceInfo.getConditionTypeSap().name());
-			priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfo.getValidFrom()));
-			priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfo.getValidTo()));
-			priceInfoDbo.put("unitOfPrice", priceInfo.getUnitOfPrice().name());
-			priceInfoDbo.put("markdownIndicator", priceInfo.isMarkdownIndicator());
-			priceInfoDboList.add(priceInfoDbo);
+			priceByUnitOfPriceDbo.put("priceInfoList", priceInfoDboList);
+			priceByUnitOfPriceDboList.add(priceByUnitOfPriceDbo);
 		}
 
-		hierarchyDbo.put("priceInfoList", priceInfoDboList);
+		hierarchyDbo.put("priceByUnitOfPriceList", priceByUnitOfPriceDboList);
 
 		final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
 		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));

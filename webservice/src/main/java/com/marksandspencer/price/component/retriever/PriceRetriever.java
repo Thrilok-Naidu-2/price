@@ -20,17 +20,25 @@ public abstract class PriceRetriever {
 
     protected PriceRetrieverFactory priceRetrieverFactory;
 
+    protected boolean shouldGetParentHierarchyPrices;
+
     public Price getPrice(final String productId, final String nodeId) {
         final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
         final Price price = repository.findByProductIdAndNodeId(productId, mappedNodeId);
-        return isAvailablePrice(price) ? priceHelper.filterPriceByNodeId(price, mappedNodeId) : getParentHierarchyLevelPrice(productId, nodeId);
+        Price filteredPrice = null;
+        if (isAvailablePrice(price)) {
+            filteredPrice = priceHelper.filterPriceByNodeId(price, mappedNodeId);
+        } else if (shouldGetParentHierarchyPrices) {
+            filteredPrice = getParentHierarchyLevelPrice(productId, nodeId);
+        }
+        return filteredPrice;
     }
 
     public List<Price> getPrices(final List<String> productIds, final String nodeId) {
         final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
         final List<Price> priceList = repository.findByProductIdInAndNodeId(productIds, mappedNodeId);
         final List<Price> filteredPriceList = priceHelper.filterPricesByNodeId(priceList, mappedNodeId);
-        if (!CommonUtils.areListsWithEqualSize(productIds, filteredPriceList)) {
+        if (!CommonUtils.areListsWithEqualSize(productIds, filteredPriceList) && shouldGetParentHierarchyPrices) {
             final List<Price> parentHierarchyPrices = getParentHierarchyPricesForProductIdsWithoutPrice(productIds, nodeId, filteredPriceList);
             filteredPriceList.addAll(parentHierarchyPrices);
         }

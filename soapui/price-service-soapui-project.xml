@@ -269,9 +269,7 @@
             </con:credentials>
             <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
             <con:jmsPropertyConfig/>
-            <con:parameters>
-              <entry key="productId" value="000000022508367007" xmlns="http://eviware.com/soapui/config"/>
-            </con:parameters>
+            <con:parameters><entry key="productId" value="000000000021107263" xmlns="http://eviware.com/soapui/config"/></con:parameters>
             <con:parameterOrder>
               <con:entry>productId</con:entry>
             </con:parameterOrder>
@@ -338,7 +336,7 @@
             <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
             <con:jmsPropertyConfig/>
             <con:parameters>
-  <con:entry key="productId" value="000000022508367007"/>
+  <con:entry key="productId" value="000000000021107263"/>
   <con:entry key="level" value="PRICELIST"/>
   <con:entry key="nodeId" value="12"/>
 </con:parameters>

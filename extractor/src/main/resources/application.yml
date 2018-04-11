@@ -13,6 +13,7 @@ spring:
       port: 27017
       database: regDB
       collectionName: Price_v11
+      offsetCollectionName: Out_of_sequence_offset_v1
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
   log4j.category.org.springframework.data.document.mongodb: debug
@@ -34,7 +35,7 @@ kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
   i0020:
-    topic: I0020_V1
+    topic: I0020
   i0165:
     topic: I0165
   group: local_priceextractor_01
@@ -47,7 +48,6 @@ eventhub:
   eventHubName: central-pot-eventhub
 assortmentListIndicator:
   - MODI
-
 ---
 spring:
   profiles: dev
@@ -58,17 +58,15 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v8_MODI
-
+      collectionName: Price_v11_DIRC
+      offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: 51.140.97.12:9092
-  i0020:
-    topic: I0020
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: dev_priceextractor_08_MODI
+  group: dev_priceextractor_11_DIRC
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
 
@@ -92,18 +90,20 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v6
-
+      collectionName: Price_v11_DIRC
+      offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: stage-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: stage_priceextractor_v6_MODI
+  group: stage_priceextractor_v11_DIRC
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
+  i0020:
+    topic: I0020_V1
 
 mocked:
   data: false
@@ -119,15 +119,16 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v7
-
+      collectionName: Price_v11
+      offsetCollectionName: Out_of_sequence_offset_v1
 
 kafka:
-  bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   i0020:
     topic: I0020
-  group: prod_priceextractor_v7_MODI
+  # remember to set the offset for prod to 222402 if changing group
+  group: prod_priceextractor_v11_MODI
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net

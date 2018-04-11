@@ -6,11 +6,9 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.repository.PriceRepository;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -25,7 +23,7 @@ public class PriceHelper {
 	private PriceRepository priceRepository;
 
 
-	public List<PriceInfo> arrangeDatesInSequence(final List<PriceInfo> priceInfoList, Instant createdTimestamp) {
+	public List<PriceInfo> arrangeDatesInSequence(final List<PriceInfo> priceInfoList) {
 		List<PriceInfo> updatedPriceinfo = new ArrayList<>();
 		LocalDate tempValidFrom = null;
 		LocalDate tempValidTo = null;
