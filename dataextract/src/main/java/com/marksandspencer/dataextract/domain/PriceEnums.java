@@ -9,6 +9,130 @@ import java.util.Map;
 public class PriceEnums {
 	public static final String NOT_DEFINED = "NotDefined";
 
+	public enum Level {
+
+		ORGANISATION("ORGANISATION"),
+		PRICELIST("PRICELIST"),
+		STORE("STORE");
+
+		private String value;
+
+		private static final Map<String, Level> CONSTANTS = new HashMap<String, Level>(3);
+
+		static {
+			for (Level l : values()) {
+				CONSTANTS.put(l.value, l);
+			}
+		}
+
+		Level(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static Level fromValue(final String value) {
+			final Level constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
+	public enum ConditionType {
+
+		RETAIL("Retail"),
+		TPR("TPR"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, ConditionType> CONSTANTS = new HashMap<String, ConditionType>(3);
+
+		static {
+			for (ConditionType conditionType : values()) {
+				CONSTANTS.put(conditionType.value, conditionType);
+			}
+		}
+
+		ConditionType(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static ConditionType fromValue(final String value) {
+			final ConditionType constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
+	public enum ConditionTypeSap {
+
+		VKA0("VKA0"),
+		VKP0("VKP0"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+
+		private String value;
+
+		private static final Map<String, ConditionTypeSap> CONSTANTS = new HashMap<String, ConditionTypeSap>(3);
+
+		static {
+			for (ConditionTypeSap conditionTypeSap : values()) {
+				CONSTANTS.put(conditionTypeSap.value, conditionTypeSap);
+			}
+		}
+
+		ConditionTypeSap(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static ConditionTypeSap fromValue(final String value) {
+			final ConditionTypeSap constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
 	public enum UnitOfPrice {
 
 		KGM("KGM"),

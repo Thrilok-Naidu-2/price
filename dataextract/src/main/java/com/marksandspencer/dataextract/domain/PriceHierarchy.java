@@ -11,7 +11,7 @@ import java.util.List;
 public class PriceHierarchy {
 
 	@JsonProperty
-	private String level;
+	private PriceEnums.Level level;
 
 	@JsonProperty
 	private String nodeId;
@@ -19,11 +19,11 @@ public class PriceHierarchy {
 	@JsonProperty
 	private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
 
-	public String getLevel() {
+	public PriceEnums.Level getLevel() {
 		return level;
 	}
 
-	public void setLevel(final String level) {
+	public void setLevel(final PriceEnums.Level level) {
 		this.level = level;
 	}
 

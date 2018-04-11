@@ -5,12 +5,14 @@ import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.ExtractUtility;
+import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.PriceDataExtractRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.Future;
@@ -66,8 +68,11 @@ public class DataExtractorAsync<T> {
 
 			List<? extends Price> filteredPrices = priceFilterPostProcessor.filterPrices(prices, salesOrg, priceList, stores);
 
+			List<com.marksandspencer.dataextract.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+			filteredPrices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
+
             logger.debug("Creating JSON file for extract");
-            final String jsonExtract = extractUtility.createJsonFile(filteredPrices);
+            final String jsonExtract = extractUtility.createJsonFile(mappedPrices);
 
             logger.debug("Uploading JSON file to blob store");
             blobManager.uploadFile(jsonExtract);

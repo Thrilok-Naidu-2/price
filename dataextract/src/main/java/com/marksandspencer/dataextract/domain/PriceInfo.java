@@ -21,10 +21,10 @@ public class PriceInfo {
 	private LocalDate validTo;
 
 	@JsonProperty
-	private String conditionType;
+	private PriceEnums.ConditionType conditionType;
 
 	@JsonProperty
-	private String conditionTypeSap;
+	private PriceEnums.ConditionTypeSap conditionTypeSap;
 
 	@JsonProperty
 	private List<PriceByCurrency> priceByCurrencyList;
@@ -56,19 +56,19 @@ public class PriceInfo {
 		this.priceByCurrencyList = priceByCurrencyList;
 	}
 
-	public String getConditionType() {
+	public PriceEnums.ConditionType getConditionType() {
 		return conditionType;
 	}
 
-	public void setConditionType(final String conditionType) {
+	public void setConditionType(final PriceEnums.ConditionType conditionType) {
 		this.conditionType = conditionType;
 	}
 
-	public String getConditionTypeSap() {
+	public PriceEnums.ConditionTypeSap getConditionTypeSap() {
 		return conditionTypeSap;
 	}
 
-	public void setConditionTypeSap(final String conditionTypeSap) {
+	public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
 		this.conditionTypeSap = conditionTypeSap;
 	}
 
