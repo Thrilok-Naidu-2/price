@@ -1,6 +1,6 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceList;
 import com.marksandspencer.price.domain.PriceListing;

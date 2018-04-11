@@ -10,6 +10,7 @@ import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.exception.NoPriceFoundException;
+import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.CommonUtils;
@@ -21,6 +22,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -51,7 +53,7 @@ public class PriceServiceImpl implements PriceService {
 
 
 	@Override
-	public Price getPrice(final String productId) {
+	public com.marksandspencer.price.domain.mapper.objects.Price getPrice(final String productId) {
 		Price price = priceRepository.findByProductId(productId);
 		Price filteredPrice = null;
 		if (price != null) {
@@ -59,11 +61,13 @@ public class PriceServiceImpl implements PriceService {
 		} else {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
-		return filteredPrice;
+
+		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
+		return mappedPrice;
 	}
 
 	@Override
-	public Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
+	public com.marksandspencer.price.domain.mapper.objects.Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final Price nodePrice = priceRetriever.getPrice(productId, nodeId);
 		final Price activeUnitOfPrice = filterPriceByActiveUnitofPrice(nodePrice);
@@ -71,19 +75,26 @@ public class PriceServiceImpl implements PriceService {
 		if (filteredPrice == null) {
 			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
-		return filteredPrice;
+
+		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
+		return mappedPrice;
 	}
 
 	@Override
-	public List<Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
+	public List<com.marksandspencer.price.domain.mapper.objects.Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final List<Price> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
-
+		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
-			return nodePrices;
+
+			nodePrices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
+			return mappedPrices;
 		} else {
-			return nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+			List<Price> prices =  nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+
+			prices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
+			return mappedPrices;
 		}
 	}
 

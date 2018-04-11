@@ -1,10 +1,11 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
+import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import io.restassured.http.ContentType;
@@ -66,15 +67,15 @@ public class PriceControllerTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_LISTING_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-listing-200.example.json";
 
-    private static final Price PRICE = PriceFactory.getPrice();
+    private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
 
-    private static final Price PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
+    private static final Price PRICE_2 = PriceMapper.mapPrice(PriceFactory.getPrice(PRODUCT_ID_2));
 
-    private static final LocalDate START_DATE = PRICE.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidFrom();
+    private static final LocalDate START_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidFrom();
 
     private static final String START_DATE_INVALID_FORMAT = "12-22-11";
 
-    private static final LocalDate END_DATE = PRICE.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidTo();
+    private static final LocalDate END_DATE = PRICE.getPriceHierarchies().get(0).getPriceInfoList().get(0).getValidTo();
 
     private static final String END_DATE_INVALID_FORMAT = "89-090-1";
 
