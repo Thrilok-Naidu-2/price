@@ -120,10 +120,10 @@ public class PriceAcceptanceTest {
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
 
-	@Value("${kafka.i0020.topic}")
+	@Value("${kafka.topic.i0020}")
 	private String i0020Topic;
 
-	@Value("${kafka.i0165.topic}")
+	@Value("${kafka.topic.i0165}")
 	private String i0165Topic;
 
 	@Value("${kafka.timeout}")
@@ -166,6 +166,7 @@ public class PriceAcceptanceTest {
 
 	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
 		messageTypes.add(messageType);
+		mockAssortmentListIndicator(messageTypes);
 	}
 
 	@Test

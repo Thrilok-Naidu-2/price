@@ -1,22 +1,17 @@
 package com.marksandspencer.extractor.kafka;
 
-import com.marksandspencer.extractor.handler.PriceMessageHandler;
-import com.marksandspencer.extractor.handler.StorePriceMessageHandler;
+import com.marksandspencer.extractor.handler.GenericPriceMessageHandler;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
-
 
 import java.util.concurrent.CountDownLatch;
 
 public class Listener {
 
     @Autowired
-    private PriceMessageHandler priceMessageHandler;
-
-    @Autowired
-    private StorePriceMessageHandler storePriceMessageHandler;
+    private GenericPriceMessageHandler priceMessageHandler;
 
     public CountDownLatch getLatch() {
         return latch;
@@ -28,17 +23,9 @@ public class Listener {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "${kafka.i0020.topic}")
-    public void consumeI0020Message(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
+    @KafkaListener(topics = "#{'${kafka.topics}'.split(',')}")
+    public void consumeMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         priceMessageHandler.processMessage(record);
-        acknowledgment.acknowledge();
-        latch.countDown();
-    }
-
-
-    @KafkaListener(topics = "${kafka.i0165.topic}")
-    public void consumeI0165Message(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
-        storePriceMessageHandler.processMessage(record);
         acknowledgment.acknowledge();
         latch.countDown();
     }

@@ -8,7 +8,7 @@ import org.mockito.InjectMocks;
 public class PriceExtractorTest extends AbstractRetailPriceExtractorTest {
 
 	@InjectMocks
-	private PriceExtractor priceExtractor;
+	private GenericPriceParser priceExtractor;
 
 	private I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
 

@@ -8,7 +8,7 @@ import java.time.Instant;
 import java.util.List;
 
 @XStreamAlias("MnSDocument")
-public class I0020Message {
+public class I0020Message implements PriceMessage {
 
 	@XStreamAlias("Header")
 	public Header header;
@@ -17,7 +17,7 @@ public class I0020Message {
 	public Payload payload;
 
 	@XStreamAlias("AssortmentList")
-	public static class AssortmentList {
+	public static class AssortmentList implements PricedArticle {
 
 		@XStreamAlias("SiteNo")
 		public String siteNo;
@@ -88,7 +88,7 @@ public class I0020Message {
 	}
 
 	@XStreamAlias("UoM")
-	public static class Uom {
+	public static class Uom implements UnitOfPrice {
 
 		@XStreamAlias("UoM")
 		public String uom;
@@ -115,7 +115,7 @@ public class I0020Message {
 	}
 
 	@XStreamAlias("UoMCondition")
-	public static class Condition {
+	public static class Condition implements PriceCondition {
 
 		@XStreamAlias("CondType")
 		public String conditionType;
@@ -175,7 +175,7 @@ public class I0020Message {
 	}
 
 	@XStreamAlias("UoMConditionValue")
-	public static class ConditionValue {
+	public static class ConditionValue implements PriceConditionValue {
 
 		@XStreamAlias("Amount")
 		public String amount;
@@ -267,5 +267,17 @@ public class I0020Message {
 
 	public void setHeader(final Header header) {
 		this.header = header;
+	}
+
+	public String getMessageId() {
+		return header == null ? null : header.getMessageId();
+	}
+
+	public Instant getCreatedAt() {
+		return header == null ? null : header.getCreatedAt();
+	}
+
+	public List<? extends PricedArticle> getPricedArticles() {
+		return payload == null ? null : payload.getAssortmentList();
 	}
 }
