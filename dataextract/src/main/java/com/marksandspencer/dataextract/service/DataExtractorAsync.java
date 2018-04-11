@@ -68,8 +68,7 @@ public class DataExtractorAsync<T> {
 
 			List<? extends Price> filteredPrices = priceFilterPostProcessor.filterPrices(prices, salesOrg, priceList, stores);
 
-			List<com.marksandspencer.dataextract.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
-			filteredPrices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
+			List<com.marksandspencer.dataextract.domain.mapper.objects.Price> mappedPrices = getMappedPrices(filteredPrices);
 
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(mappedPrices);
@@ -89,7 +88,13 @@ public class DataExtractorAsync<T> {
         return new AsyncResult<>("");
     }
 
-    /**
+	private List<com.marksandspencer.dataextract.domain.mapper.objects.Price> getMappedPrices(final List<? extends Price> filteredPrices) {
+		List<com.marksandspencer.dataextract.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+		filteredPrices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
+		return mappedPrices;
+	}
+
+	/**
      * Attempts to save the status but ignores any kind of exception in case of failure.
      * Should be used only when trying to save the state for a previous error
      * and therefore enough to report the original error.
