@@ -68,7 +68,7 @@ public class DataExtractorAsync<T> {
 
 			List<? extends Price> filteredPrices = priceFilterPostProcessor.filterPrices(prices, salesOrg, priceList, stores);
 
-			List<com.marksandspencer.dataextract.domain.mapper.objects.Price> mappedPrices = getMappedPrices(filteredPrices);
+			List<? extends com.marksandspencer.dataextract.domain.mapper.objects.Price> mappedPrices = getMappedPrices(filteredPrices);
 
             logger.debug("Creating JSON file for extract");
             final String jsonExtract = extractUtility.createJsonFile(mappedPrices);
