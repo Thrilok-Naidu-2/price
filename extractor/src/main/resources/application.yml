@@ -67,9 +67,10 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: dev_priceextractor_11_DIRC
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
+  topic:
+    i0020: I0020_V1
 
 mocked:
   data: false
