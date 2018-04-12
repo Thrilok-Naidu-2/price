@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.unmarshaller;
 
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
+import com.marksandspencer.extractor.domain.kafka.I0036Message;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.utils.xstream.XStreamFactory;
@@ -30,7 +31,7 @@ public class PriceMessageUnmarshaller {
         if (topic.equals(i0020Topic)) {
             return I0020Message.class;
         } else if (topic.equals(i0036Topic)) {
-            return I0020Message.class;
+            return I0036Message.class;
         } else if (topic.equals(i0165Topic)) {
             return I0165Message.class;
         } else {

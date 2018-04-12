@@ -38,7 +38,7 @@ kafka:
     i0020: I0020
     i0165: I0165
     i0036: I0036
-  topics: I0020
+  topics: I0020,I0165,I0036
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
@@ -60,7 +60,6 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v11_DIRC
       offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
@@ -95,7 +94,6 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v11_DIRC
       offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
@@ -124,7 +122,6 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v11_DIRC
       offsetCollectionName: Out_of_sequence_offset_v1
 
 kafka:
