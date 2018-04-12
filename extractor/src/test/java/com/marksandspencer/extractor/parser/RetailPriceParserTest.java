@@ -3,12 +3,8 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import org.junit.Test;
-import org.mockito.InjectMocks;
 
-public class PriceExtractorTest extends AbstractRetailPriceExtractorTest {
-
-	@InjectMocks
-	private GenericPriceParser priceExtractor;
+public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 
 	private I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
 

@@ -79,7 +79,7 @@ spring:
   profiles: test
 
 kafka:
-  topics: I0020
+  topics: I0020,I0165,I0036
 
 mocked:
   data: false
