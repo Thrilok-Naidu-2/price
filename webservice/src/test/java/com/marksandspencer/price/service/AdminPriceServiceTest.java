@@ -8,6 +8,7 @@ import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
 import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -70,6 +71,13 @@ public class AdminPriceServiceTest {
     public void shouldThrowExceptionWhenUpdatingLabelTypeWithUnsupportedValue() {
         when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
         adminPriceService.updateLabelType(productId, UNSUPPORTED_LABEL_TYPE);
+    }
+
+    @Test
+    public void shouldUpdateLastUpdatedAttribute() {
+        when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
+        adminPriceService.updateLabelType(productId, labelType);
+        assertNotNull(priceRepository.findByProductId(productId).getLastUpdated());
     }
 
 }
