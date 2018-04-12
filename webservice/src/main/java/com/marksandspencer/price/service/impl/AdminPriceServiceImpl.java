@@ -2,8 +2,6 @@ package com.marksandspencer.price.service.impl;
 
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceByUnitOfPrice;
-import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -11,7 +9,6 @@ import com.marksandspencer.price.service.AdminPriceService;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.util.List;
 
 @Service
 public class AdminPriceServiceImpl implements AdminPriceService {
@@ -34,7 +31,6 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 
 	@Override
 	public MessageResponse updateLabelType(final String productId, final String labelType) {
-		final Instant updateTime = Instant.now();
 		final Price price = getPriceByProductId(productId);
 		initializeAdminPriceToPrice(price);
 		AdminPrice adminPrice = price.getAdminPrice();
@@ -43,18 +39,11 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		}
 		adminPrice.setLabelType(labelType);
 		price.setAdminPrice(adminPrice);
-		updateLastUpdatedTime(price, updateTime);
+		price.setLastUpdated(Instant.now());
 		priceRepository.save(price);
 		return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);
 	}
 
-	private void updateLastUpdatedTime(Price price, final Instant updateTime) {
-		price.getPriceHierarchies().stream()
-				.map(PriceHierarchy::getPriceByUnitOfPriceList)
-				.flatMap(List::stream)
-				.map(PriceByUnitOfPrice::getPriceInfoList).flatMap(List::stream)
-				.forEach(priceInfo -> priceInfo.setLastUpdated(updateTime) );
-	}
 
 	private Price getPriceByProductId(final String productId) {
 		final Price price = priceRepository.findByProductId(productId);
