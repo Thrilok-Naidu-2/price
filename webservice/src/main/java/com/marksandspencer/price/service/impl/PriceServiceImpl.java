@@ -86,16 +86,16 @@ public class PriceServiceImpl implements PriceService {
 		final List<Price> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+		List<Price> prices;
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
+			prices = nodePrices;
 
-			nodePrices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
-			return mappedPrices;
 		} else {
-			List<Price> prices =  nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
-
-			prices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
-			return mappedPrices;
+			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
+
+		prices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
+		return mappedPrices;
 	}
 
 	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {

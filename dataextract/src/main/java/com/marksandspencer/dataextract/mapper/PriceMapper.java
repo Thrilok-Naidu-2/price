@@ -8,6 +8,12 @@ import com.marksandspencer.dataextract.domain.PriceInfo;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/*Need to be refactored to return a single method based on price type .
+
+Also to consider using common mapper across webservice and dataextract modules.
+
+ */
 public class PriceMapper {
 
 	public static com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mapRetailPrice(Price price) {

@@ -134,24 +134,25 @@ public class PriceServiceTest {
                 isOneOf(amount1, amount2));
     }
 
-//	@Test
-//	public void shouldGetPriceByProductIdWithMultipleUnitOfPrices() {
-//		when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(PRICE_MULTIPLE_UNIT_OF_PRICES);
-//		final com.marksandspencer.price.domain.mapper.objects.Price price = priceService.getPrice(PRODUCT_ID);
-//
-//		assertNotNull(price);
-//		assertThat(price.getProductId(), is(PRODUCT_ID));
-//		final com.marksandspencer.price.domain.mapper.objects.PriceHierarchy priceHierarchy = price.getPriceHierarchies().get(0);
-//		final com.marksandspencer.price.domain.mapper.objects.PriceInfo priceInfo = price.getPriceHierarchies().get(0).getPriceInfoList().get(0);
-//
-//		assertThat(priceHierarchy.getPriceByUnitOfPriceList().size(), is(1));
-//		assertThat(priceHierarchy.getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), is(PriceEnums.UnitOfPrice.EA));
-//
-//		assertThat(priceInfo.getValidFrom(), is(PRICE_MULTIPLE_UNIT_OF_PRICES.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidFrom()));
-//		assertThat(priceInfo.getValidTo(), is(PRICE_MULTIPLE_UNIT_OF_PRICES.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidTo()));
-//		assertThat(priceInfo.getPriceByCurrency().get(0).getAmount(),
-//				is(PRICE_MULTIPLE_UNIT_OF_PRICES.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount()));
-//	}
+	@Test
+	public void shouldGetPriceByProductIdWithMultipleUnitOfPrices() {
+		when(priceRepository.findByProductId(PRODUCT_ID)).thenReturn(PRICE_MULTIPLE_UNIT_OF_PRICES);
+		final com.marksandspencer.price.domain.mapper.objects.Price price = priceService.getPrice(PRODUCT_ID);
+
+		assertNotNull(price);
+		assertThat(price.getProductId(), is(PRODUCT_ID));
+		final com.marksandspencer.price.domain.mapper.objects.PriceHierarchy priceHierarchy = price.getPriceHierarchies().get(0);
+		final com.marksandspencer.price.domain.mapper.objects.PriceInfo priceInfo = price.getPriceHierarchies().get(0).getPriceInfoList().get(0);
+
+		// Asserting the priceInfo size of only active UOMs in priceByUnitofPrice List
+		assertThat(priceHierarchy.getPriceInfoList().size(), is(2));
+		assertThat(priceHierarchy.getPriceInfoList().get(0).getUnitOfPrice(), is(PriceEnums.UnitOfPrice.EA));
+
+		assertThat(priceInfo.getValidFrom(), is(PRICE_MULTIPLE_UNIT_OF_PRICES.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidFrom()));
+		assertThat(priceInfo.getValidTo(), is(PRICE_MULTIPLE_UNIT_OF_PRICES.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getValidTo()));
+		assertThat(priceInfo.getPriceByCurrency().get(0).getAmount(),
+				is(PRICE_MULTIPLE_UNIT_OF_PRICES.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).getPriceByCurrency().get(0).getAmount()));
+	}
 
 
 	@Test
