@@ -4,9 +4,10 @@ price:
 security:
   ignored: /metrics
   azureConn: false
+spring.profiles.include: 'credentials'
 spring:
   profiles:
-    include: credentials
+    active: stage
   data:
     mongodb:
       host: localhost
@@ -34,16 +35,16 @@ processing:
     type: CHUNKED
     extractInterval:  16
     estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
+    chunkSize: 1000
     queryThreadNo: 2
     maxAttempts: 3
     waitBetweenAttemptsMs: 3000
     deleteTempFiles: true
     testMode:
-      enabled: false
+      enabled: true
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
-      maxNumOfChunks: 4
+      maxNumOfChunks: 1
   wholesalePriceExtract:
     type: CHUNKED
     extractInterval:  16
@@ -57,7 +58,7 @@ processing:
       enabled: false
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
-      maxNumOfChunks: 4
+      maxNumOfChunks: 1
 
 storage:
   blob:
@@ -112,12 +113,19 @@ spring:
 security:
   azureConn: true
 
+processing:
+  retailPriceExtract:
+    estimatedTimeToCreateInSec: 3600
+  wholesalePriceExtract:
+     estimatedTimeToCreateInSec: 3600
+
+
 storage:
   blob:
     resourceContext:
       retailPriceExtract:
         containerName: stage-priceextracts
-        estimatedTimeToCreateInSec: 20
+        estimatedTimeToCreateInSec: 3600
       wholesalePriceExtract:
         containerName: stage-priceextracts
         estimatedTimeToCreateInSec: 20
@@ -137,6 +145,12 @@ spring:
 
 security:
   azureConn: true
+
+processing:
+  retailPriceExtract:
+    estimatedTimeToCreateInSec: 3600
+  wholesalePriceExtract:
+     estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
@@ -163,6 +177,12 @@ spring:
 
 security:
   azureConn: true
+
+processing:
+  retailPriceExtract:
+    estimatedTimeToCreateInSec: 3600
+  wholesalePriceExtract:
+     estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
