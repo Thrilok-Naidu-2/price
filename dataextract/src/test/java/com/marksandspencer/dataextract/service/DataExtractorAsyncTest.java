@@ -15,6 +15,7 @@ import org.mockito.runners.MockitoJUnitRunner;
 
 import java.io.IOException;
 import java.text.ParseException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -82,7 +83,8 @@ public class DataExtractorAsyncTest {
         when(priceProcessorHelper.getYesterday()).thenReturn(yesterday);
         doReturn(retrievedPriceList).when(priceRepository).findPriceBySalesOrgAndPriceListForDate(SALESORG, PRICELIST, yesterday, stores);
         doReturn(filteredPriceList).when(priceFilterPostProcessor).filterPrices(retrievedPriceList, SALESORG, PRICELIST, stores);
-        when(extractUtility.createJsonFile(filteredPriceList)).thenReturn(JSON_FILE_PATH);
+        List<com.marksandspencer.dataextract.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
+        when(extractUtility.createJsonFile(mappedPriceList)).thenReturn(JSON_FILE_PATH);
 
         asyncExtractor.startDataExtractForSalesOrgAndPriceListAsync(SALESORG, PRICELIST);
 

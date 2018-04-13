@@ -13,7 +13,7 @@ import java.util.List;
 @JsonPropertyOrder({
         "level",
         "nodeId",
-        "priceInfoList",
+        "priceByUnitOfPriceList",
         })
 public class PriceHierarchy {
 
@@ -82,7 +82,7 @@ public class PriceHierarchy {
         return "PriceHierarchy{"
                 + "nodeId='" + nodeId + '\''
                 + "level='" + level + '\''
-                + ", priceInfoList=" + priceByUnitOfPriceList.toString()
+                + ", priceByUnitOfPriceList=" + priceByUnitOfPriceList.toString()
                 + '}';
     }
 
