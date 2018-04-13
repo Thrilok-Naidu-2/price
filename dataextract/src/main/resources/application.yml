@@ -74,7 +74,7 @@ spring:
       port: 27017
       username: botman
       database: stage-es-0001
-      retailCollectionName: Price_v6
+      retailCollectionName: Price_v11_DIRC
       wholesaleCollectionName: Price_wholesale_v2
       authentication-database: admin
 
