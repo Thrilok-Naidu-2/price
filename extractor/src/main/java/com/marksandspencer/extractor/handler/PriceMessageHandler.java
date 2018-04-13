@@ -10,13 +10,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-public abstract class PriceMessageHandler {
+@Component
+public class PriceMessageHandler {
 
     @Autowired
     private PriceMessageUnmarshaller unmarshaller;
@@ -84,6 +86,4 @@ public abstract class PriceMessageHandler {
         }
         return priceList;
     }
-
-    abstract GenericPriceParser getPriceParser();
 }
