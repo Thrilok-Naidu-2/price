@@ -15,10 +15,12 @@ import com.marksandspencer.dataextract.service.DataExtractorAsync;
 import com.marksandspencer.dataextract.service.PriceFilterPostProcessor;
 import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.test.context.ActiveProfiles;
 
 @Configuration
 @ComponentScan("com.marksandspencer.utils.middleware")
@@ -29,11 +31,19 @@ public class RetailPriceExtractConfig {
 	//This is a global name that needs to be unique across all services.
 	public static final String RETAIL_PRICE_EXTRACT_STATUS_RECORD_NAME = "Retail";
 
-	@Bean
-	public BlobContext retailPriceBlobContext(@Value("${storage.blob.resourceContext.retailPriceExtract.blobName}") final String blobName,
-											  @Value("${storage.blob.resourceContext.retailPriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-											  @Value("${storage.blob.resourceContext.retailPriceExtract.containerName}") final String containerName,
-											  @Value("${storage.blob.resourceContext.retailPriceExtract.extractInterval}") final int extractInterval) {
+	@Bean("retailPriceBlobContextJson")
+	public BlobContext retailPriceBlobContextJson(@Value("${storage.blob.resourceContext.retailPriceExtract.blobName}") final String blobName,
+	                                              @Value("${storage.blob.resourceContext.retailPriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+	                                              @Value("${storage.blob.resourceContext.retailPriceExtract.containerName}") final String containerName,
+	                                              @Value("${storage.blob.resourceContext.retailPriceExtract.extractInterval}") final int extractInterval) {
+		return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
+	}
+
+	@Bean("retailPriceBlobContextZipped")
+	public BlobContext retailPriceBlobContextZipped(@Value("${storage.blob.resourceContext.retailPriceExtract.blobNameZipped}") final String blobName,
+	                                              @Value("${storage.blob.resourceContext.retailPriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+	                                              @Value("${storage.blob.resourceContext.retailPriceExtract.containerName}") final String containerName,
+	                                              @Value("${storage.blob.resourceContext.retailPriceExtract.extractInterval}") final int extractInterval) {
 		return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
 	}
 
@@ -42,9 +52,14 @@ public class RetailPriceExtractConfig {
 		return extractInterval + 1;
 	}
 
-	@Bean
-	public BlobManager retailPriceBlobManager(CloudBlobService cloudBlobService, BlobContext retailPriceBlobContext) {
-		return new BlobManager(cloudBlobService, retailPriceBlobContext);
+	@Bean("retailPriceBlobManagerJson")
+	public BlobManager retailPriceBlobManagerJson(CloudBlobService cloudBlobService, @Qualifier(value = "retailPriceBlobContextJson") BlobContext retailPriceBlobContextJson) {
+		return new BlobManager(cloudBlobService, retailPriceBlobContextJson);
+	}
+
+	@Bean("retailPriceBlobManagerZipped")
+	public BlobManager retailPriceBlobManagerZipped(CloudBlobService cloudBlobService, @Qualifier(value = "retailPriceBlobContextZipped") BlobContext retailPriceBlobContextZipped) {
+		return new BlobManager(cloudBlobService, retailPriceBlobContextZipped);
 	}
 
 	@Bean
@@ -70,12 +85,13 @@ public class RetailPriceExtractConfig {
 	@Bean
 	public DataExtractorAsync<Price> retailPriceDataExtractorAsync(
 			RetailPriceRepository retailPriceRepository,
-			BlobManager retailPriceBlobManager,
+			@Qualifier(value = "retailPriceBlobManagerJson") BlobManager retailPriceBlobManagerJson,
+			@Qualifier(value = "retailPriceBlobManagerZipped") BlobManager retailPriceBlobManagerZipped,
 			ExtractUtility retailPriceExtractUtility,
 			DataExtractStatusHelper retailPriceDataExtractStatusHelper,
 			PriceProcessorHelper priceProcessorHelper,
 			PriceFilterPostProcessor priceFilterPostProcessor) {
-		return new DataExtractorAsync<>(retailPriceRepository, retailPriceBlobManager, retailPriceExtractUtility, retailPriceDataExtractStatusHelper, priceProcessorHelper, priceFilterPostProcessor);
+		return new DataExtractorAsync<>(retailPriceRepository, retailPriceBlobManagerJson, retailPriceBlobManagerZipped, retailPriceExtractUtility, retailPriceDataExtractStatusHelper, priceProcessorHelper, priceFilterPostProcessor);
 	}
 
 	@Bean
@@ -86,8 +102,11 @@ public class RetailPriceExtractConfig {
 	}
 
 	@Bean
-	public ResponseBuilder retailPriceResponseBuilder(ExtractTimeUtils retailPriceExtractTimeUtils, BlobManager retailPriceBlobManager) {
-		return new ResponseBuilder(retailPriceExtractTimeUtils, retailPriceBlobManager);
+	public ResponseBuilder retailPriceResponseBuilder(ExtractTimeUtils retailPriceExtractTimeUtils,
+	                                                  @Qualifier(value = "retailPriceBlobManagerJson") BlobManager retailPriceBlobManagerJson,
+	                                                  @Qualifier(value = "retailPriceBlobManagerZipped") BlobManager retailPriceBlobManagerZipped
+	                                                  ) {
+		return new ResponseBuilder(retailPriceExtractTimeUtils, retailPriceBlobManagerJson, retailPriceBlobManagerZipped);
 	}
 
 }

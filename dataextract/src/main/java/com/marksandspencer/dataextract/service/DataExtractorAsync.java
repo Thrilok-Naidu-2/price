@@ -26,7 +26,9 @@ public class DataExtractorAsync<T> {
 
 	private final PriceDataExtractRepository priceRepository;
 
-    private final BlobManager blobManager;
+    private final BlobManager blobManagerJson;
+
+    private final BlobManager blobManagerZipped;
 
     private final ExtractUtility extractUtility;
 
@@ -38,13 +40,15 @@ public class DataExtractorAsync<T> {
 
     public DataExtractorAsync(
             final PriceDataExtractRepository priceRepository,
-            final BlobManager blobManager,
+            final BlobManager blobManagerJson,
+            final BlobManager blobManagerZipped,
             final ExtractUtility extractUtility,
             final DataExtractStatusHelper statusHelper,
 			final PriceProcessorHelper priceProcessorHelper,
 			final PriceFilterPostProcessor priceFilterPostProcessor) {
         this.priceRepository = priceRepository;
-        this.blobManager = blobManager;
+        this.blobManagerJson = blobManagerJson;
+        this.blobManagerZipped = blobManagerZipped;
         this.extractUtility = extractUtility;
         this.statusHelper = statusHelper;
 		this.priceProcessorHelper = priceProcessorHelper;
@@ -70,7 +74,13 @@ public class DataExtractorAsync<T> {
             final String jsonExtract = extractUtility.createJsonFile(filteredPrices);
 
             logger.debug("Uploading JSON file to blob store");
-            blobManager.uploadFile(jsonExtract);
+            blobManagerJson.uploadFile(jsonExtract);
+
+            // zip file
+	        String zippedExtractFile = extractUtility.compress(jsonExtract);
+	        // this is the zip file ... need to make zip the same extract
+	        logger.debug("Uploading zipped extract: " + zippedExtractFile);
+	        blobManagerZipped.uploadFile(zippedExtractFile);
 
             logger.debug(SETTING_EXTRACT_STATUS_TO + COMPLETED);
             statusHelper.setExtractionStatus(COMPLETED);

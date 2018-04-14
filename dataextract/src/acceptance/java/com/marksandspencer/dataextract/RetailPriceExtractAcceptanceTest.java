@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.PriceConfig;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
@@ -15,6 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import io.restassured.parsing.Parser;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 
+import java.io.IOException;
 import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
@@ -32,6 +34,8 @@ public class RetailPriceExtractAcceptanceTest extends BaseExtractAcceptanceTests
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retailpricelist?salesOrg=6000&priceList=21";
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
+
+    private static final String ZIPPED_RESOURCE_URL_HEAD = "https://devdataextractblobzipped.blob.core.windows.net";
 
     private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-price.schema.json";
 
@@ -68,6 +72,9 @@ public class RetailPriceExtractAcceptanceTest extends BaseExtractAcceptanceTests
     @Value("${storage.blob.resourceContext.retailPriceExtract.blobName}")
     private String blobName;
 
+    @Value("${storage.blob.resourceContext.retailPriceExtract.blobNameZipped}")
+    private String blobNameZipped;
+
     private RetailPrice bpPrice;
 
     @Override
@@ -88,6 +95,11 @@ public class RetailPriceExtractAcceptanceTest extends BaseExtractAcceptanceTests
     @Override
     protected String getResourceUrlHead() {
         return RESOURCE_URL_HEAD + "/" + containerName + "/" + blobName;
+    }
+
+    @Override
+    protected String getZippedResourceUrlHead() {
+        return ZIPPED_RESOURCE_URL_HEAD + "/" + containerName + "/" + blobNameZipped;
     }
 
     @Override
@@ -133,4 +145,13 @@ public class RetailPriceExtractAcceptanceTest extends BaseExtractAcceptanceTests
         assertTrue((asList(prices).contains(bpPrice)));
     }
 
+    @Override
+    protected void assertContentValues(String blobContent) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+
+        RetailPrice[] prices = mapper.readValue(blobContent, RetailPrice[].class);
+
+        assertThat(prices.length, equalTo(1));
+        assertTrue((asList(prices).contains(bpPrice)));
+    }
 }

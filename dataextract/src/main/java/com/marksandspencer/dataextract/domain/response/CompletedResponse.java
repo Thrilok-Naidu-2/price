@@ -33,7 +33,7 @@ public class CompletedResponse implements DataExtractResponse {
     @JsonProperty
     private final Instant expires;
 
-    public CompletedResponse(final ExtractStatus status, final String resourceUrl, final Instant created, final Instant expires) {
+    public CompletedResponse(final ExtractStatus status, final String resourceUrl, final String zippedSasUrl, final Instant created, final Instant expires) {
         this.status = status;
         this.resourceUrl = resourceUrl;
         this.created = created;

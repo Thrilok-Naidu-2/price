@@ -40,6 +40,8 @@ public class ResponseBuilderTest {
 
     private static final String SAS_TEST_URL = "https://sastesturl";
 
+    private static final String SAS_TEST_ZIPPED_URL = "https://sastestzippedurl";
+
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
     private static final int HTTP_CODE_CREATED = 201;
@@ -78,7 +80,7 @@ public class ResponseBuilderTest {
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
-        OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, CURRENT_TIME, EXPECTED_AT);
+        OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT);
         assertEquals(expectedResponse, result);
     }
 
@@ -91,7 +93,7 @@ public class ResponseBuilderTest {
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
-        CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, CREATED_AT, EXPIRES_AT);
+        CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CREATED_AT, EXPIRES_AT);
         assertEquals(expectedResponse, result);
     }
 
@@ -104,7 +106,7 @@ public class ResponseBuilderTest {
 
     @Test
     public void createErrorReponseWithMessage() {
-        ErrorResponse completedReponse = responseBuilder.createErrorReponse(ERROR_MESSAGE);
+        ErrorResponse completedReponse = responseBuilder.createErrorResponse(ERROR_MESSAGE);
 
         ErrorResponse expectedResponse = new ErrorResponse(ERROR_MESSAGE);
         assertEquals(expectedResponse, completedReponse);
@@ -114,7 +116,7 @@ public class ResponseBuilderTest {
     public void createErrorReponseFromException() {
         Throwable throwable = new IllegalArgumentException(TEST_EXCEPTION_MESSAGE);
 
-        ErrorResponse completedReponse = responseBuilder.createErrorReponse(throwable);
+        ErrorResponse completedReponse = responseBuilder.createErrorResponse(throwable);
 
         ErrorResponse expectedResponse = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
         assertEquals(expectedResponse, completedReponse);

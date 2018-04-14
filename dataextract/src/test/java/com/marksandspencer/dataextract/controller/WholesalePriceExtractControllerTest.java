@@ -47,6 +47,8 @@ public class WholesalePriceExtractControllerTest {
 
     private static final String SAS_TEST_URL = "https://sastesturl";
 
+    private static final String SAS_TEST_ZIPPED_URL = "https://sastestzippedurl";
+
     private static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
 
     private static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
@@ -55,7 +57,7 @@ public class WholesalePriceExtractControllerTest {
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-    private static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, CURRENT_TIME, EXPECTED_AT);
+    private static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT);
 
     @Mock
     protected DataExtractService dataExtractService = mock(DataExtractService.class);

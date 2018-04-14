@@ -15,6 +15,7 @@ import com.marksandspencer.dataextract.service.DataExtractorAsync;
 import com.marksandspencer.dataextract.service.PriceFilterPostProcessor;
 import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -29,22 +30,38 @@ public class WholesalePriceExtractConfig {
 	//This is a global name that needs to be unique across all services.
 	public static final String WHOLESALE_PRICE_EXTRACT_STATUS_RECORD_NAME = "Wholesale";
 
-	@Bean
-	public BlobContext wholesalePriceBlobContext(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}") final String blobName,
-												 @Value("${storage.blob.resourceContext.wholesalePriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-												 @Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}") final String containerName,
-												 @Value("${storage.blob.resourceContext.wholesalePriceExtract.extractInterval}") final int extractInterval) {
+	@Bean("wholesalePriceBlobContextJson")
+	public BlobContext wholesalePriceBlobContextJson(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}") final String blobName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}") final String containerName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.extractInterval}") final int extractInterval) {
 		return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
 	}
+
+	@Bean("wholesalePriceBlobContextZipped")
+	public BlobContext wholesalePriceBlobContextZipped(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobNameZipped}") final String blobName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}") final String containerName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.extractInterval}") final int extractInterval) {
+		return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
+	}
+
 
 	private int getAccessPolicyDuration(int extractInterval) {
 		//We keep the access policy valid longer than the extract interval to avoid access problems due to system clock differences
 		return extractInterval + 1;
 	}
 
-	@Bean
-	public BlobManager wholesalePriceBlobManager(CloudBlobService cloudBlobService, BlobContext wholesalePriceBlobContext) {
-		return new BlobManager(cloudBlobService, wholesalePriceBlobContext);
+	@Bean("wholesalePriceBlobManagerJson")
+	public BlobManager wholesalePriceBlobManagerJson(CloudBlobService cloudBlobService,
+	                                                 @Qualifier(value = "wholesalePriceBlobContextJson") BlobContext wholesalePriceBlobContextJson) {
+		return new BlobManager(cloudBlobService, wholesalePriceBlobContextJson);
+	}
+
+	@Bean("wholesalePriceBlobManagerZipped")
+	public BlobManager wholesalePriceBlobManagerZipped(CloudBlobService cloudBlobService,
+	                                                 @Qualifier(value = "wholesalePriceBlobContextZipped") BlobContext wholesalePriceBlobContextZipped) {
+		return new BlobManager(cloudBlobService, wholesalePriceBlobContextZipped);
 	}
 
 	@Bean
@@ -70,12 +87,13 @@ public class WholesalePriceExtractConfig {
 	@Bean
 	public DataExtractorAsync<Price> wholesalePriceDataExtractorAsync(
 			WholesalePriceRepository wholesalePriceRepository,
-			BlobManager wholesalePriceBlobManager,
+			@Qualifier(value = "wholesalePriceBlobManagerJson") BlobManager wholesalePriceBlobManagerJson,
+			@Qualifier(value = "wholesalePriceBlobManagerZipped") BlobManager wholesalePriceBlobManagerZipped,
 			ExtractUtility wholesalePriceExtractUtility,
 			DataExtractStatusHelper wholesalePriceDataExtractStatusHelper,
 			PriceProcessorHelper priceProcessorHelper,
 			PriceFilterPostProcessor priceFilterPostProcessor) {
-		return new DataExtractorAsync<>(wholesalePriceRepository, wholesalePriceBlobManager, wholesalePriceExtractUtility, wholesalePriceDataExtractStatusHelper, priceProcessorHelper, priceFilterPostProcessor);
+		return new DataExtractorAsync<>(wholesalePriceRepository, wholesalePriceBlobManagerJson, wholesalePriceBlobManagerZipped, wholesalePriceExtractUtility, wholesalePriceDataExtractStatusHelper, priceProcessorHelper, priceFilterPostProcessor);
 	}
 
 	@Bean
@@ -86,8 +104,10 @@ public class WholesalePriceExtractConfig {
 	}
 
 	@Bean
-	public ResponseBuilder wholesalePriceResponseBuilder(ExtractTimeUtils wholesalePriceExtractTimeUtils, BlobManager wholesalePriceBlobManager) {
-		return new ResponseBuilder(wholesalePriceExtractTimeUtils, wholesalePriceBlobManager);
+	public ResponseBuilder wholesalePriceResponseBuilder(ExtractTimeUtils wholesalePriceExtractTimeUtils,
+	                                                     @Qualifier(value = "wholesalePriceBlobManagerJson") BlobManager wholesalePriceBlobManagerJson,
+	                                                     @Qualifier(value = "wholesalePriceBlobManagerZipped") BlobManager wholesalePriceBlobManagerZipped) {
+		return new ResponseBuilder(wholesalePriceExtractTimeUtils, wholesalePriceBlobManagerJson, wholesalePriceBlobManagerZipped);
 	}
 
 }

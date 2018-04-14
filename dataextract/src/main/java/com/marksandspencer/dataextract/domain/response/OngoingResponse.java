@@ -33,7 +33,7 @@ public class OngoingResponse implements DataExtractResponse {
     @JsonProperty
     private final Instant expected;
 
-    public OngoingResponse(final ExtractStatus status, final String resourceUrl, final Instant started, final Instant expected) {
+    public OngoingResponse(final ExtractStatus status, final String resourceUrl, final String zippedSasUrl, final Instant started, final Instant expected) {
         this.status = status;
         this.resourceUrl = resourceUrl;
         this.started = started;
