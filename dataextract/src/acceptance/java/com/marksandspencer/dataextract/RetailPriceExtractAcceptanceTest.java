@@ -36,8 +36,6 @@ public class RetailPriceExtractAcceptanceTest extends BaseExtractAcceptanceTests
 
     private static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
-    private static final String ZIPPED_RESOURCE_URL_HEAD = "https://devdataextractblobzipped.blob.core.windows.net";
-
     private static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-price.schema.json";
 
     private static final String BP_PRODUCT_ID = "123456789";
@@ -100,7 +98,7 @@ public class RetailPriceExtractAcceptanceTest extends BaseExtractAcceptanceTests
 
     @Override
     protected String getZippedResourceUrlHead() {
-        return ZIPPED_RESOURCE_URL_HEAD + "/" + containerName + "/" + blobNameZipped;
+        return RESOURCE_URL_HEAD + "/" + containerName + "/" + blobNameZipped;
     }
 
     @Override
@@ -151,9 +149,11 @@ public class RetailPriceExtractAcceptanceTest extends BaseExtractAcceptanceTests
     protected void assertContentValues(String blobContent) throws IOException {
         ObjectMapper mapper = new ObjectMapper();
 
-        RetailPrice[] prices = mapper.readValue(blobContent, RetailPrice[].class);
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[] prices =
+                mapper.readValue(blobContent, com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
 
         assertThat(prices.length, equalTo(1));
-        assertTrue((asList(prices).contains(bpPrice)));
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(bpPrice);
+        assertTrue((asList(prices).contains(mappedPrice)));
     }
 }
