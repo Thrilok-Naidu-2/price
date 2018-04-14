@@ -1,5 +1,6 @@
 package com.marksandspencer.price.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -9,6 +10,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -39,6 +41,10 @@ public class PriceInfo {
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @Field(value = "validTo")
     private LocalDate validTo;
+
+    @Field(value = "lastUpdated")
+    @JsonIgnore
+    private Instant lastUpdated;
 
     @JsonProperty
     @Field(value = "conditionType")
@@ -101,6 +107,14 @@ public class PriceInfo {
 
     public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
         this.conditionTypeSap = conditionTypeSap;
+    }
+
+    public Instant getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public void setLastUpdated(Instant lastUpdated) {
+        this.lastUpdated = lastUpdated;
     }
 
     @Override

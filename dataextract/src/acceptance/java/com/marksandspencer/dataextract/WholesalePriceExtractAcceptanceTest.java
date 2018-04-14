@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.PriceConfig;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
+import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
@@ -135,13 +136,15 @@ public class WholesalePriceExtractAcceptanceTest extends BaseExtractAcceptanceTe
 
     @Override
     protected void assertContentValues(ValidatableResponse blobContent) {
-        WholesalePrice[] prices =
+        com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[] prices =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as(WholesalePrice[].class);
+                        .extract().as( com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[].class);
 
         assertThat(prices.length, equalTo(1));
-        assertTrue((asList(prices).contains(bpPrice)));
+        com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice mappedPrice = PriceMapper.mapWholesalePrice(bpPrice);
+
+        assertTrue((asList(prices).contains(mappedPrice)));
     }
 
     @Override

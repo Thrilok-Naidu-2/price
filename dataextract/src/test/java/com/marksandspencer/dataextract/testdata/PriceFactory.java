@@ -1,6 +1,8 @@
 package com.marksandspencer.dataextract.testdata;
 
 import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.domain.PriceByUnitOfPrice;
+import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
@@ -17,9 +19,9 @@ import static java.util.Arrays.asList;
 
 public class PriceFactory {
 
-	private static final String PRICELIST = "PRICELIST";
+	//private static final String PRICELIST = "PRICELIST";
 
-	private static final String ORGANISATION = "ORGANISATION";
+	//private static final String ORGANISATION = "ORGANISATION";
 
 	private static final String BP_SALESORG = "6000";
 
@@ -27,7 +29,7 @@ public class PriceFactory {
 
 	private static final String STORE_NODE_ID = "5526";
 
-	private static final String STORE = "STORE";
+	//private static final String STORE = "STORE";
 
 	public static List<RetailPrice> buildRetailPriceDataAsList() {
 
@@ -68,10 +70,10 @@ public class PriceFactory {
         final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
-		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "5000");
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, "20");
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, STORE_NODE_ID);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, "5000");
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  "20");
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  STORE_NODE_ID);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
@@ -93,10 +95,10 @@ public class PriceFactory {
 		final WholesalePrice price = new WholesalePrice();
 		price.setProductId(productId);
 
-		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, ORGANISATION, BP_SALESORG);
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, BP_PRICELIST);
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, STORE_NODE_ID);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_SALESORG);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_PRICELIST);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, STORE_NODE_ID);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
@@ -109,6 +111,17 @@ public class PriceFactory {
 		return price;
 	}
 
+	private static List<PriceByUnitOfPrice> createPriceByUnitOfPriceList(final LocalDate validToDate, final LocalDate startDate) {
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+
+		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+		priceByUnitOfPrice.setActive(true);
+		priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+		priceByUnitOfPrice.setPriceInfoList(getPriceInfos(validToDate, startDate));
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
 	private static ArrayList<PriceInfo> getPriceInfos(final LocalDate validToDate, final LocalDate startDate) {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(startDate);
@@ -119,8 +132,8 @@ public class PriceFactory {
 		priceByCurrency.setCurrency("GBP");
 		priceByCurrencies.add(priceByCurrency);
 		priceInfo.setPriceByCurrencyList(priceByCurrencies);
-		priceInfo.setConditionType("priceTypeIndicator");
-		priceInfo.setConditionTypeSap("VKP0");
+		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
+		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
 		priceInfoList.add(priceInfo);
 		return priceInfoList;
@@ -135,11 +148,11 @@ public class PriceFactory {
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
-		final ArrayList<PriceInfo> priceInfoList = getPriceInfos(validToDate, startDate);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
 
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceInfoList, ORGANISATION, BP_SALESORG);
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceInfoList, PRICELIST, BP_PRICELIST);
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceInfoList, STORE, STORE_NODE_ID);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  BP_SALESORG);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_PRICELIST);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, STORE_NODE_ID);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
@@ -152,16 +165,17 @@ public class PriceFactory {
 		return price;
 	}
 
-	private static PriceHierarchy createPriceHierarchy(final ArrayList<PriceInfo> priceInfoList, String level, String nodeId) {
+	private static PriceHierarchy createPriceHierarchy(final List<PriceByUnitOfPrice> priceByUnitOfPriceList, String nodeId) {
 		final PriceHierarchy salesOrgPriceHierarchy = new PriceHierarchy();
 		if (nodeId.equalsIgnoreCase(BP_SALESORG)) {
-			salesOrgPriceHierarchy.setLevel(ORGANISATION);
+			salesOrgPriceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
 		} else if (nodeId.equalsIgnoreCase(BP_PRICELIST)) {
-			salesOrgPriceHierarchy.setLevel(PRICELIST);
+			salesOrgPriceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
 		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID)) {
-			salesOrgPriceHierarchy.setLevel(STORE);
+			salesOrgPriceHierarchy.setLevel(PriceEnums.Level.STORE);
 		}
-		salesOrgPriceHierarchy.setPriceInfoList(priceInfoList);
+
+		salesOrgPriceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		salesOrgPriceHierarchy.setNodeId(nodeId);
 		return salesOrgPriceHierarchy;
 	}
