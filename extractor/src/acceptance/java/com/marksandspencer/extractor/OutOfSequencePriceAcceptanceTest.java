@@ -84,11 +84,11 @@ public class OutOfSequencePriceAcceptanceTest {
 
     private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_FROM_DATE_EARLIER_THAN_EXISTING = "out-of-sequence-dates-with-from_date_earlier_than_existing-pricelist.xml";
 
-    private static final String SITE_NO_ORGANISATION = "Z205";
+    private static final String SITE_NO_ORGANISATION = "Z200";
 
     private static final String NODE_ID_ORGANISATION = "1000";
 
-    private static final String SITE_NO_PRICELIST = "Z200";
+    private static final String SITE_NO_PRICELIST = "Z205";
 
     private static final String NODE_ID_PRICELIST = "05";
 
