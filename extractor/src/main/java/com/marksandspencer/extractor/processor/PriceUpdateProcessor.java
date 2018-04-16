@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.handler;
+package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
-public class PriceMessageUpdateHandler {
+public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -58,7 +58,7 @@ public class PriceMessageUpdateHandler {
         }
     }
 
-    private void processLatestPrices(final Price newPrice, String messageId, String topic, String offset) {
+    protected void processLatestPrices(final Price newPrice, String messageId, String topic, String offset) {
         try {
             final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
             if (priceHelper.checkPriceIsLatest(newPrice, existingPrice)) {

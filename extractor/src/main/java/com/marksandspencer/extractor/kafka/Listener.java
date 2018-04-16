@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.kafka;
 
-import com.marksandspencer.extractor.handler.PriceMessageHandler;
+import com.marksandspencer.extractor.processor.PriceMessageProcessor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -11,7 +11,7 @@ import java.util.concurrent.CountDownLatch;
 public class Listener {
 
     @Autowired
-    private PriceMessageHandler priceMessageHandler;
+    private PriceMessageProcessor priceMessageProcessor;
 
     public CountDownLatch getLatch() {
         return latch;
@@ -25,7 +25,7 @@ public class Listener {
 
     @KafkaListener(topics = "#{'${kafka.topics}'.split(',')}")
     public void consumeMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
-        priceMessageHandler.processMessage(record);
+        priceMessageProcessor.processMessage(record);
         acknowledgment.acknowledge();
         latch.countDown();
     }
