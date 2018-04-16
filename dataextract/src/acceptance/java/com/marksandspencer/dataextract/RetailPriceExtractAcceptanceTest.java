@@ -4,8 +4,8 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.RetailPriceExtractConfig;
 import com.marksandspencer.dataextract.configuration.RetailPriceExtractProcessingConfig;
-import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
@@ -24,8 +24,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+import static org.hamcrest.core.IsEqual.equalTo;
 
 public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAcceptanceTests {
 
@@ -87,11 +90,6 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
     }
 
     @Override
-    protected Collection<RetailPrice> getExpectedPrice() {
-        return allElementsOf(retailPrices);
-    }
-
-    @Override
     protected void assertEmptyCollection() {
         long numOfRetailPricesBeforeTest = retailPriceRepository.count();
         assertThat(USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
@@ -110,12 +108,16 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
     }
 
     @Override
-    protected Price[] assertContentValues(ValidatableResponse blobContent) {
-        return blobContent
-                .defaultParser(Parser.JSON)
-                .extract().as(RetailPrice[].class);
-    }
+    protected void assertContentValues(ValidatableResponse blobContent) {
+        com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
 
+        assertThat(prices.length, equalTo(3));
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(bpPrice);
+        assertTrue((asList(prices).contains(mappedPrice)));
+    }
 
     private RetailPrice createTestRetailPrice(String id) {
         bpPrice = PriceFactory.createSalesOrgPriceListPrice(id, LocalDate.now().plusDays(2));

@@ -4,8 +4,8 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.WholesalePriceExtractConfig;
 import com.marksandspencer.dataextract.configuration.WholesalePriceExtractProcessingConfig;
-import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
+import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.dataextract.testdata.CacheLoaderFactory;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
@@ -24,8 +24,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+import static org.hamcrest.core.IsEqual.equalTo;
 
 public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcceptanceTests {
 
@@ -87,11 +90,6 @@ public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcc
     }
 
     @Override
-    protected Collection<WholesalePrice> getExpectedPrice() {
-        return allElementsOf(wholesalePrices);
-    }
-
-    @Override
     protected void assertEmptyCollection() {
         long numOfWholesalePricesBeforeTest = wholesalePriceRepository.count();
         assertThat(USAGE_MESSAGE, numOfWholesalePricesBeforeTest, is(0L));
@@ -110,10 +108,16 @@ public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcc
     }
 
     @Override
-    protected Price[] assertContentValues(ValidatableResponse blobContent) {
-        return blobContent
-                .defaultParser(Parser.JSON)
-                .extract().as(WholesalePrice[].class);
+    protected void assertContentValues(ValidatableResponse blobContent) {
+        com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[] prices =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
+                        .extract().as( com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[].class);
+
+        assertThat(prices.length, equalTo(3));
+        com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice mappedPrice = PriceMapper.mapWholesalePrice(bpPrice);
+
+        assertTrue((asList(prices).contains(mappedPrice)));
     }
 
     private WholesalePrice createTestWholesalePrice(String id) {

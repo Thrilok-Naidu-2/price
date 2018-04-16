@@ -25,5 +25,4 @@ public class RetailPriceExtractController extends AbstractExtractController {
 	public ResponseEntity<DataExtractResponse> getDataExtractForRetailPriceBySalesOrgPriceList(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {
 		return super.getDataExtract(salesOrg, priceList);
 	}
-
 }

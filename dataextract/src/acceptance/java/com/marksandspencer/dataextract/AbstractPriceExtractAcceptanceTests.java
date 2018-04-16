@@ -4,7 +4,6 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.PriceConfig;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
-import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -26,9 +25,6 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
@@ -36,13 +32,10 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
-import static java.util.Arrays.asList;
-import static java.util.Arrays.stream;
+
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.startsWith;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -100,15 +93,13 @@ public abstract class AbstractPriceExtractAcceptanceTests {
 
     protected abstract ProcessingConfig getProcessingConfig();
 
-    protected abstract <T extends Price> Collection<T> getExpectedPrice();
-
     protected abstract void assertEmptyCollection();
 
     protected abstract void buildTestFixture();
 
     protected abstract void clearUpTestFixure();
 
-    protected abstract Price[] assertContentValues(ValidatableResponse blobContent);
+    protected abstract void assertContentValues(ValidatableResponse blobContent);
 
     @Before
     public void setup() {
@@ -205,12 +196,7 @@ public abstract class AbstractPriceExtractAcceptanceTests {
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
 
-        Price[] prices =  assertContentValues(blobContent);
-
-        Collection<Price> expectedPrices = getExpectedPrice();
-
-        assertThat(prices.length, is(expectedPrices.size()));
-        assertTrue("Expected products missing from results", asList(prices).containsAll(expectedPrices));
+        assertContentValues(blobContent);
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
@@ -327,13 +313,5 @@ public abstract class AbstractPriceExtractAcceptanceTests {
 
     private String getResourceUrlHead() {
         return RESOURCE_URL_HEAD + "/" + getBlobContext().getContainerName() + "/" + getBlobContext().getBlobName();
-    }
-
-    protected <T> Collection<T> allElementsOf(Collection<T>... collections) {
-        List<T> mergedCollection = new ArrayList<>();
-
-        stream(collections).forEach(mergedCollection::addAll);
-
-        return mergedCollection;
     }
 }

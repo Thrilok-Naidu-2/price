@@ -1,10 +1,13 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.exception.RuntimeExceptionWrapper;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
+import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
 import com.marksandspencer.dataextract.helper.DateUtility;
+import com.marksandspencer.dataextract.testdata.PriceFactory;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -56,8 +59,7 @@ public class ChunkExtractorTest {
 	@Mock
 	private PriceFilterPostProcessor priceFilterPostProcessor;
 
-	@Mock
-	private ArrayList<RetailPrice> filteredPriceList;
+	List<? extends com.marksandspencer.dataextract.domain.mapper.objects.Price> mappedPrices;
 
 	private ConcurrentHashMap<Pageable, String> chunksWithExtractFiles = new ConcurrentHashMap<>();
 
@@ -73,11 +75,12 @@ public class ChunkExtractorTest {
 
 	@Test
 	public void extractChunk_success() throws IOException, ParseException {
+
 		when(priceProcessorHelper.getStoresForPriceList(PRICELIST)).thenReturn(stores);
 		when(dataExtractQueries.findPriceBySalesOrgAndPriceListForDate(SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores, chunkRequest)).thenReturn(dataChunk);
 		when(dataChunk.getContent()).thenReturn(dataList);
-		when(priceFilterPostProcessor.filterPrices(dataList, SALESORG_VALUE, PRICELIST, stores)).thenReturn(filteredPriceList);
-		when(dataExtractUtils.createJsonFile(filteredPriceList)).thenReturn(JSON_EXTRACT_FILE_PATH);
+		when(priceFilterPostProcessor.filterPrices(dataList, SALESORG_VALUE, PRICELIST, stores)).thenReturn(PriceFactory.buildRetailPriceDataAsList());
+		when(dataExtractUtils.createJsonFile(getMappedPrices(PriceFactory.buildRetailPriceDataAsList()))).thenReturn(JSON_EXTRACT_FILE_PATH);
 
 		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores);
 
@@ -94,4 +97,9 @@ public class ChunkExtractorTest {
 		chunkExtractor.extractChunk(chunkRequest, chunksWithExtractFiles, SALESORG_VALUE, PRICELIST_VALUE, yesterday, stores);
 	}
 
+	private List<com.marksandspencer.dataextract.domain.mapper.objects.Price> getMappedPrices(final List<? extends Price> filteredPrices) {
+		List<com.marksandspencer.dataextract.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+		filteredPrices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
+		return mappedPrices;
+	}
 }

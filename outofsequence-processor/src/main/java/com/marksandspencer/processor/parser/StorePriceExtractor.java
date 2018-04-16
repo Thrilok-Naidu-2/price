@@ -33,7 +33,7 @@ public class StorePriceExtractor {
         Instant createdTimeStamp = i0165Message.getHeader().getCreatedAt();
         String messageId = i0165Message.getHeader().getMessageId();
         for (I0165Message.Article article : articles) {
-            if ((assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()) || isAssortmentListIndicatorToParse(article.getAssortmentListChangeIndicator()))) {
+            if ((assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()) || isAssortmentListIndicatorToParse(PriceEnumUtil.parseAssortmentListChangeIndicator(article.getAssortmentListChangeIndicator())))) {
                 String siteNo  = getSiteNo(article.getSiteNo());
                 Price price = createPrice(article, createdTimeStamp, siteNo, messageId);
                 priceList.add(price);
@@ -117,12 +117,13 @@ public class StorePriceExtractor {
         return StringUtils.right(siteNo, 4);
     }
 
-    private boolean assortIndicatorListCheck(List<String> assortmentListIndicator) {
+    private boolean assortIndicatorListCheck(List<PriceEnums.AssortmentListIndicator> assortmentListIndicator) {
         return assortmentListIndicator == null || assortmentListIndicator.isEmpty();
     }
 
-    private boolean isAssortmentListIndicatorToParse(final String assortmentListIndicator) {
+    private boolean isAssortmentListIndicatorToParse(final PriceEnums.AssortmentListIndicator assortmentListIndicator) {
         return assortmentListIndicator == null || assortmentListIndicatorConfig.getAssortmentListIndicator().contains(assortmentListIndicator);
     }
+
 
 }
