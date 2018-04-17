@@ -69,15 +69,10 @@ storage:
         storageAccessPolicyName: retailPriceExtractSasPolicy
         containerName:  priceextracts
         blobName: retailprice.json
-        extractInterval:  16
-        estimatedTimeToCreateInSec: 15
       wholesalePriceExtract:
         storageAccessPolicyName: wholesalePriceExtractSasPolicy
         containerName:  priceextracts
         blobName: wholesaleprice.json
-        extractInterval:  16
-        estimatedTimeToCreateInSec: 15
-
 ---
 spring:
   profiles: test
@@ -123,10 +118,8 @@ storage:
     resourceContext:
       retailPriceExtract:
         containerName: stage-priceextracts
-        estimatedTimeToCreateInSec: 3600
       wholesalePriceExtract:
         containerName: stage-priceextracts
-        estimatedTimeToCreateInSec: 20
 
 ---
 spring:
@@ -155,11 +148,8 @@ storage:
     resourceContext:
       retailPriceExtract:
         containerName: dev-priceextracts
-        estimatedTimeToCreateInSec: 20
       wholesalePriceExtract:
         containerName: dev-priceextracts
-        estimatedTimeToCreateInSec: 20
-
 ---
 spring:
   profiles: prod
@@ -187,9 +177,6 @@ storage:
     resourceContext:
       retailPriceExtract:
         containerName: prod-priceextracts
-        estimatedTimeToCreateInSec: 20
       wholesalePriceExtract:
         containerName: prod-priceextracts
-        estimatedTimeToCreateInSec: 20
-
 ---
