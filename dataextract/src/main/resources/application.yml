@@ -105,8 +105,8 @@ spring:
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: stage-es-0001
-      retailCollectionName: Price_v6
+      database: dev-es-0001
+      retailCollectionName: Price_v9_DIRC_UOM_Test
       wholesaleCollectionName: Price_wholesale_v2
       authentication-database: admin
 
