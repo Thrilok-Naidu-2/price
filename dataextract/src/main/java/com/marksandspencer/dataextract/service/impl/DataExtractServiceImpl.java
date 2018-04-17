@@ -1,9 +1,9 @@
 package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.service.AsyncExtractor;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.DataExtractorAsync;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,11 +16,11 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private final DataExtractStatusHelper statusHelper;
 
-    private final DataExtractorAsync asyncExtractor;
+    private final AsyncExtractor asyncExtractor;
 
     public DataExtractServiceImpl(
             final DataExtractStatusHelper statusHelper,
-            final DataExtractorAsync asyncExtractor) {
+            final AsyncExtractor asyncExtractor) {
         this.statusHelper = statusHelper;
         this.asyncExtractor = asyncExtractor;
     }
