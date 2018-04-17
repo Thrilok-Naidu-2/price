@@ -212,3 +212,37 @@ traits: !include common/common-traits.yaml
               schema: !include common/common-success-response.schema.json
               example: |
                 { "message" : "The label type of product with ID 000000000000011211 has successfully been updated to J" }
+/dataextract:
+  /retailpricelist:
+    displayName: Extract_all_prices
+    description: Extracting all prices
+    type: general-types
+    get:
+        displayName: GET_all_prices_extract
+        description: Getting the all prices extract
+        securedBy: basic
+        is: [with-common-error-responses-json]
+        queryParameters:
+            salesOrg:
+              displayName: Sales Org
+              description: Sales Organization
+              type: string
+              required: true
+              example: '6000'
+            priceList:
+              displayName: Price List
+              description: Price List
+              type: string
+              required: true
+              example: '21'
+        responses:
+          201:
+            body:
+              application/json:
+                schema: !include responses/get-dataextract-completed-response.schema.json
+                example: !include responses/get-dataextract-completed-response.example.json
+          202:
+            body:
+              application/json:
+                schema: !include responses/get-dataextract-ongoing-response.schema.json
+                example: !include responses/get-dataextract-ongoing-response.example.json

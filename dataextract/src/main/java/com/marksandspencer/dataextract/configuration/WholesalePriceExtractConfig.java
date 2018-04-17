@@ -4,42 +4,40 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.Price;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
-import com.marksandspencer.dataextract.helper.ExtractUtility;
+import com.marksandspencer.dataextract.domain.WholesalePrice;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
+import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
+import com.marksandspencer.dataextract.repository.WholesalePriceExtractQueries;
+import com.marksandspencer.dataextract.service.ChunkExtractor;
+import com.marksandspencer.dataextract.service.Chunker;
+import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
+import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.DataExtractorAsync;
+import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import com.marksandspencer.dataextract.service.PriceFilterPostProcessor;
 import com.marksandspencer.dataextract.service.PriceProcessorHelper;
-import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-@ComponentScan("com.marksandspencer.utils.middleware")
 public class WholesalePriceExtractConfig {
 
-	private static final String WHOLESALE_PRICE_TEMP_JSON_FILE_NAME = "wholesaleprice.json";
+	private static final String TEMP_FILE_PREFIX = "wholesale_price_";
 
 	//This is a global name that needs to be unique across all services.
-	public static final String WHOLESALE_PRICE_EXTRACT_STATUS_RECORD_NAME = "Wholesale";
+	public static final String EXTRACT_STATUS_RECORD_NAME = "wholesaleprice";
 
 	@Bean
-	public BlobContext wholesalePriceBlobContext(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}") final String blobName,
+	public DataExtractBlobContext wholesalePriceBlobContext(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}") final String blobName,
 												 @Value("${storage.blob.resourceContext.wholesalePriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
 												 @Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}") final String containerName,
-												 @Value("${storage.blob.resourceContext.wholesalePriceExtract.extractInterval}") final int extractInterval) {
-		return new BlobContext(blobName, storageAccessPolicyName, containerName, getAccessPolicyDuration(extractInterval));
-	}
-
-	private int getAccessPolicyDuration(int extractInterval) {
-		//We keep the access policy valid longer than the extract interval to avoid access problems due to system clock differences
-		return extractInterval + 1;
+												 WholesalePriceExtractProcessingConfig	processingConfig) {
+		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
 	@Bean
@@ -48,46 +46,73 @@ public class WholesalePriceExtractConfig {
 	}
 
 	@Bean
-	public ExtractUtility wholesalePriceExtractUtility(@Value("${java.io.tmpdir}") String tempDir) {
-		return new ExtractUtility(tempDir, WHOLESALE_PRICE_TEMP_JSON_FILE_NAME);
+	public DataExtractTimeUtils wholesalePriceExtractDataExtractTimeUtils(WholesalePriceExtractProcessingConfig processingConfig) {
+		return new DataExtractTimeUtils(processingConfig);
 	}
 
 	@Bean
-	public ExtractTimeUtils wholesalePriceExtractTimeUtils(
-			@Value("${storage.blob.resourceContext.wholesalePriceExtract.extractInterval}") int extractInterval,
-			@Value("${storage.blob.resourceContext.wholesalePriceExtract.estimatedTimeToCreateInSec}") int estimatedTimeToCreateInSec) {
-		return new ExtractTimeUtils(extractInterval, estimatedTimeToCreateInSec);
+	public DataExtractUtils wholesalePriceExtractDataExtractUtils() {
+		return new DataExtractUtils(TEMP_FILE_PREFIX);
 	}
 
 	@Bean
-	public DataExtractStatusHelper wholesalePriceDataExtractStatusHelper(
+	public ResponseBuilder wholesalePriceResponseBuilder(DataExtractTimeUtils wholesalePriceExtractDataExtractTimeUtils, BlobManager wholesalePriceBlobManager) {
+		return new ResponseBuilder(wholesalePriceExtractDataExtractTimeUtils, wholesalePriceBlobManager);
+	}
+
+	@Bean
+	public DataExtractStatusHelper wholesalePriceExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
-			ExtractTimeUtils wholesalePriceExtractTimeUtils) {
+			DataExtractTimeUtils wholesalePriceExtractDataExtractTimeUtils) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, wholesalePriceExtractTimeUtils, WHOLESALE_PRICE_EXTRACT_STATUS_RECORD_NAME);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, wholesalePriceExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME);
 	}
 
 	@Bean
-	public DataExtractorAsync<Price> wholesalePriceDataExtractorAsync(
-			WholesalePriceRepository wholesalePriceRepository,
+	public FailSafeProcessor wholesalePriceExtractFailSafeProcessor(WholesalePriceExtractProcessingConfig processingConfig) {
+		return new FailSafeProcessor(processingConfig);
+	}
+
+	@Bean
+	public FailSafeDataExtractStatusHelper wholesalePriceExtractFailSafeDataExtractStatusHelper(
+			DataExtractStatusHelper wholesalePriceExtractDataExtractStatusHelper,
+			FailSafeProcessor wholesalePriceExtractFailSafeProcessor) {
+
+		return new FailSafeDataExtractStatusHelper(wholesalePriceExtractDataExtractStatusHelper, wholesalePriceExtractFailSafeProcessor);
+	}
+
+	@Bean
+	public Chunker<WholesalePrice> wholesalePriceExtractChunker(WholesalePriceExtractQueries dataExtractQueries, WholesalePriceExtractProcessingConfig processingConfig) {
+		return new Chunker<>(dataExtractQueries, processingConfig);
+	}
+
+	@Bean
+	public ChunkExtractor<WholesalePrice> wholesalePriceExtractChunkExtractor(WholesalePriceExtractQueries dataExtractQueries, DataExtractUtils wholesalePriceExtractDataExtractUtils, PriceFilterPostProcessor priceFilterPostProcessor) {
+		return new ChunkExtractor<>(dataExtractQueries, wholesalePriceExtractDataExtractUtils, priceFilterPostProcessor);
+	}
+
+	@Bean
+	public FailSafeChunkExtractor<WholesalePrice> wholesalePriceExtractFailSafeChunkExtractor(ChunkExtractor<WholesalePrice> wholesalePriceExtractChunkExtractor, FailSafeProcessor wholesalePriceExtractFailSafeProcessor) {
+		return new FailSafeChunkExtractor<>(wholesalePriceExtractChunkExtractor, wholesalePriceExtractFailSafeProcessor);
+	}
+
+	@Bean
+	public ChunkedAsyncExtractor<WholesalePrice> wholesalePriceExtractChunkedAsyncExtractor(
 			BlobManager wholesalePriceBlobManager,
-			ExtractUtility wholesalePriceExtractUtility,
-			DataExtractStatusHelper wholesalePriceDataExtractStatusHelper,
-			PriceProcessorHelper priceProcessorHelper,
-			PriceFilterPostProcessor priceFilterPostProcessor) {
-		return new DataExtractorAsync<>(wholesalePriceRepository, wholesalePriceBlobManager, wholesalePriceExtractUtility, wholesalePriceDataExtractStatusHelper, priceProcessorHelper, priceFilterPostProcessor);
+			FailSafeDataExtractStatusHelper wholesalePriceExtractFailSafeDataExtractStatusHelper,
+			DataExtractUtils wholesalePriceExtractDataExtractUtils,
+			Chunker<WholesalePrice> wholesalePriceExtractChunker,
+			FailSafeChunkExtractor<WholesalePrice> wholesalePriceExtractFailSafeChunkExtractor,
+			WholesalePriceExtractProcessingConfig processingConfig,
+			PriceProcessorHelper priceProcessorHelper) {
+		return new ChunkedAsyncExtractor<>(wholesalePriceBlobManager, wholesalePriceExtractFailSafeDataExtractStatusHelper, wholesalePriceExtractDataExtractUtils,
+				wholesalePriceExtractChunker, wholesalePriceExtractFailSafeChunkExtractor, processingConfig, priceProcessorHelper);
 	}
 
 	@Bean
-	public DataExtractService wholesalePriceDataExtractService(
-			DataExtractStatusHelper wholesalePriceDataExtractStatusHelper,
-			DataExtractorAsync wholesalePriceDataExtractorAsync) {
-		return new DataExtractServiceImpl(wholesalePriceDataExtractStatusHelper, wholesalePriceDataExtractorAsync);
+	public DataExtractService wholesalePriceExtractDataExtractService(
+			DataExtractStatusHelper wholesalePriceExtractDataExtractStatusHelper,
+			ChunkedAsyncExtractor<WholesalePrice> wholesalePriceExtractChunkedAsyncExtractor) {
+		return new DataExtractServiceImpl(wholesalePriceExtractDataExtractStatusHelper, wholesalePriceExtractChunkedAsyncExtractor);
 	}
-
-	@Bean
-	public ResponseBuilder wholesalePriceResponseBuilder(ExtractTimeUtils wholesalePriceExtractTimeUtils, BlobManager wholesalePriceBlobManager) {
-		return new ResponseBuilder(wholesalePriceExtractTimeUtils, wholesalePriceBlobManager);
-	}
-
 }
