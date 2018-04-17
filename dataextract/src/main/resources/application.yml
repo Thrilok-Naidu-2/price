@@ -81,15 +81,6 @@ spring:
       port: 12345
   artemis:
       mode: embedded
-
-storage:
-  blob:
-    resourceContext:
-      retailPriceExtract:
-        estimatedTimeToCreateInSec: 1
-      wholesalePriceExtract:
-        estimatedTimeToCreateInSec: 1
-
 ---
 spring:
   profiles: stage
