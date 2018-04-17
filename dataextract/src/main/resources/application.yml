@@ -6,8 +6,6 @@ security:
   azureConn: false
 spring.profiles.include: 'credentials'
 spring:
-  profiles:
-    active: stage
   data:
     mongodb:
       host: localhost
@@ -35,13 +33,13 @@ processing:
     type: CHUNKED
     extractInterval:  16
     estimatedTimeToCreateInSec: 10
-    chunkSize: 1000
+    chunkSize: 10000
     queryThreadNo: 2
     maxAttempts: 3
     waitBetweenAttemptsMs: 3000
     deleteTempFiles: true
     testMode:
-      enabled: true
+      enabled: false
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 1
