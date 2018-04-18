@@ -71,6 +71,8 @@ kafka:
   group: dev_priceextractor_11_DIRC_MODI
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
+  i0020:
+    topic: I0020_V1
 
 mocked:
   data: false
