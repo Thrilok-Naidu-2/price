@@ -37,6 +37,8 @@ public final class PriceValues {
 
     public static final LocalDate VALID_FROM = DateUtils.parseStringIntoLocalDate(VALID_FROM_STRING);
 
+    public static final LocalDate VALID_FROM_2 = DateUtils.parseStringIntoLocalDate("20170513");
+
     public static final String VALID_FROM_STORE_STRING = "20170810";
 
     public static final String VALID_FROM_STORE_ISO_DATE_STRING = "2017-08-10";
@@ -54,6 +56,8 @@ public final class PriceValues {
     public static final LocalDate VALID_TO_STORE = DateUtils.parseStringIntoLocalDate(VALID_TO_STORE_STRING);
 
     public static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
+
+    public static final LocalDate VALID_TO_2 = LocalDate.parse("9999-12-30");
 
     public static final String AMOUNT = "30.00";
 

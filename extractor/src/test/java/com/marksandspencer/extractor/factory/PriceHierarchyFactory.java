@@ -27,7 +27,7 @@ public class PriceHierarchyFactory {
         return priceHierarchy;
     }
 
-    private static PriceHierarchy buildPriceHierarchy(final String nodeId, final PriceEnums.Level level, final PriceByUnitOfPrice... pricesByUnitOfPrice) {
+    public static PriceHierarchy buildPriceHierarchy(final String nodeId, final PriceEnums.Level level, final PriceByUnitOfPrice... pricesByUnitOfPrice) {
         final PriceHierarchy priceHierarchy = buildPriceHierarchy(pricesByUnitOfPrice);
         priceHierarchy.setNodeId(nodeId);
         priceHierarchy.setLevel(level);
