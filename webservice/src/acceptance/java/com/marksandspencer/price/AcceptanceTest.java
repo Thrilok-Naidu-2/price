@@ -3,6 +3,7 @@ package com.marksandspencer.price;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
+import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
 import com.mongodb.MongoException;
@@ -92,7 +93,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetPrice() {
-		when(mockPriceService.getPrice(productId)).thenReturn(PriceFactory.getPrice());
+		when(mockPriceService.getPrice(productId)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPrice()));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));

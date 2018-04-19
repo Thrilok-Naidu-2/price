@@ -8,6 +8,8 @@ import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.AdminPriceService;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+
 @Service
 public class AdminPriceServiceImpl implements AdminPriceService {
 
@@ -37,9 +39,11 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		}
 		adminPrice.setLabelType(labelType);
 		price.setAdminPrice(adminPrice);
+		price.setLastUpdated(Instant.now());
 		priceRepository.save(price);
 		return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);
 	}
+
 
 	private Price getPriceByProductId(final String productId) {
 		final Price price = priceRepository.findByProductId(productId);

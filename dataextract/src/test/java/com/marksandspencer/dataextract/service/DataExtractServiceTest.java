@@ -35,7 +35,7 @@ public class DataExtractServiceTest {
     private DataExtractStatusHelper statusHelper;
 
     @Mock
-    private DataExtractorAsync asyncExtractor;
+    private ChunkedAsyncExtractor asyncExtractor;
 
     @InjectMocks
     private DataExtractServiceImpl dataExtractService;

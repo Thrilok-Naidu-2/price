@@ -1,6 +1,6 @@
 package com.marksandspencer.price.service;
 
-import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
 import org.springframework.data.domain.Page;

@@ -1,7 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import org.junit.Before;
 import org.junit.Test;
@@ -35,7 +35,7 @@ public class DataExtractStatusHelperTest {
     private DataExtractStatusRepository dataExtractStatusRepository;
 
     @Mock
-    private ExtractTimeUtils extractTimeUtils;
+    private DataExtractTimeUtils extractTimeUtils;
 
     @Mock
     private DataExtractStatus dataExtractStatus;

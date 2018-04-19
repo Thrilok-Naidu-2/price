@@ -16,7 +16,7 @@ public class WholesalePriceExtractController  extends AbstractExtractController 
 
 	@Autowired
 	public WholesalePriceExtractController(
-			@Qualifier("wholesalePriceDataExtractService") DataExtractService dataExtractService,
+			@Qualifier("wholesalePriceExtractDataExtractService") DataExtractService dataExtractService,
 			@Qualifier("wholesalePriceResponseBuilder") ResponseBuilder responseBuilder) {
 		super(dataExtractService, responseBuilder);
 	}

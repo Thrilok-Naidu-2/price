@@ -1,5 +1,6 @@
 package com.marksandspencer.processor.configuration;
 
+import com.marksandspencer.processor.domain.persistence.PriceEnums;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
@@ -9,13 +10,13 @@ import java.util.List;
 @ConfigurationProperties()
 public class AssortmentListIndicatorConfig {
 
-    private List<String> assortmentListIndicator;
+    private List<PriceEnums.AssortmentListIndicator> assortmentListIndicator;
 
-    public List<String> getAssortmentListIndicator() {
+    public List<PriceEnums.AssortmentListIndicator> getAssortmentListIndicator() {
         return assortmentListIndicator;
     }
 
-    public void setAssortmentListIndicator(final List<String> assortmentListIndicator) {
+    public void setAssortmentListIndicator(final List<PriceEnums.AssortmentListIndicator> assortmentListIndicator) {
         this.assortmentListIndicator = assortmentListIndicator;
     }
 }
