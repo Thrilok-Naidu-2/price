@@ -34,10 +34,11 @@ logging.level.com.marksandspencer: DEBUG
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  i0020:
-    topic: I0020
-  i0165:
-    topic: I0165
+  topic:
+    i0020: I0020
+    i0165: I0165
+    i0036: I0036
+  topics: I0020,I0165,I0036
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
@@ -71,8 +72,8 @@ kafka:
   group: dev_priceextractor_11_DIRC_MODI
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
-  i0020:
-    topic: I0020_V1
+  topic:
+    i0020: I0020_V1
 
 mocked:
   data: false
@@ -106,8 +107,8 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
-  i0020:
-    topic: I0020_V1
+  topic:
+    i0020: I0020_V1
 
 mocked:
   data: false
@@ -129,8 +130,8 @@ spring:
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  i0020:
-    topic: I0020
+  topic:
+    i0020: I0020
   # remember to set the offset for prod to 222402 if changing group
   group: prod_priceextractor_v11_MODI
   concurrency: 2
