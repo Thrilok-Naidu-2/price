@@ -3,6 +3,7 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
@@ -78,18 +79,6 @@ public abstract class AbstractPriceAcceptanceTest {
     private static String articleNoDIRC = "000000000022335090";
 
     protected static KafkaTemplate<Price, String> template;
-
-    private static final String SITE_NO_ORGANISATION = "Z200";
-
-    private static final String NODE_ID_ORGANISATION = "1000";
-
-    private static final String SITE_NO_PRICELIST = "Z205";
-
-    private static final String NODE_ID_PRICELIST = "05";
-
-    private static final String SITE_NO_PRICELIST_WHOLESALE = "Z531";
-
-    private static final String NODE_ID_PRICELIST_WHOLESALE = "31";
 
     final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
@@ -201,14 +190,15 @@ public abstract class AbstractPriceAcceptanceTest {
     }
 
     private void mockOrganisationReferenceData() throws Exception {
-        mockM031(SITE_NO_ORGANISATION, NODE_ID_ORGANISATION);
-        mockM032(NODE_ID_ORGANISATION, true);
+        mockM031(PriceValues.SITE_REFERENCE_ORGANISATION, PriceValues.NODE_ID_ORGANISATION);
+        mockM032(PriceValues.NODE_ID_ORGANISATION, true);
     }
 
     private void mockPriceListReferenceData() throws Exception {
-        mockM031(SITE_NO_PRICELIST, NODE_ID_PRICELIST);
-        mockM032(NODE_ID_PRICELIST, false);
-        mockM031(SITE_NO_PRICELIST_WHOLESALE, NODE_ID_PRICELIST_WHOLESALE);
-        mockM032(NODE_ID_PRICELIST_WHOLESALE, false);
+        mockM031(PriceValues.SITE_REFERENCE_PRICE_LIST, PriceValues.NODE_ID_PRICE_LIST);
+        mockM032(PriceValues.NODE_ID_PRICE_LIST, false);
+        mockM031(PriceValues.SITE_REFERENCE_PRICE_LIST_WHOLESALE, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE);
+        mockM032(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, false);
     }
+
 }
