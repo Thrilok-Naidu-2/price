@@ -1,19 +1,18 @@
 package com.marksandspencer.dataextract.helper;
 
+import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 import static org.springframework.util.Assert.notNull;
 
-public class ExtractTimeUtils {
+public class DataExtractTimeUtils {
 
-    private final int extractInterval;
+    private final ProcessingConfig processingConfig;
 
-    private final int estimatedTimeToCreateInSec;
-
-    public ExtractTimeUtils(int extractInterval, int estimatedTimeToCreateInSec) {
-        this.extractInterval = extractInterval;
-        this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
+    public DataExtractTimeUtils(final ProcessingConfig processingConfig) {
+        this.processingConfig = processingConfig;
     }
 
     public Instant getCurrentTime() {
@@ -25,7 +24,7 @@ public class ExtractTimeUtils {
             return null;
         }
 
-        return startedAt.plus(estimatedTimeToCreateInSec, ChronoUnit.SECONDS);
+        return startedAt.plus(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS);
     }
 
     public Instant getExpiryTime(Instant createdAt) {
@@ -33,7 +32,7 @@ public class ExtractTimeUtils {
             return null;
         }
 
-        return createdAt.plus(extractInterval, ChronoUnit.HOURS);
+        return createdAt.plus(processingConfig.getExtractInterval(), ChronoUnit.HOURS);
     }
 
     public boolean hasExpired(Instant extractTime) {
@@ -41,8 +40,6 @@ public class ExtractTimeUtils {
 
         Instant currentTime = getCurrentTime();
 
-        return ChronoUnit.HOURS.between(extractTime, currentTime) >= extractInterval;
+        return ChronoUnit.HOURS.between(extractTime, currentTime) >= processingConfig.getExtractInterval();
     }
-
-
 }

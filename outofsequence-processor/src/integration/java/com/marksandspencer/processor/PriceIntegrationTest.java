@@ -3,6 +3,7 @@ package com.marksandspencer.processor;
 import com.marksandspencer.processor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.processor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.processor.domain.persistence.Price;
+import com.marksandspencer.processor.domain.persistence.PriceEnums;
 import com.marksandspencer.processor.factory.M031RecordFactory;
 import com.marksandspencer.processor.factory.M032RecordFactory;
 import com.marksandspencer.processor.factory.OutOfSequenceOffsetFactory;
@@ -39,6 +40,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
+import static com.marksandspencer.processor.configuration.Constant.MODI;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -85,7 +87,7 @@ public class PriceIntegrationTest {
 
 	final List<String> priceMessage = new ArrayList<>();
 
-	final List<String> messageTypes = new ArrayList<>();
+	final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
@@ -143,13 +145,13 @@ public class PriceIntegrationTest {
 		priceRepository.delete(articleNo);
 	}
 
-	private void forMessageType(final String messageType) {
+	private void forMessageType(final PriceEnums.AssortmentListIndicator  messageType) {
 		messageTypes.add(messageType);
 	}
 
 	@Test
 	public void shouldSaveOutOfSequencePrice() throws Exception {
-		forMessageType(MODI);
+		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(priceListPriceMessage);
 		processMessage(i0020Topic);
