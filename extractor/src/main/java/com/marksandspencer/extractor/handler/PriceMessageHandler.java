@@ -46,7 +46,7 @@ public class PriceMessageHandler {
         }
     }
 
-    public PriceMessage getMessage(final ConsumerRecord<?, ?> record) {
+    private PriceMessage getMessage(final ConsumerRecord<?, ?> record) {
         PriceMessage message = null;
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());

@@ -11,31 +11,31 @@ import java.util.List;
 public class GenericPriceMessage implements PriceMessage {
 
     @XStreamAlias("Header")
-    public Header header;
+    private Header header;
 
     @XStreamAlias("Payload")
-    public Payload payload;
+    private Payload payload;
 
     @XStreamAlias("AssortmentList")
     public static class AssortmentList implements PricedArticle {
 
         @XStreamAlias("SiteNo")
-        public String siteNo;
+        private String siteNo;
 
         @XStreamAlias("ArticleNo")
-        public String articleNo;
+        private String articleNo;
 
         @XStreamImplicit
-        public List<Uom> uoms;
+        private List<Uom> uoms;
 
         @XStreamAlias("BaseUoM")
-        public String baseUom;
+        private String baseUom;
 
         @XStreamAlias("AssortListChangeInd")
-        public String assortmentListChangeIndicator;
+        private String assortmentListChangeIndicator;
 
         @XStreamAlias("UnitTypeCode")
-        public String unitTypeCode;
+        private String unitTypeCode;
 
         public String getSiteNo() {
             return siteNo;
@@ -91,11 +91,10 @@ public class GenericPriceMessage implements PriceMessage {
     public static class Uom implements UnitOfPrice {
 
         @XStreamAlias("UoM")
-        public String uom;
-
+        private String uom;
 
         @XStreamImplicit
-        public List<Condition> conditions;
+        private List<Condition> conditions;
 
         public String getUom() {
             return uom;
@@ -118,19 +117,19 @@ public class GenericPriceMessage implements PriceMessage {
     public static class Condition implements PriceCondition {
 
         @XStreamAlias("CondType")
-        public String conditionType;
+        private String conditionType;
 
         @XStreamAlias("ValidFromDate")
-        public String validFromDate;
+        private String validFromDate;
 
         @XStreamAlias("ValidToDate")
-        public String validToDate;
+        private String validToDate;
 
         @XStreamImplicit
-        public List<ConditionValue> conditionValues;
+        private List<ConditionValue> conditionValues;
 
         @XStreamAlias("MarkDownInd")
-        public String markdownIndicator;
+        private String markdownIndicator;
 
         public String getConditionType() {
             return conditionType;
@@ -178,13 +177,13 @@ public class GenericPriceMessage implements PriceMessage {
     public static class ConditionValue implements PriceConditionValue {
 
         @XStreamAlias("Amount")
-        public String amount;
+        private String amount;
 
         @XStreamAlias("CurrencyKey")
-        public String currencyKey;
+        private String currencyKey;
 
         @XStreamAlias("Quantity")
-        public String quantity;
+        private String quantity;
 
         public String getAmount() {
             return amount;
@@ -215,7 +214,7 @@ public class GenericPriceMessage implements PriceMessage {
     public static class Payload {
 
         @XStreamImplicit
-        public List<AssortmentList> assortmentList;
+        private List<AssortmentList> assortmentList;
 
         public List<AssortmentList> getAssortmentList() {
             return assortmentList;
@@ -229,7 +228,7 @@ public class GenericPriceMessage implements PriceMessage {
 
     public static class Header {
         @XStreamAlias("CreatedTimestamp")
-        public Instant createdAt;
+        private Instant createdAt;
 
         @XStreamAlias("MessageId")
         private String messageId;
@@ -251,7 +250,6 @@ public class GenericPriceMessage implements PriceMessage {
         }
     }
 
-
     public Payload getPayload() {
         return payload;
     }
@@ -259,7 +257,6 @@ public class GenericPriceMessage implements PriceMessage {
     public void setPayload(final Payload payload) {
         this.payload = payload;
     }
-
 
     public Header getHeader() {
         return header;
