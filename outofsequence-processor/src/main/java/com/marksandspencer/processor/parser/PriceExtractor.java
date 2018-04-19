@@ -47,7 +47,7 @@ public class PriceExtractor {
         Instant createdTimeStamp = i0020Message.getHeader().getCreatedAt();
         String messageId = i0020Message.getHeader().getMessageId();
         for (I0020Message.AssortmentList assortmentList : assortmentLists) {
-            if ((assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()) || isAssortmentListIndicatorToParse(assortmentList.getAssortmentListChangeIndicator()))) {
+            if ((assortIndicatorListCheck(assortmentListIndicatorConfig.getAssortmentListIndicator()) || isAssortmentListIndicatorToParse(PriceEnumUtil.parseAssortmentListChangeIndicator(assortmentList.getAssortmentListChangeIndicator())))) {
                 String nodeId = null;
                 try {
                     nodeId = m031Service.getPriceListFromSiteRef(assortmentList.getSiteNo());
@@ -164,15 +164,16 @@ public class PriceExtractor {
     }
 
     /**
+     /**
      * A Check if assortmentListIndicator is a flag .i.e. MODI/DIRC or default value which is null
      * @param assortmentListIndicator MODI/INIT/DIRC Flag
      * @return if assortmentListIndicator is null
      */
-    private boolean assortIndicatorListCheck(List<String> assortmentListIndicator) {
+    private boolean assortIndicatorListCheck(List<PriceEnums.AssortmentListIndicator> assortmentListIndicator) {
         return assortmentListIndicator == null || assortmentListIndicator.isEmpty();
     }
 
-    private boolean isAssortmentListIndicatorToParse(final String assortmentListIndicator) {
+    private boolean isAssortmentListIndicatorToParse(final PriceEnums.AssortmentListIndicator assortmentListIndicator) {
         return assortmentListIndicator == null || assortmentListIndicatorConfig.getAssortmentListIndicator().contains(assortmentListIndicator);
     }
 

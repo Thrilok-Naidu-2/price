@@ -13,7 +13,6 @@ public class I0165Message implements PriceMessage {
 	@XStreamAlias("Header")
 	private I0165Message.Header header;
 
-
 	@XStreamAlias("Payload")
 	private I0165Message.Payload payload;
 

@@ -12,11 +12,13 @@ import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletCon
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.Collection;
 
 @Configuration
+@ComponentScan("com.marksandspencer.utils.middleware")
 public class ApplicationConfig {
 
 	@Value("${spring.data.mongodb.retailCollectionName}")
@@ -50,7 +52,6 @@ public class ApplicationConfig {
 		springBootMetricsCollector.register();
 		return springBootMetricsCollector;
 	}
-
 
 	/**
 	 * Servlet registration bean.

@@ -48,9 +48,9 @@ eventhub:
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
 assortmentListIndicator:
-  - INIT
-  - DIRC
   - MODI
+  - DIRC
+  - INIT
 shouldProcessOutOfSequencePrices: false
 ---
 spring:
@@ -62,13 +62,15 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      offsetCollectionName: Out_of_sequence_offset_v1
+      collectionName: Price_v11_DIRC_MODI
+      offsetCollectionName: Out_of_sequence_offset_v1_DIRCMODI
 security:
   azureConn: true
 
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
+  group: dev_priceextractor_11_DIRC_MODI
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
   topic:
@@ -79,9 +81,6 @@ mocked:
 ---
 spring:
   profiles: test
-
-kafka:
-  topics: I0020,I0165,I0036
 
 mocked:
   data: false
@@ -97,6 +96,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
+      collectionName: Price_v11_DIRC
       offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
@@ -125,6 +125,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
+      collectionName: Price_v11
       offsetCollectionName: Out_of_sequence_offset_v1
 
 kafka:
@@ -133,7 +134,7 @@ kafka:
   topic:
     i0020: I0020
   # remember to set the offset for prod to 222402 if changing group
-  group: prod_priceextractor_v11_DIRC
+  group: prod_priceextractor_v11_MODI
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net

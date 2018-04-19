@@ -6,10 +6,6 @@ import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -21,14 +17,6 @@ public class PriceProcessorHelper {
 	@Autowired
 	public PriceProcessorHelper(final CacheLoader cacheLoader) {
 		this.cacheLoader = cacheLoader;
-	}
-
-	public Date getYesterday() throws ParseException {
-		Calendar c = Calendar.getInstance();
-		c.add(Calendar.DATE, -1);
-		SimpleDateFormat sdf = new SimpleDateFormat(("yyyy-MM-dd"));
-		Date yesterdayWithoutTime = sdf.parse(sdf.format(c.getTime()));
-		return yesterdayWithoutTime;
 	}
 
 	public List<String> getStoresForPriceList(final String priceList) {
