@@ -1,0 +1,69 @@
+package com.marksandspencer.extractor.factory.price;
+
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
+import com.marksandspencer.extractor.factory.PriceInfoBuilder;
+import com.marksandspencer.extractor.factory.PriceValues;
+
+public class PriceListPriceFactory extends AbstractPriceFactory {
+
+    public static Price buildPrice() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(new PriceInfoBuilder().build());
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildPriceWithMarkdown() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                new PriceInfoBuilder()
+                        .isMarkdownPrice()
+                        .validTo(PriceValues.END_OF_2018)
+                        .build(),
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2019)
+                        .build()
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildPriceWithCurrentAndFutureDatedRecords() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                new PriceInfoBuilder()
+                        .validTo(PriceValues.VALID_TO_FUTURE)
+                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
+                        .messageId(PriceValues.MESSAGE_ID_2019)
+                        .build(),
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.VALID_FROM_FUTURE)
+                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
+                        .messageId(PriceValues.MESSAGE_ID_2019)
+                        .build()
+        );
+
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_FUTURE, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildPriceWithPastAndFutureDates() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                new PriceInfoBuilder()
+                    .validTo(PriceValues.END_OF_2018)
+                    .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
+                    .messageId(PriceValues.MESSAGE_ID_2019)
+                    .build(),
+                new PriceInfoBuilder()
+                    .validFrom(PriceValues.START_OF_2019)
+                    .validTo(PriceValues.END_OF_2019)
+                    .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
+                    .messageId(PriceValues.MESSAGE_ID_2019)
+                    .build(),
+                new PriceInfoBuilder()
+                    .validFrom(PriceValues.START_OF_2020)
+                    .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
+                    .messageId(PriceValues.MESSAGE_ID_2019)
+                    .build()
+        );
+
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+}

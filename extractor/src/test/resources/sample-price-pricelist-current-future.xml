@@ -3,7 +3,7 @@
     <NS1:Header>
         <MessageId>590DB8B204D00970E10080000A9044F0</MessageId>
         <CorrelationId>0000001452015541</CorrelationId>
-        <CreatedTimestamp>2017-07-13T07:46:57</CreatedTimestamp>
+        <CreatedTimestamp>2017-05-12T08:01:13Z</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I020</InterfaceId>
         <InterfaceName>Article Master Distribution(InclSellingPrice)</InterfaceName>
@@ -120,14 +120,14 @@
                 </EAN-UPC>
                 <UoMCondition>
                     <CondType>VKP0</CondType>
-                    <ValidFromDate>20170613</ValidFromDate>
+                    <ValidFromDate>20190101</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
                     <ValidToDate>99991231</ValidToDate>
                     <PriceDeactivTime>0000</PriceDeactivTime>
                     <MarkDownInd>N</MarkDownInd>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
-                        <Amount>13.00</Amount>
+                        <Amount>30.00</Amount>
                         <Quantity>1</Quantity>
                         <CurrencyKey>GBP</CurrencyKey>
                     </UoMConditionValue>

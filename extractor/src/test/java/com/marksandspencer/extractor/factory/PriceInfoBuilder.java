@@ -9,13 +9,13 @@ import java.time.LocalDate;
 
 public class PriceInfoBuilder {
 
-    private LocalDate validFrom = PriceValues.VALID_FROM;
+    private LocalDate validFrom = PriceValues.START_OF_2018;
 
     private LocalDate validTo = PriceValues.VALID_TO;
 
     private BigDecimal amount = new BigDecimal(PriceValues.AMOUNT);
 
-    private Instant lastUpdated = PriceValues.CREATED_TIMESTAMP;
+    private Instant lastUpdated = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
 
     private String messageId = "059e2cc936d011e78a8900001a7618f4";
 

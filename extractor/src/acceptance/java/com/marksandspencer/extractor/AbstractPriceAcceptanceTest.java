@@ -64,6 +64,15 @@ public abstract class AbstractPriceAcceptanceTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
+    @Value("${kafka.topic.i0020}")
+    protected String i0020Topic;
+
+    @Value("${kafka.topic.i0165}")
+    protected String i0165Topic;
+
+    @Value("${kafka.topic.i0036}")
+    protected String i0036Topic;
+
     private static String articleNo = "000000060121084006";
 
     private static String articleNoDIRC = "000000000022335090";

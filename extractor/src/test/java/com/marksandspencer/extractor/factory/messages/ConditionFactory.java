@@ -42,7 +42,7 @@ public class ConditionFactory {
     private static I0020Message.Condition getConditionForFullPrice() {
         final I0020Message.Condition condition = new I0020Message.Condition();
         condition.setConditionType(CONDITION_TYPE_FULL_PRICE);
-        condition.setValidFromDate(PriceValues.VALID_FROM_STRING);
+        condition.setValidFromDate(PriceValues.START_OF_2018_STRING);
         condition.setValidToDate(PriceValues.VALID_TO_STRING);
 
         return condition;
@@ -51,7 +51,7 @@ public class ConditionFactory {
     private static I0020Message.Condition getConditionForMarkdownPrice() {
         final I0020Message.Condition condition = new I0020Message.Condition();
         condition.setConditionType(CONDITION_TYPE_MARKDOWN_PRICE);
-        condition.setValidFromDate(PriceValues.VALID_FROM_STRING);
+        condition.setValidFromDate(PriceValues.START_OF_2018_STRING);
         condition.setValidToDate(PriceValues.VALID_TO_STRING);
 
         return condition;

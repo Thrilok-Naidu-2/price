@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.price.PriceFactory;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;

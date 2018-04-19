@@ -1,0 +1,85 @@
+package com.marksandspencer.extractor;
+
+import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
+import org.junit.Test;
+import org.springframework.test.context.TestPropertySource;
+
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
+public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
+
+    private static final String FILENAME_PRICES_PRICELIST = "sample-price-pricelist.xml";
+
+    private static final String FILENAME_PRICES_PRICELIST_VALID_FROM_DATE_BEFORE_MESSAGE_TIMESTAMP = "sample-price-pricelist-valid-from-date-before-message-timestamp.xml";
+
+    private static final String FILENAME_PRICES_PRICELIST_TPR = "sample-price-pricelist-TPR.xml";
+
+    private static final String FILENAME_PRICES_PRICELIST_ALTERNATIVE_PRICE = "sample-price-pricelist-alternative-price.xml";
+
+    private static final String FILENAME_PRICES_PRICELIST_OOS = "sample-price-pricelist-outofseq.xml";
+
+    private static final String FILENAME_PRICES_PRICELIST_FUTURE_RECORDS = "sample-price-pricelist-future-records.xml";
+
+    @Test
+    public void shouldSavePrice_PriceList() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        processMessages();
+
+        expect(PriceListPriceFactory.buildPrice());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSavePrices_PriceListMarkdown() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_TPR);
+        processMessages();
+
+        expect(PriceListPriceFactory.buildPriceWithMarkdown());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldNotSaveOutofSequencePrice() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_OOS);
+        processMessages();
+
+        expect(PriceListPriceFactory.buildPrice());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldNotSavePrice_DuplicateTimestamp() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_ALTERNATIVE_PRICE);
+        processMessages();
+
+        expect(PriceListPriceFactory.buildPrice());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSavePrice_PriceList_PastAndFuture() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_FUTURE_RECORDS);
+        processMessages();
+
+        expect(PriceListPriceFactory.buildPriceWithPastAndFutureDates());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSavePrices_PriceList_UpdatePriceStartDateWithCurrentTimestamp() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_VALID_FROM_DATE_BEFORE_MESSAGE_TIMESTAMP);
+        processMessages();
+
+        expect(PriceListPriceFactory.buildPrice());
+
+        assertActualIsExpected();
+    }
+
+}

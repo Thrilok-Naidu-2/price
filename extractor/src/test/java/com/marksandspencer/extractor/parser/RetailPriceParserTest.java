@@ -1,7 +1,8 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
+import com.marksandspencer.extractor.factory.price.PriceFactory;
+import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.Test;
 
 public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
@@ -33,7 +34,7 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 	public void shouldReturnPriceForPriceListMessageWithFullPrice() throws Exception {
 		usingMessage(i0020MessageAssembly.assemblePriceListData(messageTypes));
 
-		expect(PriceFactory.getOutletPrice());
+		expect(PriceListPriceFactory.buildPrice());
 
 		parseMessage();
 		assertActualIsAsExpected();
