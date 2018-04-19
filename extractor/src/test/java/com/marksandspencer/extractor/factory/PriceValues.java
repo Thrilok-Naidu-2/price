@@ -93,7 +93,9 @@ public final class PriceValues {
 
     public static final String NODE_ID_PRICE_LIST = "05";
 
-    public static final String NODE_ID_STORE = "0000002148";
+    public static final String STORE_ID = "2148";
+
+    public static final String NODE_ID_STORE = "000000" + STORE_ID;
 
     public static final String SITE_REFERENCE_ORGANISATION = "Z200";
 

@@ -29,18 +29,18 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
     public static Price buildPriceWithCurrentAndFutureDatedRecords() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
                 new PriceInfoBuilder()
-                        .validTo(PriceValues.VALID_TO_FUTURE)
-                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
+                        .validTo(PriceValues.END_OF_2018)
+                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
                         .messageId(PriceValues.MESSAGE_ID_2019)
                         .build(),
                 new PriceInfoBuilder()
-                        .validFrom(PriceValues.VALID_FROM_FUTURE)
-                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
+                        .validFrom(PriceValues.START_OF_2019)
+                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
                         .messageId(PriceValues.MESSAGE_ID_2019)
                         .build()
         );
 
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_FUTURE, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
     public static Price buildPriceWithPastAndFutureDates() {

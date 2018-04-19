@@ -202,37 +202,6 @@ public class PriceFactory {
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
-	//Factory to Test Date Split
-	public static Price getPriceWithPriceListHierarchyTypeAndPastAndFutureDates() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_DEFAULT)
-						.validTo(VALID_TO_DATE_1)
-						.amount(new BigDecimal(AMOUNT_13))
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_2)
-						.validTo(VALID_TO_DATE_2)
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
-						.amount(AMOUNT_23)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_3)
-						.validTo(VALID_TO_DATE_3)
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
-						.amount(new BigDecimal(AMOUNT_13))
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_4)
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
-						.amount(AMOUNT_23)
-						.build()
-		);
-
-		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP_FUTURE, priceHierarchy);
-	}
-
 	public static Price getOrganisationPrice() {
 		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, organisationPriceHierarchy);
