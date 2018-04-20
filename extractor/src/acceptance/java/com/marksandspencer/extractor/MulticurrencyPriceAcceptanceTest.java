@@ -16,6 +16,8 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE = "sample-price-pricelist-multiple-currencies-different-date-range.xml";
 
+    private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE_UPDATED = "sample-price-pricelist-multiple-currencies-different-date-range-updated.xml";
+
     private static final String FILENAME_PRICES_MULTIPLE_PRICES_STORE = "store-price-multiple-currencies.xml";
 
 
@@ -35,6 +37,18 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
         processMessages();
 
         expect(OrganisationPriceFactory.buildMulticurrencyPriceWithDifferentDateRanges());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldUpdatePriceWithMultipleCurrenciesAndDifferentDateRanges() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE_UPDATED);
+
+        processMessages();
+
+        expect(OrganisationPriceFactory.buildUpdatedMulticurrencyPriceWithDifferentDateRanges());
 
         assertActualIsExpected();
     }
