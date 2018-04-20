@@ -123,7 +123,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v11
+      collectionName: Price_v11_DIRC
       offsetCollectionName: Out_of_sequence_offset_v1
 
 kafka:
@@ -132,7 +132,7 @@ kafka:
   i0020:
     topic: I0020
   # remember to set the offset for prod to 222402 if changing group
-  group: prod_priceextractor_v11_MODI
+  group: prod_priceextractor_v11_DIRC
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
