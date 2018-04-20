@@ -47,7 +47,6 @@ eventhub:
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
 assortmentListIndicator:
-  - MODI
   - DIRC
   - INIT
 ---
