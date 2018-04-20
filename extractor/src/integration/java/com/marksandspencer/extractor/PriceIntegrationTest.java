@@ -5,7 +5,10 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
-import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
+import com.marksandspencer.extractor.factory.price.PriceFactory;
+import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
+import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
@@ -17,12 +20,12 @@ import com.netflix.hystrix.Hystrix;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
+import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
-import org.junit.After;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -221,19 +224,19 @@ public class PriceIntegrationTest {
 	}
 
 	private void assertResponseForPriceListPrice() {
-		final Price expectedPrice = PriceFactory.getPriceListPrice();
+		final Price expectedPrice = PriceListPriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
 	private void assertResponseForOrganisationPrice() {
-		final Price expectedPrice = PriceFactory.getOrganisationPrice();
+		final Price expectedPrice = OrganisationPriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
 	private void assertResponseForStorePrice() {
-		final Price expectedPrice = PriceFactory.getStorePrice();
+		final Price expectedPrice = StorePriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}

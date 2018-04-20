@@ -41,13 +41,25 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
 
+    public static final LocalDate START_OF_2017 = DateUtils.parseStringIntoLocalDate("20170101");
+
+    public static final LocalDate END_OF_2017 = DateUtils.parseStringIntoLocalDate("20171231");
+
     public static final String START_OF_2018_STRING = "20180101";
+
+    public static final String START_OF_2018_ISO_DATE_STRING = "2018-01-01";
 
     public static final LocalDate START_OF_2018 = DateUtils.parseStringIntoLocalDate(START_OF_2018_STRING);
 
-    public static final LocalDate END_OF_2018 = LocalDate.parse("2018-12-31");
+    public static final String END_OF_2018_STRING = "20181231";
 
-    public static final LocalDate START_OF_2019 = LocalDate.parse("2019-01-01");
+    public static final String END_OF_2018_ISO_DATE_STRING = "2018-12-31";
+
+    public static final LocalDate END_OF_2018 = DateUtils.parseStringIntoLocalDate(END_OF_2018_STRING);
+
+    public static final String START_OF_2019_STRING = "20190101";
+
+    public static final LocalDate START_OF_2019 = DateUtils.parseStringIntoLocalDate(START_OF_2019_STRING);
 
     public static final LocalDate END_OF_2019 = LocalDate.parse("2019-12-31");
 
@@ -79,7 +91,11 @@ public final class PriceValues {
 
     public static final LocalDate VALID_TO_STORE = DateUtils.parseStringIntoLocalDate(VALID_TO_STORE_STRING);
 
-    public static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
+    public static final String END_OF_TIME_STRING = "99991231";
+
+    public static final String END_OF_TIME_ISO_DATE_STRING = "9999-12-31";
+
+    public static final LocalDate END_OF_TIME = DateUtils.parseStringIntoLocalDate(END_OF_TIME_STRING);
 
     public static final LocalDate VALID_TO_2 = LocalDate.parse("9999-12-30");
 

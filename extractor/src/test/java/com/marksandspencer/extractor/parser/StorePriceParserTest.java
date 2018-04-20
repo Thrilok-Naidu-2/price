@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
-import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.factory.messages.assembler.store.I0165MessageAssembly;
+import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 
@@ -19,7 +19,7 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
     public void shouldReturnPriceForStoreMessage() {
         usingMessage(i0165MessageAssembly.assembleData(messageTypes));
 
-        expect(PriceFactory.getStorePrice());
+        expect(StorePriceFactory.buildPrice());
 
         parseMessage();
 

@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.factory.OutOfSequenceOffsetFactory;
-import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -63,8 +62,8 @@ public class PriceUpdateProcessorTest {
 
 	@Test
 	public void shouldUpdateExistingPriceForNewHierarchyType() {
-		final Price existingPrice = PriceFactory.getExistingPrice();
-		final Price newPrice = PriceListPriceFactory.buildPrice();
+		final Price existingPrice = PriceListPriceFactory.buildPrice();
+		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdown();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
@@ -80,9 +79,9 @@ public class PriceUpdateProcessorTest {
 
 	@Test
 	public void shouldUpdateExistingPriceForExistingHierarchyType() {
-		final Price existingPrice = PriceFactory.getExistingPrice();
+		final Price existingPrice = PriceListPriceFactory.buildPrice();
 		List<PriceHierarchy> priceHierarchies = priceList.get(0).getPriceHierarchies();
-		final Price newPrice = PriceListPriceFactory.buildPrice();
+		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdown();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);

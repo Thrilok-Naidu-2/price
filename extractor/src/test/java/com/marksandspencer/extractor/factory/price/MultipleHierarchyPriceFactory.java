@@ -24,7 +24,7 @@ public class MultipleHierarchyPriceFactory extends AbstractPriceFactory {
 
     public static Price getPriceListAndStorePrice() {
         final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(new PriceInfoBuilder().build());
-        final PriceHierarchy storePriceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, new PriceInfoBuilder().isMarkdownPrice().messageId(PriceValues.MESSAGE_ID_STORE).build());
+        final PriceHierarchy storePriceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, new PriceInfoBuilder().isStorePrice().isMarkdownPrice().messageId(PriceValues.MESSAGE_ID_STORE).build());
 
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, storePriceHierarchy, priceListPriceHierarchy);
 

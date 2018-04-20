@@ -26,6 +26,57 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
+    public static Price buildUnorderedOutOfDatePrice() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2017)
+                        .validTo(PriceValues.END_OF_2018)
+                        .build(),
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2017)
+                        .validTo(PriceValues.END_OF_2017)
+                        .build(),
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2019)
+                        .build()
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildUnorderedPrice() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2018)
+                        .validTo(PriceValues.END_OF_2018)
+                        .build(),
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2017)
+                        .validTo(PriceValues.END_OF_2017)
+                        .build(),
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2019)
+                        .build()
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildOrderedPrice() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2017)
+                        .validTo(PriceValues.END_OF_2017)
+                        .build(),
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2018)
+                        .validTo(PriceValues.END_OF_2018)
+                        .build(),
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2019)
+                        .build()
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
     public static Price buildPriceWithCurrentAndFutureDatedRecords() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
                 new PriceInfoBuilder()

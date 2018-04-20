@@ -11,8 +11,8 @@ public class ConditionFactory {
 
     private static final String CONDITION_TYPE_MARKDOWN_PRICE = "VKA0";
 
-    public static I0020Message.Condition createConditionForFullPrice() {
-        final I0020Message.Condition condition = getConditionForFullPrice();
+    public static I0020Message.Condition createConditionForFullPrice(final String validFrom, final String validTo) {
+        final I0020Message.Condition condition = getConditionForFullPrice(validFrom, validTo);
 
         final I0020Message.ConditionValue conditionValue = createConditionValueForFullPrice(PriceValues.CURRENCY);
         condition.setConditionValues(Arrays.asList(conditionValue));
@@ -20,18 +20,18 @@ public class ConditionFactory {
         return condition;
     }
 
-    public static I0020Message.Condition createConditionForFullPriceWithMultipleCurrencies() {
-        final I0020Message.Condition condition = getConditionForFullPrice();
+    public static I0020Message.Condition createConditionForFullPriceWithMultipleCurrencies(final String validFrom, final String validTo) {
+        final I0020Message.Condition condition = getConditionForFullPrice(validFrom, validTo);
 
         final I0020Message.ConditionValue conditionValueGbp = createConditionValueForFullPrice(PriceValues.CURRENCY);
-        final I0020Message.ConditionValue conditionValueEur = createConditionValueForMarkdownPrice("EUR");
+        final I0020Message.ConditionValue conditionValueEur = createConditionValueForMulticurrencyPrice(PriceValues.CURRENCY_EUR);
         condition.setConditionValues(Arrays.asList(conditionValueGbp, conditionValueEur));
 
         return condition;
     }
 
-    public static I0020Message.Condition createConditionForMarkdownPrice() {
-        final I0020Message.Condition condition = getConditionForMarkdownPrice();
+    public static I0020Message.Condition createConditionForMarkdownPrice(final String validFrom, final String validTo) {
+        final I0020Message.Condition condition = getConditionForMarkdownPrice(validFrom, validTo);
 
         final I0020Message.ConditionValue conditionValue = createConditionValueForMarkdownPrice(PriceValues.CURRENCY);
         condition.setConditionValues(Arrays.asList(conditionValue));
@@ -39,20 +39,20 @@ public class ConditionFactory {
         return condition;
     }
 
-    private static I0020Message.Condition getConditionForFullPrice() {
+    private static I0020Message.Condition getConditionForFullPrice(final String validFrom, final String validTo) {
         final I0020Message.Condition condition = new I0020Message.Condition();
         condition.setConditionType(CONDITION_TYPE_FULL_PRICE);
-        condition.setValidFromDate(PriceValues.START_OF_2018_STRING);
-        condition.setValidToDate(PriceValues.VALID_TO_STRING);
+        condition.setValidFromDate(validFrom);
+        condition.setValidToDate(validTo);
 
         return condition;
     }
 
-    private static I0020Message.Condition getConditionForMarkdownPrice() {
+    private static I0020Message.Condition getConditionForMarkdownPrice(final String validFrom, final String validTo) {
         final I0020Message.Condition condition = new I0020Message.Condition();
         condition.setConditionType(CONDITION_TYPE_MARKDOWN_PRICE);
-        condition.setValidFromDate(PriceValues.START_OF_2018_STRING);
-        condition.setValidToDate(PriceValues.VALID_TO_STRING);
+        condition.setValidFromDate(validFrom);
+        condition.setValidToDate(validTo);
 
         return condition;
     }
@@ -69,6 +69,15 @@ public class ConditionFactory {
     private static I0020Message.ConditionValue createConditionValueForMarkdownPrice(final String currency) {
         final I0020Message.ConditionValue conditionValue = new I0020Message.ConditionValue();
         conditionValue.setAmount(PriceValues.AMOUNT_MARKDOWN);
+        conditionValue.setCurrencyKey(currency);
+        conditionValue.setQuantity(PriceValues.QUANTITY);
+
+        return conditionValue;
+    }
+
+    private static I0020Message.ConditionValue createConditionValueForMulticurrencyPrice(final String currency) {
+        final I0020Message.ConditionValue conditionValue = new I0020Message.ConditionValue();
+        conditionValue.setAmount(PriceValues.AMOUNT_MULTICURRENCY);
         conditionValue.setCurrencyKey(currency);
         conditionValue.setQuantity(PriceValues.QUANTITY);
 

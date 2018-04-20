@@ -89,7 +89,9 @@ public class PriceInfoBuilder {
     }
 
     public PriceInfoBuilder isMarkdownPrice() {
-        return amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN));
+        return amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
+                .priceTypeCondition(PriceEnums.ConditionType.TPR)
+                .conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
     }
 
     public PriceInfoBuilder isMulticurrencyPrice() {

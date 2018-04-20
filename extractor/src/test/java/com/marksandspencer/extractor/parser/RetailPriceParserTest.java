@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
-import com.marksandspencer.extractor.factory.price.PriceFactory;
+import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.Test;
 
@@ -13,7 +13,7 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 	public void shouldReturnPriceForOrganisationMessage() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleOrganisationData(messageTypes));
 
-		expect(PriceFactory.getPriceWithMainChainSite());
+		expect(OrganisationPriceFactory.buildPrice());
 
 		parseMessage();
 
@@ -24,7 +24,7 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 	public void shouldReturnPricesForPriceListMessageWithFullPriceAndMarkdownPrice() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithFullPriceAndMarkdown(messageTypes));
 
-		expect(PriceFactory.getPriceWithFullAndMarkdown());
+		expect(PriceListPriceFactory.buildPriceWithMarkdown());
 
 		parseMessage();
 		assertActualIsAsExpected();
@@ -41,10 +41,10 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 	}
 
 	@Test
-	public void shouldReturnPriceForMainchainMessageWithMultipleCurrencies() throws Exception {
+	public void shouldReturnPriceForOrganisationMessageWithMultipleCurrencies() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleOrganisationDataWithMultipleCurrencies(messageTypes));
 
-		expect(PriceFactory.getPriceWithMainChainAndMultipleCurrencies());
+		expect(OrganisationPriceFactory.buildMulticurrencyPrice());
 
 		parseMessage();
 		assertActualIsAsExpected();
