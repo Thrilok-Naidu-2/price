@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
-import com.marksandspencer.extractor.factory.price.PriceFactory;
+import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;
 
@@ -27,7 +27,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
 
         assertActualIsExpected();
 
@@ -39,7 +39,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
 
         assertActualIsExpected();
 
@@ -51,7 +51,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(PriceFactory.getPriceWithEaAndKgmUoms());
+        expect(UnitOfPricePriceFactory.buildPriceWithEaAndKgmUoms());
 
         assertActualIsExpected();
     }
@@ -62,7 +62,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
 
         assertActualIsExpected();
 
@@ -74,7 +74,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, false));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false));
 
         assertActualIsExpected();
     }
@@ -85,7 +85,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
 
         assertActualIsExpected();
     }

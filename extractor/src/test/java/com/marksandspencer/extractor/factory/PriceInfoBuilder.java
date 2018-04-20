@@ -82,10 +82,18 @@ public class PriceInfoBuilder {
         return this;
     }
 
+    public PriceInfoBuilder isStorePrice() {
+        return priceTypeCondition(PriceEnums.ConditionType.TPR)
+                .conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+                .messageId(PriceValues.MESSAGE_ID_STORE);
+    }
+
     public PriceInfoBuilder isMarkdownPrice() {
-        return amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
-                .priceTypeCondition(PriceEnums.ConditionType.TPR)
-                .conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
+        return amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN));
+    }
+
+    public PriceInfoBuilder isMulticurrencyPrice() {
+        return amount(new BigDecimal(PriceValues.AMOUNT_MULTICURRENCY));
     }
 
     public PriceInfo build() {

@@ -45,7 +45,7 @@ public class PriceHierarchyFactory {
         return buildPriceHierarchy(NODE_ID_Z205, priceByUnitOfPrice);
     }
 
-    private static PriceHierarchy buildPriceListPriceHierarchy(final String nodeId, final PriceInfo... priceInfos) {
+    public static PriceHierarchy buildPriceListPriceHierarchy(final String nodeId, final PriceInfo... priceInfos) {
         final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(priceInfos);
         final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
         return buildPriceHierarchy(nodeId, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);

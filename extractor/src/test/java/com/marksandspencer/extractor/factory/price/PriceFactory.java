@@ -322,25 +322,25 @@ public class PriceFactory {
 	}
 
 	public static Price getPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active) {
-		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfo());
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build());
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
 						priceByCurrency
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 
 	}
 
 	public static Price getPriceWithEaAndKgmUoms() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
-						PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfo())
+						PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
 				), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
-						PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfo())
+						PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
 	public static Price getPriceWithMultipleCurrenciesInDifferentDateRange() {

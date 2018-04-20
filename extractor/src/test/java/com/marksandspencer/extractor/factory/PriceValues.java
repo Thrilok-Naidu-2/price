@@ -23,6 +23,8 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP = InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP_STRING);
 
+    public static final Instant CREATED_TIMESTAMP_START_OF_2017 = InstantUtils.fromIsoDateTime("2017-01-01T00:00:00Z");
+
     public static final Instant CREATED_TIMESTAMP_START_OF_2018 = InstantUtils.fromIsoDateTime("2018-01-01T00:00:00Z");
 
     public static final Instant CREATED_TIMESTAMP_START_OF_2019 = InstantUtils.fromIsoDateTime("2019-01-01T00:00:00Z");
@@ -84,8 +86,12 @@ public final class PriceValues {
     public static final String AMOUNT = "30.00";
 
     public static final String AMOUNT_MARKDOWN = "13.00";
+
+    public static final String AMOUNT_MULTICURRENCY = "20.00";
     
     public static final String CURRENCY = "GBP";
+
+    public static final String CURRENCY_EUR = "EUR";
 
     public static final String QUANTITY = "1";
 

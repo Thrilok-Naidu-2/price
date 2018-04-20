@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
+import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import org.junit.Test;
 
 public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
@@ -23,7 +25,7 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
         addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTIPLE_PRICES);
         processMessages();
 
-        expect(PriceFactory.getPriceWithMainChainAndMultipleCurrencies());
+        expect(OrganisationPriceFactory.buildMulticurrencyPrice());
 
         assertActualIsExpected();
     }
@@ -45,7 +47,7 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
         addMessageFromFile(i0165Topic, FILENAME_PRICES_MULTIPLE_PRICES_STORE);
         processMessages();
 
-        expect(PriceFactory.getStorePriceWithMultipleCurrencies());
+        expect(StorePriceFactory.buildMulticurrencyPrice());
 
         assertActualIsExpected();
     }
