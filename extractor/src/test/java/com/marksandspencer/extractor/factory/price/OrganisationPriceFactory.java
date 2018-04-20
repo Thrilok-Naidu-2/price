@@ -18,4 +18,17 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
+    public static Price buildMulticurrencyPriceWithDifferentDateRanges() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CURRENCY_EUR,
+                new PriceInfoBuilder()
+                        .validTo(PriceValues.END_OF_2019)
+                        .build(),
+                new PriceInfoBuilder()
+                        .isMulticurrencyPrice()
+                        .validFrom(PriceValues.START_OF_2019)
+                        .build());
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
+    }
+
 }

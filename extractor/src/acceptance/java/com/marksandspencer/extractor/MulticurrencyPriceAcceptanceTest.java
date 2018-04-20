@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
-import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import org.junit.Test;
 
@@ -15,7 +14,7 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE2 = "sample-price-pricelist-multiple-currencies_samedaterange2.xml";
 
-    private static final String FILENAME_PRICES_PRICELIST_MULTICURRENCY_DIFFERENT_DATE_RANGE = "sample-price-pricelist-multiple-currencies-different-date-range.xml";
+    private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE = "sample-price-pricelist-multiple-currencies-different-date-range.xml";
 
     private static final String FILENAME_PRICES_MULTIPLE_PRICES_STORE = "store-price-multiple-currencies.xml";
 
@@ -31,13 +30,11 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
     }
 
     @Test
-    public void testMessagesWithMultipleCurrenciesInSameDateRange() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE1);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE2);
+    public void shouldSaveMessageWithMultipleCurrenciesAndDifferentDateRanges() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE);
         processMessages();
 
-        expect(PriceFactory.getPriceWithMultipleCurrenciesInSameDateRange());
+        expect(OrganisationPriceFactory.buildMulticurrencyPriceWithDifferentDateRanges());
 
         assertActualIsExpected();
     }
