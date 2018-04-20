@@ -22,7 +22,7 @@ public class OutOfSequencePriceUpdateProcessor extends AbstractPriceUpdateProces
 	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
 	@Autowired
-	private AbstractPriceProcessor outOfSequencePriceHandler;
+	private OutOfSequencePriceProcessor outOfSequencePriceHandler;
 
 	/*Modified for out of sequence processing */
 
