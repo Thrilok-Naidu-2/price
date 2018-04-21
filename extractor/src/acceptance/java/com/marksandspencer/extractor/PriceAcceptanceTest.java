@@ -4,15 +4,18 @@ import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
+import com.netflix.hystrix.Hystrix;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.junit.After;
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -26,7 +29,9 @@ import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -41,6 +46,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
+@DirtiesContext
 public class PriceAcceptanceTest {
 
 	@Autowired
@@ -108,23 +115,19 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_KGM_EA_UOM = "sample-price-ea-and-kgm-uom-cw-unit-type.xml";
 
-	private static final String SITE_NO_ORGANISATION = "Z200";
-
-	private static final String NODE_ID_ORGANISATION = "1000";
-
-	private static final String SITE_NO_PRICELIST = "Z205";
-
-	private static final String NODE_ID_PRICELIST = "05";
+	private static final String FILENAME_PRICES_WHOLESALE = "sample-price-wholesale.xml";
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-
-	@Value("${kafka.i0020.topic}")
+	@Value("${kafka.topic.i0020}")
 	private String i0020Topic;
 
-	@Value("${kafka.i0165.topic}")
+	@Value("${kafka.topic.i0165}")
 	private String i0165Topic;
+
+	@Value("${kafka.topic.i0036}")
+	private String i0036Topic;
 
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
@@ -164,8 +167,14 @@ public class PriceAcceptanceTest {
 		priceRepository.delete(articleNoDIRC);
 	}
 
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
+	}
+
 	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
 		messageTypes.add(messageType);
+		mockAssortmentListIndicator(messageTypes);
 	}
 
 	@Test
@@ -410,6 +419,17 @@ public class PriceAcceptanceTest {
 		assertActualIsExpected();
 	}
 
+	@Test
+	public void shouldSaveWholesalePrice() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_WHOLESALE, priceListMessageList);
+
+		processMessage(i0036Topic, priceListMessageList);
+
+		expect(PriceFactory.getWholesalePriceListPrice());
+
+		assertActualIsExpected();
+	}
+
 	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
 		final Price actualPrice = findByArticleNo(articleNo);
@@ -429,13 +449,15 @@ public class PriceAcceptanceTest {
 	}
 
 	private void mockOrganisationReferenceData() throws Exception {
-		mockM031(SITE_NO_ORGANISATION, NODE_ID_ORGANISATION);
-		mockM032(NODE_ID_ORGANISATION, true);
+		mockM031(PriceValues.SITE_REFERENCE_ORGANISATION, PriceValues.NODE_ID_ORGANISATION);
+		mockM032(PriceValues.NODE_ID_ORGANISATION, true);
 	}
 
 	private void mockPriceListReferenceData() throws Exception {
-		mockM031(SITE_NO_PRICELIST, NODE_ID_PRICELIST);
-		mockM032(NODE_ID_PRICELIST, false);
+		mockM031(PriceValues.SITE_REFERENCE_PRICE_LIST, PriceValues.NODE_ID_PRICE_LIST);
+		mockM032(PriceValues.NODE_ID_PRICE_LIST, false);
+		mockM031(PriceValues.SITE_REFERENCE_PRICE_LIST_WHOLESALE, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE);
+		mockM032(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, false);
 	}
 
 	private void mockM031(final String siteNo, final String nodeId) throws Exception {

@@ -3,10 +3,10 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import org.mockito.InjectMocks;
 
-public abstract class AbstractRetailPriceExtractorTest extends AbstractPriceExtractorTest {
+public abstract class AbstractRetailPriceParserTest extends AbstractPriceParserTest {
 
     @InjectMocks
-    private PriceExtractor priceExtractor;
+    private RetailPriceParser parser;
 
     private I0020Message message;
 
@@ -15,7 +15,7 @@ public abstract class AbstractRetailPriceExtractorTest extends AbstractPriceExtr
     }
 
     protected void parseMessage() {
-        actual = priceExtractor.parse(message);
+        actual = parser.parse(message);
     }
 
 }

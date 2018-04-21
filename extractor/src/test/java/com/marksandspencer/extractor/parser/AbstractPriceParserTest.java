@@ -20,7 +20,7 @@ import static org.junit.Assert.assertThat;
 import static org.mockito.Mockito.when;
 
 @RunWith(Parameterized.class)
-public abstract class AbstractPriceExtractorTest {
+public abstract class AbstractPriceParserTest {
 
     @Mock
     private M032Service m032Service;

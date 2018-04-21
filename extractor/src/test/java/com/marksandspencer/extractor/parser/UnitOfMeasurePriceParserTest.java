@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import org.junit.Test;
 
-public class UnitOfMeasurePriceExtractorTest extends AbstractRetailPriceExtractorTest {
+public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest {
 
     private final I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
 

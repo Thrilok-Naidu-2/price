@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.factory.OutOfSequenceOffsetFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import org.junit.Test;
@@ -24,7 +25,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @RunWith(MockitoJUnitRunner.class)
-public class PriceMessageUpdateHandlerTest {
+public class PriceUpdateProcessorTest {
 
 	@Mock
 	private PriceRepository priceRepository;
@@ -42,7 +43,7 @@ public class PriceMessageUpdateHandlerTest {
 	private OutOfSequenceOffsetFactory outOfSequenceOffsetFactory;
 
 	@InjectMocks
-	private PriceMessageUpdateHandler priceMessageUpdateHandler;
+	private PriceUpdateProcessor priceUpdateProcessor;
 
 	private List<Price> priceList = Arrays.asList(PriceFactory.getPriceListPrice());
 
@@ -55,7 +56,7 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
 		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
-		priceMessageUpdateHandler.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 		verify(priceRepository, times(1)).save(newPrice);
 	}
 
@@ -71,7 +72,7 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(newPrice);
 
-		priceMessageUpdateHandler.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(newPrice);
 	}
@@ -90,7 +91,7 @@ public class PriceMessageUpdateHandlerTest {
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(newPrice);
 
-		priceMessageUpdateHandler.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(anyString(), anyString());
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(newPrice);

@@ -12,6 +12,8 @@ public class PriceHierarchyFactory {
 
     private static final String NODE_ID_Z205 = "05";
 
+    private static final String NODE_ID_Z531 = "31";
+
     private static final PriceEnums.UnitOfPrice UNIT_OF_PRICE = PriceEnums.UnitOfPrice.EA;
 
     private static final boolean IS_ACTIVE_PRICE = true;
@@ -42,9 +44,17 @@ public class PriceHierarchyFactory {
         return buildPriceHierarchy(NODE_ID_Z205, priceByUnitOfPrice);
     }
 
-    public static PriceHierarchy buildPriceListPriceHierarchy(final PriceInfo... priceInfos) {
+    private static PriceHierarchy buildPriceListPriceHierarchy(final String nodeId, final PriceInfo... priceInfos) {
         final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceInfos);
-        return buildPriceHierarchy(NODE_ID_Z205, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);
+        return buildPriceHierarchy(nodeId, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);
+    }
+
+    public static PriceHierarchy buildPriceListPriceHierarchy(final PriceInfo... priceInfos) {
+        return buildPriceListPriceHierarchy(NODE_ID_Z205, priceInfos);
+    }
+
+    public static PriceHierarchy buildWholesalePriceListPriceHierarchy(final PriceInfo... priceInfos) {
+        return buildPriceListPriceHierarchy(NODE_ID_Z531, priceInfos);
     }
 
     public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final PriceInfo... priceInfos) {
@@ -56,7 +66,6 @@ public class PriceHierarchyFactory {
     public static PriceHierarchy buildOrganisationPriceHierarchy(final PriceInfo... priceInfos) {
         final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceInfos);
         return buildPriceHierarchy(NODE_ID_Z200,  PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
-
     }
 
 }
