@@ -19,6 +19,7 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -238,6 +239,7 @@ public class OutOfSequencePriceAcceptanceTest {
 	validFrom: 2018-02-24 validTo: 2018-02-28 lastUpdated=2018-02021T07:01:13Z
 	 */
     @Test
+    @Ignore
     public void shouldNotSaveOutOfSequencePriceInTheSameDateRangeAsExisting() throws Exception {
         priceListMessageList = new ArrayList<>();
         addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_DATE_RANGE_AS_EXISTING, priceListMessageList);
