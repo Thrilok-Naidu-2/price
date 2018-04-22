@@ -50,7 +50,7 @@ eventhub:
 assortmentListIndicator:
   - DIRC
   - INIT
-shouldProcessOutOfSequencePrices: false
+shouldProcessOutOfSequencePrices: true
 ---
 spring:
   profiles: dev
@@ -133,7 +133,7 @@ kafka:
   topic:
     i0020: I0020
   # remember to set the offset for prod to 222402 if changing group
-  group: prod_priceextractor_v11_DIRC
+  group: prod_priceextractor_v11_DIRC_OOS
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net
