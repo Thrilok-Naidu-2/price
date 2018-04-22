@@ -261,10 +261,20 @@ public class OutOfSequencePriceAcceptanceTest {
         assertActualIsExpected();
     }
 
+    @Test
+    public void shouldNotProcessInSequenceMessage() throws Exception {
+        // TODO This should be cleaned up
+        mockOffsetData("2");
+        addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE, priceListMessageList);
+        processMessage(i0020Topic, priceListMessageList);
+        expect(OutOfSequencePriceFactory.buildExistingPrice());
+        assertActualIsExpected();
+    }
+
     private void mockReferenceData() throws Exception {
         mockOrganisationReferenceData();
         mockPriceListReferenceData();
-        mockOffsetData();
+        mockOffsetData(OUT_OF_SEQ_OFFSET);
         mockPriceData();
         forMessageType(PriceEnums.AssortmentListIndicator.MODI);
     }
@@ -274,15 +284,14 @@ public class OutOfSequencePriceAcceptanceTest {
         mockM032(NODE_ID_ORGANISATION, true);
     }
 
-    private void mockOffsetData() throws Exception {
+    private void mockOffsetData(final String offset) throws Exception {
         OutOfSequenceOffset outOfSequenceOffset = new OutOfSequenceOffset();
         outOfSequenceOffset.setTopic(OUT_OF_SEQ_TOPIC);
         List<String> offsetList = new ArrayList<>();
-        offsetList.add(OUT_OF_SEQ_OFFSET);
+        offsetList.add(offset);
         outOfSequenceOffset.setOffset(offsetList);
         mockOutOfSeqOffsetRepository(OUT_OF_SEQ_TOPIC, outOfSequenceOffset);
     }
-
 
     private void mockPriceData() {
         Price price = OutOfSequencePriceFactory.buildExistingPrice();
