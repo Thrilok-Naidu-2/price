@@ -54,152 +54,152 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 @ActiveProfiles("test")
 public class OutOfSequencePriceIntegrationTest {
-	@Autowired
-	private Listener listener;
+    @Autowired
+    private Listener listener;
 
-	@Autowired
-	private PriceRepository priceRepository;
+    @Autowired
+    private PriceRepository priceRepository;
 
     @Autowired
     private M031Service m031Service;
 
-	@Autowired
-	private M032Service m032Service;
+    @Autowired
+    private M032Service m032Service;
 
-	@Autowired
-	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
+    @Autowired
+    private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
     @Autowired
     private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
-	private static String articleNo = "000000060121084006";
+    private static String articleNo = "000000060121084006";
 
-	private final String priceListPriceMessage = "sample-price-out-of-sequence-pricelist.xml";
+    private final String priceListPriceMessage = "sample-price-out-of-sequence-pricelist.xml";
 
-	@ClassRule
-	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @ClassRule
+    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-	@Value("${kafka.topic.i0020}")
-	private String i0020Topic;
+    @Value("${kafka.topic.i0020}")
+    private String i0020Topic;
 
-	@Value("${kafka.topic.i0165}")
-	private String i0165Topic;
+    @Value("${kafka.topic.i0165}")
+    private String i0165Topic;
 
-	@Value("${kafka.timeout}")
-	private int kafkaTimeout;
+    @Value("${kafka.timeout}")
+    private int kafkaTimeout;
 
-	private static KafkaTemplate<Price, String> template;
+    private static KafkaTemplate<Price, String> template;
 
-	final List<String> priceMessage = new ArrayList<>();
+    final List<String> priceMessage = new ArrayList<>();
 
-	final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
+    final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
-	@BeforeClass
-	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
-	}
+    @BeforeClass
+    public static void setUpBeforeClass() throws Exception {
+        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+        final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        template = new KafkaTemplate<>(pf);
+    }
 
-	// Use this when testing in embedded mongo to put values into the lookup collection
-	@Before
-	public void setUpBeforeTest() {
-		prepareM031Service();
-		prepareM032Service();
+    // Use this when testing in embedded mongo to put values into the lookup collection
+    @Before
+    public void setUpBeforeTest() {
+        prepareM031Service();
+        prepareM032Service();
         prepareOffsetData();
         preparePriceData();
-	}
+    }
 
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
-	}
+    @AfterClass
+    public static void tearDownAfterClass() {
+        Hystrix.reset();
+    }
 
-	private void prepareM031Service() {
-		final List<M031.M031Record> recordList = new ArrayList<>();
-		recordList.add(M031RecordFactory.buildPriceListRecord());
-		recordList.add(M031RecordFactory.buildOrganisationRecord());
+    private void prepareM031Service() {
+        final List<M031.M031Record> recordList = new ArrayList<>();
+        recordList.add(M031RecordFactory.buildPriceListRecord());
+        recordList.add(M031RecordFactory.buildOrganisationRecord());
 
-		m031Service.save(new ArrayList<M031.M031Record>(recordList));
-	}
+        m031Service.save(new ArrayList<M031.M031Record>(recordList));
+    }
 
-	private void prepareM032Service() {
-		M032.M032Record record = M032RecordFactory.buildRecord();
-		final List<M032.M032Record> recordList = new ArrayList<>();
-		recordList.add(record);
+    private void prepareM032Service() {
+        M032.M032Record record = M032RecordFactory.buildRecord();
+        final List<M032.M032Record> recordList = new ArrayList<>();
+        recordList.add(record);
 
-		m032Service.save(new ArrayList<M032.M032Record>(recordList));
-	}
+        m032Service.save(new ArrayList<M032.M032Record>(recordList));
+    }
 
-	private void preparePriceData() {
-	    Price price = OutOfSequencePriceFactory.buildExistingPrice();
-	    priceRepository.save(price);
+    private void preparePriceData() {
+        Price price = OutOfSequencePriceFactory.buildExistingPrice();
+        priceRepository.save(price);
     }
 
     private void prepareOffsetData()  {
         OutOfSequenceOffset outOfSequenceOffset = OutOfSequenceOffsetFactory.buildOutOfSequenceOffset();
         outOfSequenceOffsetRepository.save(outOfSequenceOffset);
-	}
+    }
 
     private void mockOutOfSeqOffsetRepository(final String topic, final OutOfSequenceOffset outOfSequenceOffset) throws Exception {
         when(outOfSequenceOffsetRepository.findOne(topic)).thenReturn(outOfSequenceOffset);
     }
 
-	private void setAssortmentListIndicatorProperty() {
-		assortmentListIndicatorConfig.setAssortmentListIndicator(messageTypes);
-	}
+    private void setAssortmentListIndicatorProperty() {
+        assortmentListIndicatorConfig.setAssortmentListIndicator(messageTypes);
+    }
 
-	@After
-	public void teardown() {
-		priceRepository.delete(articleNo);
-	}
+    @After
+    public void teardown() {
+        priceRepository.delete(articleNo);
+    }
 
-	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
-		messageTypes.add(messageType);
-	}
+    private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
+        messageTypes.add(messageType);
+    }
 
-	@Test
-	public void shouldSaveOutOfSequencePrice() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-		setAssortmentListIndicatorProperty();
-		addMessageFromFile(priceListPriceMessage);
-		processMessage(i0020Topic);
-		assertResponseForPriceListPrice();
-	}
+    @Test
+    public void shouldSaveOutOfSequencePrice() throws Exception {
+        forMessageType(PriceEnums.AssortmentListIndicator.MODI);
+        setAssortmentListIndicatorProperty();
+        addMessageFromFile(priceListPriceMessage);
+        processMessage(i0020Topic);
+        assertResponseForPriceListPrice();
+    }
 
     private void addMessageFromFile(final String message) throws Exception {
-		final String messageFromFile = FileUtils.readFile(message);
-		priceMessage.add(messageFromFile);
-	}
+        final String messageFromFile = FileUtils.readFile(message);
+        priceMessage.add(messageFromFile);
+    }
 
-	private void processMessage(String topic) throws Exception {
-		for (String messageFromFile:priceMessage) {
-			putMessageOnKafka(topic, messageFromFile);
-			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-			listener.resetLatch();
-			Thread.sleep(5000);
-		}
-	}
+    private void processMessage(String topic) throws Exception {
+        for (String messageFromFile:priceMessage) {
+            putMessageOnKafka(topic, messageFromFile);
+            listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            listener.resetLatch();
+            Thread.sleep(5000);
+        }
+    }
 
-	private void assertResponseForPriceListPrice() {
-		final Price expectedPrice = OutOfSequencePriceFactory.getPriceListPrice();
-		final Price actualPrice = findByArticleNo(articleNo);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
-	}
+    private void assertResponseForPriceListPrice() {
+        final Price expectedPrice = OutOfSequencePriceFactory.getPriceListPrice();
+        final Price actualPrice = findByArticleNo(articleNo);
+        assertObjectsHaveSameData(expectedPrice, actualPrice);
+    }
 
-	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
-		final Javers javers = JaversBuilder.javers().build();
-		final Diff diff = javers.compare(expectedPrice, actualPrice);
-		assertThat(diff.getChanges()).hasSize(0);
-	}
+    private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
+        final Javers javers = JaversBuilder.javers().build();
+        final Diff diff = javers.compare(expectedPrice, actualPrice);
+        assertThat(diff.getChanges()).hasSize(0);
+    }
 
-	private Price findByArticleNo(final String productId) {
-		return priceRepository.findByProductId(productId);
-	}
+    private Price findByArticleNo(final String productId) {
+        return priceRepository.findByProductId(productId);
+    }
 
-	private void putMessageOnKafka(final String topic, final String message) throws Exception {
-		Thread.sleep(2000);
-		template.send(topic, message);
-	}
+    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+        Thread.sleep(2000);
+        template.send(topic, message);
+    }
 }

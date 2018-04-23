@@ -47,8 +47,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
-@DirtiesContext
 @ActiveProfiles("test")
+@DirtiesContext
 public class PriceIntegrationTest {
 	@Autowired
 	private Listener listener;
@@ -117,11 +117,6 @@ public class PriceIntegrationTest {
 		prepareM032Service();
 	}
 
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
-	}
-
 	private void prepareM031Service() {
 		final List<M031.M031Record> recordList = new ArrayList<>();
 		recordList.add(M031RecordFactory.buildPriceListRecord());
@@ -146,6 +141,11 @@ public class PriceIntegrationTest {
 	public void teardown() {
 		priceRepository.delete(articleNo);
         priceRepository.delete(articleNoDIRC);
+	}
+
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
 	}
 
 	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
