@@ -47,15 +47,22 @@ public class PriceHelper {
 		List<PriceInfo> updatedPriceInfo = new ArrayList<>();
 		updatedPriceInfo.addAll(newPriceInfoList);
 		boolean status = true;
+
 		final PriceInfo newPriceInfo = newPriceInfoList.get(0);
 		for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
+			boolean addExisting = true;
 			if (isDateMatchingDate(newPriceInfo, existingPriceInfo))  break;
 			if (status) {
 				if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
 					existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
 					status = false;
 				}
-				updatedPriceInfo.add(existingPriceInfo);
+				else if (checkExistingPriceStartDateIsBetweenNewPriceDate(newPriceInfo, existingPriceInfo)) {
+					addExisting = false;
+				}
+				if(addExisting) {
+					updatedPriceInfo.add(existingPriceInfo);
+				}
 			}
 		}
 		Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
@@ -87,6 +94,10 @@ public class PriceHelper {
 
 	private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
 		return (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo()));
+	}
+
+	private boolean checkExistingPriceStartDateIsBetweenNewPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return (newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidTo().isAfter(existingPriceInfo.getValidFrom()));
 	}
 
 }

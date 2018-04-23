@@ -16,6 +16,7 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,9 +63,20 @@ public class PriceAcceptanceTest {
 
 	private static String articleNoDIRC = "000000000022335090";
 
+	private static String articleNoTest1 = "000000000020102758";
+
 	private static final String FILENAME_PRICES_PRICELIST = "sample-price-pricelist.xml";
 
-    private static final String FILENAME_PRICES_PRICELIST_OOS = "sample-price-pricelist-outofseq.xml";
+	private static final String FILENAME_PRICES_DIRC_PRICELIST = "sample-price-dirc-pricelist.xml";
+
+	private static final String FILENAME_PRICES_DIRC_PRICELIST1 = "sample-price-dirc-pricelist1.xml";
+
+	private static final String FILENAME_PRICES_MODI_PRICELIST = "sample-price-modi-pricelist.xml";
+
+	private static final String FILENAME_PRICES_MODI_PRICELIST2 = "sample-price-modi-pricelist2.xml";
+
+
+	private static final String FILENAME_PRICES_PRICELIST_OOS = "sample-price-pricelist-outofseq.xml";
 
     private static final String FILENAME_PRICES_PRICELIST_OLD = "sample-price-old.xml";
 
@@ -189,6 +201,22 @@ public class PriceAcceptanceTest {
 		expect(PriceFactory.getPriceListAndOrganisationPrice());
 
 		assertActualIsExpected();
+	}
+
+	@Test
+	//@Ignore
+	public void shouldSaveDircAndModiPrice() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_DIRC_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_MODI_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_MODI_PRICELIST, priceListMessageList);
+
+		//addMessageFromFile(FILENAME_PRICES_DIRC_PRICELIST1, priceListMessageList);
+
+		processMessage(i0020Topic, priceListMessageList);
+
+		//expect(PriceFactory.getPriceListPrice());
+
+		assertResponseForDircAndModiDircMessage();
 	}
 
     @Test
@@ -408,6 +436,12 @@ public class PriceAcceptanceTest {
 		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
 
 		assertActualIsExpected();
+	}
+
+	private void assertResponseForDircAndModiDircMessage() {
+		final Price expectedPrice = PriceFactory.getPriceWithDircAndModi();
+		final Price actualPrice = findByArticleNo(articleNoTest1);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
 	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {

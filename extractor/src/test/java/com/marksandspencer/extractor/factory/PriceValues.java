@@ -31,6 +31,9 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP_DIRC = InstantUtils.fromIsoDateTime("2017-06-20T08:26:11Z");
 
+    public static final Instant CREATED_TIMESTAMP_DIRC1 = InstantUtils.fromIsoDateTime("2018-04-10T17:26:51Z");
+
+
     public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
 
     public static final String VALID_FROM_STRING = "20170512";
