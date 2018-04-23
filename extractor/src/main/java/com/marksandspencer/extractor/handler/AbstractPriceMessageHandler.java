@@ -8,6 +8,6 @@ public abstract class AbstractPriceMessageHandler {
 
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    abstract void handleMessage(final ConsumerRecord<?, ?> record);
+    public abstract void handleMessage(final ConsumerRecord<?, ?> record);
 
 }

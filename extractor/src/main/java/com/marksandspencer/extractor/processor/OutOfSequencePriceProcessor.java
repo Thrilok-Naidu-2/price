@@ -24,7 +24,7 @@ import java.util.Collections;
 import java.util.List;
 
 @Component
-public class OutOfSequencePriceProcessor implements AbstractPriceProcessor {
+public class OutOfSequencePriceProcessor {
 
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
