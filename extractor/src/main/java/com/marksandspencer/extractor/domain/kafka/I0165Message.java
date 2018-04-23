@@ -8,11 +8,10 @@ import java.time.Instant;
 import java.util.List;
 
 @XStreamAlias("MnSDocument")
-public class I0165Message {
+public class I0165Message implements PriceMessage {
 
 	@XStreamAlias("Header")
 	private I0165Message.Header header;
-
 
 	@XStreamAlias("Payload")
 	private I0165Message.Payload payload;
@@ -35,7 +34,7 @@ public class I0165Message {
 
 
 	@XStreamAlias("Article")
-	public static class Article {
+	public static class Article implements PricedArticle {
 
 		@XStreamAlias("SiteNo")
 		private String siteNo;
@@ -71,7 +70,7 @@ public class I0165Message {
 			this.articleNo = articleNo;
 		}
 
-		public List<Uom> getUom() {
+		public List<Uom> getUoms() {
 			return uom;
 		}
 
@@ -106,7 +105,7 @@ public class I0165Message {
 	}
 
 	@XStreamAlias("UOM")
-	public static class Uom {
+	public static class Uom implements UnitOfPrice {
 
 		@XStreamAlias("StdUOM")
 		private String stdUom;
@@ -130,10 +129,17 @@ public class I0165Message {
 			this.promotion = promotion;
 		}
 
+		public String getUom() {
+			return stdUom;
+		}
+
+		public List<Promotion> getConditions() {
+			return promotion;
+		}
 	}
 
 	@XStreamAlias("Promotion")
-	public static class Promotion {
+	public static class Promotion implements PriceCondition {
 
 		@XStreamAlias("ConditionType")
 		private String conditionType;
@@ -190,10 +196,13 @@ public class I0165Message {
 			this.markdownIndicator = markdownIndicator;
 		}
 
+		public List<I0165Message.Price> getConditionValues() {
+			return prices;
+		}
 	}
 
 	@XStreamAlias("Price")
-	public static class Price {
+	public static class Price implements PriceConditionValue {
 
 		@XStreamAlias("SellingPrice")
 		private String sellingPrice;
@@ -228,6 +237,17 @@ public class I0165Message {
 			this.currencyCode = currencyCode;
 		}
 
+		public String getQuantity() {
+			return conditionPricingUnit;
+		}
+
+		public String getCurrencyKey() {
+			return currencyCode;
+		}
+
+		public String getAmount() {
+			return sellingPrice;
+		}
 	}
 
 	public static class Payload {
@@ -281,4 +301,17 @@ public class I0165Message {
 			this.messageId = messageId;
 		}
 	}
+
+	public String getMessageId() {
+		return header == null ? null : header.getMessageId();
+	}
+
+	public Instant getCreatedAt() {
+		return header == null ? null : header.getCreatedAt();
+	}
+
+	public List<? extends PricedArticle> getPricedArticles() {
+		return payload == null ? null : payload.getPricing().getArticles();
+	}
+
 }

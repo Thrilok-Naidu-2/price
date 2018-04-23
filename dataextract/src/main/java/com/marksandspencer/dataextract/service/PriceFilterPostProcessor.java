@@ -17,20 +17,20 @@ public class PriceFilterPostProcessor {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	public <T extends Price> List<T> filterPrices(List<T> pagedChunk, String salesOrg, String priceList, List<String> stores) {
 
-	public List<? extends Price> filterPrices(List<? extends Price> prices, String salesOrg, String priceList, List<String> stores) {
+		// remove unwanted hierarchies
+		List<T> filteredPrices = pagedChunk.stream().map(price -> filterPriceForRequiredNodeIds(price, salesOrg, priceList, stores)).collect(Collectors.toList());
 
-		// remove unwanted price hierarchies
-		prices = prices.stream().map(price -> filterPriceForRequiredNodeIds(price, salesOrg, priceList, stores)).collect(Collectors.toList());
+		// remove inactive unit of prices from hierarchies
+		filteredPrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 
-//		// remove inactive unit of prices from price hierarchies
-		prices.forEach(price -> filterPriceByActiveUnitofPrice(price));
-
-//		// remove historic prices
-		prices =  prices.stream().map(price -> filterPriceHierarchyForCurrentPrices(price)).collect(Collectors.toList());
+		// remove historic prices
+		List<T>  prices  =  filteredPrices.stream().map(price -> filterPriceHierarchyForCurrentPrices(price)).collect(Collectors.toList());
 
 		return prices;
 	}
+
 
 	private Price filterPriceByActiveUnitofPrice(final Price price) {
 		if ( price != null ) {
@@ -52,7 +52,7 @@ public class PriceFilterPostProcessor {
 	}
 
 
-	private Price filterPriceForRequiredNodeIds(final Price price, String salesOrg, String priceList, List<String> stores) {
+	private <T extends Price> T filterPriceForRequiredNodeIds(final T price, String salesOrg, String priceList, List<String> stores) {
 		List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().filter(ph -> containsCorrectNodeId(ph, salesOrg, priceList, stores)).collect(Collectors.toList());
 		price.setPriceHierarchies(newPriceHierarchyList);
 		return price;
@@ -62,9 +62,8 @@ public class PriceFilterPostProcessor {
 		return (ph.getNodeId().equalsIgnoreCase(salesOrg) || ph.getNodeId().equalsIgnoreCase(priceList) || stores.stream().anyMatch(ph.getNodeId()::equalsIgnoreCase));
 	}
 
-	private Price filterPriceHierarchyForCurrentPrices(final Price price) {
+	private <T extends Price> T filterPriceHierarchyForCurrentPrices(final T price) {
 		price.getPriceHierarchies().forEach(priceHierarchy -> filterPriceByUnitPriceForCurrentPrices(priceHierarchy));
-
 		List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().map(priceHierarchy -> filterPriceHierarchyForEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
 		price.setPriceHierarchies(newPriceHierarchyList);
 		return price;
@@ -92,5 +91,4 @@ public class PriceFilterPostProcessor {
 			return true;
 		} else return false;
 	}
-
 }

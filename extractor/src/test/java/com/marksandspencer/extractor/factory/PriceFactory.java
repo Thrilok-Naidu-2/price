@@ -128,6 +128,11 @@ public class PriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
+	public static Price getWholesalePriceListPrice() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildWholesalePriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
+	}
+
 	public static Price getPriceListPriceWithTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
@@ -413,4 +418,6 @@ public class PriceFactory {
 		);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
+
+
 }
