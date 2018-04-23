@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.component.PriceConstants;
 import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.kafka.PriceCondition;
@@ -111,13 +110,40 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         final boolean active = uom.getUom().equalsIgnoreCase(activeUom);
         priceByUnitOfPrice.setActive(active);
 
-        final List<PriceInfo> priceInfoList = createPriceInfo(uom, createdTimeStamp, messageId);
-        priceByUnitOfPrice.setPriceInfoList(priceInfoList);
+        final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, createdTimeStamp, messageId);
+
+        priceByUnitOfPrice.setPriceByCurrencyList(priceByCurrencyList);
 
         return priceByUnitOfPrice;
     }
 
-    private List<PriceInfo> createPriceInfo(final UnitOfPrice uom, final Instant createdTimeStamp, final String messageId) {
+    private List<PriceByCurrency> createPriceByCurrencyList(final UnitOfPrice uom, final Instant createdTimeStamp, final String messageId) {
+        final List<String> currencies = getCurrenciesFromUom(uom);
+        final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(currency, uom, createdTimeStamp, messageId)).collect(Collectors.toList());
+        return priceByCurrencyList;
+    }
+
+    private List<String> getCurrenciesFromUom(final UnitOfPrice uom) {
+        return uom.getConditions()
+                .stream()
+                .map(condition -> condition.getConditionValues())
+                .flatMap(List::stream)
+                .map(value -> value.getCurrencyKey())
+                .distinct()
+                .collect(Collectors.toList());
+    }
+
+    private PriceByCurrency createPriceByCurrency(final String currency, final UnitOfPrice uom, final Instant createdTimeStamp, final String messageId) {
+        final PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setCurrency(currency);
+
+        final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, createdTimeStamp, messageId);
+        priceByCurrency.setPriceInfoList(priceInfoList);
+
+        return priceByCurrency;
+    }
+
+    private List<PriceInfo> createPriceInfo(final String currency, final UnitOfPrice uom, final Instant createdTimeStamp, final String messageId) {
         final List<PriceInfo> priceInfoList = new ArrayList<>();
         boolean markdownIndicator = false;
 
@@ -125,33 +151,24 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         try {
             if (uomConditions != null) {
                 for (final PriceCondition condition : uomConditions) {
-                    final PriceInfo priceInfo = new PriceInfo();
-                    priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
-                    if (condition.getMarkdownIndicator() != null) {
-                        markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
-                    }
-                    priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
-                    final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
                     List<? extends PriceConditionValue> conditionValues = condition.getConditionValues();
-                    for (PriceConditionValue conditionValue : conditionValues) {
-                        if (conditionValue.getCurrencyKey().equals(PriceConstants.CURRENCY_GBP)) {
-                            PriceByCurrency priceByCurrency = new PriceByCurrency();
-                            priceByCurrency.setAmount(new BigDecimal(conditionValue.getAmount()));
-                            priceByCurrency.setCurrency(conditionValue.getCurrencyKey());
-                            priceByCurrency.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
-                            priceByCurrencyList.add(priceByCurrency);
+                    List<? extends PriceConditionValue> conditionValuesForCurrency = conditionValues.stream()
+                            .filter(conditionValue -> conditionValue.getCurrencyKey().equals(currency))
+                            .collect(Collectors.toList());
+                    for (final PriceConditionValue conditionValue : conditionValuesForCurrency) {
+                        final PriceInfo priceInfo = new PriceInfo();
+                        priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
+                        if (condition.getMarkdownIndicator() != null) {
+                            markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
                         }
-
-                    }
-
-                    priceInfo.setPriceByCurrencyList(priceByCurrencyList);
-
-                    priceInfo.setValidFrom(parseDate(condition.getValidFromDate()));
-                    priceInfo.setValidTo(parseDate(condition.getValidToDate()));
-                    priceInfo.setLastUpdated(createdTimeStamp);
-                    priceInfo.setMessageId(messageId);
-                    priceInfo.setMarkdownIndicator(markdownIndicator);
-                    if (priceByCurrencyList.size() > 0) {
+                        priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
+                        priceInfo.setAmount(new BigDecimal(conditionValue.getAmount()));
+                        priceInfo.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+                        priceInfo.setValidFrom(parseDate(condition.getValidFromDate()));
+                        priceInfo.setValidTo(parseDate(condition.getValidToDate()));
+                        priceInfo.setLastUpdated(createdTimeStamp);
+                        priceInfo.setMessageId(messageId);
+                        priceInfo.setMarkdownIndicator(markdownIndicator);
                         priceInfoList.add(priceInfo);
                     }
                 }
@@ -193,7 +210,11 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
     }
 
     private boolean isPriceByUnitOfPriceWithPriceInfos(final PriceByUnitOfPrice priceByUnitOfPrice) {
-        return priceByUnitOfPrice != null && !CollectionUtils.isEmpty(priceByUnitOfPrice.getPriceInfoList());
+        return priceByUnitOfPrice != null && priceByUnitOfPrice.getPriceByCurrencyList().stream().anyMatch(priceByCurrency -> isPriceByCurrencyWithPriceInfos(priceByCurrency));
+    }
+
+    private boolean isPriceByCurrencyWithPriceInfos(final PriceByCurrency priceByCurrency) {
+        return priceByCurrency != null && !CollectionUtils.isEmpty(priceByCurrency.getPriceInfoList());
     }
 
     abstract PriceEnums.Level getPriceLevel(final String nodeId);
