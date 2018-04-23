@@ -99,6 +99,8 @@ public class OutOfSequencePriceAcceptanceTest {
 
     private static final String MODI = "MODI";
 
+    private static final int OUT_OF_SEQUENCE_OFFSETS = 100;
+
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
@@ -191,6 +193,7 @@ public class OutOfSequencePriceAcceptanceTest {
 	 */
     @Test
     public void shouldSaveOutOfSequencePrice() throws Exception {
+        mockOffsetData();
         priceListMessageList = new ArrayList<>();
         addMessageFromFile(FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST, priceListMessageList);
         processMessage(i0020Topic, priceListMessageList);
@@ -214,6 +217,7 @@ public class OutOfSequencePriceAcceptanceTest {
     @Test
     @Ignore
     public void testOutOfSequenceMessagesWithSameLastUpdatedDatesAsExisting() throws Exception {
+        mockOffsetData();
         priceListMessageList = new ArrayList<>();
         addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING, priceListMessageList);
         processMessage(i0020Topic, priceListMessageList);
@@ -241,6 +245,7 @@ public class OutOfSequencePriceAcceptanceTest {
 	 */
     @Test
     public void shouldNotSaveOutOfSequencePriceInTheSameDateRangeAsExisting() throws Exception {
+        mockOffsetData();
         priceListMessageList = new ArrayList<>();
         addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_DATE_RANGE_AS_EXISTING, priceListMessageList);
         processMessage(i0020Topic, priceListMessageList);
@@ -254,6 +259,7 @@ public class OutOfSequencePriceAcceptanceTest {
 	 */
     @Test
     public void shouldNotSaveOutOfSequencePriceWithDifferentDateRangeAsExisting() throws Exception {
+        mockOffsetData();
         priceListMessageList = new ArrayList<>();
         addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE, priceListMessageList);
         processMessage(i0020Topic, priceListMessageList);
@@ -264,7 +270,7 @@ public class OutOfSequencePriceAcceptanceTest {
     @Test
     public void shouldNotProcessInSequenceMessage() throws Exception {
         // TODO This should be cleaned up
-        mockOffsetData("2");
+        mockEmptyOffsetData();
         addMessageFromFile(FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE, priceListMessageList);
         processMessage(i0020Topic, priceListMessageList);
         expect(OutOfSequencePriceFactory.buildExistingPrice());
@@ -274,7 +280,6 @@ public class OutOfSequencePriceAcceptanceTest {
     private void mockReferenceData() throws Exception {
         mockOrganisationReferenceData();
         mockPriceListReferenceData();
-        mockOffsetData(OUT_OF_SEQ_OFFSET);
         mockPriceData();
         forMessageType(PriceEnums.AssortmentListIndicator.MODI);
     }
@@ -284,11 +289,23 @@ public class OutOfSequencePriceAcceptanceTest {
         mockM032(NODE_ID_ORGANISATION, true);
     }
 
-    private void mockOffsetData(final String offset) throws Exception {
+    private void mockOffsetData() throws Exception {
         OutOfSequenceOffset outOfSequenceOffset = new OutOfSequenceOffset();
         outOfSequenceOffset.setTopic(OUT_OF_SEQ_TOPIC);
         List<String> offsetList = new ArrayList<>();
-        offsetList.add(offset);
+        // Offsets of messages from tests in this class persist across tests,
+        // so need to be able to process all those messages as out of sequence.
+        for (int i = 0; i < OUT_OF_SEQUENCE_OFFSETS; i++) {
+            offsetList.add(i + "");
+        }
+        outOfSequenceOffset.setOffset(offsetList);
+        mockOutOfSeqOffsetRepository(OUT_OF_SEQ_TOPIC, outOfSequenceOffset);
+    }
+
+    private void mockEmptyOffsetData() throws Exception {
+        OutOfSequenceOffset outOfSequenceOffset = new OutOfSequenceOffset();
+        outOfSequenceOffset.setTopic(OUT_OF_SEQ_TOPIC);
+        List<String> offsetList = new ArrayList<>();
         outOfSequenceOffset.setOffset(offsetList);
         mockOutOfSeqOffsetRepository(OUT_OF_SEQ_TOPIC, outOfSequenceOffset);
     }
