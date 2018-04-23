@@ -50,6 +50,7 @@ eventhub:
 assortmentListIndicator:
   - DIRC
   - INIT
+  - MODI
 shouldProcessOutOfSequencePrices: true
 ---
 spring:
