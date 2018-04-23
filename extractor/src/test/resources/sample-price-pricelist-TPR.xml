@@ -3,7 +3,7 @@
     <NS1:Header>
         <MessageId>059e2cc936d011e78a8900001a7618f4</MessageId>
         <CorrelationId>0000001458073084</CorrelationId>
-        <CreatedTimestamp>2017-05-12T07:01:13Z</CreatedTimestamp>
+        <CreatedTimestamp>2018-01-01T00:00:00Z</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I020</InterfaceId>
         <InterfaceName>Article Master Distribution(InclSellingPrice)</InterfaceName>
@@ -36,7 +36,7 @@
         <NS1:AssortmentList>
             <SiteNo>Z205</SiteNo>
             <ArticleNo>000000060121084006</ArticleNo>
-            <ChangeValidFrom>20170511</ChangeValidFrom>
+            <ChangeValidFrom>20180101</ChangeValidFrom>
             <AssortListChangeInd>MODI</AssortListChangeInd>
             <LangCodeInd>E</LangCodeInd>
             <CurrKey>GBP</CurrKey>
@@ -106,9 +106,9 @@
                 </EAN-UPC>
                 <UoMCondition>
                     <CondType>VKA0</CondType>
-                    <ValidFromDate>20170224</ValidFromDate>
+                    <ValidFromDate>20180101</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
-                    <ValidToDate>20170729</ValidToDate>
+                    <ValidToDate>20181231</ValidToDate>
                     <PriceDeactivTime>0000</PriceDeactivTime>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
@@ -119,14 +119,14 @@
                 </UoMCondition>
                 <UoMCondition>
                     <CondType>VKP0</CondType>
-                    <ValidFromDate>20170224</ValidFromDate>
+                    <ValidFromDate>20190101</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
                     <ValidToDate>99991231</ValidToDate>
                     <PriceDeactivTime>0000</PriceDeactivTime>
                     <MarkDownInd>N</MarkDownInd>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
-                        <Amount>23.00</Amount>
+                        <Amount>30.00</Amount>
                         <Quantity>1</Quantity>
                         <CurrencyKey>GBP</CurrencyKey>
                     </UoMConditionValue>

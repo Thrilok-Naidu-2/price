@@ -1,10 +1,16 @@
-package com.marksandspencer.extractor.factory;
+package com.marksandspencer.extractor.factory.price;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.factory.PriceByCurrencyFactory;
+import com.marksandspencer.extractor.factory.PriceByUnitOfPriceFactory;
+import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
+import com.marksandspencer.extractor.factory.PriceInfoBuilder;
+import com.marksandspencer.extractor.factory.PriceInfoFactory;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.math.BigDecimal;
@@ -128,39 +134,13 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static Price getPriceListPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
-	}
-
 	public static Price getWholesalePriceListPrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildWholesalePriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
-	public static Price getPriceListPriceWithTpr() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_CREATED_TIMESTAMP)
-						.validTo(VALID_TO_DATE_1)
-						.amount(new BigDecimal(AMOUNT_13))
-						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
-						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_2)
-						.amount(AMOUNT_23)
-						.build());
-		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
-	}
-
 	public static Price getPriceWithFullAndMarkdown() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE, PRICE_INFO_MARKDOWN_PRICE);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
-	}
-
-	public static Price getOutletPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
@@ -170,7 +150,7 @@ public class PriceFactory {
 	}
 
 	public static Price getPriceWithMainChainAndMultipleCurrencies() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(CURRENCY_EUR, PRICE_INFO_FULL_PRICE, PRICE_INFO_FULL_PRICE_2);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(CURRENCY_EUR, Arrays.asList(PRICE_INFO_FULL_PRICE), Arrays.asList(PRICE_INFO_FULL_PRICE_2));
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
@@ -180,46 +160,8 @@ public class PriceFactory {
 		final PriceInfo oldPriceInfo = basePriceInfo.lastUpdated(PriceValues.CREATED_TIMESTAMP_PAST).build();
 		final PriceInfo oldPriceInfo2 = basePriceInfo2.lastUpdated(PriceValues.CREATED_TIMESTAMP_PAST).build();
 		final PriceHierarchy priceHierarchy1 = PriceHierarchyFactory.buildMulticurrencyPriceListPriceHierarchy(CURRENCY_EUR, oldPriceInfo, oldPriceInfo2);
-		final PriceHierarchy priceHierarchy2 = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(CURRENCY_EUR, new PriceInfoBuilder().build(), new PriceInfoBuilder().amount(AMOUNT_13_BIG_DECIMAL).build());
+		final PriceHierarchy priceHierarchy2 = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(CURRENCY_EUR, Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().amount(AMOUNT_13_BIG_DECIMAL).build()));
 		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy1, priceHierarchy2);
-	}
-
-
-	public static Price getPriceWithMainChainSiteAndTpr() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_CREATED_TIMESTAMP)
-						.validTo(VALID_TO_DATE_1)
-						.amount(new BigDecimal(AMOUNT_13))
-						.priceTypeCondition(PriceEnums.ConditionType.TPR)
-						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_2)
-						.amount(AMOUNT_23)
-						.build()
-		);
-
-		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
-	}
-
-	public static Price getPriceListPriceWithCurrentAndFutureDatedRecords() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
-				new PriceInfoBuilder()
-					.validFrom(VALID_FROM_DATE_DEFAULT)
-					.validTo(VALID_FROM_DATE_DEFAULT.plusMonths(2))
-					.lastUpdated(PriceValues.CREATED_TIMESTAMP_FAR_FUTURE)
-					.messageId(PRICELIST_MESSAGE_ID)
-					.build(),
-				new PriceInfoBuilder()
-					.validFrom(VALID_FROM_DATE_DEFAULT.plusMonths(2).plusDays(1))
-					.amount(new BigDecimal(AMOUNT_13))
-					.lastUpdated(PriceValues.CREATED_TIMESTAMP_FAR_FUTURE)
-					.messageId(PRICELIST_MESSAGE_ID)
-					.build()
-		);
-
-		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP_FAR_FUTURE, priceHierarchy);
 	}
 
 	public static Price getPriceListAndOrganisationPrice() {
@@ -260,37 +202,6 @@ public class PriceFactory {
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
-	//Factory to Test Date Split
-	public static Price getPriceWithPriceListHierarchyTypeAndPastAndFutureDates() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_DEFAULT)
-						.validTo(VALID_TO_DATE_1)
-						.amount(new BigDecimal(AMOUNT_13))
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_2)
-						.validTo(VALID_TO_DATE_2)
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
-						.amount(AMOUNT_23)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_3)
-						.validTo(VALID_TO_DATE_3)
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
-						.amount(new BigDecimal(AMOUNT_13))
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_4)
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
-						.amount(AMOUNT_23)
-						.build()
-		);
-
-		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP_FUTURE, priceHierarchy);
-	}
-
 	public static Price getOrganisationPrice() {
 		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PRICE_INFO_FULL_PRICE);
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, organisationPriceHierarchy);
@@ -315,20 +226,38 @@ public class PriceFactory {
 		final PriceHierarchy storePriceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 
-		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, mainchainPriceHierarchy, storePriceHierarchy);
+		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, storePriceHierarchy, mainchainPriceHierarchy);
 	}
 
 	public static Price getPriceWithMainChainSiteAndRetailAndTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_5)
-						.validTo(VALID_TO_DATE_5)
+						.validFrom(VALID_FROM_DATE_5) // 2017-02-24
+						.validTo(VALID_TO_DATE_5) // 2017-12-30
 						.amount(new BigDecimal(AMOUNT_13))
 						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
 						.build(),
 				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_1)
-						.validTo(VALID_TO_DATE_DEFAULT)
+						.validFrom(VALID_FROM_DATE_1) // 2017-02-24
+						.validTo(VALID_TO_DATE_DEFAULT) // 9999-12-31
+						.amount(AMOUNT_23)
+						.build()
+		);
+
+		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
+	}
+
+	public static Price getExpectedPriceWithMainChainSiteAndRetailAndTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_1) // 2017-02-24
+						.validTo(VALID_TO_DATE_5) // 2017-12-30
+						.amount(new BigDecimal(AMOUNT_13))
+						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_5.plus(1, ChronoUnit.DAYS)) // 2017-12-31
+						.validTo(VALID_TO_DATE_DEFAULT) // 9999-12-31
 						.amount(AMOUNT_23)
 						.build()
 		);
@@ -339,7 +268,7 @@ public class PriceFactory {
 	public static Price getPriceWithTimestampUpdatedValidityDatesWithMainChainSiteAndRetailAndTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
-						.validFrom(PriceValues.VALID_FROM)
+						.validFrom(PriceValues.START_OF_2018)
 						.validTo(VALID_TO_DATE_5)
 						.amount(new BigDecimal(AMOUNT_13))
 						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
@@ -352,24 +281,6 @@ public class PriceFactory {
 		);
 
 		return PriceFactory.buildPrice(CREATED_TIMESTAMP_RETAIL_TPR, priceHierarchy);
-	}
-
-	public static Price getExpectedPriceWithMainChainSiteAndRetailAndTpr() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
-				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_1)
-						.validTo(VALID_TO_DATE_5)
-						.amount(new BigDecimal(AMOUNT_13))
-						.priceTypeCondition(PRICE_TYPE_INDICATOR_PROMOTIONAL)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_5.plus(1, ChronoUnit.DAYS))
-						.validTo(VALID_TO_DATE_DEFAULT)
-						.amount(AMOUNT_23)
-						.build()
-		);
-
-		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
 	public static Price getPriceWithDirc() {
@@ -411,25 +322,35 @@ public class PriceFactory {
 	}
 
 	public static Price getPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active) {
-		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfo());
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build());
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
 						priceByCurrency
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 
 	}
 
 	public static Price getPriceWithEaAndKgmUoms() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
-						PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfo())
+						PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
 				), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
-						PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfo())
+						PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
+	public static Price getPriceWithMultipleCurrenciesInDifferentDateRange() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy("Z205", PriceEnums.Level.PRICELIST,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
+					PriceByCurrencyFactory.buildPriceByCurrency("GBP", PriceInfoFactory.buildPriceInfo()),
+					PriceByCurrencyFactory.buildPriceByCurrency("EUR", PriceInfoFactory.buildAlternativePriceInfo())
+				)
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_FUTURE, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
 
