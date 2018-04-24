@@ -13,14 +13,16 @@ import com.marksandspencer.utils.middleware.domain.M031;
 import com.marksandspencer.utils.middleware.domain.M032;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
+import com.netflix.hystrix.Hystrix;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
-import org.junit.After;
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
+import org.junit.After;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -29,7 +31,9 @@ import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -42,7 +46,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
 @ActiveProfiles("test")
+@DirtiesContext
 public class PriceIntegrationTest {
 	@Autowired
 	private Listener listener;
@@ -50,8 +56,8 @@ public class PriceIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
-	@Autowired
-	private M031Service m031Service;
+    @Autowired
+    private M031Service m031Service;
 
 	@Autowired
 	private M032Service m032Service;
@@ -69,7 +75,7 @@ public class PriceIntegrationTest {
 
 	private final String storePriceMessageInit = "sample-price-store-init.xml";
 
-	private static String articleNoDIRC = "000000000022335090";
+    private static String articleNoDIRC = "000000000022335090";
 
 	private final String organisationPriceMessage = "sample-price-organisation.xml";
 
@@ -78,10 +84,10 @@ public class PriceIntegrationTest {
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-	@Value("${kafka.i0020.topic}")
+	@Value("${kafka.topic.i0020}")
 	private String i0020Topic;
 
-	@Value("${kafka.i0165.topic}")
+	@Value("${kafka.topic.i0165}")
 	private String i0165Topic;
 
 	@Value("${kafka.timeout}")
@@ -134,7 +140,12 @@ public class PriceIntegrationTest {
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
-		priceRepository.delete(articleNoDIRC);
+        priceRepository.delete(articleNoDIRC);
+	}
+
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
 	}
 
 	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
@@ -191,17 +202,17 @@ public class PriceIntegrationTest {
 		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(priceFileWithDirc);
-		processMessage(i0020Topic);
-		assertResponseForDirc();
-	}
+	    processMessage(i0020Topic);
+	    assertResponseForDirc();
+    }
 
-	private void addMessageFromFile(final String message) throws Exception {
+    private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
 		priceMessage.add(messageFromFile);
 	}
 
 	private void processMessage(String topic) throws Exception {
-		for (String messageFromFile : priceMessage) {
+		for (String messageFromFile:priceMessage) {
 			putMessageOnKafka(topic, messageFromFile);
 			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 			listener.resetLatch();
@@ -227,13 +238,13 @@ public class PriceIntegrationTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertResponseForDirc() {
-		final Price expectedPrice = PriceFactory.getPriceWithDirc();
-		final Price actuPrice = findByArticleNo(articleNoDIRC);
-		assertObjectsHaveSameData(expectedPrice, actuPrice);
-	}
+    private void assertResponseForDirc() {
+        final Price expectedPrice = PriceFactory.getPriceWithDirc();
+        final Price actuPrice = findByArticleNo(articleNoDIRC);
+        assertObjectsHaveSameData(expectedPrice, actuPrice);
+    }
 
-	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
+    private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
 		assertThat(diff.getChanges()).hasSize(0);

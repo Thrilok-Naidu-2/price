@@ -1,0 +1,33 @@
+package com.marksandspencer.extractor.processor;
+
+import com.marksandspencer.extractor.domain.persistence.Price;
+import org.jboss.logging.MDC;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.List;
+
+public abstract class AbstractPriceUpdateProcessor {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    public void processPriceList(List<Price> priceList, String messageId, String topic, String offset) {
+        final int priceSize = (priceList != null ? priceList.size() : 0);
+
+        logger.info(priceSize + " prices found.");
+
+        if (priceSize > 0) {
+            logger.info("Now attempting to save all " + priceSize + " prices found");
+            int index = 1;
+            for (Price price : priceList) {
+                MDC.put("productID", price.getProductId());
+                logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
+                processLatestPrices(price, messageId, topic, offset);
+                index++;
+            }
+        }
+    }
+
+    abstract void processLatestPrices(final Price newPrice, String messageId, String topic, String offset);
+
+}

@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.math.BigDecimal;
+import java.util.List;
 
 public class PriceByCurrency {
 
@@ -12,11 +12,7 @@ public class PriceByCurrency {
 	private String currency;
 
 	@JsonProperty
-	private BigDecimal amount;
-
-	@JsonProperty
-	private int unitQty;
-
+	private List<PriceInfo> priceInfoList;
 
 	public String getCurrency() {
 		return currency;
@@ -26,28 +22,20 @@ public class PriceByCurrency {
 		this.currency = currency;
 	}
 
-	public BigDecimal getAmount() {
-		return amount;
+	public List<PriceInfo> getPriceInfoList() {
+		return priceInfoList;
 	}
 
-	public void setAmount(BigDecimal amount) {
-		this.amount = amount;
+	public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
+		this.priceInfoList = priceInfoList;
 	}
 
-	public int getUnitQty() {
-		return unitQty;
-	}
-
-	public void setUnitQty(int unitQty) {
-		this.unitQty = unitQty;
-	}
 
 	@Override
 	public String toString() {
 		return "PriceByCurrency{"
 				+ "currency='" + currency + '\''
-				+ "amount='" + amount.toString() + '\''
-				+ ", unitQty='" + unitQty + '\''
+				+ "priceInfoList='" + priceInfoList + '\''
 				+ '}';
 	}
 
@@ -61,8 +49,7 @@ public class PriceByCurrency {
 
 		return new EqualsBuilder()
 				.append(currency, priceByCurrency.currency)
-				.append(amount, priceByCurrency.amount)
-				.append(unitQty, priceByCurrency.unitQty)
+				.append(priceInfoList, priceByCurrency.priceInfoList)
 				.isEquals();
 	}
 
@@ -71,8 +58,7 @@ public class PriceByCurrency {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(currency)
-				.append(amount)
-				.append(unitQty)
+				.append(priceInfoList)
 				.toHashCode();
 	}
 }
