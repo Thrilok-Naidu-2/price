@@ -7,7 +7,7 @@ import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.junit.Before;
 import org.junit.Test;
@@ -18,10 +18,10 @@ import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
 
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.when;
 
@@ -53,21 +53,21 @@ public class ResponseBuilderTest {
 	@Mock
 	DataExtractStatus dataExtractStatus;
 
-	@Mock
-	private ExtractTimeUtils extractTimeUtils;
-
 	@Mock(name = "retailPriceBlobManagerJson")
 	private BlobManager jsonBlobManager;
 
 	@Mock(name = "retailPriceBlobManagerZipped")
 	private BlobManager zipBlobManager;
 
+    @Mock
+    private DataExtractTimeUtils dataExtractTimeUtils;
+
 	private ResponseBuilder responseBuilder;
 
 	// Had to set constructor here so the correct blobmanagers are initialised
 	@Before
 	public void setup() {
-		responseBuilder = new ResponseBuilder(extractTimeUtils, jsonBlobManager, zipBlobManager);
+		responseBuilder = new ResponseBuilder(dataExtractTimeUtils, jsonBlobManager, zipBlobManager);
 	}
 
 	@Test
@@ -80,11 +80,11 @@ public class ResponseBuilderTest {
 		testOngoingResponseCreation(IN_PROGRESS);
 	}
 
-	private void testOngoingResponseCreation(ExtractStatus extractStatus) {
-		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus);
+    private void testOngoingResponseCreation(ExtractStatus extractStatus) {
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus);
 
-		when(extractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
-		when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
+        when(dataExtractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
+        when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 		when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIPPED_URL);
 
 		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
@@ -94,10 +94,10 @@ public class ResponseBuilderTest {
 	}
 
 	@Test
-	public void createCompletedReponse() {
+	public void createCompletedResponse() {
 		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED);
 
-		when(extractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
+		when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
 		when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 		when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIPPED_URL);
 

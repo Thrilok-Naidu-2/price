@@ -36,12 +36,13 @@ dependencies {
     compile "ch.qos.logback:logback-access:1.2.1"
     compile "com.microsoft.azure:azure-storage:5.3.1"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
+    compile group: 'commons-io', name: 'commons-io', version: '2.5'
+    compile 'joda-time:joda-time:2.9.4'
 
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
     compile "com.marksandspencer:blob-framework:0.4"
     compile "com.marksandspencer:common-utils:0.7"
-
 
     testCompile "junit:junit:4.12"
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"

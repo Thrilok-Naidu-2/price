@@ -16,11 +16,11 @@ import com.marksandspencer.utils.middleware.service.M032Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
-import org.junit.After;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -50,8 +50,8 @@ public class PriceIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
-    @Autowired
-    private M031Service m031Service;
+	@Autowired
+	private M031Service m031Service;
 
 	@Autowired
 	private M032Service m032Service;
@@ -69,7 +69,7 @@ public class PriceIntegrationTest {
 
 	private final String storePriceMessageInit = "sample-price-store-init.xml";
 
-    private static String articleNoDIRC = "000000000022335090";
+	private static String articleNoDIRC = "000000000022335090";
 
 	private final String organisationPriceMessage = "sample-price-organisation.xml";
 
@@ -134,7 +134,7 @@ public class PriceIntegrationTest {
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
-        priceRepository.delete(articleNoDIRC);
+		priceRepository.delete(articleNoDIRC);
 	}
 
 	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
@@ -191,17 +191,17 @@ public class PriceIntegrationTest {
 		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		setAssortmentListIndicatorProperty();
 		addMessageFromFile(priceFileWithDirc);
-	    processMessage(i0020Topic);
-	    assertResponseForDirc();
-    }
+		processMessage(i0020Topic);
+		assertResponseForDirc();
+	}
 
-    private void addMessageFromFile(final String message) throws Exception {
+	private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
 		priceMessage.add(messageFromFile);
 	}
 
 	private void processMessage(String topic) throws Exception {
-		for (String messageFromFile:priceMessage) {
+		for (String messageFromFile : priceMessage) {
 			putMessageOnKafka(topic, messageFromFile);
 			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 			listener.resetLatch();
@@ -227,13 +227,13 @@ public class PriceIntegrationTest {
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-    private void assertResponseForDirc() {
-        final Price expectedPrice = PriceFactory.getPriceWithDirc();
-        final Price actuPrice = findByArticleNo(articleNoDIRC);
-        assertObjectsHaveSameData(expectedPrice, actuPrice);
-    }
+	private void assertResponseForDirc() {
+		final Price expectedPrice = PriceFactory.getPriceWithDirc();
+		final Price actuPrice = findByArticleNo(articleNoDIRC);
+		assertObjectsHaveSameData(expectedPrice, actuPrice);
+	}
 
-    private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
+	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = JaversBuilder.javers().build();
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
 		assertThat(diff.getChanges()).hasSize(0);
