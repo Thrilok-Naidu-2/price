@@ -1,27 +1,17 @@
 package com.marksandspencer.dataextract.domain.mapper.objects;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "currency",
-        "priceInfoList"
-        })
 public class PriceByCurrency {
 
     @JsonProperty
-    @Field("currency")
     private String currency;
 
     @JsonProperty
-    @Field("priceInfoList")
     private List<PriceInfo> priceInfoList;
 
     public String getCurrency() {

@@ -36,6 +36,7 @@ import static org.mockito.Matchers.anyBoolean;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+// TODO These tests have grown very large, making them hard to read and maintain. Refactor required!
 public class PriceServiceTest {
 
     private static final String PRODUCT_ID = "123400";

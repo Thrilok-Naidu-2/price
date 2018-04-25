@@ -1,0 +1,248 @@
+#%RAML 1.0
+title: price-service
+version: v1
+baseUri: http://{host}/api/products/v{apiversion}
+#baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/price/{apiversion}
+description: This is the parent resource for all enterprise services on the price
+baseUriParameters:
+  host:
+    displayName: URI for the service
+    type: string
+    enum: [ "price-service.dev.platform.mnscorp.net", "price-service-stage.dev.platform.mnscorp.net", "price-service.prod.services.mnscorp.net" ]
+  apiversion:
+    displayName: ApiVersion
+    type: string
+    enum: [ "1" ]
+mediaType: application/json
+securitySchemes:
+  basic:
+    description: |
+      This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern] (https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
+    type: Basic Authentication
+securedBy: [basic]
+schemas: 
+  common-error-response-json: !include common/common-error-response.schema.json
+documentation:
+  - title: Overview
+    content: This is the **price service Frontend RESTful web service API**.
+resourceTypes: 
+  general-types: !include common/header-resourcetypes-trait.yaml
+traits: !include common/common-traits.yaml
+/listing:
+  description: |
+    TO BE REMOVED
+    listing of prices
+  type: general-types
+  get:
+    displayName: GET_prices_listing
+    description: This will return a collection list of all the prices and the hypermedia
+    queryParameters:
+      page:
+        displayName: Page number
+        description: Page to be retrieved
+        type: number
+        required: false
+        example: 0
+      size:
+        displayName: Page size
+        description: Page size of page to be retrieved
+        type: number
+        required: false
+        example: 7
+    securedBy: basic
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            schema: !include responses/get-prices-listing-200.schema.json
+            example: !include responses/get-prices-listing-200.example.json
+/retailPrice:
+  description: |
+    This returns the price records as set up by the user against the price hierarchy - i.e. a price per:
+    -   organisation
+    -   price list
+    -   store
+
+    The mandatory inputs are ProductID and the NodeID of the price hierarchy level (i.e. OrganisationID, PriceListID or StoreID).
+    The optional inputs are start and end data if the history of the product price is not required
+
+    By default the price shown here is not the actual retail price, but a price at a hierarchy level
+  /{productId}/{level}/{nodeID}:
+    uriParameters:
+      productId:
+        displayName: Product Id
+        required: true
+        example: "000000060000717004"
+      level:
+        enum: ["ORGANISATION", "PRICELIST", "STORE"]
+        displayName: level
+        required: true
+        description: The price hierarchy level
+      nodeId:
+        displayName: nodeId
+        required: true
+        description: The unique ID of the orgainsation, PriceList or Store
+    get:
+      queryParameters:
+        startDate:
+          displayName: Start Date of prices to check
+          required: false
+          example: "2017-08-20"
+        endDate:
+          displayName: End Date of prices to check
+          required: false
+          example: "2017-08-31"
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        200:
+          body:
+            application/json:
+              schema: !include responses/get-price-200.schema.json
+              example: !include responses/get-price-200.example.json
+  /currentPrice/{productId}/{storeId}:
+    description: |
+      This returns the current retail price of the product on the date specified, based on derived from the pricing rules across the hierarchy:
+      -   organisation
+      -   price list
+      -   store
+
+      The mandatory inputs are ProductID and  LocationID
+      The optional input is the date. Default date is todays date
+    uriParameters:
+      productId:
+        displayName: Product Id
+        required: true
+        example: "000000060000717004"
+      storeId:
+        displayName: storeId
+        required: true
+        description: The store for whch the price is derived
+    post:
+      displayName: POST_Current_Price
+      description: This returns the current retail price of the product on the dates specified. Only a maximum of 20 dates are allowed
+      securedBy: basic
+      is: [with-common-error-responses-json]
+    /{date}:
+      uriParameters:
+        date:
+          displayName: Date for which the price is valid
+          required: true
+          default: currentDate
+          example: "2017-08-31"
+      get:
+        displayName: GET_Current_Price
+        description: This returns the current retail price of the product on the date specified
+        securedBy: basic
+        is: [with-common-error-responses-json]
+  /{priceHierarchy}/{level}/{nodeID}:
+    description: |
+      This returns the children of the nodeId entered
+    uriParameters:
+      priceHierarchy:
+        displayName: priceHierarchy
+        required: true
+      level:
+        enum: ["ORGANISATION", "PRICELIST", "STORE"]
+        displayName: level
+        required: true
+        description: The price hierarchy level
+      nodeId:
+        displayName: nodeId
+        required: true
+        description: The unique ID of the orgainsation, PriceList or Store
+    get:
+      displayName: GET_Current_Price
+      description: This returns the current retail price of the product on the date specified
+      securedBy: basic
+      is: [with-common-error-responses-json]
+/admin:
+  /{productId}:
+    displayName: GetAdminProduct
+    description: Enable admin characteristics related to the price to be viewed and updated
+    type: general-types
+    uriParameters:
+      productId:
+        displayName: ProductId
+        description: Unique product Id code
+        required: true
+        type: string
+        example: "000000020093870003"
+    get:
+      displayName: GET_AdminChar_By_ProdId
+      description: This will return the admin charateristics of a product when called with a Product Id
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      responses:
+        200:
+          body:
+            application/json:
+              schema: !include responses/get-admin-product-200.schema.json
+              example: !include responses/get-admin-product-200.example.json
+        404:
+          body:
+            application/json:
+              schema: common-error-response-json
+              example: |
+                { "message" : "No characteristics with product Id found" }
+  /labelType/{productId}:
+    displayName: PostLabelType
+    description: Update outlet price label type of product by productId
+    type: general-types
+    uriParameters:
+      productId:
+        displayName: ProductId
+        description: Unique product Id code
+        required: true
+        type: string
+        example: "000000020093870003"
+    post:
+      displayName: POST_AdminProduct_By_ProdId_LabelType
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      body:
+        application/json:
+          schema: !include requests/label-type.schema.json
+          example: !include requests/label-type.example.json
+      responses:
+        200:
+          body:
+            application/json:
+              schema: !include common/common-success-response.schema.json
+              example: |
+                { "message" : "The label type of product with ID 000000000000011211 has successfully been updated to J" }
+/dataextract:
+  /retailpricelist:
+    displayName: Extract_all_prices
+    description: Extracting all prices
+    type: general-types
+    get:
+        displayName: GET_all_prices_extract
+        description: Getting the all prices extract
+        securedBy: basic
+        is: [with-common-error-responses-json]
+        queryParameters:
+            salesOrg:
+              displayName: Sales Org
+              description: Sales Organization
+              type: string
+              required: true
+              example: '6000'
+            priceList:
+              displayName: Price List
+              description: Price List
+              type: string
+              required: true
+              example: '21'
+        responses:
+          201:
+            body:
+              application/json:
+                schema: !include responses/get-dataextract-completed-response.schema.json
+                example: !include responses/get-dataextract-completed-response.example.json
+          202:
+            body:
+              application/json:
+                schema: !include responses/get-dataextract-ongoing-response.schema.json
+                example: !include responses/get-dataextract-ongoing-response.example.json
