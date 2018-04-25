@@ -151,7 +151,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      retailCollectionName: Price_v7
+      retailCollectionName: Price_v11
       wholesaleCollectionName:
 
 security:
