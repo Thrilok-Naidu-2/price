@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.blob.exception.ExtractUploadConfirmationException;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
@@ -11,11 +12,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.scheduling.annotation.AsyncResult;
 
+import java.util.Collection;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.Collection;
-import java.util.HashSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
@@ -29,7 +30,9 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final Log logger = LogFactory.getLog(getClass());
 
-	private final BlobManager blobManager;
+	private final BlobManager blobManagerJson;
+
+	private final BlobManager blobManagerZipped;
 
 	private final FailSafeDataExtractStatusHelper statusHelper;
 
@@ -43,15 +46,21 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 	private final PriceProcessorHelper priceProcessorHelper;
 
+	private static final int WAITING_TIME_MS = 300000; //5 MIN
+
+	private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
+
 	public ChunkedAsyncExtractor(
-			BlobManager blobManager,
+			BlobManager blobManagerJson,
+			BlobManager blobManagerZipped,
 			FailSafeDataExtractStatusHelper statusHelper,
 			DataExtractUtils dataExtractUtils,
 			Chunker<T> chunker,
 			FailSafeChunkExtractor chunkExtractor,
 			ChunkedProcessingConfig chunkedProcessingConfig,
 			PriceProcessorHelper priceProcessorHelper) {
-		this.blobManager = blobManager;
+		this.blobManagerJson = blobManagerJson;
+		this.blobManagerZipped = blobManagerZipped;
 		this.statusHelper = statusHelper;
 		this.dataExtractUtils = dataExtractUtils;
 		this.chunker = chunker;
@@ -91,12 +100,27 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 
 			String mergedExtractFile = dataExtractUtils.mergeJsonArrayChunkFiles(chunkExtractFilesInOrder);
 
-			logger.debug("Uploading merged extract: " + mergedExtractFile);
-			blobManager.uploadFile(mergedExtractFile);
+			// zip file
+			String zippedExtractFile = dataExtractUtils.compress(mergedExtractFile);
+
+			try {
+				logger.debug("Uploading merged extract: " + mergedExtractFile);
+				blobManagerJson.uploadFileAndWaitForCompletion(mergedExtractFile , WAITING_TIME_MS , SLEEPING_TIME_MS );
+			} catch (ExtractUploadConfirmationException exception) {
+				logger.error("Merged extract upload confirmation timedout " + exception.getMessage(), exception);
+			}
+
+			try {
+				logger.debug("Uploading zipped extract: " + zippedExtractFile);
+				blobManagerZipped.uploadFileAndWaitForCompletion(zippedExtractFile, WAITING_TIME_MS, SLEEPING_TIME_MS);
+			} catch (ExtractUploadConfirmationException exception) {
+				logger.error("Zipped extract upload confirmation timedout " + exception.getMessage(), exception);
+			}
+			// this is the zip file ... need to make zip the same extract
 
 			statusHelper.setExtractStatusRetryIfFails(COMPLETED);
 
-			deleteTempFiles(chunkExtractFilesInOrder, mergedExtractFile);
+			deleteTempFiles(chunkExtractFilesInOrder, mergedExtractFile, zippedExtractFile);
 
 		} catch (Throwable throwable) {
 			logger.error("Data extract failed", throwable);
@@ -107,10 +131,11 @@ public class ChunkedAsyncExtractor<T> implements AsyncExtractor {
 		return new AsyncResult<>("");
 	}
 
-	private void deleteTempFiles(Collection<String> chunkExtractFiles, String mergedExtractFile) {
+	private void deleteTempFiles(Collection<String> chunkExtractFiles, String mergedExtractFile, String zippedExtractFile) {
 		if (chunkedProcessingConfig.isDeleteTempFiles()) {
 			Set<String> filesToDelete = new HashSet<>(chunkExtractFiles);
 			filesToDelete.add(mergedExtractFile);
+			filesToDelete.add(zippedExtractFile);
 			dataExtractUtils.deleteFilesIgnoreError(filesToDelete);
 		}
 	}
