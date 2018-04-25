@@ -7,7 +7,7 @@ import java.util.ArrayList;
 
 public class OutOfSequenceOffsetFactory {
 
-    private static final String OUT_OF_SEQ_TOPIC = "I0020";
+    public static final String OUT_OF_SEQ_TOPIC = "I0020";
 
     private static final String OUT_OF_SEQ_OFFSET = "0";
 

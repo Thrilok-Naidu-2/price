@@ -90,7 +90,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      retailCollectionName: Price_v9_DIRC_UOM_Test
+      retailCollectionName: Price_v11
       wholesaleCollectionName: Price_wholesale_v2
       authentication-database: admin
 

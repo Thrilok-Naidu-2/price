@@ -183,17 +183,20 @@ public class PriceInfoFactory {
 				.build();
 	}
 
-	public static PriceInfo buildStorePriceInfoList() {
+	public static PriceInfo buildStorePriceInfoList(final String amount) {
 		return new PriceInfoBuilder()
 				.validFrom(PriceValues.VALID_FROM_STORE)
 				.validTo(PriceValues.VALID_TO_STORE)
 				.priceTypeCondition(TEMP_PRICE_REDUCTION)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
-				.amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
-				.currency(PriceValues.CURRENCY)
+				.amount(new BigDecimal(amount))
 				.lastUpdated(LAST_UPDATED_TIMESTAMP)
 				.messageId(STORE_PRICE_MESSAGE_ID)
 				.build();
+	}
+
+	public static PriceInfo buildStorePriceInfoList() {
+		return buildStorePriceInfoList(PriceValues.AMOUNT_MARKDOWN);
 	}
 
 	public static PriceInfo buildStorePriceInfoForMultipleCurrenciesList() {

@@ -3,7 +3,7 @@
     <NS1:Header>
         <MessageId>059e2cc936d011e78a8900001a7618f4</MessageId>
         <CorrelationId>0000001458073084</CorrelationId>
-        <CreatedTimestamp>2017-05-12T07:01:13Z</CreatedTimestamp>
+        <CreatedTimestamp>2017-05-10T07:01:13Z</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I020</InterfaceId>
         <InterfaceName>Article Master Distribution(InclSellingPrice)</InterfaceName>
@@ -108,12 +108,12 @@
                     <CondType>VKP0</CondType>
                     <ValidFromDate>20170512</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
-                    <ValidToDate>20170530</ValidToDate>
+                    <ValidToDate>99991231</ValidToDate>
                     <PriceDeactivTime>0000</PriceDeactivTime>
                     <MarkDownInd>N</MarkDownInd>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
-                        <Amount>30.00</Amount>
+                        <Amount>33.00</Amount>
                         <Quantity>1</Quantity>
                         <CurrencyKey>GBP</CurrencyKey>
                     </UoMConditionValue>
@@ -122,12 +122,12 @@
                     <CondType>VKP0</CondType>
                     <ValidFromDate>20170512</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
-                    <ValidToDate>20170530</ValidToDate>
+                    <ValidToDate>99991231</ValidToDate>
                     <PriceDeactivTime>0000</PriceDeactivTime>
                     <MarkDownInd>N</MarkDownInd>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
-                        <Amount>45.00</Amount>
+                        <Amount>16.00</Amount>
                         <Quantity>1</Quantity>
                         <CurrencyKey>EUR</CurrencyKey>
                     </UoMConditionValue>

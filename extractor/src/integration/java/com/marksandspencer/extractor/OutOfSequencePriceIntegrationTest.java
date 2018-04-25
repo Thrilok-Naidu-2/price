@@ -51,8 +51,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true"})
-@ActiveProfiles("test")
 @DirtiesContext
+@ActiveProfiles("test")
 public class OutOfSequencePriceIntegrationTest {
     @Autowired
     private Listener listener;
@@ -168,6 +168,15 @@ public class OutOfSequencePriceIntegrationTest {
         assertResponseForPriceListPrice();
     }
 
+    @Test
+    public void shouldDeleteOutOfSequenceOffsetAfterProcessing() throws Exception {
+        forMessageType(PriceEnums.AssortmentListIndicator.MODI);
+        setAssortmentListIndicatorProperty();
+        addMessageFromFile(priceListPriceMessage);
+        processMessage(i0020Topic);
+        assertOutOfSequenceForTopicIsEmpty();
+    }
+
     private void addMessageFromFile(final String message) throws Exception {
         final String messageFromFile = FileUtils.readFile(message);
         priceMessage.add(messageFromFile);
@@ -192,6 +201,11 @@ public class OutOfSequencePriceIntegrationTest {
         final Javers javers = JaversBuilder.javers().build();
         final Diff diff = javers.compare(expectedPrice, actualPrice);
         assertThat(diff.getChanges()).hasSize(0);
+    }
+
+    private void assertOutOfSequenceForTopicIsEmpty() {
+        final OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(OutOfSequenceOffsetFactory.OUT_OF_SEQ_TOPIC);
+        assertThat(outOfSequenceOffset.getOffset()).isEmpty();
     }
 
     private Price findByArticleNo(final String productId) {
