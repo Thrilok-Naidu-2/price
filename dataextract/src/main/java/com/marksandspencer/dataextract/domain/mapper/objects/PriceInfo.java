@@ -2,14 +2,12 @@ package com.marksandspencer.dataextract.domain.mapper.objects;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.dataextract.domain.PriceByCurrency;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.time.LocalDate;
-import java.util.List;
 
 
 
@@ -30,13 +28,16 @@ public class PriceInfo {
 	private PriceEnums.ConditionType conditionType;
 
 	@JsonProperty
-	private List<PriceByCurrency> priceByCurrency;
-
-	@JsonProperty
 	private boolean markdownIndicator;
 
 	@JsonProperty
 	private PriceEnums.ConditionTypeSap conditionTypeSap;
+
+	@JsonProperty
+	private String amount;
+
+	@JsonProperty
+	private int unitQty;
 
 	public LocalDate getValidFrom() {
 		return validFrom;
@@ -70,14 +71,6 @@ public class PriceInfo {
 		this.conditionType = conditionType;
 	}
 
-	public List<PriceByCurrency> getPriceByCurrency() {
-		return priceByCurrency;
-	}
-
-	public void setPriceByCurrency(final List<PriceByCurrency> priceByCurrency) {
-		this.priceByCurrency = priceByCurrency;
-	}
-
 	public boolean isMarkdownIndicator() {
 		return markdownIndicator;
 	}
@@ -94,6 +87,22 @@ public class PriceInfo {
 		this.conditionTypeSap = conditionTypeSap;
 	}
 
+	public String getAmount() {
+		return amount;
+	}
+
+	public void setAmount(String amount) {
+		this.amount = amount;
+	}
+
+	public void setUnitQty(int unitQty) {
+		this.unitQty = unitQty;
+	}
+
+	public int getUnitQty() {
+		return unitQty;
+	}
+
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) return true;
@@ -106,9 +115,10 @@ public class PriceInfo {
 				.append(validFrom, priceInfo.validFrom)
 				.append(validTo, priceInfo.validTo)
 				.append(conditionType, priceInfo.conditionType)
-				.append(priceByCurrency, priceInfo.priceByCurrency)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
 				.append(conditionTypeSap, priceInfo.conditionTypeSap)
+				.append(amount, priceInfo.amount)
+				.append(unitQty, priceInfo.unitQty)
 				.isEquals();
 	}
 
@@ -118,9 +128,10 @@ public class PriceInfo {
 				.append(validFrom)
 				.append(validTo)
 				.append(conditionType)
-				.append(priceByCurrency)
 				.append(markdownIndicator)
 				.append(conditionTypeSap)
+				.append(amount)
+				.append(unitQty)
 				.toHashCode();
 	}
 
@@ -130,9 +141,10 @@ public class PriceInfo {
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo + '\''
 				+ ", conditionType='" + conditionType + '\''
-				+ ", priceByCurrency='" + priceByCurrency.toString() + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
 				+ ", conditionTypeSap='" + conditionTypeSap + '\''
+				+ ", amount='" + amount + '\''
+				+ ", unitQty='" + unitQty + '\''
 				+ '}';
 	}
 }
