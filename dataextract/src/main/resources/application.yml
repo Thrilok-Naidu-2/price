@@ -4,9 +4,8 @@ price:
 security:
   ignored: /metrics
   azureConn: false
+spring.profiles.include: 'credentials'
 spring:
-  profiles:
-    include: credentials
   data:
     mongodb:
       host: localhost
@@ -28,6 +27,37 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+
+processing:
+  retailPriceExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 1
+  wholesalePriceExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 1
+
 storage:
   blob:
     account:
@@ -39,14 +69,12 @@ storage:
         storageAccessPolicyName: retailPriceExtractSasPolicy
         containerName:  priceextracts
         blobName: retailprice.json
-        extractInterval:  16
-        estimatedTimeToCreateInSec: 15
+        blobNameZipped: retailprice.json.gz
       wholesalePriceExtract:
         storageAccessPolicyName: wholesalePriceExtractSasPolicy
         containerName:  priceextracts
         blobName: wholesaleprice.json
-        extractInterval:  16
-        estimatedTimeToCreateInSec: 15
+        blobNameZipped: wholesaleprice.json.gz
 
 ---
 spring:
@@ -56,15 +84,6 @@ spring:
       port: 12345
   artemis:
       mode: embedded
-
-storage:
-  blob:
-    resourceContext:
-      retailPriceExtract:
-        estimatedTimeToCreateInSec: 1
-      wholesalePriceExtract:
-        estimatedTimeToCreateInSec: 1
-
 ---
 spring:
   profiles: stage
@@ -73,23 +92,28 @@ spring:
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: stage-es-0001
-      retailCollectionName: Price_v6
+      database: dev-es-0001
+      retailCollectionName: Price_v11
       wholesaleCollectionName: Price_wholesale_v2
       authentication-database: admin
 
 security:
   azureConn: true
 
+processing:
+  retailPriceExtract:
+    estimatedTimeToCreateInSec: 3600
+  wholesalePriceExtract:
+     estimatedTimeToCreateInSec: 3600
+
+
 storage:
   blob:
     resourceContext:
       retailPriceExtract:
         containerName: stage-priceextracts
-        estimatedTimeToCreateInSec: 20
       wholesalePriceExtract:
         containerName: stage-priceextracts
-        estimatedTimeToCreateInSec: 20
 
 ---
 spring:
@@ -100,23 +124,26 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      retailCollectionName: Price_v8_MODI
+      retailCollectionName: Price_v9_DIRC_UOM_Test
       wholesaleCollectionName: Price_wholesale_v2
       authentication-database: admin
 
 security:
   azureConn: true
 
+processing:
+  retailPriceExtract:
+    estimatedTimeToCreateInSec: 3600
+  wholesalePriceExtract:
+     estimatedTimeToCreateInSec: 3600
+
 storage:
   blob:
     resourceContext:
       retailPriceExtract:
         containerName: dev-priceextracts
-        estimatedTimeToCreateInSec: 20
       wholesalePriceExtract:
         containerName: dev-priceextracts
-        estimatedTimeToCreateInSec: 20
-
 ---
 spring:
   profiles: prod
@@ -127,20 +154,23 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      retailCollectionName: Price_v7
+      retailCollectionName: Price_v11
       wholesaleCollectionName:
 
 security:
   azureConn: true
+
+processing:
+  retailPriceExtract:
+    estimatedTimeToCreateInSec: 3600
+  wholesalePriceExtract:
+     estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
     resourceContext:
       retailPriceExtract:
         containerName: prod-priceextracts
-        estimatedTimeToCreateInSec: 20
       wholesalePriceExtract:
         containerName: prod-priceextracts
-        estimatedTimeToCreateInSec: 20
-
 ---

@@ -12,9 +12,9 @@ import org.mockito.runners.MockitoJUnitRunner;
 
 import java.util.List;
 
+import static org.junit.Assert.assertNotNull;
 import static org.mockito.Mockito.when;
 
-//TODO write tests
 @RunWith(MockitoJUnitRunner.class)
 public class PriceProcessorHelperTest {
 
@@ -28,14 +28,13 @@ public class PriceProcessorHelperTest {
 
 	private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
+	private static final String PRICELIST = "21";
 
 	@Test
 	public void getStoresForPriceList() {
-		//TODO this test is not implemented jsut moved the bits that can be reused from another test.
-
 		when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
 		when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
 
+		assertNotNull(priceProcessorHelper.getStoresForPriceList(PRICELIST));
 	}
-
 }

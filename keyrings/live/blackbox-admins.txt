@@ -1,6 +1,7 @@
 aswathy.sidharthan@mnscorp.net
 avinash.premanath@mnscorp.net
 avinash.premanath@tcs.com
+bibin.mathew@marks-and-spencer.com
 blackbox-registry-ci@mainframe-services.marks-and-spencer.com
 elizabeth.colgate@marksandspencer.com
 hisham.hassanpm@marks-and-spencer.com
@@ -13,6 +14,7 @@ oluwagbemileke.afariogun@mnscorp.net
 renganayaki.k.parathalwar@mnscorp.net
 richard.hammans@mnscorp.net
 robert.mcsorley@marks-and-spencer.com
+robert.mcsorley@mnscorp.net
 rohiini.nagarajan@marks-and-spencer.com
 Rohiini.Nagarajan@mnscorp.net
 rohiini.nagarajan@tcs.com

@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
-import com.marksandspencer.dataextract.helper.ExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
@@ -12,13 +12,13 @@ public class DataExtractStatusHelper {
 
     private final DataExtractStatusRepository dataExtractStatusRepository;
 
-    private final ExtractTimeUtils extractTimeUtils;
+    private final DataExtractTimeUtils dataExtractTimeUtils;
 
     private final String extractName;
 
-    public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, ExtractTimeUtils extractTimeUtils, String extractName) {
+    public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, String extractName) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
-        this.extractTimeUtils = extractTimeUtils;
+        this.dataExtractTimeUtils = dataExtractTimeUtils;
         this.extractName = extractName;
     }
 
@@ -32,7 +32,7 @@ public class DataExtractStatusHelper {
             dataExtractStatus = new DataExtractStatus(extractName, null, null);
         }
         dataExtractStatus.setExtractStatus(status);
-        dataExtractStatus.setExtractTime(extractTimeUtils.getCurrentTime());
+        dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
 
         dataExtractStatusRepository.save(dataExtractStatus);
 
@@ -68,7 +68,7 @@ public class DataExtractStatusHelper {
     }
 
     private boolean hasExpired(DataExtractStatus dataExtractStatus) {
-        return extractTimeUtils.hasExpired(dataExtractStatus.getExtractTime());
+        return dataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime());
     }
 
     public String getExtractName() {
