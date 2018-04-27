@@ -54,8 +54,8 @@ public class PriceIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
-    @Autowired
-    private M031Service m031Service;
+	@Autowired
+	private M031Service m031Service;
 
 	@Autowired
 	private M032Service m032Service;
@@ -63,8 +63,8 @@ public class PriceIntegrationTest {
 	@Autowired
 	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
-    @Autowired
-    private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
+	@Autowired
+	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
 	private static String articleNo = "000000060121084006";
 
@@ -101,8 +101,8 @@ public class PriceIntegrationTest {
 	public void setUpBeforeTest() {
 		prepareM031Service();
 		prepareM032Service();
-        prepareOffsetData();
-        preparePriceData();
+		prepareOffsetData();
+		preparePriceData();
 	}
 
 	private void prepareM031Service() {
@@ -122,18 +122,18 @@ public class PriceIntegrationTest {
 	}
 
 	private void preparePriceData() {
-	    Price price = PriceFactory.buildExistingPrice();
-	    priceRepository.save(price);
-    }
-
-    private void prepareOffsetData()  {
-        OutOfSequenceOffset outOfSequenceOffset = OutOfSequenceOffsetFactory.buildOutOfSequenceOffset();
-        outOfSequenceOffsetRepository.save(outOfSequenceOffset);
+		Price price = PriceFactory.buildExistingPrice();
+		priceRepository.save(price);
 	}
 
-    private void mockOutOfSeqOffsetRepository(final String topic, final OutOfSequenceOffset outOfSequenceOffset) throws Exception {
-        when(outOfSequenceOffsetRepository.findOne(topic)).thenReturn(outOfSequenceOffset);
-    }
+	private void prepareOffsetData() {
+		OutOfSequenceOffset outOfSequenceOffset = OutOfSequenceOffsetFactory.buildOutOfSequenceOffset();
+		outOfSequenceOffsetRepository.save(outOfSequenceOffset);
+	}
+
+	private void mockOutOfSeqOffsetRepository(final String topic, final OutOfSequenceOffset outOfSequenceOffset) throws Exception {
+		when(outOfSequenceOffsetRepository.findOne(topic)).thenReturn(outOfSequenceOffset);
+	}
 
 	private void setAssortmentListIndicatorProperty() {
 		assortmentListIndicatorConfig.setAssortmentListIndicator(messageTypes);
@@ -144,7 +144,7 @@ public class PriceIntegrationTest {
 		priceRepository.delete(articleNo);
 	}
 
-	private void forMessageType(final PriceEnums.AssortmentListIndicator  messageType) {
+	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
 		messageTypes.add(messageType);
 	}
 
@@ -157,13 +157,13 @@ public class PriceIntegrationTest {
 		assertResponseForPriceListPrice();
 	}
 
-    private void addMessageFromFile(final String message) throws Exception {
+	private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
 		priceMessage.add(messageFromFile);
 	}
 
 	private void processMessage(String topic) throws Exception {
-		for (String messageFromFile:priceMessage) {
+		for (String messageFromFile : priceMessage) {
 			putMessageOnKafka(topic, messageFromFile);
 			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 			listener.resetLatch();

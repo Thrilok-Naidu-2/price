@@ -10,6 +10,10 @@
       "type": "string",
       "description" : "The location URL of the created blob resource."
     },
+    "zippedResourceUrl": {
+      "type": "string",
+      "description" : "The location URL of the created zipped blob resource."
+    },
     "created": {
       "type": "string",
       "description" : "Timestamp of the data-extract blob creation time. Presented in ISO 8601 date&time format with optional millisecond precision and in UTC time zone: YYYY-MM-DDThh:mm:ss(.sss)Z. Examples: 2017-08-09T10:11:12Z, 2017-08-09T10:11:12.345Z",
@@ -24,6 +28,7 @@
   "required": [
     "status",
     "resourceUrl",
+    "zippedResourceUrl",
     "created",
     "expires"
   ]

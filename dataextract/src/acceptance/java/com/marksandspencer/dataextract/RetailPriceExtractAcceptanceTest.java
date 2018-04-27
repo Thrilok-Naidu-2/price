@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.RetailPriceExtractConfig;
@@ -19,6 +20,7 @@ import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -26,9 +28,9 @@ import java.util.List;
 
 import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
-import static org.hamcrest.core.IsEqual.equalTo;
 
 public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAcceptanceTests {
 
@@ -45,8 +47,12 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
     private RetailPrice bpPrice;
 
     @Autowired
-    @Qualifier("retailPriceBlobContext")
-    private DataExtractBlobContext blobContext;
+    @Qualifier("retailPriceBlobContextJson")
+    private DataExtractBlobContext blobContextJson;
+
+    @Autowired
+    @Qualifier("retailPriceBlobContextZipped")
+    private DataExtractBlobContext blobContextZipped;
 
     @Autowired
     private RetailPriceExtractProcessingConfig processingConfig;
@@ -80,8 +86,13 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
     }
 
     @Override
-    protected DataExtractBlobContext getBlobContext() {
-        return blobContext;
+    protected DataExtractBlobContext getBlobContextJson() {
+        return blobContextJson;
+    }
+
+    @Override
+    protected DataExtractBlobContext getZippedBlobContext() {
+        return blobContextZipped;
     }
 
     @Override
@@ -119,6 +130,18 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
         assertTrue((asList(prices).contains(mappedPrice)));
     }
 
+    @Override
+    protected void assertContentValues(String blobContent) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+
+        com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
+               mapper.readValue(blobContent, com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
+
+        assertThat(prices.length, equalTo(3));
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(bpPrice);
+        assertTrue((asList(prices).contains(mappedPrice)));
+    }
+
     private RetailPrice createTestRetailPrice(String id) {
         bpPrice = PriceFactory.createSalesOrgPriceListPrice(id, LocalDate.now().plusDays(2));
         retailPriceRepository.save(bpPrice);
@@ -141,4 +164,5 @@ public class RetailPriceExtractAcceptanceTest extends AbstractPriceExtractAccept
             testRetailPrices.add(testRetailPrice);
         }
     }
+
 }
