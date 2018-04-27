@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-04/schema#",
   "type": "object",
   "properties": {
-    "products": {
+    "prices": {
       "type": "object",
       "properties": {
         "listing": {
@@ -13,20 +13,12 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "priceId": {
-                    "type": "string"
-                  },
-                  "priceDescription": {
-                    "type": "string"
-                  },
-                  "priceType": {
+                  "productId": {
                     "type": "string"
                   }
                 },
                 "required": [
-                  "priceId",
-                  "priceDescription",
-                  "priceType"
+                  "productId"
                 ]
               }
             },

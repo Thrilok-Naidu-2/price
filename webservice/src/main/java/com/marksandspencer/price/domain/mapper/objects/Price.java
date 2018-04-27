@@ -14,7 +14,7 @@ import java.util.List;
 		"productId",
 		"priceHierarchies",
         })
-public  class Price {
+public class Price {
 
 	@JsonProperty
 	@Id
