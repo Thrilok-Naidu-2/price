@@ -1,8 +1,10 @@
 package com.marksandspencer.dataextract.domain.mapper.objects;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.dataextract.domain.PriceEnums;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -15,10 +17,12 @@ public class PriceInfo {
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate validFrom;
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
 	private LocalDate validTo;
 
 	@JsonProperty

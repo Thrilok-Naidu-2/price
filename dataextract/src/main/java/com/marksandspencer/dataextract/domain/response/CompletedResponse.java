@@ -15,6 +15,7 @@ import java.time.Instant;
 @JsonPropertyOrder({
         "status",
         "resourceUrl",
+        "zippedResourceUrl",
         "created",
         "expires"})
 public class CompletedResponse implements DataExtractResponse {
@@ -25,6 +26,9 @@ public class CompletedResponse implements DataExtractResponse {
     @JsonProperty
     private final String resourceUrl;
 
+    @JsonProperty
+    private final String zippedResourceUrl;
+
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonProperty
     private final Instant created;
@@ -33,9 +37,10 @@ public class CompletedResponse implements DataExtractResponse {
     @JsonProperty
     private final Instant expires;
 
-    public CompletedResponse(final ExtractStatus status, final String resourceUrl, final Instant created, final Instant expires) {
+    public CompletedResponse(final ExtractStatus status, final String resourceUrl, final String zippedSasUrl, final Instant created, final Instant expires) {
         this.status = status;
         this.resourceUrl = resourceUrl;
+        this.zippedResourceUrl = zippedSasUrl;
         this.created = created;
         this.expires = expires;
     }
@@ -46,6 +51,10 @@ public class CompletedResponse implements DataExtractResponse {
 
     public String getResourceUrl() {
         return resourceUrl;
+    }
+
+    public String getZippedResourceUrl() {
+        return zippedResourceUrl;
     }
 
     public Instant getCreated() {
@@ -67,6 +76,7 @@ public class CompletedResponse implements DataExtractResponse {
         return new EqualsBuilder()
                 .append(status, that.status)
                 .append(resourceUrl, that.resourceUrl)
+                .append(zippedResourceUrl, that.zippedResourceUrl)
                 .append(created, that.created)
                 .append(expires, that.expires)
                 .isEquals();
@@ -77,6 +87,7 @@ public class CompletedResponse implements DataExtractResponse {
         return new HashCodeBuilder(17, 37)
                 .append(status)
                 .append(resourceUrl)
+                .append(zippedResourceUrl)
                 .append(created)
                 .append(expires)
                 .toHashCode();
@@ -87,6 +98,7 @@ public class CompletedResponse implements DataExtractResponse {
         return "CompletedResponse{"
                 + "status=" + status
                 + ", resourceUrl='" + resourceUrl + '\''
+                + ", zippedResourceUrl='" + zippedResourceUrl + '\''
                 + ", created=" + created
                 + ", expires=" + expires
                 + '}';

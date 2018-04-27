@@ -15,6 +15,7 @@ import java.time.Instant;
 @JsonPropertyOrder({
         "status",
         "resourceUrl",
+        "zippedResourceUrl",
         "started",
         "expected"})
 public class OngoingResponse implements DataExtractResponse {
@@ -25,6 +26,9 @@ public class OngoingResponse implements DataExtractResponse {
     @JsonProperty
     private final String resourceUrl;
 
+    @JsonProperty
+    private final String zippedResourceUrl;
+
     @JsonSerialize(using = CustomInstantIsoSerializer.class)
     @JsonProperty
     private final Instant started;
@@ -33,9 +37,10 @@ public class OngoingResponse implements DataExtractResponse {
     @JsonProperty
     private final Instant expected;
 
-    public OngoingResponse(final ExtractStatus status, final String resourceUrl, final Instant started, final Instant expected) {
+    public OngoingResponse(final ExtractStatus status, final String resourceUrl, final String zippedSasUrl, final Instant started, final Instant expected) {
         this.status = status;
         this.resourceUrl = resourceUrl;
+        this.zippedResourceUrl = zippedSasUrl;
         this.started = started;
         this.expected = expected;
     }
@@ -46,6 +51,10 @@ public class OngoingResponse implements DataExtractResponse {
 
     public String getResourceUrl() {
         return resourceUrl;
+    }
+
+    public String getZippedResourceUrl() {
+        return zippedResourceUrl;
     }
 
     public Instant getStarted() {
@@ -67,6 +76,7 @@ public class OngoingResponse implements DataExtractResponse {
         return new EqualsBuilder()
                 .append(status, that.status)
                 .append(resourceUrl, that.resourceUrl)
+                .append(zippedResourceUrl, that.zippedResourceUrl)
                 .append(started, that.started)
                 .append(expected, that.expected)
                 .isEquals();
@@ -77,6 +87,7 @@ public class OngoingResponse implements DataExtractResponse {
         return new HashCodeBuilder(17, 37)
                 .append(status)
                 .append(resourceUrl)
+                .append(zippedResourceUrl)
                 .append(started)
                 .append(expected)
                 .toHashCode();
@@ -87,6 +98,7 @@ public class OngoingResponse implements DataExtractResponse {
         return "OngoingResponse{"
                 + "status=" + status
                 + ", resourceUrl='" + resourceUrl + '\''
+                + ", zippedResourceUrl='" + zippedResourceUrl + '\''
                 + ", started=" + started
                 + ", expected=" + expected
                 + '}';
