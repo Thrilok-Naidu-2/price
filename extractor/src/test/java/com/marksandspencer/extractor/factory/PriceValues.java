@@ -33,7 +33,6 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP_MODI = InstantUtils.fromIsoDateTime("2018-04-10T17:31:51Z");
 
-
     public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
 
     public static final String VALID_FROM_STRING = "20170512";

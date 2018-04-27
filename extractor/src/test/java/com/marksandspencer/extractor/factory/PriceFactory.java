@@ -264,7 +264,7 @@ public class PriceFactory {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205,
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
-					priceByCurrency)
+						priceByCurrency)
 		);
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
