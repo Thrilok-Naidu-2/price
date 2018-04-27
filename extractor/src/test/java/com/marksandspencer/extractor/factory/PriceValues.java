@@ -31,7 +31,7 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP_DIRC = InstantUtils.fromIsoDateTime("2017-06-20T08:26:11Z");
 
-    public static final Instant CREATED_TIMESTAMP_DIRC1 = InstantUtils.fromIsoDateTime("2018-04-10T17:26:51Z");
+    public static final Instant CREATED_TIMESTAMP_MODI = InstantUtils.fromIsoDateTime("2018-04-10T17:31:51Z");
 
 
     public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
@@ -61,20 +61,24 @@ public final class PriceValues {
     public static final String AMOUNT = "30.00";
 
     public static final String AMOUNT_MARKDOWN = "13.00";
-
+    
     public static final String CURRENCY = "GBP";
 
     public static final String QUANTITY = "1";
 
+    public static final String SITE_REFERENCE_ORGANISATION = "Z200";
+
     public static final String NODE_ID_ORGANISATION = "1000";
+
+    public static final String SITE_REFERENCE_PRICE_LIST = "Z205";
 
     public static final String NODE_ID_PRICE_LIST = "05";
 
     public static final String NODE_ID_STORE = "0000002148";
 
-    public static final String SITE_REFERENCE_ORGANISATION = "Z200";
+    public static final String SITE_REFERENCE_PRICE_LIST_WHOLESALE = "Z531";
 
-    public static final String SITE_REFERENCE_PRICE_LIST = "Z205";
+    public static final String NODE_ID_PRICE_LIST_WHOLESALE = "31";
 
     private PriceValues() {}
 

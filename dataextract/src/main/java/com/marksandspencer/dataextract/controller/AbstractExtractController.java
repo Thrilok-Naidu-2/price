@@ -32,7 +32,14 @@ public abstract class AbstractExtractController {
     }
 
     protected ResponseEntity<DataExtractResponse> getDataExtract(String salesOrg, String priceList)  {
-        validateSalesOrg(salesOrg);
+
+        /**
+         * Commenting out validation of SalesOrg.
+         * Chunker has now been implemented on Price service extract.
+         * Remove this code in next iteration.
+         **/
+
+        // validateSalesOrg(salesOrg);
 
         DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList);
 
