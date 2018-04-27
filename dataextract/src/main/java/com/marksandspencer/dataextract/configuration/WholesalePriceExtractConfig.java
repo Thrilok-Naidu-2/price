@@ -20,6 +20,7 @@ import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import com.marksandspencer.dataextract.service.PriceFilterPostProcessor;
 import com.marksandspencer.dataextract.service.PriceProcessorHelper;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -32,17 +33,32 @@ public class WholesalePriceExtractConfig {
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_RECORD_NAME = "wholesaleprice";
 
-	@Bean
-	public DataExtractBlobContext wholesalePriceBlobContext(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}") final String blobName,
-												 @Value("${storage.blob.resourceContext.wholesalePriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-												 @Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}") final String containerName,
-												 WholesalePriceExtractProcessingConfig	processingConfig) {
+	@Bean("wholesalePriceBlobContextJson")
+	public DataExtractBlobContext wholesalePriceBlobContextJson(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobName}") final String blobName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}") final String containerName,
+	                                                            WholesalePriceExtractProcessingConfig processingConfig) {
 		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
 	}
 
-	@Bean
-	public BlobManager wholesalePriceBlobManager(CloudBlobService cloudBlobService, BlobContext wholesalePriceBlobContext) {
-		return new BlobManager(cloudBlobService, wholesalePriceBlobContext);
+	@Bean("wholesalePriceBlobContextZipped")
+	public DataExtractBlobContext wholesalePriceBlobContextZipped(@Value("${storage.blob.resourceContext.wholesalePriceExtract.blobNameZipped}") final String blobName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+	                                                 @Value("${storage.blob.resourceContext.wholesalePriceExtract.containerName}") final String containerName,
+	                                                              WholesalePriceExtractProcessingConfig	processingConfig) {
+		return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
+	}
+
+	@Bean("wholesalePriceBlobManagerJson")
+	public BlobManager wholesalePriceBlobManagerJson(CloudBlobService cloudBlobService,
+	                                                 @Qualifier(value = "wholesalePriceBlobContextJson") BlobContext wholesalePriceBlobContextJson) {
+		return new BlobManager(cloudBlobService, wholesalePriceBlobContextJson);
+	}
+
+	@Bean("wholesalePriceBlobManagerZipped")
+	public BlobManager wholesalePriceBlobManagerZipped(CloudBlobService cloudBlobService,
+	                                                 @Qualifier(value = "wholesalePriceBlobContextZipped") BlobContext wholesalePriceBlobContextZipped) {
+		return new BlobManager(cloudBlobService, wholesalePriceBlobContextZipped);
 	}
 
 	@Bean
@@ -56,15 +72,16 @@ public class WholesalePriceExtractConfig {
 	}
 
 	@Bean
-	public ResponseBuilder wholesalePriceResponseBuilder(DataExtractTimeUtils wholesalePriceExtractDataExtractTimeUtils, BlobManager wholesalePriceBlobManager) {
-		return new ResponseBuilder(wholesalePriceExtractDataExtractTimeUtils, wholesalePriceBlobManager);
+	public ResponseBuilder wholesalePriceResponseBuilder(DataExtractTimeUtils wholesalePriceExtractDataExtractTimeUtils,
+				@Qualifier(value = "wholesalePriceBlobManagerJson") BlobManager wholesalePriceBlobManagerJson,
+				@Qualifier(value = "wholesalePriceBlobManagerZipped") BlobManager wholesalePriceBlobManagerZipped) {
+		return new ResponseBuilder(wholesalePriceExtractDataExtractTimeUtils, wholesalePriceBlobManagerJson, wholesalePriceBlobManagerZipped);
 	}
 
 	@Bean
 	public DataExtractStatusHelper wholesalePriceExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
 			DataExtractTimeUtils wholesalePriceExtractDataExtractTimeUtils) {
-
 		return new DataExtractStatusHelper(dataExtractStatusRepository, wholesalePriceExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME);
 	}
 
@@ -77,7 +94,6 @@ public class WholesalePriceExtractConfig {
 	public FailSafeDataExtractStatusHelper wholesalePriceExtractFailSafeDataExtractStatusHelper(
 			DataExtractStatusHelper wholesalePriceExtractDataExtractStatusHelper,
 			FailSafeProcessor wholesalePriceExtractFailSafeProcessor) {
-
 		return new FailSafeDataExtractStatusHelper(wholesalePriceExtractDataExtractStatusHelper, wholesalePriceExtractFailSafeProcessor);
 	}
 
@@ -98,14 +114,15 @@ public class WholesalePriceExtractConfig {
 
 	@Bean
 	public ChunkedAsyncExtractor<WholesalePrice> wholesalePriceExtractChunkedAsyncExtractor(
-			BlobManager wholesalePriceBlobManager,
+			@Qualifier(value = "wholesalePriceBlobManagerJson") BlobManager wholesalePriceBlobManagerJson,
+			@Qualifier(value = "wholesalePriceBlobManagerZipped") BlobManager wholesalePriceBlobManagerZipped,
 			FailSafeDataExtractStatusHelper wholesalePriceExtractFailSafeDataExtractStatusHelper,
 			DataExtractUtils wholesalePriceExtractDataExtractUtils,
 			Chunker<WholesalePrice> wholesalePriceExtractChunker,
 			FailSafeChunkExtractor<WholesalePrice> wholesalePriceExtractFailSafeChunkExtractor,
 			WholesalePriceExtractProcessingConfig processingConfig,
 			PriceProcessorHelper priceProcessorHelper) {
-		return new ChunkedAsyncExtractor<>(wholesalePriceBlobManager, wholesalePriceExtractFailSafeDataExtractStatusHelper, wholesalePriceExtractDataExtractUtils,
+		return new ChunkedAsyncExtractor<>(wholesalePriceBlobManagerJson, wholesalePriceBlobManagerZipped, wholesalePriceExtractFailSafeDataExtractStatusHelper, wholesalePriceExtractDataExtractUtils,
 				wholesalePriceExtractChunker, wholesalePriceExtractFailSafeChunkExtractor, processingConfig, priceProcessorHelper);
 	}
 

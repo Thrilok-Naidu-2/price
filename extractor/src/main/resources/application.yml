@@ -51,7 +51,7 @@ assortmentListIndicator:
   - DIRC
   - INIT
   - MODI
-shouldProcessOutOfSequencePrices: true
+shouldProcessOutOfSequencePrices: false
 ---
 spring:
   profiles: dev

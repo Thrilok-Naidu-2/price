@@ -55,7 +55,7 @@ public abstract class AbstractExtractController {
 
         logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
 
-        DataExtractResponse dataExtractResponse = responseBuilder.createErrorReponse(ERROR_MESSAGE_HEAD + uuid);
+        DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
 
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
     }

@@ -353,7 +353,7 @@ public class OutOfSequencePriceAcceptanceTest {
 
     private void assertActualIsExpected() {
         final Price actual = findByArticleNo(articleNo);
-        Assert.assertEquals(expected.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().size(), actual.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().size());
+        Assert.assertEquals(expected.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrencyList().get(0).getPriceInfoList().size(), actual.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrencyList().get(0).getPriceInfoList().size());
         Assert.assertEquals(expected, actual);
     }
 

@@ -5,9 +5,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.util.List;
 
 public class PriceInfo {
 
@@ -27,13 +27,16 @@ public class PriceInfo {
 	private PriceEnums.ConditionType conditionType;
 
 	@JsonProperty
-	private List<PriceByCurrency> priceByCurrencyList;
-
-	@JsonProperty
 	private boolean markdownIndicator;
 
 	@JsonProperty
 	private PriceEnums.ConditionTypeSap conditionTypeSap;
+
+	@JsonProperty
+	private int unitQty;
+
+	@JsonProperty
+	private BigDecimal amount;
 
 	public LocalDate getValidFrom() {
 		return validFrom;
@@ -49,14 +52,6 @@ public class PriceInfo {
 
 	public void setValidTo(final LocalDate validTo) {
 		this.validTo = validTo;
-	}
-
-	public List<PriceByCurrency> getPriceByCurrencyList() {
-		return priceByCurrencyList;
-	}
-
-	public void setPriceByCurrencyList(final List<PriceByCurrency> priceByCurrencyList) {
-		this.priceByCurrencyList = priceByCurrencyList;
 	}
 
 	public PriceEnums.ConditionType getConditionType() {
@@ -99,6 +94,22 @@ public class PriceInfo {
 		this.messageId = messageId;
 	}
 
+	public BigDecimal getAmount() {
+		return amount;
+	}
+
+	public void setAmount(BigDecimal amount) {
+		this.amount = amount;
+	}
+
+	public int getUnitQty() {
+		return unitQty;
+	}
+
+	public void setUnitQty(int unitQty) {
+		this.unitQty = unitQty;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceInfo{"
@@ -107,9 +118,10 @@ public class PriceInfo {
 				+ ", lastUpdated='" + lastUpdated.toString() + '\''
 				+ ", messageId='" + messageId.toString() + '\''
 				+ ", conditionType='" + conditionType + '\''
-				+ ", priceByCurrencyList='" + priceByCurrencyList.toString() + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
 				+ ", conditionTypeSap='" + conditionTypeSap + '\''
+				+ ", amount='" + amount.toString() + '\''
+				+ ", unitQty='" + unitQty + '\''
 				+ '}';
 	}
 
@@ -127,9 +139,10 @@ public class PriceInfo {
 				.append(lastUpdated, priceInfo.lastUpdated)
 				.append(messageId, priceInfo.messageId)
 				.append(conditionType, priceInfo.conditionType)
-				.append(priceByCurrencyList, priceInfo.priceByCurrencyList)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
 				.append(conditionTypeSap, priceInfo.conditionTypeSap)
+				.append(amount, priceInfo.amount)
+				.append(unitQty, priceInfo.unitQty)
 				.isEquals();
 	}
 
@@ -141,9 +154,10 @@ public class PriceInfo {
 				.append(lastUpdated)
 				.append(messageId)
 				.append(conditionType)
-				.append(priceByCurrencyList)
 				.append(markdownIndicator)
 				.append(conditionTypeSap)
+				.append(amount)
+				.append(unitQty)
 				.toHashCode();
 	}
 }
