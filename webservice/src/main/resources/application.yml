@@ -6,6 +6,8 @@ security:
   ignored: /metrics
 spring.profiles.include: 'credentials'
 spring:
+  profiles:
+    active: dev
   data:
     mongodb:
       host: localhost
