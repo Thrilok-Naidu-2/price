@@ -50,8 +50,15 @@ spring:
 security:
   azureConn: true
 
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      port: 27027
 
 ---
+
 spring:
   profiles: stage
   data:
