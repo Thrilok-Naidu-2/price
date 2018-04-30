@@ -32,7 +32,6 @@ dependencies {
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
     testCompile "junit:junit:4.12"
 
-    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.0"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
