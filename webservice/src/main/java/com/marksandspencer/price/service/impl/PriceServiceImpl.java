@@ -23,6 +23,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -95,6 +96,24 @@ public class PriceServiceImpl implements PriceService {
 		}
 
 		prices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
+		return mappedPrices;
+	}
+
+	@Override
+	public List<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPrice(String productId, PriceEnums.Level level, String nodeId, LocalDate today) {
+		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
+		final List<Price> nodePrices = priceRetriever.getPrices(Arrays.asList(productId), nodeId);
+		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
+		List<com.marksandspencer.price.domain.mapper.objects.current.Price> mappedPrices =  new ArrayList<>();
+		List<Price> prices;
+
+		if (CommonUtils.hasEmptyObjects(today, today)) {
+			prices = nodePrices;
+		} else {
+			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, today, today)).collect(Collectors.toList());
+		}
+
+		prices.forEach( (price) -> mappedPrices.add(PriceMapper.mapToCurrentPrice(price, nodeId, today)) );
 		return mappedPrices;
 	}
 

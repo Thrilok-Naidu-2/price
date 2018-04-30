@@ -1,0 +1,140 @@
+package com.marksandspencer.price.domain.mapper.objects.current;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.price.domain.PriceByCurrency;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Field;
+
+import java.time.LocalDate;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder( {
+		"productId",
+		"nodeID",
+		"date",
+		"priceByCurrency",
+		"unitOfPrice",
+		"markdownIndicator"
+        })
+public class Price {
+
+	@JsonProperty
+	@Id
+	private String productId;
+
+	@JsonProperty
+	private String nodeID;
+
+	@JsonProperty
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@Field(value = "date")
+	private LocalDate date;
+
+	@JsonProperty
+	private PriceByCurrency priceByCurrency;
+
+	@JsonProperty
+	@Field(value = "unitOfPrice")
+	private PriceEnums.UnitOfPrice unitOfPrice;
+
+	@JsonProperty
+	private boolean markdownIndicator;
+
+	public String getProductId() {
+		return productId;
+	}
+
+	public void setProductId(String productId) {
+		this.productId = productId;
+	}
+
+	public String getNodeID() {
+		return nodeID;
+	}
+
+	public void setNodeID(String nodeID) {
+		this.nodeID = nodeID;
+	}
+
+	public LocalDate getDate() {
+		return date;
+	}
+
+	public void setDate(LocalDate date) {
+		this.date = date;
+	}
+
+	public PriceByCurrency getPriceByCurrency() {
+		return priceByCurrency;
+	}
+
+	public void setPriceByCurrency(PriceByCurrency priceByCurrency) {
+		this.priceByCurrency = priceByCurrency;
+	}
+
+	public PriceEnums.UnitOfPrice getUnitOfPrice() {
+		return unitOfPrice;
+	}
+
+	public void setUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
+		this.unitOfPrice = unitOfPrice;
+	}
+
+	public boolean isMarkdownIndicator() {
+		return markdownIndicator;
+	}
+
+	public void setMarkdownIndicator(boolean markdownIndicator) {
+		this.markdownIndicator = markdownIndicator;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+
+		if (o == null || getClass() != o.getClass()) return false;
+
+		Price price = (Price) o;
+
+		return new EqualsBuilder()
+				.append(markdownIndicator, price.markdownIndicator)
+				.append(productId, price.productId)
+				.append(nodeID, price.nodeID)
+				.append(date, price.date)
+				.append(priceByCurrency, price.priceByCurrency)
+				.append(unitOfPrice, price.unitOfPrice)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(productId)
+				.append(nodeID)
+				.append(date)
+				.append(priceByCurrency)
+				.append(unitOfPrice)
+				.append(markdownIndicator)
+				.toHashCode();
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("productId", productId)
+				.append("nodeID", nodeID)
+				.append("date", date)
+				.append("priceByCurrency", priceByCurrency)
+				.append("unitOfPrice", unitOfPrice)
+				.append("markdownIndicator", markdownIndicator)
+				.toString();
+	}
+}
