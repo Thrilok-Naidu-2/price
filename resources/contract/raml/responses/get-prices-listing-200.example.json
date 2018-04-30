@@ -3,14 +3,10 @@
     "listing": {
       "content": [
         {
-          "priceId": "price-id-10",
-          "priceDescription": "price desc 2",
-          "priceType": "Type 1"
+          "productId": "price-id-10"
         },
         {
-          "priceId": "price-id-100",
-          "priceDescription": "Price desc 1",
-          "priceType": "Type 2"
+          "productId": "price-id-100"
         }
       ],
       "totalElements": 2,

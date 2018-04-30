@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.domain.PriceByCurrency;
 import com.marksandspencer.dataextract.domain.PriceByUnitOfPrice;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.PriceInfo;
@@ -26,7 +27,7 @@ public class PriceFilterPostProcessor {
 		filteredPrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 
 		// remove historic prices
-		List<T>  prices  =  filteredPrices.stream().map(price -> filterPriceHierarchyForCurrentPrices(price)).collect(Collectors.toList());
+		List<T>  prices  =  filteredPrices.stream().map(price -> filterPriceHierarchyForCurrentPrices(price)).filter(price -> !price.getPriceHierarchies().isEmpty()).collect(Collectors.toList());
 
 		return prices;
 	}
@@ -64,24 +65,41 @@ public class PriceFilterPostProcessor {
 
 	private <T extends Price> T filterPriceHierarchyForCurrentPrices(final T price) {
 		price.getPriceHierarchies().forEach(priceHierarchy -> filterPriceByUnitPriceForCurrentPrices(priceHierarchy));
-		List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().map(priceHierarchy -> filterPriceHierarchyForEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
+		List<PriceHierarchy> newPriceHierarchyList = price.getPriceHierarchies().stream().map(priceHierarchy -> filterOutEmptyPriceInfoList(priceHierarchy)).filter(priceHierarchy -> !priceHierarchy.getPriceByUnitOfPriceList().isEmpty()).collect(Collectors.toList());
 		price.setPriceHierarchies(newPriceHierarchyList);
 		return price;
 	}
 
-	private PriceHierarchy filterPriceHierarchyForEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
-		priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> !priceByUnitOfPrice.getPriceInfoList().isEmpty()).collect(Collectors.toList());
+	private PriceHierarchy filterOutEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
+		priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterOutEmptyPriceInfoList(priceByUnitOfPrice)).filter(priceByUnitOfPrice -> !priceByUnitOfPrice.getPriceByCurrencyList().isEmpty()).collect(Collectors.toList());
 		return priceHierarchy;
+	}
+
+	private PriceByUnitOfPrice filterOutEmptyPriceInfoList(final PriceByUnitOfPrice priceByUnitOfPrice) {
+		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrencyList().stream().filter(priceByCurrency -> !hasEmptyPriceInfoList(priceByCurrency)).collect(Collectors.toList());
+		priceByUnitOfPrice.setPriceByCurrencyList(filteredPriceByCurrencyList);
+		return priceByUnitOfPrice;
+	}
+
+	private boolean hasEmptyPriceInfoList(final PriceByCurrency priceByCurrency) {
+		return priceByCurrency.getPriceInfoList().isEmpty();
 	}
 
 	private PriceHierarchy filterPriceByUnitPriceForCurrentPrices(final PriceHierarchy priceHierarchy) {
-		priceHierarchy.setPriceByUnitOfPriceList(priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterPriceInfoForCurrentPrices(priceByUnitOfPrice)).collect(Collectors.toList()));
+		priceHierarchy.setPriceByUnitOfPriceList(priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterByCurrentPrices(priceByUnitOfPrice)).collect(Collectors.toList()));
 		return priceHierarchy;
 	}
 
-	private PriceByUnitOfPrice filterPriceInfoForCurrentPrices(PriceByUnitOfPrice priceByUnitOfPrice) {
-		priceByUnitOfPrice.getPriceInfoList().stream().filter(priceInfo -> isCurrentPrice(priceInfo)).collect(Collectors.toList());
-		return  priceByUnitOfPrice;
+	private PriceByUnitOfPrice filterByCurrentPrices(final PriceByUnitOfPrice priceByUnitOfPrice) {
+		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrencyList().stream().map(priceByCurrency -> filterByCurrentPrices(priceByCurrency)).collect(Collectors.toList());
+		priceByUnitOfPrice.setPriceByCurrencyList(filteredPriceByCurrencyList);
+		return priceByUnitOfPrice;
+	}
+
+	private PriceByCurrency filterByCurrentPrices(final PriceByCurrency priceByCurrency) {
+		final List<PriceInfo> filteredPriceInfoList = priceByCurrency.getPriceInfoList().stream().filter(this::isCurrentPrice).collect(Collectors.toList());
+		priceByCurrency.setPriceInfoList(filteredPriceInfoList);
+		return priceByCurrency;
 	}
 
 	private boolean isCurrentPrice(final PriceInfo priceInfo) {

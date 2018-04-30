@@ -4,6 +4,7 @@ import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceHierarchy;
@@ -107,8 +108,23 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	private PriceHierarchy processPriceByUnitOfPriceList(PriceHierarchy priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
-		priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> priceByUnitOfPrice.setPriceInfoList(priceByUnitOfPrice.getPriceInfoList().stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList())));
+		priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> filterPriceByUnitOfPriceByDates(priceByUnitOfPrice, startDate, endDate));
 		return priceHierarchy;
+	}
+
+	private PriceByUnitOfPrice filterPriceByUnitOfPriceByDates(final PriceByUnitOfPrice priceByUnitOfPrice, final LocalDate startDate, final LocalDate endDate) {
+		final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrencyList();
+		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByCurrencyList.stream().map(priceByCurrency -> filterPriceByCurrencyByDates(priceByCurrency, startDate, endDate)).collect(Collectors.toList());
+		priceByUnitOfPrice.setPriceByCurrencyList(filteredPriceByCurrencyList);
+		return priceByUnitOfPrice;
+	}
+
+	private PriceByCurrency filterPriceByCurrencyByDates(final PriceByCurrency priceByCurrency, final LocalDate startDate, final LocalDate endDate) {
+		final List<PriceInfo> priceInfoList = priceByCurrency.getPriceInfoList();
+		final List<PriceInfo> filteredPriceInfoList = priceInfoList.stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList());
+
+		priceByCurrency.setPriceInfoList(filteredPriceInfoList);
+		return priceByCurrency;
 	}
 
 	private boolean isPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
