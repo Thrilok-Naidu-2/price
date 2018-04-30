@@ -7,13 +7,11 @@ import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
 import com.mongodb.MongoException;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -21,7 +19,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
@@ -43,7 +40,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  */
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@DirtiesContext
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 public class AcceptanceTest {
 
@@ -86,11 +82,6 @@ public class AcceptanceTest {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
-	}
-
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
 	}
 
 	@Test
