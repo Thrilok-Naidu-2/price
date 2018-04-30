@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.WholesalePriceExtractConfig;
@@ -19,6 +20,7 @@ import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -26,120 +28,142 @@ import java.util.List;
 
 import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
-import static org.hamcrest.core.IsEqual.equalTo;
 
 public class WholesalePriceExtractAcceptanceTest extends AbstractPriceExtractAcceptanceTests {
 
-    private static final String EXTRACT_NAME = WholesalePriceExtractConfig.EXTRACT_STATUS_RECORD_NAME;
+	private static final String EXTRACT_NAME = WholesalePriceExtractConfig.EXTRACT_STATUS_RECORD_NAME;
 
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesalepricelist?salesOrg=6000&priceList=21";
+	private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesalepricelist?salesOrg=6000&priceList=21";
 
-    private static final int NUM_OF_WHOLESALE_PRICES = 3;
+	private static final int NUM_OF_WHOLESALE_PRICES = 3;
 
-    protected static final String TEST_ID_BASE = "0000";
+	protected static final String TEST_ID_BASE = "0000";
 
-    protected static final String WHOLESALE_ID_BASE = TEST_ID_BASE + "1";
+	protected static final String WHOLESALE_ID_BASE = TEST_ID_BASE + "1";
 
-    protected List<WholesalePrice> wholesalePrices = new ArrayList<>(NUM_OF_WHOLESALE_PRICES);
+	protected List<WholesalePrice> wholesalePrices = new ArrayList<>(NUM_OF_WHOLESALE_PRICES);
 
-    private WholesalePrice bpPrice;
+	private WholesalePrice bpPrice;
 
-    @Autowired
-    private WholesalePriceRepository wholesalePriceRepository;
+	@Autowired
+	private WholesalePriceRepository wholesalePriceRepository;
 
-    @Autowired
-    private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
+	@Autowired
+	private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
 
-    @Autowired
-    private GlnToPriceListCacheRepository glnToPriceListCacheRepository;
+	@Autowired
+	private GlnToPriceListCacheRepository glnToPriceListCacheRepository;
 
-    @Autowired
-    private CacheLoader cacheLoader;
+	@Autowired
+	private CacheLoader cacheLoader;
 
-    private List<GlnToPriceListCache> glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
+	private List<GlnToPriceListCache> glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
 
-    private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
+	private List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
-    @Autowired
-    @Qualifier("wholesalePriceBlobContext")
-    private DataExtractBlobContext blobContext;
+	@Autowired
+	@Qualifier("wholesalePriceBlobContextJson")
+	private DataExtractBlobContext blobContext;
 
-    @Autowired
-    private WholesalePriceExtractProcessingConfig processingConfig;
+	@Autowired
+	@Qualifier("wholesalePriceBlobContextZipped")
+	private DataExtractBlobContext blobContextZipped;
 
-    @Override
-    protected String getExtractName() {
-        return EXTRACT_NAME;
-    }
+	@Autowired
+	private WholesalePriceExtractProcessingConfig processingConfig;
 
-    @Override
-    protected String getRequestPath() {
-        return DATA_EXTRACT_PATH;
-    }
+	@Override
+	protected String getExtractName() {
+		return EXTRACT_NAME;
+	}
 
-    @Override
-    protected DataExtractBlobContext getBlobContext() {
-        return blobContext;
-    }
+	@Override
+	protected String getRequestPath() {
+		return DATA_EXTRACT_PATH;
+	}
 
-    @Override
-    protected ProcessingConfig getProcessingConfig() {
-        return processingConfig;
-    }
+	@Override
+	protected DataExtractBlobContext getBlobContextJson() {
+		return blobContext;
+	}
 
-    @Override
-    protected void assertEmptyCollection() {
-        long numOfWholesalePricesBeforeTest = wholesalePriceRepository.count();
-        assertThat(USAGE_MESSAGE, numOfWholesalePricesBeforeTest, is(0L));
-    }
+	@Override
+	protected DataExtractBlobContext getZippedBlobContext() {
+		return blobContextZipped;
+	}
 
-    @Override
-    protected void clearUpTestFixure() {
-        deleteTestPrices();
-        ensureStatusEmpty();
-    }
+	@Override
+	protected ProcessingConfig getProcessingConfig() {
+		return processingConfig;
+	}
 
-    @Override
-    protected void buildTestFixture() {
-        createTestPrices(NUM_OF_WHOLESALE_PRICES, WHOLESALE_ID_BASE, wholesalePrices);
-        ensureStatusEmpty();
-    }
+	@Override
+	protected void assertEmptyCollection() {
+		long numOfWholesalePricesBeforeTest = wholesalePriceRepository.count();
+		assertThat(USAGE_MESSAGE, numOfWholesalePricesBeforeTest, is(0L));
+	}
 
-    @Override
-    protected void assertContentValues(ValidatableResponse blobContent) {
-        com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[] prices =
-                blobContent
-                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
-                        .extract().as( com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[].class);
+	@Override
+	protected void clearUpTestFixure() {
+		deleteTestPrices();
+		ensureStatusEmpty();
+	}
 
-        assertThat(prices.length, equalTo(3));
-        com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice mappedPrice = PriceMapper.mapWholesalePrice(bpPrice);
+	@Override
+	protected void buildTestFixture() {
+		createTestPrices(NUM_OF_WHOLESALE_PRICES, WHOLESALE_ID_BASE, wholesalePrices);
+		ensureStatusEmpty();
+	}
 
-        assertTrue((asList(prices).contains(mappedPrice)));
-    }
+	@Override
+	protected void assertContentValues(ValidatableResponse blobContent) {
+		com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[] prices =
+				blobContent
+						.defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
+						.extract().as(com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[].class);
 
-    private WholesalePrice createTestWholesalePrice(String id) {
-        bpPrice = PriceFactory.createDefaultWholesalePrice(id, LocalDate.now().plusDays(2));
-        wholesalePriceRepository.save(bpPrice);
-        glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
-        glnToPriceListCacheRepository.save(glnToPriceListCache);
-        cacheLoader.refresh();
-        bpPrice = PriceFactory.createDefaultWholesalePrice(id, LocalDate.now().plusDays(2));
-        return wholesalePriceRepository.save(bpPrice);
-    }
+		assertThat(prices.length, equalTo(3));
+		com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice mappedPrice = PriceMapper.mapWholesalePrice(bpPrice);
 
-    private void deleteTestPrices() {
-        wholesalePriceRepository.deleteAll();
-        glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
-        glnToPriceListCacheRepository.delete(glnToPriceListCache);
-    }
+		assertTrue((asList(prices).contains(mappedPrice)));
+	}
 
-    private void createTestPrices(int number, String idBase, Collection<WholesalePrice> testWholesalePrices) {
-        for (int index = 0; index < number; index++) {
-            WholesalePrice testWholesalePrice = createTestWholesalePrice(idBase + (index + 1));
-            testWholesalePrices.add(testWholesalePrice);
-        }
-    }
+	@Override
+	protected void assertContentValues(String blobContent) throws IOException {
+		ObjectMapper mapper = new ObjectMapper();
+
+		com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[] prices =
+				mapper.readValue(blobContent, com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice[].class);
+
+		assertThat(prices.length, equalTo(3));
+		com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice mappedPrice = PriceMapper.mapWholesalePrice(bpPrice);
+
+		assertTrue((asList(prices).contains(mappedPrice)));
+	}
+
+	private WholesalePrice createTestWholesalePrice(String id) {
+		bpPrice = PriceFactory.createDefaultWholesalePrice(id, LocalDate.now().plusDays(2));
+		wholesalePriceRepository.save(bpPrice);
+		glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+		glnToPriceListCacheRepository.save(glnToPriceListCache);
+		cacheLoader.refresh();
+		bpPrice = PriceFactory.createDefaultWholesalePrice(id, LocalDate.now().plusDays(2));
+		return wholesalePriceRepository.save(bpPrice);
+	}
+
+	private void deleteTestPrices() {
+		wholesalePriceRepository.deleteAll();
+		glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache);
+		glnToPriceListCacheRepository.delete(glnToPriceListCache);
+	}
+
+	private void createTestPrices(int number, String idBase, Collection<WholesalePrice> testWholesalePrices) {
+		for (int index = 0; index < number; index++) {
+			WholesalePrice testWholesalePrice = createTestWholesalePrice(idBase + (index + 1));
+			testWholesalePrices.add(testWholesalePrice);
+		}
+	}
 }

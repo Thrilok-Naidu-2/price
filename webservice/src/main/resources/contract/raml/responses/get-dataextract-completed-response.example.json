@@ -1,6 +1,0 @@
-{
-  "status": "COMPLETED",
-  "resourceUrl": "https://devdataextractblob.blob.core.windows.net/priceextracts/price.json?sig=8M9dEG%2BDDXOusbxu4WHmTfg1TRvQjQp%2B%2F2%2B5lp0msEQ%3D&sv=2016-05-31&si=productHierarchyExtractSasPolicy&sr=b",
-  "created": "2017-06-20T08:25:32.917Z",
-  "expires": "2017-06-20T16:25:32.917Z"
-}
