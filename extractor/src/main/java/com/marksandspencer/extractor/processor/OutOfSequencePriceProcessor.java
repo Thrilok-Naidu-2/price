@@ -86,7 +86,7 @@ public class OutOfSequencePriceProcessor {
     private List<PriceByUnitOfPrice> compareAndUpdatePriceStartDate(final Price newPrice) {
         List<PriceByUnitOfPrice> newPriceByUnitOfPriceList = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList());
         for (final PriceByUnitOfPrice priceByUnitOfPrice : newPriceByUnitOfPriceList) {
-            PriceInfo priceInfo = priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList().get(0);
+            PriceInfo priceInfo = priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0);
             LocalDate createdTimestamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
             if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
                 priceInfo.setValidFrom(createdTimestamp);
@@ -111,7 +111,7 @@ public class OutOfSequencePriceProcessor {
                 final PriceByUnitOfPrice updatedPriceByUnitOfPrice = new PriceByUnitOfPrice();
                 updatedPriceByUnitOfPrice.setUnitOfPrice(existingPriceByUnitOfPrice.getUnitOfPrice());
                 updatedPriceByUnitOfPrice.setActive(newPriceByUnitOfPrice.isActive());
-                updatedPriceByUnitOfPrice.setPriceByCurrencyList(splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrencyList(), newPriceByUnitOfPrice.getPriceByCurrencyList()));
+                updatedPriceByUnitOfPrice.setPriceByCurrency(splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency()));
                 priceByUnitOfPriceList.add(updatedPriceByUnitOfPrice);
             } else {
                 priceByUnitOfPriceList.add(existingPriceByUnitOfPrice);

@@ -52,7 +52,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			final BasicDBObject priceByUnitOfPriceDbo = new BasicDBObject();
 			priceByUnitOfPriceDbo.put("unitOfPrice", priceByUnitOfPrice.getUnitOfPrice().name());
 			priceByUnitOfPriceDbo.put("active", priceByUnitOfPrice.isActive());
-			final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrencyList();
+			final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
 			final List<BasicDBObject> priceByCurrencyDboList = new ArrayList<>();
 			for (final PriceByCurrency priceByCurrency : priceByCurrencyList) {
 				final BasicDBObject priceByCurrencyDbo = new BasicDBObject();
@@ -74,7 +74,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				priceByCurrencyDbo.put("priceInfoList", priceInfoDboList);
 				priceByCurrencyDboList.add(priceByCurrencyDbo);
 			}
-			priceByUnitOfPriceDbo.put("priceByCurrencyList", priceByCurrencyDboList);
+			priceByUnitOfPriceDbo.put("priceByCurrency", priceByCurrencyDboList);
 			priceByUnitOfPriceDboList.add(priceByUnitOfPriceDbo);
 		}
 
