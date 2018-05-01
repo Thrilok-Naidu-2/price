@@ -55,13 +55,13 @@ public class PriceAssembler {
 		return priceInfo.getValidFrom().isBefore(messageCreatedDate) && priceInfo.getValidTo().isAfter(messageCreatedDate);
 	}
 
-	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice, final String messageId) {
+	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Instant existingTimestamp, final PriceHierarchy existingPriceHierarchy, final String messageId) {
 		setOldValidFromDateToMessageCreatedTimestamp(newPrice);
-		setOldValidFromDateToMessageCreatedTimestamp(existingPrice);
+		setOldValidFromDateToMessageCreatedTimestamp(existingTimestamp, existingPriceHierarchy);
 
 		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
 
-		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().stream()
+		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList().stream()
 				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice))
 				.collect(Collectors.toList());
 
@@ -70,9 +70,13 @@ public class PriceAssembler {
 	}
 
 	private void setOldValidFromDateToMessageCreatedTimestamp(final Price price) {
-		final LocalDate createdTimeStamp = convertInstantToLocalDate(price.getCreatedTimeStamp());
+		setOldValidFromDateToMessageCreatedTimestamp(price.getCreatedTimeStamp(), price.getPriceHierarchies().get(0));
+	}
 
-		price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().stream()
+	private void setOldValidFromDateToMessageCreatedTimestamp(final Instant timestamp, final PriceHierarchy priceHierarchy) {
+		final LocalDate createdTimeStamp = convertInstantToLocalDate(timestamp);
+
+		priceHierarchy.getPriceByUnitOfPriceList().stream()
 				.map(this::getFirstPriceInfo)
 				.filter(priceInfo -> isPriceInfoWithInaccurateValidFrom(priceInfo, createdTimeStamp))
 				.forEach(priceInfo -> priceInfo.setValidFrom(createdTimeStamp));

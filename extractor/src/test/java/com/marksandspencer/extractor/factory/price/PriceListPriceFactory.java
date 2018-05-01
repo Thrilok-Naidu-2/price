@@ -78,18 +78,7 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
     }
 
     public static Price buildPriceWithCurrentAndFutureDatedRecords() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
-                new PriceInfoBuilder()
-                        .validTo(PriceValues.END_OF_2018)
-                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
-                        .messageId(PriceValues.MESSAGE_ID_2019)
-                        .build(),
-                new PriceInfoBuilder()
-                        .validFrom(PriceValues.START_OF_2019)
-                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
-                        .messageId(PriceValues.MESSAGE_ID_2019)
-                        .build()
-        );
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyWithCurrentAndFutureDates();
 
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
