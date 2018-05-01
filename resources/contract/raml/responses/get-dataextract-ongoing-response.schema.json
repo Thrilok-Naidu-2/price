@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["STARTED", "IN_PROGRESS"]
+    },
+    "resourceUrl": {
+      "type": "string",
+      "description" : "The location URL of the blob resource to be created. It is provided for information purpose only in this message. The referred resource is not up-to-date until the COMPLETED message is received."
+    },
+    "zippedResourceUrl": {
+      "type": "string",
+      "description" : "The location URL of the zipped blob resource to be created. It is provided for information purpose only in this message. The referred resource is not up-to-date until the COMPLETED message is received."
+    },
+    "started": {
+      "type": "string",
+      "description" : "Timestamp of the start of the data-extract process. Presented in ISO 8601 date&time format with optional millisecond precision and in UTC time zone: YYYY-MM-DDThh:mm:ss(.sss)Z. Examples: 2017-08-09T10:11:12Z, 2017-08-09T10:11:12.345Z",
+      "format": "date-time"
+    },
+    "expected": {
+      "type": "string",
+      "description" : "Timestamp of the expected completion time of data-extract processing. Presented in ISO 8601 date&time format with optional millisecond precision and in UTC time zone: YYYY-MM-DDThh:mm:ss(.sss)Z. Examples: 2017-08-09T10:11:12Z, 2017-08-09T10:11:12.345Z",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "status",
+    "resourceUrl",
+    "zippedResourceUrl",
+    "started",
+    "expected"
+  ]
+
+}

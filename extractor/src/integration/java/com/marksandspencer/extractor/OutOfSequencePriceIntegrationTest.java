@@ -170,11 +170,13 @@ public class OutOfSequencePriceIntegrationTest {
 
     @Test
     public void shouldDeleteOutOfSequenceOffsetAfterProcessing() throws Exception {
+        final int outOfSequenceMessagesNumber = getOutOfSequenceMessagesNumber();
         forMessageType(PriceEnums.AssortmentListIndicator.MODI);
         setAssortmentListIndicatorProperty();
         addMessageFromFile(priceListPriceMessage);
         processMessage(i0020Topic);
-        assertOutOfSequenceForTopicIsEmpty();
+        final int newOutOfSequenceMessagesNumber = getOutOfSequenceMessagesNumber();
+        assertThat(newOutOfSequenceMessagesNumber).isEqualTo(outOfSequenceMessagesNumber - 1);
     }
 
     private void addMessageFromFile(final String message) throws Exception {
@@ -203,9 +205,9 @@ public class OutOfSequencePriceIntegrationTest {
         assertThat(diff.getChanges()).hasSize(0);
     }
 
-    private void assertOutOfSequenceForTopicIsEmpty() {
+    private int getOutOfSequenceMessagesNumber() {
         final OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(OutOfSequenceOffsetFactory.OUT_OF_SEQ_TOPIC);
-        assertThat(outOfSequenceOffset.getOffset()).isEmpty();
+        return outOfSequenceOffset.getOffset().size();
     }
 
     private Price findByArticleNo(final String productId) {

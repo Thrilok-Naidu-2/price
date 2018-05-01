@@ -5,9 +5,13 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Collection;
 import java.util.List;
+import java.util.zip.GZIPOutputStream;
 
 import static org.apache.commons.io.FileUtils.readFileToString;
 import static org.apache.commons.io.FileUtils.writeStringToFile;
@@ -84,6 +88,36 @@ public class DataExtractUtils {
 		}
 
 		return fullExtractFile.getAbsolutePath();
+	}
+
+	public String compress(String fullExtractFileUrl) throws IOException {
+
+		File fullExtractFile = validateAndGetFileFromPath(fullExtractFileUrl);
+
+		File zipFile = File.createTempFile(fullExtractFile.getName(), ".gz");
+
+		try (
+				FileOutputStream outputStream = new FileOutputStream(zipFile);
+				GZIPOutputStream gzipOutputStream = new GZIPOutputStream(outputStream);
+				InputStream inputStream = new FileInputStream(fullExtractFile)
+		) {
+			byte[] buf = new byte[1024 * 4];
+			int len;
+			while ((len = inputStream.read(buf)) > 0) {
+				gzipOutputStream.write(buf, 0, len);
+			}
+
+		} catch (Throwable throwable) {
+			// If the json file was not found we end up in this catch
+			try {
+				zipFile.delete();
+			} catch (Throwable throwable1) {
+				logger.warn("Error whilst deleting zipped dataextract file. The file is being deleted because there was an error during the dataextraction process");
+			}
+			throw throwable;
+		}
+
+		return zipFile.getAbsolutePath();
 	}
 
 	private File validateAndGetFileFromPath(String filePath) {

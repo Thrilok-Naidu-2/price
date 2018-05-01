@@ -49,9 +49,8 @@ spring:
 
 security:
   azureConn: true
-
-
 ---
+
 spring:
   profiles: stage
   data:
@@ -76,7 +75,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v8
+      collectionName: Price_v11
 
 security:
   azureConn: true
