@@ -34,11 +34,11 @@ public class PriceAssemblerTest {
 		Price price = PriceListPriceFactory.buildUnorderedOutOfDatePrice();
 
 		Price expectedPrice = PriceListPriceFactory.buildOrderedPrice();
-		List<PriceByCurrency> expectedPriceByCurrencyList = expectedPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrencyList();
+		List<PriceByCurrency> expectedPriceByCurrencyList = expectedPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency();
 
 		final Price priceWithValidityDatesUpdatedForTimestamp = PriceListPriceFactory.buildUnorderedPrice();
 
-		when(priceHelper.arrangePriceByCurrencyDatesInSequence(priceWithValidityDatesUpdatedForTimestamp.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrencyList())).thenReturn(expectedPriceByCurrencyList);
+		when(priceHelper.arrangePriceByCurrencyDatesInSequence(priceWithValidityDatesUpdatedForTimestamp.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency())).thenReturn(expectedPriceByCurrencyList);
 		Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price, MESSAGE_ID);
 
 		assertThat(updatedPrice, is(expectedPrice));
