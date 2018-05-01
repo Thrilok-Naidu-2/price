@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "array",
+  "type": "object",
   "properties": {
     "price": {
       "type": "object",
@@ -21,7 +21,7 @@
                 "type": "string",
                 "enum": [
                   "ORGANISATION",
-                  "PRICELST",
+                  "PRICELIST",
                   "STORE"
                 ]
               },
@@ -30,63 +30,41 @@
                 "type": "string",
                 "maxLength": 13
               },
-              "priceInfoList": {
-                "description": "Used to define price status, value in given currency for retail, wholesale and selling price",
+              "priceByCurrencyList": {
+                "description": "Used to define currency for the price",
                 "type": "array",
                 "items": {
                   "type": "object",
                   "properties": {
-                    "validFrom": {
-                      "description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate",
+                    "currency": {
+                      "description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
                       "type": "string",
-                      "format": "date-time"
+                      "maxLength": 3
                     },
-                    "validTo": {
-                      "description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate",
-                      "type": "string",
-                      "format": "date-time"
-                    },
-                    "unitOfPrice": {
-                      "description": "This is the units in whoch the item is priced in. This is taken from the I0020 AssortmentList/UoM/UoM",
-                      "type": "string",
-                      "enum": [
-                        "KGM",
-                        "EA",
-                        "UNKNOWN",
-                        "NotDefined"
-                      ]
-                    },
-                    "markdownIndicator": {
-                      "description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd",
-                      "type": "boolean"
-                    },
-                    "conditionType": {
-                      "description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType and mapped to VKA0 is TPR and VKP0 is Retail",
-                      "type": "string",
-                      "enum": [
-                        "Retail",
-                        "TPR",
-                        "NotDefined"
-                      ]
-                    },
-                    "conditionTypeSAP": {
-                      "description": "Price condition type - to support leagcy. To be removed in next major version. VKP0, VKA0. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType",
-                      "type": "string",
-                      "enum": [
-                        "VKP0",
-                        "VKA0",
-                        "NotDefined"
-                      ]
-                    },
-                    "priceByCurrency": {
+                    "priceInfoList": {
+                      "description": "Used to define price status, value in given currency for retail, wholesale and selling price",
                       "type": "array",
                       "items": {
                         "type": "object",
                         "properties": {
-                          "currency": {
-                            "description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
+                          "validFrom": {
+                            "description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate",
                             "type": "string",
-                            "maxLength": 3
+                            "format": "date-time"
+                          },
+                          "validTo": {
+                            "description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate",
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "conditionType": {
+                            "description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType and mapped to VKA0 is TPR and VKP0 is Retail",
+                            "type": "string",
+                            "enum": [
+                              "Retail",
+                              "TPR",
+                              "NotDefined"
+                            ]
                           },
                           "amount": {
                             "description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency",
@@ -97,22 +75,33 @@
                             "description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency",
                             "type": "string",
                             "maxLength": 5
+                          },
+                          "unitOfPrice": {
+                            "description": "This is the units in whoch the item is priced in. This is taken from the I0020 AssortmentList/UoM/UoM",
+                            "type": "string",
+                            "enum": [
+                              "KGM",
+                              "EA",
+                              "UNKNOWN",
+                              "NotDefined"
+                            ]
                           }
                         },
                         "required": [
-                          "currency",
+                          "validFrom",
+                          "validTo",
+                          "markdownIndicator",
+                          "conditionType",
                           "amount",
-                          "unitQty"
+                          "unitQty",
+                          "unitOfPrice"
                         ]
                       }
                     }
                   },
                   "required": [
-                    "validFrom",
-                    "validTo",
-                    "unitOfPrice",
-                    "markdownIndicator",
-                    "conditionType"
+                    "currency",
+                    "priceInfoList"
                   ]
                 }
               }
@@ -120,7 +109,7 @@
             "required": [
               "level",
               "nodeID",
-              "priceInfoList"
+              "priceByCurrencyList"
             ]
           }
         }

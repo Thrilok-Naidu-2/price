@@ -49,9 +49,8 @@ spring:
 
 security:
   azureConn: true
-
-
 ---
+
 spring:
   profiles: stage
   data:

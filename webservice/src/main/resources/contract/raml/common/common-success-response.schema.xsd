@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified" attributeFormDefault="unqualified" version="1.0.0">
-    <xs:element name="message">
-        <xs:annotation>
-            <xs:documentation>The success message.</xs:documentation>
-        </xs:annotation>
-        <xs:complexType mixed="true"/>
-    </xs:element>
-</xs:schema>

@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -31,12 +31,12 @@ public class PriceAssemblerTest {
 
 	@Test
 	public void shouldReturnDatesInSequence() {
-		Price price = PriceFactory.getPriceWithMainChainSiteAndRetailAndTpr();
+		Price price = PriceListPriceFactory.buildUnorderedOutOfDatePrice();
 
-		Price expectedPrice = PriceFactory.getExpectedPriceWithMainChainSiteAndRetailAndTpr();
+		Price expectedPrice = PriceListPriceFactory.buildOrderedPrice();
 		List<PriceByCurrency> expectedPriceByCurrencyList = expectedPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrencyList();
 
-		final Price priceWithValidityDatesUpdatedForTimestamp = PriceFactory.getPriceWithTimestampUpdatedValidityDatesWithMainChainSiteAndRetailAndTpr();
+		final Price priceWithValidityDatesUpdatedForTimestamp = PriceListPriceFactory.buildUnorderedPrice();
 
 		when(priceHelper.arrangePriceByCurrencyDatesInSequence(priceWithValidityDatesUpdatedForTimestamp.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrencyList())).thenReturn(expectedPriceByCurrencyList);
 		Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price, MESSAGE_ID);

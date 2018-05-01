@@ -13,6 +13,8 @@ public final class PriceValues {
 
     public static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
 
+    public static final String MESSAGE_ID_2019 = "590DB8B204D00970E10080000A9044F0";
+
     public static final String MESSAGE_ID_STORE = "a6627ad380d611e7a52700001a761956";
 
     public static final String ARTICLE_NUMBER = "000000060121084006";
@@ -20,6 +22,12 @@ public final class PriceValues {
     private static final String CREATED_TIMESTAMP_STRING = "2017-05-12T07:01:13Z";
 
     public static final Instant CREATED_TIMESTAMP = InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP_STRING);
+
+    public static final Instant CREATED_TIMESTAMP_START_OF_2017 = InstantUtils.fromIsoDateTime("2017-01-01T00:00:00Z");
+
+    public static final Instant CREATED_TIMESTAMP_START_OF_2018 = InstantUtils.fromIsoDateTime("2018-01-01T00:00:00Z");
+
+    public static final Instant CREATED_TIMESTAMP_START_OF_2019 = InstantUtils.fromIsoDateTime("2019-01-01T00:00:00Z");
 
     public static final Instant CREATED_TIMESTAMP_PAST = PriceValues.CREATED_TIMESTAMP.minusSeconds(SECONDS_IN_HOUR);
 
@@ -35,9 +43,39 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
 
-    public static final String VALID_FROM_STRING = "20170512";
+    public static final LocalDate START_OF_2017 = DateUtils.parseStringIntoLocalDate("20170101");
 
-    public static final LocalDate VALID_FROM = DateUtils.parseStringIntoLocalDate(VALID_FROM_STRING);
+    public static final LocalDate END_OF_2017 = DateUtils.parseStringIntoLocalDate("20171231");
+
+    public static final String START_OF_2018_STRING = "20180101";
+
+    public static final String START_OF_2018_ISO_DATE_STRING = "2018-01-01";
+
+    public static final LocalDate START_OF_2018 = DateUtils.parseStringIntoLocalDate(START_OF_2018_STRING);
+
+    public static final String END_OF_2018_STRING = "20181231";
+
+    public static final String END_OF_2018_ISO_DATE_STRING = "2018-12-31";
+
+    public static final LocalDate END_OF_2018 = DateUtils.parseStringIntoLocalDate(END_OF_2018_STRING);
+
+    public static final String START_OF_2019_STRING = "20190101";
+
+    public static final LocalDate START_OF_2019 = DateUtils.parseStringIntoLocalDate(START_OF_2019_STRING);
+
+    public static final LocalDate END_OF_2019 = LocalDate.parse("2019-12-31");
+
+    public static final LocalDate START_OF_2020 = LocalDate.parse("2020-01-01");
+
+    public static final LocalDate VALID_TO_FUTURE = LocalDate.parse("2018-12-31");
+
+    public static final LocalDate VALID_FROM_FUTURE = LocalDate.parse("2019-01-01");
+
+    public static final LocalDate VALID_TO_FAR_FUTURE = LocalDate.parse("2028-12-31");
+
+    public static final LocalDate VALID_FROM_FAR_FUTURE = LocalDate.parse("2029-01-01");
+
+    public static final LocalDate VALID_FROM_2 = DateUtils.parseStringIntoLocalDate("20170513");
 
     public static final String VALID_FROM_STORE_STRING = "20170810";
 
@@ -55,13 +93,23 @@ public final class PriceValues {
 
     public static final LocalDate VALID_TO_STORE = DateUtils.parseStringIntoLocalDate(VALID_TO_STORE_STRING);
 
-    public static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
+    public static final String END_OF_TIME_STRING = "99991231";
+
+    public static final String END_OF_TIME_ISO_DATE_STRING = "9999-12-31";
+
+    public static final LocalDate END_OF_TIME = DateUtils.parseStringIntoLocalDate(END_OF_TIME_STRING);
+
+    public static final LocalDate VALID_TO_2 = LocalDate.parse("9999-12-30");
 
     public static final String AMOUNT = "30.00";
 
     public static final String AMOUNT_MARKDOWN = "13.00";
+
+    public static final String AMOUNT_MULTICURRENCY = "20.00";
     
     public static final String CURRENCY = "GBP";
+
+    public static final String CURRENCY_EUR = "EUR";
 
     public static final String QUANTITY = "1";
 
@@ -73,7 +121,9 @@ public final class PriceValues {
 
     public static final String NODE_ID_PRICE_LIST = "05";
 
-    public static final String NODE_ID_STORE = "0000002148";
+    public static final String STORE_ID = "2148";
+
+    public static final String NODE_ID_STORE = "000000" + STORE_ID;
 
     public static final String SITE_REFERENCE_PRICE_LIST_WHOLESALE = "Z531";
 
