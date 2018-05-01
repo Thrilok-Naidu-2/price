@@ -5,7 +5,7 @@
 		<Language>en-GB</Language>
 		<MessageId>a9ad69ec3d6611e884f800001a80b5be</MessageId>
 		<CorrelationId>0000001261065967</CorrelationId>
-		<CreatedTimestamp>2018-04-10T09:59:37</CreatedTimestamp>
+		<CreatedTimestamp>2017-06-20T08:22:11</CreatedTimestamp>
 		<SequenceId>0</SequenceId>
 		<SourceApplicationName>SAP</SourceApplicationName>
 		<InterfaceId>I020</InterfaceId>
@@ -43,7 +43,7 @@
 	<mns:Payload>
 		<mns:AssortmentList>
 			<SiteNo>Z200</SiteNo>
-			<ArticleNo>000000000022335090</ArticleNo>
+			<ArticleNo>000000060121084006</ArticleNo>
 			<ChangeValidFrom>20180410</ChangeValidFrom>
 			<AssortListChangeInd>DIRC</AssortListChangeInd>
 			<LangCodeInd>E</LangCodeInd>

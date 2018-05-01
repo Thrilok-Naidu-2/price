@@ -77,6 +77,8 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_MODI_PRICELIST2 = "sample-price-modi-pricelist2.xml";
 
+	private static final String FILENAME_PRICES_DIRC_PRICELIST2 = "sample-price-dirc-pricelist1.xml";
+
 	private static final String FILENAME_PRICES_PRICELIST_OOS = "sample-price-pricelist-outofseq.xml";
 
 	private static final String FILENAME_PRICES_PRICELIST_OLD = "sample-price-old.xml";
@@ -209,12 +211,33 @@ public class PriceAcceptanceTest {
 	@Test
 	public void shouldSaveDircAndModiPrice() throws Exception {
 		addMessageFromFile(FILENAME_PRICES_DIRC_PRICELIST, priceListMessageList);
-		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
 		addMessageFromFile(FILENAME_PRICES_MODI_PRICELIST, priceListMessageList);
-		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
 		addMessageFromFile(FILENAME_PRICES_MODI_PRICELIST2, priceListMessageList);
 		processMessage(i0020Topic, priceListMessageList);
-		assertResponseForDircAndModiMessage();
+		expect(PriceFactory.getPriceWithDircAndModi());
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSaveModiAndDircPrice() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_MODI_PRICELIST2, priceListMessageList);
+		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+		addMessageFromFile(FILENAME_PRICES_DIRC_PRICELIST2, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
+		expect(PriceFactory.getPriceWithDircModiAndDirc());
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSaveDircModiAndDircPrice() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_DIRC_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_MODI_PRICELIST, priceListMessageList);
+		addMessageFromFile(FILENAME_PRICES_MODI_PRICELIST2, priceListMessageList);
+		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+		addMessageFromFile(FILENAME_PRICES_DIRC_PRICELIST2, priceListMessageList);
+		processMessage(i0020Topic, priceListMessageList);
+		expect(PriceFactory.getPriceWithDircModiAndDirc());
+		assertActualIsExpected();
 	}
 
 	@Test
