@@ -1,0 +1,24 @@
+package com.marksandspencer.extractor.factory.price;
+
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
+import com.marksandspencer.extractor.factory.PriceInfoBuilder;
+import com.marksandspencer.extractor.factory.PriceValues;
+
+public class StorePriceFactory extends AbstractPriceFactory {
+
+    private static final PriceInfo STORE_PRICE_INFO = new PriceInfoBuilder().isStorePrice().build();
+
+    public static Price buildPrice() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, new PriceInfoBuilder().isStorePrice().isMarkdownPrice().build());
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildMulticurrencyPrice() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyStorePriceHierarchy(PriceValues.STORE_ID, PriceValues.CURRENCY_EUR, new PriceInfoBuilder().isStorePrice().build(), new PriceInfoBuilder().isStorePrice().isMulticurrencyPrice().build());
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+}

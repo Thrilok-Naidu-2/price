@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.factory.OutOfSequenceOffsetFactory;
-import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
@@ -45,13 +45,13 @@ public class PriceUpdateProcessorTest {
 	@InjectMocks
 	private PriceUpdateProcessor priceUpdateProcessor;
 
-	private List<Price> priceList = Arrays.asList(PriceFactory.getPriceListPrice());
+	private List<Price> priceList = Arrays.asList(PriceListPriceFactory.buildPrice());
 
 	private static final String EMPTY_STRING = "";
 
 	@Test
 	public void shouldSaveNewPrice() {
-		final Price newPrice = PriceFactory.getPriceListPrice();
+		final Price newPrice = PriceListPriceFactory.buildPrice();
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
@@ -62,8 +62,8 @@ public class PriceUpdateProcessorTest {
 
 	@Test
 	public void shouldUpdateExistingPriceForNewHierarchyType() {
-		final Price existingPrice = PriceFactory.getExistingPrice();
-		final Price newPrice = PriceFactory.getPriceListPrice();
+		final Price existingPrice = PriceListPriceFactory.buildPrice();
+		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdown();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
@@ -79,9 +79,9 @@ public class PriceUpdateProcessorTest {
 
 	@Test
 	public void shouldUpdateExistingPriceForExistingHierarchyType() {
-		final Price existingPrice = PriceFactory.getExistingPrice();
+		final Price existingPrice = PriceListPriceFactory.buildPrice();
 		List<PriceHierarchy> priceHierarchies = priceList.get(0).getPriceHierarchies();
-		final Price newPrice = PriceFactory.getPriceListPrice();
+		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdown();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
