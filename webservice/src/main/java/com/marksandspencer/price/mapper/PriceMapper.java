@@ -1,6 +1,7 @@
 package com.marksandspencer.price.mapper;
 
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -24,16 +25,33 @@ public class PriceMapper {
 		} else {
 			mappedPrice.setNodeID(PriceEnums.NOT_DEFINED);
 		}
+
 		mappedPrice.setNodeID(nodeId);
 		mappedPrice.setDate(today);
-		mappedPrice.setUnitOfPrice(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice());
-		mappedPrice.setMarkdownIndicator(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
 
+		if (price.getPriceHierarchies() != null && price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
 
-		//		"priceByCurrency",
+			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
 
+			mappedPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
+
+			if (priceByUnitOfPrice.getPriceByCurrencyList() != null && priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList() != null) {
+
+				String currency = priceByUnitOfPrice.getPriceByCurrencyList().get(0).getCurrency();
+				List<com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+				com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency priceByCurrency = null;
+
+				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList()) {
+					priceByCurrency.setCurrency(currency);
+					priceByCurrency.setAmount(priceInfo.getAmount());
+					priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
+					priceByCurrencyList.add(priceByCurrency);
+				}
+
+				mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
+			}
+		}
 		return mappedPrice;
-
 	}
 
 	public static com.marksandspencer.price.domain.mapper.objects.Price mapPrice(Price price) {

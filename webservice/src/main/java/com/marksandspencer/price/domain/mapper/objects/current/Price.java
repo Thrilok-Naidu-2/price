@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -14,6 +13,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
@@ -39,7 +39,7 @@ public class Price {
 	private LocalDate date;
 
 	@JsonProperty
-	private PriceByCurrency priceByCurrency;
+	private List<com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency> priceByCurrency;
 
 	@JsonProperty
 	@Field(value = "unitOfPrice")
@@ -72,11 +72,11 @@ public class Price {
 		this.date = date;
 	}
 
-	public PriceByCurrency getPriceByCurrency() {
+	public List<com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency> getPriceByCurrency() {
 		return priceByCurrency;
 	}
 
-	public void setPriceByCurrency(PriceByCurrency priceByCurrency) {
+	public void setPriceByCurrency(List<com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency> priceByCurrency) {
 		this.priceByCurrency = priceByCurrency;
 	}
 
