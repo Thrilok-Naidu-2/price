@@ -1,0 +1,93 @@
+package com.marksandspencer.extractor;
+
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
+import org.junit.Test;
+import org.springframework.test.context.TestPropertySource;
+
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
+public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
+
+    private static final String FILENAME_PRICES_KGM_UOM = "sample-price-kgm-uom.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM = "sample-price-ea-uom.xml";
+
+    private static final String FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE = "sample-price-kgm-uom-cw-unit-type-code.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE = "sample-price-ea-uom-cw-unit-type-code.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM_SL_UNIT_TYPE_CODE = "sample-price-ea-uom-sl-unit-type-code.xml";
+
+    private static final String FILENAME_PRICES_KGM_EA_UOM = "sample-price-ea-and-kgm-uom-cw-unit-type.xml";
+
+
+    @Test
+    public void shouldSavePriceWithKgmUom() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_KGM_UOM);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
+
+        assertActualIsExpected();
+
+    }
+
+    @Test
+    public void shouldSavePriceWithEaUom() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_EA_UOM);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
+
+        assertActualIsExpected();
+
+    }
+
+    @Test
+    public void shouldSavePriceWithKgmAndEaUom() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_KGM_EA_UOM);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithEaAndKgmUoms());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveKgmPriceAsActiveWithUnitTypeCodeCw() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
+
+        assertActualIsExpected();
+
+    }
+
+    @Test
+    public void shouldSaveEaPriceAsInactiveWithUnitTypeCodeCw() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false));
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSavePriceWithBaseUomWithUnitTypeCodeSl() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_EA_UOM_SL_UNIT_TYPE_CODE);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
+
+        assertActualIsExpected();
+    }
+
+}

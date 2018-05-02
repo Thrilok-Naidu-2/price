@@ -2,7 +2,7 @@
     <NS1:Header>
         <MessageId>059e2cc936d011e78a8900001a7618f4</MessageId>
         <CorrelationId>0000001688445950</CorrelationId>
-        <CreatedTimestamp>2017-05-12T07:01:13z</CreatedTimestamp>
+        <CreatedTimestamp>2018-01-01T00:00:00z</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I036</InterfaceId>
         <InterfaceName>Wholesale Prices Distribution</InterfaceName>
@@ -94,7 +94,7 @@
                 </EAN-UPC>
                 <UoMCondition>
                     <CondType>VKP0</CondType>
-                    <ValidFromDate>20170512</ValidFromDate>
+                    <ValidFromDate>20180101</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
                     <ValidToDate>99991231</ValidToDate>
                     <PriceDeactivTime>0000</PriceDeactivTime>

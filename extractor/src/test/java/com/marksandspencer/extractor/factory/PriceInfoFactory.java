@@ -183,6 +183,15 @@ public class PriceInfoFactory {
 				.build();
 	}
 
+	public static PriceInfo buildAlternativePriceInfo() {
+		return new PriceInfoBuilder()
+				.validFrom(PriceValues.VALID_FROM_2)
+				.validTo(PriceValues.VALID_TO_2)
+				.amount(AMOUNT_13)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE)
+				.build();
+	}
+
 	public static PriceInfo buildStorePriceInfoList(final String amount) {
 		return new PriceInfoBuilder()
 				.validFrom(PriceValues.VALID_FROM_STORE)

@@ -162,9 +162,9 @@ security:
 
 processing:
   retailPriceExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 21600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 3600
+     estimatedTimeToCreateInSec: 21600
 
 storage:
   blob:

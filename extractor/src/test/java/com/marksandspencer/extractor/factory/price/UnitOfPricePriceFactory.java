@@ -1,0 +1,37 @@
+package com.marksandspencer.extractor.factory.price;
+
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.factory.PriceByCurrencyFactory;
+import com.marksandspencer.extractor.factory.PriceByUnitOfPriceFactory;
+import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
+import com.marksandspencer.extractor.factory.PriceInfoBuilder;
+import com.marksandspencer.extractor.factory.PriceValues;
+
+public class UnitOfPricePriceFactory extends AbstractPriceFactory {
+
+    public static Price buildPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active) {
+        final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build());
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+                PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
+                        priceByCurrency
+                )
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
+    }
+
+    public static Price buildPriceWithEaAndKgmUoms() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+                PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
+                ), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
+                )
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+}
