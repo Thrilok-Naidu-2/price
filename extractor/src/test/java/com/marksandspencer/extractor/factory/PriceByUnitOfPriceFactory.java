@@ -17,7 +17,7 @@ public class PriceByUnitOfPriceFactory {
         final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
         priceByUnitOfPrice.setUnitOfPrice(unitOfPrice);
         priceByUnitOfPrice.setActive(active);
-        priceByUnitOfPrice.setPriceByCurrencyList(priceByCurrencyList);
+        priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 
         return priceByUnitOfPrice;
     }

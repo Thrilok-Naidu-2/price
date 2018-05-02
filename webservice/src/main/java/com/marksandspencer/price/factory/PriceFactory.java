@@ -259,7 +259,7 @@ public class PriceFactory {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList();
-		priceByUnitOfPrice.setPriceByCurrencyList(priceByCurrencyList);
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
 	}
@@ -268,7 +268,7 @@ public class PriceFactory {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyListWithMultipleCurrencies();
-		priceByUnitOfPrice.setPriceByCurrencyList(priceByCurrencyList);
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
 	}
@@ -277,11 +277,11 @@ public class PriceFactory {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 		PriceByUnitOfPrice priceByUnitOfPrice1 = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList();
-		priceByUnitOfPrice1.setPriceByCurrencyList(priceByCurrencyList);
+		priceByUnitOfPrice1.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice1);
 
 		PriceByUnitOfPrice priceByUnitOfPrice2 = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false);
-		priceByUnitOfPrice2.setPriceByCurrencyList(priceByCurrencyList);
+		priceByUnitOfPrice2.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice2);
 
 		return priceByUnitOfPriceList;

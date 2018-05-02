@@ -5,7 +5,7 @@
       {
         "level": "ORGANISATION",
         "nodeId": "1000",
-        "priceByCurrencyList": [
+        "priceByCurrency": [
           {
             "currency": "GBP",
             "priceInfoList": [
@@ -42,7 +42,7 @@
       {
         "level": "PRICELIST",
         "nodeId": "05",
-        "priceByCurrencyList": [
+        "priceByCurrency": [
           {
             "currency": "EUR",
             "priceInfoList": [
