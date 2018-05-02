@@ -113,9 +113,9 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	private PriceByUnitOfPrice filterPriceByUnitOfPriceByDates(final PriceByUnitOfPrice priceByUnitOfPrice, final LocalDate startDate, final LocalDate endDate) {
-		final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrencyList();
+		final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
 		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByCurrencyList.stream().map(priceByCurrency -> filterPriceByCurrencyByDates(priceByCurrency, startDate, endDate)).collect(Collectors.toList());
-		priceByUnitOfPrice.setPriceByCurrencyList(filteredPriceByCurrencyList);
+		priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrencyList);
 		return priceByUnitOfPrice;
 	}
 
