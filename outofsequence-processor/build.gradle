@@ -1,4 +1,7 @@
 //price-Service-outofsequence-processor-gradle
+plugins {
+    id "org.sonarqube" version "2.6.2"
+}
 
 mainClassName = "com.marksandspencer.processor.Application"
 
