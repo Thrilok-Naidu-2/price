@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.Test;
@@ -15,6 +16,14 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	private static final String FILENAME_PRICES_PRICELIST_WHOLESALE = "sample-price-pricelist-wholesale.xml";
 
+	private static final String FILENAME_PRICES_DIRC_PRICELIST = "sample-price-dirc-pricelist.xml";
+
+	private static final String FILENAME_PRICES_MODI_PRICELIST = "sample-price-modi-pricelist.xml";
+
+	private static final String FILENAME_PRICES_MODI_PRICELIST2 = "sample-price-modi-pricelist2.xml";
+
+	private static final String FILENAME_PRICES_DIRC_PRICELIST2 = "sample-price-dirc-pricelist1.xml";
+
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
 		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
@@ -25,6 +34,40 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 		assertActualIsExpected();
 	}
+
+	@Test
+	public void shouldSaveDircAndModiPrice() throws Exception {
+		addMessageFromFile(i0020Topic, FILENAME_PRICES_DIRC_PRICELIST);
+		addMessageFromFile(i0020Topic, FILENAME_PRICES_MODI_PRICELIST);
+		addMessageFromFile(i0020Topic, FILENAME_PRICES_MODI_PRICELIST2);
+
+		processMessages();
+		expect(PriceFactory.getPriceWithDircAndModi());
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSaveModiAndDircPrice() throws Exception {
+		addMessageFromFile(i0020Topic, FILENAME_PRICES_MODI_PRICELIST2);
+		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+		addMessageFromFile(i0020Topic, FILENAME_PRICES_DIRC_PRICELIST2);
+		processMessages();
+		expect(PriceFactory.getPriceWithDircModiAndDirc());
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSaveDircModiAndDircPrice() throws Exception {
+		addMessageFromFile(i0020Topic, FILENAME_PRICES_DIRC_PRICELIST);
+		addMessageFromFile(i0020Topic, FILENAME_PRICES_MODI_PRICELIST);
+		addMessageFromFile(i0020Topic, FILENAME_PRICES_MODI_PRICELIST2);
+		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+		addMessageFromFile(i0020Topic, FILENAME_PRICES_DIRC_PRICELIST2);
+		processMessages();
+		expect(PriceFactory.getPriceWithDircModiAndDirc());
+		assertActualIsExpected();
+	}
+
 
 	@Test
 	public void shouldIgnoreEmptyPriceAndSaveNextPrice() throws Exception {

@@ -39,6 +39,8 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP_DIRC = InstantUtils.fromIsoDateTime("2017-06-20T08:26:11Z");
 
+    public static final Instant CREATED_TIMESTAMP_DIRC_FUTURE_DAY = InstantUtils.fromIsoDateTime("2017-06-21T08:26:11Z");
+
     public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
 
     public static final LocalDate START_OF_2017 = DateUtils.parseStringIntoLocalDate("20170101");
