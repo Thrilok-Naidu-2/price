@@ -1,6 +1,7 @@
 package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.UserConfig;
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
@@ -23,11 +24,14 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 
+import java.time.LocalDate;
+
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -52,6 +56,10 @@ public class AcceptanceTest {
 
 	private String path = "";
 
+	private String currentServiceUri = "currentRetailPrice/";
+
+	private String currentPricePath = "";
+
 	@MockBean(name = "priceService")
 	private PriceService mockPriceService;
 
@@ -59,6 +67,10 @@ public class AcceptanceTest {
 	private AdminPriceService mockAdminPriceService;
 
 	private final String productId = "123400";
+
+	private final String nodeId = "2002";
+
+	private final LocalDate today = LocalDate.now();
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -82,6 +94,7 @@ public class AcceptanceTest {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
+		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
 	}
 
 	@Test
@@ -91,6 +104,15 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockPriceService, times(1)).getPrice(anyString());
+	}
+
+	@Test
+	public void shouldGetCurrentPrice() {
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), nodeId, today));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
 	}
 
 	@Test

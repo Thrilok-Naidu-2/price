@@ -42,12 +42,13 @@ public class PriceMapper {
 				com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency priceByCurrency = null;
 
 				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList()) {
+					priceByCurrency = new com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency();
 					priceByCurrency.setCurrency(currency);
 					priceByCurrency.setAmount(priceInfo.getAmount());
 					priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
 					priceByCurrencyList.add(priceByCurrency);
 				}
-
+				mappedPrice.setPriceByCurrency(priceByCurrencyList);
 				mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
 			}
 		}

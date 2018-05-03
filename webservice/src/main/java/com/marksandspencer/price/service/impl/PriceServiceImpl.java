@@ -101,11 +101,10 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public List<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPrice(String productId, PriceEnums.Level level, String nodeId, LocalDate today) {
+	public com.marksandspencer.price.domain.mapper.objects.current.Price getCurrentPrice(String productId, PriceEnums.Level level, String nodeId, LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
 		final List<Price> nodePrices = priceRetriever.getPrices(Arrays.asList(productId), nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
-		List<com.marksandspencer.price.domain.mapper.objects.current.Price> mappedPrices =  new ArrayList<>();
 		List<Price> prices;
 
 		if (CommonUtils.hasEmptyObjects(today, today)) {
@@ -114,8 +113,15 @@ public class PriceServiceImpl implements PriceService {
 			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, today, today)).collect(Collectors.toList());
 		}
 
-		prices.forEach( (price) -> mappedPrices.add(PriceMapper.mapToCurrentPrice(price, nodeId, today)) );
-		return mappedPrices;
+		com.marksandspencer.price.domain.mapper.objects.current.Price price = null;
+
+		if (prices != null) {
+			price = PriceMapper.mapToCurrentPrice(prices.get(0), nodeId, today);
+		} else {
+			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
+		}
+
+		return price;
 	}
 
 	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {
