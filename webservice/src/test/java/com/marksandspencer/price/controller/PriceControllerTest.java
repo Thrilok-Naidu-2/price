@@ -71,11 +71,11 @@ public class PriceControllerTest {
 
     private static final Price PRICE_2 = PriceMapper.mapPrice(PriceFactory.getPrice(PRODUCT_ID_2));
 
-    private static final LocalDate START_DATE = PRICE.getPriceHierarchies().get(0).getPriceByCurrencyList().get(0).getPriceInfoList().get(0).getValidFrom();
+    private static final LocalDate START_DATE = PRICE.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidFrom();
 
     private static final String START_DATE_INVALID_FORMAT = "12-22-11";
 
-    private static final LocalDate END_DATE = PRICE.getPriceHierarchies().get(0).getPriceByCurrencyList().get(0).getPriceInfoList().get(0).getValidTo();
+    private static final LocalDate END_DATE = PRICE.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidTo();
 
     private static final String END_DATE_INVALID_FORMAT = "89-090-1";
 
