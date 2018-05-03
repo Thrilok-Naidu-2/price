@@ -112,7 +112,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 
         final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, createdTimeStamp, messageId);
 
-        priceByUnitOfPrice.setPriceByCurrencyList(priceByCurrencyList);
+        priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 
         return priceByUnitOfPrice;
     }
@@ -210,7 +210,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
     }
 
     private boolean isPriceByUnitOfPriceWithPriceInfos(final PriceByUnitOfPrice priceByUnitOfPrice) {
-        return priceByUnitOfPrice != null && priceByUnitOfPrice.getPriceByCurrencyList().stream().anyMatch(priceByCurrency -> isPriceByCurrencyWithPriceInfos(priceByCurrency));
+        return priceByUnitOfPrice != null && priceByUnitOfPrice.getPriceByCurrency().stream().anyMatch(priceByCurrency -> isPriceByCurrencyWithPriceInfos(priceByCurrency));
     }
 
     private boolean isPriceByCurrencyWithPriceInfos(final PriceByCurrency priceByCurrency) {

@@ -78,15 +78,30 @@ public class PriceHelper {
 	public List<PriceInfo> splitAndMergeDates(final List<PriceInfo> existingPricePriceInfoList, final List<PriceInfo> newPriceInfoList) {
 		List<PriceInfo> updatedPriceInfo = new ArrayList<>();
 		updatedPriceInfo.addAll(newPriceInfoList);
-		boolean status = true;
 		final PriceInfo newPriceInfo = newPriceInfoList.get(0);
 		for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
-			if (isDateMatchingDate(newPriceInfo, existingPriceInfo))  break;
-			if (status) {
-				if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
-					existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-					status = false;
+			boolean addExisting = true;
+			if (isDateMatchingDate(newPriceInfo, existingPriceInfo)) {
+				break;
+			}
+
+			if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
+				existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+			} else if (checkExistingPriceStartDateIsBetweenNewPriceDate(newPriceInfo, existingPriceInfo)) {
+				/* Added checks for handling processing DIRC and MODI one after the other.
+				   If new price end date is after the existing price end date, we can skip adding the existing price
+				   else we modify the existing price end date accordingly and add it*/
+				if (checkNewPriceEndDateIsBeforeExistingPriceEndDate(newPriceInfo, existingPriceInfo)) {
+					existingPriceInfo.setValidFrom(newPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS));
+					addExisting = true;
+				} else {
+					addExisting = false;
 				}
+			}
+			if (checkIfExistingPriceIsPresentInNewPriceList(existingPriceInfo, updatedPriceInfo)) {
+				addExisting = false;
+			}
+			if (addExisting) {
 				updatedPriceInfo.add(existingPriceInfo);
 			}
 		}
@@ -94,6 +109,15 @@ public class PriceHelper {
 		return updatedPriceInfo;
 	}
 
+
+	private boolean checkIfExistingPriceIsPresentInNewPriceList(PriceInfo existingPriceInfo, List<PriceInfo> updatedPriceInfo) {
+		for (PriceInfo priceInfo : updatedPriceInfo) {
+			if (priceInfo.getValidFrom().equals(existingPriceInfo.getValidFrom()) && priceInfo.getValidTo().equals(existingPriceInfo.getValidTo())) {
+				return true;
+			}
+		}
+		return false;
+	}
 
 	public List<PriceHierarchy> filterByNodeId(final Price price, final String nodeId) {
 		return price.getPriceHierarchies().stream().filter(t -> t.getNodeId().equalsIgnoreCase(nodeId)).collect(Collectors.toList());
@@ -119,6 +143,14 @@ public class PriceHelper {
 
 	private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
 		return (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo()));
+	}
+
+	private boolean checkExistingPriceStartDateIsBetweenNewPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return (newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidTo().isAfter(existingPriceInfo.getValidFrom()));
+	}
+
+	private boolean checkNewPriceEndDateIsBeforeExistingPriceEndDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
+		return (newPriceInfo.getValidTo().isBefore(existingPriceInfo.getValidTo()));
 	}
 
 }

@@ -87,6 +87,14 @@ public class PriceFactory {
 
 	private static final String DIRC_AMOUNT = "1.00";
 
+	private static final String DIRC_AMOUNT_20 = "20.00";
+
+	private static final String DIRC_AMOUNT_30 = "30.00";
+
+	private static final String DIRC_AMOUNT_10 = "10.00";
+
+	private static final String DIRC_AMOUNT_40 = "40.00";
+
 	private static final LocalDate VALID_TO_DATE_FROM_DIRC_1 = LocalDate.parse("2014-03-25");
 
 	private static final LocalDate VALID_TO_DATE_TO_DIRC_1 = LocalDate.parse("2014-08-04");
@@ -97,7 +105,15 @@ public class PriceFactory {
 
 	private static final LocalDate VALID_TO_DATE_FROM_DIRC_3 = LocalDate.parse("2017-06-13");
 
-	private static final LocalDate VALID_TO_DATE_TO_DIRC_3 = LocalDate.parse("9999-12-31");
+	private static final LocalDate VALID_FROM_DATE_APR_12 = LocalDate.parse("2018-04-12");
+
+	private static final LocalDate VALID_FROM_DATE_APR_13 = LocalDate.parse("2018-04-13");
+
+	private static final LocalDate VALID_TO_DATE_APR_15 = LocalDate.parse("2018-04-15");
+
+	private static final LocalDate VALID_FROM_DATE_APR_16 = LocalDate.parse("2018-04-16");
+
+	private static final LocalDate VALID_FROM_DATE_APR_18 = LocalDate.parse("2018-04-18");
 
 	private static final PriceEnums.ConditionType RETAIL = PriceEnums.ConditionType.RETAIL;
 
@@ -192,7 +208,7 @@ public class PriceFactory {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfoValidRelativeToToday(-10, 20));
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(NODE_ID_Z205,
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
-					priceByCurrency)
+						priceByCurrency)
 		);
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
@@ -209,21 +225,21 @@ public class PriceFactory {
 
 	public static Price getStorePrice() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
-		final PriceHierarchy priceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
 	public static Price getStorePriceWithMultipleCurrencies() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
 		final PriceInfo alternateCurrencyPriceInfo = PriceInfoFactory.buildStorePriceInfoList("2.10");
-		final PriceHierarchy priceHierarchy =  PriceHierarchyFactory.buildMulticurrencyStorePriceHierarchy(STORE_ID, CURRENCY_EUR, priceInfo, alternateCurrencyPriceInfo);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyStorePriceHierarchy(STORE_ID, CURRENCY_EUR, priceInfo, alternateCurrencyPriceInfo);
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
 
 	public static Price getStorePriceAndPriceList() {
 		final PriceInfo priceInfo = PriceInfoFactory.buildStorePriceInfoList();
-		final PriceHierarchy storePriceHierarchy =  PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
+		final PriceHierarchy storePriceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, priceInfo);
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PRICE_INFO_FULL_PRICE);
 
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, storePriceHierarchy, mainchainPriceHierarchy);
@@ -305,7 +321,7 @@ public class PriceFactory {
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_FROM_DIRC_3)
-						.validTo(VALID_TO_DATE_TO_DIRC_3)
+						.validTo(VALID_TO_DATE_DEFAULT)
 						.amount(new BigDecimal(DIRC_AMOUNT))
 						.priceTypeCondition(RETAIL)
 						.markdownIndicator(false)
@@ -319,6 +335,87 @@ public class PriceFactory {
 		priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
 		priceHierarchy.setNodeId(NODE_ID_Z205);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_DIRC, PRODUCT_ID_DIRC, priceHierarchy);
+	}
+
+	public static Price getPriceWithDircAndModi() {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_12)
+						.validTo(VALID_FROM_DATE_APR_12)
+						.amount(new BigDecimal(DIRC_AMOUNT_20))
+						.priceTypeCondition(RETAIL)
+						.markdownIndicator(false)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_13)
+						.validTo(VALID_TO_DATE_APR_15)
+						.amount(new BigDecimal(DIRC_AMOUNT_10))
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
+						.markdownIndicator(true)
+						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_16)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.amount(new BigDecimal(DIRC_AMOUNT_30))
+						.priceTypeCondition(RETAIL)
+						.markdownIndicator(false)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build()
+		);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true, priceByCurrency)
+		);
+		priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
+		priceHierarchy.setNodeId(NODE_ID_ORGANISATION);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_DIRC, priceHierarchy);
+	}
+
+
+	public static Price getPriceWithDircModiAndDirc() {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_12)
+						.validTo(VALID_FROM_DATE_APR_12)
+						.amount(new BigDecimal(DIRC_AMOUNT_20))
+						.priceTypeCondition(RETAIL)
+						.markdownIndicator(false)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_13)
+						.validTo(VALID_TO_DATE_APR_15)
+						.amount(new BigDecimal(DIRC_AMOUNT_10))
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
+						.markdownIndicator(true)
+						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_18)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.amount(new BigDecimal(DIRC_AMOUNT_40))
+						.priceTypeCondition(RETAIL)
+						.markdownIndicator(false)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build()
+		);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true, priceByCurrency)
+		);
+		priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
+		priceHierarchy.setNodeId(NODE_ID_ORGANISATION);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY, priceHierarchy);
 	}
 
 	public static Price getPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active) {

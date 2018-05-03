@@ -121,7 +121,7 @@ public class PriceFactory {
 
 		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(validToDate, startDate);
 
-		priceByUnitOfPrice.setPriceByCurrencyList(priceByCurrencyList);
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
 	}
