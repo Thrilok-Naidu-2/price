@@ -35,13 +35,13 @@ public class PriceMapper {
 
 			mappedPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
 
-			if (priceByUnitOfPrice.getPriceByCurrencyList() != null && priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList() != null) {
+			if (priceByUnitOfPrice.getPriceByCurrency() != null && priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList() != null) {
 
-				String currency = priceByUnitOfPrice.getPriceByCurrencyList().get(0).getCurrency();
+				String currency = priceByUnitOfPrice.getPriceByCurrency().get(0).getCurrency();
 				List<com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 				com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency priceByCurrency = null;
 
-				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList()) {
+				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
 					priceByCurrency = new com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency();
 					priceByCurrency.setCurrency(currency);
 					priceByCurrency.setAmount(priceInfo.getAmount());
@@ -49,7 +49,7 @@ public class PriceMapper {
 					priceByCurrencyList.add(priceByCurrency);
 				}
 				mappedPrice.setPriceByCurrency(priceByCurrencyList);
-				mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
+				mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
 			}
 		}
 		return mappedPrice;
