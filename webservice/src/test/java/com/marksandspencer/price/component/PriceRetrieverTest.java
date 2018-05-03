@@ -74,7 +74,7 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldGetCurrentPriceForStoreAtPriceListLevelWhenNotAtStoreLevel() {
-        mockHierarchyTansversingToPriceList(PRODUCT_ID);
+        mockHierarchyTraversingToPriceList(PRODUCT_ID);
 
         final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
@@ -83,7 +83,7 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldGetCurrentPriceForStoreAtOrganisationLevelWhenNotAtStoreLevel() {
-        mockHierarchyTansversingToOrganisation(PRODUCT_ID);
+        mockHierarchyTraversingToOrganisation(PRODUCT_ID);
 
         final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
@@ -92,7 +92,7 @@ public class PriceRetrieverTest {
 
     @Test
     public void shouldNotGetCurrentPriceForStoreAtAnyLevelDueToMissingPrice() {
-        mockHierarchyTansversingToOrganisationWithNoData(PRODUCT_ID);
+        mockHierarchyTraversingToOrganisationWithNoData(PRODUCT_ID);
 
         final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
@@ -147,31 +147,6 @@ public class PriceRetrieverTest {
         final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertThat(actual, is(PRICE_STORE));
-    }
-
-    @Test
-    @Ignore
-    // ignored from use with PriceRecord view, but can be reused for current price view.
-    public void shouldGetPriceListPriceWhenStorePriceIsNotAvailable() {
-        mockPriceList(PRODUCT_ID);
-        mockStoreWithoutPrice(PRODUCT_ID);
-
-        final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
-
-        assertThat(actual, is(PRICE_PRICELIST));
-    }
-
-    @Test
-    @Ignore
-    // ignored from use with PriceRecord view, but can be reused for current price view.
-    public void shouldGetOrganisationPriceWhenPriceListAndStorePriceIsNotAvailable() {
-        mockOrganisation(PRODUCT_ID);
-        mockPriceListWithoutPrice(PRODUCT_ID);
-        mockStoreWithoutPrice(PRODUCT_ID);
-
-        final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
-
-        assertThat(actual, is(PRICE_ORGANISATION));
     }
 
     @Test
@@ -245,21 +220,21 @@ public class PriceRetrieverTest {
         mockPrice(productId, NODE_ID_PRICELIST, getPriceListPrice(productId));
     }
 
-    private void mockHierarchyTansversingToPriceList(final String productId) {
+    private void mockHierarchyTraversingToPriceList(final String productId) {
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.STORE)).thenReturn(priceListPriceRetriever);
         when(priceHelper.getPriceListId(any())).thenReturn(NODE_ID_PRICELIST);
         mockPrice(productId, NODE_ID_PRICELIST, getPriceListPrice(productId));
     }
 
 
-    private void mockHierarchyTansversingToOrganisation(final String productId) {
+    private void mockHierarchyTraversingToOrganisation(final String productId) {
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.STORE)).thenReturn(priceListPriceRetriever);
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.PRICELIST)).thenReturn(organisationPriceRetriever);
         when(priceHelper.getPriceListId(any())).thenReturn(NODE_ID_ORGANISATION);
         mockPrice(productId, NODE_ID_ORGANISATION, getOrganisationPrice(productId));
     }
 
-    private void mockHierarchyTansversingToOrganisationWithNoData(final String productId) {
+    private void mockHierarchyTraversingToOrganisationWithNoData(final String productId) {
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.STORE)).thenReturn(priceListPriceRetriever);
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.PRICELIST)).thenReturn(organisationPriceRetriever);
         when(priceHelper.getPriceListId(any())).thenReturn(NODE_ID_ORGANISATION);

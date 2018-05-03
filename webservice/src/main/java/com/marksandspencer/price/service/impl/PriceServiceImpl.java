@@ -24,7 +24,6 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -103,20 +102,17 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public com.marksandspencer.price.domain.mapper.objects.current.Price getCurrentPrice(String productId, PriceEnums.Level level, String nodeId, LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
-		final List<Price> nodePrices = priceRetriever.getPrices(Arrays.asList(productId), nodeId);
-		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
-		List<Price> prices;
+		Price nodePrice = priceRetriever.getPrice(productId, nodeId);
+		filterPriceByActiveUnitofPrice(nodePrice);
 
-		if (CommonUtils.hasEmptyObjects(today, today)) {
-			prices = nodePrices;
-		} else {
-			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, today, today)).collect(Collectors.toList());
+		if (!CommonUtils.isEmptyObject(today)) {
+			nodePrice = filterPriceListByDate(nodePrice, today, today);
 		}
 
-		com.marksandspencer.price.domain.mapper.objects.current.Price price = null;
+		com.marksandspencer.price.domain.mapper.objects.current.Price price;
 
-		if (prices != null) {
-			price = PriceMapper.mapToCurrentPrice(prices.get(0), nodeId, today);
+		if (nodePrice != null) {
+			price = PriceMapper.mapToCurrentPrice(nodePrice, nodeId, today);
 		} else {
 			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
