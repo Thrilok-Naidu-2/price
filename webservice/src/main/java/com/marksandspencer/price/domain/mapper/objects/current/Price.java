@@ -18,7 +18,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
 		"productId",
-		"nodeID",
+		"nodeId",
 		"date",
 		"priceByCurrency",
 		"unitOfPrice",
@@ -31,7 +31,7 @@ public class Price {
 	private String productId;
 
 	@JsonProperty
-	private String nodeID;
+	private String nodeId;
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -56,12 +56,12 @@ public class Price {
 		this.productId = productId;
 	}
 
-	public String getNodeID() {
-		return nodeID;
+	public String getNodeId() {
+		return nodeId;
 	}
 
-	public void setNodeID(String nodeID) {
-		this.nodeID = nodeID;
+	public void setNodeId(String nodeId) {
+		this.nodeId = nodeId;
 	}
 
 	public LocalDate getDate() {
@@ -98,6 +98,7 @@ public class Price {
 
 	@Override
 	public boolean equals(Object o) {
+
 		if (this == o) return true;
 
 		if (o == null || getClass() != o.getClass()) return false;
@@ -107,7 +108,7 @@ public class Price {
 		return new EqualsBuilder()
 				.append(markdownIndicator, price.markdownIndicator)
 				.append(productId, price.productId)
-				.append(nodeID, price.nodeID)
+				.append(nodeId, price.nodeId)
 				.append(date, price.date)
 				.append(priceByCurrency, price.priceByCurrency)
 				.append(unitOfPrice, price.unitOfPrice)
@@ -118,7 +119,7 @@ public class Price {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(productId)
-				.append(nodeID)
+				.append(nodeId)
 				.append(date)
 				.append(priceByCurrency)
 				.append(unitOfPrice)
@@ -130,7 +131,7 @@ public class Price {
 	public String toString() {
 		return new ToStringBuilder(this)
 				.append("productId", productId)
-				.append("nodeID", nodeID)
+				.append("nodeId", nodeId)
 				.append("date", date)
 				.append("priceByCurrency", priceByCurrency)
 				.append("unitOfPrice", unitOfPrice)

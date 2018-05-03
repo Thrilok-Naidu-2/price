@@ -494,7 +494,7 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldCurrentPrice() {
+    public void shouldGetCurrentPrice() {
         LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
 ///test
         when(priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), ORGANISATION_NODE_ID, today));

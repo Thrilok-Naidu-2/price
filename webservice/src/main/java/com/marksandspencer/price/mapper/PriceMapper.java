@@ -21,12 +21,12 @@ public class PriceMapper {
 		mappedPrice.setProductId(price.getProductId());
 
 		if (price.getPriceHierarchies() != null && !price.getPriceHierarchies().isEmpty()) {
-			mappedPrice.setNodeID(price.getPriceHierarchies().get(0).getNodeId());
+			mappedPrice.setNodeId(price.getPriceHierarchies().get(0).getNodeId());
 		} else {
-			mappedPrice.setNodeID(PriceEnums.NOT_DEFINED);
+			mappedPrice.setNodeId(PriceEnums.NOT_DEFINED);
 		}
 
-		mappedPrice.setNodeID(nodeId);
+		mappedPrice.setNodeId(nodeId);
 		mappedPrice.setDate(today);
 
 		if (price.getPriceHierarchies() != null && price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
