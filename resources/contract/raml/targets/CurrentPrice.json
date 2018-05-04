@@ -1,10 +1,7 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID",
-	"type": "object",
-	"properties": {
-		"price": {
-			"description": "A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM",
+	
+			"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM",
 			"type": "object",
 			"properties": {
 				"productId": {
@@ -72,8 +69,6 @@
 				"unitOfPrice",
 				"markdownIndicator"
 			],
-			"additionalProperties": false
-		}
-	},
-	"additionalProperties": false
+			"additionalProperties": true
+		
 }
