@@ -60,6 +60,10 @@ public class DownstreamIntegrationTest {
 
 	private int initialData;
 
+	private String currentServiceUri = "currentRetailPrice/";
+
+	private String currentPriceDate = "?" + "date=" + "2017-04-08";
+
 	private List<Price> newlyCreatedPrices;
 
 	private Price testService = buildTestService();
@@ -108,6 +112,14 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-prices-productId-200.schema.json"));
+	}
+
+	@Test
+	public void getCurrentPrice() {
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + testService.getProductId() + "/" + testService.getPriceHierarchies().get(0).getNodeId() + currentPriceDate)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/current-price.schema.json"));
 	}
 
 	@Test

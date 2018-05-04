@@ -57,6 +57,10 @@
                             "type": "string",
                             "format": "date-time"
                           },
+                          "markdownIndicator": {
+                            "description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd",
+                            "type": "boolean"
+                          },
                           "conditionType": {
                             "description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType and mapped to VKA0 is TPR and VKP0 is Retail",
                             "type": "string",

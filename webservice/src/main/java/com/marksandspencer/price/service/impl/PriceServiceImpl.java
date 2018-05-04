@@ -99,6 +99,27 @@ public class PriceServiceImpl implements PriceService {
 		return mappedPrices;
 	}
 
+	@Override
+	public com.marksandspencer.price.domain.mapper.objects.current.Price getCurrentPrice(String productId, PriceEnums.Level level, String nodeId, LocalDate today) {
+		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
+		Price nodePrice = priceRetriever.getPrice(productId, nodeId);
+		filterPriceByActiveUnitofPrice(nodePrice);
+
+		if (!CommonUtils.isEmptyObject(today)) {
+			nodePrice = filterPriceListByDate(nodePrice, today, today);
+		}
+
+		com.marksandspencer.price.domain.mapper.objects.current.Price price;
+
+		if (nodePrice != null) {
+			price = PriceMapper.mapToCurrentPrice(nodePrice, nodeId, today);
+		} else {
+			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
+		}
+
+		return price;
+	}
+
 	private Price filterPriceListByDate(final Price price, final LocalDate startDate, final LocalDate endDate) {
 		if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
 			price.getPriceHierarchies().forEach(priceHierarchy -> processPriceByUnitOfPriceList(priceHierarchy, startDate, endDate));

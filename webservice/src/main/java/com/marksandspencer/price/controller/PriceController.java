@@ -73,4 +73,18 @@ public class PriceController {
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
        	return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
     }
+
+	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.GET)
+	public ResponseEntity getCurrentPriceByProductId(@PathVariable final String productId,
+													 @PathVariable final String nodeId,
+													 @RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate date) {
+		LocalDate dateForPrice = date;
+
+		if (dateForPrice == null) {
+			dateForPrice = LocalDate.now();
+		}
+
+		DateUtility.validateDateRangeForPriceLevel(dateForPrice, dateForPrice, PriceEnums.Level.STORE);
+		return new ResponseEntity<>(priceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
+	}
 }
