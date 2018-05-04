@@ -3,31 +3,27 @@ package com.marksandspencer.price.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import org.springframework.data.mongodb.core.mapping.Field;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.mapping.Field;
+
+import java.util.List;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"currency",
-		"amount",
-		"unitQty"
+		"priceInfoList"
         })
 public class PriceByCurrency {
 
 	@JsonProperty
-	@Field(value = "currency")
+	@Field("currency")
 	private String currency;
 
 	@JsonProperty
-	@Field(value = "amount")
-	private String amount;
-
-	@JsonProperty
-	@Field(value = "unitQty")
-	private int unitQty;
-
+	@Field("priceInfoList")
+	private List<PriceInfo> priceInfoList;
 
 	public String getCurrency() {
 		return currency;
@@ -37,28 +33,20 @@ public class PriceByCurrency {
 		this.currency = currency;
 	}
 
-	public String getAmount() {
-		return amount;
+	public List<PriceInfo> getPriceInfoList() {
+		return priceInfoList;
 	}
 
-	public void setAmount(String amount) {
-		this.amount = amount;
+	public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
+		this.priceInfoList = priceInfoList;
 	}
 
-	public int getUnitQty() {
-		return unitQty;
-	}
-
-	public void setUnitQty(int unitQty) {
-		this.unitQty = unitQty;
-	}
 
 	@Override
 	public String toString() {
 		return "PriceByCurrency{"
 				+ "currency='" + currency + '\''
-				+ "amount='" + amount.toString() + '\''
-				+ ", unitQty='" + unitQty + '\''
+				+ "priceInfoList='" + priceInfoList + '\''
 				+ '}';
 	}
 
@@ -72,8 +60,7 @@ public class PriceByCurrency {
 
 		return new EqualsBuilder()
 				.append(currency, priceByCurrency.currency)
-				.append(amount, priceByCurrency.amount)
-				.append(unitQty, priceByCurrency.unitQty)
+				.append(priceInfoList, priceByCurrency.priceInfoList)
 				.isEquals();
 	}
 
@@ -82,8 +69,7 @@ public class PriceByCurrency {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(currency)
-				.append(amount)
-				.append(unitQty)
+				.append(priceInfoList)
 				.toHashCode();
 	}
 }

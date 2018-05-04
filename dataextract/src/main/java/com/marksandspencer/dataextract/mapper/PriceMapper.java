@@ -4,9 +4,11 @@ import com.marksandspencer.dataextract.domain.Price;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.PriceInfo;
+import com.marksandspencer.dataextract.domain.mapper.objects.PriceByCurrency;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 /*Need to be refactored to return a single method based on price type .
@@ -60,18 +62,29 @@ public class PriceMapper {
 
 	}
 
+
 	private static com.marksandspencer.dataextract.domain.mapper.objects.PriceHierarchy mapPriceHierarchy(PriceHierarchy priceHierarchy) {
 		com.marksandspencer.dataextract.domain.mapper.objects.PriceHierarchy mappedPriceHierarchy = new com.marksandspencer.dataextract.domain.mapper.objects.PriceHierarchy();
 
 		mappedPriceHierarchy.setLevel(priceHierarchy.getLevel());
 		mappedPriceHierarchy.setNodeId(priceHierarchy.getNodeId());
 
-		List<com.marksandspencer.dataextract.domain.mapper.objects.PriceInfo> mappedPriceInfoList = new ArrayList<>();
-		priceHierarchy.getPriceByUnitOfPriceList().forEach((priceByUnitOfPrice) -> priceByUnitOfPrice.getPriceInfoList().forEach(priceInfo -> mappedPriceInfoList.add(mapPriceInfo(priceInfo, priceByUnitOfPrice.getUnitOfPrice()))));
-		mappedPriceHierarchy.setPriceInfoList(mappedPriceInfoList);
+		List<com.marksandspencer.dataextract.domain.mapper.objects.PriceByCurrency> mappedPriceByCurrencyList = new ArrayList<>();
+		priceHierarchy.getPriceByUnitOfPriceList().forEach( (priceByUnitOfPrice) -> priceByUnitOfPrice.getPriceByCurrency().forEach(priceByCurrency -> mappedPriceByCurrencyList.add(mapPriceByCurrency(priceByCurrency, priceByUnitOfPrice.getUnitOfPrice()))));
+		mappedPriceHierarchy.setPriceByCurrency(mappedPriceByCurrencyList);
 
 		return mappedPriceHierarchy;
 	}
+
+	private static com.marksandspencer.dataextract.domain.mapper.objects.PriceByCurrency mapPriceByCurrency(com.marksandspencer.dataextract.domain.PriceByCurrency priceByCurrency, PriceEnums.UnitOfPrice unitOfPrice) {
+		final PriceByCurrency mappedPriceByCurrency = new PriceByCurrency();
+		mappedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
+
+		final List<com.marksandspencer.dataextract.domain.mapper.objects.PriceInfo> mappedPriceInfoList = priceByCurrency.getPriceInfoList().stream().map(priceInfo -> mapPriceInfo(priceInfo, unitOfPrice)).collect(Collectors.toList());
+		mappedPriceByCurrency.setPriceInfoList(mappedPriceInfoList);
+		return mappedPriceByCurrency;
+	}
+
 
 	private static com.marksandspencer.dataextract.domain.mapper.objects.PriceInfo mapPriceInfo(PriceInfo priceInfo, PriceEnums.UnitOfPrice unitOfPrice) {
 
@@ -82,8 +95,9 @@ public class PriceMapper {
 		mappedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
 		mappedPriceInfo.setValidFrom(priceInfo.getValidFrom());
 		mappedPriceInfo.setValidTo(priceInfo.getValidTo());
-		mappedPriceInfo.setPriceByCurrency(priceInfo.getPriceByCurrencyList());
 		mappedPriceInfo.setUnitOfPrice(unitOfPrice);
+		mappedPriceInfo.setAmount(priceInfo.getAmount());
+		mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
 
 		return mappedPriceInfo;
 	}

@@ -1,89 +1,16 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.kafka.PriceMessage;
-import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.parser.GenericPriceParser;
-import com.marksandspencer.extractor.parser.PriceParserFactory;
-import com.marksandspencer.extractor.unmarshaller.PriceMessageUnmarshaller;
+import com.marksandspencer.extractor.processor.PriceMessageProcessor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
-import java.util.UUID;
-
-@Component
-public class PriceMessageHandler {
+public class PriceMessageHandler extends AbstractPriceMessageHandler {
 
     @Autowired
-    private PriceMessageUnmarshaller unmarshaller;
+    private PriceMessageProcessor processor;
 
-    @Autowired
-    private PriceMessageUpdateHandler priceMessageUpdateHandler;
-
-    @Autowired
-    private PriceParserFactory priceParserFactory;
-
-    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
-
-    public void processMessage(final ConsumerRecord<?, ?> record) {
-        try {
-            PriceMessage message = getMessage(record);
-
-            logMessageId(message);
-
-            List<Price> priceList = generatePriceListFromMessage(message, record.topic());
-
-            priceMessageUpdateHandler.processPrice(priceList, message.getMessageId(), record.topic(), Long.valueOf(record.offset()).toString());
-
-        } finally {
-            MDC.clear();
-        }
+    public void handleMessage(final ConsumerRecord<?, ?> record) {
+        processor.processMessage(record);
     }
 
-    public PriceMessage getMessage(final ConsumerRecord<?, ?> record) {
-        PriceMessage message = null;
-        try {
-            MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
-            MDC.put("topic", record.topic());
-
-            logger.info("Reading message from Kafka");
-            final String xmlMessage = (String) record.value();
-            message = unmarshaller.unmarshal(xmlMessage, record.topic());
-            logger.info("Message successfully read from Kafka");
-        } catch (Exception exception) {
-            logger.error("Message unsuccessfully read from Kafka", exception);
-            throw new RuntimeException("Message unsuccessfully read from Kafka", exception);
-        }
-        return message;
-    }
-
-    private void logMessageId(final PriceMessage message) {
-        String messageId = message.getMessageId();
-        if (messageId.isEmpty()) {
-            logger.warn("Parsing message. No Message ID found");
-        } else {
-            MDC.put("messageId", messageId);
-            logger.info("Parsing message");
-        }
-    }
-
-    private List<Price> generatePriceListFromMessage(final PriceMessage message, final String topic) {
-        List<Price> priceList = Collections.emptyList();
-        try {
-            final GenericPriceParser parser = priceParserFactory.getParser(topic);
-            priceList = parser.parse(message);
-            logger.info("Successfully parsed message");
-        } catch (Exception exception) {
-            logger.error("Unsuccessfully parsed message", exception);
-            throw new RuntimeException("Unsuccessfully parsed message", exception);
-        }
-        return priceList;
-    }
 }

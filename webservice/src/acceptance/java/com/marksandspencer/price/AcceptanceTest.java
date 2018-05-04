@@ -7,13 +7,11 @@ import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
 import com.mongodb.MongoException;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -84,11 +82,6 @@ public class AcceptanceTest {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
-	}
-
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
 	}
 
 	@Test

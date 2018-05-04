@@ -69,10 +69,13 @@ storage:
         storageAccessPolicyName: retailPriceExtractSasPolicy
         containerName:  priceextracts
         blobName: retailprice.json
+        blobNameZipped: retailprice.json.gz
       wholesalePriceExtract:
         storageAccessPolicyName: wholesalePriceExtractSasPolicy
         containerName:  priceextracts
         blobName: wholesaleprice.json
+        blobNameZipped: wholesaleprice.json.gz
+
 ---
 spring:
   profiles: test
@@ -90,7 +93,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      retailCollectionName: Price_v9_DIRC_UOM_Test
+      retailCollectionName: Price_v11
       wholesaleCollectionName: Price_wholesale_v2
       authentication-database: admin
 
@@ -121,7 +124,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      retailCollectionName: Price_v9_DIRC_UOM_Test
+      retailCollectionName: Price_v13
       wholesaleCollectionName: Price_wholesale_v2
       authentication-database: admin
 
@@ -151,7 +154,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      retailCollectionName: Price_v7
+      retailCollectionName: Price_v11
       wholesaleCollectionName:
 
 security:
@@ -159,9 +162,9 @@ security:
 
 processing:
   retailPriceExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 21600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 3600
+     estimatedTimeToCreateInSec: 21600
 
 storage:
   blob:

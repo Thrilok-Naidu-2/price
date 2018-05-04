@@ -1,0 +1,55 @@
+package com.marksandspencer.extractor.hierarchies;
+
+import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
+import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
+import org.junit.Test;
+
+public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
+
+    private static final String FILENAME_PRICES_PRICELIST = "sample-price-pricelist.xml";
+
+    private static final String FILENAME_PRICES_ORGANISATION = "sample-price-organisation.xml";
+
+    private static final String FILENAME_PRICES_ORGANISATION_OLD = "sample-price-organisation-old.xml";
+
+    private static final String FILENAME_PRICES_STORE = "sample-price-store.xml";
+
+    @Test
+    public void shouldSavePrice_PriceListOrganisation() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_ORGANISATION);
+
+        processMessages();
+
+        expect(MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice());
+
+        assertActualIsExpected();
+    }
+
+//    TODO This test currently expects the created timestamp of the message to be
+//    stored as the timestamp from the old message. This is incorrect
+//    and this test should be updated as part of MFS-1340
+    @Test
+    public void shouldSavePrices_PriceListOldOrganisation() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_ORGANISATION_OLD);
+        processMessages();
+
+        expect(MultipleHierarchyPriceFactory.getPriceListAndOldOrganisationPrice());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSavePrice_PriceListStore() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0165Topic, FILENAME_PRICES_STORE);
+
+        processMessages();
+
+        expect(MultipleHierarchyPriceFactory.getPriceListAndStorePrice());
+
+        assertActualIsExpected();
+    }
+
+}

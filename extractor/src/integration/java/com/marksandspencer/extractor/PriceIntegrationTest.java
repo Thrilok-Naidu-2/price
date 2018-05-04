@@ -5,7 +5,10 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
-import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
+import com.marksandspencer.extractor.factory.price.PriceFactory;
+import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
+import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
@@ -13,14 +16,16 @@ import com.marksandspencer.utils.middleware.domain.M031;
 import com.marksandspencer.utils.middleware.domain.M032;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
+import com.netflix.hystrix.Hystrix;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
+import org.junit.After;
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
-import org.junit.After;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -29,7 +34,9 @@ import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -42,7 +49,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
 @ActiveProfiles("test")
+@DirtiesContext
 public class PriceIntegrationTest {
 	@Autowired
 	private Listener listener;
@@ -137,6 +146,11 @@ public class PriceIntegrationTest {
         priceRepository.delete(articleNoDIRC);
 	}
 
+	@AfterClass
+	public static void tearDownAfterClass() {
+		Hystrix.reset();
+	}
+
 	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
 		messageTypes.add(messageType);
 	}
@@ -210,19 +224,19 @@ public class PriceIntegrationTest {
 	}
 
 	private void assertResponseForPriceListPrice() {
-		final Price expectedPrice = PriceFactory.getPriceListPrice();
+		final Price expectedPrice = PriceListPriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
 	private void assertResponseForOrganisationPrice() {
-		final Price expectedPrice = PriceFactory.getOrganisationPrice();
+		final Price expectedPrice = OrganisationPriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
 	private void assertResponseForStorePrice() {
-		final Price expectedPrice = PriceFactory.getStorePrice();
+		final Price expectedPrice = StorePriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}

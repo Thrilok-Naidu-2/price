@@ -32,7 +32,7 @@ public class I0165MessageAssembly {
 		payload.setPricing(pricing);
 
 		final I0165Message.Header header = new I0165Message.Header();
-		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP);
+		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP_START_OF_2018);
 		header.setMessageId(PriceValues.MESSAGE_ID_STORE);
 		final I0165Message i0165Message = new I0165Message();
 		i0165Message.setHeader(header);
@@ -61,8 +61,8 @@ public class I0165MessageAssembly {
 	private List<Map<String, String>> createPromotionData() {
 		final Map<String, String> conditionData = new HashMap();
 		conditionData.put("conditionType", PriceEnums.ConditionTypeSap.VKA0.toString());
-		conditionData.put("fromDate", PriceValues.VALID_FROM_STORE_ISO_DATE_STRING);
-		conditionData.put("toDate", PriceValues.VALID_TO_STORE_ISO_DATE_STRING);
+		conditionData.put("fromDate", PriceValues.START_OF_2018_ISO_DATE_STRING);
+		conditionData.put("toDate", PriceValues.END_OF_TIME_ISO_DATE_STRING);
 		conditionData.put("amount", PriceValues.AMOUNT_MARKDOWN);
 		conditionData.put("currencyKey", PriceValues.CURRENCY);
 		conditionData.put("quantity", PriceValues.QUANTITY);

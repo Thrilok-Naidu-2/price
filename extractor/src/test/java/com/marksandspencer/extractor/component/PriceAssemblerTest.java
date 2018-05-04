@@ -2,8 +2,8 @@ package com.marksandspencer.extractor.component;
 
 
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -12,9 +12,9 @@ import org.mockito.runners.MockitoJUnitRunner;
 
 import java.util.List;
 
-import static org.mockito.Mockito.when;
-import static org.junit.Assert.assertThat;
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertThat;
+import static org.mockito.Mockito.when;
 
 
 
@@ -29,17 +29,16 @@ public class PriceAssemblerTest {
 
 	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
 
-
 	@Test
 	public void shouldReturnDatesInSequence() {
-		Price price = PriceFactory.getPriceWithMainChainSiteAndRetailAndTpr();
+		Price price = PriceListPriceFactory.buildUnorderedOutOfDatePrice();
 
-		Price expectedPrice = PriceFactory.getExpectedPriceWithMainChainSiteAndRetailAndTpr();
-		List<PriceInfo> expectedPriceInfoList = expectedPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList();
+		Price expectedPrice = PriceListPriceFactory.buildOrderedPrice();
+		List<PriceByCurrency> expectedPriceByCurrencyList = expectedPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency();
 
-		final Price priceWithValidityDatesUpdatedForTimestamp = PriceFactory.getPriceWithTimestampUpdatedValidityDatesWithMainChainSiteAndRetailAndTpr();
+		final Price priceWithValidityDatesUpdatedForTimestamp = PriceListPriceFactory.buildUnorderedPrice();
 
-		when(priceHelper.arrangeDatesInSequence(priceWithValidityDatesUpdatedForTimestamp.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceInfoList())).thenReturn(expectedPriceInfoList);
+		when(priceHelper.arrangePriceByCurrencyDatesInSequence(priceWithValidityDatesUpdatedForTimestamp.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency())).thenReturn(expectedPriceByCurrencyList);
 		Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price, MESSAGE_ID);
 
 		assertThat(updatedPrice, is(expectedPrice));

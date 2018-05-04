@@ -1,15 +1,14 @@
 package com.marksandspencer.dataextract.testdata;
 
 import com.marksandspencer.dataextract.domain.Price;
+import com.marksandspencer.dataextract.domain.PriceByCurrency;
 import com.marksandspencer.dataextract.domain.PriceByUnitOfPrice;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceHierarchy;
+import com.marksandspencer.dataextract.domain.PriceInfo;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
-import com.marksandspencer.dataextract.domain.PriceInfo;
-import com.marksandspencer.dataextract.domain.PriceByCurrency;
 
-import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -28,6 +27,8 @@ public class PriceFactory {
 	private static final String BP_PRICELIST = "21";
 
 	private static final String STORE_NODE_ID = "5526";
+
+	private static final String CURRENCY_GBP = "GBP";
 
 	//private static final String STORE = "STORE";
 
@@ -117,21 +118,30 @@ public class PriceFactory {
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 		priceByUnitOfPrice.setActive(true);
 		priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
-		priceByUnitOfPrice.setPriceInfoList(getPriceInfos(validToDate, startDate));
+
+		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(validToDate, startDate);
+
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
+	}
+
+	private static List<PriceByCurrency> createPriceByCurrencyList(final LocalDate validToDate, final LocalDate startDate) {
+		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setCurrency(CURRENCY_GBP);
+		priceByCurrency.setPriceInfoList(getPriceInfos(validToDate, startDate));
+
+		priceByCurrencyList.add(priceByCurrency);
+		return priceByCurrencyList;
 	}
 
 	private static ArrayList<PriceInfo> getPriceInfos(final LocalDate validToDate, final LocalDate startDate) {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(startDate);
 		priceInfo.setValidTo(validToDate);
-		List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
-		PriceByCurrency priceByCurrency = new PriceByCurrency();
-		priceByCurrency.setAmount(new BigDecimal(10090));
-		priceByCurrency.setCurrency("GBP");
-		priceByCurrencies.add(priceByCurrency);
-		priceInfo.setPriceByCurrencyList(priceByCurrencies);
+		priceInfo.setAmount("10090");
 		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();

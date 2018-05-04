@@ -13,7 +13,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "unitOfPrice",
-        "priceInfoList"
+        "priceByCurrency"
         })
 public class PriceByUnitOfPrice {
 
@@ -26,8 +26,8 @@ public class PriceByUnitOfPrice {
     private PriceEnums.UnitOfPrice unitOfPrice;
 
     @JsonProperty
-    @Field(value = "priceInfoList")
-    private List<PriceInfo> priceInfoList;
+    @Field(value = "priceByCurrency")
+    private List<PriceByCurrency> priceByCurrency;
 
     public boolean isActive() {
         return active;
@@ -45,12 +45,12 @@ public class PriceByUnitOfPrice {
         this.unitOfPrice = unitOfPrice;
     }
 
-    public List<PriceInfo> getPriceInfoList() {
-        return priceInfoList;
+    public List<PriceByCurrency> getPriceByCurrency() {
+        return priceByCurrency;
     }
 
-    public void setPriceInfoList(List<PriceInfo> priceInfoList) {
-        this.priceInfoList = priceInfoList;
+    public void setPriceByCurrency(List<PriceByCurrency> priceByCurrency) {
+        this.priceByCurrency = priceByCurrency;
     }
 
     @Override
@@ -58,7 +58,7 @@ public class PriceByUnitOfPrice {
         return "PriceByUnitOfPrice{"
                 + "active='" + active + '\''
                 + "unitOfPrice='" + unitOfPrice + '\''
-                + ", priceInfoList='" + priceInfoList + '\''
+                + ", priceByCurrency='" + priceByCurrency + '\''
                 + '}';
     }
 
@@ -73,7 +73,7 @@ public class PriceByUnitOfPrice {
         return new EqualsBuilder()
                 .append(active, priceByUnitOfPrice.active)
                 .append(unitOfPrice, priceByUnitOfPrice.unitOfPrice)
-                .append(priceInfoList, priceByUnitOfPrice.priceInfoList)
+                .append(priceByCurrency, priceByUnitOfPrice.priceByCurrency)
                 .isEquals();
     }
 
@@ -83,7 +83,7 @@ public class PriceByUnitOfPrice {
         return new HashCodeBuilder(17, 37)
                 .append(active)
                 .append(unitOfPrice)
-                .append(priceInfoList)
+                .append(priceByCurrency)
                 .toHashCode();
     }
 

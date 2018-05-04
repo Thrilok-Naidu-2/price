@@ -1,5 +1,6 @@
 plugins {
     id 'com.sourcemuse.mongo' version '1.0.0'
+    id "org.sonarqube" version "2.6.2"
 }
 
 mainClassName = "com.marksandspencer.dataextract.Application"
@@ -41,7 +42,7 @@ dependencies {
 
     compile "com.marksandspencer:mands-springboot-logging:1.0.0"
     compile "com.marksandspencer:mands-springboot-hystrix:1.0.0"
-    compile "com.marksandspencer:blob-framework:0.4"
+    compile "com.marksandspencer:blob-framework:0.6"
     compile "com.marksandspencer:common-utils:0.7"
 
     testCompile "junit:junit:4.12"

@@ -3,7 +3,7 @@
     <ns0:Header>
         <MessageId>a6627ad380d611e7a52700001a761956</MessageId>
         <CorrelationId/>
-        <CreatedTimestamp>2017-05-12T07:01:13Z</CreatedTimestamp>
+        <CreatedTimestamp>2018-01-01T00:00:00Z</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I165</InterfaceId>
         <InterfaceName>Food Temporary Price Reductions Distribution </InterfaceName>
@@ -71,19 +71,19 @@
                     <Promotion>
                         <ConditionType>VKA0</ConditionType>
                         <PromoNo>0500034843</PromoNo>
-                        <ValidFromDate>2017-08-10</ValidFromDate>
-                        <ValidToDate>2025-12-31</ValidToDate>
+                        <ValidFromDate>2018-01-01</ValidFromDate>
+                        <ValidToDate>9999-12-31</ValidToDate>
                         <ValidFromTime>0000</ValidFromTime>
                         <ValidToTime>0000</ValidToTime>
                         <Price>
-                            <SellingPrice>2.10</SellingPrice>
-                            <ConditionPricingUnit>1</ConditionPricingUnit>
-                            <CurrencyCode>EUR</CurrencyCode>
-                        </Price>
-                        <Price>
-                            <SellingPrice>13.00</SellingPrice>
+                            <SellingPrice>30.00</SellingPrice>
                             <ConditionPricingUnit>1</ConditionPricingUnit>
                             <CurrencyCode>GBP</CurrencyCode>
+                        </Price>
+                        <Price>
+                            <SellingPrice>20.00</SellingPrice>
+                            <ConditionPricingUnit>1</ConditionPricingUnit>
+                            <CurrencyCode>EUR</CurrencyCode>
                         </Price>
                     </Promotion>
                     <Characteristics>

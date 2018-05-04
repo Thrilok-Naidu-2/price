@@ -32,7 +32,14 @@ public abstract class AbstractExtractController {
     }
 
     protected ResponseEntity<DataExtractResponse> getDataExtract(String salesOrg, String priceList)  {
-        validateSalesOrg(salesOrg);
+
+        /**
+         * Commenting out validation of SalesOrg.
+         * Chunker has now been implemented on Price service extract.
+         * Remove this code in next iteration.
+         **/
+
+        // validateSalesOrg(salesOrg);
 
         DataExtractStatus dataExtractStatus = dataExtractService.extractDataBySalesOrg(salesOrg, priceList);
 
@@ -48,7 +55,7 @@ public abstract class AbstractExtractController {
 
         logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
 
-        DataExtractResponse dataExtractResponse = responseBuilder.createErrorReponse(ERROR_MESSAGE_HEAD + uuid);
+        DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
 
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
     }

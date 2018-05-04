@@ -9,6 +9,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
+import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
@@ -21,10 +22,15 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.zip.GZIPInputStream;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
@@ -36,6 +42,7 @@ import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.startsWith;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -58,6 +65,8 @@ public abstract class AbstractPriceExtractAcceptanceTests {
     protected static final String STATUS_FIELD = "status";
 
     protected static final String RESOURCE_URL_FIELD = "resourceUrl";
+
+    protected static final String ZIPPED_RESOURCE_URL_FIELD = "zippedResourceUrl";
 
     protected static final String STARTED_TIME_FIELD = "started";
 
@@ -89,7 +98,9 @@ public abstract class AbstractPriceExtractAcceptanceTests {
 
     protected abstract String getRequestPath();
 
-    protected abstract DataExtractBlobContext getBlobContext();
+    protected abstract DataExtractBlobContext getBlobContextJson();
+
+    protected abstract DataExtractBlobContext getZippedBlobContext();
 
     protected abstract ProcessingConfig getProcessingConfig();
 
@@ -100,6 +111,8 @@ public abstract class AbstractPriceExtractAcceptanceTests {
     protected abstract void clearUpTestFixure();
 
     protected abstract void assertContentValues(ValidatableResponse blobContent);
+
+    protected abstract void assertContentValues(final String blobContent) throws IOException;
 
     @Before
     public void setup() {
@@ -114,7 +127,7 @@ public abstract class AbstractPriceExtractAcceptanceTests {
     }
 
     @Test
-    public void shouldStartExtractionWhenFristExtract() {
+    public void shouldStartExtractionWhenFirstExtract() {
         givenFirstExtract();
 
         sendExtractRequestAndAssertStartedResponse();
@@ -141,7 +154,8 @@ public abstract class AbstractPriceExtractAcceptanceTests {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(STARTED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
+                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -161,7 +175,8 @@ public abstract class AbstractPriceExtractAcceptanceTests {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
+                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
 
         assertStartAndExpectedTime(body);
     }
@@ -199,6 +214,32 @@ public abstract class AbstractPriceExtractAcceptanceTests {
         assertContentValues(blobContent);
     }
 
+    @Test
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+        givenFirstExtract();
+
+        startExtraction();
+
+        waitForCompletion();
+
+        ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
+
+        final String zippedSasUri = getZippedSasUri(completedMessage);
+
+        Response blobContentZipped =
+                when()
+                        .get(zippedSasUri)
+                .then()
+                        .statusCode(HTTP_CODE_OK)
+                        .extract()
+                        .response();
+
+        // unzip
+        String blobContent = extractUnZipValidateAndReturnContent(blobContentZipped);
+
+        assertContentValues(blobContent);
+    }
+
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
         ValidatableResponse completedMessage =
                 when()
@@ -207,7 +248,8 @@ public abstract class AbstractPriceExtractAcceptanceTests {
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(COMPLETED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()))
+                        .body(ZIPPED_RESOURCE_URL_FIELD, startsWith(getZippedResourceUrlHead()));
 
         assertCreatedAndExpiryTime(completedMessage);
 
@@ -220,12 +262,41 @@ public abstract class AbstractPriceExtractAcceptanceTests {
     }
 
 
+    private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
+        byte[] contentAsByte = response.asByteArray();
+
+        String content = "";
+        try (
+                GZIPInputStream gzis = new GZIPInputStream(new ByteArrayInputStream(contentAsByte));
+                InputStreamReader reader = new InputStreamReader(gzis);
+                BufferedReader in = new BufferedReader(reader)
+        ) {
+
+            String read;
+            while ((read = in.readLine()) != null) {
+                content = content + read;
+            }
+        }
+
+        JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
+
+        assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+
+        return content;
+    }
+
     private String getPath() {
         return priceConfig.getEndpoint() + ":" + port + getRequestPath();
     }
 
     private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {
         String sasUri = body.extract().path(RESOURCE_URL_FIELD);
+
+        return URLDecoder.decode(sasUri, "UTF-8");
+    }
+
+    private String getZippedSasUri(ValidatableResponse body) throws UnsupportedEncodingException {
+        final String sasUri = body.extract().path(ZIPPED_RESOURCE_URL_FIELD);
 
         return URLDecoder.decode(sasUri, "UTF-8");
     }
@@ -312,6 +383,10 @@ public abstract class AbstractPriceExtractAcceptanceTests {
     }
 
     private String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + getBlobContext().getContainerName() + "/" + getBlobContext().getBlobName();
+        return RESOURCE_URL_HEAD + "/" + getBlobContextJson().getContainerName() + "/" + getBlobContextJson().getBlobName();
+    }
+
+    private String getZippedResourceUrlHead() {
+        return RESOURCE_URL_HEAD + "/" + getZippedBlobContext().getContainerName() + "/" + getZippedBlobContext().getBlobName();
     }
 }

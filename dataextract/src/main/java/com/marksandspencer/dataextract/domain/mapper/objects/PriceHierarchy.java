@@ -17,7 +17,7 @@ public class PriceHierarchy {
 	private String nodeId;
 
 	@JsonProperty
-	private List<PriceInfo> priceInfoList;
+	private List<PriceByCurrency> priceByCurrency;
 
 	public PriceEnums.Level getLevel() {
 		return level;
@@ -35,12 +35,12 @@ public class PriceHierarchy {
 		this.nodeId = nodeId;
 	}
 
-	public List<PriceInfo> getPriceInfoList() {
-		return priceInfoList;
+	public List<PriceByCurrency> getPriceByCurrency() {
+		return priceByCurrency;
 	}
 
-	public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
-		this.priceInfoList = priceInfoList;
+	public void setPriceByCurrency(final List<PriceByCurrency> priceByCurrency) {
+		this.priceByCurrency = priceByCurrency;
 	}
 
 	@Override
@@ -48,7 +48,7 @@ public class PriceHierarchy {
 		return "PriceHierarchy{"
 				+ "level='" + level + '\''
 				+ "nodeId='" + nodeId + '\''
-				+ ", priceInfoList='" + priceInfoList.toString() + '\''
+				+ ", priceByCurrency='" + priceByCurrency.toString() + '\''
 				+ '}';
 	}
 
@@ -63,7 +63,7 @@ public class PriceHierarchy {
 		return new EqualsBuilder()
 				.append(level, price.level)
 				.append(nodeId, price.nodeId)
-				.append(priceInfoList, price.priceInfoList)
+				.append(priceByCurrency, price.priceByCurrency)
 				.isEquals();
 	}
 
@@ -72,7 +72,7 @@ public class PriceHierarchy {
 		return new HashCodeBuilder(17, 37)
 				.append(level)
 				.append(nodeId)
-				.append(priceInfoList)
+				.append(priceByCurrency)
 				.toHashCode();
 	}
 

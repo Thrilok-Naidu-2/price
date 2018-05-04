@@ -1,4 +1,7 @@
 //price-Service-extractor-gradle
+plugins {
+    id "org.sonarqube" version "2.6.2"
+}
 
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
@@ -24,7 +27,7 @@ dependencies {
     compile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.7.RELEASE"
     compile "com.internetitem:logback-elasticsearch-appender:1.6"
 
-    testCompile "org.javers:javers-core:3.1.0"
+    testCompile "org.javers:javers-core:3.9.0"
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:1.50.0"
 
 }
