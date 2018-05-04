@@ -47,7 +47,7 @@ public class PriceServiceTest {
 
     private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
-    private static final String CURRENCY = "Euro";
+    private static final String CURRENCY = "EUR";
 
 	private static final String CURRENCY2 = "GBP";
 
