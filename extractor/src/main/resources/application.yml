@@ -96,20 +96,18 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v11_DIRC
-      offsetCollectionName: Out_of_sequence_offset_v1
+      collectionName: Price_v13
+      offsetCollectionName: Out_of_sequence_offset_v2
 security:
   azureConn: true
 
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: stage_priceextractor_v11_DIRC
+  group: stage_priceextractor_v13
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
-  topic:
-    i0020: I0020_V1
 
 mocked:
   data: false
