@@ -4,12 +4,12 @@
 	"date": "2018-04-03",
 	"priceByCurrency": [
 		{
-			"currency": "Euro",
+			"currency": "EUR",
 			"amount": "10000",
 			"unitQty": "1"
 		},
 		{
-			"currency": "Euro",
+			"currency": "EUR",
 			"amount": "10030",
 			"unitQty": "1"
 		}
