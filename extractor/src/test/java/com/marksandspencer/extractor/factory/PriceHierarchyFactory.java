@@ -56,6 +56,21 @@ public class PriceHierarchyFactory {
         return buildPriceListPriceHierarchy(NODE_ID_Z205, priceInfos);
     }
 
+    public static PriceHierarchy buildPriceListPriceHierarchyWithCurrentAndFutureDates() {
+        return PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                new PriceInfoBuilder()
+                        .validTo(PriceValues.END_OF_2018)
+                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
+                        .messageId(PriceValues.MESSAGE_ID_2019)
+                        .build(),
+                new PriceInfoBuilder()
+                        .validFrom(PriceValues.START_OF_2019)
+                        .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
+                        .messageId(PriceValues.MESSAGE_ID_2019)
+                        .build()
+        );
+    }
+
     public static PriceHierarchy buildWholesalePriceListPriceHierarchy(final PriceInfo... priceInfos) {
         return buildPriceListPriceHierarchy(NODE_ID_Z531, priceInfos);
     }

@@ -71,13 +71,13 @@ public class PriceFilterPostProcessor {
 	}
 
 	private PriceHierarchy filterOutEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
-		priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterOutEmptyPriceInfoList(priceByUnitOfPrice)).filter(priceByUnitOfPrice -> !priceByUnitOfPrice.getPriceByCurrencyList().isEmpty()).collect(Collectors.toList());
+		priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterOutEmptyPriceInfoList(priceByUnitOfPrice)).filter(priceByUnitOfPrice -> !priceByUnitOfPrice.getPriceByCurrency().isEmpty()).collect(Collectors.toList());
 		return priceHierarchy;
 	}
 
 	private PriceByUnitOfPrice filterOutEmptyPriceInfoList(final PriceByUnitOfPrice priceByUnitOfPrice) {
-		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrencyList().stream().filter(priceByCurrency -> !hasEmptyPriceInfoList(priceByCurrency)).collect(Collectors.toList());
-		priceByUnitOfPrice.setPriceByCurrencyList(filteredPriceByCurrencyList);
+		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency().stream().filter(priceByCurrency -> !hasEmptyPriceInfoList(priceByCurrency)).collect(Collectors.toList());
+		priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrencyList);
 		return priceByUnitOfPrice;
 	}
 
@@ -91,8 +91,8 @@ public class PriceFilterPostProcessor {
 	}
 
 	private PriceByUnitOfPrice filterByCurrentPrices(final PriceByUnitOfPrice priceByUnitOfPrice) {
-		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrencyList().stream().map(priceByCurrency -> filterByCurrentPrices(priceByCurrency)).collect(Collectors.toList());
-		priceByUnitOfPrice.setPriceByCurrencyList(filteredPriceByCurrencyList);
+		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency().stream().map(priceByCurrency -> filterByCurrentPrices(priceByCurrency)).collect(Collectors.toList());
+		priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrencyList);
 		return priceByUnitOfPrice;
 	}
 

@@ -1,4 +1,7 @@
 //price-Service-extractor-gradle
+plugins {
+    id "org.sonarqube" version "2.6.2"
+}
 
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 

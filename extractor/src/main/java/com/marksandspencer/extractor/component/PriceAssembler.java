@@ -39,7 +39,7 @@ public class PriceAssembler {
 	}
 
 	private PriceByUnitOfPrice arrangeDatesInSequence(final PriceByUnitOfPrice priceByUnitOfPrice) {
-		final List<PriceByCurrency> arrangedPriceByCurrency = priceHelper.arrangePriceByCurrencyDatesInSequence(priceByUnitOfPrice.getPriceByCurrencyList());
+		final List<PriceByCurrency> arrangedPriceByCurrency = priceHelper.arrangePriceByCurrencyDatesInSequence(priceByUnitOfPrice.getPriceByCurrency());
 		return createPriceByUnitOfPrice(priceByUnitOfPrice, arrangedPriceByCurrency);
 	}
 
@@ -48,20 +48,20 @@ public class PriceAssembler {
 //		if (priceByUnitOfPrice.getPriceInfoList() == null || priceByUnitOfPrice.getPriceInfoList().size() == 0) {
 //			throw new RuntimeException("Price info list is empty");
 //		}
-		return priceByUnitOfPrice.getPriceByCurrencyList().get(0).getPriceInfoList().get(0);
+		return priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0);
 	}
 
 	private boolean isPriceInfoWithInaccurateValidFrom(final PriceInfo priceInfo, final LocalDate messageCreatedDate) {
 		return priceInfo.getValidFrom().isBefore(messageCreatedDate) && priceInfo.getValidTo().isAfter(messageCreatedDate);
 	}
 
-	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Price existingPrice, final String messageId) {
+	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Instant existingTimestamp, final PriceHierarchy existingPriceHierarchy, final String messageId) {
 		setOldValidFromDateToMessageCreatedTimestamp(newPrice);
-		setOldValidFromDateToMessageCreatedTimestamp(existingPrice);
+		setOldValidFromDateToMessageCreatedTimestamp(existingTimestamp, existingPriceHierarchy);
 
 		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
 
-		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().stream()
+		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList().stream()
 				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice))
 				.collect(Collectors.toList());
 
@@ -70,9 +70,13 @@ public class PriceAssembler {
 	}
 
 	private void setOldValidFromDateToMessageCreatedTimestamp(final Price price) {
-		final LocalDate createdTimeStamp = convertInstantToLocalDate(price.getCreatedTimeStamp());
+		setOldValidFromDateToMessageCreatedTimestamp(price.getCreatedTimeStamp(), price.getPriceHierarchies().get(0));
+	}
 
-		price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().stream()
+	private void setOldValidFromDateToMessageCreatedTimestamp(final Instant timestamp, final PriceHierarchy priceHierarchy) {
+		final LocalDate createdTimeStamp = convertInstantToLocalDate(timestamp);
+
+		priceHierarchy.getPriceByUnitOfPriceList().stream()
 				.map(this::getFirstPriceInfo)
 				.filter(priceInfo -> isPriceInfoWithInaccurateValidFrom(priceInfo, createdTimeStamp))
 				.forEach(priceInfo -> priceInfo.setValidFrom(createdTimeStamp));
@@ -81,7 +85,7 @@ public class PriceAssembler {
 	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
 		final PriceByUnitOfPrice newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
 
-		final List<PriceByCurrency> updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrencyList(), newPriceByUnitOfPrice.getPriceByCurrencyList());
+		final List<PriceByCurrency> updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency());
 
 		return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
 	}
@@ -90,7 +94,7 @@ public class PriceAssembler {
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 		priceByUnitOfPrice.setUnitOfPrice(existingPriceByUnitOfPrice.getUnitOfPrice());
 		priceByUnitOfPrice.setActive(existingPriceByUnitOfPrice.isActive());
-		priceByUnitOfPrice.setPriceByCurrencyList(updatedPriceByCurrencyList);
+		priceByUnitOfPrice.setPriceByCurrency(updatedPriceByCurrencyList);
 
 		return priceByUnitOfPrice;
 	}
@@ -121,7 +125,7 @@ public class PriceAssembler {
 		
 		for (PriceByUnitOfPrice priceByUnitOfPrice:priceByUnitOfPriceList) {
 			final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-			for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrencyList()) {
+			for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
 				final List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
 				for (PriceInfo priceInfo : priceByCurrency.getPriceInfoList()) {
 					priceInfo.setLastUpdated(price.getCreatedTimeStamp());
@@ -131,7 +135,7 @@ public class PriceAssembler {
 				priceByCurrency.setPriceInfoList(updatedPriceInfoList);
 				priceByCurrencyList.add(priceByCurrency);
 			}
-			priceByUnitOfPrice.setPriceByCurrencyList(priceByCurrencyList);
+			priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 			updatedPriceByUnitOfPriceList.add(priceByUnitOfPrice);
 		}
 		price.setPriceHierarchies(createPriceHierarchy(updatedPriceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));

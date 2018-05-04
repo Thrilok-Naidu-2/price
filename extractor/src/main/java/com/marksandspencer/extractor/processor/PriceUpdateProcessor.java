@@ -106,7 +106,7 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
     private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice, String messageId) {
         List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
         if (priceHierarchies.size() > 0) {
-            Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice, messageId);
+            Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice.getCreatedTimeStamp(), priceHierarchies.get(0), messageId);
             //logger.info("priceWithMergedDates : " + priceWithMergedDates);
 
             priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
