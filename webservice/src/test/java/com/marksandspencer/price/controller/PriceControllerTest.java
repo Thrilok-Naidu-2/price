@@ -59,9 +59,13 @@ public class PriceControllerTest {
 
     private static final String PARAMETER_END_DATE = "endDate";
 
+    private static final String PARAMETER_DATE = "date";
+
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON = "contract/raml/responses/get-prices-productIds-200.schema.json";
+
+    private static final String CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON = "contract/raml/responses/current-price.schema.json";
 
     private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 
@@ -106,6 +110,8 @@ public class PriceControllerTest {
     private static final String OUTLET_NODE_ID = "05";
 
     private static final String ORGANISATION_NODE_ID = "1000";
+
+    private static final String CURRENT_PRICE_PATH = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + OUTLET_NODE_ID;
 
     @Before
     public void setup() {
@@ -485,6 +491,23 @@ public class PriceControllerTest {
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGetCurrentPrice() {
+        LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+
+        when(priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), ORGANISATION_NODE_ID, today));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_DATE, today.toString())
+                .contentType(ContentType.JSON)
+                .when()
+                .get(CURRENT_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON));
     }
 
     @Test

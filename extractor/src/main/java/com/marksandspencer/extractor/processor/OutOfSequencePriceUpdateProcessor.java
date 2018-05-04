@@ -41,6 +41,7 @@ public class OutOfSequencePriceUpdateProcessor extends AbstractPriceUpdateProces
 			}
 		} catch (Exception exception) {
 			logger.error("Exception while saving or updating Price", exception);
+			throw exception;
 		}
 	}
 
