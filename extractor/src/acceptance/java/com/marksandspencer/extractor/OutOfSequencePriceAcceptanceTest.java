@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.repository.OutOfSequenceOffsetRepository;
 import org.junit.Before;
@@ -21,6 +22,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     @MockBean
     private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
+
     private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST = "sample-price-out-of-sequence-pricelist.xml";
 
     private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING = "out-of-sequence-same_dates_different_price-pricelist.xml";
@@ -32,6 +34,14 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE = "out-of-sequence-earlier-dates-with-different-date-range-pricelist.xml";
 
     private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_FROM_DATE_EARLIER_THAN_EXISTING = "out-of-sequence-dates-with-from_date_earlier_than_existing-pricelist.xml";
+
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM = "sample-price-out-of-sequence-pricelist-dirc.xml";
+
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM = "sample-price-out-of-sequence-pricelist-dirc2.xml";
+
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB = "sample-price-out-of-sequence-pricelist-modi.xml";
+
+    private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04 = "sample-price-out-of-sequence-pricelist-modi2.xml";
 
     private static final String OUT_OF_SEQ_TOPIC = "I0020";
 
@@ -154,6 +164,95 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         assertActualIsExpected();
     }
 
+    @Test
+    public void shouldSaveOutOfSequenceDircPrice() throws Exception {
+        mockOffsetData();
+        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveOutOfSequenceDircModiPrice() throws Exception {
+        mockOffsetData();
+        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveOutOfSequenceDircModiModiPrice() throws Exception {
+        mockOffsetData();
+        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiModiPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveOutOfSequenceDircModiDircPrice() throws Exception {
+        mockOffsetData();
+        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiDircPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveOutOfSequenceModiPrice() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getModiPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveOutOfSequenceModiDircPrice() throws Exception {
+        mockOffsetData();
+        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getModiDircPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveOutOfSequenceModiDircModiPrice() throws Exception {
+        mockOffsetData();
+        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getModiDircModiPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveOutOfSequenceModiDircDircPrice() throws Exception {
+        mockOffsetData();
+        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiDircPrice());
+        assertActualIsExpected();
+    }
+
     private void mockOffsetData() throws Exception {
         OutOfSequenceOffset outOfSequenceOffset = new OutOfSequenceOffset();
         outOfSequenceOffset.setTopic(OUT_OF_SEQ_TOPIC);
@@ -183,5 +282,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     private void mockOutOfSeqOffsetRepository(final String topic, final OutOfSequenceOffset outOfSequenceOffset) throws Exception {
         when(outOfSequenceOffsetRepository.findOne(topic)).thenReturn(outOfSequenceOffset);
     }
+
+
 
 }
