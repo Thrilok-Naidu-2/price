@@ -108,6 +108,8 @@ public class PriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_KGM_EA_UOM = "sample-price-ea-and-kgm-uom-cw-unit-type.xml";
 
+	private static final String FILENAME_PRICES_WHOLESALE = "sample-price-wholesale.xml";
+
 	private static final String SITE_NO_ORGANISATION = "Z200";
 
 	private static final String NODE_ID_ORGANISATION = "1000";
@@ -116,15 +118,21 @@ public class PriceAcceptanceTest {
 
 	private static final String NODE_ID_PRICELIST = "05";
 
+	private static final String SITE_NO_PRICELIST_WHOLESALE = "Z531";
+
+	private static final String NODE_ID_PRICELIST_WHOLESALE = "31";
+
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-
-	@Value("${kafka.i0020.topic}")
+	@Value("${kafka.topic.i0020}")
 	private String i0020Topic;
 
-	@Value("${kafka.i0165.topic}")
+	@Value("${kafka.topic.i0165}")
 	private String i0165Topic;
+
+	@Value("${kafka.topic.i0036}")
+	private String i0036Topic;
 
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
@@ -166,6 +174,7 @@ public class PriceAcceptanceTest {
 
 	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
 		messageTypes.add(messageType);
+		mockAssortmentListIndicator(messageTypes);
 	}
 
 	@Test
@@ -410,6 +419,17 @@ public class PriceAcceptanceTest {
 		assertActualIsExpected();
 	}
 
+	@Test
+	public void shouldSaveWholesalePrice() throws Exception {
+		addMessageFromFile(FILENAME_PRICES_WHOLESALE, priceListMessageList);
+
+		processMessage(i0036Topic, priceListMessageList);
+
+		expect(PriceFactory.getWholesalePriceListPrice());
+
+		assertActualIsExpected();
+	}
+
 	private void assertResponseForFullPriceWithMainChainAndMultipleCurrencies() {
 		final Price expectedPrice = PriceFactory.getPriceWithMainChainAndMultipleCurrencies();
 		final Price actualPrice = findByArticleNo(articleNo);
@@ -436,6 +456,8 @@ public class PriceAcceptanceTest {
 	private void mockPriceListReferenceData() throws Exception {
 		mockM031(SITE_NO_PRICELIST, NODE_ID_PRICELIST);
 		mockM032(NODE_ID_PRICELIST, false);
+		mockM031(SITE_NO_PRICELIST_WHOLESALE, NODE_ID_PRICELIST_WHOLESALE);
+		mockM032(NODE_ID_PRICELIST_WHOLESALE, false);
 	}
 
 	private void mockM031(final String siteNo, final String nodeId) throws Exception {

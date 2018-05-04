@@ -6,10 +6,10 @@ import com.marksandspencer.extractor.factory.messages.assembler.store.I0165Messa
 import org.junit.Test;
 import org.mockito.InjectMocks;
 
-public class StorePriceExtractorTest extends AbstractPriceExtractorTest {
+public class StorePriceParserTest extends AbstractPriceParserTest {
 
     @InjectMocks
-    private StorePriceExtractor storePriceExtractor;
+    private StorePriceParser parser;
 
     private final I0165MessageAssembly i0165MessageAssembly = new I0165MessageAssembly();
 
@@ -31,7 +31,7 @@ public class StorePriceExtractorTest extends AbstractPriceExtractorTest {
     }
 
     protected void parseMessage() {
-        actual = storePriceExtractor.parse(message);
+        actual = parser.parse(message);
     }
 
 }

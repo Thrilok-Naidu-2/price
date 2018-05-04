@@ -34,10 +34,11 @@ logging.level.com.marksandspencer: DEBUG
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  i0020:
-    topic: I0020
-  i0165:
-    topic: I0165
+  topic:
+    i0020: I0020
+    i0165: I0165
+    i0036: I0036
+  topics: I0020,I0165,I0036
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
@@ -47,7 +48,8 @@ eventhub:
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
 assortmentListIndicator:
-  - MODI
+  - INIT
+  - DIRC
 ---
 spring:
   profiles: dev
@@ -58,7 +60,6 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v11_DIRC
       offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
@@ -66,15 +67,19 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: dev_priceextractor_11_DIRC
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
+  topic:
+    i0020: I0020_V1
 
 mocked:
   data: false
 ---
 spring:
   profiles: test
+
+kafka:
+  topics: I0020,I0165,I0036
 
 mocked:
   data: false
@@ -90,7 +95,6 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v11_DIRC
       offsetCollectionName: Out_of_sequence_offset_v1
 security:
   azureConn: true
@@ -102,8 +106,8 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
-  i0020:
-    topic: I0020_V1
+  topic:
+    i0020: I0020_V1
 
 mocked:
   data: false
@@ -125,8 +129,8 @@ spring:
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  i0020:
-    topic: I0020
+  topic:
+    i0020: I0020
   # remember to set the offset for prod to 222402 if changing group
   group: prod_priceextractor_v11_MODI
   concurrency: 2
