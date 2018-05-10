@@ -125,7 +125,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + testService.getProductId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-prices-productId-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
 	}
 
 	@Test
@@ -133,7 +133,7 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + NODE_ID + currentPriceDate)
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/current-price.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
 	}
 
 	@Test
