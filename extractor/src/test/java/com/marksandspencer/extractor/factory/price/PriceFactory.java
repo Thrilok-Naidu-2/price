@@ -109,6 +109,8 @@ public class PriceFactory {
 
 	private static final LocalDate VALID_FROM_DATE_APR_13 = LocalDate.parse("2018-04-13");
 
+	private static final LocalDate VALID_TO_DATE_APR_14 = LocalDate.parse("2018-04-14");
+
 	private static final LocalDate VALID_TO_DATE_APR_15 = LocalDate.parse("2018-04-15");
 
 	private static final LocalDate VALID_FROM_DATE_APR_16 = LocalDate.parse("2018-04-16");
@@ -341,7 +343,7 @@ public class PriceFactory {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_APR_12)
-						.validTo(VALID_FROM_DATE_APR_12)
+						.validTo(VALID_TO_DATE_APR_14)
 						.amount(new BigDecimal(DIRC_AMOUNT_20))
 						.priceTypeCondition(RETAIL)
 						.markdownIndicator(false)
@@ -359,7 +361,7 @@ public class PriceFactory {
 						.messageId(DIRC_PRICE_MESSAGE_ID)
 						.build(),
 				new PriceInfoBuilder()
-						.validFrom(VALID_FROM_DATE_APR_16)
+						.validFrom(VALID_TO_DATE_APR_14)
 						.validTo(VALID_TO_DATE_DEFAULT)
 						.amount(new BigDecimal(DIRC_AMOUNT_30))
 						.priceTypeCondition(RETAIL)
@@ -419,7 +421,7 @@ public class PriceFactory {
 	}
 
 	public static Price getPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active) {
-		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build());
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build());
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
 						priceByCurrency
@@ -432,9 +434,9 @@ public class PriceFactory {
 	public static Price getPriceWithEaAndKgmUoms() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
-						PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
+						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
 				), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
-						PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
+						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
 				)
 		);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);

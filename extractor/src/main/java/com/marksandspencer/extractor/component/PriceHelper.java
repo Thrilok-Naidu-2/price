@@ -34,8 +34,10 @@ public class PriceHelper {
 	public PriceByCurrency arrangePriceByCurrencyDatesInSequence(final PriceByCurrency priceByCurrency) {
 		final PriceByCurrency updatedPriceByCurrency = new PriceByCurrency();
 		updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
-		final List<PriceInfo> updatedPriceInfoList = arrangeDatesInSequence(priceByCurrency.getPriceInfoList());
-		updatedPriceByCurrency.setPriceInfoList(updatedPriceInfoList);
+		final List<PriceInfo> updatedVkpoPriceInfoList = arrangeDatesInSequence(priceByCurrency.getVkp0PriceInfoList());
+		final List<PriceInfo> updatedVkaoPriceInfoList = arrangeDatesInSequence(priceByCurrency.getVka0PriceInfoList());
+		updatedPriceByCurrency.setVkp0PriceInfoList(updatedVkpoPriceInfoList);
+		updatedPriceByCurrency.setVka0PriceInfoList(updatedVkaoPriceInfoList);
 		return updatedPriceByCurrency;
 	}
 
@@ -65,8 +67,12 @@ public class PriceHelper {
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
-				final List<PriceInfo> updatedDates = splitAndMergeDates(existingPriceByCurrency.getPriceInfoList(), newPriceByCurrency.getPriceInfoList());
-				newPriceByCurrency.setPriceInfoList(updatedDates);
+				final List<PriceInfo> updatedVkp0Dates = splitAndMergeDates(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
+				final List<PriceInfo> updatedVka0Dates = splitAndMergeDates(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
+
+				newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
+				newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
+
 				updatedPriceByCurrencyList.add(newPriceByCurrency);
 			} else {
 				updatedPriceByCurrencyList.add(existingPriceByCurrency);
@@ -77,35 +83,42 @@ public class PriceHelper {
 
 	public List<PriceInfo> splitAndMergeDates(final List<PriceInfo> existingPricePriceInfoList, final List<PriceInfo> newPriceInfoList) {
 		List<PriceInfo> updatedPriceInfo = new ArrayList<>();
-		updatedPriceInfo.addAll(newPriceInfoList);
-		final PriceInfo newPriceInfo = newPriceInfoList.get(0);
-		for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
-			boolean addExisting = true;
-			if (isDateMatchingDate(newPriceInfo, existingPriceInfo)) {
-				break;
-			}
+		PriceInfo newPriceInfo = null;
 
-			if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
-				existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-			} else if (checkExistingPriceStartDateIsBetweenNewPriceDate(newPriceInfo, existingPriceInfo)) {
+		if (!newPriceInfoList.isEmpty()) {
+			updatedPriceInfo.addAll(newPriceInfoList);
+			newPriceInfo = newPriceInfoList.get(0);
+			for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
+				boolean addExisting = true;
+				if (isDateMatchingDate(newPriceInfo, existingPriceInfo)) {
+					break;
+				}
+
+				if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
+					existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+				} else if (checkExistingPriceStartDateIsBetweenNewPriceDate(newPriceInfo, existingPriceInfo)) {
 				/* Added checks for handling processing DIRC and MODI one after the other.
 				   If new price end date is after the existing price end date, we can skip adding the existing price
 				   else we modify the existing price end date accordingly and add it*/
-				if (checkNewPriceEndDateIsBeforeExistingPriceEndDate(newPriceInfo, existingPriceInfo)) {
-					existingPriceInfo.setValidFrom(newPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS));
-					addExisting = true;
-				} else {
+					if (checkNewPriceEndDateIsBeforeExistingPriceEndDate(newPriceInfo, existingPriceInfo)) {
+						existingPriceInfo.setValidFrom(newPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS));
+						addExisting = true;
+					} else {
+						addExisting = false;
+					}
+				}
+				if (checkIfExistingPriceIsPresentInNewPriceList(existingPriceInfo, updatedPriceInfo)) {
 					addExisting = false;
 				}
+				if (addExisting) {
+					updatedPriceInfo.add(existingPriceInfo);
+				}
 			}
-			if (checkIfExistingPriceIsPresentInNewPriceList(existingPriceInfo, updatedPriceInfo)) {
-				addExisting = false;
-			}
-			if (addExisting) {
-				updatedPriceInfo.add(existingPriceInfo);
-			}
+
+			Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+		} else {
+			updatedPriceInfo.addAll(existingPricePriceInfoList);
 		}
-		Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 		return updatedPriceInfo;
 	}
 
