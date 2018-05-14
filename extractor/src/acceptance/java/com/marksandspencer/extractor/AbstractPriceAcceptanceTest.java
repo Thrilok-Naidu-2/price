@@ -92,9 +92,7 @@ public abstract class AbstractPriceAcceptanceTest {
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchLogLevel", "OFF");
         System.setProperty("elasticSearchUrl", "");
-        System.setProperty("logstashLogLevel", "INFO");
 
 
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
