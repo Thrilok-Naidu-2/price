@@ -8,3 +8,4 @@
 * trigger for production deploy * 2
 * trigger for nexus deploy
 * trigger a new build
+* trigger api console
