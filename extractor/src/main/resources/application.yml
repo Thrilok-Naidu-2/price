@@ -28,6 +28,9 @@ spring:
       write-dates-as-timestamps: false
 mocked:
   data: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: DEBUG
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
