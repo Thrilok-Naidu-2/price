@@ -86,8 +86,8 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/current-price.schema.json
-              example: !include responses/current-price.example.json
+              schema: !include responses/get-current-price-200.schema.json
+              example: !include responses/get-current-price-200.example.json
 /retailPrice:
   description: |
     This returns the price records as set up by the user against the price hierarchy - i.e. a price per:
