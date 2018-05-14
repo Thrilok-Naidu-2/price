@@ -108,6 +108,8 @@ public class PriceIntegrationTest {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchLogLevel", "OFF");
 		System.setProperty("elasticSearchUrl", "");
+		System.setProperty("logstashLogLevel", "INFO");
+
 		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
 		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		template = new KafkaTemplate<>(pf);
