@@ -251,16 +251,18 @@ public class OutOfSequencePriceProcessor {
                     }
                 }
                 updatedPriceInfo.addAll(futureDatesList);
+
+            }
+            PriceInfo firstFutureDatePriceInfo = futureDatesList.get(0);
+            if (newPriceInfo.getValidTo().isAfter(firstFutureDatePriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(firstFutureDatePriceInfo.getValidFrom())) {
+                updatedPriceInfo.remove(newPriceInfo);
+                newPriceInfo.setValidTo(firstFutureDatePriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+                updatedPriceInfo.add(newPriceInfo);
             }
         } else {
             updatedPriceInfo.addAll(priceInfoList);
         }
-        PriceInfo firstFutureDatePriceInfo = futureDatesList.get(0);
-        if (newPriceInfo.getValidTo().isAfter(firstFutureDatePriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(firstFutureDatePriceInfo.getValidFrom())) {
-            updatedPriceInfo.remove(newPriceInfo);
-            newPriceInfo.setValidTo(firstFutureDatePriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-            updatedPriceInfo.add(newPriceInfo);
-        }
+
         return updatedPriceInfo;
     }
 
