@@ -127,6 +127,13 @@ public class PriceHierarchyFactory {
     }
 
     public static PriceHierarchy buildMulticurrencyOrganisationPriceHierarchy(final String extraCurrency, final List<PriceInfo> priceInfoList, final List<PriceInfo> alternateCurrencyPriceInfoList) {
+        final PriceByCurrency gbpPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(PriceValues.CURRENCY, priceInfoList);
+        final PriceByCurrency alternateCurrencyPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(extraCurrency, alternateCurrencyPriceInfoList);
+        final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, gbpPriceByCurrency, alternateCurrencyPriceByCurrency);
+        return buildPriceHierarchy(NODE_ID_Z200,  PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
+    }
+
+    public static PriceHierarchy buildMulticurrencyOrganisationPriceHierarchyWithoutMergedPriceInfo(final String extraCurrency, final List<PriceInfo> priceInfoList, final List<PriceInfo> alternateCurrencyPriceInfoList) {
         final PriceByCurrency gbpPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(PriceValues.CURRENCY, priceInfoList);
         final PriceByCurrency alternateCurrencyPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(extraCurrency, alternateCurrencyPriceInfoList);
         final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, gbpPriceByCurrency, alternateCurrencyPriceByCurrency);

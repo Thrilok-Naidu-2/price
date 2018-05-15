@@ -44,7 +44,7 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 	public void shouldReturnPriceForOrganisationMessageWithMultipleCurrencies() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleOrganisationDataWithMultipleCurrencies(messageTypes));
 
-		expect(OrganisationPriceFactory.buildMulticurrencyPrice());
+		expect(OrganisationPriceFactory.buildMulticurrencyPriceWithoutMergedPriceInfo());
 
 		parseMessage();
 		assertActualIsAsExpected();
