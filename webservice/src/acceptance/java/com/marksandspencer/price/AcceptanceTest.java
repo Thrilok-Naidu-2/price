@@ -111,7 +111,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), nodeId, today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("price.productId", equalTo(productId));
+				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
 	}
 

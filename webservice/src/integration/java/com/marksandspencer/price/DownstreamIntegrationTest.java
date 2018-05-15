@@ -68,8 +68,20 @@ public class DownstreamIntegrationTest {
 
 	private Price testService = buildTestService();
 
+	private Price testStoreService = buildStoreTestService();
+
+	private final String PRODUCT_ID = "214234234";
+
+	private final String NODE_ID = "5012068020222";
+
+	private final String SAP_SITE_CODE_FOR_5012068020222 = "2022";
+
 	private Price buildTestService() {
 		return PriceFactory.getPrice();
+	}
+
+	private Price buildStoreTestService() {
+		return PriceFactory.getStorePrice(PRODUCT_ID, SAP_SITE_CODE_FOR_5012068020222);
 	}
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
@@ -87,6 +99,8 @@ public class DownstreamIntegrationTest {
 		initialData = (int) priceRepository.count();
 		priceRepository.save(testService);
 		newlyCreatedPrices.add(testService);
+		priceRepository.save(testStoreService);
+		newlyCreatedPrices.add(testStoreService);
 	}
 
 	@After
@@ -111,15 +125,15 @@ public class DownstreamIntegrationTest {
 		given().config(relaxedValidationConfig).get(path + V1 + testService.getProductId())
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-prices-productId-200.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
 	}
 
 	@Test
 	public void getCurrentPrice() {
-		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + testService.getProductId() + "/" + testService.getPriceHierarchies().get(0).getNodeId() + currentPriceDate)
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + NODE_ID + currentPriceDate)
 				.then()
 				.statusCode(200)
-				.body(matchesJsonSchemaInClasspath("contract/raml/responses/current-price.schema.json"));
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
 	}
 
 	@Test

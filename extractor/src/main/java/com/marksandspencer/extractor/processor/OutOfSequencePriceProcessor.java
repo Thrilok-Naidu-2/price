@@ -238,44 +238,46 @@ public class OutOfSequencePriceProcessor {
 		return priceInfoList;
 	}
 
-	private List<PriceInfo> processFutureDates(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo, final List<PriceInfo> futureDatesList) {
-		List<PriceInfo> updatedPriceInfo = new ArrayList<>();
-		if (!futureDatesList.isEmpty()) {
-			boolean fromDateFound = false;
-			boolean toDateFound = false;
-			for (PriceInfo futurePriceInfo : futureDatesList) {
-				if (newPriceInfo.getValidFrom().isEqual(futurePriceInfo.getValidFrom())) {
-					fromDateFound = true;
-				}
-				if (newPriceInfo.getValidTo().isEqual(futurePriceInfo.getValidTo())) {
-					toDateFound = true;
-				}
-			}
-			if (fromDateFound && toDateFound) {
-				updatedPriceInfo.addAll(futureDatesList);
-			} else {
-				PriceInfo futurePriceInfo = futureDatesList.get(0);
-				for (PriceInfo priceInfo : priceInfoList) {
-					if (checkNewPriceFromDateIsBeforeFutureDate(futurePriceInfo, priceInfo)) {
-						if (!checkIfNewPriceValidToIsBeforeFuturePriceValidTo(futurePriceInfo, priceInfo)) {
-							priceInfo.setValidTo(futurePriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-						}
-						updatedPriceInfo.add(priceInfo);
-					}
-				}
-				updatedPriceInfo.addAll(futureDatesList);
-			}
-		} else {
-			updatedPriceInfo.addAll(priceInfoList);
-		}
-		PriceInfo firstFutureDatePriceInfo = futureDatesList.get(0);
-		if (newPriceInfo.getValidTo().isAfter(firstFutureDatePriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(firstFutureDatePriceInfo.getValidFrom())) {
-			updatedPriceInfo.remove(newPriceInfo);
-			newPriceInfo.setValidTo(firstFutureDatePriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-			updatedPriceInfo.add(newPriceInfo);
-		}
-		return updatedPriceInfo;
-	}
+    private List<PriceInfo> processFutureDates(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo, final List<PriceInfo> futureDatesList) {
+        List<PriceInfo> updatedPriceInfo = new ArrayList<>();
+        if (!futureDatesList.isEmpty()) {
+            boolean fromDateFound = false;
+            boolean toDateFound = false;
+            for (PriceInfo futurePriceInfo : futureDatesList) {
+                if (newPriceInfo.getValidFrom().isEqual(futurePriceInfo.getValidFrom())) {
+                    fromDateFound = true;
+                }
+                if (newPriceInfo.getValidTo().isEqual(futurePriceInfo.getValidTo())) {
+                    toDateFound = true;
+                }
+            }
+            if (fromDateFound && toDateFound) {
+                updatedPriceInfo.addAll(futureDatesList);
+            } else {
+                PriceInfo futurePriceInfo = futureDatesList.get(0);
+                for (PriceInfo priceInfo : priceInfoList) {
+                    if (checkNewPriceFromDateIsBeforeFutureDate(futurePriceInfo, priceInfo)) {
+                        if (!checkIfNewPriceValidToIsBeforeFuturePriceValidTo(futurePriceInfo, priceInfo)) {
+                            priceInfo.setValidTo(futurePriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+                        }
+                        updatedPriceInfo.add(priceInfo);
+                    }
+                }
+                updatedPriceInfo.addAll(futureDatesList);
+
+            }
+            PriceInfo firstFutureDatePriceInfo = futureDatesList.get(0);
+            if (newPriceInfo.getValidTo().isAfter(firstFutureDatePriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(firstFutureDatePriceInfo.getValidFrom())) {
+                updatedPriceInfo.remove(newPriceInfo);
+                newPriceInfo.setValidTo(firstFutureDatePriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+                updatedPriceInfo.add(newPriceInfo);
+            }
+        } else {
+            updatedPriceInfo.addAll(priceInfoList);
+        }
+
+        return updatedPriceInfo;
+    }
 
 	private boolean checkIfNewPriceValidToIsBeforeFuturePriceValidTo(final PriceInfo futurePriceInfo, final PriceInfo priceInfo) {
 		return priceInfo.getValidTo().isBefore(futurePriceInfo.getValidTo());

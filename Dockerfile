@@ -27,7 +27,7 @@ RUN git clone --depth 1 --branch $API_CONSOLE_VERSION https://github.com/mulesof
         && rm -rf /data/test \
         && rm -rf /data/.git
 
-COPY webservice/src/main/resources/contract/raml/ /data/dist/apis/
+COPY /resources/contract/raml/ /data/dist/apis/
 
 #
 # install modules and dependencies with NPM and Bower

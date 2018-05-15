@@ -65,8 +65,6 @@ public class PriceServiceTest {
 
 	private static Price PRICE_MULTIPLE_UNIT_OF_PRICES;
 
-	private static Price STORE_PRICE;
-
     private static Price ORGANISATION_PRICE;
 
 	private static Price STORE_PRICE_MULTIPLE_CURRENCIES;
@@ -96,7 +94,6 @@ public class PriceServiceTest {
         ORGANISATION_PRICE = PriceFactory.getOrganisationPrice(PRODUCT_ID_3);
 		PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMultipleCurrencies();
 		PRICE_MULTIPLE_UNIT_OF_PRICES = PriceFactory.getPriceWithMultipleUnitOfPrices();
-		STORE_PRICE = PriceFactory.getStorePrice(PRODUCT_ID, STORE_NODE_ID);
 		STORE_PRICE_MULTIPLE_CURRENCIES = PriceFactory.getStorePriceWithMultipleCurrencies(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
         START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidFrom();
         END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidTo();

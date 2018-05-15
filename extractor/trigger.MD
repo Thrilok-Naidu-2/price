@@ -12,3 +12,5 @@
  * deploying on dev again
  * SON : test trigger build to new DIRC pipeline again
  * trigger PR test
+ * trigger extractor build
+  * trigger extractor build

@@ -1,5 +1,5 @@
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
+  "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "array",
   "items": {
     "type": "object",
@@ -15,7 +15,6 @@
             "validTo": {
               "type": "string"
             },
-
             "conditionType": {
               "type": "string"
             },
@@ -36,9 +35,6 @@
                 }
               }
             },
-
-
-
             "unitOfPrice": {
               "type": "string"
             },
@@ -46,7 +42,13 @@
               "type": "string"
             },
             "conditionTypeSap": {
-              "type": "string"
+              "description": "SAP Condition type",
+              "type": "string",
+              "enum": [
+                "VKA0",
+                "VKP0",
+                "NotDefined"
+              ]
             }
           }
         }

@@ -95,6 +95,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
                 .filter(this::isPricedUom)
                 .map(uom -> createPriceByUnitOfPrice(uom, activeUom, createdTimeStamp, messageId))
+                .filter(this::isPriceByUnitOfPriceWithPriceInfos)
                 .collect(Collectors.toList());
 
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
@@ -124,13 +125,19 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
     }
 
     private List<String> getCurrenciesFromUom(final UnitOfPrice uom) {
-        return uom.getConditions()
-                .stream()
-                .map(condition -> condition.getConditionValues())
-                .flatMap(List::stream)
-                .map(value -> value.getCurrencyKey())
-                .distinct()
-                .collect(Collectors.toList());
+        final List<String> currencies = new ArrayList<>();
+
+        final List<? extends PriceCondition> conditions = uom.getConditions();
+        if (conditions != null) {
+            currencies.addAll(conditions.stream()
+                    .map(condition -> condition.getConditionValues())
+                    .flatMap(List::stream)
+                    .map(value -> value.getCurrencyKey())
+                    .distinct()
+                    .collect(Collectors.toList())
+            );
+        }
+        return currencies;
     }
 
     private PriceByCurrency createPriceByCurrency(final String currency, final UnitOfPrice uom, final Instant createdTimeStamp, final String messageId) {

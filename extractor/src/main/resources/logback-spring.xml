@@ -66,13 +66,9 @@
 
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
     <logger name="price-service-extractor-aop" additivity="false" level="TRACE">
-        <appender-ref ref = "${appender}" /> <!--  appender can be elasticsearch or logstashconsole appender depending on the type of extractor run-->
+        <appender-ref ref = "${appender}" />
     </logger>
-    <root level="INFO">
-        <appender-ref ref="logstashConsoleAppender"/>
-    </root>
-    <!-- elastic search log level can be INFO or OFF so as to switch this logging during the delta run-->
-    <root level= "${elasticSearchLogLevel}" >
-        <appender-ref ref="elasticSearchAppender"/>
+   <root level= "${elasticSearchLogLevel}" >
+       <appender-ref ref = "${appender}"/> <!--  appender can be elasticSearchAppender or logstashConsoleAppender depending on the type of extractor run-->
     </root>
 </configuration>
