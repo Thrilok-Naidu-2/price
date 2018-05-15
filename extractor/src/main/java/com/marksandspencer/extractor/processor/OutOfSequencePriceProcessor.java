@@ -82,23 +82,6 @@ public class OutOfSequencePriceProcessor {
 		return updatedPrice;
 	}
 
-//    private List<PriceByUnitOfPrice> getPriceByUnitOfPriceList(final Price newPrice) {
-//        List<PriceByUnitOfPrice> newPriceByUnitOfPrice = compareAndUpdatePriceStartDate(newPrice);
-//        return newPriceByUnitOfPrice;
-//    }
-
-//    private List<PriceByUnitOfPrice> compareAndUpdatePriceStartDate(final Price newPrice) {
-//        List<PriceByUnitOfPrice> newPriceByUnitOfPriceList = new ArrayList<>(newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList());
-//        for (final PriceByUnitOfPrice priceByUnitOfPrice : newPriceByUnitOfPriceList) {
-//            PriceInfo priceInfo = priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0);
-//            LocalDate createdTimestamp = convertInstantToLocalDate(newPrice.getCreatedTimeStamp());
-//            if (priceInfo.getValidFrom().isBefore(createdTimestamp) && priceInfo.getValidTo().isAfter(createdTimestamp)) {
-//                priceInfo.setValidFrom(createdTimestamp);
-//            }
-//        }
-//        return newPriceByUnitOfPriceList;
-//    }
-
 	private LocalDate convertInstantToLocalDate(Instant instant) {
 		LocalDate localDate = LocalDateTime.ofInstant(instant, ZoneOffset.UTC).toLocalDate();
 		return localDate;

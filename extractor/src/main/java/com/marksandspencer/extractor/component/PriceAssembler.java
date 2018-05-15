@@ -27,7 +27,6 @@ public class PriceAssembler {
 	private PriceHelper priceHelper;
 
 	public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice, final String messageId) {
-		//	setOldValidFromDateToMessageCreatedTimestamp(newPrice);
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
 
 		final List<PriceByUnitOfPrice> arrangedPriceByUnitOfPriceList = priceByUnitOfPriceList.stream()
@@ -96,9 +95,7 @@ public class PriceAssembler {
 //		return priceInfo.getValidFrom().isBefore(messageCreatedDate) && priceInfo.getValidTo().isAfter(messageCreatedDate);
 //	}
 
-	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Instant existingTimestamp, final PriceHierarchy existingPriceHierarchy, final String messageId) {
-		//setOldValidFromDateToMessageCreatedTimestamp(newPrice);
-		//	setOldValidFromDateToMessageCreatedTimestamp(existingTimestamp, existingPriceHierarchy);
+	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final PriceHierarchy existingPriceHierarchy, final String messageId) {
 
 		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
 
@@ -109,19 +106,6 @@ public class PriceAssembler {
 		Price updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice, messageId);
 		return updatedPrice;
 	}
-
-//	private void setOldValidFromDateToMessageCreatedTimestamp(final Price price) {
-//		setOldValidFromDateToMessageCreatedTimestamp(price.getCreatedTimeStamp(), price.getPriceHierarchies().get(0));
-//	}
-
-//	private void setOldValidFromDateToMessageCreatedTimestamp(final Instant timestamp, final PriceHierarchy priceHierarchy) {
-//		final LocalDate createdTimeStamp = convertInstantToLocalDate(timestamp);
-//
-//		priceHierarchy.getPriceByUnitOfPriceList().stream()
-//				.map(this::getFirstPriceInfo)
-//				.filter(priceInfo -> isPriceInfoWithInaccurateValidFrom(priceInfo, createdTimeStamp))
-//				.forEach(priceInfo -> priceInfo.setValidFrom(createdTimeStamp));
-//	}
 
 	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
 		final PriceByUnitOfPrice newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
@@ -202,11 +186,6 @@ public class PriceAssembler {
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
-	}
-
-	private LocalDate convertInstantToLocalDate(Instant instant) {
-		LocalDate localDate = LocalDateTime.ofInstant(instant, ZoneOffset.UTC).toLocalDate();
-		return localDate;
 	}
 
 }

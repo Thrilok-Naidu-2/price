@@ -84,7 +84,7 @@ public class PriceUpdateProcessorTest {
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
 		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
 
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any(), any())).thenReturn(mergedPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 
@@ -104,7 +104,7 @@ public class PriceUpdateProcessorTest {
 
 		when(priceHelper.filterExistingPriceByNodeId(existingPrice, mergedPrice)).thenReturn(priceHierarchies);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(mergedPrice);
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any(), any())).thenReturn(mergedPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
 		when(priceAssembler.createMergedPriceInfoList(mergedPrice)).thenReturn(mergedPrice);
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
@@ -131,7 +131,7 @@ public class PriceUpdateProcessorTest {
 		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedPrice, expected);
 		//when(priceAssembler.createMergedPriceInfoList(any()).thenReturn(expected);
 
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, PriceValues.CREATED_TIMESTAMP_START_OF_2018, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019)).thenReturn(expected);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019)).thenReturn(expected);
 
 		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET);
 
