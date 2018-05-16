@@ -68,7 +68,7 @@
     <logger name="price-service-extractor-aop" additivity="false" level="TRACE">
         <appender-ref ref = "${appender}" />
     </logger>
-   <root level= "${elasticSearchLogLevel}" >
+   <root level= "INFO" >
        <appender-ref ref = "${appender}"/> <!--  appender can be elasticSearchAppender or logstashConsoleAppender depending on the type of extractor run-->
     </root>
 </configuration>
