@@ -125,7 +125,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
         final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo1, vkp0PriceInfo2);
         final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
-        final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo);
+        final List<PriceInfo> mergedPriceInfoList = Arrays.asList(mergedVkp0PriceInfo1, vka0PriceInfo, mergedVkp0PriceInfo2);
 
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
                 vkp0PriceInfoList,
