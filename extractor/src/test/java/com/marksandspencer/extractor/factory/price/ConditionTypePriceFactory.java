@@ -1,0 +1,139 @@
+package com.marksandspencer.extractor.factory.price;
+
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
+import com.marksandspencer.extractor.factory.PriceInfoBuilder;
+import com.marksandspencer.extractor.factory.PriceValues;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public class ConditionTypePriceFactory extends AbstractPriceFactory {
+
+    public static Price buildSingleVka0Price() {
+        final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
+                .isMarkdownPrice()
+                .validTo(PriceValues.END_OF_2018)
+                .build();
+
+        final List<PriceInfo> vkp0PriceInfoList = Collections.emptyList();
+        final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
+        final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo);
+
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                vkp0PriceInfoList,
+                vka0PriceInfoList,
+                mergedPriceInfoList
+        );
+
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildSingleVkp0Price() {
+        final PriceInfo vkp0PriceInfo = new PriceInfoBuilder().build();
+
+        final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
+        final List<PriceInfo> vka0PriceInfoList = Collections.emptyList();
+        final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vkp0PriceInfo);
+
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                vkp0PriceInfoList,
+                vka0PriceInfoList,
+                mergedPriceInfoList
+        );
+
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildVka0AndVkp0Price() {
+        final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
+                .isMarkdownPrice()
+                .validTo(PriceValues.END_OF_2018)
+                .build();
+
+        final PriceInfo vkp0PriceInfo = new PriceInfoBuilder().build();
+
+        final PriceInfo mergedVkp0PriceInfo = new PriceInfoBuilder()
+                .validFrom(PriceValues.START_OF_2019)
+                .build();
+
+        final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
+        final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
+        final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo, mergedVkp0PriceInfo);
+
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                vkp0PriceInfoList,
+                vka0PriceInfoList,
+                mergedPriceInfoList
+        );
+
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildVka0AndVkp0PriceWithSameDateRange() {
+        final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
+                .isMarkdownPrice()
+                .validTo(PriceValues.END_OF_2018)
+                .build();
+
+        final PriceInfo vkp0PriceInfo = new PriceInfoBuilder()
+                .validTo(PriceValues.END_OF_2018)
+                .build();
+
+        final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
+        final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
+        final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo);
+
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                vkp0PriceInfoList,
+                vka0PriceInfoList,
+                mergedPriceInfoList
+        );
+
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildVka0WithDateRangeAcrossMultipleVkp0s() {
+        final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
+                .isMarkdownPrice()
+                .validFrom(PriceValues.START_OF_2018)
+                .validTo(PriceValues.END_OF_2019)
+                .build();
+
+        final PriceInfo vkp0PriceInfo1 = new PriceInfoBuilder()
+                .validFrom(PriceValues.START_OF_2017)
+                .validTo(PriceValues.END_OF_2018)
+                .build();
+
+        final PriceInfo vkp0PriceInfo2 = new PriceInfoBuilder()
+                .validFrom(PriceValues.START_OF_2019)
+                .validTo(PriceValues.END_OF_2020)
+                .build();
+
+        final PriceInfo mergedVkp0PriceInfo1 = new PriceInfoBuilder()
+                .validFrom(PriceValues.START_OF_2017)
+                .validTo(PriceValues.END_OF_2017)
+                .build();
+
+        final PriceInfo mergedVkp0PriceInfo2 = new PriceInfoBuilder()
+                .validFrom(PriceValues.START_OF_2020)
+                .validTo(PriceValues.END_OF_2020)
+                .build();
+
+        final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo1, vkp0PriceInfo2);
+        final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
+        final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo);
+
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+                vkp0PriceInfoList,
+                vka0PriceInfoList,
+                mergedPriceInfoList
+        );
+
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+}
