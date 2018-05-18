@@ -32,19 +32,15 @@ function performRequest(endpoint, method, data,head, success) {
 
   var req = https.request(options, function(res) {
     res.setEncoding('utf-8');
-
     var responseString = '';
-
     res.on('data', function(data) {
       responseString += data;
     });
-
     res.on('end', function() {
       var responseObject = JSON.parse(responseString);
       success(responseObject);
     });
   });
-
   req.write(dataString);
   req.end();
 }
@@ -64,8 +60,8 @@ function login() {
 }
 
 function importCredentials(){
-  for( i=0; i<credentialFilePaths.length; i++ ){
-   vaultSecret= config.credentials[credentialFilePaths[i]]
+  for( i = 0; i < credentialFilePaths.length; i++ ){
+   vaultSecret = config.credentials[credentialFilePaths[i]]
    getCredentialsFromVault(vaultSecret, credentialFilePaths[i]);
   }
 }
@@ -73,14 +69,20 @@ function importCredentials(){
 function getCredentialsFromVault(vaultSecret,credentialFile) {
  var header =  JSON.parse("{\"X-Vault-Token\":\""+ clientToken + "\"}")
   performRequest(baseURI + vaultSecret , 'GET', {}, header, function(data) {
-    var cred = data.data.value;
-    cred= cred.split('\n').slice(2).join('\n');
+    try{
+        var cred = data.data.value;
+    }
+    catch(err){
+        console.log(vaultSecret + " missing in vault!");
+        return;
+    }
+    cred = cred.split('\n').slice(2).join('\n');
     var credAry = cred.split('\n');
-    for( i=0; i<credAry.length; i++ ){
+    for( i = 0; i < credAry.length; i++ ){
      credTemp = credAry[i].slice(4);
      credAry[i] = credTemp;
     }
-    cred=credAry.join('\n')
+    cred = credAry.join('\n')
     fs.writeFile("../../"+credentialFile+".yml", cred, function(err) {
         if(err) {
             return console.log(err);
