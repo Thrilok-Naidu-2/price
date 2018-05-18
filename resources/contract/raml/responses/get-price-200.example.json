@@ -33,7 +33,6 @@
               "amount": "13.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "currency": "GBP",
               "markdownIndicator": "true",
               "unitOfPrice": "EA"
             }
@@ -63,7 +62,6 @@
               "amount": "25.00",
               "conditionType": "RETAIL",
               "conditionTypeSap": "VKP0",
-              "currency": "GBP",
               "markdownIndicator": "false",
               "unitOfPrice": "KGM"
             }
