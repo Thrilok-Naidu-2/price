@@ -111,16 +111,14 @@
                           "amount",
                           "unitQty",
                           "unitOfPrice"
-                        ],
-                        "additionalProperties": false
+                        ]
                       }
                     }
                   },
                   "required": [
                     "currency",
                     "priceInfoList"
-                  ],
-                  "additionalProperties": false
+                  ]
                 }
               }
             },
@@ -128,17 +126,14 @@
               "level",
               "nodeId",
               "priceByCurrency"
-            ],
-            "additionalProperties": false
+            ]
           }
         }
       },
       "required": [
         "productId",
         "priceHierarchies"
-      ],
-      "additionalProperties": false
+      ]
     }
-  },
-  "additionalProperties": false
+  }
 }
