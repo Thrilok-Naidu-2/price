@@ -52,13 +52,19 @@ function performRequest(endpoint, method, data,head, success) {
 function login() {
   var postBody= JSON.parse("{\"token\":\""+ token+ "\"}")
   performRequest(loginURI, 'POST', postBody, {}, function(data) {
-    clientToken = data.auth.client_token;
+   try{
+        clientToken = data.auth.client_token;
+    }
+    catch(err){
+        console.log("Vault authentication failed");
+        return;
+    }
     importCredentials();
   });
 }
 
 function importCredentials(){
-  for(i=0;i<credentialFilePaths.length;i++){
+  for( i=0; i<credentialFilePaths.length; i++ ){
    vaultSecret= config.credentials[credentialFilePaths[i]]
    getCredentialsFromVault(vaultSecret, credentialFilePaths[i]);
   }
@@ -70,7 +76,7 @@ function getCredentialsFromVault(vaultSecret,credentialFile) {
     var cred = data.data.value;
     cred= cred.split('\n').slice(2).join('\n');
     var credAry = cred.split('\n');
-    for(i=0;i<credAry.length;i++){
+    for( i=0; i<credAry.length; i++ ){
      credTemp = credAry[i].slice(4);
      credAry[i] = credTemp;
     }
@@ -86,6 +92,10 @@ function getCredentialsFromVault(vaultSecret,credentialFile) {
 }
 
 function initConfig(){
+ if (token == undefined){
+    console.log("Token missing !");
+    return
+ }
   fs.readFile('./config.json', 'utf8', function (err,data) {
   if (err) {
     return console.log(err);
