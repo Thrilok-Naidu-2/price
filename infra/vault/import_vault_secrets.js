@@ -98,14 +98,14 @@ function initConfig(){
     console.log("Token missing !");
     return
  }
-  fs.readFile('./config.json', 'utf8', function (err,data) {
+ fs.readFile('./config.json', 'utf8', function (err,data) {
   if (err) {
     return console.log(err);
   }
   config = JSON.parse(data)
   credentialFilePaths = Object.keys(config.credentials)
   login();
-});
+ });
 }
 
 initConfig();
