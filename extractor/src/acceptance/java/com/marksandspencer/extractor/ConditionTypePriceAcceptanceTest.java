@@ -13,9 +13,9 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_VKP0 = BASE_DIRECTORY + "/single-vkp0.xml";
 
-    private static final String FILENAME_PRICES_VKA0_AND_VKP0 = BASE_DIRECTORY + "/vkp0-and-vka0.xml";
+    private static final String FILENAME_PRICES_VKA0_AND_VKP0 = BASE_DIRECTORY + "/vka0-and-vkp0.xml";
 
-    private static final String FILENAME_PRICES_VKA0_AND_VKP0_WITH_SAME_DATE_RANGE = BASE_DIRECTORY + "/vkp0-and-vka0-with-same-date-range.xml";
+    private static final String FILENAME_PRICES_VKA0_AND_VKP0_WITH_SAME_DATE_RANGE = BASE_DIRECTORY + "/vka0-and-vkp0-with-same-date-range.xml";
 
     private static final String FILENAME_PRICES_VKA0_WITH_DATE_RANGE_ACROSS_MULTIPLE_VKP0S = BASE_DIRECTORY + "/vka0-with-date-range-across-multiple-vkp0s.xml";
 

@@ -59,9 +59,9 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				final List<BasicDBObject> vkp0PriceInfoDboList = createPriceInfoDbo(priceByCurrency, priceByCurrency.getVkp0PriceInfoList());
 				final List<BasicDBObject> vka0PriceInfoDboList = createPriceInfoDbo(priceByCurrency, priceByCurrency.getVka0PriceInfoList());
 
-				List<BasicDBObject> mergedPriceInfoDboList = new ArrayList<>();
-				mergedPriceInfoDboList.addAll(vkp0PriceInfoDboList);
-				mergedPriceInfoDboList.addAll(vka0PriceInfoDboList);
+				List<BasicDBObject> mergedPriceInfoDboList = createPriceInfoDbo(priceByCurrency, priceByCurrency.getMergedPriceInfoList());
+			//	mergedPriceInfoDboList.addAll(vkp0PriceInfoDboList);
+			//	mergedPriceInfoDboList.addAll(vka0PriceInfoDboList);
 
 				priceByCurrencyDbo.put("currency", priceByCurrency.getCurrency());
 				priceByCurrencyDbo.put("vkp0PriceInfoList", vkp0PriceInfoDboList);

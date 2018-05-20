@@ -41,6 +41,7 @@ public class PriceInfoFactory {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.validToEndOfTime()
+				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 				.build();
 	}
 

@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -34,8 +35,7 @@ public class PriceAssembler {
 	}
 
 	public Price createMergedPriceInfoList(final Price price) {
-
-		List<PriceHierarchy> mergedPriceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> mergerPriceHierarchy(priceHierarchy)).collect(Collectors.toList());
+		List<PriceHierarchy> mergedPriceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> mergePriceHierarchy(priceHierarchy)).collect(Collectors.toList());
 		Price mergedPrice = new Price();
 		mergedPrice.setCreatedTimeStamp(price.getCreatedTimeStamp());
 		mergedPrice.setProductId(price.getProductId());
@@ -43,7 +43,7 @@ public class PriceAssembler {
 		return mergedPrice;
 	}
 
-	private PriceHierarchy mergerPriceHierarchy(final PriceHierarchy priceHierarchy) {
+	private PriceHierarchy mergePriceHierarchy(final PriceHierarchy priceHierarchy) {
 		List<PriceByUnitOfPrice> mergedPriceByUnitOfPrice = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> mergePriceByUnitOfPrice(priceByUnitOfPrice)).collect(Collectors.toList());
 		PriceHierarchy mergedPriceHierarchy = new PriceHierarchy();
 		mergedPriceHierarchy.setNodeId(priceHierarchy.getNodeId());
@@ -66,10 +66,9 @@ public class PriceAssembler {
 		updatedPriceByCurrency.setVkp0PriceInfoList(priceByCurrency.getVkp0PriceInfoList());
 		updatedPriceByCurrency.setVka0PriceInfoList(priceByCurrency.getVka0PriceInfoList());
 		updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
-
-		List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
-		mergedPriceInfoList.addAll(priceByCurrency.getVkp0PriceInfoList());
-		mergedPriceInfoList.addAll(priceByCurrency.getVka0PriceInfoList());
+		List<PriceInfo> tempVkp0List = new ArrayList<>(priceByCurrency.getVkp0PriceInfoList());
+		List<PriceInfo> tempVka0List = new ArrayList<>(priceByCurrency.getVka0PriceInfoList());
+		List<PriceInfo> mergedPriceInfoList =priceHelper.mergePriceInfo(tempVkp0List, tempVka0List);
 		updatedPriceByCurrency.setMergedPriceInfoList(mergedPriceInfoList);
 		return updatedPriceByCurrency;
 	}
