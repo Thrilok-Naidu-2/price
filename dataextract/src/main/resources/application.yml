@@ -94,7 +94,7 @@ spring:
       username: botman
       database: stage-es-0001
       retailCollectionName: Price_v13
-      wholesaleCollectionName: Price_wholesale_v2
+      wholesaleCollectionName: Price_Wholesale_v12
       authentication-database: admin
 
 security:
