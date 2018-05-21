@@ -155,7 +155,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       retailCollectionName: Price_v11
-      wholesaleCollectionName:
+      wholesaleCollectionName: Price_Wholesale_v12
 
 security:
   azureConn: true
