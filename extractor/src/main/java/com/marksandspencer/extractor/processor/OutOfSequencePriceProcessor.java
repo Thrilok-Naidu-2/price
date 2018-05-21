@@ -52,7 +52,7 @@ public class OutOfSequencePriceProcessor {
 
 	private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
 		List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
-		Price mergedPrice = priceAssembler.createMergedPriceInfoList(updatedNewPrice);
+		//Price mergedPrice = priceAssembler.createMergedPriceInfoList(updatedNewPrice);
 		if (priceHierarchies.size() > 0) {
 			Price priceWithMergedDates = returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice.getCreatedTimeStamp(), priceHierarchies);
 
@@ -65,6 +65,7 @@ public class OutOfSequencePriceProcessor {
 				logger.info("Not updating price as the dates are same");
 			}
 		} else {
+			Price mergedPrice = priceAssembler.createMergedPriceInfoList(updatedNewPrice);
 			priceRepositoryImpl.updateHierarchy(mergedPrice);
 		}
 		logger.info("Price Updated Successfully");

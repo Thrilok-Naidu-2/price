@@ -22,7 +22,7 @@ public class StorePriceFactory extends AbstractPriceFactory {
     }
 
     public static Price buildMulticurrencyPrice() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyStorePriceHierarchy(PriceValues.STORE_ID, PriceValues.CURRENCY_EUR, new PriceInfoBuilder().isStorePrice().build(), new PriceInfoBuilder().isStorePrice().isMulticurrencyPrice().build());
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyStorePriceHierarchyWithVkA0(PriceValues.STORE_ID, PriceValues.CURRENCY_EUR, new PriceInfoBuilder().isStorePrice().build(), new PriceInfoBuilder().isStorePrice().isMulticurrencyPrice().build());
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 

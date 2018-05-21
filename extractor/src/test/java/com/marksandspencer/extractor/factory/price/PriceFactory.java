@@ -17,7 +17,9 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class PriceFactory {
 
@@ -340,7 +342,37 @@ public class PriceFactory {
 	}
 
 	public static Price getPriceWithDircAndModi() {
-		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(
+		final List<PriceInfo> mergedPriceInfo =  new ArrayList<>();
+		mergedPriceInfo.add(new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_APR_12)
+				.validTo(VALID_FROM_DATE_APR_12)
+				.amount(new BigDecimal(DIRC_AMOUNT_20))
+				.priceTypeCondition(RETAIL)
+				.markdownIndicator(false)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+				.messageId(DIRC_PRICE_MESSAGE_ID)
+				.build());
+		mergedPriceInfo.add(new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_APR_13)
+				.validTo(VALID_TO_DATE_APR_15)
+				.amount(new BigDecimal(DIRC_AMOUNT_10))
+				.priceTypeCondition(PriceEnums.ConditionType.TPR)
+				.markdownIndicator(true)
+				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+				.messageId(DIRC_PRICE_MESSAGE_ID)
+				.build());
+		mergedPriceInfo.add(new PriceInfoBuilder()
+				.validFrom(VALID_FROM_DATE_APR_16)
+				.validTo(VALID_TO_DATE_DEFAULT)
+				.amount(new BigDecimal(DIRC_AMOUNT_30))
+				.priceTypeCondition(RETAIL)
+				.markdownIndicator(false)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+				.messageId(DIRC_PRICE_MESSAGE_ID)
+				.build());
+
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyForMergedPriceInfo(mergedPriceInfo,
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_APR_12)
 						.validTo(VALID_TO_DATE_APR_14)
@@ -381,7 +413,7 @@ public class PriceFactory {
 
 
 	public static Price getPriceWithDircModiAndDirc() {
-		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyForVkA0(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_APR_12)
 						.validTo(VALID_FROM_DATE_APR_12)

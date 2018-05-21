@@ -19,7 +19,7 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
     }
 
     public static Price buildPriceWithMarkdown() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyForVka0(
                 new PriceInfoBuilder()
                         .isMarkdownPrice()
                         .validTo(PriceValues.END_OF_2018)

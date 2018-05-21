@@ -12,7 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -68,7 +67,7 @@ public class PriceAssembler {
 		updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
 		List<PriceInfo> tempVkp0List = new ArrayList<>(priceByCurrency.getVkp0PriceInfoList());
 		List<PriceInfo> tempVka0List = new ArrayList<>(priceByCurrency.getVka0PriceInfoList());
-		List<PriceInfo> mergedPriceInfoList =priceHelper.mergePriceInfo(tempVkp0List, tempVka0List);
+		List<PriceInfo> mergedPriceInfoList = priceHelper.mergePriceInfo(tempVkp0List, tempVka0List);
 		updatedPriceByCurrency.setMergedPriceInfoList(mergedPriceInfoList);
 		return updatedPriceByCurrency;
 	}

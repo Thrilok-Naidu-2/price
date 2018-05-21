@@ -64,6 +64,7 @@ public class PriceInfoFactory {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.validTo(LocalDate.now().plusDays(1))
+				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 				.build();
 	}
 
