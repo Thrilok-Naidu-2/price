@@ -6,4 +6,4 @@
 # Date   Name	Reason
 # 5-Dec  Steve	Retrigger production
 # Deploy tag:
-1.0.26
+1.0.44

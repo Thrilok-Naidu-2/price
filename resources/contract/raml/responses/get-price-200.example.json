@@ -12,16 +12,17 @@
               "validFrom": "2017-05-08",
               "validTo": "2017-05-27",
               "amount": "13.00",
-              "priceTypeCondition": "TPR",
-              "currency": "GBP",
-              "markdownIndicator": "false"
+              "conditionType": "TPR",
+              "conditionTypeSap": "VKA0",
+              "markdownIndicator": "true",
+              "unitOfPrice": "EA"
             },
             {
               "validFrom": "2017-05-28",
               "validTo": "2017-06-27",
               "amount": "23.00",
-              "priceTypeCondition": "RETAIL",
-              "currency": "GBP",
+              "conditionType": "RETAIL",
+              "conditionTypeSap": "VKP0",
               "markdownIndicator": "false",
               "unitQty": "1",
               "unitOfPrice": "EA"
@@ -30,9 +31,10 @@
               "validFrom": "2017-06-28",
               "validTo": "2017-07-28",
               "amount": "13.00",
-              "priceTypeCondition": "TPR",
-              "currency": "GBP",
-              "markdownIndicator": "false"
+              "conditionType": "TPR",
+              "conditionTypeSap": "VKA0",
+              "markdownIndicator": "true",
+              "unitOfPrice": "EA"
             }
           ]
         }
@@ -49,17 +51,19 @@
               "validFrom": "2017-05-08",
               "validTo": "2017-05-27",
               "amount": "23.00",
-              "priceTypeCondition": "TPR",
-              "currency": "GBP",
-              "markdownIndicator": "false"
+              "conditionType": "TPR",
+              "conditionTypeSap": "VKA0",
+              "markdownIndicator": "true",
+              "unitOfPrice": "KGM"
             },
             {
               "validFrom": "2017-05-28",
               "validTo": "2017-06-27",
               "amount": "25.00",
-              "priceTypeCondition": "RETAIL",
-              "currency": "GBP",
-              "markdownIndicator": "false"
+              "conditionType": "RETAIL",
+              "conditionTypeSap": "VKP0",
+              "markdownIndicator": "false",
+              "unitOfPrice": "KGM"
             }
           ]
         }
