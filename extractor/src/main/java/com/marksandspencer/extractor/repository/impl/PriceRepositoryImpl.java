@@ -45,6 +45,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		hierarchyDbo.put("nodeId", priceHierarchyList.get(0).getNodeId());
 		hierarchyDbo.put("level", priceHierarchyList.get(0).getLevel().name());
+		hierarchyDbo.put("lastUpdated", convertInstantToMongoDate(priceHierarchyList.get(0).getLastUpdated()));
+
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = priceHierarchyList.get(0).getPriceByUnitOfPriceList();
 
 		final List<BasicDBObject> priceByUnitOfPriceDboList = new ArrayList<>();

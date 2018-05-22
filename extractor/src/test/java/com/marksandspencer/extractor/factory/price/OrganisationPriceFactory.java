@@ -16,12 +16,14 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
     }
 
     public static Price buildMulticurrencyPrice() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CURRENCY_EUR, Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build()));
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
+                Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build())
+        );
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
     public static Price buildMulticurrencyPriceWithDifferentDateRanges() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CURRENCY_EUR,
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.CURRENCY_EUR,
                 Arrays.asList(
                         new PriceInfoBuilder()
                             .validFrom(PriceValues.START_OF_2017)
@@ -41,7 +43,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
     }
 
     public static Price buildUpdatedMulticurrencyPriceWithDifferentDateRanges() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CURRENCY_EUR,
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
                 Arrays.asList(
                         new PriceInfoBuilder()
                             .validFrom(PriceValues.START_OF_2017)

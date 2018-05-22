@@ -129,12 +129,15 @@ public class PriceHelper {
 	}
 
 	public boolean checkPriceIsLatest(final Price newPrice, final Price existingPrice) {
-		final String newNodeId = newPrice.getPriceHierarchies().get(0).getNodeId();
+		return existingPrice == null || isPriceWithLatestUpdateForNode(newPrice, existingPrice);
+	}
 
-		if (existingPrice == null || existingPrice.getPriceHierarchies().stream().noneMatch(priceHierarchy -> priceHierarchy.getNodeId().equals(newNodeId))) {
-			return true;
-		}
-		return newPrice.getCreatedTimeStamp().isAfter(existingPrice.getCreatedTimeStamp());
+	private boolean isPriceWithLatestUpdateForNode(final Price newPrice, final Price existingPrice) {
+		final PriceHierarchy newNode = newPrice.getPriceHierarchies().get(0);
+
+		final PriceHierarchy existingNode = existingPrice.getPriceHierarchies().stream().filter(node -> node.getNodeId().equals(newNode.getNodeId())).findFirst().orElse(null);
+
+		return existingNode == null || newNode.getLastUpdated().isAfter(existingNode.getLastUpdated());
 	}
 
 	private boolean isDateMatchingDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {

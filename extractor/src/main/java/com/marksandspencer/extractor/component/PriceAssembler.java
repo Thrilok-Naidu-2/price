@@ -147,6 +147,7 @@ public class PriceAssembler {
 		PriceHierarchy priceHierarchy = new PriceHierarchy();
 		priceHierarchy.setNodeId(newPriceHierarchy.getNodeId());
 		priceHierarchy.setLevel(newPriceHierarchy.getLevel());
+		priceHierarchy.setLastUpdated(newPriceHierarchy.getLastUpdated());
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;

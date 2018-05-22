@@ -68,12 +68,14 @@ public class OutOfSequencePriceProcessor {
 
     private Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final Instant createdTimeStamp, final List<PriceHierarchy> existingPriceHierarchies) {
         List<PriceByUnitOfPrice> newPriceByUnitOfPriceList = getPriceByUnitOfPriceList(newPrice);
-        List<PriceByUnitOfPrice> existingPriceByUnitOfPriceList = new ArrayList<>(existingPriceHierarchies.get(0).getPriceByUnitOfPriceList());
+        final PriceHierarchy existingPriceHierarchy = existingPriceHierarchies.get(0);
+        List<PriceByUnitOfPrice> existingPriceByUnitOfPriceList = new ArrayList<>(existingPriceHierarchy.getPriceByUnitOfPriceList());
 
         List<PriceByUnitOfPrice> updatedPriceByUnitOfPriceList = splitAndMergePriceByUnitOfPriceDates(existingPriceByUnitOfPriceList, newPriceByUnitOfPriceList);
         Price updatedPrice = null;
         if (updatedPriceByUnitOfPriceList.size() > 0) {
             updatedPrice = createPrice(newPrice, updatedPriceByUnitOfPriceList, createdTimeStamp);
+            updatedPrice.getPriceHierarchies().get(0).setLastUpdated(existingPriceHierarchy.getLastUpdated());
         }
         return updatedPrice;
     }
@@ -291,6 +293,7 @@ public class OutOfSequencePriceProcessor {
         PriceHierarchy priceHierarchy = new PriceHierarchy();
         priceHierarchy.setNodeId(newPriceHierarchy.getNodeId());
         priceHierarchy.setLevel(newPriceHierarchy.getLevel());
+        priceHierarchy.setLastUpdated(newPriceHierarchy.getLastUpdated());
         priceHierarchy.setPriceByUnitOfPriceList(updatedPriceByUnitOfPriceList);
         priceHierarchies.add(priceHierarchy);
         return priceHierarchies;
