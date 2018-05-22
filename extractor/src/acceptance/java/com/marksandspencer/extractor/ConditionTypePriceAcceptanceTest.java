@@ -19,6 +19,12 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_VKA0_WITH_DATE_RANGE_ACROSS_MULTIPLE_VKP0S = BASE_DIRECTORY + "/vka0-with-date-range-across-multiple-vkp0s.xml";
 
+    private static final String FILENAME_PRICES_VKA0_WITH_VALIDFROM_AFTER_VKP0_AND_VALIDTO_BEFORE_VKP0 = BASE_DIRECTORY + "/vka0-validFrom-after-vkp0-and-validTo-before-vkp0.xml";
+
+    private static final String FILENAME_PRICES_VKA0_WITH_VALIDFROM_EQUAL_VKP0_AND_VALIDTO_BEFORE_VKP0 = BASE_DIRECTORY + "/vka0-validFrom-equal-vkp0-and-vka0-validTo-before-vkp0.xml";
+
+    private static final String FILENAME_PRICES_VKA0_BEFORE_VKP0_AND_VALIDTO_AFTER_VKP0_VALIDFROM = BASE_DIRECTORY + "/vka0-validFrom-before-vkp0-and-validTo-before-vkp0-and-validTo-after-vkp0-validFrom.xml";
+
     @Test
     // 2018        2019
     // <-----VKA0----->
@@ -95,6 +101,55 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         processMessages();
 
         expect(ConditionTypePriceFactory.buildVka0WithDateRangeAcrossMultipleVkp0s());
+
+        assertActualIsExpected();
+    }
+
+
+    @Test
+    // 2017        2018        2019        2020
+    //             <----VKA0-->
+    // <----------VKP0------------------------>
+    //
+    // merged:
+    // <---VKP0---><--VKA0-----><---VKP0------>
+    public void shouldProcessVka0WithFromDateAfterVkp0AndToDateBeforeVkp0() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_WITH_VALIDFROM_AFTER_VKP0_AND_VALIDTO_BEFORE_VKP0);
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildVka0WithToDateBeforeVkp0AndFromDateAfterVkP0());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    // 2018        2019        2020
+    // <---VKA0-->
+    // <----------VKP0------------------------>
+    //
+    // merged:
+    // <---VKA0---><--VKP0-------------------->
+    public void shouldProcessVka0WithFromDateEqualToVkp0AndToDateBeforeVkp0() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_WITH_VALIDFROM_EQUAL_VKP0_AND_VALIDTO_BEFORE_VKP0);
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildVka0WithFromDateEqualToVkp0AndToDateBeforeVkP0());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    // 2018        2019        2020
+    // <---VKA0-->
+    // <----------VKP0------------------------>
+    //
+    // merged:
+    // <---VKA0---><--VKP0-------------------->
+    public void shouldProcessVkaEarlierThanVkp0AndValidToAfterVkp0ValidFrom() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_BEFORE_VKP0_AND_VALIDTO_AFTER_VKP0_VALIDFROM);
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildVka0BeforeVkp0AndValidToAfterVkp0ValidFrom());
 
         assertActualIsExpected();
     }
