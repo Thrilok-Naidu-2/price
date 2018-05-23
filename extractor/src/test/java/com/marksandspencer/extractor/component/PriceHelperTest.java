@@ -107,6 +107,17 @@ public class PriceHelperTest {
 		assertEquals(expectedDatesinSequence, actualDatesInSequence);
 	}
 
+	@Test
+	public void shouldReturnPriceInfoWithMergePriceInfo() {
+		List<PriceInfo> vkp0PriceInfoList = Arrays.asList(PriceInfoFactory.buildVkp0PriceInfo());
+		List<PriceInfo> vka0PriceInfoList = Arrays.asList(PriceInfoFactory.buildVka0PriceInfo());
+
+		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.buildMergedLayersPriceInfoList();
+		List<PriceInfo> mergedPriceInfoDates = priceHelper.mergePriceInfo(vkp0PriceInfoList, vka0PriceInfoList);
+
+		assertEquals(expectedPriceInfo, mergedPriceInfoDates);
+	}
+
 	private void assertEquals(final Object obj1, final Object obj2) {
 		final Diff diff = ObjectUtils.getDiffOfObjects(obj1, obj2);
 		assertThat(diff.getChanges()).hasSize(0);

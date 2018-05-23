@@ -14,9 +14,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 @Component
@@ -45,20 +43,15 @@ public class PriceHelper {
 
 
 	public List<PriceInfo> mergePriceInfo(final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList) {
-
 		List<PriceInfo> tempVkp0List = new ArrayList<>(vkp0PriceInfoList);
 		List<PriceInfo> tempVka0List = new ArrayList<>(vka0PriceInfoList);
 		List<PriceInfo> updatedMergedPriceInfoList = new ArrayList<>();
-		Map<List<PriceInfo>, Boolean> updatedMergedPriceInfoMap;
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 		for (PriceInfo vkp0priceInfo : tempVkp0List) {
 			if (!updatedMergedPriceInfoList.isEmpty()) {
 				List<PriceInfo> tempMergedList = new ArrayList<>(updatedMergedPriceInfoList);
-				//updatedMergedPriceInfoMap = filterPricesEarlierToVkp0Price(tempMergedList, vkp0priceInfo);
 				pastDatesList = filterPastDates(tempMergedList, vkp0priceInfo);
 				updatedMergedPriceInfoList = filterPriceInfoList(tempMergedList, vkp0priceInfo);
-				//	updatedMergedPriceInfoList = updatedMergedPriceInfoMap.entrySet().stream().filter(x -> x.getValue().equals(true)).map(Map.Entry::getKey).flatMap(List::stream).collect(Collectors.toList());
-				//	pastDatesList = updatedMergedPriceInfoMap.entrySet().stream().filter(x -> x.getValue().equals(false)).map(Map.Entry::getKey).flatMap(List::stream).collect(Collectors.toList());
 			}
 			List<PriceInfo> mergedPriceInfoList = processVkp0(vkp0priceInfo, tempVka0List, updatedMergedPriceInfoList);
 
@@ -75,44 +68,13 @@ public class PriceHelper {
 		return finalMergeInfoList;
 	}
 
-
-
-
-	/* Filters prices earlier to the given vkp0 price and adds those to a list and adds other prices to a different list.
-	 This will stop the earlier prices being processed again and will add them unchanged. */
-
-	private Map<List<PriceInfo>, Boolean> filterPricesEarlierToVkp0Price(final List<PriceInfo> priceInfoList, PriceInfo priceInfo) {
-		Map<List<PriceInfo>, Boolean> updatedPriceInfoMap = new HashMap<>();
-		List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
-		List<PriceInfo> pastDatesList = new ArrayList<>();
-		for (PriceInfo tempPriceInfo : priceInfoList) {
-			if (tempPriceInfo.getValidFrom().isAfter(priceInfo.getValidFrom())) {
-				updatedPriceInfoList.add(tempPriceInfo);
-			} else {
-				pastDatesList.add(tempPriceInfo);
-			}
-		}
-		Collections.sort(pastDatesList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
-		PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
-		List<PriceInfo> updatedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
-		updatedPastDatesList.addAll(updatedPastDatesList);
-		updatedPriceInfoList.add(pastPriceInfo);
-		updatedPriceInfoMap.put(updatedPriceInfoList, true);
-		updatedPriceInfoMap.put(updatedPastDatesList, false);
-		return updatedPriceInfoMap;
-	}
-
 	/* Filters prices earlier to the given vkp0 price and adds those to a list and adds other prices to a different list.
 	 This will stop the earlier prices being processed again and will add them unchanged. */
 
 	private List<PriceInfo> filterPastDates(final List<PriceInfo> priceInfoList, PriceInfo priceInfo) {
-		//Map<List<PriceInfo>, Boolean> updatedPriceInfoMap = new HashMap<>();
-		List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 		for (PriceInfo tempPriceInfo : priceInfoList) {
 			if (!tempPriceInfo.getValidFrom().isAfter(priceInfo.getValidFrom())) {
-				//updatedPriceInfoList.add(tempPriceInfo);
-				//} else {
 				pastDatesList.add(tempPriceInfo);
 			}
 		}
@@ -120,9 +82,6 @@ public class PriceHelper {
 		PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
 		List<PriceInfo> updatedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
 		updatedPastDatesList.addAll(updatedPastDatesList);
-		//	updatedPriceInfoList.add(pastPriceInfo);
-		//updatedPriceInfoMap.put(updatedPriceInfoList, true);
-		//updatedPriceInfoMap.put(updatedPastDatesList, false);
 		return pastDatesList;
 	}
 
