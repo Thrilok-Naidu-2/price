@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceInfoFactory;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
 import com.marksandspencer.extractor.utils.ObjectUtils;
 import org.javers.core.diff.Diff;
@@ -74,7 +75,7 @@ public class PriceHelperTest {
 	public void shouldReturnPriceFilteredAsPerHierarchy() {
 		final Price price = MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice();
 
-		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildOrganisationPriceHierarchy(new PriceInfoBuilder().build()));
+		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build()));
 		List<PriceHierarchy> priceHierarchies = priceHelper.filterByNodeId(price, NODE_ID_Z200);
 
 		assertEquals(filteredPriceHierarchy, priceHierarchies);

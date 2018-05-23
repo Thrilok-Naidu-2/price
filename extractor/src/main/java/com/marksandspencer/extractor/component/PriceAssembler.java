@@ -46,6 +46,7 @@ public class PriceAssembler {
 		List<PriceByUnitOfPrice> mergedPriceByUnitOfPrice = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> mergePriceByUnitOfPrice(priceByUnitOfPrice)).collect(Collectors.toList());
 		PriceHierarchy mergedPriceHierarchy = new PriceHierarchy();
 		mergedPriceHierarchy.setNodeId(priceHierarchy.getNodeId());
+		mergedPriceHierarchy.setLastUpdated(priceHierarchy.getLastUpdated());
 		mergedPriceHierarchy.setLevel(priceHierarchy.getLevel());
 		mergedPriceHierarchy.setPriceByUnitOfPriceList(mergedPriceByUnitOfPrice);
 		return mergedPriceHierarchy;
@@ -177,6 +178,7 @@ public class PriceAssembler {
 		PriceHierarchy priceHierarchy = new PriceHierarchy();
 		priceHierarchy.setNodeId(newPriceHierarchy.getNodeId());
 		priceHierarchy.setLevel(newPriceHierarchy.getLevel());
+		priceHierarchy.setLastUpdated(newPriceHierarchy.getLastUpdated());
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchies.add(priceHierarchy);
 		return priceHierarchies;
