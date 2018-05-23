@@ -59,68 +59,81 @@ public class PriceUpdateProcessorTest {
 
 	@Test
 	public void shouldSaveNewPrice() {
-		final Price newPrice = PriceListPriceFactory.buildPrice();
+		final Price newPrice = PriceListPriceFactory.buildPriceWithoutMergedPriceInfo();
+		final Price mergedPrice = PriceListPriceFactory.buildPrice();
+
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
+		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
 		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
-		verify(priceRepository, times(1)).save(newPrice);
+		verify(priceRepository, times(1)).save(mergedPrice);
 	}
 
 	@Test
 	public void shouldUpdateExistingPriceForNewHierarchyType() {
 		final Price existingPrice = PriceListPriceFactory.buildPrice();
-		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdown();
+		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdownWithoutMergedPriceInfo();
+		final Price mergedPrice = PriceListPriceFactory.buildPriceWithMarkdown();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
 
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any(), any())).thenReturn(newPrice);
+		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
+
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 
-		verify(priceRepositoryImpl, times(1)).updateHierarchy(newPrice);
+		verify(priceRepositoryImpl, times(1)).updateHierarchy(mergedPrice);
 	}
 
 	@Test
 	public void shouldUpdateExistingPriceForExistingHierarchyType() {
 		final Price existingPrice = PriceListPriceFactory.buildPrice();
 		List<PriceHierarchy> priceHierarchies = priceList.get(0).getPriceHierarchies();
-		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdown();
+		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdownWithoutMergedPriceInfo();
+		final Price mergedPrice = PriceListPriceFactory.buildPriceWithMarkdown();
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
 
-		when(priceHelper.filterExistingPriceByNodeId(existingPrice, newPrice)).thenReturn(priceHierarchies);
-		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any(), any())).thenReturn(newPrice);
+		when(priceHelper.filterExistingPriceByNodeId(existingPrice, mergedPrice)).thenReturn(priceHierarchies);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(mergedPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
+		when(priceAssembler.createMergedPriceInfoList(mergedPrice)).thenReturn(mergedPrice);
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(anyString(), anyString());
-		verify(priceRepositoryImpl, times(1)).updateHierarchy(newPrice);
+		verify(priceRepositoryImpl, times(1)).updateHierarchy(mergedPrice);
 	}
 
 	@Test
 	public void shouldUpdateExistingPriceHierarchyForPriceWithMultipleHierarchies() {
 		final Price existingPrice = MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice();
-		final Price newPrice = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
+		final Price newPrice = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecordsWithoutMergedPriceInfo();
+		final Price mergedPrice = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
 
 		when(priceRepository.findByProductId(existingPrice.getProductId())).thenReturn(existingPrice);
-		when(priceHelper.checkPriceIsLatest(newPrice, existingPrice)).thenReturn(true);
+		when(priceHelper.checkPriceIsLatest(mergedPrice, existingPrice)).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, PriceValues.MESSAGE_ID_2019)).thenReturn(newPrice);
+	//	when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(mergedPrice, PriceValues.MESSAGE_ID_2019)).thenReturn(mergedPrice);
 
 		final PriceHierarchy existingPriceListPriceHierarchy = existingPrice.getPriceHierarchies().get(0);
-		when(priceHelper.filterExistingPriceByNodeId(existingPrice, newPrice)).thenReturn(Arrays.asList(existingPriceListPriceHierarchy));
+		when(priceHelper.filterExistingPriceByNodeId(existingPrice, mergedPrice)).thenReturn(Arrays.asList(existingPriceListPriceHierarchy));
 
 		final Price expected = MultipleHierarchyPriceFactory.getUpdatedPriceListAndOrganisationPrice();
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(newPrice, PriceValues.CREATED_TIMESTAMP_START_OF_2018, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019)).thenReturn(expected);
+		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedPrice, expected);
+		//when(priceAssembler.createMergedPriceInfoList(any()).thenReturn(expected);
 
-		priceUpdateProcessor.processPrice(Arrays.asList(newPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019)).thenReturn(expected);
+
+		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET);
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST);
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(expected);

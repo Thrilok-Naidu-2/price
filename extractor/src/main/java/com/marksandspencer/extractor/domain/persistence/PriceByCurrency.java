@@ -12,7 +12,13 @@ public class PriceByCurrency {
 	private String currency;
 
 	@JsonProperty
-	private List<PriceInfo> priceInfoList;
+	private List<PriceInfo> vkp0PriceInfoList;
+
+	@JsonProperty
+	private List<PriceInfo> vka0PriceInfoList;
+
+	@JsonProperty
+	private List<PriceInfo> mergedPriceInfoList;
 
 	public String getCurrency() {
 		return currency;
@@ -22,20 +28,37 @@ public class PriceByCurrency {
 		this.currency = currency;
 	}
 
-	public List<PriceInfo> getPriceInfoList() {
-		return priceInfoList;
+	public List<PriceInfo> getVka0PriceInfoList() {
+		return vka0PriceInfoList;
 	}
 
-	public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
-		this.priceInfoList = priceInfoList;
+	public void setVka0PriceInfoList(final List<PriceInfo> vka0PriceInfoList) {
+		this.vka0PriceInfoList = vka0PriceInfoList;
 	}
 
+	public List<PriceInfo> getVkp0PriceInfoList() {
+		return vkp0PriceInfoList;
+	}
+
+	public void setVkp0PriceInfoList(final List<PriceInfo> vkp0PriceInfoList) {
+		this.vkp0PriceInfoList = vkp0PriceInfoList;
+	}
+
+	public List<PriceInfo> getMergedPriceInfoList() {
+		return mergedPriceInfoList;
+	}
+
+	public void setMergedPriceInfoList(final List<PriceInfo> mergedPriceInfoList) {
+		this.mergedPriceInfoList = mergedPriceInfoList;
+	}
 
 	@Override
 	public String toString() {
 		return "PriceByCurrency{"
 				+ "currency='" + currency + '\''
-				+ "priceInfoList='" + priceInfoList + '\''
+				+ "vkp0PriceInfoList='" + vkp0PriceInfoList + '\''
+				+ "vka0PriceInfoList='" + vka0PriceInfoList + '\''
+				+ "mergedPriceInfoList='" + mergedPriceInfoList + '\''
 				+ '}';
 	}
 
@@ -49,7 +72,9 @@ public class PriceByCurrency {
 
 		return new EqualsBuilder()
 				.append(currency, priceByCurrency.currency)
-				.append(priceInfoList, priceByCurrency.priceInfoList)
+				.append(vkp0PriceInfoList, priceByCurrency.vkp0PriceInfoList)
+				.append(vka0PriceInfoList, priceByCurrency.vka0PriceInfoList)
+				.append(mergedPriceInfoList, priceByCurrency.mergedPriceInfoList)
 				.isEquals();
 	}
 
@@ -58,7 +83,9 @@ public class PriceByCurrency {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(currency)
-				.append(priceInfoList)
+				.append(vkp0PriceInfoList)
+				.append(vka0PriceInfoList)
+				.append(mergedPriceInfoList)
 				.toHashCode();
 	}
 }

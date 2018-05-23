@@ -14,7 +14,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
 
     public static Price buildPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active) {
         final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build());
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceEnums.Level.ORGANISATION,
                 PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
                         priceByCurrency
                 )
@@ -24,7 +24,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
     }
 
     public static Price buildPriceWithEaAndKgmUoms() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceEnums.Level.ORGANISATION,
                 PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
                 ), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
