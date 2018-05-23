@@ -62,15 +62,15 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v11_DIRC_MODI_Test
-      offsetCollectionName: Out_of_sequence_offset_v1_DIRCMODI
+      collectionName: Price_v11_VKP0_VKA0
+      offsetCollectionName: Out_of_sequence_offset_v1_VKP0VKA0
 security:
   azureConn: true
 
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: dev_priceextractor_12_DIRC_MODI
+  group: dev_priceextractor_13_DIRC_MODI
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
   topic:
@@ -96,7 +96,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v13
+      collectionName: Price_v14
       offsetCollectionName: Out_of_sequence_offset_v2
 security:
   azureConn: true
@@ -123,7 +123,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v11_DIRC
+      collectionName: Price_v12_DIRC
       offsetCollectionName: Out_of_sequence_offset_v1
 
 kafka:
