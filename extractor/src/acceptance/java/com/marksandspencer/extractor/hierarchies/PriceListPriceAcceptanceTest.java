@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.hierarchies;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;
 
@@ -77,6 +78,7 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
     }
 
     @Test
+    @Ignore
     public void shouldSavePrices_PriceList_UpdatePriceStartDateWithCurrentTimestamp() throws Exception {
         addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_VALID_FROM_DATE_BEFORE_MESSAGE_TIMESTAMP);
         processMessages();

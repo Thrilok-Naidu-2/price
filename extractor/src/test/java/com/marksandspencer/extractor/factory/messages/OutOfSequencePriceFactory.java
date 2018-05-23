@@ -380,7 +380,7 @@ public class OutOfSequencePriceFactory {
 
 
 	public static Price getOutofSequencePriceListPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP2,
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_FEB_24)
 						.validTo(VALID_TO_DATE_FEB_25)

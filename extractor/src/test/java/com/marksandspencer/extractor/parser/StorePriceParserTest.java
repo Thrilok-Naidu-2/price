@@ -19,7 +19,7 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
     public void shouldReturnPriceForStoreMessage() {
         usingMessage(i0165MessageAssembly.assembleData(messageTypes));
 
-        expect(StorePriceFactory.buildPrice());
+        expect(StorePriceFactory.buildPriceWithoutMergedPriceInfo());
 
         parseMessage();
 
