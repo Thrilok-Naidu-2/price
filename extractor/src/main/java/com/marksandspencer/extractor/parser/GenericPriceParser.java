@@ -82,6 +82,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         MDC.put("nodeId", nodeId);
         priceHierarchy.setNodeId(nodeId);
+        priceHierarchy.setLastUpdated(createdTimeStamp);
 
         final PriceEnums.Level priceLevel = getPriceLevel(nodeId);
 

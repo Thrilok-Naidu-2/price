@@ -24,7 +24,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
         final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
         final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo);
 
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 vkp0PriceInfoList,
                 vka0PriceInfoList,
                 mergedPriceInfoList
@@ -40,7 +40,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
         final List<PriceInfo> vka0PriceInfoList = Collections.emptyList();
         final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vkp0PriceInfo);
 
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 vkp0PriceInfoList,
                 vka0PriceInfoList,
                 mergedPriceInfoList
@@ -65,7 +65,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
         final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
         final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo, mergedVkp0PriceInfo);
 
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 vkp0PriceInfoList,
                 vka0PriceInfoList,
                 mergedPriceInfoList
@@ -88,7 +88,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
         final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
         final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo);
 
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 vkp0PriceInfoList,
                 vka0PriceInfoList,
                 mergedPriceInfoList
@@ -118,7 +118,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
         final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
         final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo, mergedVkp0PriceInfo1);
 
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 vkp0PriceInfoList,
                 vka0PriceInfoList,
                 mergedPriceInfoList
@@ -160,7 +160,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
         final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
         final List<PriceInfo> mergedPriceInfoList = Arrays.asList(mergedVkp0PriceInfo1, vka0PriceInfo, mergedVkp0PriceInfo2);
 
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 vkp0PriceInfoList,
                 vka0PriceInfoList,
                 mergedPriceInfoList
@@ -192,7 +192,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
         final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
         final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo, mergedVkp0PriceInfo1);
 
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 vkp0PriceInfoList,
                 vka0PriceInfoList,
                 mergedPriceInfoList
@@ -230,7 +230,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
         final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
         final List<PriceInfo> mergedPriceInfoList = Arrays.asList(mergedVkp0PriceInfo1, vka0PriceInfo, mergedVkp0PriceInfo2);
 
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 vkp0PriceInfoList,
                 vka0PriceInfoList,
                 mergedPriceInfoList
