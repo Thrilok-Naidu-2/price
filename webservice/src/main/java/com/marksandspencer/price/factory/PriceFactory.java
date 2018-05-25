@@ -53,50 +53,17 @@ public class PriceFactory {
 	 *
 	 * @return default mock price object
 	 */
+
 	public static Price getPrice() {
 		return PriceFactory.getPrice(DEFAULT_PRICE_ID);
 	}
 
-	// wholesale price code
-
-	public static WholesalePrice getWholesalePrice() {
-		return PriceFactory.getWholesalePrice(DEFAULT_PRICE_ID);
-	}
-
-    public static WholesalePrice getWholesalePrice(final String priceId) {
-        final WholesalePrice wholesalePrice = getWholeSaleBasicPrice(priceId);
-
-        return wholesalePrice;
-    }
-
-    public static WholesalePrice getWholeSaleBasicPrice(final String priceId) {
-
-        List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
-
-        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
-        priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
-
-        final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
-        priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
-
-        final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
-        priceHierarchies.add(priceHierarchy);
-        priceHierarchies.add(priceHierarchy1);
-
-
-        final WholesalePrice wholesalePrice = new WholesalePrice();
-        wholesalePrice.setProductId(priceId);
-        wholesalePrice.setPriceHierarchies(priceHierarchies);
-
-        return wholesalePrice;
-    }
-
-    //
 	/**
 	 * The fields of Price with mock data added in.
 	 *
 	 * @return mocked price object
 	 */
+
 	public static Price getPrice(final String priceId) {
 		final Price price = getBasicPrice(priceId);
 
@@ -335,4 +302,40 @@ public class PriceFactory {
 		adminPrice.setLabelType("J");
 		return adminPrice;
 	}
+
+    // wholesale price code
+
+    public static WholesalePrice getWholesalePrice() {
+        return PriceFactory.getWholesalePrice(DEFAULT_PRICE_ID);
+    }
+
+    public static WholesalePrice getWholesalePrice(final String priceId) {
+        final WholesalePrice wholesalePrice = getWholeSaleBasicPrice(priceId);
+
+        return wholesalePrice;
+    }
+
+    public static WholesalePrice getWholeSaleBasicPrice(final String priceId) {
+
+        List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
+
+        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
+        priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+        final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
+        priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+        final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        priceHierarchies.add(priceHierarchy);
+        priceHierarchies.add(priceHierarchy1);
+
+
+        final WholesalePrice wholesalePrice = new WholesalePrice();
+        wholesalePrice.setProductId(priceId);
+        wholesalePrice.setPriceHierarchies(priceHierarchies);
+
+        return wholesalePrice;
+    }
+
+    //
 }
