@@ -1,3 +1,4 @@
+
 package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.PriceConfig;
@@ -27,9 +28,11 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
+
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
+
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class DownstreamIntegrationTest {
@@ -62,7 +65,9 @@ public class DownstreamIntegrationTest {
 
 	private String currentServiceUri = "currentRetailPrice/";
 
-	private String currentPriceDate = "?" + "date=" + "2017-04-08";
+    private String wholesalePriceUri = "wholesalePrice/";
+
+    private String currentPriceDate = "?" + "date=" + "2017-04-08";
 
 	private List<Price> newlyCreatedPrices;
 
@@ -72,7 +77,13 @@ public class DownstreamIntegrationTest {
 
 	private final String PRODUCT_ID = "214234234";
 
-	private final String NODE_ID = "5012068020222";
+    private final String LEVEL = "PRICELIST";
+
+    private final String NODE_ID = "5012068020222";
+
+    private final String WHOLESALE_PRODUCT_ID = "000000000060149440";
+
+    private final String WHOLESALE_NODE_ID = "99";
 
 	private final String SAP_SITE_CODE_FOR_5012068020222 = "2022";
 
@@ -86,9 +97,11 @@ public class DownstreamIntegrationTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-	/**
+
+/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
+
 	@Before
 	public void setup() {
 		path = priceConfig.getEndpoint() + ":" + port + "/api/prices/";
@@ -148,4 +161,15 @@ public class DownstreamIntegrationTest {
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_SUCCESS_JSON));
 	}
+
+	// wholesale price test case
+
+    @Test
+    public void getPrice() {
+        given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + WHOLESALE_PRODUCT_ID + "/" + LEVEL + "/" + WHOLESALE_NODE_ID)
+                .then()
+                .statusCode(200)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_SUCCESS_JSON));
+    }
+
 }

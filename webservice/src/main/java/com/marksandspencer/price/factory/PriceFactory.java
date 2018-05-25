@@ -3,6 +3,7 @@ package com.marksandspencer.price.factory;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.wholesaleprice.WholesalePrice;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceEnums;
@@ -56,6 +57,41 @@ public class PriceFactory {
 		return PriceFactory.getPrice(DEFAULT_PRICE_ID);
 	}
 
+	// wholesale price code
+
+	public static WholesalePrice getWholesalePrice() {
+		return PriceFactory.getWholesalePrice(DEFAULT_PRICE_ID);
+	}
+
+    public static WholesalePrice getWholesalePrice(final String priceId) {
+        final WholesalePrice wholesalePrice = getWholeSaleBasicPrice(priceId);
+
+        return wholesalePrice;
+    }
+
+    public static WholesalePrice getWholeSaleBasicPrice(final String priceId) {
+
+        List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
+
+        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
+        priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+        final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
+        priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+        final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        priceHierarchies.add(priceHierarchy);
+        priceHierarchies.add(priceHierarchy1);
+
+
+        final WholesalePrice wholesalePrice = new WholesalePrice();
+        wholesalePrice.setProductId(priceId);
+        wholesalePrice.setPriceHierarchies(priceHierarchies);
+
+        return wholesalePrice;
+    }
+
+    //
 	/**
 	 * The fields of Price with mock data added in.
 	 *

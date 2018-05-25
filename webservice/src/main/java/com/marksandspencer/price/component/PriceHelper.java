@@ -3,6 +3,7 @@ package com.marksandspencer.price.component;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.wholesaleprice.WholesalePrice;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.price.exception.NoPriceFoundException;
@@ -94,5 +95,12 @@ public class PriceHelper {
 			throw new RuntimeException("No hierarchyType Found for nodeId" + nodeId);
 		}
 		return hierarchyType;
+	}
+
+	// wholesale price
+
+	public WholesalePrice filterWholesalePriceByNodeId(final WholesalePrice wholesaleprice, final String nodeId) {
+		wholesaleprice.setPriceHierarchies(wholesaleprice.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList()));
+		return wholesaleprice;
 	}
 }

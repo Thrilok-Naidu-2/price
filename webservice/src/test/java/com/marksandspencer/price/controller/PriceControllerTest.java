@@ -545,4 +545,5 @@ public class PriceControllerTest {
 
         verify(priceService, never()).getPricesListings(any(Pageable.class));
     }
+
 }

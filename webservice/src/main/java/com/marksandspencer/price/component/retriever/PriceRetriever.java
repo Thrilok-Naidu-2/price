@@ -2,8 +2,10 @@ package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.wholesaleprice.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
 import org.springframework.stereotype.Component;
 
@@ -15,6 +17,8 @@ import java.util.stream.Collectors;
 public abstract class PriceRetriever {
 
     protected PriceRepository repository;
+
+    protected WholesalePriceRepository wholesalePriceRepository;
 
     protected PriceHelper priceHelper;
 
@@ -82,4 +86,31 @@ public abstract class PriceRetriever {
         return price != null;
     }
 
+    // wholesale price code
+
+    public WholesalePrice getWholesalePrice(final String productId, final String nodeId) {
+        final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
+        final WholesalePrice wholesalePrice = wholesalePriceRepository.findByProductIdAndNodeId(productId, mappedNodeId);
+        WholesalePrice filteredPrice = null;
+        if (isAvailableWholesalePrice(wholesalePrice)) {
+            filteredPrice = priceHelper.filterWholesalePriceByNodeId(wholesalePrice, mappedNodeId);
+        } else if (shouldGetParentHierarchyPrices) {
+            filteredPrice = getParentHierarchyLevelPriceForWholeSalePrice(productId, nodeId);
+        }
+        return filteredPrice;
+    }
+
+    private boolean isAvailableWholesalePrice(final WholesalePrice wholesalePrice) {
+        return wholesalePrice != null;
+    }
+
+    private WholesalePrice getParentHierarchyLevelPriceForWholeSalePrice(final String productId, final String nodeId) {
+        WholesalePrice price = null;
+        final PriceRetriever parentHierarchyPriceRetriever = getParentHierarchyLevelPriceRetriever();
+        if (parentHierarchyPriceRetriever != null) {
+            final String mappedNodeId = parentHierarchyPriceRetriever.getMappedNodeId(nodeId);
+            price = parentHierarchyPriceRetriever.getWholesalePrice(productId, mappedNodeId);
+        }
+        return price;
+    }
 }

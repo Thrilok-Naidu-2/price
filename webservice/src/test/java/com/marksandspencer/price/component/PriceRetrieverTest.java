@@ -1,3 +1,4 @@
+
 package com.marksandspencer.price.component;
 
 import com.marksandspencer.price.component.retriever.OrganisationPriceRetriever;
@@ -5,9 +6,11 @@ import com.marksandspencer.price.component.retriever.PriceListPriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.component.retriever.StorePriceRetriever;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.wholesaleprice.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.WholesalePriceRepository;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -30,6 +33,9 @@ public class PriceRetrieverTest {
     private PriceRepository repository;
 
     @Mock
+    private WholesalePriceRepository wholesalePriceRepository;
+
+    @Mock
     private PriceHelper priceHelper;
 
     @Mock
@@ -44,6 +50,8 @@ public class PriceRetrieverTest {
     private StorePriceRetriever storePriceRetriever;
 
     private static final String PRODUCT_ID = "123456";
+
+    private static final String PRODUCTID_WHOLESALE = "123400";
 
     private static final String PRODUCT_ID_2 = "234567";
 
@@ -61,15 +69,17 @@ public class PriceRetrieverTest {
 
     private static final Price PRICE_STORE = PriceFactory.getStorePrice(PRODUCT_ID);
 
+    private static final WholesalePrice WHOLESALE_PRICE_PRICELIST = PriceFactory.getWholesalePrice(PRODUCT_ID);
+
     private static final String NODE_ID_STORE = "1234";
 
     @Before
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        organisationPriceRetriever = new OrganisationPriceRetriever(repository, priceHelper, priceRetrieverFactory, false);
-        priceListPriceRetriever = new PriceListPriceRetriever(repository, priceHelper, priceRetrieverFactory, false);
-        storePriceRetriever = new StorePriceRetriever(repository, priceHelper, priceRetrieverFactory, false);
-        storePriceRetrieverGetParentHierarchy = new StorePriceRetriever(repository, priceHelper, priceRetrieverFactory, true);
+        organisationPriceRetriever = new OrganisationPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false);
+        priceListPriceRetriever = new PriceListPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false);
+        storePriceRetriever = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false);
+        storePriceRetrieverGetParentHierarchy = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, true);
     }
 
     @Test
@@ -275,4 +285,32 @@ public class PriceRetrieverTest {
         return PriceFactory.getStorePrice(productId);
     }
 
+
+    // wholesale price test
+
+    @Test
+    public void shouldGetWholesalePriceListPrice() {
+        mockWholesalePriceList(PRODUCT_ID);
+
+        final WholesalePrice actual = priceListPriceRetriever.getWholesalePrice(PRODUCT_ID, NODE_ID_PRICELIST);
+
+        assertThat(actual, is(WHOLESALE_PRICE_PRICELIST));
+
+    }
+
+    private void mockWholesalePriceList(final String productId) {
+        when(priceHelper.getPriceListId(any())).thenReturn(NODE_ID_PRICELIST);
+        mockWholesalePrice(productId, NODE_ID_PRICELIST, getWholesalePriceListPrice(productId));
+    }
+
+    private void mockWholesalePrice(final String productId, final String nodeId, final WholesalePrice result) {
+        when(wholesalePriceRepository.findByProductIdAndNodeId(productId, nodeId)).thenReturn(result);
+        when(priceHelper.filterWholesalePriceByNodeId(result, nodeId)).thenReturn(result);
+    }
+
+    private WholesalePrice getWholesalePriceListPrice(final String productId) {
+        return PriceFactory.getWholeSaleBasicPrice(productId);
+    }
+
 }
+
