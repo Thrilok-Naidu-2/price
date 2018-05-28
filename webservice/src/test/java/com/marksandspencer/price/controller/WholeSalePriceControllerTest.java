@@ -4,7 +4,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
-import com.marksandspencer.price.mapper.WholeSalePriceMapper;
+import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.WholesalePriceService;
 import com.marksandspencer.price.service.impl.WholesalePriceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
@@ -33,7 +33,7 @@ public class WholeSalePriceControllerTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
-    private static final Price WHOLESALEPRICE = WholeSalePriceMapper.mapPrice(PriceFactory.getWholesalePrice());
+    private static final Price WHOLESALEPRICE = PriceMapper.mapPrice(PriceFactory.getWholesalePrice());
 
     private static final LocalDate START_DATE = WHOLESALEPRICE.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidFrom();
 
@@ -51,7 +51,7 @@ public class WholeSalePriceControllerTest {
     }
 
     @Test
-    public void shouldGetRetailPriceByProductIdAndPriceHierarchy() {
+    public void shouldGetWholesalePriceByProductIdAndPriceHierarchy() {
         when(wholesalePriceService.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(WHOLESALEPRICE);
 
         given()
@@ -64,7 +64,7 @@ public class WholeSalePriceControllerTest {
     }
 
     @Test
-    public void shouldGetRetailPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
+    public void shouldGetWholesalePriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
         when(wholesalePriceService.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(WHOLESALEPRICE);
 
         given()
@@ -79,7 +79,7 @@ public class WholeSalePriceControllerTest {
     }
 
     @Test
-    public void shouldGetRetailPriceByProductIdAndStartDateAndPriceHierarchy() {
+    public void shouldGetWholesalePriceByProductIdAndStartDateAndPriceHierarchy() {
         when(wholesalePriceService.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, null)).thenReturn(WHOLESALEPRICE);
 
         given()
@@ -93,7 +93,7 @@ public class WholeSalePriceControllerTest {
     }
 
     @Test
-    public void shouldGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
+    public void shouldGetWholesalePriceByProductIdAndEndDateAndPriceHierarchy() {
         when(wholesalePriceService.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, LocalDate.now())).thenReturn(WHOLESALEPRICE);
 
         given()

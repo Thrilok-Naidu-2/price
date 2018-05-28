@@ -6,7 +6,8 @@ import com.marksandspencer.price.component.retriever.PriceListPriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.component.retriever.StorePriceRetriever;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.wholesaleprice.WholesalePrice;
+import com.marksandspencer.price.domain.WholesalePrice;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -185,12 +186,12 @@ public class PriceRetrieverTest {
 
         final List<String> productIdList = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2, PRODUCT_ID_3, PRODUCT_ID_4);
 
-        final List<Price> actual = storePriceRetriever.getPrices(productIdList, NODE_ID_STORE);
+        final List<RetailPrice> actual = storePriceRetriever.getPrices(productIdList, NODE_ID_STORE);
 
         assertThat(actual.size(), is(1));
     }
 
-    private void mockPrice(final String productId, final String nodeId, final Price result) {
+    private void mockPrice(final String productId, final String nodeId, final RetailPrice result) {
         when(repository.findByProductIdAndNodeId(productId, nodeId)).thenReturn(result);
         when(priceHelper.filterPriceByNodeId(result, nodeId)).thenReturn(result);
     }
@@ -201,12 +202,12 @@ public class PriceRetrieverTest {
     }
 
     private void mockPrices() {
-        final List<Price> storePrices = new ArrayList<>();
+        final List<RetailPrice> storePrices = new ArrayList<>();
         storePrices.add(getStorePrice(PRODUCT_ID_3));
         when(repository.findByProductIdInAndNodeId(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2, PRODUCT_ID_3, PRODUCT_ID_4), NODE_ID_STORE)).thenReturn(storePrices);
         when(priceHelper.filterPricesByNodeId(storePrices, NODE_ID_STORE)).thenReturn(storePrices);
 
-        final List<Price> priceListPrices = new ArrayList<>();
+        final List<RetailPrice> priceListPrices = new ArrayList<>();
         priceListPrices.add(getPriceListPrice(PRODUCT_ID_2));
         when(repository.findByProductIdInAndNodeId(Arrays.asList(PRODUCT_ID, PRODUCT_ID_2, PRODUCT_ID_4), NODE_ID_PRICELIST)).thenReturn(priceListPrices);
         when(priceHelper.filterPricesByNodeId(priceListPrices, NODE_ID_PRICELIST)).thenReturn(priceListPrices);
@@ -214,7 +215,7 @@ public class PriceRetrieverTest {
         mockPriceList(PRODUCT_ID_2);
         mockStoreWithoutPrice(PRODUCT_ID_2);
 
-        final List<Price> organisationPrices = new ArrayList<>();
+        final List<RetailPrice> organisationPrices = new ArrayList<>();
         organisationPrices.add(getOrganisationPrice(PRODUCT_ID));
         when(repository.findByProductIdInAndNodeId(Arrays.asList(PRODUCT_ID, PRODUCT_ID_4), NODE_ID_ORGANISATION)).thenReturn(organisationPrices);
         when(priceHelper.filterPricesByNodeId(organisationPrices, NODE_ID_ORGANISATION)).thenReturn(organisationPrices);
@@ -273,15 +274,15 @@ public class PriceRetrieverTest {
         when(repository.findByProductIdAndNodeId(productId, NODE_ID_STORE)).thenReturn(null);
     }
 
-    private Price getOrganisationPrice(final String productId) {
+    private RetailPrice getOrganisationPrice(final String productId) {
         return PriceFactory.getOrganisationPrice(productId);
     }
 
-    private Price getPriceListPrice(final String productId) {
+    private RetailPrice getPriceListPrice(final String productId) {
         return PriceFactory.getPrice(productId);
     }
 
-    private Price getStorePrice(final String productId) {
+    private RetailPrice getStorePrice(final String productId) {
         return PriceFactory.getStorePrice(productId);
     }
 

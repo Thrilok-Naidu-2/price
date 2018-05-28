@@ -1,21 +1,31 @@
 package com.marksandspencer.price.component;
 
+import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.WholesalePrice;
+import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceByUnitOfPrice;
+import com.marksandspencer.price.domain.PriceByCurrency;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.utility.DateUtility;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.price.configuration.Constant;
-import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.wholesaleprice.WholesalePrice;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.PriceRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
 public class PriceHelper {
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final PriceRepository priceRepository;
 
@@ -26,7 +36,7 @@ public class PriceHelper {
 		this.cacheLoader = cacheLoader;
 	}
 
-	public List<String> getProductIdsNotInPriceList(final List<String> productIds, final List<Price> prices) {
+	public List<String> getProductIdsNotInPriceList(final List<String> productIds, final List<RetailPrice> prices) {
 		final List<String> existingPriceIds = prices.stream().map(price -> price.getProductId()).collect(Collectors.toList());
 		return getElementsNotInList(productIds, existingPriceIds);
 	}
@@ -35,22 +45,22 @@ public class PriceHelper {
 		return elements.stream().filter(element -> !filter.contains(element)).collect(Collectors.toList());
 	}
 
-	public  Price getPriceListPrice(final String productId, final String nodeId) {
-		Price price = priceRepository.findByProductIdAndNodeId(productId, nodeId);
+	public  RetailPrice getPriceListPrice(final String productId, final String nodeId) {
+		RetailPrice price = priceRepository.findByProductIdAndNodeId(productId, nodeId);
 		if (price == null) {
 			throw new NoPriceFoundException("Price for product with id " + productId + " and nodeId " + nodeId + "was not found.");
 		}
-		Price priceFilteredByNodeId = filterPriceByNodeId(price, nodeId);
+		RetailPrice priceFilteredByNodeId = filterPriceByNodeId(price, nodeId);
 		return priceFilteredByNodeId;
 
 	}
 
-	public Price filterPriceByNodeId(final Price price, final String nodeId) {
+	public RetailPrice filterPriceByNodeId(final RetailPrice price, final String nodeId) {
 		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList()));
 		return price;
 	}
 
-	public List<Price> filterPricesByNodeId(final List<Price> priceList, final String nodeId) {
+	public List<RetailPrice> filterPricesByNodeId(final List<RetailPrice> priceList, final String nodeId) {
 		return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
 	}
 
@@ -77,10 +87,10 @@ public class PriceHelper {
 		return filteredGlnToSapSiteCodeCache.stream().findAny().get().getValue();
 	}
 
-	public List<Price> getPriceListPriceForProductsNotHavingStorePrice(List<Price> prices, List<String> productIds, String nodeId) {
+	public List<RetailPrice> getPriceListPriceForProductsNotHavingStorePrice(List<RetailPrice> prices, List<String> productIds, String nodeId) {
 		List<String> priceListProductId = getProductIdsNotInPriceList(productIds, prices);
 		String priceListId = getPriceListId(nodeId);
-		List<Price> pricelistPrice = priceRepository.findByProductIdInAndNodeId(priceListProductId, priceListId).stream().map(price -> filterPriceByNodeId(price, priceListId)).collect(Collectors.toList());
+		List<RetailPrice> pricelistPrice = priceRepository.findByProductIdInAndNodeId(priceListProductId, priceListId).stream().map(price -> filterPriceByNodeId(price, priceListId)).collect(Collectors.toList());
 		return pricelistPrice;
 	}
 
@@ -103,4 +113,55 @@ public class PriceHelper {
 		wholesaleprice.setPriceHierarchies(wholesaleprice.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList()));
 		return wholesaleprice;
 	}
+
+	// common code for service impl's
+
+    public PriceHierarchy processPriceByUnitOfPriceList(PriceHierarchy priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
+        priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> filterPriceByUnitOfPriceByDates(priceByUnitOfPrice, startDate, endDate));
+        return priceHierarchy;
+    }
+
+    public PriceByUnitOfPrice filterPriceByUnitOfPriceByDates(final PriceByUnitOfPrice priceByUnitOfPrice, final LocalDate startDate, final LocalDate endDate) {
+        final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
+        final List<PriceByCurrency> filteredPriceByCurrencyList = priceByCurrencyList.stream().map(priceByCurrency -> filterPriceByCurrencyByDates(priceByCurrency, startDate, endDate)).collect(Collectors.toList());
+        priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrencyList);
+        return priceByUnitOfPrice;
+    }
+
+    public PriceByCurrency filterPriceByCurrencyByDates(final PriceByCurrency priceByCurrency, final LocalDate startDate, final LocalDate endDate) {
+        final List<PriceInfo> priceInfoList = priceByCurrency.getPriceInfoList();
+        final List<PriceInfo> filteredPriceInfoList = priceInfoList.stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList());
+
+        priceByCurrency.setPriceInfoList(filteredPriceInfoList);
+        return priceByCurrency;
+    }
+
+    public boolean isPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
+        return isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate) || isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
+    }
+
+    public boolean isPriceInfoStartingAfterDateAndEndingAfterDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
+        final LocalDate validFrom = priceInfo.getValidFrom();
+        boolean startDateIsAfterOrEqualsValidFrom = DateUtility.dateIsAfterOrEqualsGivenDate(validFrom, startDate);
+        boolean validFromIsAfterEndDate = DateUtility.dateIsAfterGivenDate(endDate, validFrom);
+        return startDateIsAfterOrEqualsValidFrom && validFromIsAfterEndDate;
+    }
+
+    public boolean isPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
+        boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
+        boolean startDateIsAfterValidTo = DateUtility.dateIsAfterGivenDate(priceInfo.getValidTo(), startDate);
+        return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
+    }
+
+    public PriceHierarchy filterUnitOfPriceByActiveStatus(final PriceHierarchy priceHierarchy) {
+        final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+        if (filteredUnitOfPriceList.size() > 1) {
+            logger.error("More than one active unit of price found");
+            throw new RuntimeException("Internal Server Error");
+        } else {
+            priceHierarchy.setPriceByUnitOfPriceList(filteredUnitOfPriceList);
+        }
+        return priceHierarchy;
+    }
+
 }

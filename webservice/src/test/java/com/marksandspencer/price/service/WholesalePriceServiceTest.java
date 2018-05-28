@@ -32,7 +32,7 @@ public class WholesalePriceServiceTest {
 
     private static final String PRODUCT_ID = "123400";
 
-    private static com.marksandspencer.price.domain.wholesaleprice.WholesalePrice WHOLESALEPRICE;
+    private static com.marksandspencer.price.domain.WholesalePrice WHOLESALEPRICE;
 
     private static LocalDate START_DATE;
 

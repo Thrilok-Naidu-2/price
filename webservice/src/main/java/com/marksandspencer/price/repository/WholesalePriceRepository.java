@@ -1,6 +1,6 @@
 package com.marksandspencer.price.repository;
 
-import com.marksandspencer.price.domain.wholesaleprice.WholesalePrice;
+import com.marksandspencer.price.domain.WholesalePrice;
 
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
@@ -18,22 +18,5 @@ public interface WholesalePriceRepository extends PagingAndSortingRepository<Who
     @Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
     WholesalePrice findByProductIdAndNodeId(String productId, String nodeId);
 
-    // These are now date objects so need to say new Date(?2)
-    // Logic is more complicated
-    // if from date later than start and end is later than from date is valid
-    // if start later than from date and to date later than start is valid
-	/*
-    @Query(value = "{ productId : { $eq: ?0 }, " +
-			    "priceHierarchies : { $elemMatch : { " +
-			        "hierarchyType : ?1, " +
-			        "priceInfoList : { $elemMatch : " +
-			            "{ $or: [" +
-			                "{ validTo : { $gte: new Date( ?2 ) }, validFrom : { $lte: new Date( ?2 ) } }," +
-			                "{ validFrom : { $gte: new Date( ?3 ), $lte: new Date( ?2 ) } } " +
-		                "] } " +
-			        "}" +
-			    " } }" +
-		    "}")
-		    */
 }
 

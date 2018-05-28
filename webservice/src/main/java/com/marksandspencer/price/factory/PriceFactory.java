@@ -1,16 +1,17 @@
 package com.marksandspencer.price.factory;
 
 import com.marksandspencer.price.configuration.Constant;
-import com.marksandspencer.price.domain.AdminPrice;
-import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.wholesaleprice.WholesalePrice;
-import com.marksandspencer.price.domain.PriceByCurrency;
-import com.marksandspencer.price.domain.PriceByUnitOfPrice;
-import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.WholesalePrice;
+import org.springframework.data.domain.PageImpl;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceByUnitOfPrice;
+import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListing;
-import org.springframework.data.domain.PageImpl;
+import com.marksandspencer.price.domain.AdminPrice;
+import com.marksandspencer.price.domain.PriceEnums;
+
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -54,7 +55,7 @@ public class PriceFactory {
 	 * @return default mock price object
 	 */
 
-	public static Price getPrice() {
+	public static RetailPrice getPrice() {
 		return PriceFactory.getPrice(DEFAULT_PRICE_ID);
 	}
 
@@ -64,8 +65,8 @@ public class PriceFactory {
 	 * @return mocked price object
 	 */
 
-	public static Price getPrice(final String priceId) {
-		final Price price = getBasicPrice(priceId);
+	public static RetailPrice getPrice(final String priceId) {
+		final RetailPrice price = getBasicPrice(priceId);
 
 		final AdminPrice adminPrice = getAdminPrice();
 		price.setAdminPrice(adminPrice);
@@ -73,12 +74,12 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static Price getPriceWithMultipleCurrencies() {
+	public static RetailPrice getPriceWithMultipleCurrencies() {
 		return PriceFactory.getPriceWithMultipleCurrencies(DEFAULT_PRICE_ID);
 	}
 
-	public static Price getPriceWithMultipleCurrencies(final String priceId) {
-		final Price price = getBasicPriceWithMultipleCurrencies(priceId);
+	public static RetailPrice getPriceWithMultipleCurrencies(final String priceId) {
+		final RetailPrice price = getBasicPriceWithMultipleCurrencies(priceId);
 
 		final AdminPrice adminPrice = getAdminPrice();
 		price.setAdminPrice(adminPrice);
@@ -86,12 +87,12 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static Price getPriceWithMultipleUnitOfPrices() {
+	public static RetailPrice getPriceWithMultipleUnitOfPrices() {
 		return PriceFactory.getPriceWithMultipleUnitOfPrices(DEFAULT_PRICE_ID);
 	}
 
-	public static Price getPriceWithMultipleUnitOfPrices(final String priceId) {
-		final Price price = getBasicPriceWithMultipleUnitOfPrices(priceId);
+	public static RetailPrice getPriceWithMultipleUnitOfPrices(final String priceId) {
+		final RetailPrice price = getBasicPriceWithMultipleUnitOfPrices(priceId);
 
 		final AdminPrice adminPrice = getAdminPrice();
 		price.setAdminPrice(adminPrice);
@@ -99,7 +100,7 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static Price getStorePrice(final String productId, String store_node_id) {
+	public static RetailPrice getStorePrice(final String productId, String store_node_id) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
@@ -109,17 +110,17 @@ public class PriceFactory {
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceHierarchy);
 
-		final Price price = new Price();
+		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
 
-	public static Price getStorePrice(final String productId) {
+	public static RetailPrice getStorePrice(final String productId) {
 		return getStorePrice(productId, NODE_ID_STORE);
 	}
 
-	public static Price getOrganisationPrice(final String productId) {
+	public static RetailPrice getOrganisationPrice(final String productId) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT);
@@ -128,13 +129,13 @@ public class PriceFactory {
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceHierarchy);
 
-		final Price price = new Price();
+		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
 
-	public static Price getStorePriceWithMultipleCurrencies(final String productId, PriceEnums.Level level, String store_node_id) {
+	public static RetailPrice getStorePriceWithMultipleCurrencies(final String productId, PriceEnums.Level level, String store_node_id) {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 
 		final PriceHierarchy priceHierarchy = createPriceHierarchy(level, store_node_id);
@@ -143,17 +144,17 @@ public class PriceFactory {
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceHierarchy);
 
-		final Price price = new Price();
+		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
 
-	public static Price getBasicPrice() {
+	public static RetailPrice getBasicPrice() {
 		return PriceFactory.getBasicPrice(DEFAULT_PRICE_ID);
 	}
 
-	public static Price getBasicPrice(final String priceId) {
+	public static RetailPrice getBasicPrice(final String priceId) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 
@@ -168,18 +169,18 @@ public class PriceFactory {
 		priceHierarchies.add(priceHierarchy1);
 
 
-		final Price price = new Price();
+		final RetailPrice price = new RetailPrice();
 		price.setProductId(priceId);
 		price.setPriceHierarchies(priceHierarchies);
 
 		return price;
 	}
 
-	public static Price getBasicPriceWithMultipleCurrencies() {
+	public static RetailPrice getBasicPriceWithMultipleCurrencies() {
 		return PriceFactory.getBasicPriceWithMultipleCurrencies(DEFAULT_PRICE_ID);
 	}
 
-	public static Price getBasicPriceWithMultipleCurrencies(final String priceId) {
+	public static RetailPrice getBasicPriceWithMultipleCurrencies(final String priceId) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceWithMultipleCurrencies();
 
@@ -194,14 +195,14 @@ public class PriceFactory {
 		priceHierarchies.add(priceHierarchy1);
 
 
-		final Price price = new Price();
+		final RetailPrice price = new RetailPrice();
 		price.setProductId(priceId);
 		price.setPriceHierarchies(priceHierarchies);
 
 		return price;
 	}
 
-	public static Price getBasicPriceWithMultipleUnitOfPrices(final String priceId) {
+	public static RetailPrice getBasicPriceWithMultipleUnitOfPrices(final String priceId) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceWithMultipleUnitOfPrices();
 
@@ -216,7 +217,7 @@ public class PriceFactory {
 		priceHierarchies.add(priceHierarchy1);
 
 
-		final Price price = new Price();
+		final RetailPrice price = new RetailPrice();
 		price.setProductId(priceId);
 		price.setPriceHierarchies(priceHierarchies);
 

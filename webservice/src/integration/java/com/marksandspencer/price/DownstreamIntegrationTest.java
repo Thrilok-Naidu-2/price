@@ -1,9 +1,11 @@
 
+
 package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import io.restassured.RestAssured;
@@ -32,6 +34,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
+
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
@@ -69,11 +72,11 @@ public class DownstreamIntegrationTest {
 
     private String currentPriceDate = "?" + "date=" + "2017-04-08";
 
-	private List<Price> newlyCreatedPrices;
+	private List<RetailPrice> newlyCreatedPrices;
 
-	private Price testService = buildTestService();
+	private RetailPrice testService = buildTestService();
 
-	private Price testStoreService = buildStoreTestService();
+	private RetailPrice testStoreService = buildStoreTestService();
 
 	private final String PRODUCT_ID = "214234234";
 
@@ -87,11 +90,11 @@ public class DownstreamIntegrationTest {
 
 	private final String SAP_SITE_CODE_FOR_5012068020222 = "2022";
 
-	private Price buildTestService() {
+	private RetailPrice buildTestService() {
 		return PriceFactory.getPrice();
 	}
 
-	private Price buildStoreTestService() {
+	private RetailPrice buildStoreTestService() {
 		return PriceFactory.getStorePrice(PRODUCT_ID, SAP_SITE_CODE_FOR_5012068020222);
 	}
 
@@ -101,6 +104,7 @@ public class DownstreamIntegrationTest {
 /**
 	 * Pre-test method to prepare the database for the tests.
 	 */
+
 
 	@Before
 	public void setup() {
@@ -165,7 +169,7 @@ public class DownstreamIntegrationTest {
 	// wholesale price test case
 
     @Test
-    public void getPrice() {
+    public void getWholeSalePrice() {
         given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + WHOLESALE_PRODUCT_ID + "/" + LEVEL + "/" + WHOLESALE_NODE_ID)
                 .then()
                 .statusCode(200)
@@ -173,3 +177,4 @@ public class DownstreamIntegrationTest {
     }
 
 }
+
