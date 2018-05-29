@@ -14,17 +14,18 @@
               "amount": "13.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": "true",
+              "markdownIndicator": true,
+              "unitQty": 1,
               "unitOfPrice": "EA"
             },
             {
               "validFrom": "2017-05-28",
               "validTo": "2017-06-27",
               "amount": "23.00",
-              "conditionType": "RETAIL",
+              "conditionType": "Retail",
               "conditionTypeSap": "VKP0",
-              "markdownIndicator": "false",
-              "unitQty": "1",
+              "markdownIndicator": false,
+              "unitQty": 1,
               "unitOfPrice": "EA"
             },
             {
@@ -33,7 +34,8 @@
               "amount": "13.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": "true",
+              "markdownIndicator": true,
+              "unitQty": 1,
               "unitOfPrice": "EA"
             }
           ]
@@ -53,16 +55,18 @@
               "amount": "23.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": "true",
+              "markdownIndicator": true,
+              "unitQty": 1,
               "unitOfPrice": "KGM"
             },
             {
               "validFrom": "2017-05-28",
               "validTo": "2017-06-27",
               "amount": "25.00",
-              "conditionType": "RETAIL",
+              "conditionType": "Retail",
               "conditionTypeSap": "VKP0",
-              "markdownIndicator": "false",
+              "markdownIndicator": false,
+              "unitQty": 1,
               "unitOfPrice": "KGM"
             }
           ]
