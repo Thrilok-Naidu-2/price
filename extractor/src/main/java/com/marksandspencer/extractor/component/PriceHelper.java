@@ -86,6 +86,22 @@ public class PriceHelper {
 		return pastDatesList;
 	}
 
+	private List<PriceInfo> filterPastDatesForVka0(final List<PriceInfo> priceInfoList, PriceInfo priceInfo) {
+		List<PriceInfo> pastDatesList = new ArrayList<>();
+		for (PriceInfo tempPriceInfo : priceInfoList) {
+			//	if (!tempPriceInfo.getValidFrom().isAfter(priceInfo.getValidFrom())) {
+			if (tempPriceInfo.getValidFrom().isBefore(priceInfo.getValidFrom())) {
+				pastDatesList.add(tempPriceInfo);
+			}
+		}
+		Collections.sort(pastDatesList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+		PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
+		List<PriceInfo> updatedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
+		updatedPastDatesList.addAll(updatedPastDatesList);
+		return pastDatesList;
+	}
+
+
 	private List<PriceInfo> filterPriceInfoList(final List<PriceInfo> priceInfoList, PriceInfo priceInfo) {
 		List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
 		List<PriceInfo> pastDatesList = new ArrayList<>();
@@ -110,11 +126,29 @@ public class PriceHelper {
 		}
 		mergedPriceInfoList.add(vkp0PriceInfo);
 		List<PriceInfo> updatedMergedPriceInfoList = new ArrayList<>();
+		List<PriceInfo> pastDatesList = new ArrayList<>();
 
 		for (PriceInfo vka0PriceInfo : vka0PriceInfoList) {
-			mergedPriceInfoList = arrangeLayers(mergedPriceInfoList, vka0PriceInfo);
+			//TODO
+			if (!updatedMergedPriceInfoList.isEmpty()) {
+				List<PriceInfo> tempMergedList = new ArrayList<>(updatedMergedPriceInfoList);
+				pastDatesList = filterPastDatesForVka0(tempMergedList, vka0PriceInfo);
+				updatedMergedPriceInfoList = filterPriceInfoList(tempMergedList, vka0PriceInfo);
+			} else {
+				updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+			}
+			mergedPriceInfoList = arrangeLayers(updatedMergedPriceInfoList, vka0PriceInfo);
+			updatedMergedPriceInfoList = new ArrayList<>();
+			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+			updatedMergedPriceInfoList.addAll(pastDatesList);
+			updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
+
 		}
-		updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+		if (vka0PriceInfoList.isEmpty()) {
+			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+		}
+
+
 		return updatedMergedPriceInfoList;
 	}
 
