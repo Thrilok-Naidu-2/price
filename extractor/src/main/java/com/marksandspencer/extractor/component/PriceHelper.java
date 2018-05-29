@@ -57,15 +57,16 @@ public class PriceHelper {
 
 			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
 			updatedMergedPriceInfoList.addAll(pastDatesList);
+			updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
 		}
 		if (tempVkp0List.isEmpty()) {
 			updatedMergedPriceInfoList.addAll(tempVka0List);
 		}
-		List<PriceInfo> finalMergeInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
+		//List<PriceInfo> finalMergeInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
 
-		Collections.sort(finalMergeInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+		Collections.sort(updatedMergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 
-		return finalMergeInfoList;
+		return updatedMergedPriceInfoList;
 	}
 
 	/* Filters prices earlier to the given vkp0 price and adds those to a list and adds other prices to a different list.
