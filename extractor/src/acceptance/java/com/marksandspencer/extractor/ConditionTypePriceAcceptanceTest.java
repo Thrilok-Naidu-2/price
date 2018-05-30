@@ -25,6 +25,8 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_VKA0_BEFORE_VKP0_AND_VALIDTO_AFTER_VKP0_VALIDFROM = BASE_DIRECTORY + "/vka0-validFrom-before-vkp0-and-validTo-before-vkp0-and-validTo-after-vkp0-validFrom.xml";
 
+    private static final String FILENAME_PRICES_MULTIPLE_VKA0_ON_VKP0 = BASE_DIRECTORY + "/vkp0-and-multiple-vka0.xml";
+
     @Test
     // 2018        2019
     // <-----VKA0----->
@@ -151,6 +153,21 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         expect(ConditionTypePriceFactory.buildVka0BeforeVkp0AndValidToAfterVkp0ValidFrom());
 
+        assertActualIsExpected();
+    }
+
+    @Test
+    // 2017        2018        2019        2020
+    //             <----VKA0--><---VKA0--->
+    // <----------VKP0------------------------>
+    //
+    // merged:
+    // <---VKP0---><---VKA0---><---VKA0---><------VKP0------>
+    public void shouldProcessMultipleVka0PricesOnTopOfVkp0() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTIPLE_VKA0_ON_VKP0);
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildMultipleVka0PricesOnVkp0Price());
         assertActualIsExpected();
     }
 
