@@ -124,8 +124,8 @@ kafka:
 mocked:
   data: false
   
- messageFilters:
-   filteredTopics:
+messageFilters:
+  filteredTopics:
     - I0020_Cleaned_v2
 
 ---
