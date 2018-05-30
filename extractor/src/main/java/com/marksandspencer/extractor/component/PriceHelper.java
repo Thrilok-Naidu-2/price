@@ -64,9 +64,13 @@ public class PriceHelper {
 		}
 		//List<PriceInfo> finalMergeInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
 
-		Collections.sort(updatedMergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+		sortList(updatedMergedPriceInfoList);
 
 		return updatedMergedPriceInfoList;
+	}
+
+	private void sortList(final List<PriceInfo> updatedMergedPriceInfoList) {
+		Collections.sort(updatedMergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 	}
 
 	/* Filters prices earlier to the given vkp0 price and adds those to a list and adds other prices to a different list.
@@ -79,7 +83,7 @@ public class PriceHelper {
 				pastDatesList.add(tempPriceInfo);
 			}
 		}
-		Collections.sort(pastDatesList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+		sortList(pastDatesList);
 		PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
 		List<PriceInfo> updatedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
 		updatedPastDatesList.addAll(updatedPastDatesList);
@@ -94,7 +98,7 @@ public class PriceHelper {
 				pastDatesList.add(tempPriceInfo);
 			}
 		}
-		Collections.sort(pastDatesList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+		sortList(pastDatesList);
 		PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
 		List<PriceInfo> updatedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
 		updatedPastDatesList.addAll(updatedPastDatesList);
@@ -113,7 +117,7 @@ public class PriceHelper {
 				pastDatesList.add(tempPriceInfo);
 			}
 		}
-		Collections.sort(pastDatesList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+		sortList(pastDatesList);
 		PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
 		updatedPriceInfoList.add(pastPriceInfo);
 		return updatedPriceInfoList;
@@ -358,7 +362,7 @@ public class PriceHelper {
 				}
 			}
 
-			Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+			sortList(updatedPriceInfo);
 		} else {
 			updatedPriceInfo.addAll(existingPricePriceInfoList);
 		}
