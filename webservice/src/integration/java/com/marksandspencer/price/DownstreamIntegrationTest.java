@@ -4,7 +4,6 @@ package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
-import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
