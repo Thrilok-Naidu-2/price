@@ -31,7 +31,6 @@ public abstract class PriceRetriever {
         final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
         System.out.println(productId + "       " + nodeId);
         final RetailPrice price = repository.findByProductIdAndNodeId(productId, mappedNodeId);
-        System.out.println("===========price ret ==========" + price);
         RetailPrice filteredPrice = null;
         if (isAvailablePrice(price)) {
             filteredPrice = priceHelper.filterPriceByNodeId(price, mappedNodeId);
@@ -95,10 +94,11 @@ public abstract class PriceRetriever {
         final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
         final WholesalePrice wholesalePrice = wholesalePriceRepository.findByProductIdAndNodeId(productId, mappedNodeId);
         WholesalePrice filteredPrice = null;
-        // There's currently no need to go up a level for wholesale.
-       /* if (isAvailableWholesalePrice(wholesalePrice)) {
+        if (isAvailablePrice(wholesalePrice)) {
             filteredPrice = priceHelper.filterWholesalePriceByNodeId(wholesalePrice, mappedNodeId);
-        } else if (shouldGetParentHierarchyPrices) {
+        }
+        /* There's currently no need to go up a level for wholesale.
+		else if (shouldGetParentHierarchyPrices) {
             filteredPrice = getParentHierarchyLevelPriceForWholeSalePrice(productId, nodeId);
         }*/
         return wholesalePrice;

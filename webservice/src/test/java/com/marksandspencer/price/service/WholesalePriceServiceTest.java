@@ -1,4 +1,3 @@
-
 package com.marksandspencer.price.service;
 
 import com.marksandspencer.price.component.PriceHelper;
@@ -135,4 +134,3 @@ public class WholesalePriceServiceTest {
     }
 
 }
-
