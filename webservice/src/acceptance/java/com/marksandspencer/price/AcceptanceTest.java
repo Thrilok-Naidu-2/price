@@ -1,3 +1,5 @@
+
+
 package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.UserConfig;
@@ -37,14 +39,19 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import org.springframework.test.annotation.DirtiesContext;
+
 
 /**
  * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
  * REST calls. This wil be for checking the data itself is as expected.
  */
+
+
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
+@DirtiesContext
 public class AcceptanceTest {
 
 	@LocalServerPort
@@ -60,7 +67,7 @@ public class AcceptanceTest {
 
 	private String currentPricePath = "";
 
-	@MockBean(name = "priceService")
+    @MockBean(name = "priceService")
 	private PriceService mockPriceService;
 
 	@MockBean(name = "adminPriceService")
@@ -70,13 +77,15 @@ public class AcceptanceTest {
 
 	private final String nodeId = "2002";
 
-	private final LocalDate today = LocalDate.now();
+    private final LocalDate today = LocalDate.now();
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	private static final String BODY_POST_INVALID_LABEL_TYPE_JSON = "{\"labelType\": \"X\"}";
 
 	private static final String message = "message";
+
+    private static final String level = "PRICELIST";
 
 	private static final String errorMessage = "test error message that should be output in response body";
 
@@ -86,16 +95,20 @@ public class AcceptanceTest {
 	@Autowired
 	private UserConfig userConfig;
 
-	/**
+
+
+/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
+
+
 	@Before
 	public void setup() {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
-	}
+    }
 
 	@Test
 	public void shouldGetPrice() {
@@ -169,4 +182,7 @@ public class AcceptanceTest {
 		.and().body(message, containsString("Error Reference:"));
 		verify(mockAdminPriceService, times(1)).updateLabelType(anyString(), anyString());
 	}
+
 }
+
+
