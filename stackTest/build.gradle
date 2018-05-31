@@ -17,7 +17,7 @@ configurations {
 }
 
 dependencies {
-    stackTestCompile "org.springframework.boot:spring-boot-starter-data-mongodb:1.4.7.RELEASE"
+    stackTestCompile "org.apache.httpcomponents:httpclient:4.3.6"
     stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
     stackTestCompile "junit:junit:4.12"
     stackTestCompile "javax.jms:jms-api:1.1-rev-1"
@@ -28,4 +28,5 @@ dependencies {
 task stackTest(type: Test) {
     testClassesDir = sourceSets.stackTest.output.classesDir
     classpath = sourceSets.stackTest.runtimeClasspath
+    mainClassName = "com.marksandspencer.stacktest.StackTest"
 }
