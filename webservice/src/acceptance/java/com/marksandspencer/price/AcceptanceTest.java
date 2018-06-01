@@ -40,6 +40,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import org.springframework.test.annotation.DirtiesContext;
+import com.netflix.hystrix.Hystrix;
 
 
 /**
@@ -108,6 +109,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
+        Hystrix.reset();
     }
 
 	@Test
