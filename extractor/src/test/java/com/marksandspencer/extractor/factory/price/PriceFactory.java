@@ -411,6 +411,43 @@ public class PriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_DIRC, priceHierarchy);
 	}
 
+	public static Price getPriceWithModiAndDirc() {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyForVkA0(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_12)
+						.validTo(VALID_FROM_DATE_APR_12)
+						.amount(new BigDecimal(DIRC_AMOUNT_20))
+						.priceTypeCondition(RETAIL)
+						.markdownIndicator(false)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_13)
+						.validTo(VALID_TO_DATE_APR_15)
+						.amount(new BigDecimal(DIRC_AMOUNT_10))
+						.priceTypeCondition(PriceEnums.ConditionType.TPR)
+						.markdownIndicator(true)
+						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_18)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.amount(new BigDecimal(DIRC_AMOUNT_40))
+						.priceTypeCondition(RETAIL)
+						.markdownIndicator(false)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build()
+		);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY, PriceEnums.Level.ORGANISATION,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true, priceByCurrency)
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY, priceHierarchy);
+	}
 
 	public static Price getPriceWithDircModiAndDirc() {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyForVkA0(

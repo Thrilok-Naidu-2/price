@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -65,16 +66,7 @@ public class PriceArranger {
         PriceInfo newPriceInfo = null;
 
         if (updatedValidFrom != null && updatedValidTo != null) {
-            newPriceInfo = new PriceInfo();
-            newPriceInfo.setUnitQty(priceInfo.getUnitQty());
-            newPriceInfo.setLastUpdated(priceInfo.getLastUpdated());
-            newPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
-            newPriceInfo.setAmount(priceInfo.getAmount());
-            newPriceInfo.setConditionType(priceInfo.getConditionType());
-            newPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
-            newPriceInfo.setMessageId(priceInfo.getMessageId());
-            newPriceInfo.setValidFrom(updatedValidFrom);
-            newPriceInfo.setValidTo(updatedValidTo);
+            newPriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, updatedValidFrom, updatedValidTo);
         }
 
         return newPriceInfo;

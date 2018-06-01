@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -184,7 +185,7 @@ public class PriceHelper {
 				if (mergedPriceInfoList.contains(priceInfo)) {
 					mergedPriceInfoList.remove(priceInfo);
 				}
-				PriceInfo tempVkp0PriceInfo = createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
+				PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
 				mergedPriceInfoList.add(tempVkp0PriceInfo);
 			}
 		}
@@ -202,14 +203,14 @@ public class PriceHelper {
 			if (mergedPriceInfoList.contains(priceInfo)) {
 				mergedPriceInfoList.remove(priceInfo);
 			}
-			PriceInfo tempVkp0PriceInfo = createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
+			PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
 			mergedPriceInfoList.add(tempVkp0PriceInfo);
 		}
 		if (vka0PriceInfo.getValidTo().isBefore(priceInfo.getValidTo())) {
 			if (mergedPriceInfoList.contains(priceInfo)) {
 				mergedPriceInfoList.remove(priceInfo);
 			}
-			PriceInfo tempVkp0PriceInfo = createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
+			PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
 			mergedPriceInfoList.add(tempVkp0PriceInfo);
 
 		}
@@ -222,7 +223,7 @@ public class PriceHelper {
 			if (mergedPriceInfoList.contains(priceInfo)) {
 				mergedPriceInfoList.remove(priceInfo);
 			}
-			PriceInfo tempVkp0PriceInfo = createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
+			PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
 			mergedPriceInfoList.add(tempVkp0PriceInfo);
 		}
 		if (!priceInfo.getValidTo().isBefore(vka0PriceInfo.getValidFrom())) {
@@ -230,7 +231,7 @@ public class PriceHelper {
 				if (mergedPriceInfoList.contains(priceInfo)) {
 					mergedPriceInfoList.remove(priceInfo);
 				}
-				PriceInfo tempVkp0PriceInfo = createPriceInfo(priceInfo, null, vka0PriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+				PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, null, vka0PriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
 				mergedPriceInfoList.add(tempVkp0PriceInfo);
 			} else {
 				mergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, priceInfo);
@@ -259,31 +260,6 @@ public class PriceHelper {
 			mergedPriceInfoList.add(priceInfo);
 		}
 		return mergedPriceInfoList;
-	}
-
-	//TODO to create common logic
-
-	private PriceInfo createPriceInfo(final PriceInfo priceInfo, final LocalDate fromDate, final LocalDate toDate) {
-		PriceInfo tempVkp0PriceInfo = new PriceInfo();
-		if (fromDate != null) {
-			tempVkp0PriceInfo.setValidFrom(fromDate);
-		} else {
-			tempVkp0PriceInfo.setValidFrom(priceInfo.getValidFrom());
-		}
-		if (toDate != null) {
-			tempVkp0PriceInfo.setValidTo(toDate);
-		} else {
-			tempVkp0PriceInfo.setValidTo(priceInfo.getValidTo());
-		}
-
-		tempVkp0PriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
-		tempVkp0PriceInfo.setLastUpdated(priceInfo.getLastUpdated());
-		tempVkp0PriceInfo.setMessageId(priceInfo.getMessageId());
-		tempVkp0PriceInfo.setAmount(priceInfo.getAmount());
-		tempVkp0PriceInfo.setConditionType(priceInfo.getConditionType());
-		tempVkp0PriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
-		tempVkp0PriceInfo.setUnitQty(priceInfo.getUnitQty());
-		return tempVkp0PriceInfo;
 	}
 
 	private boolean isVkp0EqualToVka0(final PriceInfo vka0PriceInfo, final PriceInfo priceInfo) {
@@ -329,98 +305,6 @@ public class PriceHelper {
 		return updatedPriceByCurrencyList;
 	}
 
-	public List<PriceInfo> splitAndMergeDates(final List<PriceInfo> existingPricePriceInfoList, final List<PriceInfo> newPriceInfoList) {
-		List<PriceInfo> updatedPriceInfo = new ArrayList<>();
-
-		if (!newPriceInfoList.isEmpty()) {
-			updatedPriceInfo.addAll(newPriceInfoList);
-			for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
-				final List<PriceInfo> mergedExistingPriceInfoList = splitAndMergeDates(existingPriceInfo, newPriceInfoList);
-				updatedPriceInfo.addAll(mergedExistingPriceInfoList);
-			}
-
-			Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
-		} else {
-			updatedPriceInfo.addAll(existingPricePriceInfoList);
-		}
-		return updatedPriceInfo;
-	}
-
-	private List<PriceInfo> splitAndMergeDates(final PriceInfo priceInfo, final List<PriceInfo> priceInfoList) {
-		final List<PeriodOfTime> freePeriodsOfTime = getFreePeriodsOfTime(priceInfoList);
-		final List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
-		final LocalDate validFrom = priceInfo.getValidFrom();
-		final LocalDate validTo = priceInfo.getValidTo();
-		LocalDate updatedValidFrom = null;
-		LocalDate updatedValidTo = null;
-		for (final PeriodOfTime freePeriodOfTime : freePeriodsOfTime) {
-			final LocalDate freeStartDate = freePeriodOfTime.getStart();
-			final LocalDate freeEndDate = freePeriodOfTime.getEnd();
-			if (validFrom.isBefore(freeStartDate) || validFrom.equals(freeStartDate)) {
-				if (validTo.isAfter(freeStartDate)) {
-					updatedValidFrom = freeStartDate;
-					updatedValidTo = validTo.isAfter(freeEndDate) ? freeEndDate : validTo;
-				}
-			} else if (validFrom.isBefore(freeEndDate)) {
-				updatedValidFrom = validFrom;
-				updatedValidTo = validTo.isBefore(freeEndDate) ? validTo : freeEndDate;
-			}
-			if (updatedValidFrom != null && updatedValidTo != null) {
-				final PriceInfo newPriceInfo = new PriceInfo();
-				newPriceInfo.setUnitQty(priceInfo.getUnitQty());
-				newPriceInfo.setLastUpdated(priceInfo.getLastUpdated());
-				newPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
-				newPriceInfo.setAmount(priceInfo.getAmount());
-				newPriceInfo.setConditionType(priceInfo.getConditionType());
-				newPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
-				newPriceInfo.setMessageId(priceInfo.getMessageId());
-				newPriceInfo.setValidFrom(updatedValidFrom);
-				newPriceInfo.setValidTo(updatedValidTo);
-				updatedPriceInfoList.add(newPriceInfo);
-			}
-		}
-		return updatedPriceInfoList;
-	}
-
-	private List<PeriodOfTime> getFreePeriodsOfTime(final List<PriceInfo> priceInfoList) {
-		final LocalDate startDate = LocalDate.parse("2000-01-01");
-		PriceInfo previousPriceInfo = null;
-		final List<PeriodOfTime> freePeriodsOfTime = new ArrayList<PeriodOfTime>();
-		for (final PriceInfo priceInfo:priceInfoList) {
-			if (previousPriceInfo == null) {
-				freePeriodsOfTime.add(new PeriodOfTime(startDate, priceInfo.getValidFrom().minusDays(1)));
-			} else {
-				final LocalDate previousEndDate = previousPriceInfo.getValidTo();
-				final LocalDate currentStartDate = priceInfo.getValidFrom();
-				if (!areAdjacentDates(previousEndDate, currentStartDate)) {
-					freePeriodsOfTime.add(new PeriodOfTime(previousEndDate.plusDays(1), currentStartDate.minusDays(1)));
-				}
-			}
-			previousPriceInfo = priceInfo;
-		}
-		if (!periodsOfTimeContainsEndOfTime(freePeriodsOfTime) && !previousPriceInfo.getValidTo().equals(END_OF_TIME)) {
-			freePeriodsOfTime.add(new PeriodOfTime(previousPriceInfo.getValidTo().plusDays(1), END_OF_TIME));
-		}
-		return freePeriodsOfTime;
-	}
-
-	private boolean areAdjacentDates(final LocalDate date1, final LocalDate date2) {
-		return date1.plusDays(1).equals(date2);
-	}
-
-	private boolean periodsOfTimeContainsEndOfTime(final List<PeriodOfTime> periodOfTimeList) {
-		return periodOfTimeList.stream().anyMatch(periodOfTime -> periodOfTime.getEnd().equals(END_OF_TIME));
-	}
-
-	private boolean checkIfExistingPriceIsPresentInNewPriceList(PriceInfo existingPriceInfo, List<PriceInfo> updatedPriceInfo) {
-		for (PriceInfo priceInfo : updatedPriceInfo) {
-			if (isVkp0EqualToVka0(priceInfo, existingPriceInfo)) {
-				return true;
-			}
-		}
-		return false;
-	}
-
 	public List<PriceHierarchy> filterByNodeId(final Price price, final String nodeId) {
 		return price.getPriceHierarchies().stream().filter(t -> t.getNodeId().equalsIgnoreCase(nodeId)).collect(Collectors.toList());
 	}
@@ -440,26 +324,6 @@ public class PriceHelper {
 		final PriceHierarchy existingNode = existingPrice.getPriceHierarchies().stream().filter(node -> node.getNodeId().equals(newNode.getNodeId())).findFirst().orElse(null);
 
 		return existingNode == null || newNode.getLastUpdated().isAfter(existingNode.getLastUpdated());
-	}
-
-	private boolean isDateMatchingDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-		return newPriceInfo.getValidFrom().isEqual(existingPriceInfo.getValidFrom());
-	}
-
-	private boolean isPriceInfoWithValidFromInPriceInfoList(final PriceInfo searchPriceInfo, final List<PriceInfo> priceInfoList) {
-		return priceInfoList.stream().map(priceInfo -> priceInfo.getValidFrom()).anyMatch(priceInfo -> priceInfo.equals(searchPriceInfo.getValidFrom()));
-	}
-
-	private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-		return (newPriceInfo.getValidFrom().isAfter(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidTo()));
-	}
-
-	private boolean checkExistingPriceStartDateIsBetweenNewPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-		return (newPriceInfo.getValidFrom().isBefore(existingPriceInfo.getValidFrom()) && newPriceInfo.getValidTo().isAfter(existingPriceInfo.getValidFrom()));
-	}
-
-	private boolean checkNewPriceEndDateIsBeforeExistingPriceEndDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
-		return (newPriceInfo.getValidTo().isBefore(existingPriceInfo.getValidTo()));
 	}
 
 }
