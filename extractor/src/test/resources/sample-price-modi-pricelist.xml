@@ -122,7 +122,7 @@
 				</UoMCondition>
 				<UoMCondition>
 					<CondType>VKP0</CondType>
-					<ValidFromDate>20180414</ValidFromDate>
+					<ValidFromDate>20180415</ValidFromDate>
 					<PriceActivTime>0000</PriceActivTime>
 					<ValidToDate>99991231</ValidToDate>
 					<PriceDeactivTime>0000</PriceDeactivTime>

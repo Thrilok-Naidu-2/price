@@ -117,6 +117,8 @@ public class PriceFactory {
 
 	private static final LocalDate VALID_FROM_DATE_APR_16 = LocalDate.parse("2018-04-16");
 
+	private static final LocalDate VALID_TO_DATE_APR_17 = LocalDate.parse("2018-04-17");
+
 	private static final LocalDate VALID_FROM_DATE_APR_18 = LocalDate.parse("2018-04-18");
 
 	private static final PriceEnums.ConditionType RETAIL = PriceEnums.ConditionType.RETAIL;
@@ -391,7 +393,7 @@ public class PriceFactory {
 						.messageId(DIRC_PRICE_MESSAGE_ID)
 						.build(),
 				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_APR_14)
+						.validFrom(VALID_TO_DATE_APR_15)
 						.validTo(VALID_TO_DATE_DEFAULT)
 						.amount(new BigDecimal(DIRC_AMOUNT_30))
 						.priceTypeCondition(RETAIL)
@@ -428,6 +430,15 @@ public class PriceFactory {
 						.priceTypeCondition(PriceEnums.ConditionType.TPR)
 						.markdownIndicator(true)
 						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
+						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_APR_16)
+						.validTo(VALID_TO_DATE_APR_17)
+						.amount(new BigDecimal(DIRC_AMOUNT_30))
+						.priceTypeCondition(RETAIL)
+						.markdownIndicator(false)
 						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
 						.messageId(DIRC_PRICE_MESSAGE_ID)
 						.build(),

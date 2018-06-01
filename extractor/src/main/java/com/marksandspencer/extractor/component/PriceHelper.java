@@ -23,6 +23,11 @@ public class PriceHelper {
 	@Autowired
 	private PriceRepository priceRepository;
 
+	@Autowired
+	private PriceArranger priceArranger;
+
+	private static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
+
 	public List<PriceByCurrency> arrangePriceByCurrencyDatesInSequence(final List<PriceByCurrency> priceByCurrencyList) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = priceByCurrencyList
 				.stream()
@@ -310,8 +315,8 @@ public class PriceHelper {
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
-				final List<PriceInfo> updatedVkp0Dates = splitAndMergeDates(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
-				final List<PriceInfo> updatedVka0Dates = splitAndMergeDates(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
+				final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
+				final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
 
 				newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
 				newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
@@ -326,36 +331,12 @@ public class PriceHelper {
 
 	public List<PriceInfo> splitAndMergeDates(final List<PriceInfo> existingPricePriceInfoList, final List<PriceInfo> newPriceInfoList) {
 		List<PriceInfo> updatedPriceInfo = new ArrayList<>();
-		PriceInfo newPriceInfo = null;
 
 		if (!newPriceInfoList.isEmpty()) {
 			updatedPriceInfo.addAll(newPriceInfoList);
-			newPriceInfo = newPriceInfoList.get(0);
 			for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
-				boolean addExisting = true;
-				if (isDateMatchingDate(newPriceInfo, existingPriceInfo)) {
-					break;
-				}
-
-				if (checkNewPriceStartDateIsBetweenExistingPriceDate(newPriceInfo, existingPriceInfo)) {
-					existingPriceInfo.setValidTo(newPriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
-				} else if (checkExistingPriceStartDateIsBetweenNewPriceDate(newPriceInfo, existingPriceInfo)) {
-				/* Added checks for handling processing DIRC and MODI one after the other.
-				   If new price end date is after the existing price end date, we can skip adding the existing price
-				   else we modify the existing price end date accordingly and add it*/
-					if (checkNewPriceEndDateIsBeforeExistingPriceEndDate(newPriceInfo, existingPriceInfo)) {
-						existingPriceInfo.setValidFrom(newPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS));
-						addExisting = true;
-					} else {
-						addExisting = false;
-					}
-				}
-				if (checkIfExistingPriceIsPresentInNewPriceList(existingPriceInfo, updatedPriceInfo)) {
-					addExisting = false;
-				}
-				if (addExisting) {
-					updatedPriceInfo.add(existingPriceInfo);
-				}
+				final List<PriceInfo> mergedExistingPriceInfoList = splitAndMergeDates(existingPriceInfo, newPriceInfoList);
+				updatedPriceInfo.addAll(mergedExistingPriceInfoList);
 			}
 
 			Collections.sort(updatedPriceInfo, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
@@ -365,6 +346,71 @@ public class PriceHelper {
 		return updatedPriceInfo;
 	}
 
+	private List<PriceInfo> splitAndMergeDates(final PriceInfo priceInfo, final List<PriceInfo> priceInfoList) {
+		final List<PeriodOfTime> freePeriodsOfTime = getFreePeriodsOfTime(priceInfoList);
+		final List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
+		final LocalDate validFrom = priceInfo.getValidFrom();
+		final LocalDate validTo = priceInfo.getValidTo();
+		LocalDate updatedValidFrom = null;
+		LocalDate updatedValidTo = null;
+		for (final PeriodOfTime freePeriodOfTime : freePeriodsOfTime) {
+			final LocalDate freeStartDate = freePeriodOfTime.getStart();
+			final LocalDate freeEndDate = freePeriodOfTime.getEnd();
+			if (validFrom.isBefore(freeStartDate) || validFrom.equals(freeStartDate)) {
+				if (validTo.isAfter(freeStartDate)) {
+					updatedValidFrom = freeStartDate;
+					updatedValidTo = validTo.isAfter(freeEndDate) ? freeEndDate : validTo;
+				}
+			} else if (validFrom.isBefore(freeEndDate)) {
+				updatedValidFrom = validFrom;
+				updatedValidTo = validTo.isBefore(freeEndDate) ? validTo : freeEndDate;
+			}
+			if (updatedValidFrom != null && updatedValidTo != null) {
+				final PriceInfo newPriceInfo = new PriceInfo();
+				newPriceInfo.setUnitQty(priceInfo.getUnitQty());
+				newPriceInfo.setLastUpdated(priceInfo.getLastUpdated());
+				newPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
+				newPriceInfo.setAmount(priceInfo.getAmount());
+				newPriceInfo.setConditionType(priceInfo.getConditionType());
+				newPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
+				newPriceInfo.setMessageId(priceInfo.getMessageId());
+				newPriceInfo.setValidFrom(updatedValidFrom);
+				newPriceInfo.setValidTo(updatedValidTo);
+				updatedPriceInfoList.add(newPriceInfo);
+			}
+		}
+		return updatedPriceInfoList;
+	}
+
+	private List<PeriodOfTime> getFreePeriodsOfTime(final List<PriceInfo> priceInfoList) {
+		final LocalDate startDate = LocalDate.parse("2000-01-01");
+		PriceInfo previousPriceInfo = null;
+		final List<PeriodOfTime> freePeriodsOfTime = new ArrayList<PeriodOfTime>();
+		for (final PriceInfo priceInfo:priceInfoList) {
+			if (previousPriceInfo == null) {
+				freePeriodsOfTime.add(new PeriodOfTime(startDate, priceInfo.getValidFrom().minusDays(1)));
+			} else {
+				final LocalDate previousEndDate = previousPriceInfo.getValidTo();
+				final LocalDate currentStartDate = priceInfo.getValidFrom();
+				if (!areAdjacentDates(previousEndDate, currentStartDate)) {
+					freePeriodsOfTime.add(new PeriodOfTime(previousEndDate.plusDays(1), currentStartDate.minusDays(1)));
+				}
+			}
+			previousPriceInfo = priceInfo;
+		}
+		if (!periodsOfTimeContainsEndOfTime(freePeriodsOfTime) && !previousPriceInfo.getValidTo().equals(END_OF_TIME)) {
+			freePeriodsOfTime.add(new PeriodOfTime(previousPriceInfo.getValidTo().plusDays(1), END_OF_TIME));
+		}
+		return freePeriodsOfTime;
+	}
+
+	private boolean areAdjacentDates(final LocalDate date1, final LocalDate date2) {
+		return date1.plusDays(1).equals(date2);
+	}
+
+	private boolean periodsOfTimeContainsEndOfTime(final List<PeriodOfTime> periodOfTimeList) {
+		return periodOfTimeList.stream().anyMatch(periodOfTime -> periodOfTime.getEnd().equals(END_OF_TIME));
+	}
 
 	private boolean checkIfExistingPriceIsPresentInNewPriceList(PriceInfo existingPriceInfo, List<PriceInfo> updatedPriceInfo) {
 		for (PriceInfo priceInfo : updatedPriceInfo) {
@@ -398,6 +444,10 @@ public class PriceHelper {
 
 	private boolean isDateMatchingDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
 		return newPriceInfo.getValidFrom().isEqual(existingPriceInfo.getValidFrom());
+	}
+
+	private boolean isPriceInfoWithValidFromInPriceInfoList(final PriceInfo searchPriceInfo, final List<PriceInfo> priceInfoList) {
+		return priceInfoList.stream().map(priceInfo -> priceInfo.getValidFrom()).anyMatch(priceInfo -> priceInfo.equals(searchPriceInfo.getValidFrom()));
 	}
 
 	private boolean checkNewPriceStartDateIsBetweenExistingPriceDate(PriceInfo newPriceInfo, PriceInfo existingPriceInfo) {
