@@ -47,6 +47,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: Price_v13
+      wholesalePriceCollectionName: Price_Wholesale_v12
 
 security:
   azureConn: true
@@ -62,6 +63,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Price_v13
+      wholesalePriceCollectionName: Price_Wholesale_v12
 
 security:
   azureConn: true
@@ -77,6 +79,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Price_v12
+      wholesalePriceCollectionName: Price_Wholesale_v12
 
 security:
   azureConn: true

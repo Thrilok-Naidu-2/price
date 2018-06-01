@@ -5,8 +5,10 @@ package com.marksandspencer.price;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -19,6 +21,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -39,12 +42,16 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@ActiveProfiles("dev")
 public class DownstreamIntegrationTest {
 
 	public static final String V1 = "v1/";
 
 	@Autowired
 	private PriceRepository priceRepository;
+
+    @Autowired
+    private WholesalePriceRepository wholesalePriceRepository;
 
 	@Autowired
 	private PriceConfig priceConfig;
@@ -75,19 +82,17 @@ public class DownstreamIntegrationTest {
 
 	private List<RetailPrice> newlyCreatedPrices;
 
+    private List<WholesalePrice> newlyCreatedWholesalePrices;
+
 	private RetailPrice testService = buildTestService();
+
+    private WholesalePrice testWholesaleService = buildTestWholesaleService();
 
 	private RetailPrice testStoreService = buildStoreTestService();
 
 	private final String PRODUCT_ID = "214234234";
 
-    private final String LEVEL = "PRICELIST";
-
     private final String NODE_ID = "5012068020222";
-
-    private final String WHOLESALE_PRODUCT_ID = "000000000060149440";
-
-    private final String WHOLESALE_NODE_ID = "99";
 
 	private final String SAP_SITE_CODE_FOR_5012068020222 = "2022";
 
@@ -95,7 +100,12 @@ public class DownstreamIntegrationTest {
 		return PriceFactory.getPrice();
 	}
 
-	private RetailPrice buildStoreTestService() {
+    private WholesalePrice buildTestWholesaleService() {
+        return PriceFactory.getWholesalePrice();
+    }
+
+
+    private RetailPrice buildStoreTestService() {
 		return PriceFactory.getStorePrice(PRODUCT_ID, SAP_SITE_CODE_FOR_5012068020222);
 	}
 
@@ -113,12 +123,17 @@ public class DownstreamIntegrationTest {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedPrices = new ArrayList<>();
+        newlyCreatedWholesalePrices = new ArrayList<>();
 
 		initialData = (int) priceRepository.count();
 		priceRepository.save(testService);
-		newlyCreatedPrices.add(testService);
+        newlyCreatedPrices.add(testService);
 		priceRepository.save(testStoreService);
 		newlyCreatedPrices.add(testStoreService);
+
+        wholesalePriceRepository.save(testWholesaleService);
+        newlyCreatedWholesalePrices.add(testWholesaleService);
+
 		Hystrix.reset();
 	}
 
@@ -126,6 +141,7 @@ public class DownstreamIntegrationTest {
 	public void tearDown() {
 		if (newlyCreatedPrices != null && newlyCreatedPrices.size() > 0) {
 			priceRepository.delete(newlyCreatedPrices);
+            wholesalePriceRepository.delete(testWholesaleService);
 		}
 	}
 	
@@ -172,10 +188,11 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void getWholeSalePrice() {
-        given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + WHOLESALE_PRODUCT_ID + "/" + LEVEL + "/" + WHOLESALE_NODE_ID)
+        given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + testWholesaleService.getProductId() + "/" + testWholesaleService.getPriceHierarchies().get(0).getLevel() + "/" + testWholesaleService.getPriceHierarchies().get(0).getNodeId())
+
                 .then()
                 .statusCode(200)
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_SUCCESS_JSON));
+                .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
     }
 
 }
