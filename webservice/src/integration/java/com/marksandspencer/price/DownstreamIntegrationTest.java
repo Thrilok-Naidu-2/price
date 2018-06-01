@@ -7,6 +7,7 @@ import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -28,6 +29,7 @@ import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
 
 
 /**
@@ -117,6 +119,7 @@ public class DownstreamIntegrationTest {
 		newlyCreatedPrices.add(testService);
 		priceRepository.save(testStoreService);
 		newlyCreatedPrices.add(testStoreService);
+		Hystrix.reset();
 	}
 
 	@After
