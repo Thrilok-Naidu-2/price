@@ -1,3 +1,18 @@
+with-paging:
+   queryParameters:
+     page?:
+       displayName: Page number
+       description: Page to be retrieved (not supported by grouping)
+       type: number
+       example: 0
+       minimum: 0
+     size?:
+       displayName: Page size
+       description: Number of records to be retrieved per page (not supported by grouping)
+       type: number
+       example: 7
+       maximum: 50
+       minimum: 1
 with-common-params:
     description: Adds query parameters for the entries in the fl3x common api wrapper.
     queryParameters:
@@ -46,7 +61,7 @@ with-common-error-responses-json:
           The client SHOULD NOT repeat the request without modifications.
         body: 
           application/json: 
-            schema: common-error-response-json
+            type: common-error-response-json
             example: |
               { "message": "Bad request" }
       401:
@@ -60,7 +75,7 @@ with-common-error-responses-json:
           then the user SHOULD be presented the entity that was given in the response, since that entity might include relevant diagnostic information. 
         body: 
           application/json:
-            schema: common-error-response-json
+            type: common-error-response-json
             example: |
               { "message": "Unauthorized" }
       404:
@@ -72,7 +87,7 @@ with-common-error-responses-json:
           This status code is commonly used when the server does not wish to reveal exactly why the request has been refused, or when no other response is applicable.
         body: 
           application/json: 
-            schema: common-error-response-json
+            type: common-error-response-json
             example: |
               { "message": "Resource not found" }
       405:
@@ -82,7 +97,7 @@ with-common-error-responses-json:
           The response MUST include an Allow header containing a list of valid methods for the requested resource.
         body: 
           application/json: 
-            schema: common-error-response-json
+            type: common-error-response-json
             example: |
               { "message": "Method not allowed" }
       406:
@@ -91,7 +106,7 @@ with-common-error-responses-json:
           The resource identified by the request is only capable of generating response entities which have content characteristics not acceptable according to the accept headers sent in the request.
         body: 
           application/json: 
-            schema: common-error-response-json
+            type: common-error-response-json
             example: |
               { "message": "Not acceptable" }
       409:
@@ -104,7 +119,7 @@ with-common-error-responses-json:
           however, that might not be possible and is not required.
         body: 
           application/json: 
-            schema: common-error-response-json
+            type: common-error-response-json
             example: |
               { "message": "Internal mapping error" }
       415:
@@ -113,7 +128,7 @@ with-common-error-responses-json:
           The server is refusing to service the request because the entity of the request is in a format not supported by the requested resource for the requested method.
         body: 
           application/json: 
-            schema: common-error-response-json
+            type: common-error-response-json
             example: |
               { "message": "Unsupported media type" }
       500:
@@ -122,7 +137,7 @@ with-common-error-responses-json:
           The server encountered an unexpected condition which prevented it from fulfilling the request.
         body: 
           application/json: 
-            schema: common-error-response-json
+            type: common-error-response-json
             example: |
               { "message": "Internal processing error" }
 with-nocontent-price-json:

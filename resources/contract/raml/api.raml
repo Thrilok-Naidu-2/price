@@ -1,7 +1,7 @@
 #%RAML 1.0
 title: price-service
 version: v1
-baseUri: http://{host}/api/products/v{apiversion}
+baseUri: http://{host}/api/prices/v{apiversion}
 #baseUri: https://mocksvc.mulesoft.com/mocks/1719cf19-7993-4c48-b949-bf7b24995cfb/price/{apiversion}
 description: This is the parent resource for all enterprise services on the price
 baseUriParameters:
@@ -14,13 +14,29 @@ baseUriParameters:
     type: string
     enum: [ "1" ]
 mediaType: application/json
+annotationTypes:
+  deprecate:
+  admin:
 securitySchemes:
   basic:
     description: |
       This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern] (https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
-schemas: 
+types:
+  Price:
+      type: !include responses/get-price-200.schema.json
+      example: !include responses/get-price-200.example.json
+  PriceListing:
+      type: !include responses/get-prices-listing-200.schema.json
+      example: !include responses/get-prices-listing-200.example.json
+  CurrentPrice:
+      type: !include responses/get-current-price-200.schema.json
+      example: !include responses/get-current-price-200.example.json
+  DataExtract-Price:
+      type: !include responses/dataextract-price.schema.json
+      example: !include responses/dataextract-price.example.json
+
   common-error-response-json: !include common/common-error-response.schema.json
 documentation:
   - title: Overview
@@ -34,28 +50,17 @@ traits: !include common/common-traits.yaml
     listing of prices
   type: general-types
   get:
+    (deprecate): To be removed
     displayName: GET_prices_listing
     description: This will return a collection list of all the prices and the hypermedia
     queryParameters:
-      page:
-        displayName: Page number
-        description: Page to be retrieved
-        type: number
-        required: false
-        example: 0
-      size:
-        displayName: Page size
-        description: Page size of page to be retrieved
-        type: number
-        required: false
-        example: 7
     securedBy: basic
-    is: [with-common-error-responses-json]
+    is: [with-common-error-responses-json,with-paging]
     responses:
       200:
         body:
           application/json:
-            schema: !include responses/get-prices-listing-200.schema.json
+            type: !include responses/get-prices-listing-200.schema.json
             example: !include responses/get-prices-listing-200.example.json
 /{productId}:
   description: |
@@ -72,7 +77,7 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/get-price-200.schema.json
+            type: !include responses/get-price-200.schema.json
             example: !include responses/get-price-200.example.json
 /currentRetailPrice:
   description: |
@@ -102,7 +107,7 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/get-current-price-200.schema.json
+              type: !include responses/get-current-price-200.schema.json
               example: !include responses/get-current-price-200.example.json
 /retailPrice:
   description: |
@@ -140,13 +145,13 @@ traits: !include common/common-traits.yaml
       is: [with-common-error-responses-json]
       body:
         application/json:
-          schema: !include requests/request-productIds.schema.json
+          type: !include requests/request-productIds.schema.json
           example: !include requests/request-productIds.example.json
       responses:
         200:
           body:
             application/json:
-              schema: !include responses/get-price-200.schema.json
+              type: !include responses/get-price-200.schema.json
               example: !include responses/get-price-200.example.json
   /{productId}/{level}/{nodeId}:
     uriParameters:
@@ -180,7 +185,7 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/get-price-200.schema.json
+              type: !include responses/get-price-200.schema.json
               example: !include responses/get-price-200.example.json
 /wholesalePrice:
   /{productId}/{level}/{nodeId}:
@@ -219,7 +224,6 @@ traits: !include common/common-traits.yaml
               example: !include responses/get-price-200.example.json
 /admin:
   /{productId}:
-    displayName: GetAdminProduct
     description: Enable admin characteristics related to the price to be viewed and updated
     type: general-types
     uriParameters:
@@ -238,16 +242,15 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              schema: !include responses/get-admin-product-200.schema.json
+              type: !include responses/get-admin-product-200.schema.json
               example: !include responses/get-admin-product-200.example.json
         404:
           body:
             application/json:
-              schema: common-error-response-json
+              type: common-error-response-json
               example: |
                 { "message" : "No characteristics with product Id found" }
   /labelType/{productId}:
-    displayName: PostLabelType
     description: Update outlet price label type of product by productId
     type: general-types
     uriParameters:
@@ -263,18 +266,17 @@ traits: !include common/common-traits.yaml
       is: [with-common-error-responses-json]
       body:
         application/json:
-          schema: !include requests/label-type.schema.json
+          type: !include requests/label-type.schema.json
           example: !include requests/label-type.example.json
       responses:
         200:
           body:
             application/json:
-              schema: !include common/common-success-response.schema.json
+              type: !include common/common-success-response.schema.json
               example: |
                 { "message" : "The label type of product with ID 000000000000011211 has successfully been updated to J" }
 /dataextract:
   /retailpricelist:
-    displayName: Extract_all_prices
     description: Extracting all prices
     type: general-types
     get:
@@ -299,10 +301,10 @@ traits: !include common/common-traits.yaml
           201:
             body:
               application/json:
-                schema: !include responses/get-dataextract-completed-response.schema.json
+                type: !include responses/get-dataextract-completed-response.schema.json
                 example: !include responses/get-dataextract-completed-response.example.json
           202:
             body:
               application/json:
-                schema: !include responses/get-dataextract-ongoing-response.schema.json
+                type: !include responses/get-dataextract-ongoing-response.schema.json
                 example: !include responses/get-dataextract-ongoing-response.example.json

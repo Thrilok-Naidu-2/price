@@ -42,7 +42,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("dev")
 public class DownstreamIntegrationTest {
 
 	public static final String V1 = "v1/";
