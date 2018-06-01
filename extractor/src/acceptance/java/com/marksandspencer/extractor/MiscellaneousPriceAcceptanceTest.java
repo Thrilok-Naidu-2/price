@@ -53,7 +53,7 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		addMessageFromFile(i0020Topic, FILENAME_PRICES_DIRC_PRICELIST2);
 		processMessages();
-		expect(PriceFactory.getPriceWithDircModiAndDirc());
+		expect(PriceFactory.getPriceWithModiAndDirc());
 		assertActualIsExpected();
 	}
 
