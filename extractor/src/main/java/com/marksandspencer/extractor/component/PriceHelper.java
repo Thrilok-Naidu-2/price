@@ -206,8 +206,10 @@ public class PriceHelper {
 			if (mergedPriceInfoList.contains(priceInfo)) {
 				mergedPriceInfoList.remove(priceInfo);
 			}
-			PriceInfo tempVkp0PriceInfo = createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
-			mergedPriceInfoList.add(tempVkp0PriceInfo);
+			if (priceInfo.getValidTo().isAfter(vka0PriceInfo.getValidTo())) {
+				PriceInfo tempVkp0PriceInfo = createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
+				mergedPriceInfoList.add(tempVkp0PriceInfo);
+			}
 		}
 		if (vka0PriceInfo.getValidTo().isBefore(priceInfo.getValidTo())) {
 			if (mergedPriceInfoList.contains(priceInfo)) {
@@ -390,7 +392,7 @@ public class PriceHelper {
 		final LocalDate startDate = LocalDate.parse("2000-01-01");
 		PriceInfo previousPriceInfo = null;
 		final List<PeriodOfTime> freePeriodsOfTime = new ArrayList<PeriodOfTime>();
-		for (final PriceInfo priceInfo:priceInfoList) {
+		for (final PriceInfo priceInfo : priceInfoList) {
 			if (previousPriceInfo == null) {
 				freePeriodsOfTime.add(new PeriodOfTime(startDate, priceInfo.getValidFrom().minusDays(1)));
 			} else {
