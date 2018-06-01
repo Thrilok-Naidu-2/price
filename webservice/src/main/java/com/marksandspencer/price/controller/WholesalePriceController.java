@@ -14,8 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDate;
 
-@RestController
-@RequestMapping(value = "/api/prices/v1/wholesalePrice", produces = {"application/json"})
 public class WholesalePriceController {
 
     private final WholesalePriceService wholesalePriceService;
