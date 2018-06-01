@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.time.LocalDate;
 
 @RestController
-@RequestMapping(value = "/api/prices", produces = {"application/json"})
+@RequestMapping(value = "/api/prices/v1/wholesalePrice", produces = {"application/json"})
 public class WholesalePriceController {
 
     private final WholesalePriceService wholesalePriceService;
@@ -24,7 +24,7 @@ public class WholesalePriceController {
         this.wholesalePriceService = wholesalePriceService;
     }
 
-    @RequestMapping(value = "/v1/wholesalePrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
+    @RequestMapping(value = "/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
     public ResponseEntity getWholesalePriceByProductIdAndNodeId(@PathVariable final String productId,
                                                                 @PathVariable final PriceEnums.Level level,
                                                                 @PathVariable final String nodeId,
