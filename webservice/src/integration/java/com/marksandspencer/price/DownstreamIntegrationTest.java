@@ -1,10 +1,15 @@
+
+
 package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
-import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.WholesalePriceRepository;
+import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -16,6 +21,7 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -27,9 +33,13 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
+
+
 /**
  * These tests are to check the whole pipeline, from populating the database to what the API returns.
  */
+
+
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class DownstreamIntegrationTest {
@@ -38,6 +48,9 @@ public class DownstreamIntegrationTest {
 
 	@Autowired
 	private PriceRepository priceRepository;
+
+    @Autowired
+    private WholesalePriceRepository wholesalePriceRepository;
 
 	@Autowired
 	private PriceConfig priceConfig;
@@ -62,51 +75,72 @@ public class DownstreamIntegrationTest {
 
 	private String currentServiceUri = "currentRetailPrice/";
 
-	private String currentPriceDate = "?" + "date=" + "2017-04-08";
+    private String wholesalePriceUri = "wholesalePrice/";
 
-	private List<Price> newlyCreatedPrices;
+    private String currentPriceDate = "?" + "date=" + "2017-04-08";
 
-	private Price testService = buildTestService();
+	private List<RetailPrice> newlyCreatedPrices;
 
-	private Price testStoreService = buildStoreTestService();
+    private List<WholesalePrice> newlyCreatedWholesalePrices;
+
+	private RetailPrice testService = buildTestService();
+
+    private WholesalePrice testWholesaleService = buildTestWholesaleService();
+
+	private RetailPrice testStoreService = buildStoreTestService();
 
 	private final String PRODUCT_ID = "214234234";
 
-	private final String NODE_ID = "5012068020222";
+    private final String NODE_ID = "5012068020222";
 
 	private final String SAP_SITE_CODE_FOR_5012068020222 = "2022";
 
-	private Price buildTestService() {
+	private RetailPrice buildTestService() {
 		return PriceFactory.getPrice();
 	}
 
-	private Price buildStoreTestService() {
+    private WholesalePrice buildTestWholesaleService() {
+        return PriceFactory.getWholesalePrice();
+    }
+
+
+    private RetailPrice buildStoreTestService() {
 		return PriceFactory.getStorePrice(PRODUCT_ID, SAP_SITE_CODE_FOR_5012068020222);
 	}
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-	/**
+
+/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
+
+
 	@Before
 	public void setup() {
 		path = priceConfig.getEndpoint() + ":" + port + "/api/prices/";
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedPrices = new ArrayList<>();
+        newlyCreatedWholesalePrices = new ArrayList<>();
 
 		initialData = (int) priceRepository.count();
 		priceRepository.save(testService);
-		newlyCreatedPrices.add(testService);
+        newlyCreatedPrices.add(testService);
 		priceRepository.save(testStoreService);
 		newlyCreatedPrices.add(testStoreService);
+
+        wholesalePriceRepository.save(testWholesaleService);
+        newlyCreatedWholesalePrices.add(testWholesaleService);
+
+		Hystrix.reset();
 	}
 
 	@After
 	public void tearDown() {
 		if (newlyCreatedPrices != null && newlyCreatedPrices.size() > 0) {
 			priceRepository.delete(newlyCreatedPrices);
+            wholesalePriceRepository.delete(testWholesaleService);
 		}
 	}
 	
@@ -148,4 +182,17 @@ public class DownstreamIntegrationTest {
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_SUCCESS_JSON));
 	}
+
+	// wholesale price test case
+
+    @Test
+    public void getWholeSalePrice() {
+        given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + testWholesaleService.getProductId() + "/" + testWholesaleService.getPriceHierarchies().get(0).getLevel() + "/" + testWholesaleService.getPriceHierarchies().get(0).getNodeId())
+
+                .then()
+                .statusCode(200)
+                .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+    }
+
 }
+

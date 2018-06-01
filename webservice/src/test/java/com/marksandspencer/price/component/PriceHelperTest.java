@@ -5,6 +5,7 @@ import static org.mockito.Mockito.when;
 
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.price.factory.CacheLoaderFactory;
@@ -21,9 +22,9 @@ import static org.hamcrest.CoreMatchers.is;
 
 public class PriceHelperTest {
 
-	private static Price PRICE_1;
+	private static RetailPrice PRICE_1;
 
-	private static Price PRICE_2;
+	private static RetailPrice PRICE_2;
 
 	private static final String PRODUCT_ID = "123400";
 
@@ -85,7 +86,7 @@ public class PriceHelperTest {
 	public void shouldGetPriceListPriceForProductsNotHavingStorePrice() {
 		when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
 		when(priceRepository.findByProductIdInAndNodeId(Arrays.asList(PRODUCT_ID_2), MAINCHAIN_NODE_ID)).thenReturn(Arrays.asList(PRICE_2));
-		List<Price> prices = priceHelper.getPriceListPriceForProductsNotHavingStorePrice(Arrays.asList(PRICE_1), productsIds, "001001001");
+		List<RetailPrice> prices = priceHelper.getPriceListPriceForProductsNotHavingStorePrice(Arrays.asList(PRICE_1), productsIds, "001001001");
 		assertThat(prices.size(), is(1));
 		assertThat(prices.get(0).getProductId(), is(PRODUCT_ID_2));
 	}

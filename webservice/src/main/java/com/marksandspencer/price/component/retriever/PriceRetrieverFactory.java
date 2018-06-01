@@ -3,6 +3,7 @@ package com.marksandspencer.price.component.retriever;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.WholesalePriceRepository;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -10,21 +11,24 @@ public class PriceRetrieverFactory {
 
     private PriceRepository repository;
 
+    private WholesalePriceRepository wholesalePriceRepository;
+
     private PriceHelper priceHelper;
 
-    public PriceRetrieverFactory(final PriceRepository repository, final PriceHelper priceHelper) {
+    public PriceRetrieverFactory(final PriceRepository repository, final  WholesalePriceRepository wholesalePriceRepository, final PriceHelper priceHelper) {
         this.repository = repository;
+        this.wholesalePriceRepository = wholesalePriceRepository;
         this.priceHelper = priceHelper;
     }
 
     public PriceRetriever getPriceRetriever(final PriceEnums.Level level, final boolean shouldGetParentHierarchyPrices) {
         switch (level) {
             case STORE:
-                return new StorePriceRetriever(repository, priceHelper, this, shouldGetParentHierarchyPrices);
+                return new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, this, shouldGetParentHierarchyPrices);
             case PRICELIST:
-                return new PriceListPriceRetriever(repository, priceHelper, this, shouldGetParentHierarchyPrices);
+                return new PriceListPriceRetriever(repository, wholesalePriceRepository, priceHelper, this, shouldGetParentHierarchyPrices);
             case ORGANISATION:
-                return new OrganisationPriceRetriever(repository, priceHelper, this, shouldGetParentHierarchyPrices);
+                return new OrganisationPriceRetriever(repository, wholesalePriceRepository, priceHelper, this, shouldGetParentHierarchyPrices);
             default:
                 throw new RuntimeException("Price retriever for unrecongised level " + level + " not found.");
         }
