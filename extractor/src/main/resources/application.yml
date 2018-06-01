@@ -123,7 +123,10 @@ kafka:
 
 mocked:
   data: false
-
+  
+messageFilters:
+  filteredTopics:
+    - I0020_Cleaned_v2
 
 ---
 spring:
