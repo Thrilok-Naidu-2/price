@@ -46,7 +46,7 @@ Run the build.sh script from a terminal. This will create a jar file in the buil
 To run via the command line navigate to the root folder and type `gradlew bootRun`. This script will use gradle if it is already on your machine, otherwise it will download it. The gradle task bootRun will compile, run unit tests, and start the server. You can then navigate to [http://localhost:8080/price/services](http://localhost:8080/price/services).
 There is now a Dockerfile that will create a Docker image, you can then run using docker.
 
-For modules with CustomizableTraceInterceptor, you need to provide the log appender name as a command line argument (VM parameters) during boot run
+For modules with CustomizableTraceInterceptor, you need to provide the log appender name as a command line argument (VM parameter) during boot run
 eg:
 ```
 gradlew extractor:bootrun -Dappender=logstashConsoleAppender
