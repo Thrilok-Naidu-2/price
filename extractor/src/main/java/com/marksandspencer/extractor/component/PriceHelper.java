@@ -212,7 +212,7 @@ public class PriceHelper {
 				PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
 				mergedPriceInfoList.add(tempVkp0PriceInfo);
 			}
-			}
+		}
 		if (vka0PriceInfo.getValidTo().isBefore(priceInfo.getValidTo())) {
 			if (mergedPriceInfoList.contains(priceInfo)) {
 				mergedPriceInfoList.remove(priceInfo);
