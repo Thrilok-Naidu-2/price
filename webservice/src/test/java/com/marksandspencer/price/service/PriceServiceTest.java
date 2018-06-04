@@ -3,10 +3,6 @@ package com.marksandspencer.price.service;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
-import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceInfo;
-import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -14,6 +10,11 @@ import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
+import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceInfo;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -57,17 +58,17 @@ public class PriceServiceTest {
 
     private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
 
-    private static Price PRICE_1;
+    private static RetailPrice PRICE_1;
 
-    private static Price PRICE_2;
+    private static RetailPrice PRICE_2;
 
-	private static Price PRICE_MULTIPLE_CURRENCIES;
+	private static RetailPrice PRICE_MULTIPLE_CURRENCIES;
 
-	private static Price PRICE_MULTIPLE_UNIT_OF_PRICES;
+	private static RetailPrice PRICE_MULTIPLE_UNIT_OF_PRICES;
 
-    private static Price ORGANISATION_PRICE;
+    private static RetailPrice ORGANISATION_PRICE;
 
-	private static Price STORE_PRICE_MULTIPLE_CURRENCIES;
+	private static RetailPrice STORE_PRICE_MULTIPLE_CURRENCIES;
 
     private static LocalDate START_DATE;
 
@@ -103,7 +104,7 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetPriceListing() {
-        final Page<Price> pagePrice = new PageImpl<>(Collections.singletonList(PRICE_1));
+        final Page<RetailPrice> pagePrice = new PageImpl<>(Collections.singletonList(PRICE_1));
         when(priceRepository.findAll(defaultPageRequest)).thenReturn(pagePrice);
 
         final Page<PriceListing> listing = priceService.getPricesListings(defaultPageRequest);
