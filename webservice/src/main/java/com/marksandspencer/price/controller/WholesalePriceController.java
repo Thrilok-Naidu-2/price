@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.time.LocalDate;
 
+@RestController
+@RequestMapping(value = "/api/prices", produces = {"application/json"})
 public class WholesalePriceController {
 
     private final WholesalePriceService wholesalePriceService;
