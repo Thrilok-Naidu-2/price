@@ -11,7 +11,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_v13
+      collectionName: Price_v14
       wholesalePriceCollectionName: Price_Wholesale_v12
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -46,8 +46,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v13
-      wholesalePriceCollectionName: Price_Wholesale_v12
+      collectionName: Price_v15
+      wholesalePriceCollectionName: Price_Wholesale_v15
 
 security:
   azureConn: true
@@ -62,8 +62,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v14
-      wholesalePriceCollectionName: Price_Wholesale_v12
+      collectionName: Price_v15
+      wholesalePriceCollectionName: Price_Wholesale_v15
 
 security:
   azureConn: true
