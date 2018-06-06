@@ -9,7 +9,6 @@ import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -131,8 +130,6 @@ public class DownstreamIntegrationTest {
 
         wholesalePriceRepository.save(testWholesaleService);
         newlyCreatedWholesalePrices.add(testWholesaleService);
-
-		Hystrix.reset();
 	}
 
 	@After
