@@ -84,6 +84,10 @@ spring:
       port: 12345
   artemis:
       mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
 ---
 spring:
   profiles: stage
