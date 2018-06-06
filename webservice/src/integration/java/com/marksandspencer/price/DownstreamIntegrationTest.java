@@ -21,7 +21,6 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -162,13 +161,13 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
 	}
 
-	@Test
+	/*@Test
 	public void getCurrentPrice() {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + NODE_ID + currentPriceDate)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
-	}
+	}*/
 
 	@Test
 	public void postsLabelTypeById() {

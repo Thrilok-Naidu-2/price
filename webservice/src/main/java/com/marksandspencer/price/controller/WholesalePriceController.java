@@ -25,7 +25,7 @@ public class WholesalePriceController {
         this.wholesalePriceService = wholesalePriceService;
     }
 
-    @RequestMapping(value = "/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
+    @RequestMapping(value = "/v1/wholesalePrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
     public ResponseEntity getWholesalePriceByProductIdAndNodeId(@PathVariable final String productId,
                                                                 @PathVariable final PriceEnums.Level level,
                                                                 @PathVariable final String nodeId,
