@@ -63,13 +63,13 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
             final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
             if (priceHelper.checkPriceIsLatest(newPrice, existingPrice)) {
                 Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, messageId);
-                //logger.info("updatedPrice : " + updatedNewPrice);
-
+                Price mergedPrice =  priceAssembler.createMergedPriceInfoList(updatedNewPrice);
                 if (existingPrice == null) {
-                    priceRepository.save(updatedNewPrice);
+
+                    priceRepository.save(mergedPrice);
                     logger.info("Price Saved Successfully");
                 } else {
-                    updateExistingPrice(updatedNewPrice, existingPrice, messageId);
+                    updateExistingPrice(mergedPrice, existingPrice, messageId);
                 }
             } else {
                 logger.warn("ProductId out of sequence*****");
@@ -106,11 +106,11 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
     private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice, String messageId) {
         List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
         if (priceHierarchies.size() > 0) {
-            Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, existingPrice.getCreatedTimeStamp(), priceHierarchies.get(0), messageId);
+            Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0), messageId);
             //logger.info("priceWithMergedDates : " + priceWithMergedDates);
-
+            Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates);
             priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
-            priceRepositoryImpl.updateHierarchy(priceWithMergedDates);
+            priceRepositoryImpl.updateHierarchy(mergedPriceInfoPrice);
         } else {
             priceRepositoryImpl.updateHierarchy(updatedNewPrice);
         }

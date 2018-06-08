@@ -16,12 +16,10 @@ import com.marksandspencer.utils.middleware.domain.M031;
 import com.marksandspencer.utils.middleware.domain.M032;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
-import com.netflix.hystrix.Hystrix;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -106,8 +104,9 @@ public class PriceIntegrationTest {
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
 		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchLogLevel", "OFF");
 		System.setProperty("elasticSearchUrl", "");
+
+
 		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
 		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		template = new KafkaTemplate<>(pf);
@@ -144,11 +143,6 @@ public class PriceIntegrationTest {
 	public void teardown() {
 		priceRepository.delete(articleNo);
         priceRepository.delete(articleNoDIRC);
-	}
-
-	@AfterClass
-	public static void tearDownAfterClass() {
-		Hystrix.reset();
 	}
 
 	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {

@@ -1,6 +1,6 @@
 package com.marksandspencer.price.service;
 
-import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -27,9 +27,9 @@ public class AdminPriceServiceTest {
 
     final AdminPriceServiceImpl adminPriceService = new AdminPriceServiceImpl(priceRepository);
 
-    private static final Price defaultPrice = PriceFactory.getPrice();
+    private static final RetailPrice defaultPrice = PriceFactory.getPrice();
 
-    private static final Price basicPrice = PriceFactory.getBasicPrice();
+    private static final RetailPrice basicPrice = PriceFactory.getBasicPrice();
 
     @Test
     public void shouldThrowExceptionWhenPriceNotFound() {

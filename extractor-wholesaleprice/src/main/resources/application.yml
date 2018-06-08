@@ -55,7 +55,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_wholesale_v1
+      collectionName: Price_Wholesale_v15
 
 security:
   azureConn: true
@@ -72,6 +72,10 @@ mocked:
 ---
 spring:
   profiles: test
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
 
 mocked:
   data: false
