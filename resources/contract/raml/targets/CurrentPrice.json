@@ -1,0 +1,77 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM",
+	"type": "object",
+	"properties": {
+		"productId": {
+			"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo",
+			"type": "string",
+			"maxLength": 18
+		},
+		"nodeId": {
+			"description": "Node within the level (Location) where the price is active - store/website, PriceList or Sales Org. Assumptions: node IDs across GLNs, Sales orgs and price lists are unique - i.e GLNs 13 char, sales org 4 char, price list max 3 char",
+			"type": "string",
+			"maxLength": 13
+		},
+		"sapSiteCode": {
+			"description": "legacy site ID from SAP for applications not able to build GLN. Enables applications to request store prices using sapSiteCodes",
+			"type": "string",
+			"minLength": 4,
+			"maxLength": 4
+		},
+		"date": {
+			"description": "Date for which the price applies YYYY-MM-DD",
+			"type": "string",
+			"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+		},
+		"priceByCurrency": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"currency": {
+						"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey, where UoM refers to the values used in unitOfPrice",
+						"type": "string",
+						"maxLength": 3
+					},
+					"amount": {
+						"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency, and where UoM refers to the values used in unitOfPrice",
+						"type": "string",
+						"maxLength": 12
+					},
+					"unitQty": {
+						"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency, and where UoM refers to the values used in unitOfPrice",
+						"type": "string",
+						"maxLength": 5
+					}
+				},
+				"required": [
+					"currency",
+					"amount",
+					"unitQty"
+				]
+			}
+		},
+		"unitOfPrice": {
+			"description": "This is the units in which the item is priced in.  If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM",
+			"type": "string",
+			"enum": [
+				"KGM",
+				"EA",
+				"UNKNOWN",
+				"NotDefined"
+			]
+		},
+		"markdownIndicator": {
+			"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd, where UoM refers to the values used in unitOfPrice",
+			"type": "boolean"
+		}
+	},
+	"required": [
+		"productId",
+		"nodeId",
+		"date",
+		"unitOfPrice",
+		"markdownIndicator"
+	]
+}
