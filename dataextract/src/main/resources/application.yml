@@ -75,7 +75,11 @@ storage:
         containerName:  priceextracts
         blobName: wholesaleprice.json
         blobNameZipped: wholesaleprice.json.gz
-
+      azureExtract:
+        storageAccessPolicyName: wholesalePriceExtractSasPolicy
+        containerName:  priceextracts
+        blobName: wholesaleprice.json
+        blobNameZipped: wholesaleprice.json.gz
 ---
 spring:
   profiles: test

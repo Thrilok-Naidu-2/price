@@ -45,6 +45,8 @@ dependencies {
     compile "com.marksandspencer:blob-framework:0.6"
     compile "com.marksandspencer:common-utils:0.7"
 
+    compile 'com.microsoft.azure:azure:1.10.0'
+
     testCompile "junit:junit:4.12"
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
