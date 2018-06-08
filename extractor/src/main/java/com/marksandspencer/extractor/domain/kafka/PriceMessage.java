@@ -5,8 +5,6 @@ import java.util.List;
 
 public interface PriceMessage {
 
-    String getPriceList();
-
     String getMessageId();
 
     List<? extends PricedArticle> getPricedArticles();

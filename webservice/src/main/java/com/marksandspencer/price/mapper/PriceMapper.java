@@ -56,12 +56,15 @@ public class PriceMapper {
 	}
 
 	public static com.marksandspencer.price.domain.mapper.objects.Price mapPrice(Price price) {
-        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.Price();
+
+		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.Price();
 		List<com.marksandspencer.price.domain.mapper.objects.PriceHierarchy> mappedPriceHierarchyList = new ArrayList<>();
 
 		price.getPriceHierarchies().forEach(priceHierarchy -> mappedPriceHierarchyList.add(PriceMapper.mapPriceHierarchy(priceHierarchy)));
 		mappedPrice.setProductId(price.getProductId());
 		mappedPrice.setPriceHierarchies(mappedPriceHierarchyList);
+
+
 		return mappedPrice;
 
 	}

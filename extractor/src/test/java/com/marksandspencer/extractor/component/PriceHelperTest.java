@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceInfoFactory;
-import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
 import com.marksandspencer.extractor.utils.ObjectUtils;
 import org.javers.core.diff.Diff;
@@ -75,7 +74,7 @@ public class PriceHelperTest {
 	public void shouldReturnPriceFilteredAsPerHierarchy() {
 		final Price price = MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice();
 
-		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build()));
+		final List<PriceHierarchy> filteredPriceHierarchy = Arrays.asList(PriceHierarchyFactory.buildOrganisationPriceHierarchy(new PriceInfoBuilder().build()));
 		List<PriceHierarchy> priceHierarchies = priceHelper.filterByNodeId(price, NODE_ID_Z200);
 
 		assertEquals(filteredPriceHierarchy, priceHierarchies);
@@ -106,17 +105,6 @@ public class PriceHelperTest {
 		List<PriceInfo> expectedDatesinSequence = PriceInfoFactory.buildExpectedNewPriceInfoProductsWithOneTemporaryPriceReductionAndTwoRetailPriceList();
 
 		assertEquals(expectedDatesinSequence, actualDatesInSequence);
-	}
-
-	@Test
-	public void shouldReturnPriceInfoWithMergePriceInfo() {
-		List<PriceInfo> vkp0PriceInfoList = Arrays.asList(PriceInfoFactory.buildVkp0PriceInfo());
-		List<PriceInfo> vka0PriceInfoList = Arrays.asList(PriceInfoFactory.buildVka0PriceInfo());
-
-		List<PriceInfo> expectedPriceInfo = PriceInfoFactory.buildMergedLayersPriceInfoList();
-		List<PriceInfo> mergedPriceInfoDates = priceHelper.mergePriceInfo(vkp0PriceInfoList, vka0PriceInfoList);
-
-		assertEquals(expectedPriceInfo, mergedPriceInfoDates);
 	}
 
 	private void assertEquals(final Object obj1, final Object obj2) {

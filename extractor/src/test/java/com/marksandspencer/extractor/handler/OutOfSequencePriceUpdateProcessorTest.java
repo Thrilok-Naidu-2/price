@@ -42,12 +42,9 @@ public class OutOfSequencePriceUpdateProcessorTest {
         final Price newPrice = OutOfSequencePriceFactory.getOutofSequencePriceListPrice();
         final Price existingPrice = OutOfSequencePriceFactory.buildExistingPrice();
         final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
-      //  final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
-
         when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
         when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
         when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(updatedPrice);
-        when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
         outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, "");
         verify(priceRepositoryImpl, times(1)).updateHierarchy(updatedPrice);
     }

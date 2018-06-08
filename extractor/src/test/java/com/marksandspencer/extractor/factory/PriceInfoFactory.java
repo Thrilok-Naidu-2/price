@@ -41,44 +41,7 @@ public class PriceInfoFactory {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.validToEndOfTime()
-				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 				.build();
-	}
-
-	public static PriceInfo buildVkp0PriceInfo() {
-		return new PriceInfoBuilder()
-				.validFrom(PriceValues.START_OF_2017)
-				.validTo(PriceValues.END_OF_2020)
-				.build();
-	}
-
-	public static PriceInfo buildVka0PriceInfo() {
-		return new PriceInfoBuilder()
-				.validFrom(PriceValues.START_OF_2018)
-				.validTo(PriceValues.END_OF_2018)
-				.isMarkdownPrice()
-				.build();
-	}
-
-	public static PriceInfo buildMergedLayerPriceInfo1() {
-		return new PriceInfoBuilder()
-				.validFrom(PriceValues.START_OF_2017)
-				.validTo(PriceValues.END_OF_2017)
-				.build();
-	}
-
-	public static PriceInfo buildMergedLayerPriceInfo2() {
-		return new PriceInfoBuilder()
-				.validFrom(PriceValues.START_OF_2019)
-				.validTo(PriceValues.END_OF_2020)
-				.build();
-	}
-
-	public static List<PriceInfo> buildMergedLayersPriceInfoList() {
-		final PriceInfo priceInfo1 = buildMergedLayerPriceInfo1();
-		final PriceInfo priceInfo2 = buildMergedLayerPriceInfo2();
-
-		return Arrays.asList(priceInfo1, buildVka0PriceInfo(), priceInfo2);
 	}
 
 	public static PriceInfo buildUpdatedPriceInfo() {
@@ -100,7 +63,6 @@ public class PriceInfoFactory {
 		return new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_1)
 				.validTo(LocalDate.now().plusDays(1))
-				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 				.build();
 	}
 
@@ -272,19 +234,5 @@ public class PriceInfoFactory {
 				.validFrom(getDateInDaysFromToday(validFromDay))
 				.validTo(getDateInDaysFromToday(validToDay))
 				.build();
-	}
-
-	public static List<PriceInfo> buildMergedLayersPriceList() {
-		return Arrays.asList(
-				new PriceInfoBuilder()
-						.validFrom(getDateInDaysFromToday(-11))
-						.validTo(getDateInDaysFromToday(20))
-						.priceTypeCondition(PriceEnums.ConditionType.TPR)
-						.build(),
-				buildPriceInfoValidRelativeToToday(21, 30),
-				new PriceInfoBuilder()
-						.validFrom(getDateInDaysFromToday(31))
-						.build()
-		);
 	}
 }

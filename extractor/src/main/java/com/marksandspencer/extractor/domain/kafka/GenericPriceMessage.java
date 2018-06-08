@@ -233,9 +233,6 @@ public class GenericPriceMessage implements PriceMessage {
         @XStreamAlias("MessageId")
         private String messageId;
 
-        @XStreamAlias("IntegrationExtension")
-        private IntegrationExtension integrationExtension;
-
         public Instant getCreatedAt() {
             return createdAt;
         }
@@ -251,29 +248,6 @@ public class GenericPriceMessage implements PriceMessage {
         public void setMessageId(String messageId) {
             this.messageId = messageId;
         }
-
-        public IntegrationExtension getIntegrationExtension() {
-            return integrationExtension;
-        }
-
-        public void setIntegrationExtension(final IntegrationExtension integrationExtension) {
-            this.integrationExtension = integrationExtension;
-        }
-    }
-
-    public static class IntegrationExtension {
-
-        @XStreamAlias("ReceiverPartnerNum")
-        private String receiverPartnerNum;
-
-        public void setReceiverPartnerNum(final String receiverPartnerNum) {
-            this.receiverPartnerNum = receiverPartnerNum;
-        }
-
-        public String getReceiverPartnerNum() {
-            return receiverPartnerNum;
-        }
-
     }
 
     public Payload getPayload() {
@@ -302,14 +276,5 @@ public class GenericPriceMessage implements PriceMessage {
 
     public List<? extends PricedArticle> getPricedArticles() {
         return payload == null ? null : payload.getAssortmentList();
-    }
-
-    public String getPriceList() {
-        if (header != null) {
-            final IntegrationExtension integrationExtension = header.getIntegrationExtension();
-            return integrationExtension == null ? null : integrationExtension.getReceiverPartnerNum();
-        } else {
-            return null;
-        }
     }
 }

@@ -2,7 +2,6 @@ package com.marksandspencer.price.service.impl;
 
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -32,7 +31,7 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 
 	@Override
 	public MessageResponse updateLabelType(final String productId, final String labelType) {
-		final RetailPrice price = getPriceByProductId(productId);
+		final Price price = getPriceByProductId(productId);
 		initializeAdminPriceToPrice(price);
 		AdminPrice adminPrice = price.getAdminPrice();
 		if (AdminPrice.LabelType.fromValue(labelType) == null) {
@@ -46,8 +45,8 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 	}
 
 
-	private RetailPrice getPriceByProductId(final String productId) {
-		final RetailPrice price = priceRepository.findByProductId(productId);
+	private Price getPriceByProductId(final String productId) {
+		final Price price = priceRepository.findByProductId(productId);
 		if (price == null) {
 			throw new NoPriceFoundException("Product with id " + productId + " could not be found.");
 		}

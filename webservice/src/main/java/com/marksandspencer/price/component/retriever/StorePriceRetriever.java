@@ -3,7 +3,6 @@ package com.marksandspencer.price.component.retriever;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.repository.PriceRepository;
-import com.marksandspencer.price.repository.WholesalePriceRepository;
 
 public class StorePriceRetriever extends PriceRetriever {
 
@@ -11,14 +10,12 @@ public class StorePriceRetriever extends PriceRetriever {
 
     private static boolean REQUIRES_MAPPED_NODE_ID = true;
 
-    public StorePriceRetriever(final PriceRepository repository, final WholesalePriceRepository wholesalePriceRepository,  final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory, final boolean shouldGetParentHierarchyPrices) {
+    public StorePriceRetriever(final PriceRepository repository, final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory, final boolean shouldGetParentHierarchyPrices) {
         this.repository = repository;
-        this.wholesalePriceRepository = wholesalePriceRepository;
         this.priceHelper = priceHelper;
         this.priceRetrieverFactory = priceRetrieverFactory;
         this.shouldGetParentHierarchyPrices = shouldGetParentHierarchyPrices;
     }
-
 
     protected boolean requiresMappedNodeId() {
         return REQUIRES_MAPPED_NODE_ID;

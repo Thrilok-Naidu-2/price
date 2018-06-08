@@ -65,7 +65,7 @@ public class PriceControllerTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON = "contract/raml/responses/get-prices-productIds-200.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON = "contract/raml/responses/get-current-price-200.schema.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON = "contract/raml/responses/current-price.schema.json";
 
     private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 
@@ -545,5 +545,4 @@ public class PriceControllerTest {
 
         verify(priceService, never()).getPricesListings(any(Pageable.class));
     }
-
 }

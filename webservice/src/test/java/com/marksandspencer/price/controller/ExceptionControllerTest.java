@@ -1,4 +1,3 @@
-/*
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.PriceConfig;
@@ -48,11 +47,9 @@ public class ExceptionControllerTest {
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-    */
-/**
+    /**
      * Pre-test method to prepare the database for the tests.
-     *//*
-
+     */
     @Before
     public void setup() {
         path = priceConfig.getEndpoint() + ":" + port + API_PATH;
@@ -78,4 +75,3 @@ public class ExceptionControllerTest {
     }
 
 }
-*/

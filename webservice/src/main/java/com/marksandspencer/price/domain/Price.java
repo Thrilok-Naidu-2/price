@@ -8,6 +8,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 
+import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
@@ -19,8 +20,8 @@ import java.util.List;
         "priceHierarchies",
         "adminPrice"
 		})
-
-public abstract class Price {
+@Document(collection = "#{applicationConfig.getCollectionName()}")
+public class Price {
 
 	@JsonProperty
 	@Id

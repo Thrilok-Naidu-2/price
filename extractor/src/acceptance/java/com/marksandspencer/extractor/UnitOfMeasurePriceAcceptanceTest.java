@@ -20,7 +20,6 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_KGM_EA_UOM = "sample-price-ea-and-kgm-uom-cw-unit-type.xml";
 
-    private static final String FILENAME_PRICES_EMPTY_ACTIVE_UOM_AND_PRICED_INACTIVE_UOM = "sample-price-empty-active-uom-priced-inactive-uom.xml";
 
     @Test
     public void shouldSavePriceWithKgmUom() throws Exception {
@@ -87,17 +86,6 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         processMessages();
 
         expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
-
-        assertActualIsExpected();
-    }
-
-    @Test
-    public void shouldSavePriceWithEmptyActiveEaUomAndPricedInactiveKgmUom() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_EMPTY_ACTIVE_UOM_AND_PRICED_INACTIVE_UOM);
-
-        processMessages();
-
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, false));
 
         assertActualIsExpected();
     }

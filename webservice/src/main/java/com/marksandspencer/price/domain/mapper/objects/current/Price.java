@@ -3,6 +3,8 @@ package com.marksandspencer.price.domain.mapper.objects.current;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
@@ -24,6 +26,8 @@ import java.util.List;
 		"unitOfPrice",
 		"markdownIndicator"
         })
+@JsonTypeName(value = "price")
+@JsonTypeInfo(include = JsonTypeInfo.As.WRAPPER_OBJECT, use = JsonTypeInfo.Id.NAME)
 public class Price {
 
 	@JsonProperty

@@ -48,18 +48,11 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
-	@Value("${spring.data.mongodb.wholesalePriceCollectionName}")
-	private String wholesalePriceCollectionName;
-
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
 	public String getCollectionName() {
 		return collectionName;
-	}
-
-	public String getWholesalePriceCollectionName() {
-		return wholesalePriceCollectionName;
 	}
 
 	@Override

@@ -359,7 +359,7 @@ public class OutOfSequencePriceFactory {
 
 	private static Price buildPriceWithCombinedPriceInfos(final PriceInfo[] defaultPriceInfo, final PriceInfo[] priceInfos) {
 		PriceInfo[] finalPriceInfo = Stream.of(defaultPriceInfo, priceInfos).flatMap(Stream::of).toArray(PriceInfo[]::new);
-		PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1, finalPriceInfo);
+		PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(finalPriceInfo);
 		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
@@ -380,7 +380,7 @@ public class OutOfSequencePriceFactory {
 
 
 	public static Price getOutofSequencePriceListPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP2,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_FEB_24)
 						.validTo(VALID_TO_DATE_FEB_25)
@@ -427,7 +427,7 @@ public class OutOfSequencePriceFactory {
 	}
 
 	public static Price getPriceListPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_FEB_22)
 						.validTo(VALID_TO_DATE_FEB_23)
@@ -486,7 +486,7 @@ public class OutOfSequencePriceFactory {
 	}
 
 	public static Price getDircPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_FEB_22)
 						.validTo(VALID_TO_DATE_FEB_23)
@@ -522,7 +522,7 @@ public class OutOfSequencePriceFactory {
 
 
 	public static Price getModiDircPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(
 				new PriceInfoBuilder()
 						.validFrom(VALID_FROM_DATE_FEB_22)
 						.validTo(VALID_TO_DATE_FEB_23)

@@ -46,15 +46,13 @@ private String lookupEnvVar(String envVarKey) {
 
 // When these plugins are used we have set them as consistent versions
 plugins {
-    id "org.springframework.boot" version "1.5.12.RELEASE"
+    id "com.marksandspencer.spring-boot" version "1.0"
     id "com.marksandspencer.acceptance-test" version "1.0.2"
     id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
     id "com.bmuschko.docker-java-application" version "3.0.11"
 }
-
-sourceCompatibility = 1.8
 
 subprojects {
 
@@ -72,29 +70,17 @@ subprojects {
     }
 }
 
-def springBootVersion = '1.5.12.RELEASE'
-
 configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor"]}){
 
     // all java
     apply plugin: "application"
     apply plugin: "java"
     apply plugin: 'checkstyle'
-    apply plugin: "io.spring.dependency-management"
-    apply plugin: "org.springframework.boot"
+    apply plugin: "com.marksandspencer.spring-boot"
 
     // all java apps
     sourceCompatibility = 1.8
-
-    dependencies {
-        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-
-        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-    }
+    generateGitProperties.enabled = false
 
     // all java apps
     checkstyle {

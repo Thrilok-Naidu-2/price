@@ -29,9 +29,6 @@ public class PriceMessageProcessor {
     @Autowired
     private PriceParserFactory priceParserFactory;
 
-    @Autowired
-    private ProcessorUtils processorUtils;
-
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public void processMessage(final ConsumerRecord<?, ?> record) {
@@ -40,11 +37,10 @@ public class PriceMessageProcessor {
 
             logMessageId(message);
 
-            if (processorUtils.isMessageOnTopicToProcess(message, record.topic())) {
-                List<Price> priceList = generatePriceListFromMessage(message, record.topic());
+            List<Price> priceList = generatePriceListFromMessage(message, record.topic());
 
-                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), record.topic(), Long.valueOf(record.offset()).toString());
-            }
+            priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), record.topic(), Long.valueOf(record.offset()).toString());
+
         } finally {
             MDC.clear();
         }

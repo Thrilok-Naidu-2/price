@@ -8,13 +8,7 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
     private static final String FILENAME_PRICES_PRICELIST = "sample-price-pricelist.xml";
 
-    private static final String FILENAME_PRICES_PRICELIST_2019 = "sample-price-pricelist-2019.xml";
-
     private static final String FILENAME_PRICES_ORGANISATION = "sample-price-organisation.xml";
-
-    private static final String FILENAME_PRICES_ORGANISATION_2017 = "sample-price-organisation-2017.xml";
-
-    private static final String FILENAME_PRICES_ORGANISATION_2018 = "sample-price-organisation.xml";
 
     private static final String FILENAME_PRICES_ORGANISATION_OLD = "sample-price-organisation-old.xml";
 
@@ -32,6 +26,9 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
         assertActualIsExpected();
     }
 
+//    TODO This test currently expects the created timestamp of the message to be
+//    stored as the timestamp from the old message. This is incorrect
+//    and this test should be updated as part of MFS-1340
     @Test
     public void shouldSavePrices_PriceListOldOrganisation() throws Exception {
         addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
@@ -39,18 +36,6 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
         processMessages();
 
         expect(MultipleHierarchyPriceFactory.getPriceListAndOldOrganisationPrice());
-
-        assertActualIsExpected();
-    }
-
-    @Test
-    public void shouldSavePrices_NewPriceListOldOrganisations() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_ORGANISATION_2017);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_2019);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_ORGANISATION_2018);
-        processMessages();
-
-        expect(MultipleHierarchyPriceFactory.getPriceListAndMultipleOrganisationPrices());
 
         assertActualIsExpected();
     }
