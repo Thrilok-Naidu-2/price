@@ -54,6 +54,10 @@ public class PriceHelper {
 		List<PriceInfo> updatedMergedPriceInfoList = new ArrayList<>();
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 		for (PriceInfo vkp0priceInfo : tempVkp0List) {
+//			if (updatedMergedPriceInfoList.contains(null)) {
+//				updatedMergedPriceInfoList.add(vkp0priceInfo);
+//				continue;
+//			}
 			if (!updatedMergedPriceInfoList.isEmpty()) {
 				List<PriceInfo> tempMergedList = new ArrayList<>(updatedMergedPriceInfoList);
 				pastDatesList = filterPastDates(tempMergedList, vkp0priceInfo);
@@ -61,10 +65,20 @@ public class PriceHelper {
 			}
 			List<PriceInfo> mergedPriceInfoList = processVkp0(vkp0priceInfo, tempVka0List, updatedMergedPriceInfoList);
 
+//			if (mergedPriceInfoList.contains(null)) {
+//				updatedMergedPriceInfoList = mergedPriceInfoList;
+//				//updatedMergedPriceInfoList.remove(null);
+//				continue;
+//			} else {
 			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+			//	}
 			updatedMergedPriceInfoList.addAll(pastDatesList);
 			updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
 		}
+//		if (updatedMergedPriceInfoList.contains(null)) {
+//			updatedMergedPriceInfoList.remove(null);
+//			updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
+//		}
 		if (tempVkp0List.isEmpty()) {
 			updatedMergedPriceInfoList.addAll(tempVka0List);
 		}
@@ -100,7 +114,7 @@ public class PriceHelper {
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 		for (PriceInfo tempPriceInfo : priceInfoList) {
 			//	if (!tempPriceInfo.getValidFrom().isAfter(priceInfo.getValidFrom())) {
-			if (tempPriceInfo.getValidFrom().isBefore(priceInfo.getValidFrom())) {
+			if (tempPriceInfo.getValidFrom().isBefore(priceInfo.getValidFrom()) && tempPriceInfo.getValidTo().isBefore(priceInfo.getValidFrom())) {
 				pastDatesList.add(tempPriceInfo);
 			}
 		}
@@ -117,16 +131,21 @@ public class PriceHelper {
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 
 		for (PriceInfo tempPriceInfo : priceInfoList) {
-			if (tempPriceInfo.getValidFrom().isAfter(priceInfo.getValidFrom())) {
-				updatedPriceInfoList.add(tempPriceInfo);
-			} else {
+			if (isPastPriceInfo(priceInfo, tempPriceInfo)) {
 				pastDatesList.add(tempPriceInfo);
+			} else {
+				updatedPriceInfoList.add(tempPriceInfo);
+
 			}
 		}
 		sortList(pastDatesList);
 		PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
 		updatedPriceInfoList.add(pastPriceInfo);
 		return updatedPriceInfoList;
+	}
+
+	private boolean isPastPriceInfo(final PriceInfo priceInfo, final PriceInfo tempPriceInfo) {
+		return tempPriceInfo.getValidFrom().isBefore(priceInfo.getValidFrom()) && !tempPriceInfo.getValidTo().isAfter(priceInfo.getValidFrom());
 	}
 
 	private List<PriceInfo> processVkp0(final PriceInfo vkp0PriceInfo, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> fullPriceInfoList) {
@@ -139,15 +158,35 @@ public class PriceHelper {
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 
 		for (PriceInfo vka0PriceInfo : vka0PriceInfoList) {
+
+
 			//TODO
+			//	if (!updatedMergedPriceInfoList.isEmpty() && !updatedMergedPriceInfoList.contains(null)) {
 			if (!updatedMergedPriceInfoList.isEmpty()) {
+
 				List<PriceInfo> tempMergedList = new ArrayList<>(updatedMergedPriceInfoList);
 				pastDatesList = filterPastDatesForVka0(tempMergedList, vka0PriceInfo);
 				updatedMergedPriceInfoList = filterPriceInfoList(tempMergedList, vka0PriceInfo);
+
+
 			} else {
+//				if (mergedPriceInfoList.contains(null)) {
+//					mergedPriceInfoList.remove(null);
+//				}
+//				if (updatedMergedPriceInfoList.contains(null)) {
+//					updatedMergedPriceInfoList.remove(null);
+//				}
 				updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+
+				updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
 			}
 			mergedPriceInfoList = arrangeLayers(updatedMergedPriceInfoList, vka0PriceInfo);
+
+//			if (mergedPriceInfoList.contains(null)) {
+//				updatedMergedPriceInfoList = mergedPriceInfoList;
+//				updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
+//				continue;
+//			}
 			updatedMergedPriceInfoList = new ArrayList<>();
 			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
 			updatedMergedPriceInfoList.addAll(pastDatesList);
@@ -164,19 +203,19 @@ public class PriceHelper {
 
 	private List<PriceInfo> arrangeLayers(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo) {
 		List<PriceInfo> mergedPriceInfoList = new ArrayList<>(priceInfoList);
-		List<PriceInfo> updatedMergedPriceInfoList = new ArrayList<>();
+		List<PriceInfo> updatedMergedPriceInfoList = new ArrayList<>(mergedPriceInfoList);
 		for (final PriceInfo priceInfo : mergedPriceInfoList) {
 			if (isVkp0EqualToVka0(newPriceInfo, priceInfo)) {
-				updatedMergedPriceInfoList = arrangeEqualVkp0AndVkA0Layers(newPriceInfo, mergedPriceInfoList, priceInfo);
+				updatedMergedPriceInfoList = arrangeEqualVkp0AndVkA0Layers(newPriceInfo, updatedMergedPriceInfoList, priceInfo);
 			} else if (newPriceInfo.getValidFrom().isAfter(priceInfo.getValidFrom())) {
-				updatedMergedPriceInfoList = arrangeLayersWhenNewPriceInfoValidFromIsEarlier(newPriceInfo, mergedPriceInfoList, priceInfo);
+				updatedMergedPriceInfoList = arrangeLayersWhenNewPriceInfoValidFromIsEarlier(newPriceInfo, updatedMergedPriceInfoList, priceInfo);
 			} else if (newPriceInfo.getValidFrom().equals(priceInfo.getValidFrom())) {
-				updatedMergedPriceInfoList = arrangeEqualValidFromLayers(newPriceInfo, mergedPriceInfoList, priceInfo);
+				updatedMergedPriceInfoList = arrangeEqualValidFromLayers(newPriceInfo, updatedMergedPriceInfoList, priceInfo);
 			} else if (newPriceInfo.getValidFrom().isBefore(priceInfo.getValidFrom()) && (newPriceInfo.getValidTo().isAfter(priceInfo.getValidTo()) || (newPriceInfo.getValidTo().isEqual(priceInfo.getValidTo())))) {
 				updatedMergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, newPriceInfo);
 
 			} else if (checkIfNewPriceInfoIsEarlier(newPriceInfo, priceInfo)) {
-				updatedMergedPriceInfoList = arrangeLayersWhenNewPriceInfoIsEarlier(newPriceInfo, mergedPriceInfoList, priceInfo);
+				updatedMergedPriceInfoList = arrangeLayersWhenNewPriceInfoIsEarlier(newPriceInfo, updatedMergedPriceInfoList, priceInfo);
 			}
 		}
 		return updatedMergedPriceInfoList;
@@ -207,6 +246,7 @@ public class PriceHelper {
 			if (mergedPriceInfoList.contains(priceInfo)) {
 				mergedPriceInfoList.remove(priceInfo);
 			}
+			mergedPriceInfoList = removePriceInfo(priceInfo, mergedPriceInfoList);
 			if (priceInfo.getValidTo().isAfter(vka0PriceInfo.getValidTo())) {
 
 				PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
@@ -226,39 +266,57 @@ public class PriceHelper {
 
 	private List<PriceInfo> arrangeLayersWhenNewPriceInfoValidFromIsEarlier(final PriceInfo vka0PriceInfo, List<PriceInfo> priceInfoList, final PriceInfo priceInfo) {
 		List<PriceInfo> mergedPriceInfoList = new ArrayList<>(priceInfoList);
-		if (vka0PriceInfo.getValidTo().isBefore(priceInfo.getValidTo())) {
+
+		if (priceInfo.getValidTo().isAfter(vka0PriceInfo.getValidFrom()) && priceInfo.getValidTo().isAfter(vka0PriceInfo.getValidTo())) {
+//			if (mergedPriceInfoList.contains(vka0PriceInfo)) {
+//				mergedPriceInfoList.remove(vka0PriceInfo);
+//				mergedPriceInfoList.add(null);
+//			}
+			mergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, vka0PriceInfo);
 			if (mergedPriceInfoList.contains(priceInfo)) {
 				mergedPriceInfoList.remove(priceInfo);
 			}
-			PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
+			PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, null, vka0PriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
 			mergedPriceInfoList.add(tempVkp0PriceInfo);
-		}
-		if (!priceInfo.getValidTo().isBefore(vka0PriceInfo.getValidFrom())) {
-			if (priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)) {
+			tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
+			mergedPriceInfoList.add(tempVkp0PriceInfo);
+		} else {
+			if (vka0PriceInfo.getValidTo().isBefore(priceInfo.getValidTo())) {
 				if (mergedPriceInfoList.contains(priceInfo)) {
 					mergedPriceInfoList.remove(priceInfo);
 				}
-				PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, null, vka0PriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+				PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, vka0PriceInfo.getValidTo().plus(1, ChronoUnit.DAYS), null);
 				mergedPriceInfoList.add(tempVkp0PriceInfo);
-			} else {
-				mergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, priceInfo);
 			}
+
+			if (!priceInfo.getValidTo().isBefore(vka0PriceInfo.getValidFrom())) {
+				if (priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)) {
+					removePriceInfo(priceInfo, mergedPriceInfoList);
+					PriceInfo tempVkp0PriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, null, vka0PriceInfo.getValidFrom().minus(1, ChronoUnit.DAYS));
+					mergedPriceInfoList.add(tempVkp0PriceInfo);
+				} else {
+					mergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, priceInfo);
+				}
+			}
+
+
+			mergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, vka0PriceInfo);
 		}
-		mergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, vka0PriceInfo);
 		return mergedPriceInfoList;
 	}
 
 	private List<PriceInfo> arrangeEqualVkp0AndVkA0Layers(final PriceInfo vka0PriceInfo, List<PriceInfo> priceInfoList, final PriceInfo priceInfo) {
 		List<PriceInfo> mergedPriceInfoList = new ArrayList<>(priceInfoList);
-		mergedPriceInfoList = removePriceInfo(mergedPriceInfoList, priceInfo);
+		mergedPriceInfoList = removePriceInfo(priceInfo, mergedPriceInfoList);
 		mergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, vka0PriceInfo);
 		return mergedPriceInfoList;
 	}
 
-	private List<PriceInfo> removePriceInfo(List<PriceInfo> priceInfoList, PriceInfo priceInfo) {
-		List<PriceInfo> updatedPriceInfoList = new ArrayList<>(priceInfoList);
-		updatedPriceInfoList.remove(priceInfo);
-		return updatedPriceInfoList;
+	private List<PriceInfo> removePriceInfo(final PriceInfo priceInfo, final List<PriceInfo> mergedPriceInfoList) {
+		if (mergedPriceInfoList.contains(priceInfo)) {
+			mergedPriceInfoList.remove(priceInfo);
+		}
+		return mergedPriceInfoList;
 	}
 
 	private List<PriceInfo> addToListIfPriceInfoDoesNotExist(final List<PriceInfo> priceInfoList, final PriceInfo priceInfo) {
