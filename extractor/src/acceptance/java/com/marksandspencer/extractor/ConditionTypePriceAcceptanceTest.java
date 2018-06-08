@@ -143,12 +143,12 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     }
 
     @Test
-    // 2018        2019        2020    2021
-    //             <---VKA0-->
-    // <----------VKP0--------------------------->
+    // 2017      2018      2019        2020
+    // <---VKA0----------->
+    //          <----------VKP0------->
     //
     // merged:
-    // <---VKA0---><--VKP0-------------------->
+    // <---VKA0------------><--VKP0------->
     public void shouldProcessVkaEarlierThanVkp0AndValidToAfterVkp0ValidFrom() throws Exception {
         addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_BEFORE_VKP0_AND_VALIDTO_AFTER_VKP0_VALIDFROM);
         processMessages();
