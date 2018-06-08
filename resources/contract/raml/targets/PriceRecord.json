@@ -27,9 +27,15 @@
 								]
 							},
 							"nodeID": {
-								"description": "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table and defined the appropriate ID. With no Z prefix then the siteNo is used",
+								"description": "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table and defined the appropriate ID. With no Z prefix then the siteNo is used to calculate the GLN",
 								"type": "string",
 								"maxLength": 13
+							},
+							"sapSiteCode": {
+								"description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I0020 AssortmentList/SiteNo, populated only when the string does NOT start with 'Z'",
+								"type": "string",
+								"minLength": 4,
+								"maxLength": 4
 							},
 							"priceInfoList": {
 								"description": "Used to define price status, value in given currency for retail, wholesale and selling price",
