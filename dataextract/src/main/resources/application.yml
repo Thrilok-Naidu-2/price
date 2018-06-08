@@ -88,6 +88,10 @@ spring:
       port: 12345
   artemis:
       mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
 ---
 spring:
   profiles: stage
@@ -98,7 +102,7 @@ spring:
       username: botman
       database: stage-es-0001
       retailCollectionName: Price_v13
-      wholesaleCollectionName: Price_Wholesale_v12
+      wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
 
 security:
@@ -129,7 +133,7 @@ spring:
       username: botman
       database: dev-es-0001
       retailCollectionName: Price_v13
-      wholesaleCollectionName: Price_wholesale_v2
+      wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
 
 security:

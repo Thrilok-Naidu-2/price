@@ -31,7 +31,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import com.netflix.hystrix.Hystrix;
 
 
 /**
@@ -91,7 +90,6 @@ public class WholeSalePriceAcceptanceTest {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
         wholeSalePricePath = baseUrl + port + priceServiceUri + wholesaleServiceUri + productId + "/" + level + "/" + nodeId;
-        Hystrix.reset();
     }
 
     @Test
