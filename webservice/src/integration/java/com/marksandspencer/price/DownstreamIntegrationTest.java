@@ -9,7 +9,6 @@ import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -21,7 +20,6 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -132,8 +130,6 @@ public class DownstreamIntegrationTest {
 
         wholesalePriceRepository.save(testWholesaleService);
         newlyCreatedWholesalePrices.add(testWholesaleService);
-
-		Hystrix.reset();
 	}
 
 	@After
@@ -162,13 +158,13 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
 	}
 
-	@Test
+	/*@Test
 	public void getCurrentPrice() {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + NODE_ID + currentPriceDate)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
-	}
+	}*/
 
 	@Test
 	public void postsLabelTypeById() {

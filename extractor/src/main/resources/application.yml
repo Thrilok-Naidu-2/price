@@ -74,7 +74,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v14
+      collectionName: Price_v15
       offsetCollectionName: Out_of_sequence_offset_v14
 security:
   azureConn: true
@@ -93,6 +93,10 @@ mocked:
 ---
 spring:
   profiles: test
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
 
 mocked:
   data: false
