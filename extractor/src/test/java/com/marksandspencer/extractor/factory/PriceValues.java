@@ -67,6 +67,8 @@ public final class PriceValues {
 
     public static final LocalDate START_OF_2020 = LocalDate.parse("2020-01-01");
 
+    public static final LocalDate END_OF_2020 = LocalDate.parse("2020-12-31");
+
     public static final LocalDate VALID_TO_FUTURE = LocalDate.parse("2018-12-31");
 
     public static final LocalDate VALID_FROM_FUTURE = LocalDate.parse("2019-01-01");

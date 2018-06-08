@@ -22,7 +22,7 @@ public class PriceByCurrency {
 	private String currency;
 
 	@JsonProperty
-	@Field("priceInfoList")
+	@Field("mergedPriceInfoList")
 	private List<PriceInfo> priceInfoList;
 
 	public String getCurrency() {

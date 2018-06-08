@@ -82,6 +82,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         MDC.put("nodeId", nodeId);
         priceHierarchy.setNodeId(nodeId);
+        priceHierarchy.setLastUpdated(createdTimeStamp);
 
         final PriceEnums.Level priceLevel = getPriceLevel(nodeId);
 
@@ -95,6 +96,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
                 .filter(this::isPricedUom)
                 .map(uom -> createPriceByUnitOfPrice(uom, activeUom, createdTimeStamp, messageId))
+                .filter(this::isPriceByUnitOfPriceWithPriceInfos)
                 .collect(Collectors.toList());
 
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
@@ -124,13 +126,19 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
     }
 
     private List<String> getCurrenciesFromUom(final UnitOfPrice uom) {
-        return uom.getConditions()
-                .stream()
-                .map(condition -> condition.getConditionValues())
-                .flatMap(List::stream)
-                .map(value -> value.getCurrencyKey())
-                .distinct()
-                .collect(Collectors.toList());
+        final List<String> currencies = new ArrayList<>();
+
+        final List<? extends PriceCondition> conditions = uom.getConditions();
+        if (conditions != null) {
+            currencies.addAll(conditions.stream()
+                    .map(condition -> condition.getConditionValues())
+                    .flatMap(List::stream)
+                    .map(value -> value.getCurrencyKey())
+                    .distinct()
+                    .collect(Collectors.toList())
+            );
+        }
+        return currencies;
     }
 
     private PriceByCurrency createPriceByCurrency(final String currency, final UnitOfPrice uom, final Instant createdTimeStamp, final String messageId) {
@@ -138,7 +146,11 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         priceByCurrency.setCurrency(currency);
 
         final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, createdTimeStamp, messageId);
-        priceByCurrency.setPriceInfoList(priceInfoList);
+        List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
+        List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
+
+        priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+        priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
 
         return priceByCurrency;
     }
@@ -214,7 +226,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
     }
 
     private boolean isPriceByCurrencyWithPriceInfos(final PriceByCurrency priceByCurrency) {
-        return priceByCurrency != null && !CollectionUtils.isEmpty(priceByCurrency.getPriceInfoList());
+        return priceByCurrency != null && (!CollectionUtils.isEmpty(priceByCurrency.getVkp0PriceInfoList()) || !CollectionUtils.isEmpty(priceByCurrency.getVka0PriceInfoList()));
     }
 
     abstract PriceEnums.Level getPriceLevel(final String nodeId);

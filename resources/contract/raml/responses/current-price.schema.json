@@ -1,5 +1,5 @@
 {
-	"$schema": "http://json-schema.org/draft-04/schema#",
+	"$schema": "http://json-schema.org/draft-07/schema#",
 	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID",
 	"type": "object",
 	"properties": {
@@ -47,7 +47,8 @@
 							"currency",
 							"amount",
 							"unitQty"
-						]
+						],
+						"additionalProperties": false
 					}
 				},
 				"unitOfPrice": {

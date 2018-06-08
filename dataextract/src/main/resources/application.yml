@@ -84,6 +84,10 @@ spring:
       port: 12345
   artemis:
       mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
 ---
 spring:
   profiles: stage
@@ -92,9 +96,9 @@ spring:
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001
-      retailCollectionName: Price_v11
-      wholesaleCollectionName: Price_wholesale_v2
+      database: stage-es-0001
+      retailCollectionName: Price_v13
+      wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
 
 security:
@@ -125,7 +129,7 @@ spring:
       username: botman
       database: dev-es-0001
       retailCollectionName: Price_v13
-      wholesaleCollectionName: Price_wholesale_v2
+      wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
 
 security:
@@ -154,8 +158,8 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      retailCollectionName: Price_v11
-      wholesaleCollectionName:
+      retailCollectionName: Price_v12
+      wholesaleCollectionName: Price_Wholesale_v12
 
 security:
   azureConn: true

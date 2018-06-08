@@ -9,12 +9,10 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
-import com.netflix.hystrix.Hystrix;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -92,8 +90,8 @@ public abstract class AbstractPriceAcceptanceTest {
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchLogLevel", "OFF");
         System.setProperty("elasticSearchUrl", "");
+
 
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
@@ -111,11 +109,6 @@ public abstract class AbstractPriceAcceptanceTest {
     public void teardown() {
         priceRepository.delete(articleNo);
         priceRepository.delete(articleNoDIRC);
-    }
-
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
     }
 
     private void mockM031(final String siteNo, final String nodeId) throws Exception {
