@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.service.AzureCli;
 import com.marksandspencer.dataextract.service.AzureService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 
@@ -34,7 +35,7 @@ public class AzureServiceImpl implements AzureService {
 
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
 
-      //  TestAci testAci = new TestAci();
+     //   AzureCli.main(new String[] {"123"});
 
         return dataExtractStatus;
     }
