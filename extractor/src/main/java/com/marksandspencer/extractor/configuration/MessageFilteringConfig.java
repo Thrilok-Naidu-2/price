@@ -1,16 +1,18 @@
 package com.marksandspencer.extractor.configuration;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.List;
 
-@Configuration()
-@ConfigurationProperties(prefix = "messageFilters")
+@Configuration
 public class MessageFilteringConfig {
 
+    @Value("#{'${messageFilters.filteredTopics}'.split(',')}")
     private List<String> filteredTopics;
 
+    @Value("#{'${messageFilters.allowedPriceLists}'.split(',')}")
     private List<String> allowedPriceLists;
 
     public List<String> getFilteredTopics() {
