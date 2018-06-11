@@ -15,6 +15,7 @@ public class PriceInfoFactory {
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
         priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo.setMarkdownIndicator(false);
         return priceInfo;
     }
 
@@ -26,6 +27,7 @@ public class PriceInfoFactory {
         priceInfo2.setValidTo(LocalDate.parse("2020-05-08"));
         priceInfo2.setConditionType(PriceEnums.ConditionType.RETAIL);
         priceInfo2.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo2.setMarkdownIndicator(false);
         return priceInfo2;
     }
 
