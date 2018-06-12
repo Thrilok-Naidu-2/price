@@ -63,7 +63,7 @@ spring:
       database: stage-es-0001
       authentication-database: admin
       collectionName: Price_v16
-      wholesalePriceCollectionName: Price_Wholesale_v13
+      wholesalePriceCollectionName: Price_Wholesale_v15
 
 security:
   azureConn: true
