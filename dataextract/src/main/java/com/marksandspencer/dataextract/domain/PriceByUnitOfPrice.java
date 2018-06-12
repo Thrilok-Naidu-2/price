@@ -11,7 +11,7 @@ public class PriceByUnitOfPrice {
 
     @JsonIgnore
     @JsonProperty
-    private boolean active;
+    private Boolean active;
 
     @JsonProperty
     private PriceEnums.UnitOfPrice unitOfPrice;
@@ -19,11 +19,11 @@ public class PriceByUnitOfPrice {
     @JsonProperty
     private List<PriceByCurrency> priceByCurrency;
 
-    public boolean isActive() {
+    public Boolean isActive() {
         return active;
     }
 
-    public void setActive(boolean active) {
+    public void setActive(Boolean active) {
         this.active = active;
     }
 
