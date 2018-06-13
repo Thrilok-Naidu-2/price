@@ -50,7 +50,7 @@ public class PriceInfo {
 	private String amount;
 
 	@JsonProperty
-	private int unitQty;
+	private Integer unitQty;
 
 	public LocalDate getValidFrom() {
 		return validFrom;
@@ -108,11 +108,11 @@ public class PriceInfo {
 		this.amount = amount;
 	}
 
-	public void setUnitQty(int unitQty) {
+	public void setUnitQty(Integer unitQty) {
 		this.unitQty = unitQty;
 	}
 
-	public int getUnitQty() {
+	public Integer getUnitQty() {
 		return unitQty;
 	}
 
