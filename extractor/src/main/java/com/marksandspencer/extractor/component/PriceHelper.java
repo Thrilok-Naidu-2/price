@@ -103,12 +103,15 @@ public class PriceHelper {
 				pastDatesList.add(tempPriceInfo);
 			}
 		}
-		List<PriceInfo> updatedPastDatesList = new ArrayList<>(pastDatesList);
+		List<PriceInfo> updatedPastDatesList = new ArrayList<>();
 		if (!pastDatesList.isEmpty()) {
 			sortList(pastDatesList);
 			PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
-			updatedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
-			updatedPastDatesList.addAll(updatedPastDatesList);
+			List<PriceInfo> modifiedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
+			updatedPastDatesList.addAll(modifiedPastDatesList);
+		} else {
+			updatedPastDatesList = new ArrayList<>(pastDatesList);
+
 		}
 		return updatedPastDatesList;
 	}
@@ -122,12 +125,14 @@ public class PriceHelper {
 			}
 		}
 
-		List<PriceInfo> updatedPastDatesList = new ArrayList<>(pastDatesList);
+		List<PriceInfo> updatedPastDatesList = new ArrayList<>();
 		if (!pastDatesList.isEmpty()) {
 			sortList(pastDatesList);
 			PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
-			updatedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
-			updatedPastDatesList.addAll(updatedPastDatesList);
+			List<PriceInfo> modifiedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
+			updatedPastDatesList.addAll(modifiedPastDatesList);
+		} else {
+			updatedPastDatesList = new ArrayList<>(pastDatesList);
 		}
 		return updatedPastDatesList;
 	}
