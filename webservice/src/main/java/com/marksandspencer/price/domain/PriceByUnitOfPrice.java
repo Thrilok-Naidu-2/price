@@ -19,7 +19,7 @@ public class PriceByUnitOfPrice {
 
     @JsonIgnore
     @Field(value = "active")
-    private boolean active;
+    private Boolean active;
 
     @JsonProperty
     @Field(value = "unitOfPrice")
@@ -29,11 +29,11 @@ public class PriceByUnitOfPrice {
     @Field(value = "priceByCurrency")
     private List<PriceByCurrency> priceByCurrency;
 
-    public boolean isActive() {
+    public Boolean isActive() {
         return active;
     }
 
-    public void setActive(boolean active) {
+    public void setActive(Boolean active) {
         this.active = active;
     }
 
