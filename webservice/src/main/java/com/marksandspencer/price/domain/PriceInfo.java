@@ -94,7 +94,7 @@ public class PriceInfo {
         return markdownIndicator;
     }
 
-    public void setMarkdownIndicator(final boolean markdownIndicator) {
+    public void setMarkdownIndicator(final Boolean markdownIndicator) {
         this.markdownIndicator = markdownIndicator;
     }
 
