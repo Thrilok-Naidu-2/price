@@ -69,18 +69,19 @@ public class DataExtractStatus {
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(Object o) {
         if (this == o) return true;
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        final DataExtractStatus that = (DataExtractStatus) o;
+        DataExtractStatus that = (DataExtractStatus) o;
 
         return new EqualsBuilder()
                 .append(id, that.id)
                 .append(extractName, that.extractName)
                 .append(extractTime, that.extractTime)
                 .append(extractStatus, that.extractStatus)
+                .append(extractUrl, that.extractUrl)
                 .isEquals();
     }
 
@@ -91,16 +92,18 @@ public class DataExtractStatus {
                 .append(extractName)
                 .append(extractTime)
                 .append(extractStatus)
+                .append(extractUrl)
                 .toHashCode();
     }
 
     @Override
     public String toString() {
-        return "DataExtractStatus{"
-                + "id='" + id + '\''
-                + ", extractName='" + extractName + '\''
-                + ", extractTime=" + extractTime
-                + ", extractStatus='" + extractStatus + '\''
-                + '}';
+        return "DataExtractStatus{" +
+                "id='" + id + '\'' +
+                ", extractName='" + extractName + '\'' +
+                ", extractTime=" + extractTime +
+                ", extractStatus=" + extractStatus +
+                ", extractUrl='" + extractUrl + '\'' +
+                '}';
     }
 }
