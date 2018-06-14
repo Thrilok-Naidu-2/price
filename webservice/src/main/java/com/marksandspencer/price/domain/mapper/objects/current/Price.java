@@ -46,7 +46,7 @@ public class Price {
 	private PriceEnums.UnitOfPrice unitOfPrice;
 
 	@JsonProperty
-	private boolean markdownIndicator;
+	private Boolean markdownIndicator;
 
 	public String getProductId() {
 		return productId;
@@ -88,11 +88,11 @@ public class Price {
 		this.unitOfPrice = unitOfPrice;
 	}
 
-	public boolean isMarkdownIndicator() {
+	public Boolean isMarkdownIndicator() {
 		return markdownIndicator;
 	}
 
-	public void setMarkdownIndicator(boolean markdownIndicator) {
+	public void setMarkdownIndicator(Boolean markdownIndicator) {
 		this.markdownIndicator = markdownIndicator;
 	}
 
