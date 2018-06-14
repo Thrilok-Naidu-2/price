@@ -29,6 +29,10 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_NON_OVERLAPPING_VKP0_VKA0_DATES = BASE_DIRECTORY + "/vka0-and-vkp0-with-non-overlapping-dates.xml";
 
+    private static final String FILENAME_PRICES_MULTIPLE_VKA0S_AND_VKP0_WITH_SAME_START_DATE = BASE_DIRECTORY + "/multiple-vka0-and-vkp0-with-same-start-date.xml";
+
+
+
     @Test
     // 2018        2019
     // <-----VKA0----->
@@ -188,5 +192,23 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         expect(ConditionTypePriceFactory.buildNewVkp0OverEntireDateRangeOfOldVka0AndVkp0());
         assertActualIsExpected();
     }
+
+
+    @Test
+    // 2018            2019
+    // <VKA0>
+    // <---VKA0-------->
+    // <---------VKP0--------------------------->
+
+    // merged:
+    // <---VKP0---><---VKA0---><---VKA0---><------VKP0-------->
+    public void shouldProcessVkp0AndMultipleVka0sHavingSameStartDate() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTIPLE_VKA0S_AND_VKP0_WITH_SAME_START_DATE);
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildOverLappingVkA0());
+        assertActualIsExpected();
+    }
+
 
 }

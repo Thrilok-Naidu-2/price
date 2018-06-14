@@ -65,8 +65,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v15
-      offsetCollectionName: Out_of_sequence_offset_v14
+      collectionName: Price_v16
+      offsetCollectionName: Out_of_sequence_offset_v16
 security:
   azureConn: true
 
@@ -103,8 +103,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v14
-      offsetCollectionName: Out_of_sequence_offset_v14
+      collectionName: Price_v18
+      offsetCollectionName: Out_of_sequence_offset_v18
 security:
   azureConn: true
 
