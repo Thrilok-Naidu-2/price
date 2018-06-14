@@ -10,10 +10,11 @@ import java.time.Instant;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(final String extractName, final Instant extractTime, final ExtractStatus extractStatus) {
+    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl) {
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
+        this.extractUrl = extractUrl;
     }
 
     @Id
@@ -24,6 +25,8 @@ public class DataExtractStatus {
     private Instant extractTime;
 
     private ExtractStatus extractStatus;
+
+    private String extractUrl;
 
     public String getId() {
         return id;
@@ -55,6 +58,14 @@ public class DataExtractStatus {
 
     public void setExtractStatus(final ExtractStatus extractStatus) {
         this.extractStatus = extractStatus;
+    }
+
+    public String getExtractUrl() {
+        return extractUrl;
+    }
+
+    public void setExtractUrl(String extractUrl) {
+        this.extractUrl = extractUrl;
     }
 
     @Override

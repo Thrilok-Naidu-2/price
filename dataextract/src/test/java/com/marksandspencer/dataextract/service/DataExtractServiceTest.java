@@ -63,7 +63,7 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldNotStartNewRetailExtractIfDoesNotNeedNewExtract() throws IOException {
-        final DataExtractStatus status = new DataExtractStatus(EXTRACT_NAME, Instant.now(), COMPLETED);
+        final DataExtractStatus status = new DataExtractStatus(EXTRACT_NAME, Instant.now(), COMPLETED, "test");
         final DataExtractStatus expectedStatus = cloneStatus(status);
 
         when(statusHelper.getDataExtractStatus()).thenReturn(status);
@@ -81,7 +81,7 @@ public class DataExtractServiceTest {
 
     @Test
     public void shouldSetStatusToInProgressIfRetailExtractAlreadyRunning() throws IOException {
-        final DataExtractStatus status = new DataExtractStatus(EXTRACT_NAME, Instant.now(), STARTED);
+        final DataExtractStatus status = new DataExtractStatus(EXTRACT_NAME, Instant.now(), STARTED, "test");
         final DataExtractStatus expectedStatus = cloneStatus(status);
         expectedStatus.setExtractStatus(IN_PROGRESS);
 
@@ -99,7 +99,7 @@ public class DataExtractServiceTest {
     }
 
     private DataExtractStatus cloneStatus(DataExtractStatus status) {
-        return new DataExtractStatus(status.getExtractName(), status.getExtractTime(), status.getExtractStatus());
+        return new DataExtractStatus(status.getExtractName(), status.getExtractTime(), status.getExtractStatus(), "test");
     }
 
 }

@@ -28,6 +28,7 @@ public class AzureController {
 
     @RequestMapping(value = "dataextract/azure", method = RequestMethod.GET)
     public ResponseEntity<DataExtractResponse> getDataExtractForAzure(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {
+
         DataExtractStatus dataExtractStatus = azureService.callAzureCli(salesOrg, priceList);
 
         DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);

@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.AzureCli;
 import com.marksandspencer.dataextract.service.AzureService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import org.springframework.beans.factory.annotation.Value;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
@@ -11,6 +12,12 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTE
 public class AzureServiceImpl implements AzureService {
 
     private final DataExtractStatusHelper statusHelper;
+
+    @Value("${spring.data.mongodb.retailCollectionName}")
+    private String retailCollectionName;
+
+    @Value("${spring.data.mongodb.username}")
+    private String dbUsername;
 
     public AzureServiceImpl(DataExtractStatusHelper statusHelper) {
         this.statusHelper = statusHelper;
@@ -32,12 +39,16 @@ public class AzureServiceImpl implements AzureService {
     }
 
     private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList) {
-
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
-
-     //   AzureCli.main(new String[] {"123"});
-
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, createUrl(salesOrg, priceList));
+        AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, dbUsername, "dbPassword" });
         return dataExtractStatus;
     }
 
+    private String createUrl(String salesOrg, String priceList){
+        return "/api/prices/v1/dataextract/azure?salesOrg="+ salesOrg +"&priceList=" + priceList;
+    }
+
+    private String createQuery(String salesOrg){
+        return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'"+ salesOrg + "'}}";
+    }
 }

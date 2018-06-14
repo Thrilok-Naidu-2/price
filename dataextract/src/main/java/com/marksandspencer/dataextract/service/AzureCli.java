@@ -1,20 +1,20 @@
 package com.marksandspencer.dataextract.service;
 
-
 import com.microsoft.azure.AzureEnvironment;
 import com.microsoft.azure.credentials.ApplicationTokenCredentials;
 import com.microsoft.azure.management.Azure;
 import com.microsoft.azure.management.containerinstance.ContainerGroup;
 import com.microsoft.azure.management.resources.fluentcore.arm.Region;
 import com.microsoft.azure.management.resources.fluentcore.utils.SdkContext;
-import com.microsoft.azure.management.storage.StorageAccount;
-import com.microsoft.azure.storage.CloudStorageAccount;
-import com.microsoft.azure.storage.file.CloudFileShare;
-import com.microsoft.azure.storage.file.ListFileItem;
 
 public class AzureCli {
 
     public static void main(String args[]){
+
+        String query = args[0];
+        String collection = args[1];
+        String dbUsername = args[2];
+        String dbPassword = args[3];
 
         String clientId = "accbef1b-6007-4ec7-aef8-4f40a8af4e27";
         String tenantId = "bd5c6713-7399-4b31-be79-78f2d078e543";
@@ -24,7 +24,7 @@ public class AzureCli {
         Azure azure = Azure.authenticate(applicationTokenCredentials).withSubscription(subscriptionId);
         System.out.println("test");
 
-        String query = "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'11'}}";
+//        String query = "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'11'}}";
 
 
         final String rgName = SdkContext.randomResourceName("rgACI", 15);
@@ -57,11 +57,14 @@ public class AzureCli {
                     .defineContainerInstance(aciName)
                     .withImage(containerImageName)
                     .withExternalTcpPort(80).withEnvironmentVariable("query",query)
+                                                 .withEnvironmentVariable("collectionName", collection)
+                                                 .withEnvironmentVariable("dbName", dbUsername)
+                                                 .withEnvironmentVariable("dbName", dbPassword)
                     .attach()
                     .withDnsPrefix(aciName)
                     .create();
 
-
+/**
 
             System.out.println("Warming up " + containerGroup.ipAddress());
             SdkContext.sleep(10000);
@@ -89,7 +92,8 @@ public class AzureCli {
 
 
 
-            azure.containerGroups().deleteById(containerGroup.id());
+
+            azure.containerGroups().deleteById(containerGroup.id()); **/
 
         }
         catch (Exception f) {
@@ -97,9 +101,8 @@ public class AzureCli {
             f.printStackTrace();
         } finally {
             try {
-                System.out.println("Deleting Resource Group: " + rgName);
-                azure.resourceGroups().beginDeleteByName(rgName);
-                System.out.println("Deleted Resource Group: " + rgName);
+                System.out.println("finally try catch finish ..");
+           //     azure.resourceGroups().beginDeleteByName(rgName);
             } catch (NullPointerException npe) {
                 System.out.println("Did not create any resources in Azure. No clean up is necessary");
             } catch (Exception g) {
@@ -107,7 +110,5 @@ public class AzureCli {
             }
         }
 
-
     }
-
 }
