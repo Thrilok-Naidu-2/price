@@ -16,8 +16,8 @@ public class AzureServiceImpl implements AzureService {
     @Value("${spring.data.mongodb.retailCollectionName}")
     private String retailCollectionName;
 
-    @Value("${spring.data.mongodb.username}")
-    private String dbUsername;
+ //   @Value("${spring.data.mongodb.username}")
+ //   private String dbUsername;
 
     public AzureServiceImpl(DataExtractStatusHelper statusHelper) {
         this.statusHelper = statusHelper;
@@ -40,7 +40,7 @@ public class AzureServiceImpl implements AzureService {
 
     private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, createUrl(salesOrg, priceList));
-        AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, dbUsername, "dbPassword" });
+        AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, "dbUsername", "dbPassword" });
         return dataExtractStatus;
     }
 

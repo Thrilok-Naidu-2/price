@@ -59,7 +59,7 @@ public class AzureCli {
                     .withExternalTcpPort(80).withEnvironmentVariable("query",query)
                                                  .withEnvironmentVariable("collectionName", collection)
                                                  .withEnvironmentVariable("dbName", dbUsername)
-                                                 .withEnvironmentVariable("dbName", dbPassword)
+                                                 .withEnvironmentVariable("dbPassword", dbPassword)
                     .attach()
                     .withDnsPrefix(aciName)
                     .create();
