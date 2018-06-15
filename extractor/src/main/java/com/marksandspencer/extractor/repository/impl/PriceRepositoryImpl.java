@@ -77,13 +77,15 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		hierarchyDbo.put("priceByUnitOfPriceList", priceByUnitOfPriceDboList);
 
-		final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
+		final BasicDBObject updateDbo = new BasicDBObject()
+				.append("$set", new BasicDBObject("_id", price.getProductId()))
+				.append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
 		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
 
 
 		try {
 			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
-			priceCollection.update(queryDbo, updateDbo, false, true);
+			priceCollection.update(queryDbo, updateDbo, true, false);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
 		}
