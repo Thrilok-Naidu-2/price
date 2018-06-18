@@ -57,13 +57,13 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
       database: stage-es-0001
       authentication-database: admin
       collectionName: Price_v16
-      wholesalePriceCollectionName: Price_Wholesale_v15
+      wholesalePriceCollectionName: Price_Wholesale_v16
 
 security:
   azureConn: true
