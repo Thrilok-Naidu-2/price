@@ -17,7 +17,39 @@ public class AzureServiceImpl implements AzureService {
     private String retailCollectionName;
 
  //   @Value("${spring.data.mongodb.username}")
- //   private String dbUsername;
+    private String dbUsername = "botman";
+
+//    @Value("${spring.data.mongodb.password}")
+    private String dbPassword = "oWuMP8ps6iY3tYPp";
+
+    @Value("${spring.data.mongodb.database}")
+    private String dbName;
+
+    @Value("${spring.data.mongodb.host}")
+    private String host;
+
+    @Value("${storage.blob.account.defaultEndPointProtocol}")
+    private String defaultEndPoint;
+
+    @Value("${storage.blob.account.accountName}")
+    private String accountName;
+
+    @Value("${storage.blob.account.accountKey}")
+    private String accountKey;
+
+    @Value("${storage.blob.account.endPointSuffix}")
+    private String endPointSuffix;
+
+    @Value("${storage.blob.resourceContext.azureExtract.blobName}")
+    private String blobName;
+
+    @Value("${storage.blob.resourceContext.azureExtract.containerName}")
+    private String containerName;
+
+    @Value("${storage.blob.resourceContext.azureExtract.storageAccessPolicyName}")
+    private String storageAccessPolicyName;
+
+    private String accessExpiryInHours = "4";
 
     public AzureServiceImpl(DataExtractStatusHelper statusHelper) {
         this.statusHelper = statusHelper;
@@ -40,7 +72,7 @@ public class AzureServiceImpl implements AzureService {
 
     private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, createUrl(salesOrg, priceList));
-        AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, "dbUsername", "dbPassword" });
+        AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, dbUsername, dbPassword, host, dbName, defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, containerName, storageAccessPolicyName, accessExpiryInHours});
         return dataExtractStatus;
     }
 
@@ -51,4 +83,6 @@ public class AzureServiceImpl implements AzureService {
     private String createQuery(String salesOrg){
         return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'"+ salesOrg + "'}}";
     }
+
+
 }

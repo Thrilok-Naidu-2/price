@@ -15,6 +15,16 @@ public class AzureCli {
         String collection = args[1];
         String dbUsername = args[2];
         String dbPassword = args[3];
+        String host = args[4];
+        String dbName = args[5];
+        String defaultEndPoint = args[6];
+        String accountName = args[7];
+        String accountKey = args[8];
+        String endPointSuffix = args[9];
+        String blobName = args[10];
+        String containerName = args[11];
+        String storageAccessPolicyName = args[12];
+        String accessExpiryInHours = args[13];
 
         String clientId = "accbef1b-6007-4ec7-aef8-4f40a8af4e27";
         String tenantId = "bd5c6713-7399-4b31-be79-78f2d078e543";
