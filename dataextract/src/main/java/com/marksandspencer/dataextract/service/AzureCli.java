@@ -9,7 +9,7 @@ import com.microsoft.azure.management.resources.fluentcore.utils.SdkContext;
 
 public class AzureCli {
 
-    public static void main(String args[]){
+    public static void main(final String[] args) {
 
         String query = args[0];
         String collection = args[1];
@@ -30,7 +30,7 @@ public class AzureCli {
         String tenantId = "bd5c6713-7399-4b31-be79-78f2d078e543";
         String secret = "72fa117e-ed27-43c0-88b3-9f7d5f39f2d2";
         String subscriptionId = "4e558c47-f989-4af0-823d-3a11d67a06da";
-        ApplicationTokenCredentials applicationTokenCredentials = new ApplicationTokenCredentials(clientId,tenantId,secret, AzureEnvironment.AZURE);
+        ApplicationTokenCredentials applicationTokenCredentials = new ApplicationTokenCredentials(clientId, tenantId, secret, AzureEnvironment.AZURE);
         Azure azure = Azure.authenticate(applicationTokenCredentials).withSubscription(subscriptionId);
         System.out.println("test");
 
@@ -49,7 +49,7 @@ public class AzureCli {
                     .withPublicImageRegistryOnly().withoutVolume()
                     .defineContainerInstance(aciName)
                     .withImage(containerImageName)
-                    .withExternalTcpPort(80).withEnvironmentVariable("query",query)
+                    .withExternalTcpPort(80).withEnvironmentVariable("query", query)
                                                   .withEnvironmentVariable("collectionName", collection)
                                                   .withEnvironmentVariable("dbUserName", dbUsername)
                                                   .withEnvironmentVariable("dbPassword", dbPassword)
@@ -66,9 +66,7 @@ public class AzureCli {
                     .attach()
                     .withDnsPrefix(aciName)
                     .create();
-
-        }
-        catch (Exception f) {
+        } catch (Exception f) {
             System.out.println(f.getMessage());
             f.printStackTrace();
         } finally {

@@ -101,7 +101,7 @@ public class DataExtractServiceTest {
     }
 
     private DataExtractStatus cloneStatus(DataExtractStatus status) {
-        return new DataExtractStatus(status.getExtractName(), status.getExtractTime(), status.getExtractStatus(), "test");
+        return new DataExtractStatus(status.getExtractName(), status.getExtractTime(), status.getExtractStatus(), EXTRACT_URL);
     }
 
 }

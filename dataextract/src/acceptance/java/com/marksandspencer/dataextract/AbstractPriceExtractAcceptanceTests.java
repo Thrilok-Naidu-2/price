@@ -82,6 +82,8 @@ public abstract class AbstractPriceExtractAcceptanceTests {
 
     protected static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
+    private static final String EXTRACT_URL = "/api/prices/v1/dataextract/price";
+
     @LocalServerPort
     protected int port;
 
@@ -308,14 +310,14 @@ public abstract class AbstractPriceExtractAcceptanceTests {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, "test");
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, getRequestPath());
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void givenExtractStarted() {
         ensureStatusEmpty();
 
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, "test");
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getRequestPath());
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 

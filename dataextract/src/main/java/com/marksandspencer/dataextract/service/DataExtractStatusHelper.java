@@ -29,8 +29,6 @@ public class DataExtractStatusHelper {
     public DataExtractStatus setExtractionStatus(ExtractStatus status) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
-         //   dataExtractStatus = new DataExtractStatus(extractName, null, null, extractUrl: );
-
             dataExtractStatus = new DataExtractStatus(extractName, null, null, null);
         }
         dataExtractStatus.setExtractStatus(status);

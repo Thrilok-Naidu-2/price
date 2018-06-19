@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.service.AzureCli;
 import com.marksandspencer.dataextract.service.AzureService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import org.springframework.beans.factory.annotation.Value;
@@ -75,11 +76,11 @@ public class AzureServiceImpl implements AzureService {
         return dataExtractStatus;
     }
 
-    private String createUrl(String salesOrg, String priceList){
-        return "/api/prices/v1/dataextract/azure?salesOrg="+ salesOrg +"&priceList=" + priceList;
+    private String createUrl(String salesOrg, String priceList) {
+        return "/api/prices/v1/dataextract/azure?salesOrg=" + salesOrg + "&priceList=" + priceList;
     }
 
-    private String createQuery(String salesOrg){
-        return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'"+ salesOrg + "'}}";
+    private String createQuery(String salesOrg) {
+        return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + salesOrg + "'}}";
     }
 }

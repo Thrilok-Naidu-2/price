@@ -98,12 +98,12 @@ public class DataExtractStatus {
 
     @Override
     public String toString() {
-        return "DataExtractStatus{" +
-                "id='" + id + '\'' +
-                ", extractName='" + extractName + '\'' +
-                ", extractTime=" + extractTime +
-                ", extractStatus=" + extractStatus +
-                ", extractUrl='" + extractUrl + '\'' +
-                '}';
+        return "DataExtractStatus{"
+                + "id='" + id + '\''
+                + ", extractName='" + extractName + '\''
+                + ", extractTime=" + extractTime
+                + ", extractStatus=" + extractStatus
+                + ", extractUrl='" + extractUrl + '\''
+                + '}';
     }
 }
