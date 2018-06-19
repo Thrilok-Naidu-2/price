@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.service.AzureCli;
 import com.marksandspencer.dataextract.service.AzureService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import org.springframework.beans.factory.annotation.Value;
@@ -83,6 +82,4 @@ public class AzureServiceImpl implements AzureService {
     private String createQuery(String salesOrg){
         return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'"+ salesOrg + "'}}";
     }
-
-
 }

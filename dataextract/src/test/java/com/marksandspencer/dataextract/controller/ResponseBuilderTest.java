@@ -30,6 +30,8 @@ public class ResponseBuilderTest {
 
 	private static final String EXTRACT_NAME = "anyExtractName";
 
+	private static final String EXTRACT_URL = "/api/prices/v1/dataextract/price";
+
 	private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
 
 	private static final Instant EXPECTED_AT = Instant.parse("2017-06-19T11:20:30.456Z");
@@ -81,7 +83,7 @@ public class ResponseBuilderTest {
 	}
 
     private void testOngoingResponseCreation(ExtractStatus extractStatus) {
-      //  DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, EXTRACT_URL);
 
         when(dataExtractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
         when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
@@ -95,7 +97,7 @@ public class ResponseBuilderTest {
 
 	@Test
 	public void createCompletedResponse() {
-	//	DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED);
+		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL);
 
 		when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
 		when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
@@ -109,7 +111,7 @@ public class ResponseBuilderTest {
 
 	@Test(expected = NotImplementedException.class)
 	public void createResponseNotImplementedForFailedStatus() {
-	//	DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED);
+		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL);
 
 		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 	}

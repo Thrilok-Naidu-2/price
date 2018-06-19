@@ -31,6 +31,8 @@ public class DataExtractStatusHelperTest {
 
     private static final String EXTRACT_NAME = "extractName1";
 
+    private static final String EXTRACT_URL = "/api/prices/v1/dataextract/price";
+
     @Mock
     private DataExtractStatusRepository dataExtractStatusRepository;
 
@@ -71,7 +73,7 @@ public class DataExtractStatusHelperTest {
         assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
         assertEquals(EXTRACT_NAME, dataExtractStatus.getExtractName());
         assertEquals(EXTRACT_TIME, dataExtractStatus.getExtractTime());
-    //    verify(dataExtractStatusRepository).save(eq(new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS)));
+        verify(dataExtractStatusRepository).save(eq(new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL)));
     }
 
     @Test
