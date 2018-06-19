@@ -24,9 +24,6 @@ public class AzureCli {
         Azure azure = Azure.authenticate(applicationTokenCredentials).withSubscription(subscriptionId);
         System.out.println("test");
 
-//        String query = "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'11'}}";
-
-
         final String rgName = SdkContext.randomResourceName("rgACI", 15);
         final String aciName = SdkContext.randomResourceName("acisampletest", 20);
         final String shareName = SdkContext.randomResourceName("fileshare", 20);
@@ -34,20 +31,6 @@ public class AzureCli {
         final String volumeMountName = "aci-helloshare";
 
         try {
-/*			ContainerGroup containerGroup = azure.containerGroups().define(aciName)
-					.withRegion(Region.EUROPE_NORTH)
-					.withNewResourceGroup(rgName)
-					.withLinux()
-					.withPublicImageRegistryOnly()
-					.withNewAzureFileShareVolume(volumeMountName, shareName)
-					.defineContainerInstance(aciName)
-					.withImage(containerImageName)
-					.withExternalTcpPort(80)
-					.withVolumeMountSetting(volumeMountName, "/aci/logs/")
-					.attach()
-					.withDnsPrefix(aciName)
-					.create();*/
-
 
             ContainerGroup containerGroup = azure.containerGroups().define(aciName)
                     .withRegion(Region.EUROPE_NORTH)
@@ -63,37 +46,6 @@ public class AzureCli {
                     .attach()
                     .withDnsPrefix(aciName)
                     .create();
-
-/**
-
-            System.out.println("Warming up " + containerGroup.ipAddress());
-            SdkContext.sleep(10000);
-            System.out.println("CURLing " + containerGroup.ipAddress());
-
-            System.out.println("CURLing " + containerGroup.id());
-
-
-            String logContent = containerGroup.getLogContent(aciName);
-            System.out.format("Logs for container instance: %s\n%s", aciName, logContent);
-
-            String storageAccountName = containerGroup.volumes().get(volumeMountName).azureFile().storageAccountName();
-            StorageAccount storageAccount = azure.storageAccounts().getByResourceGroup(rgName, storageAccountName);
-            CloudFileShare cloudFileShare = CloudStorageAccount.parse(String.format("DefaultEndpointsProtocol=https;AccountName=%s;AccountKey=%s;EndpointSuffix=core.windows.net",
-                    storageAccountName,
-                    storageAccount.getKeys().get(0).value()))
-                    .createCloudFileClient()
-                    .getShareReference(shareName);
-            Iterable<ListFileItem> shareContent = cloudFileShare.getRootDirectoryReference().listFilesAndDirectories();
-            System.out.println("CURLing123455 " + containerGroup.id());
-
-            for (ListFileItem item : shareContent) {
-                System.out.format("Found shared file %s:\n", item.getUri().toString());
-            }
-
-
-
-
-            azure.containerGroups().deleteById(containerGroup.id()); **/
 
         }
         catch (Exception f) {
