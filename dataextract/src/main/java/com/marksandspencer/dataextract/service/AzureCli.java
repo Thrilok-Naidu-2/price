@@ -50,9 +50,19 @@ public class AzureCli {
                     .defineContainerInstance(aciName)
                     .withImage(containerImageName)
                     .withExternalTcpPort(80).withEnvironmentVariable("query",query)
-                                                 .withEnvironmentVariable("collectionName", collection)
-                                                 .withEnvironmentVariable("dbName", dbUsername)
-                                                 .withEnvironmentVariable("dbPassword", dbPassword)
+                                                  .withEnvironmentVariable("collectionName", collection)
+                                                  .withEnvironmentVariable("dbUserName", dbUsername)
+                                                  .withEnvironmentVariable("dbPassword", dbPassword)
+                                                  .withEnvironmentVariable("host", host)
+                                                  .withEnvironmentVariable("dbName", dbName)
+                                                  .withEnvironmentVariable("defaultEndPoint", defaultEndPoint)
+                                                  .withEnvironmentVariable("accountName", accountName)
+                                                  .withEnvironmentVariable("accountKey", accountKey)
+                                                  .withEnvironmentVariable("endPointSuffix", endPointSuffix)
+                                                  .withEnvironmentVariable("blobName", blobName)
+                                                  .withEnvironmentVariable("containerName", containerName)
+                                                  .withEnvironmentVariable("storageAccessPolicyName", storageAccessPolicyName)
+                                                  .withEnvironmentVariable("accessExpiryInHours", accessExpiryInHours)
                     .attach()
                     .withDnsPrefix(aciName)
                     .create();
@@ -64,7 +74,6 @@ public class AzureCli {
         } finally {
             try {
                 System.out.println("finally try catch finish ..");
-           //     azure.resourceGroups().beginDeleteByName(rgName);
             } catch (NullPointerException npe) {
                 System.out.println("Did not create any resources in Azure. No clean up is necessary");
             } catch (Exception g) {
