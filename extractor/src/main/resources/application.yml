@@ -53,17 +53,8 @@ assortmentListIndicator:
   - MODI
 shouldProcessOutOfSequencePrices: false
 messageFilters:
-  filteredTopics:
-    - I0020
-    - I0036
-  allowedPriceLists:
-    - Z200
-    - Z205
-    - Z209
-    - Z210
-    - Z211
-    - Z221
-    - Z531
+  filteredTopics: I0020_V1,I0036
+  allowedPriceLists: Z200,Z205,Z209,Z210,Z211,Z221,Z531
 ---
 spring:
   profiles: dev
@@ -74,8 +65,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v15
-      offsetCollectionName: Out_of_sequence_offset_v14
+      collectionName: Price_v16
+      offsetCollectionName: Out_of_sequence_offset_v16
 security:
   azureConn: true
 
@@ -112,8 +103,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v14
-      offsetCollectionName: Out_of_sequence_offset_v14
+      collectionName: Price_v18
+      offsetCollectionName: Out_of_sequence_offset_v18
 security:
   azureConn: true
 
@@ -129,8 +120,7 @@ mocked:
   data: false
   
 messageFilters:
-  filteredTopics:
-    - I0020_Cleaned_v2
+  filteredTopics: I0020_Cleaned_v2
 
 ---
 spring:

@@ -27,13 +27,13 @@ public class PriceInfo {
     private PriceEnums.ConditionType conditionType;
 
     @JsonProperty
-    private int unitQty;
+    private Integer unitQty;
 
     @JsonProperty
     private String amount;
 
     @JsonProperty
-    private boolean markdownIndicator;
+    private Boolean markdownIndicator;
 
     @JsonProperty
     private PriceEnums.ConditionTypeSap conditionTypeSap;
@@ -62,11 +62,11 @@ public class PriceInfo {
         this.conditionType = conditionType;
     }
 
-    public boolean isMarkdownIndicator() {
+    public Boolean isMarkdownIndicator() {
         return markdownIndicator;
     }
 
-    public void setMarkdownIndicator(final boolean markdownIndicator) {
+    public void setMarkdownIndicator(final Boolean markdownIndicator) {
         this.markdownIndicator = markdownIndicator;
     }
 
@@ -94,11 +94,11 @@ public class PriceInfo {
         this.amount = amount;
     }
 
-    public void setUnitQty(int unitQty) {
+    public void setUnitQty(Integer unitQty) {
         this.unitQty = unitQty;
     }
 
-    public int getUnitQty() {
+    public Integer getUnitQty() {
         return unitQty;
     }
 
