@@ -6,8 +6,10 @@ import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
+import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,12 +17,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
+import scala.Int;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 
 import static org.junit.Assert.assertEquals;
@@ -35,19 +39,13 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public class ParallelWriteAcceptanceTest {
 
-    private static final String PRICE_LIST_05 = "05";
+    private static final int PRICE_LISTS = 100;
 
-    private static final String PRICE_LIST_10 = "10";
+    private static final int PRICE_LIST_DEFAULT = 10;
 
-    private static final String PRICE_LIST_11 = "11";
-
-    private static final String PRICE_LIST_21 = "21";
-
-    private static final String PRICE_LIST_1000 = "1000";
+    private static final int RECORDS_PER_PRICE_LIST = 14;
 
     private static final String PRODUCT_ID = "123456";
-
-    private static final int RECORDS_PER_PRICE_LIST = 10;
 
     @Autowired
     private PriceRepositoryImpl priceRepositoryImpl;
@@ -55,23 +53,48 @@ public class ParallelWriteAcceptanceTest {
     @Autowired
     private PriceRepository priceRepository;
 
+    @Autowired
+    private PriceUpdateProcessor priceUpdateProcessor;
+
+    @After
+    public void tearDown() {
+
+    }
+
     @Test
-    public void shouldUpdatePriceListsInParallel() {
+    public void shouldSavePriceListsInParallel() throws InterruptedException {
         ExecutorService executor = newFixedThreadPool(5);
 
-        executor.execute(() -> processRecordsForPriceList(PRICE_LIST_05));
-        executor.execute(() -> processRecordsForPriceList(PRICE_LIST_10));
-        executor.execute(() -> processRecordsForPriceList(PRICE_LIST_11));
-        executor.execute(() -> processRecordsForPriceList(PRICE_LIST_21));
-        executor.execute(() -> processRecordsForPriceList(PRICE_LIST_1000));
+        for (int i = 0; i < PRICE_LISTS; i++) {
+            final int j = i;
+            final String priceList = (PRICE_LIST_DEFAULT + i) + "";
+            executor.execute(() -> processRecordForPriceList(j, priceList));
+        }
 
+        Thread.sleep(5000);
+        final List<Price> prices = priceRepository.findAll();
         final Price price = priceRepository.findByProductId(PRODUCT_ID);
-        assertPriceHasNumberOfRecords(price, RECORDS_PER_PRICE_LIST * 5);
+        assertPriceHasNumberOfRecords(price, PRICE_LISTS);
+    }
+
+    @Test
+    public void shouldUpdatePriceListsInParallel() throws InterruptedException {
+        ExecutorService executor = newFixedThreadPool(5);
+
+        for (int i = 0; i < PRICE_LISTS; i++) {
+            final String priceList = (PRICE_LIST_DEFAULT + i) + "";
+            executor.execute(() -> processRecordsForPriceList(priceList));
+        }
+
+        Thread.sleep(20000);
+        final Price price = priceRepository.findByProductId(PRODUCT_ID);
+        assertPriceHasNumberOfRecords(price, PRICE_LISTS * RECORDS_PER_PRICE_LIST);
     }
 
     private void processRecordsForPriceList(final String priceList) {
         for (int i = 0; i < RECORDS_PER_PRICE_LIST; i++) {
-            processRecordForPriceList(i, priceList);
+            final Price price = buildPrice(i, priceList);
+            priceUpdateProcessor.processPrice(Arrays.asList(price), "1234", "I0020", "20");
         }
     }
 

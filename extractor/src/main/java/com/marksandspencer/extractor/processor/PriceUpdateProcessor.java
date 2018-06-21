@@ -103,7 +103,7 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
         outOfSequenceOffsetRepository.save(outOfSequenceOffset);
     }
 
-    private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice, String messageId) {
+    public void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice, String messageId) {
         List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
         if (priceHierarchies.size() > 0) {
             Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0), messageId);

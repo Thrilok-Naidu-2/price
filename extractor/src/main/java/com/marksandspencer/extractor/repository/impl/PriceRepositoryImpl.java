@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
+import com.mongodb.DuplicateKeyException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -86,7 +87,11 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		try {
 			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
 			priceCollection.update(queryDbo, updateDbo, true, false);
-		} catch (Exception exception) {
+		} catch (DuplicateKeyException exception) {
+			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
+			priceCollection.update(queryDbo, updateDbo, false, false);
+		}
+		catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
 		}
 	}
