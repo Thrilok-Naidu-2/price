@@ -16,6 +16,7 @@ import com.marksandspencer.utils.datetime.InstantUtils;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -584,6 +585,19 @@ public class PriceFactory {
 				)
 		);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_FUTURE, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
+	public static Price getPriceWithNodeIdAndValidityDates(final String nodeId, final LocalDate validFrom, final LocalDate validTo) {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(nodeId, validFrom.atStartOfDay().toInstant(ZoneOffset.UTC), PriceEnums.Level.PRICELIST,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
+						PriceByCurrencyFactory.buildPriceByCurrency("GBP", new PriceInfoBuilder()
+								.validFrom(validFrom)
+								.validTo(validTo)
+								.build()
+						)
+				)
+		);
+		return buildPrice(validFrom.atStartOfDay().toInstant(ZoneOffset.UTC), PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
 
