@@ -21,6 +21,9 @@ public class PriceInfoFactory {
             tempVkp0PriceInfo.setValidTo(priceInfo.getValidTo());
         }
 
+        System.out.println(priceInfo);
+        System.out.println(priceInfo.isMarkdownIndicator());
+
         tempVkp0PriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
         tempVkp0PriceInfo.setLastUpdated(priceInfo.getLastUpdated());
         tempVkp0PriceInfo.setMessageId(priceInfo.getMessageId());

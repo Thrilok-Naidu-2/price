@@ -58,7 +58,7 @@ public class PriceArranger {
                 updatedValidFrom = timePeriodStart;
                 updatedValidTo = validTo.isAfter(timePeriodEnd) ? timePeriodEnd : validTo;
             }
-        } else if (validFrom.isBefore(timePeriodEnd)) {
+        } else if (validFrom.isBefore(timePeriodEnd) || validFrom.equals(timePeriodEnd)) {
             updatedValidFrom = validFrom;
             updatedValidTo = validTo.isBefore(timePeriodEnd) ? validTo : timePeriodEnd;
         }
