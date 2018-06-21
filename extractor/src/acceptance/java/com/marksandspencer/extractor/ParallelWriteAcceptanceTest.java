@@ -88,7 +88,7 @@ public class ParallelWriteAcceptanceTest {
             executor.execute(() -> processRecordsForPriceList(priceList, recordsPerPriceList));
         }
 
-        Thread.sleep(Math.min(recordsPerPriceList * 2000, 30000));
+        Thread.sleep(Math.max(recordsPerPriceList * 3000, 6000));
     }
 
     private void processRecordsForPriceList(final String priceList, final int numberOfRecords) {
