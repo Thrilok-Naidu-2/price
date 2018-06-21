@@ -88,10 +88,11 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
 			priceCollection.update(queryDbo, updateDbo, true, false);
 		} catch (DuplicateKeyException exception) {
+			// seems there is an occasional issue when first trying to insert to the collection,
+			// so catching and manually inserting just in case.
 			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
 			priceCollection.update(queryDbo, updateDbo, false, false);
-		}
-		catch (Exception exception) {
+		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
 		}
 	}

@@ -74,7 +74,7 @@ public class ParallelWriteAcceptanceTest {
 
     @Test
     public void shouldUpdatePriceListsInParallel() throws InterruptedException {
-        final int recordsPerPriceList = 17;
+        final int recordsPerPriceList = 14;
         savePriceListsInParallel(recordsPerPriceList);
         final Price price = priceRepository.findByProductId(PRODUCT_ID);
         assertPriceHasNumberOfRecords(price, PRICE_LISTS * recordsPerPriceList);
@@ -88,7 +88,7 @@ public class ParallelWriteAcceptanceTest {
             executor.execute(() -> processRecordsForPriceList(priceList, recordsPerPriceList));
         }
 
-        Thread.sleep(Math.max(recordsPerPriceList * 2000, 20000));
+        Thread.sleep(Math.min(recordsPerPriceList * 2000, 30000));
     }
 
     private void processRecordsForPriceList(final String priceList, final int numberOfRecords) {
