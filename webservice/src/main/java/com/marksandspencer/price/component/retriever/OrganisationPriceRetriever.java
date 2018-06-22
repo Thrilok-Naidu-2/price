@@ -27,6 +27,10 @@ public class OrganisationPriceRetriever extends PriceRetriever {
         return priceHelper.getOrganisationId(nodeId);
     }
 
+    public String getMappedGln(final String sapSiteCode) {
+        return priceHelper.getGln(sapSiteCode);
+    }
+
     protected PriceEnums.Level getLevel() {
         return level;
     }

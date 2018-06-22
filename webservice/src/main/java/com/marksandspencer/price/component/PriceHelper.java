@@ -81,6 +81,16 @@ public class PriceHelper {
 		return filteredGlnToSapSiteCodeCache.stream().findAny().get().getValue();
 	}
 
+	public String getGln(String sapSiteCode) {
+		List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
+		List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache =  cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> null != glnToSapSiteCode.getValue() && glnToSapSiteCode.getValue().equals(sapSiteCode)).collect(Collectors.toList());
+		if (filteredGlnToSapSiteCodeCache.isEmpty()) {
+			throw new NoPriceFoundException("No GLN Found for Sap SiteCode " + sapSiteCode);
+		}
+		return filteredGlnToSapSiteCodeCache.stream().findAny().get().getId();
+	}
+
+
 	public List<RetailPrice> getPriceListPriceForProductsNotHavingStorePrice(List<RetailPrice> prices, List<String> productIds, String nodeId) {
 		List<String> priceListProductId = getProductIdsNotInPriceList(productIds, prices);
 		String priceListId = getPriceListId(nodeId);
