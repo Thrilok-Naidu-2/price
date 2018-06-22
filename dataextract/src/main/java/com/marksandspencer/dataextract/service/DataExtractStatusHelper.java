@@ -29,7 +29,20 @@ public class DataExtractStatusHelper {
     public DataExtractStatus setExtractionStatus(ExtractStatus status) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractName, null, null);
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, null);
+        }
+        dataExtractStatus.setExtractStatus(status);
+        dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
+
+        dataExtractStatusRepository.save(dataExtractStatus);
+
+        return dataExtractStatus;
+    }
+
+    public DataExtractStatus setExtractionStatusAzure(ExtractStatus status, String urlCheck) {
+        DataExtractStatus dataExtractStatus = getDataExtractStatus();
+        if (dataExtractStatus == null) {
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
