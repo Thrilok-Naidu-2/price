@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
+import com.mongodb.DuplicateKeyException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,13 +78,20 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		hierarchyDbo.put("priceByUnitOfPriceList", priceByUnitOfPriceDboList);
 
-		final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
+		final BasicDBObject updateDbo = new BasicDBObject()
+				.append("$set", new BasicDBObject("_id", price.getProductId()))
+				.append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
 		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
 
 
 		try {
 			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
-			priceCollection.update(queryDbo, updateDbo, false, true);
+			priceCollection.update(queryDbo, updateDbo, true, false);
+		} catch (DuplicateKeyException exception) {
+			// seems there is an occasional issue when first trying to insert to the collection,
+			// so catching and manually inserting just in case.
+			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
+			priceCollection.update(queryDbo, updateDbo, false, false);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
 		}
