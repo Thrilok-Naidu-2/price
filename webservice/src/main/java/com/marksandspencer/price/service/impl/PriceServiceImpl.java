@@ -73,9 +73,8 @@ public class PriceServiceImpl implements PriceService {
         final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		final RetailPrice activeUnitOfPrice = filterPriceByActiveUnitofPrice(nodePrice);
 		final RetailPrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
-        boolean isSapSiteCode = nodeId.length() <= 4;
-        final String sapSiteCode = isSapSiteCode ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
-        final String gln = isSapSiteCode ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
+        final String sapSiteCode = CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
+        final String gln = CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
 		if (filteredPrice == null) {
 			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
@@ -88,9 +87,8 @@ public class PriceServiceImpl implements PriceService {
 	public List<com.marksandspencer.price.domain.mapper.objects.Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
-		boolean isSapSiteCode = nodeId.length() <= 4;
-		final String sapSiteCode = isSapSiteCode ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
-		final String gln = isSapSiteCode ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
+		final String sapSiteCode = CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
+		final String gln = CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
 		List<RetailPrice> prices;
@@ -120,9 +118,8 @@ public class PriceServiceImpl implements PriceService {
 		}
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price price;
-        boolean isSapSiteCode = nodeId.length() <= 4;
-        final String sapSiteCode = isSapSiteCode ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
-        final String gln = isSapSiteCode ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
+        final String sapSiteCode = CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
+        final String gln = CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
 
 		if (nodePrice != null) {
             price = PriceMapper.mapToCurrentPrice(nodePrice, gln, today, sapSiteCode);

@@ -74,18 +74,6 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static RetailPrice getStorePriceSapNo() {
-		return PriceFactory.getStorePriceWithSapSiteCode(DEFAULT_PRICE_ID);
-	}
-
-	public static RetailPrice getStorePriceWithSapSiteCode(final String priceId) {
-		final RetailPrice price = getStorePriceSapSiteCode(priceId);
-
-		final AdminPrice adminPrice = getAdminPrice();
-		price.setAdminPrice(adminPrice);
-
-		return price;
-	}
 
 	public static RetailPrice getPriceWithMultipleCurrencies() {
 		return PriceFactory.getPriceWithMultipleCurrencies(DEFAULT_PRICE_ID);
@@ -113,12 +101,17 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static RetailPrice getStorePrice() {
+		return PriceFactory.getStorePrice(DEFAULT_PRICE_ID);
+	}
+
 	public static RetailPrice getStorePrice(final String productId, String store_node_id) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
 
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceHierarchy);

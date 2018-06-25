@@ -10,6 +10,10 @@ public class CommonUtils {
         return Stream.of(strings).anyMatch(string -> isEmptyString(string));
     }
 
+    public static boolean isSapSiteCode(final String nodeId) {
+        return nodeId.length() <= 4;
+    }
+
     public static boolean isEmptyString(final String string) {
         return string == null || string.isEmpty();
     }

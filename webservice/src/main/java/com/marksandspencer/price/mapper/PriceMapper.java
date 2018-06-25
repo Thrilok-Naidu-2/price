@@ -57,52 +57,52 @@ public class PriceMapper {
 	}
 
 	public static com.marksandspencer.price.domain.mapper.objects.Price mapPrice(Price price) {
-        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.Price();
-		List<com.marksandspencer.price.domain.mapper.objects.PriceHierarchy> mappedPriceHierarchyList = new ArrayList<>();
-
-		price.getPriceHierarchies().forEach(priceHierarchy -> mappedPriceHierarchyList.add(PriceMapper.mapPriceHierarchy(priceHierarchy)));
-		mappedPrice.setProductId(price.getProductId());
-		mappedPrice.setPriceHierarchies(mappedPriceHierarchyList);
-		return mappedPrice;
-
+    	return mapPriceCommon(price, null, null);
 	}
 
     public static com.marksandspencer.price.domain.mapper.objects.Price mapStorePrice(Price price, String gln, String sapSiteCode) {
-        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.Price();
-        List<com.marksandspencer.price.domain.mapper.objects.PriceHierarchy> mappedPriceHierarchyList = new ArrayList<>();
-
-        price.getPriceHierarchies().forEach(priceHierarchy -> mappedPriceHierarchyList.add(PriceMapper.mapStorePriceHierarchy(priceHierarchy, gln, sapSiteCode)));
-        mappedPrice.setProductId(price.getProductId());
-        mappedPrice.setPriceHierarchies(mappedPriceHierarchyList);
-        return mappedPrice;
-
+    	return mapPriceCommon(price, gln, sapSiteCode);
     }
 
+	public static com.marksandspencer.price.domain.mapper.objects.Price mapPriceCommon(Price price, String gln, String sapSiteCode) {
+		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.Price();
+		List<com.marksandspencer.price.domain.mapper.objects.PriceHierarchy> mappedPriceHierarchyList = new ArrayList<>();
+		boolean isStorePrice = gln != null;
+		if (isStorePrice) {
+			price.getPriceHierarchies().forEach(priceHierarchy -> mappedPriceHierarchyList.add(PriceMapper.mapStorePriceHierarchy(priceHierarchy, gln, sapSiteCode)));
+		} else {
+			price.getPriceHierarchies().forEach(priceHierarchy -> mappedPriceHierarchyList.add(PriceMapper.mapPriceHierarchy(priceHierarchy)));
+		}
+		mappedPrice.setProductId(price.getProductId());
+		mappedPrice.setPriceHierarchies(mappedPriceHierarchyList);
+		return mappedPrice;
+	}
+
 	private static com.marksandspencer.price.domain.mapper.objects.PriceHierarchy mapPriceHierarchy(PriceHierarchy priceHierarchy) {
-		com.marksandspencer.price.domain.mapper.objects.PriceHierarchy mappedPriceHierarchy = new com.marksandspencer.price.domain.mapper.objects.PriceHierarchy();
-
-		mappedPriceHierarchy.setLevel(priceHierarchy.getLevel());
-		mappedPriceHierarchy.setNodeId(priceHierarchy.getNodeId());
-
-		List<com.marksandspencer.price.domain.mapper.objects.PriceByCurrency> mappedPriceByCurrencyList = new ArrayList<>();
-		priceHierarchy.getPriceByUnitOfPriceList().forEach( (priceByUnitOfPrice) -> priceByUnitOfPrice.getPriceByCurrency().forEach(priceByCurrency -> mappedPriceByCurrencyList.add(mapPriceByCurrency(priceByCurrency, priceByUnitOfPrice.getUnitOfPrice()))));
-		mappedPriceHierarchy.setPriceByCurrency(mappedPriceByCurrencyList);
-
-        return mappedPriceHierarchy;
+		return mapPriceHierarchyCommon(priceHierarchy, null, null);
     }
 
     private static com.marksandspencer.price.domain.mapper.objects.PriceHierarchy mapStorePriceHierarchy(PriceHierarchy priceHierarchy, String gln, String sapSiteCode) {
-        com.marksandspencer.price.domain.mapper.objects.PriceHierarchy mappedPriceHierarchy = new com.marksandspencer.price.domain.mapper.objects.PriceHierarchy();
+        return mapPriceHierarchyCommon(priceHierarchy, gln, sapSiteCode);
+	}
 
-        mappedPriceHierarchy.setLevel(priceHierarchy.getLevel());
-        mappedPriceHierarchy.setNodeId(gln);
-        mappedPriceHierarchy.setSapSiteCode(sapSiteCode);
+	private static com.marksandspencer.price.domain.mapper.objects.PriceHierarchy mapPriceHierarchyCommon(PriceHierarchy priceHierarchy, String gln, String sapSiteCode) {
 
-        List<com.marksandspencer.price.domain.mapper.objects.PriceByCurrency> mappedPriceByCurrencyList = new ArrayList<>();
-        priceHierarchy.getPriceByUnitOfPriceList().forEach((priceByUnitOfPrice) -> priceByUnitOfPrice.getPriceByCurrency().forEach(priceByCurrency -> mappedPriceByCurrencyList.add(mapPriceByCurrency(priceByCurrency, priceByUnitOfPrice.getUnitOfPrice()))));
-        mappedPriceHierarchy.setPriceByCurrency(mappedPriceByCurrencyList);
+		com.marksandspencer.price.domain.mapper.objects.PriceHierarchy mappedPriceHierarchy = new com.marksandspencer.price.domain.mapper.objects.PriceHierarchy();
+		mappedPriceHierarchy.setLevel(priceHierarchy.getLevel());
+		boolean isStorePrice = gln != null;
+		if (isStorePrice) {
+			mappedPriceHierarchy.setNodeId(gln);
+			mappedPriceHierarchy.setSapSiteCode(sapSiteCode);
+		} else {
+			mappedPriceHierarchy.setNodeId(priceHierarchy.getNodeId());
+		}
+		List<com.marksandspencer.price.domain.mapper.objects.PriceByCurrency> mappedPriceByCurrencyList = new ArrayList<>();
+		priceHierarchy.getPriceByUnitOfPriceList().forEach((priceByUnitOfPrice) -> priceByUnitOfPrice.getPriceByCurrency().forEach(priceByCurrency -> mappedPriceByCurrencyList.add(mapPriceByCurrency(priceByCurrency, priceByUnitOfPrice.getUnitOfPrice()))));
+		mappedPriceHierarchy.setPriceByCurrency(mappedPriceByCurrencyList);
 
 		return mappedPriceHierarchy;
+
 	}
 
 	private static com.marksandspencer.price.domain.mapper.objects.PriceByCurrency mapPriceByCurrency(com.marksandspencer.price.domain.PriceByCurrency priceByCurrency, PriceEnums.UnitOfPrice unitOfPrice) {

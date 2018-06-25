@@ -64,11 +64,7 @@ public class PriceControllerTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_STORE_WITH_SAPSITECODE_200_JSON = "contract/raml/responses/get-store-price-sapsitecode-200.schema.json";
-
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON = "contract/raml/responses/get-prices-productIds-200.schema.json";
-
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_STORE_WITH_SAPSITECODE_200_JSON = "contract/raml/responses/get-store-prices-sapsitecode-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON = "contract/raml/responses/get-current-price-200.schema.json";
 
@@ -78,7 +74,7 @@ public class PriceControllerTest {
 
     private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
 
-    private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapStorePrice(PriceFactory.getStorePriceSapNo(), Constant.GLN, Constant.SAP_SITE_CODE);
+    private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapStorePrice(PriceFactory.getStorePrice(), Constant.GLN, Constant.SAP_SITE_CODE);
 
     private static final Price PRICE_2 = PriceMapper.mapPrice(PriceFactory.getPrice(PRODUCT_ID_2));
 
@@ -400,7 +396,7 @@ public class PriceControllerTest {
                 .get(STORE_PRICE_PATH)
                 .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_STORE_WITH_SAPSITECODE_200_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
     @Test
@@ -447,7 +443,7 @@ public class PriceControllerTest {
                 .post(STORE_PRICES_PATH)
                 .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_STORE_WITH_SAPSITECODE_200_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }
 
     @Test
