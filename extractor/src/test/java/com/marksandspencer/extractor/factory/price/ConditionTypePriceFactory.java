@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
 
+import java.math.BigDecimal;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.Collections;
@@ -356,6 +357,40 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
 		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo1, vka0PriceInfo2);
 		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo1, vka0PriceInfo2,  mergedVkp0PriceInfo1);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+				vkp0PriceInfoList,
+				vka0PriceInfoList,
+				mergedPriceInfoList
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
+	}
+
+	public static Price buildVkp0OverLappingVka0() {
+		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
+				.isMarkdownPrice()
+				.validFrom(PriceValues.START_OF_2017)
+				.validTo(PriceValues.END_OF_2018)
+				.build();
+
+
+		final PriceInfo vkp0PriceInfo1 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2018)
+				.validTo(PriceValues.END_OF_2018)
+				.amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
+				.build();
+		final PriceInfo vkp0PriceInfo2 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2019)
+				.validTo(PriceValues.END_OF_TIME)
+				.build();
+
+
+
+
+		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo1, vkp0PriceInfo2);
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
+		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo, vkp0PriceInfo2);
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
 				vkp0PriceInfoList,
