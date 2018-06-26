@@ -15,6 +15,12 @@ public class Constant {
 
 	public static final String PRICELIST_ID_DEFAULT = "05";
 
+	public static final String STORE_ID_DEFAULT = "1371";
+
+	public static final String SAP_SITE_CODE = "1371";
+
+	public static final String GLN = "5012068013712";
+
 	public static final String CURRENCY_EUR = "EUR";
 
 	public static final String CURRENCY_GBP = "GBP";

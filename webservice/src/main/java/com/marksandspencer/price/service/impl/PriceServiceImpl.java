@@ -73,11 +73,13 @@ public class PriceServiceImpl implements PriceService {
         final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		final RetailPrice activeUnitOfPrice = filterPriceByActiveUnitofPrice(nodePrice);
 		final RetailPrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
+        final String sapSiteCode = CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
+        final String gln = CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
 		if (filteredPrice == null) {
 			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
 
-		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
+        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceEnums.Level.STORE == level ? PriceMapper.mapStorePrice(filteredPrice, gln, sapSiteCode) : PriceMapper.mapPrice(filteredPrice);
 		return mappedPrice;
 	}
 
@@ -85,6 +87,8 @@ public class PriceServiceImpl implements PriceService {
 	public List<com.marksandspencer.price.domain.mapper.objects.Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
+		final String sapSiteCode = CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
+		final String gln = CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
 		List<RetailPrice> prices;
@@ -95,7 +99,11 @@ public class PriceServiceImpl implements PriceService {
 			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
 
-		prices.forEach( (price) -> mappedPrices.add(PriceMapper.mapPrice(price)) );
+		if (PriceEnums.Level.STORE == level) {
+			prices.forEach((price) -> mappedPrices.add(PriceMapper.mapStorePrice(price, gln, sapSiteCode)));
+		} else {
+			prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
+		}
 		return mappedPrices;
 	}
 
@@ -110,9 +118,11 @@ public class PriceServiceImpl implements PriceService {
 		}
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price price;
+        final String sapSiteCode = CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
+        final String gln = CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
 
 		if (nodePrice != null) {
-			price = PriceMapper.mapToCurrentPrice(nodePrice, nodeId, today);
+            price = PriceMapper.mapToCurrentPrice(nodePrice, gln, today, sapSiteCode);
 		} else {
 			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
