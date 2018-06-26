@@ -1,6 +1,5 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceList;
@@ -11,7 +10,6 @@ import com.marksandspencer.price.utility.DateUtility;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -31,9 +29,6 @@ import java.time.LocalDate;
 public class PriceController {
 
 	private final PriceService priceService;
-
-	@Autowired
-	protected PriceConfig priceConfig;
 
 	public PriceController(PriceService priceService) {
 		this.priceService = priceService;
@@ -76,9 +71,9 @@ public class PriceController {
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
-		if (!( priceConfig.getMinpricenodeid().contains(nodeId) && level.equals(PriceEnums.Level.PRICELIST))) {
+		//Filter out request for scottish min price from this endpoint
+		if (!priceService.isRequestForMinPrice(nodeId, level)) {
 			return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
-
 		}
        	return new ResponseEntity<>(null, HttpStatus.OK);
     }
@@ -104,7 +99,8 @@ public class PriceController {
 																					 @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
 																					 @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
-		if (priceConfig.getMinpricenodeid().contains(nodeId) && level.equals(PriceEnums.Level.PRICELIST)) {
+		//Confirm if the request is for scottish min price based on level and nodeid
+		if (priceService.isRequestForMinPrice(nodeId, level)) {
 			return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 		}
 		return new ResponseEntity<>(null, HttpStatus.OK);

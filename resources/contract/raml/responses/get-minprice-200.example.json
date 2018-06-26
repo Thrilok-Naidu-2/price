@@ -3,7 +3,7 @@
   "priceHierarchies": [
     {
       "level": "PRICELIST",
-      "nodeId": "05",
+      "nodeId": "01",
       "priceByCurrency": [
         {
           "currency": "EUR",

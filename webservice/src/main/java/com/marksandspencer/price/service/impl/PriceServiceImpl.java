@@ -3,6 +3,7 @@ package com.marksandspencer.price.service.impl;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
+import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceEnums;
@@ -38,11 +39,14 @@ public class PriceServiceImpl implements PriceService {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	private PriceConfig priceConfig;
 
-	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory) {
+
+	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig) {
 		this.priceRepository = priceRepository;
 		this.priceHelper = priceHelper;
 		this.priceRetrieverFactory = priceRetrieverFactory;
+		this.priceConfig = priceConfig;
 	}
 
 	@Override
@@ -183,6 +187,12 @@ public class PriceServiceImpl implements PriceService {
 			priceHierarchy.setPriceByUnitOfPriceList(filteredUnitOfPriceList);
 		}
 		return priceHierarchy;
+	}
+
+
+	@Override
+	public boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level) {
+		return ( priceConfig.getMinpricenodeid().contains(nodeId) && level.equals(PriceEnums.Level.PRICELIST));
 	}
 
 }
