@@ -108,11 +108,8 @@ public class PriceHelper {
 		if (!pastDatesList.isEmpty()) {
 			sortList(pastDatesList);
 			PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
-
 			List<PriceInfo> modifiedPastDatesList = pastDatesList.stream().filter(priceInfo1 -> !priceInfo1.equals(pastPriceInfo)).collect(Collectors.toList());
-
 			updatedPastDatesList.addAll(modifiedPastDatesList);
-
 		} else {
 			updatedPastDatesList = new ArrayList<>(pastDatesList);
 
@@ -145,7 +142,6 @@ public class PriceHelper {
 	private List<PriceInfo> filterPriceInfoList(final List<PriceInfo> priceInfoList, PriceInfo priceInfo) {
 		List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
 		List<PriceInfo> pastDatesList = new ArrayList<>();
-		List<PriceInfo> overlappingDatesList = new ArrayList<>();
 		for (PriceInfo tempPriceInfo : priceInfoList) {
 			if (isPastPriceInfo(priceInfo, tempPriceInfo)) {
 				pastDatesList.add(tempPriceInfo);
@@ -158,19 +154,6 @@ public class PriceHelper {
 			sortList(pastDatesList);
 			PriceInfo pastPriceInfo = pastDatesList.get(pastDatesList.size() - 1);
 			updatedPriceInfoList.add(pastPriceInfo);
-		//	overlappingDatesList = new ArrayList<>(updatedPriceInfoList);
-//			for (PriceInfo tempPriceInfo : pastDatesList) {
-//				if (!pastPriceInfo.getValidFrom().isBefore(tempPriceInfo.getValidFrom()) && !pastPriceInfo.getValidFrom().isAfter(tempPriceInfo.getValidTo())) {
-//					if (!pastPriceInfo.getConditionType().equals(tempPriceInfo.getConditionType())) {
-//						if (tempPriceInfo.getConditionType().equals(PriceEnums.ConditionType.TPR)) {
-//							overlappingDatesList.add(tempPriceInfo);
-//						} else {
-//							overlappingDatesList.remove(tempPriceInfo);
-//						}
-//
-//					}
-//				}
-//			}
 		}
 		return updatedPriceInfoList;
 	}
