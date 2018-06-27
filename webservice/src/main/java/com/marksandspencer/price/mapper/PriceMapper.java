@@ -24,8 +24,7 @@ public class PriceMapper {
 		} else {
 			mappedPrice.setNodeId(PriceEnums.NOT_DEFINED);
 		}
-		boolean isStore = price.getPriceHierarchies() != null && !price.getPriceHierarchies().isEmpty() && PriceEnums.Level.STORE == price.getPriceHierarchies().get(0).getLevel();
-        if (null != sapSiteCode && null != mappedPrice && isStore ) {
+        if (null != sapSiteCode) {
             mappedPrice.setSapSiteCode(sapSiteCode);
         }
 		mappedPrice.setNodeId(nodeId);
