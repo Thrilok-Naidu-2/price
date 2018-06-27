@@ -23,17 +23,17 @@ public class AzureConfig {
     public static final String EXTRACT_STATUS_RECORD_NAME = "parallelPriceList";
 
     @Bean("azureBlobContextJson")
-    public DataExtractBlobContext retailPriceBlobContextJson(@Value("${storage.blob.resourceContext.azureExtract.blobName}") final String blobName,
-                                                             @Value("${storage.blob.resourceContext.azureExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-                                                             @Value("${storage.blob.resourceContext.azureExtract.containerName}") final String containerName,
+    public DataExtractBlobContext retailPriceBlobContextJson(@Value("${storage.blob.resourceContext.parallelExtract.blobName}") final String blobName,
+                                                             @Value("${storage.blob.resourceContext.parallelExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+                                                             @Value("${storage.blob.resourceContext.parallelExtract.containerName}") final String containerName,
                                                              final RetailPriceExtractProcessingConfig processingConfig) {
         return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
     }
 
     @Bean("azureBlobContextZipped")
-    public DataExtractBlobContext retailPriceBlobContextZipped(@Value("${storage.blob.resourceContext.azureExtract.blobNameZipped}") final String blobName,
-                                                               @Value("${storage.blob.resourceContext.azureExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
-                                                               @Value("${storage.blob.resourceContext.azureExtract.containerName}") final String containerName,
+    public DataExtractBlobContext retailPriceBlobContextZipped(@Value("${storage.blob.resourceContext.parallelExtract.blobNameZipped}") final String blobName,
+                                                               @Value("${storage.blob.resourceContext.parallelExtract.storageAccessPolicyName}") final String storageAccessPolicyName,
+                                                               @Value("${storage.blob.resourceContext.parallelExtract.containerName}") final String containerName,
                                                                final RetailPriceExtractProcessingConfig processingConfig) {
         return new DataExtractBlobContext(blobName, storageAccessPolicyName, containerName, processingConfig);
     }

@@ -41,13 +41,13 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     @Value("${storage.blob.account.endPointSuffix}")
     private String endPointSuffix;
 
-    @Value("${storage.blob.resourceContext.azureExtract.blobName}")
+    @Value("${storage.blob.resourceContext.parallelExtract.blobName}")
     private String blobName;
 
-    @Value("${storage.blob.resourceContext.azureExtract.containerName}")
+    @Value("${storage.blob.resourceContext.parallelExtract.containerName}")
     private String containerName;
 
-    @Value("${storage.blob.resourceContext.azureExtract.storageAccessPolicyName}")
+    @Value("${storage.blob.resourceContext.parallelExtract.storageAccessPolicyName}")
     private String storageAccessPolicyName;
 
     private String accessExpiryInHours = "4";
