@@ -11,7 +11,7 @@ public class CommonUtils {
     }
 
     public static boolean isSapSiteCode(final String nodeId) {
-        return nodeId.length() <= 4;
+        return null != nodeId ? nodeId.length() <= 4 : false;
     }
 
     public static boolean isEmptyString(final String string) {
