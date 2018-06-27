@@ -1,15 +1,16 @@
 package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.service.AzureCli;
-import com.marksandspencer.dataextract.service.AzureService;
+import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
-public class AzureServiceImpl implements AzureService {
+public class ParallelDataextractServiceImpl implements ParallelDataextractService {
 
     private final DataExtractStatusHelper statusHelper;
 
@@ -51,16 +52,18 @@ public class AzureServiceImpl implements AzureService {
 
     private String accessExpiryInHours = "4";
 
-    public AzureServiceImpl(DataExtractStatusHelper statusHelper) {
+    Logger logger = LoggerFactory.getLogger(ParallelDataextractServiceImpl.class);
+
+    public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper) {
         this.statusHelper = statusHelper;
     }
 
     @Override
-    public DataExtractStatus callAzureCli(String salesOrg, String priceList) {
+    public DataExtractStatus extractData(final String priceListId) {
 
-        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
+        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(getUrl(priceListId));
         if (statusHelper.needNewExtract(dataExtractStatus)) {
-            dataExtractStatus = startDataExtractBySalesOrg(salesOrg, priceList);
+            dataExtractStatus = startDataExtractBySalesOrg(priceListId);
 
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
@@ -70,17 +73,18 @@ public class AzureServiceImpl implements AzureService {
         return dataExtractStatus;
     }
 
-    private DataExtractStatus startDataExtractBySalesOrg(String salesOrg, String priceList) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, createUrl(salesOrg, priceList));
-        AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, dbUsername, dbPassword, host, dbName, defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, containerName, storageAccessPolicyName, accessExpiryInHours});
+    private DataExtractStatus startDataExtractBySalesOrg(final String priceList) {
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, getUrl( priceList));
+        logger.info("Starting azure client");
+   //     AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, dbUsername, dbPassword, host, dbName, defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, containerName, storageAccessPolicyName, accessExpiryInHours});
         return dataExtractStatus;
     }
 
-    private String createUrl(String salesOrg, String priceList) {
-        return "/api/prices/v1/dataextract/azure?salesOrg=" + salesOrg + "&priceList=" + priceList;
+    private String getUrl(final String priceListId) {
+        return "/api/prices/v1/dataextract/pricelist?priceListId=" + priceListId;
     }
 
-    private String createQuery(String salesOrg) {
-        return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + salesOrg + "'}}";
+    private String createQuery(final String priceListId) {
+        return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}";
     }
 }
