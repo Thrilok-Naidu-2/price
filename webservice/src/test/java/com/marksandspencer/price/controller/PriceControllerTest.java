@@ -552,6 +552,7 @@ public class PriceControllerTest {
         verify(priceService, never()).getPricesListings(any(Pageable.class));
     }
 
+
     @Test
     public void shouldGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, MINPRICE_NODE_ID, null, null)).thenReturn(PRICE);
@@ -565,5 +566,35 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON));
     }
+
+
+    @Test
+    public void shouldNotGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+        when(priceService.isRequestForMinPrice(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(false);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_MINPRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+
+    @Test
+    public void shouldNotGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+        when(priceService.isRequestForMinPrice(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(true);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
 
 }

@@ -5,6 +5,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceList;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.ProductIds;
+import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.DateUtility;
 import io.swagger.annotations.ApiImplicitParam;
@@ -75,7 +76,7 @@ public class PriceController {
 		if (!priceService.isRequestForMinPrice(nodeId, level)) {
 			return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 		}
-       	return new ResponseEntity<>(null, HttpStatus.OK);
+		return new ResponseEntity<>(new MessageResponse("Please try for min pricing PRICELIST in endpoint /minprice"), HttpStatus.BAD_REQUEST);
     }
 
 	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.GET)
@@ -103,7 +104,7 @@ public class PriceController {
 		if (priceService.isRequestForMinPrice(nodeId, level)) {
 			return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 		}
-		return new ResponseEntity<>(null, HttpStatus.OK);
+		return new ResponseEntity<>(new MessageResponse("Please try for min pricing PRICELIST ,example 02,03"), HttpStatus.BAD_REQUEST);
 	}
 
 }
