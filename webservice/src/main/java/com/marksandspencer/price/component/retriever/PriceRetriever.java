@@ -35,7 +35,9 @@ public abstract class PriceRetriever {
         if (isAvailablePrice(price)) {
             filteredPrice = priceHelper.filterPriceByNodeId(price, mappedNodeId);
         } else if (shouldGetParentHierarchyPrices) {
-            filteredPrice = getParentHierarchyLevelPrice(productId, nodeId);
+            boolean isSapSiteCode = null != nodeId && nodeId.length() == 4;
+            String gln = isSapSiteCode ? getMappedGln(nodeId) : nodeId;
+            filteredPrice = getParentHierarchyLevelPrice(productId, gln);
         }
         return filteredPrice;
     }
