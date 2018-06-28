@@ -16,7 +16,7 @@ public class DataExtractStatusHelper {
 
     private final String extractName;
 
-    public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, String extractName) {
+    public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final DataExtractTimeUtils dataExtractTimeUtils, final String extractName) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
         this.dataExtractTimeUtils = dataExtractTimeUtils;
         this.extractName = extractName;
@@ -26,7 +26,11 @@ public class DataExtractStatusHelper {
         return dataExtractStatusRepository.findByExtractName(extractName);
     }
 
-    public DataExtractStatus setExtractionStatus(ExtractStatus status) {
+    public DataExtractStatus getDataExtractStatusByRequestUrl(final String extractUrl) {
+        return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName , extractUrl );
+    }
+
+    public DataExtractStatus setExtractionStatus(final ExtractStatus status) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
             dataExtractStatus = new DataExtractStatus(extractName, null, null, null);
@@ -39,8 +43,8 @@ public class DataExtractStatusHelper {
         return dataExtractStatus;
     }
 
-    public DataExtractStatus setExtractionStatusAzure(ExtractStatus status, String urlCheck) {
-        DataExtractStatus dataExtractStatus = getDataExtractStatus();
+    public DataExtractStatus setExtractionStatusAzure(final ExtractStatus status, final String urlCheck) {
+        DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
         if (dataExtractStatus == null) {
             dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck);
         }
@@ -52,16 +56,16 @@ public class DataExtractStatusHelper {
         return dataExtractStatus;
     }
 
-    public boolean isDataExtractionRunning(DataExtractStatus dataExtractStatus) {
+    public boolean isDataExtractionRunning(final DataExtractStatus dataExtractStatus) {
         return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
     }
 
-    public boolean needNewExtract(DataExtractStatus dataExtractStatus) {
+    public boolean needNewExtract(final DataExtractStatus dataExtractStatus) {
         if (dataExtractStatus == null) {
             return true;
         }
 
-        ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
+        final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
             case STARTED:
@@ -80,7 +84,7 @@ public class DataExtractStatusHelper {
         }
     }
 
-    private boolean hasExpired(DataExtractStatus dataExtractStatus) {
+    private boolean hasExpired(final DataExtractStatus dataExtractStatus) {
         return dataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime());
     }
 
