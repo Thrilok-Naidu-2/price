@@ -17,16 +17,19 @@ public class AciService {
 
 
     @Async
-    public void startAciContainer(final AciVariables aciVariables) {
-        Azure azure = getAzureInstance(aciVariables.getAzureParameters());
-        AzureParameters azureParameters = aciVariables.getAzureParameters();
+    public void startAciContainer(final AciVariables aciVariables, final AzureParameters azureParameters) {
+        Azure azure = getAzureInstance(azureParameters);
+
+        System.out.println("---------------------");
+        System.out.println(azureParameters.toString());
+        System.out.println("---------------------");
 
         try {
             ContainerGroup containerGroup = azure.containerGroups().define(azureParameters.getAciName())
                     .withRegion(Region.EUROPE_NORTH)
-                    .withNewResourceGroup(aciVariables.getAzureParameters().getResourceGroupName())
+                    .withNewResourceGroup(azureParameters.getResourceGroupName())
                     .withLinux()
-                    .withPublicImageRegistryOnly().withoutVolume()
+                    .withPrivateImageRegistry(azureParameters.getImageRegistryUrl() , azureParameters.getImageRegistryUserId() , azureParameters.getImageRegistryPassword()).withoutVolume()
                     .defineContainerInstance(azureParameters.getAciName())
                     .withImage(azureParameters.getImageName())
                     .withExternalTcpPort(80).withEnvironmentVariables(aciVariables.getEnvironmentVariables())

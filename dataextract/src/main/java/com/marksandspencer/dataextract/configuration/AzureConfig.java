@@ -4,6 +4,7 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
+import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -81,7 +82,22 @@ public class AzureConfig {
 
     @Bean
     public ParallelDataextractService parallelDataextractService(
-            final DataExtractStatusHelper azureExtractDataExtractStatusHelper, final AciService aciService) {
-        return new ParallelDataextractServiceImpl(azureExtractDataExtractStatusHelper, aciService);
+            final DataExtractStatusHelper azureExtractDataExtractStatusHelper, final AciService aciService, final AzureParameters azureParameters) {
+        return new ParallelDataextractServiceImpl(azureExtractDataExtractStatusHelper, aciService, azureParameters);
+    }
+
+    @Bean
+    public AzureParameters azureParameters( @Value("${azure.containerinstance.client}") final String clientId,
+            @Value("${azure.containerinstance.tenantId}") final String tenantId,
+            @Value("${azure.containerinstance.secret}") final String secret,
+            @Value("${azure.containerinstance.subscriptionId}") final String subscriptionId,
+            @Value("${azure.containerinstance.resourceGroupName}") final  String resourceGroupName,
+            @Value("${azure.containerinstance.aciName}") final String aciName,
+            @Value("${azure.containerinstance.imageName}") final String imageName,
+                                            @Value("${azure.containerinstance.imageRegistryUrl}") final String imageRegistryUrl,
+            @Value("${azure.containerinstance.imageRegistryUserId}") final String imageRegistryUserId,
+             @Value("${azure.containerinstance.imageRegistryPassword}") final String imageRegistryPassword
+            ) {
+        return new AzureParameters(clientId, tenantId, secret, subscriptionId, resourceGroupName, aciName, imageName,imageRegistryUrl,imageRegistryUserId,imageRegistryPassword );
     }
 }
