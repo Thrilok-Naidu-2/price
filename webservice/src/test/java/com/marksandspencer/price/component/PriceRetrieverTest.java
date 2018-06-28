@@ -74,6 +74,8 @@ public class PriceRetrieverTest {
 
     private static final String NODE_ID_STORE = "1234";
 
+    private static final String GLN = "1234567896321";
+
     @Before
     public void setup() {
         MockitoAnnotations.initMocks(this);
@@ -99,6 +101,28 @@ public class PriceRetrieverTest {
         final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertThat(actual, is(PRICE_ORGANISATION));
+    }
+
+    @Test
+    public void shouldGetCurrentPriceForStoreAtOrganisationLevelWhenNotAtStoreLevelWhenSapSiteCode() {
+        mockHierarchyTraversingToOrganisation(PRODUCT_ID);
+        when(priceHelper.getPriceListId(GLN)).thenReturn(NODE_ID_ORGANISATION);
+        when(priceHelper.getGln(NODE_ID_STORE)).thenReturn(GLN);
+
+        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
+
+        assertThat(actual, is(PRICE_ORGANISATION));
+    }
+
+    @Test
+    public void shouldGetCurrentPriceForStoreAtPriceListLevelWhenNotAtStoreLevelWhenSapSiteCode() {
+        mockHierarchyTraversingToPriceList(PRODUCT_ID);
+        when(priceHelper.getPriceListId(GLN)).thenReturn(NODE_ID_PRICELIST);
+        when(priceHelper.getGln(NODE_ID_STORE)).thenReturn(GLN);
+
+        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
+
+        assertThat(actual, is(PRICE_PRICELIST));
     }
 
     @Test
