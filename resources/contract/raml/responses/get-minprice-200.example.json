@@ -1,0 +1,36 @@
+{
+  "productId": "000000060121084016",
+  "priceHierarchies": [
+    {
+      "level": "PRICELIST",
+      "nodeId": "02",
+      "priceByCurrency": [
+        {
+          "currency": "EUR",
+          "priceInfoList": [
+            {
+              "validFrom": "2017-05-08",
+              "validTo": "2017-05-27",
+              "amount": "23.00",
+              "conditionType": "TPR",
+              "conditionTypeSap": "VKA0",
+              "markdownIndicator": true,
+              "unitQty": 1,
+              "unitOfPrice": "KGM"
+            },
+            {
+              "validFrom": "2017-05-28",
+              "validTo": "2017-06-27",
+              "amount": "25.00",
+              "conditionType": "Retail",
+              "conditionTypeSap": "VKP0",
+              "markdownIndicator": false,
+              "unitQty": 1,
+              "unitOfPrice": "KGM"
+            }
+          ]
+        }
+      ]
+    }
+   ]
+}
