@@ -88,7 +88,7 @@ azure:
     secret: 72fa117e-ed27-43c0-88b3-9f7d5f39f2d2
     subscriptionId: 4e558c47-f989-4af0-823d-3a11d67a06da
     resourceGroupName:  devaciresourcegroup
-    aciName:  devazurecontainerinstance
+    aciName:  price
     imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.0
     imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
     imageRegistryUserId:  enterprise-services-botman
@@ -145,7 +145,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      retailCollectionName: Price_v13
+      retailCollectionName: Price_Test
       wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
 

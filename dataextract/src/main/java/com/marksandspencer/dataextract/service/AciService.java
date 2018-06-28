@@ -11,6 +11,9 @@ import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.springframework.scheduling.annotation.Async;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 public class AciService {
 
     private final Log logger = LogFactory.getLog(getClass());
@@ -20,21 +23,24 @@ public class AciService {
     public void startAciContainer(final AciVariables aciVariables, final AzureParameters azureParameters) {
         final Azure azure = getAzureInstance(azureParameters);
 
-        System.out.println("---------------------");
-        System.out.println(azureParameters.toString());
-        System.out.println("---------------------");
+        logger.info("---------------------");
+        logger.info(azureParameters.toString());
+        logger.info("---------------------");
+        logger.info("aciVariables.getEnvironmentVariables()"  + aciVariables.getEnvironmentVariables());
+
+        final String currentTime = getCurrentTimestampAsString();
 
         try {
-            final ContainerGroup containerGroup = azure.containerGroups().define(azureParameters.getAciName())
+            final ContainerGroup containerGroup = azure.containerGroups().define(azureParameters.getAciName() + currentTime)
                     .withRegion(Region.EUROPE_NORTH)
                     .withNewResourceGroup(azureParameters.getResourceGroupName())
                     .withLinux()
                     .withPrivateImageRegistry(azureParameters.getImageRegistryUrl() , azureParameters.getImageRegistryUserId() , azureParameters.getImageRegistryPassword()).withoutVolume()
-                    .defineContainerInstance(azureParameters.getAciName())
+                    .defineContainerInstance(azureParameters.getAciName() + currentTime)
                     .withImage(azureParameters.getImageName())
                     .withExternalTcpPort(80).withEnvironmentVariables(aciVariables.getEnvironmentVariables())
                     .attach()
-                    .withDnsPrefix(azureParameters.getAciName())
+             //       .withDnsPrefix(azureParameters.getAciName())
                     .create();
             logger.info("Container Group Id " + containerGroup.id());
         } catch (Exception exception) {
@@ -48,5 +54,10 @@ public class AciService {
                 azureParameters.getTenantId(), azureParameters.getSecret(), AzureEnvironment.AZURE);
         final Azure azure = Azure.authenticate(applicationTokenCredentials).withSubscription(azureParameters.getSubscriptionId());
         return azure;
+    }
+
+    private String getCurrentTimestampAsString() {
+        final LocalDateTime localDateTime =  LocalDateTime.now();
+        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
     }
 }

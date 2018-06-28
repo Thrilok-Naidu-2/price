@@ -105,7 +105,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     }
 
     private String createQuery(final String priceListId) {
-        return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}";
+        return "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}";
     }
 
     public AciVariables createAciVariables(final String priceListId, final String statusId) {
@@ -122,16 +122,18 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         aciEnvironmentVariable.put("username", dbUsername);
         aciEnvironmentVariable.put("password", dbPassword);
         aciEnvironmentVariable.put("database", dbName);
-        aciEnvironmentVariable.put("host", host);
+        aciEnvironmentVariable.put("host", "dev-es-azure-eun-0001-o2trl.azure.mongodb.net");
         aciEnvironmentVariable.put("collection", retailCollectionName);
         aciEnvironmentVariable.put("accountName", accountName);
         aciEnvironmentVariable.put("accountKey", accountKey);
         aciEnvironmentVariable.put("endPointSuffix", retailCollectionName);
-        aciEnvironmentVariable.put("blobName", blobNameWithTimestamp);
+        aciEnvironmentVariable.put("blobName", blobName);
         aciEnvironmentVariable.put("containerName", containerName);
         aciEnvironmentVariable.put("storageAccessPolicyName", storageAccessPolicyName);
         aciEnvironmentVariable.put("accessExpiryInHours", accessExpiryInHours);
-        aciEnvironmentVariable.put("zipBlobName", zipBlobNameWithTimestamp);
+        aciEnvironmentVariable.put("zipBlobName", zippedBlobName);
+        aciEnvironmentVariable.put("defaultEndPoint", defaultEndPoint);
+        aciEnvironmentVariable.put("endPointSuffix", endPointSuffix);
 
         aciEnvironmentVariable.put("statusId", statusId);
         aciEnvironmentVariable.put("query", createQuery(priceListId));
@@ -140,8 +142,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         return aciEnvironmentVariable;
     }
 
-    public String getCurrentTimestampAsString() {
+    private String getCurrentTimestampAsString() {
         final LocalDateTime localDateTime =  LocalDateTime.now();
-        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
+        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
     }
 }
