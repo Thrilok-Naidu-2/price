@@ -76,10 +76,10 @@ storage:
         blobName: wholesaleprice.json
         blobNameZipped: wholesaleprice.json.gz
       parallelExtract:
-        storageAccessPolicyName: wholesalePriceExtractSasPolicy
+        storageAccessPolicyName: parallelPriceExtractSasPolicy
         containerName:  priceaciextracts
-        blobName: wholesalepricetest.json
-        blobNameZipped: wholesalepricetest.json.gz
+        blobName: priceextract.json
+        blobNameZipped: priceextract.json.gz
 ---
 spring:
   profiles: test

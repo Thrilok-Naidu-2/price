@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+import com.marksandspencer.dataextract.service.AciService;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
@@ -74,8 +75,13 @@ public class AzureConfig {
     }
 
     @Bean
+    public AciService aciService() {
+        return new AciService();
+    }
+
+    @Bean
     public ParallelDataextractService parallelDataextractService(
-            final DataExtractStatusHelper azureExtractDataExtractStatusHelper) {
-        return new ParallelDataextractServiceImpl(azureExtractDataExtractStatusHelper);
+            final DataExtractStatusHelper azureExtractDataExtractStatusHelper, final AciService aciService) {
+        return new ParallelDataextractServiceImpl(azureExtractDataExtractStatusHelper, aciService);
     }
 }

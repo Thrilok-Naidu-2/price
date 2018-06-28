@@ -1,11 +1,17 @@
 package com.marksandspencer.dataextract.service.impl;
 
+import com.marksandspencer.dataextract.domain.aci.AciVariables;
+import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.service.AciService;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
@@ -14,14 +20,16 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private final DataExtractStatusHelper statusHelper;
 
+    private final AciService aciService;
+
     @Value("${spring.data.mongodb.retailCollectionName}")
     private String retailCollectionName;
 
- //   @Value("${spring.data.mongodb.username}")
-    private String dbUsername = "botman";
+    @Value("${spring.data.mongodb.username}")
+    private String dbUsername;
 
-//    @Value("${spring.data.mongodb.password}")
-    private String dbPassword = "oWuMP8ps6iY3tYPp";
+    @Value("${spring.data.mongodb.password}")
+    private String dbPassword;
 
     @Value("${spring.data.mongodb.database}")
     private String dbName;
@@ -52,10 +60,15 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private String accessExpiryInHours = "4";
 
+    @Value("${storage.blob.resourceContext.parallelExtract.blobNameZipped}")
+    private String zippedBlobName;
+
+
     Logger logger = LoggerFactory.getLogger(ParallelDataextractServiceImpl.class);
 
-    public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper) {
+    public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper, final AciService aciService) {
         this.statusHelper = statusHelper;
+        this.aciService = aciService;
     }
 
     @Override
@@ -76,6 +89,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private DataExtractStatus startDataExtractBySalesOrg(final String priceList) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, getUrl( priceList));
         logger.info("Starting azure client");
+        aciService.startAciContainer(createAciVariables(priceList, dataExtractStatus.getId()));
    //     AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, dbUsername, dbPassword, host, dbName, defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, containerName, storageAccessPolicyName, accessExpiryInHours});
         return dataExtractStatus;
     }
@@ -86,5 +100,36 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private String createQuery(final String priceListId) {
         return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}";
+    }
+
+    public AciVariables createAciVariables(String priceListId, String statusId) {
+        AzureParameters azureParameters = new AzureParameters();
+        AciVariables aciVariables = new AciVariables();
+        aciVariables.setAzureParameters(azureParameters);
+        aciVariables.setEnvironmentVariables(populateAciEnvironmentVariables(priceListId, statusId));
+        return aciVariables;
+    }
+
+    private Map<String, String> populateAciEnvironmentVariables(final String priceListId, final String statusId) {
+        Map<String, String> aciEnvironmentVariable = new HashMap<>();
+        aciEnvironmentVariable.put("username", dbUsername);
+        aciEnvironmentVariable.put("password", dbPassword);
+        aciEnvironmentVariable.put("database", dbName);
+        aciEnvironmentVariable.put("host", host);
+        aciEnvironmentVariable.put("collection", retailCollectionName);
+        aciEnvironmentVariable.put("accountName", accountName);
+        aciEnvironmentVariable.put("accountKey", accountKey);
+        aciEnvironmentVariable.put("endPointSuffix", retailCollectionName);
+        aciEnvironmentVariable.put("blobName", blobName);
+        aciEnvironmentVariable.put("containerName", containerName);
+        aciEnvironmentVariable.put("storageAccessPolicyName", storageAccessPolicyName);
+        aciEnvironmentVariable.put("accessExpiryInHours", accessExpiryInHours);
+        aciEnvironmentVariable.put("zipBlobName", zippedBlobName);
+
+        aciEnvironmentVariable.put("statusId", statusId);
+        aciEnvironmentVariable.put("query", createQuery(priceListId));
+
+
+        return aciEnvironmentVariable;
     }
 }
