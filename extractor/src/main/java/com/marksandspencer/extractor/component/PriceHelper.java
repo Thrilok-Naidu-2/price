@@ -102,6 +102,7 @@ public class PriceHelper {
 			if (!tempPriceInfo.getValidFrom().isAfter(priceInfo.getValidFrom())) {
 				pastDatesList.add(tempPriceInfo);
 			}
+
 		}
 		List<PriceInfo> updatedPastDatesList = new ArrayList<>();
 		if (!pastDatesList.isEmpty()) {
@@ -141,7 +142,6 @@ public class PriceHelper {
 	private List<PriceInfo> filterPriceInfoList(final List<PriceInfo> priceInfoList, PriceInfo priceInfo) {
 		List<PriceInfo> updatedPriceInfoList = new ArrayList<>();
 		List<PriceInfo> pastDatesList = new ArrayList<>();
-
 		for (PriceInfo tempPriceInfo : priceInfoList) {
 			if (isPastPriceInfo(priceInfo, tempPriceInfo)) {
 				pastDatesList.add(tempPriceInfo);
@@ -227,7 +227,7 @@ public class PriceHelper {
 				updatedMergedPriceInfoList = arrangeEqualValidFromLayers(newPriceInfo, updatedMergedPriceInfoList, priceInfo);
 			} else if (newPriceInfo.getValidFrom().isBefore(priceInfo.getValidFrom()) && (newPriceInfo.getValidTo().isAfter(priceInfo.getValidTo()) || (newPriceInfo.getValidTo().isEqual(priceInfo.getValidTo())))) {
 				updatedMergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, newPriceInfo);
-
+				updatedMergedPriceInfoList.remove(priceInfo);
 			} else if (checkIfNewPriceInfoIsEarlier(newPriceInfo, priceInfo)) {
 				updatedMergedPriceInfoList = arrangeLayersWhenNewPriceInfoIsEarlier(newPriceInfo, updatedMergedPriceInfoList, priceInfo);
 			}

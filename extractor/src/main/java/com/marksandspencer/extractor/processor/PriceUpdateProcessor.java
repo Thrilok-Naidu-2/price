@@ -66,7 +66,7 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
                 Price mergedPrice =  priceAssembler.createMergedPriceInfoList(updatedNewPrice);
                 if (existingPrice == null) {
 
-                    priceRepository.save(mergedPrice);
+                    priceRepositoryImpl.updateHierarchy(mergedPrice);
                     logger.info("Price Saved Successfully");
                 } else {
                     updateExistingPrice(mergedPrice, existingPrice, messageId);

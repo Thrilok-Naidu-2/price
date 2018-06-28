@@ -2,6 +2,7 @@
 
 package com.marksandspencer.price;
 
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.exception.NoPriceFoundException;
@@ -121,7 +122,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetCurrentPrice() {
-		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), nodeId, today));
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), nodeId, today, Constant.SAP_SITE_CODE));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));

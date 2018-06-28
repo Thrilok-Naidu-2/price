@@ -1,7 +1,5 @@
 include 'extractor'
-include 'extractor-wholesaleprice'
 include 'webservice'
 include 'dataextract'
 include 'stackTest'
-include 'outofsequence-processor'
 rootProject.name = 'price-service'

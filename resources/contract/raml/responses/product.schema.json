@@ -30,6 +30,12 @@
                 "type": "string",
                 "maxLength": 13
               },
+              "sapSiteCode": {
+                "description": "legacy site ID from SAP for applications not able to build GLN. Enables applications to request store prices using sapSiteCodes",
+                "type": "string",
+                "minLength": 4,
+                "maxLength": 4
+              },
               "priceByCurrency": {
                 "description": "Used to define currency for the price",
                 "type": "array",

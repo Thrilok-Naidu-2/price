@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.math.BigDecimal;
@@ -584,6 +585,20 @@ public class PriceFactory {
 				)
 		);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_FUTURE, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
+	public static Price getPriceWithNodeIdAndValidityDates(final String nodeId, final LocalDate validFrom, final LocalDate validTo) {
+		final Instant messageTimestamp = DateUtils.parseLocalDateToInstant(validFrom);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(nodeId, messageTimestamp, PriceEnums.Level.PRICELIST,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
+						PriceByCurrencyFactory.buildPriceByCurrency("GBP", new PriceInfoBuilder()
+								.validFrom(validFrom)
+								.validTo(validTo)
+								.build()
+						)
+				)
+		);
+		return buildPrice(messageTimestamp, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
 

@@ -27,6 +27,10 @@ public class PriceListPriceRetriever extends PriceRetriever {
         return priceHelper.getPriceListId(nodeId);
     }
 
+    public String getMappedGln(final String sapSiteCode) {
+        return priceHelper.getGln(sapSiteCode);
+    }
+
     protected PriceEnums.Level getLevel() {
         return level;
     }

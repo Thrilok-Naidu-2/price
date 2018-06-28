@@ -1,6 +1,7 @@
 {
 	"productId": "123400",
 	"nodeId": "1000",
+	"sapSiteCode": "1371",
 	"date": "2018-04-03",
 	"priceByCurrency": [
 		{
