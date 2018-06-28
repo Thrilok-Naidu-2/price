@@ -10,6 +10,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -102,16 +104,19 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}";
     }
 
-    public AciVariables createAciVariables(String priceListId, String statusId) {
-        AzureParameters azureParameters = new AzureParameters();
-        AciVariables aciVariables = new AciVariables();
+    public AciVariables createAciVariables(final String priceListId, final String statusId) {
+        final AzureParameters azureParameters = new AzureParameters();
+        final AciVariables aciVariables = new AciVariables();
         aciVariables.setAzureParameters(azureParameters);
         aciVariables.setEnvironmentVariables(populateAciEnvironmentVariables(priceListId, statusId));
         return aciVariables;
     }
 
     private Map<String, String> populateAciEnvironmentVariables(final String priceListId, final String statusId) {
-        Map<String, String> aciEnvironmentVariable = new HashMap<>();
+        final Map<String, String> aciEnvironmentVariable = new HashMap<>();
+        final String currentTimestamp = getCurrentTimestampAsString();
+        final String blobNameWithTimestamp = currentTimestamp + blobName;
+        final String zipBlobNameWithTimestamp = currentTimestamp + blobName;
         aciEnvironmentVariable.put("username", dbUsername);
         aciEnvironmentVariable.put("password", dbPassword);
         aciEnvironmentVariable.put("database", dbName);
@@ -120,16 +125,21 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         aciEnvironmentVariable.put("accountName", accountName);
         aciEnvironmentVariable.put("accountKey", accountKey);
         aciEnvironmentVariable.put("endPointSuffix", retailCollectionName);
-        aciEnvironmentVariable.put("blobName", blobName);
+        aciEnvironmentVariable.put("blobName", blobNameWithTimestamp);
         aciEnvironmentVariable.put("containerName", containerName);
         aciEnvironmentVariable.put("storageAccessPolicyName", storageAccessPolicyName);
         aciEnvironmentVariable.put("accessExpiryInHours", accessExpiryInHours);
-        aciEnvironmentVariable.put("zipBlobName", zippedBlobName);
+        aciEnvironmentVariable.put("zipBlobName", zipBlobNameWithTimestamp);
 
         aciEnvironmentVariable.put("statusId", statusId);
         aciEnvironmentVariable.put("query", createQuery(priceListId));
 
 
         return aciEnvironmentVariable;
+    }
+
+    public String getCurrentTimestampAsString() {
+        final LocalDateTime localDateTime =  LocalDateTime.now();
+        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
     }
 }
