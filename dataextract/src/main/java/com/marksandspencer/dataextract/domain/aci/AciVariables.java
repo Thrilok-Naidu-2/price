@@ -14,7 +14,7 @@ public class AciVariables {
         return environmentVariables;
     }
 
-    public void setEnvironmentVariables(Map<String, String> environmentVariables) {
+    public void setEnvironmentVariables(final Map<String, String> environmentVariables) {
         this.environmentVariables = environmentVariables;
     }
 }

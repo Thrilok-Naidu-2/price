@@ -94,7 +94,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private DataExtractStatus startDataExtractBySalesOrg(final String priceList) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, getUrl( priceList));
         logger.info("Starting azure client");
-        AciVariables aciVariables = createAciVariables(priceList, dataExtractStatus.getId());
+        final AciVariables aciVariables = createAciVariables(priceList, dataExtractStatus.getId());
         aciService.startAciContainer(aciVariables, azureParameters);
    //     AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, dbUsername, dbPassword, host, dbName, defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, containerName, storageAccessPolicyName, accessExpiryInHours});
         return dataExtractStatus;
@@ -108,8 +108,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}";
     }
 
-    public AciVariables createAciVariables(String priceListId, String statusId) {
-        AciVariables aciVariables = new AciVariables();
+    public AciVariables createAciVariables(final String priceListId, final String statusId) {
+        final AciVariables aciVariables = new AciVariables();
         aciVariables.setEnvironmentVariables(populateAciEnvironmentVariables(priceListId, statusId));
         return aciVariables;
     }

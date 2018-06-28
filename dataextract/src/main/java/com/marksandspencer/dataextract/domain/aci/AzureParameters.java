@@ -42,7 +42,7 @@ public class AzureParameters {
         return clientId;
     }
 
-    public void setClientId(String clientId) {
+    public void setClientId(final String clientId) {
         this.clientId = clientId;
     }
 
@@ -50,7 +50,7 @@ public class AzureParameters {
         return tenantId;
     }
 
-    public void setTenantId(String tenantId) {
+    public void setTenantId(final String tenantId) {
         this.tenantId = tenantId;
     }
 
@@ -58,7 +58,7 @@ public class AzureParameters {
         return secret;
     }
 
-    public void setSecret(String secret) {
+    public void setSecret(final String secret) {
         this.secret = secret;
     }
 
@@ -66,7 +66,7 @@ public class AzureParameters {
         return subscriptionId;
     }
 
-    public void setSubscriptionId(String subscriptionId) {
+    public void setSubscriptionId(final String subscriptionId) {
         this.subscriptionId = subscriptionId;
     }
 
@@ -74,7 +74,7 @@ public class AzureParameters {
         return resourceGroupName;
     }
 
-    public void setResourceGroupName(String resourceGroupName) {
+    public void setResourceGroupName(final String resourceGroupName) {
         this.resourceGroupName = resourceGroupName;
     }
 
@@ -82,7 +82,7 @@ public class AzureParameters {
         return aciName;
     }
 
-    public void setAciName(String aciName) {
+    public void setAciName(final String aciName) {
         this.aciName = aciName;
     }
 
@@ -90,7 +90,7 @@ public class AzureParameters {
         return imageName;
     }
 
-    public void setImageName(String imageName) {
+    public void setImageName(final String imageName) {
         this.imageName = imageName;
     }
 
@@ -98,7 +98,7 @@ public class AzureParameters {
         return imageRegistryUrl;
     }
 
-    public void setImageRegistryUrl(String imageRegistryUrl) {
+    public void setImageRegistryUrl(final String imageRegistryUrl) {
         this.imageRegistryUrl = imageRegistryUrl;
     }
 
@@ -106,7 +106,7 @@ public class AzureParameters {
         return imageRegistryUserId;
     }
 
-    public void setImageRegistryUserId(String imageRegistryUserId) {
+    public void setImageRegistryUserId(final String imageRegistryUserId) {
         this.imageRegistryUserId = imageRegistryUserId;
     }
 
@@ -114,7 +114,7 @@ public class AzureParameters {
         return imageRegistryPassword;
     }
 
-    public void setImageRegistryPassword(String imageRegistryPassword) {
+    public void setImageRegistryPassword(final String imageRegistryPassword) {
         this.imageRegistryPassword = imageRegistryPassword;
     }
 

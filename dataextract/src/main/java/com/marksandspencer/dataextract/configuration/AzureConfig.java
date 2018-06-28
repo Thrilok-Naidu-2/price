@@ -87,7 +87,7 @@ public class AzureConfig {
     }
 
     @Bean
-    public AzureParameters azureParameters( @Value("${azure.containerinstance.client}") final String clientId,
+    public AzureParameters azureParameters(@Value("${azure.containerinstance.client}") final String clientId,
             @Value("${azure.containerinstance.tenantId}") final String tenantId,
             @Value("${azure.containerinstance.secret}") final String secret,
             @Value("${azure.containerinstance.subscriptionId}") final String subscriptionId,
@@ -98,6 +98,6 @@ public class AzureConfig {
             @Value("${azure.containerinstance.imageRegistryUserId}") final String imageRegistryUserId,
              @Value("${azure.containerinstance.imageRegistryPassword}") final String imageRegistryPassword
             ) {
-        return new AzureParameters(clientId, tenantId, secret, subscriptionId, resourceGroupName, aciName, imageName,imageRegistryUrl,imageRegistryUserId,imageRegistryPassword );
+        return new AzureParameters(clientId, tenantId, secret, subscriptionId, resourceGroupName, aciName, imageName , imageRegistryUrl , imageRegistryUserId , imageRegistryPassword );
     }
 }

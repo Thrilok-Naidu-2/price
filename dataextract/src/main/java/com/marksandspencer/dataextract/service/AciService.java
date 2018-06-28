@@ -18,14 +18,14 @@ public class AciService {
 
     @Async
     public void startAciContainer(final AciVariables aciVariables, final AzureParameters azureParameters) {
-        Azure azure = getAzureInstance(azureParameters);
+        final Azure azure = getAzureInstance(azureParameters);
 
         System.out.println("---------------------");
         System.out.println(azureParameters.toString());
         System.out.println("---------------------");
 
         try {
-            ContainerGroup containerGroup = azure.containerGroups().define(azureParameters.getAciName())
+            final ContainerGroup containerGroup = azure.containerGroups().define(azureParameters.getAciName())
                     .withRegion(Region.EUROPE_NORTH)
                     .withNewResourceGroup(azureParameters.getResourceGroupName())
                     .withLinux()
@@ -44,9 +44,9 @@ public class AciService {
     }
 
     private Azure getAzureInstance(final AzureParameters azureParameters) {
-        ApplicationTokenCredentials applicationTokenCredentials = new ApplicationTokenCredentials(azureParameters.getClientId(),
+        final ApplicationTokenCredentials applicationTokenCredentials = new ApplicationTokenCredentials(azureParameters.getClientId(),
                 azureParameters.getTenantId(), azureParameters.getSecret(), AzureEnvironment.AZURE);
-        Azure azure = Azure.authenticate(applicationTokenCredentials).withSubscription(azureParameters.getSubscriptionId());
+        final Azure azure = Azure.authenticate(applicationTokenCredentials).withSubscription(azureParameters.getSubscriptionId());
         return azure;
     }
 }
