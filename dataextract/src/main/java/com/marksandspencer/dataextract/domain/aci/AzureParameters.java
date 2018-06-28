@@ -1,29 +1,42 @@
 package com.marksandspencer.dataextract.domain.aci;
 
-import org.springframework.beans.factory.annotation.Value;
-
 public class AzureParameters {
 
-    @Value("${azure.containerinstance.client}")
+    public AzureParameters(final String clientId, final String tenantId, final String secret, final String subscriptionId, final String resourceGroupName,
+                           final String aciName, final String imageName, final String imageRegistryUrl, final String imageRegistryUserId,
+                           final String imageRegistryPassword) {
+        this.imageName = imageName;
+        this.aciName = aciName;
+        this.subscriptionId = subscriptionId;
+        this.secret = secret;
+        this.tenantId = tenantId;
+        this.clientId = clientId;
+        this.resourceGroupName = resourceGroupName;
+        this.imageRegistryUrl = imageRegistryUrl;
+        this.imageRegistryUserId = imageRegistryUserId;
+        this.imageRegistryPassword = imageRegistryPassword;
+
+    }
+
     private String clientId;
 
-    @Value("${azure.containerinstance.tenantId}")
     private String tenantId;
 
-    @Value("${azure.containerinstance.secret}")
     private String secret;
 
-    @Value("${azure.containerinstance.subscriptionId}")
     private String subscriptionId;
 
-    @Value("${azure.containerinstance.resourceGroupName}")
     private String resourceGroupName;
 
-    @Value("${azure.containerinstance.aciName}")
     private String aciName;
 
-    @Value("${azure.containerinstance.imageName}")
     private String imageName;
+
+    private String imageRegistryUrl;
+
+    private String imageRegistryUserId;
+
+    private String imageRegistryPassword;
 
     public String getClientId() {
         return clientId;
@@ -79,5 +92,45 @@ public class AzureParameters {
 
     public void setImageName(String imageName) {
         this.imageName = imageName;
+    }
+
+    public String getImageRegistryUrl() {
+        return imageRegistryUrl;
+    }
+
+    public void setImageRegistryUrl(String imageRegistryUrl) {
+        this.imageRegistryUrl = imageRegistryUrl;
+    }
+
+    public String getImageRegistryUserId() {
+        return imageRegistryUserId;
+    }
+
+    public void setImageRegistryUserId(String imageRegistryUserId) {
+        this.imageRegistryUserId = imageRegistryUserId;
+    }
+
+    public String getImageRegistryPassword() {
+        return imageRegistryPassword;
+    }
+
+    public void setImageRegistryPassword(String imageRegistryPassword) {
+        this.imageRegistryPassword = imageRegistryPassword;
+    }
+
+    @Override
+    public String toString() {
+        return "AzureParameters{"
+                + "clientId='" + clientId + '\''
+                + "tenantId='" + tenantId + '\''
+                + ",secret='" + secret + '\''
+                + ",subscriptionId='" + subscriptionId + '\''
+                + ",resourceGroupName='" + resourceGroupName + '\''
+                + ", aciName='" + aciName + '\''
+                + ", imageName='" + imageName + '\''
+                + ", imageRegistryUrl='" + imageRegistryUrl + '\''
+                + ", imageRegistryUserId='" + imageRegistryUserId + '\''
+                + ", imageRegistryPassword='" + imageRegistryPassword + '\''
+                + '}';
     }
 }

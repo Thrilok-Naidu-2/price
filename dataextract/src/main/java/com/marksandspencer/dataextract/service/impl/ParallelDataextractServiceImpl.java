@@ -24,6 +24,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private final AciService aciService;
 
+    private final AzureParameters azureParameters;
+
     @Value("${spring.data.mongodb.retailCollectionName}")
     private String retailCollectionName;
 
@@ -68,9 +70,10 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     Logger logger = LoggerFactory.getLogger(ParallelDataextractServiceImpl.class);
 
-    public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper, final AciService aciService) {
+    public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper, final AciService aciService, final AzureParameters azureParameters) {
         this.statusHelper = statusHelper;
         this.aciService = aciService;
+        this.azureParameters = azureParameters;
     }
 
     @Override
@@ -91,7 +94,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private DataExtractStatus startDataExtractBySalesOrg(final String priceList) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, getUrl( priceList));
         logger.info("Starting azure client");
-        aciService.startAciContainer(createAciVariables(priceList, dataExtractStatus.getId()));
+        AciVariables aciVariables = createAciVariables(priceList, dataExtractStatus.getId());
+        aciService.startAciContainer(aciVariables, azureParameters);
    //     AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, dbUsername, dbPassword, host, dbName, defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, containerName, storageAccessPolicyName, accessExpiryInHours});
         return dataExtractStatus;
     }
@@ -104,10 +108,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         return "'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}";
     }
 
-    public AciVariables createAciVariables(final String priceListId, final String statusId) {
-        final AzureParameters azureParameters = new AzureParameters();
-        final AciVariables aciVariables = new AciVariables();
-        aciVariables.setAzureParameters(azureParameters);
+    public AciVariables createAciVariables(String priceListId, String statusId) {
+        AciVariables aciVariables = new AciVariables();
         aciVariables.setEnvironmentVariables(populateAciEnvironmentVariables(priceListId, statusId));
         return aciVariables;
     }
