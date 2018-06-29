@@ -135,4 +135,10 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
+    public static Price getUpdatedPriceList() {
+        final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyWithCurrentAndFutureDates();
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceListPriceHierarchy);
+    }
+
+
 }
