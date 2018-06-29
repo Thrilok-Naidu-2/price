@@ -308,6 +308,38 @@ traits: !include common/common-traits.yaml
               application/json:
                 type: !include responses/get-dataextract-ongoing-response.schema.json
                 example: !include responses/get-dataextract-ongoing-response.example.json
+  /wholesalepricelist:
+    description: Extracting all wholesale prices
+    type: general-types
+    get:
+        displayName: GET_all_wholesale_prices_extract
+        description: Getting the all wholesale prices extract
+        securedBy: basic
+        is: [with-common-error-responses-json]
+        queryParameters:
+            salesOrg:
+              displayName: Sales Org
+              description: Sales Organization
+              type: string
+              required: true
+              example: '6000'
+            priceList:
+              displayName: Price List
+              description: Price List
+              type: string
+              required: true
+              example: '88'
+        responses:
+          201:
+            body:
+              application/json:
+                type: !include responses/get-dataextract-completed-response.schema.json
+                example: !include responses/get-dataextract-completed-response.example.json
+          202:
+            body:
+              application/json:
+                type: !include responses/get-dataextract-ongoing-response.schema.json
+                example: !include responses/get-dataextract-ongoing-response.example.json
 /minPrice:
   description: |
     This returns the price records as set up by the user against the pricelist for Scottish minimum alcohol pricing
