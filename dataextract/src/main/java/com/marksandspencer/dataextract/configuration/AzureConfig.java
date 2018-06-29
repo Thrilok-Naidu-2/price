@@ -87,18 +87,11 @@ public class AzureConfig {
     }
 
     @Bean
-    public AzureParameters azureParameters(@Value("${azure.containerinstance.client}") final String clientId,
-            @Value("${azure.containerinstance.tenantId}") final String tenantId,
-            @Value("${azure.containerinstance.secret}") final String secret,
-            @Value("${azure.containerinstance.subscriptionId}") final String subscriptionId,
-            @Value("${azure.containerinstance.resourceGroupName}") final  String resourceGroupName,
-            @Value("${azure.containerinstance.aciName}") final String aciName,
-            @Value("${azure.containerinstance.imageName}") final String imageName,
-            @Value("${azure.containerinstance.imageRegistryUrl}") final String imageRegistryUrl,
-            @Value("${azure.containerinstance.imageRegistryUserId}") final String imageRegistryUserId,
-             @Value("${azure.containerinstance.imageRegistryPassword}") final String imageRegistryPassword
-            ) {
-        return new AzureParameters(clientId, tenantId, secret, subscriptionId, resourceGroupName, aciName, imageName , imageRegistryUrl ,
-                imageRegistryUserId , imageRegistryPassword );
+    public AzureParameters azureParameters(@Value("${azure.containerinstance.client}") final String clientId, @Value("${azure.containerinstance.tenantId}") final String tenantId,
+                                           @Value("${azure.containerinstance.secret}") final String secret,  @Value("${azure.containerinstance.subscriptionId}") final String subscriptionId,
+                                           @Value("${azure.containerinstance.resourceGroupName}") final  String resourceGroupName, @Value("${azure.containerinstance.aciName}") final String aciName,
+                                           @Value("${azure.containerinstance.imageName}") final String imageName, @Value("${azure.containerinstance.imageRegistryUrl}") final String imageRegistryUrl,
+                                           @Value("${azure.containerinstance.imageRegistryUserId}") final String imageRegistryUserId, @Value("${azure.containerinstance.imageRegistryPassword}") final String imageRegistryPassword) {
+        return new AzureParameters(clientId, tenantId, secret, subscriptionId, resourceGroupName, aciName, imageName , imageRegistryUrl , imageRegistryUserId , imageRegistryPassword );
     }
 }
