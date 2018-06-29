@@ -29,10 +29,10 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     @Value("${spring.data.mongodb.retailCollectionName}")
     private String retailCollectionName;
 
-    @Value("${spring.data.mongodb.username}")
+    @Value("${spring.data.mongodb.username:#{null}}")
     private String dbUsername;
 
-    @Value("${spring.data.mongodb.password}")
+    @Value("${spring.data.mongodb.password:#{null}}")
     private String dbPassword;
 
     @Value("${spring.data.mongodb.database}")
@@ -40,6 +40,9 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     @Value("${spring.data.mongodb.host}")
     private String host;
+
+    @Value("${spring.data.mongodb.customClusterUrl:#{null}}")
+    private String clusterUrl;
 
     @Value("${storage.blob.account.defaultEndPointProtocol}")
     private String defaultEndPoint;
@@ -104,9 +107,9 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     }
 
     private String createPriceListQuery(final String priceListId) {
-        return "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'"+priceListId+"'}},{'$addFields':{'productId':'$_id'}}," +
-                "{'$project':{'_id':0}},{'$project':{'_class':0}},{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList':0}}," +
-                "{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList':0}}";
+        return "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}},{'$addFields':{'productId':'$_id'}},"
+                + "{'$project':{'_id':0}},{'$project':{'_class':0}},{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList':0}},"
+                + "{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList':0}}";
     }
 
 
@@ -120,17 +123,17 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private Map<String, String> populateAciEnvironmentVariables(final String priceListId, final String statusId) {
         final Map<String, String> aciEnvironmentVariable = new HashMap<>();
         final String currentTimestamp = getCurrentTimestampAsString();
-        final String blobNameWithTimestamp = currentTimestamp + blobName;
-        final String zipBlobNameWithTimestamp = currentTimestamp + blobName;
+        final String blobNameWithTimestamp = currentTimestamp + "-" + blobName;
+        final String zipBlobNameWithTimestamp = currentTimestamp + "-" + zippedBlobName;
         aciEnvironmentVariable.put("username", dbUsername);
         aciEnvironmentVariable.put("password", dbPassword);
         aciEnvironmentVariable.put("database", dbName);
-        aciEnvironmentVariable.put("host", "dev-es-azure-eun-0001-o2trl.azure.mongodb.net");
+        aciEnvironmentVariable.put("host", clusterUrl);
         aciEnvironmentVariable.put("collection", retailCollectionName);
         aciEnvironmentVariable.put("accountName", accountName);
         aciEnvironmentVariable.put("accountKey", accountKey);
         aciEnvironmentVariable.put("endPointSuffix", retailCollectionName);
-        aciEnvironmentVariable.put("blobName", blobName);
+        aciEnvironmentVariable.put("blobName", blobName );
         aciEnvironmentVariable.put("containerName", containerName);
         aciEnvironmentVariable.put("storageAccessPolicyName", storageAccessPolicyName);
         aciEnvironmentVariable.put("accessExpiryInHours", accessExpiryInHours);
@@ -147,6 +150,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private String getCurrentTimestampAsString() {
         final LocalDateTime localDateTime =  LocalDateTime.now();
-        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
+        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
     }
 }
