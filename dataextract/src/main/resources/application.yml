@@ -57,6 +57,8 @@ processing:
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 1
+  parallelPriceExtract:
+    extractInterval:  1
 
 storage:
   blob:
