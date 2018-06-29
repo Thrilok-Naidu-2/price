@@ -83,16 +83,11 @@ storage:
 
 azure:
   containerinstance:
-    client: accbef1b-6007-4ec7-aef8-4f40a8af4e27
-    tenantId: bd5c6713-7399-4b31-be79-78f2d078e543
-    secret: 72fa117e-ed27-43c0-88b3-9f7d5f39f2d2
-    subscriptionId: 4e558c47-f989-4af0-823d-3a11d67a06da
-    resourceGroupName:  devaciresourcegroup
     aciName:  price
     imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.0
     imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
     imageRegistryUserId:  enterprise-services-botman
-    imageRegistryPassword:  deaf83b61ec909bdaef8330deb35e069570326a5
+
 ---
 spring:
   profiles: test
@@ -117,6 +112,7 @@ spring:
       retailCollectionName: Price_v13
       wholesaleCollectionName: Price_Wholesale_v16
       authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
 security:
   azureConn: true
@@ -135,6 +131,10 @@ storage:
         containerName: stage-priceextracts
       wholesalePriceExtract:
         containerName: stage-priceextracts
+
+azure:
+  containerinstance:
+    resourceGroupName:  stageaciresourcegroup
 
 ---
 spring:
@@ -148,6 +148,7 @@ spring:
       retailCollectionName: Price_Test
       wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
 security:
   azureConn: true
@@ -165,6 +166,11 @@ storage:
         containerName: dev-priceextracts
       wholesalePriceExtract:
         containerName: dev-priceextracts
+
+azure:
+  containerinstance:
+    resourceGroupName:  devaciresourcegroup
+
 ---
 spring:
   profiles: prod
@@ -177,6 +183,7 @@ spring:
       authentication-database: admin
       retailCollectionName: Price_v12
       wholesaleCollectionName: Price_Wholesale_v12
+      customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
 
 security:
   azureConn: true
@@ -194,4 +201,9 @@ storage:
         containerName: prod-priceextracts
       wholesalePriceExtract:
         containerName: prod-priceextracts
+
+azure:
+  containerinstance:
+    resourceGroupName:  prodaciresourcegroup
+
 ---
