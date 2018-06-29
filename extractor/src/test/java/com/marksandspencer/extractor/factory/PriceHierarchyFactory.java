@@ -47,7 +47,7 @@ public class PriceHierarchyFactory {
 	}
 
 	public static PriceHierarchy buildFilteredPriceWithOutletSite() {
-		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfo()));
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactoryBuilder.buildPriceInfo()));
 		return buildPriceHierarchy(NODE_ID_Z205, priceByUnitOfPrice);
 	}
 
