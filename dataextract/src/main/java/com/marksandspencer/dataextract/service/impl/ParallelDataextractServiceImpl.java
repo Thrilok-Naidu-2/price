@@ -96,7 +96,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         logger.info("Starting azure client");
         final AciVariables aciVariables = createAciVariables(priceList, dataExtractStatus.getId());
         aciService.startAciContainer(aciVariables, azureParameters);
-   //     AzureCli.main(new String[] { createQuery(priceList), retailCollectionName, dbUsername, dbPassword, host, dbName, defaultEndPoint, accountName, accountKey, endPointSuffix, blobName, containerName, storageAccessPolicyName, accessExpiryInHours});
         return dataExtractStatus;
     }
 
@@ -104,9 +103,13 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         return "/api/prices/v1/dataextract/pricelist?priceListId=" + priceListId;
     }
 
-    private String createQuery(final String priceListId) {
-        return "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}";
+    private String createPriceListQuery(final String priceListId) {
+        return "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'"+priceListId+"'}},{'$addFields':{'productId':'$_id'}}," +
+                "{'$project':{'_id':0}},{'$project':{'_class':0}},{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList':0}}," +
+                "{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList':0}}";
     }
+
+
 
     public AciVariables createAciVariables(final String priceListId, final String statusId) {
         final AciVariables aciVariables = new AciVariables();
@@ -136,7 +139,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         aciEnvironmentVariable.put("endPointSuffix", endPointSuffix);
 
         aciEnvironmentVariable.put("statusId", statusId);
-        aciEnvironmentVariable.put("query", createQuery(priceListId));
+        aciEnvironmentVariable.put("query", createPriceListQuery(priceListId));
 
 
         return aciEnvironmentVariable;
