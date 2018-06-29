@@ -106,7 +106,6 @@ public class PriceRetrieverTest {
     @Test
     public void shouldGetCurrentPriceForStoreAtOrganisationLevelWhenNotAtStoreLevelWhenSapSiteCode() {
         mockHierarchyTraversingToOrganisation(PRODUCT_ID);
-        when(priceHelper.getPriceListId(GLN)).thenReturn(NODE_ID_ORGANISATION);
         when(priceHelper.getGln(NODE_ID_STORE)).thenReturn(GLN);
 
         final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
