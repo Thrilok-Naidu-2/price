@@ -89,6 +89,7 @@ azure:
     imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.0
     imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
     imageRegistryUserId:  enterprise-services-botman
+    resourceGroupName:  localaciresourcegroup
 
 ---
 spring:
