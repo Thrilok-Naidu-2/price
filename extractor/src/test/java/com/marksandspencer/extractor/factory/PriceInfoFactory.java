@@ -9,7 +9,7 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
-public class PriceInfoFactoryBuilder {
+public class PriceInfoFactory {
 
 	private static final LocalDate VALID_FROM_DATE_1 = LocalDate.parse("2017-05-12");
 
