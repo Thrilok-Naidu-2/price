@@ -1,6 +1,9 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.dataextract.configuration.AzureProcessingConfig;
+import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
@@ -9,17 +12,35 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import org.apache.commons.lang3.NotImplementedException;
-import org.springframework.http.HttpStatus;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 
+import org.springframework.http.HttpStatus;
 import java.time.Instant;
 
+
 public class ResponseBuilder {
+
+    @Value("${storage.blob.resourceContext.parallelExtract.storageAccessPolicyName}")
+    public String storageAccessPolicyName;
+
+    @Value("${storage.blob.resourceContext.parallelExtract.containerName}")
+    public  String containerName;
+
+    @Autowired
+    public AzureProcessingConfig processingConfig;
+
+    @Autowired
+    public CloudBlobService cloudBlobService;
 
     private final DataExtractTimeUtils dataExtractTimeUtils;
 
     private final BlobManager blobManagerJson;
 
     private final BlobManager blobManagerZipped;
+
+    public static final String PARALLEL_PRICE = "parallelPriceList";
 
     public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils,
                            final BlobManager blobManagerJson,
@@ -94,23 +115,33 @@ public class ResponseBuilder {
     }
 
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
+        OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime();
-
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
 
-        final OngoingResponse response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
+        if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
+            final BlobManager blobManager = getBlobManager(getDataextractBlobContext(dataExtractStatus));
+            final BlobManager zippedBlobManager = getBlobManager(getZippedDataextractBlobContext(dataExtractStatus));
+            response = new OngoingResponse(extractStatus, getSharedAccessUrl(blobManager) , getSharedAccessUrl(zippedBlobManager), startedAt, expectedAt);
+        } else {
+            response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
+        }
 
         return response;
     }
 
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
-
+        CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
-
         final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
 
-        final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
-
+        if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
+            final BlobManager blobManager = getBlobManager(getDataextractBlobContext(dataExtractStatus));
+            final BlobManager zippedBlobManager = getBlobManager(getZippedDataextractBlobContext(dataExtractStatus));
+            response = new CompletedResponse(ExtractStatus.COMPLETED, getSharedAccessUrl(blobManager), getSharedAccessUrl(zippedBlobManager), createdAt, expiresAt);
+        } else {
+            response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
+        }
         return response;
     }
 
@@ -129,4 +160,23 @@ public class ResponseBuilder {
     private String getZippedSasUrl() {
         return blobManagerZipped.getSharedAccessSignatureUriWithPolicy();
     }
+
+    private String getSharedAccessUrl(final BlobManager blobManager) {
+        return blobManager.getSharedAccessSignatureUriWithPolicy();
+    }
+
+    private DataExtractBlobContext getDataextractBlobContext(final DataExtractStatus dataExtractStatus) {
+        return new DataExtractBlobContext(dataExtractStatus.getBlobName() , storageAccessPolicyName, containerName, processingConfig);
+    }
+
+    public DataExtractBlobContext getZippedDataextractBlobContext(final DataExtractStatus dataExtractStatus) {
+        return new DataExtractBlobContext(dataExtractStatus.getZippedBlobName() , storageAccessPolicyName, containerName, processingConfig);
+    }
+
+    private BlobManager getBlobManager(final DataExtractBlobContext blobContext) {
+        return new BlobManager(cloudBlobService, blobContext);
+    }
+
+
 }
+
