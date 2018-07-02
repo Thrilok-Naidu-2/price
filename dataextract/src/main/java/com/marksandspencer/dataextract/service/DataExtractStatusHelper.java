@@ -5,6 +5,9 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
@@ -15,6 +18,12 @@ public class DataExtractStatusHelper {
     private final DataExtractTimeUtils dataExtractTimeUtils;
 
     private final String extractName;
+
+    private final String dataextractExtension = ".json";
+
+    private final String zippedDataextractExtension = ".json.gz";
+
+    private final String parallelExtractName = "extract";
 
     public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final DataExtractTimeUtils dataExtractTimeUtils, final String extractName) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
@@ -50,7 +59,8 @@ public class DataExtractStatusHelper {
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
-
+        dataExtractStatus.setBlobName(parallelExtractName + getCurrentTimestampAsString() + dataextractExtension);
+        dataExtractStatus.setZippedBlobName(parallelExtractName + getCurrentTimestampAsString() + zippedDataextractExtension );
         dataExtractStatusRepository.save(dataExtractStatus);
 
         return dataExtractStatus;
@@ -90,5 +100,10 @@ public class DataExtractStatusHelper {
 
     public String getExtractName() {
         return extractName;
+    }
+
+    private String getCurrentTimestampAsString() {
+        final LocalDateTime localDateTime =  LocalDateTime.now();
+        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
     }
 }

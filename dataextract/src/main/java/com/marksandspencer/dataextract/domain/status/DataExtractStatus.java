@@ -28,6 +28,10 @@ public class DataExtractStatus {
 
     private String extractUrl;
 
+    private String blobName;
+
+    private String zippedBlobName;
+
     public String getId() {
         return id;
     }
@@ -68,6 +72,23 @@ public class DataExtractStatus {
         this.extractUrl = extractUrl;
     }
 
+
+    public String getBlobName() {
+        return blobName;
+    }
+
+    public void setBlobName(final String blobName) {
+        this.blobName = blobName;
+    }
+
+    public String getZippedBlobName() {
+        return zippedBlobName;
+    }
+
+    public void setZippedBlobName(final String zippedBlobName) {
+        this.zippedBlobName = zippedBlobName;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -82,6 +103,8 @@ public class DataExtractStatus {
                 .append(extractTime, that.extractTime)
                 .append(extractStatus, that.extractStatus)
                 .append(extractUrl, that.extractUrl)
+                .append(blobName, that.blobName)
+                .append(zippedBlobName, that.zippedBlobName)
                 .isEquals();
     }
 
@@ -93,6 +116,8 @@ public class DataExtractStatus {
                 .append(extractTime)
                 .append(extractStatus)
                 .append(extractUrl)
+                .append(blobName)
+                .append(zippedBlobName)
                 .toHashCode();
     }
 
@@ -104,6 +129,8 @@ public class DataExtractStatus {
                 + ", extractTime=" + extractTime
                 + ", extractStatus=" + extractStatus
                 + ", extractUrl='" + extractUrl + '\''
+                + ", blobName='" + blobName + '\''
+                + ", zippedBlobName='" + zippedBlobName + '\''
                 + '}';
     }
 }

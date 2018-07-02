@@ -70,6 +70,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     @Value("${storage.blob.resourceContext.parallelExtract.blobNameZipped}")
     private String zippedBlobName;
 
+    private DataExtractStatus dataExtractStatus;
 
     Logger logger = LoggerFactory.getLogger(ParallelDataextractServiceImpl.class);
 
@@ -95,7 +96,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     }
 
     private DataExtractStatus startDataExtractBySalesOrg(final String priceList) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, getUrl( priceList));
+        dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, getUrl( priceList));
         logger.info("Starting azure client");
         final AciVariables aciVariables = createAciVariables(priceList, dataExtractStatus.getId());
         aciService.startAciContainer(aciVariables, azureParameters);
@@ -123,8 +124,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private Map<String, String> populateAciEnvironmentVariables(final String priceListId, final String statusId) {
         final Map<String, String> aciEnvironmentVariable = new HashMap<>();
         final String currentTimestamp = getCurrentTimestampAsString();
-        final String blobNameWithTimestamp = currentTimestamp + "-" + blobName;
-        final String zipBlobNameWithTimestamp = currentTimestamp + "-" + zippedBlobName;
         aciEnvironmentVariable.put("username", dbUsername);
         aciEnvironmentVariable.put("password", dbPassword);
         aciEnvironmentVariable.put("database", dbName);
@@ -133,11 +132,11 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         aciEnvironmentVariable.put("accountName", accountName);
         aciEnvironmentVariable.put("accountKey", accountKey);
         aciEnvironmentVariable.put("endPointSuffix", retailCollectionName);
-        aciEnvironmentVariable.put("blobName", blobName );
+        aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
         aciEnvironmentVariable.put("containerName", containerName);
         aciEnvironmentVariable.put("storageAccessPolicyName", storageAccessPolicyName);
         aciEnvironmentVariable.put("accessExpiryInHours", accessExpiryInHours);
-        aciEnvironmentVariable.put("zipBlobName", zippedBlobName);
+        aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
         aciEnvironmentVariable.put("defaultEndPoint", defaultEndPoint);
         aciEnvironmentVariable.put("endPointSuffix", endPointSuffix);
 
