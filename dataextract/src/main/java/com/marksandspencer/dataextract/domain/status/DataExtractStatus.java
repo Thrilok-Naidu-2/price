@@ -103,8 +103,6 @@ public class DataExtractStatus {
                 .append(extractTime, that.extractTime)
                 .append(extractStatus, that.extractStatus)
                 .append(extractUrl, that.extractUrl)
-                .append(blobName, that.blobName)
-                .append(zippedBlobName, that.zippedBlobName)
                 .isEquals();
     }
 
@@ -116,8 +114,6 @@ public class DataExtractStatus {
                 .append(extractTime)
                 .append(extractStatus)
                 .append(extractUrl)
-                .append(blobName)
-                .append(zippedBlobName)
                 .toHashCode();
     }
 
