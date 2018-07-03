@@ -1,1 +1,0 @@
-extractor/src/main/resources/application-credentials.yml
