@@ -1,6 +1,8 @@
 price:
   apiKey: DummyKey
   endpoint: http://localhost
+  #Adding minpricenoid to filter nodeids for Z202,Z203(scottish minimum price for alcohol) pricelist
+  minpricenodeid: 02,03
 security:
   azureConn: false
   ignored: /metrics
@@ -44,7 +46,7 @@ spring:
       host: dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001
+      database: prod-es-0001
       authentication-database: admin
       collectionName: Price_v14
       wholesalePriceCollectionName: Price_Wholesale_v13
