@@ -148,7 +148,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      retailCollectionName: Price_Test
+      retailCollectionName: Price_v13
       wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
