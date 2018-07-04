@@ -42,6 +42,8 @@ dependencies {
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
     compile "org.apache.httpcomponents:httpclient:4.3.6"
 
+    compile 'com.microsoft.azure:azure:1.10.0'
+
     testCompile "junit:junit:4.12"
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
