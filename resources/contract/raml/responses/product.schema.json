@@ -103,10 +103,6 @@
                               "UNKNOWN",
                               "NotDefined"
                             ]
-                          },
-                          "markdownIndicator": {
-                            "description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd",
-                            "type": "boolean"
                           }
                         },
                         "required": [
