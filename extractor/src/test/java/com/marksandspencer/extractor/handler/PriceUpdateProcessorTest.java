@@ -13,7 +13,6 @@ import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
-import com.marksandspencer.utils.datetime.InstantUtils;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -157,14 +156,11 @@ public class PriceUpdateProcessorTest {
 	public void shouldSaveOutOfSequenceOffset() {
 		final Price newPrice = PriceListPriceFactory.buildPriceWithoutMergedPriceInfo();
 		final Price mergedPrice = PriceListPriceFactory.buildPrice();
-		final Price existing = PriceListPriceFactory.buildPriceWithoutMergedPriceInfo();
-		existing.getPriceHierarchies().get(0).setLastUpdated(InstantUtils.fromIsoDateTime("2018-02-01T00:00:00Z"));
+		final Price existing = PriceListPriceFactory.buildPriceWithOutOfSequence();
 		when(priceRepository.findByProductId(anyString())).thenReturn(existing);
-		//when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
 		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
 		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
-		//doNothing().when(outOfSequenceOffsetRepository).save(isA(OutOfSequenceOffset.class));
 		when(outOfSequenceOffsetRepository.save(isA(OutOfSequenceOffset.class))).thenReturn(isA(OutOfSequenceOffset.class));
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 		verify(outOfSequenceOffsetRepository, times(1)).save(isA(OutOfSequenceOffset.class));

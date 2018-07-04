@@ -1,9 +1,9 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import java.time.Instant;

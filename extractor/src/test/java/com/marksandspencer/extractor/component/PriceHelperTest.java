@@ -156,7 +156,7 @@ public class PriceHelperTest {
 		final Price existingPrice = MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice();
 		final Price mergedPrice = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
 		final PriceHierarchy existingPriceListPriceHierarchy = existingPrice.getPriceHierarchies().get(0);
-		final Price expected = PriceListPriceFactory.getUpdatedPriceList();
+		final Price expected = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
 
 		ReflectionTestUtils.setField(priceArranger, "priceValidityDatesHandler", priceValidityDatesHandler);
 		ReflectionTestUtils.setField(priceHelper, "priceArranger", priceArranger);

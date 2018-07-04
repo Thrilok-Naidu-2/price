@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.I0036Message;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.parser.PriceParserFactory;
 import com.marksandspencer.extractor.processor.AbstractPriceUpdateProcessor;
 import com.marksandspencer.extractor.processor.PriceMessageProcessor;
@@ -25,7 +26,6 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.List;
 import java.util.Map;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Collections;
 
@@ -74,12 +74,7 @@ public class OutOfSequencePriceMessageHandlerTest {
     public void shouldHandleOutOfSequencePriceMessage() {
         final String messageFromFile = FileUtils.readFile("I0036_sample.xml");
         final ConsumerRecord record = new ConsumerRecord("I0036", 0, 2L, null, messageFromFile);
-        OutOfSequenceOffset outOfSequenceOffset =  new OutOfSequenceOffset();
-        List<String> offsets = new ArrayList<>();
-        offsets.add("1");
-        offsets.add("2");
-        offsets.add("3");
-        outOfSequenceOffset.setOffset(offsets);
+        OutOfSequenceOffset outOfSequenceOffset = OutOfSequencePriceFactory.buildOutOfSequenceOffset();
         List<Price> priceList = Collections.emptyList();
         Map<String, Class> messageClasses = new HashMap<>();
         messageClasses.put("I0036", I0036Message.class);
