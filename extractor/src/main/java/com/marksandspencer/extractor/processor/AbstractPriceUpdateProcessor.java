@@ -2,25 +2,20 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import org.apache.commons.collections.map.HashedMap;
 import org.jboss.logging.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.method.P;
 
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
 
 public abstract class AbstractPriceUpdateProcessor {
+
+	public static final String EMPTY_STRING = " ";
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -72,7 +67,7 @@ public abstract class AbstractPriceUpdateProcessor {
 			PriceInfo pastPriceInfo = priceInfoList.get(i);
 			PriceInfo priceInfo = priceInfoList.get(i + 1);
 			if (!pastPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS).equals(priceInfo.getValidFrom())) {
-				logger.warn("Non contiguous prices found " + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() + " " + pastPriceInfo.getValidTo() + " " + priceInfo.getConditionTypeSap() + " PriceInfo :" + priceInfo.getValidFrom() + " " + priceInfo.getValidTo());
+				logger.warn("Non contiguous prices found " + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() + EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap() + " PriceInfo :" + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
 			}
 		}
 	}
@@ -83,7 +78,7 @@ public abstract class AbstractPriceUpdateProcessor {
 			for (int j = i + 1; j <= priceInfoList.size() - 1; j++) {
 				PriceInfo priceInfo = priceInfoList.get(j);
 				if (!isNotOverlapping(pastPriceInfo, priceInfo)) {
-					logger.warn("Overlapping prices found " + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() + " " + pastPriceInfo.getValidTo() + " " + priceInfo.getConditionTypeSap() + " PriceInfo :" + priceInfo.getValidFrom() + " " + priceInfo.getValidTo());
+					logger.warn("Overlapping prices found " + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() + EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap() + " PriceInfo :" + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
 				}
 			}
 		}
