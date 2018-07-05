@@ -74,8 +74,8 @@ public abstract class AbstractPriceUpdateProcessor {
 			PriceInfo priceInfo = priceInfoList.get(i + 1);
 			if (!pastPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS).equals(priceInfo.getValidFrom())) {
 				logger.warn(NON_CONTIGUOUS_PRICES_FOUND + pastPriceInfo.getConditionTypeSap() + PRICE_INFO + pastPriceInfo.getValidFrom()
-						+ EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap() + " PriceInfo :" +
-						priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
+						+ EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap() + PRICE_INFO
+						+ priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
 			}
 		}
 	}
@@ -86,9 +86,9 @@ public abstract class AbstractPriceUpdateProcessor {
 			for (int j = i + 1; j <= priceInfoList.size() - 1; j++) {
 				PriceInfo priceInfo = priceInfoList.get(j);
 				if (!isNotOverlapping(pastPriceInfo, priceInfo)) {
-					logger.warn(OVERLAPPING_PRICES_FOUND + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() +
-							EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap() +
-							" PriceInfo :" + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
+					logger.warn(OVERLAPPING_PRICES_FOUND + pastPriceInfo.getConditionTypeSap() + PRICE_INFO + pastPriceInfo.getValidFrom()
+							+ EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap()
+							+PRICE_INFO + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
 				}
 			}
 		}
