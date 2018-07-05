@@ -6,6 +6,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
+import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.service.WholesalePriceService;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -27,6 +28,8 @@ import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -61,6 +64,9 @@ public class WholeSalePriceAcceptanceTest {
     @MockBean(name = "wholesalePriceService")
     private WholesalePriceService mockWholesalePriceService;
 
+    @MockBean(name = "priceService")
+    private PriceService mockPriceService;
+
     private final String productId = "123400";
 
     private final String nodeId = "2002";
@@ -90,6 +96,7 @@ public class WholeSalePriceAcceptanceTest {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
         wholeSalePricePath = baseUrl + port + priceServiceUri + wholesaleServiceUri + productId + "/" + level + "/" + nodeId;
+        when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
     @Test

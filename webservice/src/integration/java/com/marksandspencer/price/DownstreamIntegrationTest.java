@@ -2,6 +2,7 @@
 
 package com.marksandspencer.price;
 
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.RetailPrice;
@@ -182,13 +183,16 @@ public class DownstreamIntegrationTest {
 	// wholesale price test case
 
     @Test
-    public void getWholeSalePrice() {
-        given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + testWholesaleService.getProductId() + "/" + testWholesaleService.getPriceHierarchies().get(0).getLevel() + "/" + testWholesaleService.getPriceHierarchies().get(0).getNodeId())
+	public void getWholeSalePrice() {
+		testWholesaleService.getPriceHierarchies().get(0).setNodeId(Constant.whiteListPriceLists[0]);
+		wholesalePriceRepository.save(testWholesaleService);
 
-                .then()
-                .statusCode(200)
-                .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
-    }
+		given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + testWholesaleService.getProductId() + "/" + testWholesaleService.getPriceHierarchies().get(0).getLevel() + "/" + testWholesaleService.getPriceHierarchies().get(0).getNodeId())
+
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+	}
 
 }
 

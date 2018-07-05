@@ -3,6 +3,7 @@ package com.marksandspencer.price.service.impl;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -25,6 +26,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -205,6 +207,46 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level) {
 		return ( priceConfig.getMinpricenodeid().contains(nodeId) && level.equals(PriceEnums.Level.PRICELIST));
+	}
+
+	public boolean isValidNodeId(String nodeId, PriceEnums.Level level, String retailOrWholeSale) {
+
+		if (Constant.WHOLESALE_PRICE.equals(retailOrWholeSale)) {
+			return nodeId != null ? nodeId.length() == 2 && Arrays.asList(Constant.whiteListPriceLists).contains(nodeId) ? true : false : false;
+		}
+
+		switch (level) {
+			case STORE:
+				return isValidStoreId(nodeId);
+			case PRICELIST:
+				boolean isPriceListId = null != nodeId ? nodeId.length() == 2 : false;
+				if (isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId) ) {
+					return true;
+				}
+				break;
+			case ORGANISATION:
+				return true;
+			default:
+		}
+		return false;
+	}
+
+	public boolean isValidStoreId(final String nodeId) {
+		PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(PriceEnums.Level.STORE, true);
+		boolean notStoreId = null != nodeId ? nodeId.length() != 4 && nodeId.length() != 13 : true;
+		try {
+			if (notStoreId) {
+				return false;
+			} else if (CommonUtils.isSapSiteCode(nodeId)) {
+				priceRetriever.getMappedGln(nodeId);
+				return true;
+			} else {
+				priceRetriever.getMappedSiteCode(nodeId);
+				return true;
+			}
+		} catch (NoPriceFoundException e) {
+			return false;
+		}
 	}
 
 }
