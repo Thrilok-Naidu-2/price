@@ -1,33 +1,98 @@
 package com.marksandspencer.extractor.processor;
 
+import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import org.apache.commons.collections.map.HashedMap;
 import org.jboss.logging.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.method.P;
 
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public abstract class AbstractPriceUpdateProcessor {
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public void processPriceList(List<Price> priceList, String messageId, String topic, String offset) {
-        final int priceSize = (priceList != null ? priceList.size() : 0);
+	@Autowired
+	PriceHelper priceHelper;
 
-        logger.info(priceSize + " prices found.");
+	public void processPriceList(List<Price> priceList, String messageId, String topic, String offset) {
+		final int priceSize = (priceList != null ? priceList.size() : 0);
 
-        if (priceSize > 0) {
-            logger.info("Now attempting to save all " + priceSize + " prices found");
-            int index = 1;
-            for (Price price : priceList) {
-                MDC.put("productID", price.getProductId());
-                logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
-                processLatestPrices(price, messageId, topic, offset);
-                index++;
-            }
-        }
-    }
+		logger.info(priceSize + " prices found.");
 
-    abstract void processLatestPrices(final Price newPrice, String messageId, String topic, String offset);
+		if (priceSize > 0) {
+			logger.info("Now attempting to save all " + priceSize + " prices found");
+			int index = 1;
+			for (Price price : priceList) {
+				MDC.put("productID", price.getProductId());
+				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
+				validatePrices(price);
+				processLatestPrices(price, messageId, topic, offset);
+				index++;
+			}
+		}
+	}
+
+	private void validatePrices(Price price) {
+		price.getPriceHierarchies().stream().forEach(priceHierarchy -> checkForNonContiguousPriceHierarchy(priceHierarchy));
+	}
+
+	private void checkForNonContiguousPriceHierarchy(PriceHierarchy priceHierarchy) {
+
+		priceHierarchy.getPriceByUnitOfPriceList().stream().forEach(priceByUnitOfPrice -> checkForNonContiguousPriceByUnitOfPrice(priceByUnitOfPrice));
+	}
+
+	private void checkForNonContiguousPriceByUnitOfPrice(PriceByUnitOfPrice priceByUnitOfPrice) {
+
+		priceByUnitOfPrice.getPriceByCurrency().stream().forEach(priceByCurrency ->
+		{
+			priceHelper.sortList(priceByCurrency.getVkp0PriceInfoList());
+			priceHelper.sortList(priceByCurrency.getVka0PriceInfoList());
+			checkForNonContiguousDates(priceByCurrency.getVkp0PriceInfoList());
+			checkForOverlappingDates(priceByCurrency.getVkp0PriceInfoList());
+			checkForOverlappingDates(priceByCurrency.getVka0PriceInfoList());
+		});
+
+	}
+
+	private void checkForNonContiguousDates(List<PriceInfo> priceInfoList) {
+		for (int i = 0; i < priceInfoList.size() - 1; i++) {
+			PriceInfo pastPriceInfo = priceInfoList.get(i);
+			PriceInfo priceInfo = priceInfoList.get(i + 1);
+			if (!pastPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS).equals(priceInfo.getValidFrom())) {
+				logger.warn("Non contiguous prices found " + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() + " " + pastPriceInfo.getValidTo() + " " + priceInfo.getConditionTypeSap() + " PriceInfo :" + priceInfo.getValidFrom() + " " + priceInfo.getValidTo());
+			}
+		}
+	}
+
+	private void checkForOverlappingDates(List<PriceInfo> priceInfoList) {
+		for (int i = 0; i < priceInfoList.size() - 1; i++) {
+			PriceInfo pastPriceInfo = priceInfoList.get(i);
+			for (int j = i + 1; j <= priceInfoList.size() - 1; j++) {
+				PriceInfo priceInfo = priceInfoList.get(j);
+				if (!isNotOverlapping(pastPriceInfo, priceInfo)) {
+					logger.warn("Overlapping prices found " + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() + " " + pastPriceInfo.getValidTo() + " " + priceInfo.getConditionTypeSap() + " PriceInfo :" + priceInfo.getValidFrom() + " " + priceInfo.getValidTo());
+				}
+			}
+		}
+	}
+
+	private boolean isNotOverlapping(final PriceInfo pastPriceInfo, final PriceInfo priceInfo) {
+		return priceInfo.getValidFrom().isAfter(pastPriceInfo.getValidFrom()) && priceInfo.getValidFrom().isAfter(pastPriceInfo.getValidTo());
+	}
+
+	abstract void processLatestPrices(final Price newPrice, String messageId, String topic, String offset);
 
 }

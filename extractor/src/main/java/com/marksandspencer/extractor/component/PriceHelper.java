@@ -89,7 +89,7 @@ public class PriceHelper {
 		return updatedMergedPriceInfoList;
 	}
 
-	private void sortList(final List<PriceInfo> updatedMergedPriceInfoList) {
+	public void sortList(final List<PriceInfo> updatedMergedPriceInfoList) {
 		Collections.sort(updatedMergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 	}
 
