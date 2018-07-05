@@ -17,6 +17,12 @@ public abstract class AbstractPriceUpdateProcessor {
 
 	public static final String EMPTY_STRING = " ";
 
+	public static final String NON_CONTIGUOUS_PRICES_FOUND = "Non contiguous prices found ";
+
+	public static final String OVERLAPPING_PRICES_FOUND = "Overlapping prices found ";
+
+	public static final String PRICE_INFO = " PriceInfo :";
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
@@ -67,7 +73,9 @@ public abstract class AbstractPriceUpdateProcessor {
 			PriceInfo pastPriceInfo = priceInfoList.get(i);
 			PriceInfo priceInfo = priceInfoList.get(i + 1);
 			if (!pastPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS).equals(priceInfo.getValidFrom())) {
-				logger.warn("Non contiguous prices found " + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() + EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap() + " PriceInfo :" + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
+				logger.warn(NON_CONTIGUOUS_PRICES_FOUND + pastPriceInfo.getConditionTypeSap() + PRICE_INFO + pastPriceInfo.getValidFrom()
+						+ EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap() + " PriceInfo :" +
+						priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
 			}
 		}
 	}
@@ -78,7 +86,9 @@ public abstract class AbstractPriceUpdateProcessor {
 			for (int j = i + 1; j <= priceInfoList.size() - 1; j++) {
 				PriceInfo priceInfo = priceInfoList.get(j);
 				if (!isNotOverlapping(pastPriceInfo, priceInfo)) {
-					logger.warn("Overlapping prices found " + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() + EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap() + " PriceInfo :" + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
+					logger.warn(OVERLAPPING_PRICES_FOUND + pastPriceInfo.getConditionTypeSap() + " PriceInfo :" + pastPriceInfo.getValidFrom() +
+							EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap() +
+							" PriceInfo :" + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
 				}
 			}
 		}
