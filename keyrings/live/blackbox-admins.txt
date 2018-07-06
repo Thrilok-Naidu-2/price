@@ -7,12 +7,15 @@ bibin.mathew@marks-and-spencer.com
 blackbox-registry-ci@mainframe-services.marks-and-spencer.com
 deepak.sisupalan@mnscorp.net
 elizabeth.colgate@marksandspencer.com
+hail.jacob@tcs.com
 hisham.hassanpm@marks-and-spencer.com
 hishamhassan.pm@tcs.com
 janos.nagy@marks-and-spencer.com
+jerin.constant@tcs.com
 john.harvey@mnscorp.net
 liam.smith@mnscorp.net
 michael.george@mnscorp.net
+n.george@tcs.com
 oluwagbemileke.afariogun@mnscorp.net
 renganayaki.k.parathalwar@mnscorp.net
 richard.hammans@mnscorp.net
@@ -23,9 +26,11 @@ Rohiini.Nagarajan@mnscorp.net
 rohiini.nagarajan@tcs.com
 sachin.shetty@marksandspencer.com
 sean.oneill@marksandspencer.com
+stan.fraser@mnscorp.net
 steven.gonsalvez@marksandspencer.com
 sudheesh.kongad@mnscorp.net
 sureshbabu.ramadoss@mnscorp.net
 suresh.ramadoss@tcs.com
 vikram.kamath@marks-and-spencer.com
 zak.bowyer@marks-and-spencer.com
+zak.bowyer@mnscorp.net

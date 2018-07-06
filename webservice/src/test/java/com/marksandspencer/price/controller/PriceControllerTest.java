@@ -1,5 +1,6 @@
 package com.marksandspencer.price.controller;
 
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.exception.NoPriceFoundException;
@@ -71,7 +72,11 @@ public class PriceControllerTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_LISTING_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-listing-200.example.json";
 
+    private static final String CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON = "contract/raml/responses/get-minprice-200.schema.json";
+
     private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
+
+    private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapStorePrice(PriceFactory.getStorePrice(), Constant.GLN, Constant.SAP_SITE_CODE);
 
     private static final Price PRICE_2 = PriceMapper.mapPrice(PriceFactory.getPrice(PRODUCT_ID_2));
 
@@ -97,6 +102,8 @@ public class PriceControllerTest {
 
     private static final String ORGANISATION_PRICES_PATH = "/api/prices/v1/retailPrice/ORGANISATION/1000";
 
+    private static final String RETAIL_MINPRICE_PATH = "/api/prices/v1/minPrice/123400/PRICELIST/01";
+
     private static final String PATH_PARAM_PRODUCT_ID = "productId";
 
     private static final String PATH_PARAM_LEVEL = "level";
@@ -112,6 +119,8 @@ public class PriceControllerTest {
     private static final String ORGANISATION_NODE_ID = "1000";
 
     private static final String CURRENT_PRICE_PATH = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + OUTLET_NODE_ID;
+
+    private static final String MINPRICE_NODE_ID = "01";
 
     @Before
     public void setup() {
@@ -384,6 +393,19 @@ public class PriceControllerTest {
     }
 
     @Test
+    public void shouldGetStorePriceWithSapSiteCode() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, null, null)).thenReturn(PRICE_WITH_SAPSITECODE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(STORE_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+    }
+
+    @Test
     public void shouldGetStorePriceByProductIdAndStartDateAndEndDatePriceHierarchy() {
         LocalDate startDate = LocalDate.now().minus(1, ChronoUnit.MONTHS);
         LocalDate endDate = LocalDate.now().minus(1, ChronoUnit.MONTHS);
@@ -403,6 +425,21 @@ public class PriceControllerTest {
     @Test
     public void shouldGetStorePricesByProductIdAndStartDateAndEndDatePriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(STORE_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGetStorePricesWithSapSiteCode() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, null, null)).thenReturn(PRICE_WITH_SAPSITECODE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -497,7 +534,7 @@ public class PriceControllerTest {
     public void shouldGetCurrentPrice() {
         LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
 
-        when(priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), ORGANISATION_NODE_ID, today));
+        when(priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), ORGANISATION_NODE_ID, today, Constant.SAP_SITE_CODE));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -545,5 +582,50 @@ public class PriceControllerTest {
 
         verify(priceService, never()).getPricesListings(any(Pageable.class));
     }
+
+
+    @Test
+    public void shouldGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, MINPRICE_NODE_ID, null, null)).thenReturn(PRICE);
+        when(priceService.isRequestForMinPrice(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(true);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_MINPRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON));
+    }
+
+
+    @Test
+    public void shouldNotGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+        when(priceService.isRequestForMinPrice(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(false);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_MINPRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+
+    @Test
+    public void shouldNotGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+        when(priceService.isRequestForMinPrice(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(true);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
 
 }

@@ -19,6 +19,7 @@ import java.util.List;
 @JsonPropertyOrder( {
 		"productId",
 		"nodeId",
+		"sapSiteCode",
 		"date",
 		"priceByCurrency",
 		"unitOfPrice",
@@ -34,6 +35,9 @@ public class Price {
 	private String nodeId;
 
 	@JsonProperty
+	private String sapSiteCode;
+
+	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@Field(value = "date")
 	private LocalDate date;
@@ -46,7 +50,7 @@ public class Price {
 	private PriceEnums.UnitOfPrice unitOfPrice;
 
 	@JsonProperty
-	private boolean markdownIndicator;
+	private Boolean markdownIndicator;
 
 	public String getProductId() {
 		return productId;
@@ -58,6 +62,14 @@ public class Price {
 
 	public String getNodeId() {
 		return nodeId;
+	}
+
+	public String getSapSiteCode() {
+		return sapSiteCode;
+	}
+
+	public void setSapSiteCode(String sapSiteCode) {
+		this.sapSiteCode = sapSiteCode;
 	}
 
 	public void setNodeId(String nodeId) {
@@ -88,11 +100,11 @@ public class Price {
 		this.unitOfPrice = unitOfPrice;
 	}
 
-	public boolean isMarkdownIndicator() {
+	public Boolean isMarkdownIndicator() {
 		return markdownIndicator;
 	}
 
-	public void setMarkdownIndicator(boolean markdownIndicator) {
+	public void setMarkdownIndicator(Boolean markdownIndicator) {
 		this.markdownIndicator = markdownIndicator;
 	}
 
@@ -109,6 +121,7 @@ public class Price {
 				.append(markdownIndicator, price.markdownIndicator)
 				.append(productId, price.productId)
 				.append(nodeId, price.nodeId)
+				.append(sapSiteCode, price.sapSiteCode)
 				.append(date, price.date)
 				.append(priceByCurrency, price.priceByCurrency)
 				.append(unitOfPrice, price.unitOfPrice)
@@ -120,6 +133,7 @@ public class Price {
 		return new HashCodeBuilder(17, 37)
 				.append(productId)
 				.append(nodeId)
+				.append(sapSiteCode)
 				.append(date)
 				.append(priceByCurrency)
 				.append(unitOfPrice)
@@ -132,6 +146,7 @@ public class Price {
 		return new ToStringBuilder(this)
 				.append("productId", productId)
 				.append("nodeId", nodeId)
+				.append("sapSiteCode", sapSiteCode)
 				.append("date", date)
 				.append("priceByCurrency", priceByCurrency)
 				.append("unitOfPrice", unitOfPrice)

@@ -4,6 +4,7 @@
     {
       "level": "ORGANISATION",
       "nodeId": "1000",
+      "sapSiteCode": "1371",
       "priceByCurrency": [
         {
           "currency": "GBP",

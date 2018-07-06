@@ -57,6 +57,8 @@ processing:
       #The following parameters take effect only if testMode is enabled
       firstChunkNo: 0
       maxNumOfChunks: 1
+  parallelPriceExtract:
+    extractInterval:  1
 
 storage:
   blob:
@@ -75,6 +77,19 @@ storage:
         containerName:  priceextracts
         blobName: wholesaleprice.json
         blobNameZipped: wholesaleprice.json.gz
+      parallelExtract:
+        storageAccessPolicyName: parallelPriceExtractSasPolicy
+        containerName:  priceaciextracts
+        blobName: priceextract.json
+        blobNameZipped: priceextract.json.gz
+
+azure:
+  containerinstance:
+    aciName:  price
+    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.0
+    imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
+    imageRegistryUserId:  enterprise-services-botman
+    resourceGroupName:  localaciresourcegroup
 
 ---
 spring:
@@ -84,6 +99,10 @@ spring:
       port: 12345
   artemis:
       mode: embedded
+  mongodb:
+    embedded:
+      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      version: 3.6.4
 ---
 spring:
   profiles: stage
@@ -94,8 +113,9 @@ spring:
       username: botman
       database: stage-es-0001
       retailCollectionName: Price_v13
-      wholesaleCollectionName: Price_Wholesale_v12
+      wholesaleCollectionName: Price_Wholesale_v16
       authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
 security:
   azureConn: true
@@ -114,6 +134,10 @@ storage:
         containerName: stage-priceextracts
       wholesalePriceExtract:
         containerName: stage-priceextracts
+
+azure:
+  containerinstance:
+    resourceGroupName:  stageaciresourcegroup
 
 ---
 spring:
@@ -125,8 +149,9 @@ spring:
       username: botman
       database: dev-es-0001
       retailCollectionName: Price_v13
-      wholesaleCollectionName: Price_wholesale_v2
+      wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
 security:
   azureConn: true
@@ -144,6 +169,11 @@ storage:
         containerName: dev-priceextracts
       wholesalePriceExtract:
         containerName: dev-priceextracts
+
+azure:
+  containerinstance:
+    resourceGroupName:  devaciresourcegroup
+
 ---
 spring:
   profiles: prod
@@ -156,6 +186,7 @@ spring:
       authentication-database: admin
       retailCollectionName: Price_v12
       wholesaleCollectionName: Price_Wholesale_v12
+      customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
 
 security:
   azureConn: true
@@ -173,4 +204,9 @@ storage:
         containerName: prod-priceextracts
       wholesalePriceExtract:
         containerName: prod-priceextracts
+
+azure:
+  containerinstance:
+    resourceGroupName:  prodaciresourcegroup
+
 ---

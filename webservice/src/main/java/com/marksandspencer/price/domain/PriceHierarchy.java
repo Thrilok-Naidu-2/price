@@ -26,6 +26,10 @@ public class PriceHierarchy {
     private String nodeId;
 
     @JsonProperty
+    @Field(value = "sapSiteCode")
+    private String sapSiteCode;
+
+    @JsonProperty
     @Field(value = "priceByUnitOfPriceList")
     private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
 
@@ -53,6 +57,14 @@ public class PriceHierarchy {
         this.nodeId = nodeId;
     }
 
+    public String getSapSiteCode() {
+        return sapSiteCode;
+    }
+
+    public void setSapSiteCode(String sapSiteCode) {
+        this.sapSiteCode = sapSiteCode;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -64,6 +76,7 @@ public class PriceHierarchy {
         return new EqualsBuilder()
                 .append(level, price.level)
                 .append(nodeId, price.nodeId)
+                .append(sapSiteCode, price.sapSiteCode)
                 .append(priceByUnitOfPriceList, price.priceByUnitOfPriceList)
                 .isEquals();
     }
@@ -73,6 +86,7 @@ public class PriceHierarchy {
         return new HashCodeBuilder(17, 37)
                 .append(level)
                 .append(nodeId)
+                .append(sapSiteCode)
                 .append(priceByUnitOfPriceList)
                 .toHashCode();
     }
@@ -81,6 +95,7 @@ public class PriceHierarchy {
     public String toString() {
         return "PriceHierarchy{"
                 + "nodeId='" + nodeId + '\''
+                + "sapSiteCode='" + sapSiteCode + '\''
                 + "level='" + level + '\''
                 + ", priceByUnitOfPriceList=" + priceByUnitOfPriceList.toString()
                 + '}';

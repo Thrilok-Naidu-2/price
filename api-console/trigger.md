@@ -9,3 +9,4 @@
 * trigger for nexus deploy
 * trigger a new build
 * trigger api console 4
+* trigger for set version of console

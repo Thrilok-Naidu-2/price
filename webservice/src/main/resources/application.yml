@@ -1,6 +1,8 @@
 price:
   apiKey: DummyKey
   endpoint: http://localhost
+  #Adding minpricenoid to filter nodeids for Z202,Z203(scottish minimum price for alcohol) pricelist
+  minpricenodeid: 02,03
 security:
   azureConn: false
   ignored: /metrics
@@ -11,7 +13,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_v13
+      collectionName: Price_v14
       wholesalePriceCollectionName: Price_Wholesale_v12
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -41,12 +43,13 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001
+      database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v13
+      collectionName: Price_v14
+      wholesalePriceCollectionName: Price_Wholesale_v13
 
 security:
   azureConn: true
@@ -61,7 +64,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v14
+      collectionName: Price_v16
+      wholesalePriceCollectionName: Price_Wholesale_v16
 
 security:
   azureConn: true
@@ -77,6 +81,7 @@ spring:
       database: prod-es-0001
       authentication-database: admin
       collectionName: Price_v12
+      wholesalePriceCollectionName: Price_Wholesale_v12
 
 security:
   azureConn: true

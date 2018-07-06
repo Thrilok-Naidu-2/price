@@ -68,7 +68,7 @@ public class PriceUpdateProcessorTest {
 		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
 		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
-		verify(priceRepository, times(1)).save(mergedPrice);
+		verify(priceRepositoryImpl, times(1)).updateHierarchy(mergedPrice);
 	}
 
 	@Test

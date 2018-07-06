@@ -22,6 +22,8 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String FILENAME_PRICES_PRICELIST_FUTURE_RECORDS = "sample-price-pricelist-future-records.xml";
 
+    private static final String FILENAME_PRICES_PRICELIST_FUTURE_CLOSING_OLD_PRICE = "sample-price-pricelist-future-closing-old-price.xml";
+
     private static final Price FULL_PRICE = PriceListPriceFactory.buildPrice();
 
     @Test
@@ -62,6 +64,17 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
         processMessages();
 
         expect(FULL_PRICE);
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldUpdatePrice_PriceList_ClosingOldPrice() throws Exception {
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_FUTURE_CLOSING_OLD_PRICE);
+        processMessages();
+
+        expect(PriceListPriceFactory.buildPriceWithPastAndFutureDates());
 
         assertActualIsExpected();
     }

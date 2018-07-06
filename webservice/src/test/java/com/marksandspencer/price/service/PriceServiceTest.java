@@ -3,6 +3,7 @@ package com.marksandspencer.price.service;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
+import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -20,10 +21,12 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+import static junit.framework.Assert.assertFalse;
 import static junit.framework.TestCase.assertTrue;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.isOneOf;
@@ -82,11 +85,16 @@ public class PriceServiceTest {
 
     private final PriceRetrieverFactory priceRetrieverFactory = mock(PriceRetrieverFactory.class);
 
-    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory);
+    private PriceConfig priceConfig = mock(com.marksandspencer.price.configuration.PriceConfig.class);
+
+    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig);
 
     private static final String OUTLET_NODE_ID = "05";
 
     private static final String STORE_NODE_ID = "0000012345";
+
+
+
 
     @Before
     public void setup() {
@@ -343,6 +351,16 @@ public class PriceServiceTest {
     private void mockPriceRetrieverResponseForNoPrice() {
         mockPriceRetrieverFactory();
         when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
+    }
+
+    @Test
+    public void validateisRequestForMinPrice() {
+        when(priceConfig.getMinpricenodeid()).thenReturn(new ArrayList<String>(Arrays.asList("01", "02")));
+        assertTrue(priceService.isRequestForMinPrice("01", PriceEnums.Level.PRICELIST));
+        assertFalse(priceService.isRequestForMinPrice("05", PriceEnums.Level.PRICELIST));
+        assertFalse(priceService.isRequestForMinPrice("02", PriceEnums.Level.ORGANISATION));
+        assertFalse(priceService.isRequestForMinPrice("02", PriceEnums.Level.STORE));
+
     }
 
 }

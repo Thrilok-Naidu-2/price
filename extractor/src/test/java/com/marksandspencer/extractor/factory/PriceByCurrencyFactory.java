@@ -90,4 +90,12 @@ public class PriceByCurrencyFactory {
 		return buildPriceByCurrencyWithoutMergedPriceInfoList(CURRENCY_DEFAULT, Arrays.asList(vkp0PriceInfoList));
 	}
 
+	public static PriceByCurrency buildPriceByCurrencyWhenVkp0IsDifferentFromMergedLayer(final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList) {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setCurrency(CURRENCY_DEFAULT);
+		priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
+		priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+		priceByCurrency.setMergedPriceInfoList(mergedPriceInfoList);
+		return priceByCurrency;
+	}
 }

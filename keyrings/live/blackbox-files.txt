@@ -1,6 +1,1 @@
-dataextract/src/main/resources/application-credentials.yml
-extractor/src/main/resources/application-credentials.yml
-extractor-wholesaleprice/src/main/resources/application-credentials.yml
-stackTest/src/stackTest/resources/application-credentials.yml
-webservice/src/main/resources/application-credentials.yml
-outofsequence-processor/src/main/resources/application-credentials.yml
+stackTest/src/stackTest/resources/priceservice_keystore.jks
