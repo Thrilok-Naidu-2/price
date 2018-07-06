@@ -34,7 +34,11 @@ public class PriceFactory {
 
 	private static final LocalDate VALID_FROM_CREATED_TIMESTAMP_RETAIL_TPR = LocalDate.parse("2017-12-13");
 
+	private static final String FIRST_DIRC_PRICE_MESSAGE_ID = "a9ad69ec3d6611e884f800001a80b5be";
+
 	private static final String DIRC_PRICE_MESSAGE_ID = "bbdf526d558911e7b73900001a7602af";
+
+	private static final String LAST_DIRC_PRICE_MESSAGE_ID = "cbdf526d558911e7b73900001a7602af";
 
 	private static final String PRICELIST_MESSAGE_ID = "590DB8B204D00970E10080000A9044F0";
 
@@ -350,7 +354,7 @@ public class PriceFactory {
 				.amount(new BigDecimal(DIRC_AMOUNT_20))
 				.priceTypeCondition(RETAIL)
 				.markdownIndicator(false)
-				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC.minus(2, ChronoUnit.MINUTES))
 				.messageId(DIRC_PRICE_MESSAGE_ID)
 				.build());
 		mergedPriceInfo.add(new PriceInfoBuilder()
@@ -361,7 +365,7 @@ public class PriceFactory {
 				.markdownIndicator(true)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
-				.messageId(DIRC_PRICE_MESSAGE_ID)
+				.messageId(LAST_DIRC_PRICE_MESSAGE_ID)
 				.build());
 		mergedPriceInfo.add(new PriceInfoBuilder()
 				.validFrom(VALID_FROM_DATE_APR_16)
@@ -369,7 +373,7 @@ public class PriceFactory {
 				.amount(new BigDecimal(DIRC_AMOUNT_30))
 				.priceTypeCondition(RETAIL)
 				.markdownIndicator(false)
-				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC.minus(2, ChronoUnit.MINUTES))
 				.messageId(DIRC_PRICE_MESSAGE_ID)
 				.build());
 
@@ -380,7 +384,7 @@ public class PriceFactory {
 						.amount(new BigDecimal(DIRC_AMOUNT_20))
 						.priceTypeCondition(RETAIL)
 						.markdownIndicator(false)
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC.minus(2, ChronoUnit.MINUTES))
 						.messageId(DIRC_PRICE_MESSAGE_ID)
 						.build(),
 				new PriceInfoBuilder()
@@ -391,7 +395,7 @@ public class PriceFactory {
 						.markdownIndicator(true)
 						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
 						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
-						.messageId(DIRC_PRICE_MESSAGE_ID)
+						.messageId(LAST_DIRC_PRICE_MESSAGE_ID)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_APR_15)
@@ -399,7 +403,7 @@ public class PriceFactory {
 						.amount(new BigDecimal(DIRC_AMOUNT_30))
 						.priceTypeCondition(RETAIL)
 						.markdownIndicator(false)
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
+						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC.minus(2, ChronoUnit.MINUTES))
 						.messageId(DIRC_PRICE_MESSAGE_ID)
 						.build()
 		);

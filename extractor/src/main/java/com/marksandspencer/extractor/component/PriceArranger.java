@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -18,34 +19,35 @@ public class PriceArranger {
     @Autowired
     private PriceValidityDatesHandler priceValidityDatesHandler;
 
-    public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList) {
+    public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final String messageId, final Instant lastUpdated) {
         final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
         if (!highPriorityPriceInfoList.isEmpty()) {
             mergedPriceInfoList.addAll(highPriorityPriceInfoList);
-            final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(lowPriorityPriceInfoList, highPriorityPriceInfoList);
+            final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(lowPriorityPriceInfoList, highPriorityPriceInfoList, messageId, lastUpdated);
             mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);
             Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
         } else {
             mergedPriceInfoList.addAll(lowPriorityPriceInfoList);
+            //TO set old message id and timestamp
         }
         return mergedPriceInfoList;
     }
 
-    private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList) {
+    private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final String messageId, final Instant lastUpdated) {
         final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList);
-        final List<PriceInfo> mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods);
+        final List<PriceInfo> mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods, messageId, lastUpdated);
         return mergedPriceInfoList;
     }
 
-    private List<PriceInfo> slotPriceInfoValidityDatesIntoTimePeriods(final List<PriceInfo> priceInfoList, final List<PeriodOfTime> timePeriodList) {
-        return priceInfoList.stream().map(priceInfo -> slotPriceInfoValidityDatesIntoTimePeriods(priceInfo, timePeriodList)).flatMap(slottedPriceInfoList -> slottedPriceInfoList.stream()).collect(Collectors.toList());
+    private List<PriceInfo> slotPriceInfoValidityDatesIntoTimePeriods(final List<PriceInfo> priceInfoList, final List<PeriodOfTime> timePeriodList, final String messageId, final Instant lastUpdated) {
+        return priceInfoList.stream().map(priceInfo -> slotPriceInfoValidityDatesIntoTimePeriods(priceInfo, timePeriodList, messageId, lastUpdated)).flatMap(slottedPriceInfoList -> slottedPriceInfoList.stream()).collect(Collectors.toList());
     }
 
-    private List<PriceInfo> slotPriceInfoValidityDatesIntoTimePeriods(final PriceInfo priceInfo, final List<PeriodOfTime> timePeriodList) {
-        return timePeriodList.stream().map(timePeriod -> slotPriceInfoValidityDatesIntoTimePeriod(priceInfo, timePeriod)).filter(Objects::nonNull).collect(Collectors.toList());
+    private List<PriceInfo> slotPriceInfoValidityDatesIntoTimePeriods(final PriceInfo priceInfo, final List<PeriodOfTime> timePeriodList, final String messageId, final Instant lastUpdated) {
+        return timePeriodList.stream().map(timePeriod -> slotPriceInfoValidityDatesIntoTimePeriod(priceInfo, timePeriod, messageId, lastUpdated)).filter(Objects::nonNull).collect(Collectors.toList());
     }
 
-    private PriceInfo slotPriceInfoValidityDatesIntoTimePeriod(final PriceInfo priceInfo, final PeriodOfTime timePeriod) {
+    private PriceInfo slotPriceInfoValidityDatesIntoTimePeriod(final PriceInfo priceInfo, final PeriodOfTime timePeriod, final String messageId, final Instant lastUpdated) {
         final LocalDate timePeriodStart = timePeriod.getStart();
         final LocalDate timePeriodEnd = timePeriod.getEnd();
         final LocalDate validFrom = priceInfo.getValidFrom();
@@ -69,7 +71,25 @@ public class PriceArranger {
             newPriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, updatedValidFrom, updatedValidTo);
         }
 
+
+        //Here is the place to set old message id and timestamp if no change in price info dates
+        if (!isPriceUnchanged(priceInfo, newPriceInfo)) {
+//            newPriceInfo.setLastUpdated();
+//            newPriceInfo.setMessageId();
+//        }
+//        else{
+            newPriceInfo.setLastUpdated(lastUpdated);
+            newPriceInfo.setMessageId(messageId);
+        }
         return newPriceInfo;
+    }
+
+    private boolean isPriceUnchanged(final PriceInfo priceInfo, final PriceInfo newPriceInfo) {
+        if (newPriceInfo == null) {
+            return true;
+        } else {
+            return newPriceInfo.getValidFrom().equals(priceInfo.getValidFrom()) && newPriceInfo.getValidTo().equals(priceInfo.getValidTo());
+        }
     }
 
 }

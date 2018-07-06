@@ -186,4 +186,93 @@ public class PriceHierarchyFactory {
 		return buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
 	}
 
+	public static PriceHierarchy buildNonContiguousPrice() {
+		return buildNonContiguousPriceHierarchy();
+	}
+
+	private static PriceHierarchy buildNonContiguousPriceHierarchy() {
+		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
+				.isMarkdownPrice()
+				.validFrom(PriceValues.START_OF_2018)
+				.validTo(PriceValues.END_OF_2018)
+				.build();
+
+		final PriceInfo vkp0PriceInfo1 = buildPastPriceInfo();
+
+		final PriceInfo vkp0PriceInfo2 = buildCurrentPriceInfo();
+
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
+		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo1, vkp0PriceInfo2);
+
+		return PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+				vkp0PriceInfoList,
+				vka0PriceInfoList,
+				null
+		);
+
+
+	}
+
+	public static PriceInfo buildCurrentPriceInfo() {
+		return new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2019)
+				.build();
+	}
+
+	public static PriceInfo buildPastPriceInfo() {
+		return new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2017)
+				.validTo(PriceValues.END_OF_TIME)
+				.build();
+	}
+
+	public static PriceHierarchy buildOverlappingPrice() {
+		return buildOverlappingPriceHierarchy();
+	}
+
+	private static PriceHierarchy buildOverlappingPriceHierarchy() {
+		List<PriceInfo> vka0PriceInfoList = buildOverlappingVka0Layer();
+		List<PriceInfo> vkp0PriceInfoList = buildOverlappingVkp0Layer();
+
+		return PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+				vkp0PriceInfoList,
+				vka0PriceInfoList,
+				null
+		);
+
+	}
+
+	public static List<PriceInfo> buildOverlappingVka0Layer() {
+		PriceInfo vka0PriceInfo1 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2017)
+				.validTo(PriceValues.END_OF_2017)
+				.isMarkdownPrice()
+				.build();
+
+		PriceInfo vka0PriceInfo2 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2017)
+				.validTo(PriceValues.END_OF_2018)
+				.isMarkdownPrice()
+				.build();
+
+		return Arrays.asList(vka0PriceInfo1, vka0PriceInfo2);
+	}
+
+	public static List<PriceInfo> buildOverlappingVkp0Layer() {
+		PriceInfo vkp0PriceInfo1 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2017)
+				.validTo(PriceValues.END_OF_2019)
+				.build();
+
+		PriceInfo vkp0PriceInfo2 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2017)
+				.validTo(PriceValues.END_OF_2020)
+				.build();
+		PriceInfo vkp0PriceInfo3 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2017)
+				.build();
+
+		return Arrays.asList(vkp0PriceInfo1, vkp0PriceInfo2, vkp0PriceInfo3);
+	}
+
 }

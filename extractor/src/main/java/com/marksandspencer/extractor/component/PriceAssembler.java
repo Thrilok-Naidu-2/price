@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -95,17 +96,17 @@ public class PriceAssembler {
 		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
 
 		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList().stream()
-				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice))
+				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice, messageId, newPrice.getCreatedTimeStamp()))
 				.collect(Collectors.toList());
 
 		Price updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice, messageId);
 		return updatedPrice;
 	}
 
-	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
+	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice, final String messageId, final Instant lastUpdated) {
 		final PriceByUnitOfPrice newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
 
-		final List<PriceByCurrency> updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency());
+		final List<PriceByCurrency> updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency(), messageId, lastUpdated);
 
 		return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
 	}
@@ -141,35 +142,35 @@ public class PriceAssembler {
 		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
 		price.setProductId(newPrice.getProductId());
 
-		final List<PriceByUnitOfPrice> updatedPriceByUnitOfPriceList = new ArrayList<>();
-
-		for (PriceByUnitOfPrice priceByUnitOfPrice : priceByUnitOfPriceList) {
-			final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-			for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
-				final List<PriceInfo> updatedVkp0PriceInfoList = new ArrayList<>();
-				final List<PriceInfo> updatedVka0PriceInfoList = new ArrayList<>();
-
-				for (PriceInfo priceInfo : priceByCurrency.getVkp0PriceInfoList()) {
-					priceInfo.setLastUpdated(price.getCreatedTimeStamp());
-					priceInfo.setMessageId(messageId);
-					updatedVkp0PriceInfoList.add(priceInfo);
-				}
-				priceByCurrency.setVkp0PriceInfoList(updatedVkp0PriceInfoList);
-
-				for (PriceInfo priceInfo : priceByCurrency.getVka0PriceInfoList()) {
-					priceInfo.setLastUpdated(price.getCreatedTimeStamp());
-					priceInfo.setMessageId(messageId);
-					updatedVka0PriceInfoList.add(priceInfo);
-				}
-
-				priceByCurrency.setVka0PriceInfoList(updatedVka0PriceInfoList);
-
-				priceByCurrencyList.add(priceByCurrency);
-			}
-			priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
-			updatedPriceByUnitOfPriceList.add(priceByUnitOfPrice);
-		}
-		price.setPriceHierarchies(createPriceHierarchy(updatedPriceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));
+//		final List<PriceByUnitOfPrice> updatedPriceByUnitOfPriceList = new ArrayList<>();
+//
+//		for (PriceByUnitOfPrice priceByUnitOfPrice : priceByUnitOfPriceList) {
+//			final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+//			for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
+//				final List<PriceInfo> updatedVkp0PriceInfoList = new ArrayList<>();
+//				final List<PriceInfo> updatedVka0PriceInfoList = new ArrayList<>();
+//
+//				for (PriceInfo priceInfo : priceByCurrency.getVkp0PriceInfoList()) {
+//					priceInfo.setLastUpdated(price.getCreatedTimeStamp());
+//					priceInfo.setMessageId(messageId);
+//					updatedVkp0PriceInfoList.add(priceInfo);
+//				}
+//				priceByCurrency.setVkp0PriceInfoList(updatedVkp0PriceInfoList);
+//
+//				for (PriceInfo priceInfo : priceByCurrency.getVka0PriceInfoList()) {
+//					priceInfo.setLastUpdated(price.getCreatedTimeStamp());
+//					priceInfo.setMessageId(messageId);
+//					updatedVka0PriceInfoList.add(priceInfo);
+//				}
+//
+//				priceByCurrency.setVka0PriceInfoList(updatedVka0PriceInfoList);
+//
+//				priceByCurrencyList.add(priceByCurrency);
+//			}
+//			priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+//			updatedPriceByUnitOfPriceList.add(priceByUnitOfPrice);
+//		}
+		price.setPriceHierarchies(createPriceHierarchy(priceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));
 		return price;
 	}
 

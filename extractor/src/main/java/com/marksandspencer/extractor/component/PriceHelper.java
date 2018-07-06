@@ -8,9 +8,12 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -28,6 +31,13 @@ public class PriceHelper {
 	private PriceArranger priceArranger;
 
 	private static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	public static final String EMPTY_STRING = " ";
+
+	public static final String PRICE_INFO_MESSAGE = " PriceInfo :";
+
 
 	public List<PriceByCurrency> arrangePriceByCurrencyDatesInSequence(final List<PriceByCurrency> priceByCurrencyList) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = priceByCurrencyList
@@ -365,13 +375,13 @@ public class PriceHelper {
 		return updatedPriceinfo;
 	}
 
-	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList) {
+	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, final String messageId, final Instant lastUpdated) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = new ArrayList<>();
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
-				final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
-				final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
+				final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), messageId, lastUpdated);
+				final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), messageId, lastUpdated);
 
 				newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
 				newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
@@ -403,6 +413,12 @@ public class PriceHelper {
 		final PriceHierarchy existingNode = existingPrice.getPriceHierarchies().stream().filter(node -> node.getNodeId().equals(newNode.getNodeId())).findFirst().orElse(null);
 
 		return existingNode == null || newNode.getLastUpdated().isAfter(existingNode.getLastUpdated());
+	}
+
+	public void logErrorMessage(final String message, final PriceInfo pastPriceInfo, final PriceInfo priceInfo) {
+		logger.warn(message + pastPriceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + pastPriceInfo.getValidFrom()
+				+ EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap()
+				+ PRICE_INFO_MESSAGE + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
 	}
 
 }

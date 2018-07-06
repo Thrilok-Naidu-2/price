@@ -35,7 +35,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildSingleVkp0Price() {
-		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder().build();
+		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder().messageId(PriceValues.MESSAGE_ID_2019).build();
 
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
 		final List<PriceInfo> vka0PriceInfoList = Collections.emptyList();
@@ -281,6 +281,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				.isMarkdownPrice()
 				.validFrom(PriceValues.START_OF_2019)
 				.validTo(PriceValues.END_OF_2019)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
 				.build();
 
 		final PriceInfo vka0PriceInfo2 = new PriceInfoBuilder()
@@ -288,15 +289,18 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				.validFrom(PriceValues.START_OF_2020)
 				.validTo(PriceValues.END_OF_2020)
 				.isMulticurrencyPrice()
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
 				.build();
 
 		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2018)
+				.messageId(PriceValues.MESSAGE_ID_2019)
 				.build();
 
 		final PriceInfo mergedVkp0PriceInfo1 = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2018)
+				.messageId(PriceValues.MESSAGE_ID_2019)
 				.build();
 
 //		final PriceInfo mergedVkp0PriceInfo2 = new PriceInfoBuilder()
@@ -314,6 +318,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 		final PriceInfo mergedVkp0PriceInfo2 = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2021)
+				.messageId(PriceValues.MESSAGE_ID_2019)
 				.build();
 
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
@@ -372,6 +377,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				.isMarkdownPrice()
 				.validFrom(PriceValues.START_OF_2017)
 				.validTo(PriceValues.END_OF_2018)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
 				.build();
 
 
@@ -379,10 +385,12 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2018)
 				.amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
+				.messageId(PriceValues.MESSAGE_ID_2019)
 				.build();
 		final PriceInfo vkp0PriceInfo2 = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2019)
 				.validTo(PriceValues.END_OF_TIME)
+				.messageId(PriceValues.MESSAGE_ID_2019)
 				.build();
 
 

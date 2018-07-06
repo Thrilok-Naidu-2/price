@@ -19,6 +19,8 @@ public final class PriceValues {
 
     public static final String ARTICLE_NUMBER = "000000060121084006";
 
+    public static final String ARTICLE_NUMBER_WHOLESALE = "000000000021107179";
+
     private static final String CREATED_TIMESTAMP_STRING = "2017-05-12T07:01:13Z";
 
     public static final Instant CREATED_TIMESTAMP = InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP_STRING);
@@ -133,7 +135,11 @@ public final class PriceValues {
 
     public static final String SITE_REFERENCE_PRICE_LIST_WHOLESALE = "Z531";
 
+    public static final String SITE_REFERENCE_PRICE_LIST_WHOLESALE_41 = "Z541";
+
     public static final String NODE_ID_PRICE_LIST_WHOLESALE = "31";
+
+    public static final String NODE_ID_PRICE_LIST_WHOLESALE_41 = "41";
 
     private PriceValues() {}
 
