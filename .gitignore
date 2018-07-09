@@ -26,3 +26,5 @@ outofsequence-processor/out
 /infra/helm/price-service-jmsbridge/credentials_prod.yaml
 /infra/helm/price-service-jmsbridge/credentials_stage.yaml
 price-service.iml
+/stackTest/src/stackTest/resources/priceservice_keystore.jks
+/gradle.properties

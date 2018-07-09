@@ -144,6 +144,8 @@ public class PriceFactory {
 		priceInfo.setAmount("10090");
 		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+		priceInfo.setMarkdownIndicator(false);
+		priceInfo.setUnitQty(0);
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
 		priceInfoList.add(priceInfo);
 		return priceInfoList;
