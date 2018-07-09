@@ -33,6 +33,8 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	private static final String FILENAME_LATEST_WHOLESALE_PRICE_MULTIPLE_NODES = "sample-price-latest-wholesale-multiple-nodes.xml";
 
+	private static final String FILENAME_WHOLESALE_WITH_VKA0 = "sample-price-wholesale-with-vka0.xml";
+
 
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
@@ -166,6 +168,21 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		processMessages();
 
 		expect(PriceListPriceFactory.buildLatestWholesalePriceWithMultipleNodes());
+
+		assertActualIsExpected();
+
+	}
+
+	@Test
+	public void shouldNotUpdateLastUpdatedAndMessageIdWhenNoVka0InNewMessage() throws Exception {
+
+		addMessageFromFile(i0036Topic, FILENAME_WHOLESALE_WITH_VKA0);
+
+		addMessageFromFile(i0036Topic, FILENAME_PRICES_PRICELIST_WHOLESALE);
+
+		processMessages();
+
+		expect(PriceListPriceFactory.buildWholesalePriceWithVka0());
 
 		assertActualIsExpected();
 

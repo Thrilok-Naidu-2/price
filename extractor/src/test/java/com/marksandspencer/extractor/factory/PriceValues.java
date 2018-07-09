@@ -45,6 +45,10 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
 
+    public static final LocalDate START_OF_2016 = DateUtils.parseStringIntoLocalDate("20160101");
+
+    public static final LocalDate END_OF_2016 = DateUtils.parseStringIntoLocalDate("20161231");
+
     public static final LocalDate START_OF_2017 = DateUtils.parseStringIntoLocalDate("20170101");
 
     public static final LocalDate END_OF_2017 = DateUtils.parseStringIntoLocalDate("20171231");

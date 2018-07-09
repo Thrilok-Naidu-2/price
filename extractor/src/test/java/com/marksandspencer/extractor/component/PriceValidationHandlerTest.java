@@ -1,9 +1,8 @@
 package com.marksandspencer.extractor.component;
 
-import com.marksandspencer.extractor.component.PriceHelper;
-import com.marksandspencer.extractor.component.PriceValidationHandler;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -11,7 +10,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
-import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
@@ -45,5 +43,12 @@ public class PriceValidationHandlerTest {
 		verify(priceHelper, times(1)).logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildOverlappingVkp0Layer().get(0), PriceHierarchyFactory.buildOverlappingVkp0Layer().get(2));
 		verify(priceHelper, times(1)).logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildOverlappingVkp0Layer().get(1), PriceHierarchyFactory.buildOverlappingVkp0Layer().get(2));
 
+	}
+
+	@Test
+	public void shouldNotCheckForNonContiguousPricesInVka0() {
+		final Price nonContiguousPrice = PriceListPriceFactory.buildNonContiguousPrice();
+		priceValidationHandler.validatePrices(nonContiguousPrice);
+		verify(priceHelper, times(0)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildVka0PriceInfo(PriceValues.START_OF_2016, PriceValues.END_OF_2016), PriceHierarchyFactory.buildVka0PriceInfo(PriceValues.START_OF_2018, PriceValues.END_OF_2018));
 	}
 }

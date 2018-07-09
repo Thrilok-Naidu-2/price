@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
@@ -75,6 +76,12 @@ public class PriceHierarchyFactory {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
 		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
 		return buildPriceHierarchy(NODE_ID_Z205, lastUpdated, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);
+	}
+
+	public static PriceHierarchy buildPriceListPriceHierarchy(final String nodeId, final Instant lastUpdated, final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildPriceHierarchy(nodeId, lastUpdated, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);
 	}
 
 	public static PriceHierarchy buildPriceListPriceHierarchyWithoutMergedPriceInfo(final String nodeId, final Instant lastUpdated, final PriceInfo... priceInfos) {
@@ -191,17 +198,16 @@ public class PriceHierarchyFactory {
 	}
 
 	private static PriceHierarchy buildNonContiguousPriceHierarchy() {
-		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
-				.isMarkdownPrice()
-				.validFrom(PriceValues.START_OF_2018)
-				.validTo(PriceValues.END_OF_2018)
-				.build();
+
+		final PriceInfo vka0PriceInfo1 = buildVka0PriceInfo(PriceValues.START_OF_2016, PriceValues.END_OF_2016);
+
+		final PriceInfo vka0PriceInfo2 = buildVka0PriceInfo(PriceValues.START_OF_2018, PriceValues.END_OF_2018);
 
 		final PriceInfo vkp0PriceInfo1 = buildPastPriceInfo();
 
 		final PriceInfo vkp0PriceInfo2 = buildCurrentPriceInfo();
 
-		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo1, vka0PriceInfo2);
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo1, vkp0PriceInfo2);
 
 		return PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
@@ -211,6 +217,14 @@ public class PriceHierarchyFactory {
 		);
 
 
+	}
+
+	public static PriceInfo buildVka0PriceInfo(final LocalDate startDate, final LocalDate endDate) {
+		return new PriceInfoBuilder()
+				.isMarkdownPrice()
+				.validFrom(startDate)
+				.validTo(endDate)
+				.build();
 	}
 
 	public static PriceInfo buildCurrentPriceInfo() {

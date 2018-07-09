@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.factory.price;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
@@ -179,5 +180,35 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy1, priceHierarchy2);
 
+	}
+
+	public static Price buildWholesalePriceWithVka0() {
+		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+				.isMarkdownPrice()
+				.validFrom(PriceValues.START_OF_2018)
+				.validTo(PriceValues.END_OF_2018).build();
+
+		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder()
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+				.validFrom(PriceValues.START_OF_2018)
+				.build();
+
+		final PriceInfo mergedVkp0PriceInfo = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2019)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+				.build();
+
+		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
+		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo, mergedVkp0PriceInfo);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+				vkp0PriceInfoList,
+				vka0PriceInfoList,
+				mergedPriceInfoList
+		);
+
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 }
