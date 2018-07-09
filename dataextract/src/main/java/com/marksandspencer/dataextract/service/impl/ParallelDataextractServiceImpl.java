@@ -56,9 +56,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     @Value("${storage.blob.account.endPointSuffix}")
     private String endPointSuffix;
 
-    @Value("${storage.blob.resourceContext.parallelExtract.blobName}")
-    private String blobName;
-
     @Value("${storage.blob.resourceContext.parallelExtract.containerName}")
     private String containerName;
 
@@ -66,11 +63,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private String storageAccessPolicyName;
 
     private String accessExpiryInHours = "4";
-
-    @Value("${storage.blob.resourceContext.parallelExtract.blobNameZipped}")
-    private String zippedBlobName;
-
-    private DataExtractStatus dataExtractStatus;
 
     Logger logger = LoggerFactory.getLogger(ParallelDataextractServiceImpl.class);
 
@@ -96,7 +88,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     }
 
     private DataExtractStatus startDataExtractBySalesOrg(final String priceList) {
-        dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, getUrl( priceList));
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, getUrl( priceList));
         logger.info("Starting azure client");
         final AciVariables aciVariables = createAciVariables(priceList, dataExtractStatus.getId());
         aciService.startAciContainer(aciVariables, azureParameters);
@@ -124,6 +116,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private Map<String, String> populateAciEnvironmentVariables(final String priceListId, final String statusId) {
         final Map<String, String> aciEnvironmentVariable = new HashMap<>();
         final String currentTimestamp = getCurrentTimestampAsString();
+
+        final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(getUrl(priceListId));
         aciEnvironmentVariable.put("username", dbUsername);
         aciEnvironmentVariable.put("password", dbPassword);
         aciEnvironmentVariable.put("database", dbName);

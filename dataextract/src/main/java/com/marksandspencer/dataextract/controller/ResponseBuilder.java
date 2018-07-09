@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
-import com.marksandspencer.dataextract.configuration.AzureProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
@@ -29,7 +29,7 @@ public class ResponseBuilder {
     public  String containerName;
 
     @Autowired
-    public AzureProcessingConfig processingConfig;
+    public ParallelExtractProcessingConfig processingConfig;
 
     @Autowired
     public CloudBlobService cloudBlobService;
@@ -39,6 +39,10 @@ public class ResponseBuilder {
     private final BlobManager blobManagerJson;
 
     private final BlobManager blobManagerZipped;
+
+    private static final String ONGOING_STATUS = "ONGOING";
+
+    private static final String COMPLETED_STATUS = "COMPLETED";
 
     public static final String PARALLEL_PRICE = "parallelPriceList";
 
@@ -118,11 +122,8 @@ public class ResponseBuilder {
         OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime();
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
-
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
-            final BlobManager blobManager = getBlobManager(getDataextractBlobContext(dataExtractStatus));
-            final BlobManager zippedBlobManager = getBlobManager(getZippedDataextractBlobContext(dataExtractStatus));
-            response = new OngoingResponse(extractStatus, getSharedAccessUrl(blobManager) , getSharedAccessUrl(zippedBlobManager), startedAt, expectedAt);
+            response = (OngoingResponse) getParallelPriceResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , expectedAt , null);
         } else {
             response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
         }
@@ -136,13 +137,24 @@ public class ResponseBuilder {
         final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
 
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
-            final BlobManager blobManager = getBlobManager(getDataextractBlobContext(dataExtractStatus));
-            final BlobManager zippedBlobManager = getBlobManager(getZippedDataextractBlobContext(dataExtractStatus));
-            response = new CompletedResponse(ExtractStatus.COMPLETED, getSharedAccessUrl(blobManager), getSharedAccessUrl(zippedBlobManager), createdAt, expiresAt);
+            response = (CompletedResponse) getParallelPriceResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , null , expiresAt);
         } else {
             response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
         }
         return response;
+    }
+
+    private DataExtractResponse getParallelPriceResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant expectedAt , final Instant expiresAt) {
+        final BlobManager blobManager = getBlobManager(getDataextractBlobContext(dataExtractStatus));
+        final BlobManager zippedBlobManager = getBlobManager(getZippedDataextractBlobContext(dataExtractStatus));
+        DataExtractResponse response = null;
+        if (StringUtils.equals(responseType , ONGOING_STATUS)) {
+            response = new OngoingResponse(extractStatus, getSharedAccessUrl(blobManager) , getSharedAccessUrl(zippedBlobManager), startedAt, expectedAt);
+        } else if (StringUtils.equals(responseType , COMPLETED_STATUS)) {
+            response = new CompletedResponse(ExtractStatus.COMPLETED, getSharedAccessUrl(blobManager), getSharedAccessUrl(zippedBlobManager), startedAt, expiresAt);
+        }
+        return response;
+
     }
 
     public ErrorResponse createErrorResponse(final Throwable throwable) {

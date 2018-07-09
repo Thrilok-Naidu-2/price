@@ -21,7 +21,7 @@ public class ParallelPriceListController {
 
     public ParallelPriceListController(
             @Qualifier("parallelDataextractService") final ParallelDataextractService parallelDataextractService,
-            @Qualifier("azureResponseBuilder") final ResponseBuilder responseBuilder) {
+            @Qualifier("parallelExtractResponseBuilder") final ResponseBuilder responseBuilder) {
         this.parallelDataextractService = parallelDataextractService;
         this.responseBuilder = responseBuilder;
     }
