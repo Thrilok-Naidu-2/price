@@ -147,7 +147,7 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 		processMessages();
 
-    	expect(PriceListPriceFactory.buildWholesalePriceWithMultipleNodes());
+		expect(PriceListPriceFactory.buildWholesalePriceWithMultipleNodes());
 
 		assertActualIsExpected();
 
