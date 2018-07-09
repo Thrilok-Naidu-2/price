@@ -1,12 +1,21 @@
 {
-  "products": {
+  "prices": {
     "listing": {
       "content": [
         {
-          "productId": "price-id-10"
+          "productId": "000000000021225871"
         },
         {
-          "productId": "price-id-100"
+          "productId": "000000022492447002"
+        },
+        {
+          "productId": "000000000022503171"
+        },
+        {
+          "productId": "000000000022503582"
+        },
+        {
+          "productId": "000000000022503940"
         }
       ],
       "totalElements": 2,

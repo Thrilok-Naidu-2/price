@@ -28,3 +28,12 @@ outofsequence-processor/out
 price-service.iml
 /stackTest/src/stackTest/resources/priceservice_keystore.jks
 /gradle.properties
+/dataextract/deref.js
+/dataextract/node_modules
+/dataextract/package-lock.json
+/dataextract/package.json
+/webservice/deref.js
+/webservice/node_modules
+/webservice/package-lock.json
+/webservice/package.json
+/resources/contract/raml-deref

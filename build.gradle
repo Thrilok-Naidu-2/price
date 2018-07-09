@@ -52,6 +52,7 @@ plugins {
     id "java"
     id "com.bmuschko.docker-remote-api" version "3.0.5"
     id "com.bmuschko.docker-java-application" version "3.0.11"
+    id "com.moowork.node" version "1.2.0"
 }
 
 sourceCompatibility = 1.8
@@ -188,4 +189,62 @@ configure(subprojects.findAll {it.name in ["extractor","webservice","dataextract
         integrationTest {
             systemProperties = System.properties
         }
+}
+
+configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
+    apply plugin: "com.moowork.node"
+
+    dependencies {
+        compile "org.raml:raml-parser-2:1.0.9"
+    }
+
+    npm_install{
+        copy {
+            from "${project.projectDir}/../api-console/deref.js"
+            into "${project.projectDir}"
+        }
+        copy {
+            from "${project.projectDir}/../api-console/package.json"
+            into "${project.projectDir}"
+        }
+        copy {
+            from "${project.projectDir}/../resources/contract/raml/"
+            into "${project.projectDir}/../resources/contract/raml-deref/"
+        }
+
+        doLast {
+            println("npm install complete")
+        }
+    }
+
+    node {
+        version = '8.1.4'
+        npmVersion = '5.0.3'
+        download = true
+        // distBaseUrl = Custom artifactory location here for node/npm.
+    }
+
+    task derefSchema(type: NodeTask) {
+        script = file('deref.js')
+        args = [ "../resources/contract/raml-deref/"]
+        doLast {
+            copy {
+                println "Copy raml files for ${project.projectDir}"
+                from "${project.projectDir}/../resources/contract/raml-deref/"
+                into "${project.buildDir}/resources/main/contract/raml-deref/"
+            }
+
+            println("derefSchema complete")
+        }
+    }
+
+    task cleanDerefFiles(type: Delete){
+        delete  "${project.projectDir}/../resources/contract/raml-deref/"
+        delete  "${project.projectDir}/package.json"
+        delete  "${project.projectDir}/deref.js"
+    }
+
+    derefSchema.dependsOn npmInstall
+    acceptanceTest.dependsOn derefSchema
+    acceptanceTest.finalizedBy(cleanDerefFiles)
 }
