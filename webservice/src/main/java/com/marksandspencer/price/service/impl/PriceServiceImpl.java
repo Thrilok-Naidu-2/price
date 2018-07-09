@@ -209,21 +209,13 @@ public class PriceServiceImpl implements PriceService {
 		return ( priceConfig.getMinpricenodeid().contains(nodeId) && level.equals(PriceEnums.Level.PRICELIST));
 	}
 
-	public boolean isValidNodeId(String nodeId, PriceEnums.Level level, String retailOrWholeSale) {
-
-		if (Constant.WHOLESALE_PRICE.equals(retailOrWholeSale)) {
-			return nodeId != null ? nodeId.length() == 2 && Arrays.asList(Constant.whiteListPriceLists).contains(nodeId) ? true : false : false;
-		}
+	public boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType) {
 
 		switch (level) {
 			case STORE:
 				return isValidStoreId(nodeId);
 			case PRICELIST:
-				boolean isPriceListId = null != nodeId ? nodeId.length() == 2 : false;
-				if (isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId) ) {
-					return true;
-				}
-				break;
+				return isValidPriceList(nodeId, priceType);
 			case ORGANISATION:
 				return true;
 			default:
@@ -234,19 +226,23 @@ public class PriceServiceImpl implements PriceService {
 	public boolean isValidStoreId(final String nodeId) {
 		PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(PriceEnums.Level.STORE, true);
 		boolean notStoreId = null != nodeId ? nodeId.length() != 4 && nodeId.length() != 13 : true;
-		try {
-			if (notStoreId) {
-				return false;
-			} else if (CommonUtils.isSapSiteCode(nodeId)) {
-				priceRetriever.getMappedGln(nodeId);
-				return true;
-			} else {
-				priceRetriever.getMappedSiteCode(nodeId);
-				return true;
-			}
-		} catch (NoPriceFoundException e) {
+		if (notStoreId) {
 			return false;
+		} else if (CommonUtils.isSapSiteCode(nodeId)) {
+			return null != priceRetriever.getMappedGln(nodeId) ? true : false;
+		} else {
+			return null != priceRetriever.getMappedSiteCode(nodeId) ? true : false;
 		}
+	}
+
+	public boolean isValidPriceList(final String nodeId, final String priceType) {
+		boolean isPriceListId = null != nodeId ? nodeId.length() == 2 : false;
+		boolean isWholeSalePriceListId = Constant.WHOLESALE_PRICE.equals(priceType) && isPriceListId && Arrays.asList(Constant.whiteListPriceLists).contains(nodeId);
+		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId);
+		if (isWholeSalePriceListId || isRetailPriceListId) {
+			return true;
+		}
+		return false;
 	}
 
 }

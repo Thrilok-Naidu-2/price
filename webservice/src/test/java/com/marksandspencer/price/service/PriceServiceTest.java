@@ -3,6 +3,7 @@ package com.marksandspencer.price.service;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
@@ -313,6 +314,68 @@ public class PriceServiceTest {
     public void shouldGetPriceNotFoundForUnavailablePriceByProductIdAndPriceHierarchy() {
         mockPriceRetrieverResponseForNoPrice();
         priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
+    }
+
+    @Test
+    public void shouldGetTrueForValidWholeSalePriceListInWhiteList() {
+        assertTrue(priceService.isValidNodeId(Constant.whiteListPriceLists[0], PriceEnums.Level.PRICELIST, Constant.WHOLESALE_PRICE));
+    }
+
+    @Test
+    public void shouldGetFalseForWholeSalePriceListNotInWhiteList() {
+        assertFalse(priceService.isValidNodeId(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST, Constant.WHOLESALE_PRICE));
+    }
+
+    @Test
+    public void shouldGetFalseForInValidWholeSalePriceList() {
+        assertFalse(priceService.isValidNodeId(STORE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.WHOLESALE_PRICE));
+    }
+
+    @Test
+    public void shouldGetFalseForNullNodeIdForWholeSalePriceList() {
+        assertFalse(priceService.isValidNodeId(null, PriceEnums.Level.PRICELIST, Constant.WHOLESALE_PRICE));
+    }
+
+    @Test
+    public void shouldGetTrueForValidRetailPriceSapSiteCode() {
+        when(priceRetriever.getMappedGln(Constant.STORE_ID_DEFAULT)).thenReturn(Constant.GLN);
+        assertTrue(priceService.isValidNodeId(Constant.STORE_ID_DEFAULT, PriceEnums.Level.STORE, Constant.RETAIL_PRICE));
+    }
+
+    @Test
+    public void shouldGetTrueForValidRetailPriceGln() {
+        when(priceRetriever.getMappedSiteCode(Constant.GLN)).thenReturn(Constant.SAP_SITE_CODE);
+        assertTrue(priceService.isValidNodeId(Constant.GLN, PriceEnums.Level.STORE, Constant.RETAIL_PRICE));
+    }
+
+    @Test
+    public void shouldGetFalseForInvalidRetailPriceStoreId() {
+        assertFalse(priceService.isValidNodeId(Constant.PRICELIST_ID_DEFAULT, PriceEnums.Level.STORE, Constant.RETAIL_PRICE));
+    }
+
+    @Test
+    public void shouldGetFalseFoNullRetailPriceStoreId() {
+        assertFalse(priceService.isValidNodeId(null, PriceEnums.Level.STORE, Constant.RETAIL_PRICE));
+    }
+
+    @Test
+    public void shouldGetTrueForValidRetailPriceList() {
+        assertTrue(priceService.isValidNodeId(Constant.PRICELIST_ID_DEFAULT, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE));
+    }
+
+    @Test
+    public void shouldGetFalseForRetailPriceListInBlackList() {
+        assertFalse(priceService.isValidNodeId(Constant.whiteListPriceLists[0], PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE));
+    }
+
+    @Test
+    public void shouldGetFalseForInValidRetailPriceList() {
+        assertFalse(priceService.isValidNodeId(STORE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE));
+    }
+
+    @Test
+    public void shouldGetFalseForNullNodeIdForRetailPriceList() {
+        assertFalse(priceService.isValidNodeId(null, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE));
     }
 
     @Ignore //to be done in pricehelper

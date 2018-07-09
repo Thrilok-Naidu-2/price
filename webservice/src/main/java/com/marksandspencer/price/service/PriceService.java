@@ -23,5 +23,5 @@ public interface PriceService {
 
     boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level);
 
-	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String retailOrWholeSale);
+	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType);
 }
