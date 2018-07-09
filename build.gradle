@@ -65,10 +65,13 @@ subprojects {
         }
         // using this maven url means the structure of folders should be group/artifactId/version
         // however with this method we can include the pom of dependencies that need to be downloaded for the jar
-        maven {
-            url "$rootDir/gradle/dependencies"
+        maven{
+            credentials {
+                username nexusUsername
+                password nexusPassword
+            }
+            url  "${nexusUrl}/repository/maven-releases/"
         }
-
     }
 }
 
