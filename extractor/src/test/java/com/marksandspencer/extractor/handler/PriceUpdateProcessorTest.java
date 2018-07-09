@@ -195,7 +195,7 @@ public class PriceUpdateProcessorTest {
 
 
 	@Test
-	public void shouldUpdateExistingPriceForOutOfSequenceOffsetFactory() {
+	public void shouldUpdateExistingPriceForOutOfSequenceOffsetMessage() {
 		final Price existingPrice = PriceListPriceFactory.buildPrice();
 		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdownWithoutMergedPriceInfo();
 		final Price mergedPrice = PriceListPriceFactory.buildPriceWithMarkdown();

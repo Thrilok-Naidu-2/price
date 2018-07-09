@@ -60,28 +60,22 @@ public class OutOfSequencePriceProcessorTest {
 
     private String collectionName = "Price_v14";
 
+    private Price existingPrice;
+
+    private Price updatedPrice;
+
+    private Price newPrice;
 
     @Test
     public void shouldSaveOutOfSequencePriceWithPriceHierarchy() {
-        final Price newPrice = OutOfSequencePriceFactory.getOutofSequencePriceListPrice();
-        final Price existingPrice = OutOfSequencePriceFactory.buildExistingPrice();
-        final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
-
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
                 Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build()));
 
         List<PriceHierarchy> priceHierarchyList  =  new ArrayList<PriceHierarchy>();
         priceHierarchyList.add(priceHierarchy);
-        //  final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
-        when(priceHelper.filterExistingPriceByNodeId(existingPrice, updatedPrice)).thenReturn(priceHierarchyList);
-        when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
-        when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
-        when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(updatedPrice);
-        when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
-        when(mongoTemplate.getCollection(any())).thenReturn(dbCollection);
 
-        ReflectionTestUtils.setField(priceRepositoryImpl, "collectionName", collectionName);
-        ReflectionTestUtils.setField(outOfSequencePriceProcessor, "priceRepositoryImpl", priceRepositoryImpl);
+        when(priceHelper.filterExistingPriceByNodeId(existingPrice, updatedPrice)).thenReturn(priceHierarchyList);
+        initializeOutOfSequencePriceProcessor();
 
         outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, "");
         verify(mongoTemplate, atLeastOnce()).getCollection(collectionName);
@@ -89,11 +83,15 @@ public class OutOfSequencePriceProcessorTest {
 
     @Test
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
+        initializeOutOfSequencePriceProcessor();
+        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, "");
+        verify(mongoTemplate, times(1)).getCollection(collectionName);
+    }
 
-       // final  String collectionName = "Price_v14";
-        final Price newPrice = OutOfSequencePriceFactory.getOutofSequencePriceListPrice();
-        final Price existingPrice = OutOfSequencePriceFactory.buildExistingPrice();
-        final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
+    private void initializeOutOfSequencePriceProcessor() {
+        newPrice = OutOfSequencePriceFactory.getOutofSequencePriceListPrice();
+        existingPrice = OutOfSequencePriceFactory.buildExistingPrice();
+        updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
 
         when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
         when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
@@ -101,17 +99,9 @@ public class OutOfSequencePriceProcessorTest {
         when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
         when(mongoTemplate.getCollection(any())).thenReturn(dbCollection);
 
-
         ReflectionTestUtils.setField(priceRepositoryImpl, "collectionName", collectionName);
         ReflectionTestUtils.setField(outOfSequencePriceProcessor, "priceRepositoryImpl", priceRepositoryImpl);
-
-
-
-        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, "");
-        //verify(priceRepositoryImpl, times(1)).updateHierarchy(updatedPrice);
-        verify(mongoTemplate, times(1)).getCollection(collectionName);
-        //verify(dbCollection, times(1)).update(isA(BasicDBObject.class), isA(BasicDBObject.class), false, true);
-
     }
+
 
 }

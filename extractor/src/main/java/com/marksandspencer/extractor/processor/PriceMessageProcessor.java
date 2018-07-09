@@ -34,6 +34,13 @@ public class PriceMessageProcessor {
 
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    public PriceMessageProcessor(PriceMessageUnmarshaller unmarshaller, AbstractPriceUpdateProcessor priceUpdateProcessor, PriceParserFactory priceParserFactory, ProcessorUtils processorUtils) {
+        this.unmarshaller = unmarshaller;
+        this.priceUpdateProcessor = priceUpdateProcessor;
+        this.priceParserFactory = priceParserFactory;
+        this.processorUtils = processorUtils;
+    }
+
     public void processMessage(final ConsumerRecord<?, ?> record) {
         try {
             PriceMessage message = getMessage(record);

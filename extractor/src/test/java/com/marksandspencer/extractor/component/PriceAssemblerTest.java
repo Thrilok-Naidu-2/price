@@ -3,6 +3,9 @@ package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -13,6 +16,7 @@ import org.mockito.runners.MockitoJUnitRunner;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
 import static org.mockito.Mockito.when;
 
@@ -26,6 +30,15 @@ public class PriceAssemblerTest {
 
 	@Mock
 	private PriceHelper priceHelper;
+
+	/*@InjectMocks
+	private PriceHelper priceHelperBean;
+
+	@InjectMocks
+	private PriceArranger priceArranger;*/
+
+	@InjectMocks
+	private PriceValidityDatesHandler priceValidityDatesHandler;
 
 	private static final String MESSAGE_ID = "059e2cc936d011e78a8900001a7618f4";
 
@@ -44,5 +57,29 @@ public class PriceAssemblerTest {
 		assertThat(updatedPrice, is(expectedPrice));
 
 	}
-}
 
+	@Test
+	public void shouldReturnPriceWithMergedDates() {
+		final Price existingPrice = MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice();
+		final Price mergedPrice = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
+		final PriceHierarchy existingPriceListPriceHierarchy = existingPrice.getPriceHierarchies().get(0);
+		final Price expected = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
+
+		PriceAssembler priceAssemblerObj = generatePriceAssembler();
+
+		Price actualPrice = priceAssemblerObj.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019);
+
+		assertEquals(expected, actualPrice);
+	}
+
+
+	private PriceAssembler generatePriceAssembler() {
+		PriceArranger priceArranger = new PriceArranger(priceValidityDatesHandler);
+		PriceHelper priceHelperBeanObj = new PriceHelper(priceArranger);
+		PriceAssembler priceAssemblerObj = new PriceAssembler(priceHelperBeanObj);
+
+		return priceAssemblerObj;
+	}
+
+
+}

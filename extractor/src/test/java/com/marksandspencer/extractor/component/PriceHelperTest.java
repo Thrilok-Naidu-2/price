@@ -9,7 +9,6 @@ import com.marksandspencer.extractor.factory.PriceInfoFactoryBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
-import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import com.marksandspencer.extractor.utils.ObjectUtils;
 
 import org.javers.core.diff.Diff;
@@ -18,8 +17,8 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
-import org.springframework.test.util.ReflectionTestUtils;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -34,8 +33,8 @@ public class PriceHelperTest {
 
 	private static final String NODE_ID_Z205 = "05";
 
-    @InjectMocks
-    private PriceHelper priceHelper;
+	@InjectMocks
+	private PriceHelper priceHelper;
 
 	@InjectMocks
 	private PriceInfoFactoryBuilder priceInfoFactoryBuilder;
@@ -96,6 +95,16 @@ public class PriceHelperTest {
 
 
 	@Test
+	public void shouldReturnPriceFilteredAsEmpty() {
+		final Price price = MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice();
+
+		final List<PriceHierarchy> filteredPriceHierarchy = new ArrayList();
+		List<PriceHierarchy> priceHierarchies = priceHelper.filterByNodeId(price, "");
+
+		assertEquals(filteredPriceHierarchy, priceHierarchies);
+	}
+
+	@Test
 	public void shouldReturnPriceFilteredAsPerHierarchy() {
 		final Price price = MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice();
 
@@ -150,22 +159,6 @@ public class PriceHelperTest {
 		assertThat(diff.getChanges()).hasSize(0);
 	}
 
-
-	@Test
-	public void shouldReturnPriceWithMergedDates() {
-		final Price existingPrice = MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice();
-		final Price mergedPrice = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
-		final PriceHierarchy existingPriceListPriceHierarchy = existingPrice.getPriceHierarchies().get(0);
-		final Price expected = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
-
-		ReflectionTestUtils.setField(priceArranger, "priceValidityDatesHandler", priceValidityDatesHandler);
-		ReflectionTestUtils.setField(priceHelper, "priceArranger", priceArranger);
-		ReflectionTestUtils.setField(priceAssembler, "priceHelper", priceHelper);
-
-		Price actualPrice = priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019);
-
-		assertEquals(expected, actualPrice);
-	}
 
     /*@Test
     public void shouldReturnDatesInSequence() {

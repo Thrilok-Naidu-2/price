@@ -4,7 +4,6 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.I0036Message;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
-import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.parser.PriceParserFactory;
 import com.marksandspencer.extractor.processor.AbstractPriceUpdateProcessor;
@@ -24,7 +23,6 @@ import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.Collections;
@@ -44,16 +42,11 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public class OutOfSequencePriceMessageHandlerTest {
 
-
     @Mock
     private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
-
     @InjectMocks
     private PriceMessageUnmarshaller unmarshaller;
-
-    @InjectMocks
-    private PriceMessageProcessor processor;
 
     @InjectMocks
     private OutOfSequencePriceMessageHandler outOfSequencePriceMessageHandler;
@@ -74,27 +67,29 @@ public class OutOfSequencePriceMessageHandlerTest {
     public void shouldHandleOutOfSequencePriceMessage() {
         final String messageFromFile = FileUtils.readFile("I0036_sample.xml");
         final ConsumerRecord record = new ConsumerRecord("I0036", 0, 2L, null, messageFromFile);
-        OutOfSequenceOffset outOfSequenceOffset = OutOfSequencePriceFactory.buildOutOfSequenceOffset();
-        List<Price> priceList = Collections.emptyList();
-        Map<String, Class> messageClasses = new HashMap<>();
-        messageClasses.put("I0036", I0036Message.class);
-        String  i0036Topic = "I0036";
+        final OutOfSequenceOffset outOfSequenceOffset = OutOfSequencePriceFactory.buildOutOfSequenceOffset();
 
-        ReflectionTestUtils.setField(priceParserFactory, "i0036Topic", i0036Topic);
-        ReflectionTestUtils.setField(processor, "priceParserFactory", priceParserFactory);
-        ReflectionTestUtils.setField(processor, "priceUpdateProcessor",  priceUpdateProcessor);
-        ReflectionTestUtils.setField(unmarshaller, "messageClasses", messageClasses);
-        ReflectionTestUtils.setField(processor, "unmarshaller", unmarshaller);
+        PriceMessageProcessor processor = generatePriceMessageProcessor();
+
         ReflectionTestUtils.setField(outOfSequencePriceMessageHandler, "processor", processor);
 
         when(processorUtils.isMessageOnTopicToProcess(isA(PriceMessage.class), isA(String.class))).thenReturn(true);
         when(outOfSequenceOffsetRepository.save(isA(OutOfSequenceOffset.class))).thenReturn(outOfSequenceOffset);
         when(outOfSequenceOffsetRepository.findOne(anyString())).thenReturn(outOfSequenceOffset);
-        when(retailPriceParser.parse(isA(PriceMessage.class))).thenReturn(priceList);
+        when(retailPriceParser.parse(isA(PriceMessage.class))).thenReturn(Collections.emptyList());
 
         outOfSequencePriceMessageHandler.handleMessage(record);
 
         verify(outOfSequenceOffsetRepository, times(1)).save(isA(OutOfSequenceOffset.class));
+    }
 
+    private PriceMessageProcessor generatePriceMessageProcessor() {
+        final String  i0036Topic = "I0036";
+        Map<String, Class> messageClasses = new HashMap<>();
+        messageClasses.put("I0036", I0036Message.class);
+        ReflectionTestUtils.setField(priceParserFactory, "i0036Topic", i0036Topic);
+        ReflectionTestUtils.setField(unmarshaller, "messageClasses", messageClasses);
+        PriceMessageProcessor processor = new PriceMessageProcessor(unmarshaller, priceUpdateProcessor, priceParserFactory, processorUtils);
+        return processor;
     }
 }

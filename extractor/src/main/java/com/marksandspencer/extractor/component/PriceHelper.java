@@ -29,6 +29,10 @@ public class PriceHelper {
 
 	private static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
 
+	public PriceHelper(PriceArranger priceArranger) {
+		this.priceArranger = priceArranger;
+	}
+
 	public List<PriceByCurrency> arrangePriceByCurrencyDatesInSequence(final List<PriceByCurrency> priceByCurrencyList) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = priceByCurrencyList
 				.stream()
