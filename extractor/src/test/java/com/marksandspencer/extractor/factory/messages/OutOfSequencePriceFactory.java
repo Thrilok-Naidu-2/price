@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory.messages;
 
+import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
@@ -11,7 +12,9 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Stream;
 
 public class OutOfSequencePriceFactory {
@@ -574,5 +577,16 @@ public class OutOfSequencePriceFactory {
 		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
+	public static OutOfSequenceOffset buildOutOfSequenceOffset() {
+
+		OutOfSequenceOffset outOfSequenceOffset =  new OutOfSequenceOffset();
+		List<String> offsets = new ArrayList<>();
+		offsets.add("1");
+		offsets.add("2");
+		offsets.add("3");
+		outOfSequenceOffset.setOffset(offsets);
+
+		return  outOfSequenceOffset;
+	}
 
 }

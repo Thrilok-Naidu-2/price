@@ -1,9 +1,9 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import java.time.Instant;
@@ -47,7 +47,7 @@ public class PriceHierarchyFactory {
 	}
 
 	public static PriceHierarchy buildFilteredPriceWithOutletSite() {
-		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactory.buildPriceInfo()));
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactoryBuilder.buildPriceInfo()));
 		return buildPriceHierarchy(NODE_ID_Z205, priceByUnitOfPrice);
 	}
 
