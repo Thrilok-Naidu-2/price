@@ -12,7 +12,7 @@ public class StorePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     @Test
     public void shouldSavePrice_Store() throws Exception {
-        addMessageFromFile(i0165Topic, FILENAME_PRICES_STORE);
+        addMessageFromFile(i0165Interface.get(0), FILENAME_PRICES_STORE);
         processMessages();
 
         expect(StorePriceFactory.buildPrice());

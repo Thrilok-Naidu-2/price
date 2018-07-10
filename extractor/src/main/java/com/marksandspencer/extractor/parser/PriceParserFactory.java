@@ -4,17 +4,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class PriceParserFactory {
+    @Value("#{'${kafka.topic.i0020}'.split(',')}")
+    private List<String> i0020Interface;
 
-    @Value("${kafka.topic.i0020}")
-    private String i0020Topic;
+    @Value("#{'${kafka.topic.i0165}'.split(',')}")
+    private List<String> i0165Interface;
 
-    @Value("${kafka.topic.i0165}")
-    private String i0165Topic;
-
-    @Value("${kafka.topic.i0036}")
-    private String i0036Topic;
+    @Value("#{'${kafka.topic.i0036}'.split(',')}")
+    private List<String> i0036Interface;
 
     @Autowired
     private RetailPriceParser retailPriceParser;
@@ -23,11 +24,11 @@ public class PriceParserFactory {
     private StorePriceParser storePriceParser;
 
     public GenericPriceParser getParser(final String topic) {
-        if (topic.equals(i0020Topic)) {
+        if (i0020Interface.contains(topic)) {
             return retailPriceParser;
-        } else if (topic.equals(i0165Topic)) {
+        } else if (i0165Interface.contains(topic)) {
             return storePriceParser;
-        } else if (topic.equals(i0036Topic)) {
+        } else if (i0036Interface.contains(topic)) {
             return retailPriceParser;
         } else {
             throw new RuntimeException("Price parser not available for topic: " + topic);

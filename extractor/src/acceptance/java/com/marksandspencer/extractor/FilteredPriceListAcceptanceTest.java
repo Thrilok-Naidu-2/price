@@ -4,10 +4,12 @@ import com.marksandspencer.extractor.configuration.MessageFilteringConfig;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import org.junit.Test;
+//import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
 
 import java.util.Arrays;
+//import java.util.List;
 
 import static org.mockito.Mockito.when;
 
@@ -16,8 +18,6 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
 
     @MockBean
     private MessageFilteringConfig messageFilteringConfiguration;
-
-    private final String filteredTopic = i0020Topic;
 
     private static final String FILENAME_PRICES_FILTERED_PRICE_LIST = "filters/filtered-price-list.xml";
 
@@ -28,8 +28,8 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
     @Test
     public void shouldNotProcessFilteredPriceListMessage() throws Exception {
         mockMessageFilteringConfiguration();
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_FILTERED_PRICE_LIST);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_UNFILTERED_PRICE_LIST);
+        addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_FILTERED_PRICE_LIST);
+        addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_UNFILTERED_PRICE_LIST);
         processMessages();
 
         expect(OrganisationPriceFactory.buildPrice());
@@ -38,6 +38,7 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
     }
 
     private void mockMessageFilteringConfiguration() {
+        String filteredTopic = i0020Interface.get(0);
         when(messageFilteringConfiguration.getAllowedPriceLists()).thenReturn(Arrays.asList(UNFILTERED_PRICE_LIST));
         when(messageFilteringConfiguration.getFilteredTopics()).thenReturn(Arrays.asList(filteredTopic));
     }

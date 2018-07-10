@@ -77,11 +77,11 @@ public class OutOfSequencePriceIntegrationTest {
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-    @Value("${kafka.topic.i0020}")
-    private String i0020Topic;
+    @Value("#{'${kafka.topic.i0020}'.split(',')}")
+    private List<String> i0020Interface;
 
-    @Value("${kafka.topic.i0165}")
-    private String i0165Topic;
+    @Value("#{'${kafka.topic.i0165}'.split(',')}")
+    private List<String> i0165Interface;
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
@@ -160,7 +160,7 @@ public class OutOfSequencePriceIntegrationTest {
         forMessageType(PriceEnums.AssortmentListIndicator.MODI);
         setAssortmentListIndicatorProperty();
         addMessageFromFile(priceListPriceMessage);
-        processMessage(i0020Topic);
+        processMessage(i0020Interface.get(0));
         assertResponseForPriceListPrice();
     }
 
@@ -170,7 +170,7 @@ public class OutOfSequencePriceIntegrationTest {
         forMessageType(PriceEnums.AssortmentListIndicator.MODI);
         setAssortmentListIndicatorProperty();
         addMessageFromFile(priceListPriceMessage);
-        processMessage(i0020Topic);
+        processMessage(i0020Interface.get(0));
         final int newOutOfSequenceMessagesNumber = getOutOfSequenceMessagesNumber();
         assertThat(newOutOfSequenceMessagesNumber).isEqualTo(outOfSequenceMessagesNumber - 1);
     }
