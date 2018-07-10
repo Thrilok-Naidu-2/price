@@ -39,7 +39,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
         if (statusHelper.needNewExtract(dataExtractStatus)) {
             dataExtractStatus = startDataExtractBySalesOrg(priceRequest);
-
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
                 dataExtractStatus.setExtractStatus(IN_PROGRESS);
@@ -55,6 +54,4 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         aciService.startAciContainer(aciVariables, azureParameters);
         return dataExtractStatus;
     }
-
-
 }

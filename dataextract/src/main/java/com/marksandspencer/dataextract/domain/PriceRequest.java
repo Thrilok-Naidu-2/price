@@ -5,6 +5,8 @@ public class PriceRequest {
 
     private String priceListId;
 
+    private PriceEnums.Group group;
+
     private String url;
 
     private String dbQuery;
@@ -17,6 +19,14 @@ public class PriceRequest {
 
     public void setPriceListId(final String priceListId) {
         this.priceListId = priceListId;
+    }
+
+    public PriceEnums.Group getGroup() {
+        return group;
+    }
+
+    public void setGroup(PriceEnums.Group group) {
+        this.group = group;
     }
 
     public String getUrl() {

@@ -5,5 +5,6 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 
 public interface ParallelDataextractService {
 
-    DataExtractStatus extractData(PriceRequest priceRequest);
+    DataExtractStatus extractData(final PriceRequest priceRequest);
+
 }

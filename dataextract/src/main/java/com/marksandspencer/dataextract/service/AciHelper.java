@@ -1,10 +1,12 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.aci.AciVariables;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import org.springframework.beans.factory.annotation.Value;
 
+import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -13,8 +15,9 @@ public class AciHelper {
 
     private  DataExtractStatusHelper statusHelper;
 
-    @Value("${spring.data.mongodb.retailCollectionName}")
-    private String retailCollectionName;
+
+    @Resource(name = "collections")
+    private Map<PriceEnums.Group, String> collections;
 
     @Value("${spring.data.mongodb.username:#{null}}")
     private String dbUsername;
@@ -75,14 +78,15 @@ public class AciHelper {
     public Map<String, String> populateAciEnvironmentVariables(final PriceRequest priceRequest , final String statusId) {
         final Map<String, String> aciEnvironmentVariable = new HashMap<>();
         final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
+        final String collectionName = getCollection(priceRequest.getGroup());
         aciEnvironmentVariable.put("username", dbUsername);
         aciEnvironmentVariable.put("password", dbPassword);
         aciEnvironmentVariable.put("database", dbName);
         aciEnvironmentVariable.put("host", clusterUrl);
-        aciEnvironmentVariable.put("collection", retailCollectionName);
+        aciEnvironmentVariable.put("collection", collectionName);
         aciEnvironmentVariable.put("accountName", accountName);
         aciEnvironmentVariable.put("accountKey", accountKey);
-        aciEnvironmentVariable.put("endPointSuffix", retailCollectionName);
+        aciEnvironmentVariable.put("endPointSuffix", collectionName);
         aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
         aciEnvironmentVariable.put("containerName", containerName);
         aciEnvironmentVariable.put("storageAccessPolicyName", storageAccessPolicyName);
@@ -93,5 +97,14 @@ public class AciHelper {
         aciEnvironmentVariable.put("statusId", statusId);
         aciEnvironmentVariable.put("query", priceRequest.getDbQuery());
         return aciEnvironmentVariable;
+    }
+
+    private String getCollection(final PriceEnums.Group group) {
+        final String collection = collections.get(group);
+        if (collection == null) {
+            throw new RuntimeException("Collection for group " + group.toString() + " could not be found.");
+        } else {
+            return collection;
+        }
     }
 }

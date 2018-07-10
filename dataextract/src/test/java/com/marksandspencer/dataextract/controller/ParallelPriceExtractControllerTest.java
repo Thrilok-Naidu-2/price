@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import org.junit.Before;
@@ -47,7 +48,13 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
 
-    private static final String REST_URL = "/api/prices/v1/dataextract/pricelist?priceListId=1000";
+    private static final String REST_URL_RETAIL = "/api/prices/v1/dataextract/retail?nodeId=1000";
+
+    private static final String REST_URL_WHOLESALE = "/api/prices/v1/dataextract/wholesale?nodeId=88";
+
+    private static final String REST_URL_MIN_PRICE = "/api/prices/v1/dataextract/minimumsellingprice?nodeId=01";
+
+    protected static final int HTTP_CODE_INVALID_ARGUMENTS = 400;
 
     protected static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
 
@@ -71,6 +78,9 @@ public class ParallelPriceExtractControllerTest  {
     @Mock
     private ParallelPriceQueryHelper parallelPriceQueryHelper;
 
+    @Mock
+    private PriceTypeValidator priceTypeValidator;
+
     @InjectMocks
     private ParallelPriceListController controller;
 
@@ -91,6 +101,24 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     @Test
+    public void shouldReturn400ForInvalidNodeIdForRetail() throws Exception {
+        setPriceRequestValidity(false);
+        assertInvalidArguments(REST_URL_RETAIL);
+    }
+
+    @Test
+    public void shouldReturn400ForInvalidNodeIdForWholesale() throws Exception {
+        setPriceRequestValidity(false);
+        assertInvalidArguments(REST_URL_WHOLESALE);
+    }
+
+    @Test
+    public void shouldReturn400ForInvalidNodeIdForMinPrice() throws Exception {
+        setPriceRequestValidity(false);
+        assertInvalidArguments(REST_URL_MIN_PRICE);
+    }
+
+    @Test
     public void shouldReturnErrorMessageForException() throws Exception {
         givenErrorScenario();
 
@@ -98,6 +126,7 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     private void givenPriceRequestAndSuccessInput() {
+        setPriceRequestValidity(true);
         when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
         when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
@@ -105,20 +134,21 @@ public class ParallelPriceExtractControllerTest  {
 
     private void assertExpectedSuccessResponse() throws Exception {
         mockMvc
-                .perform(get(REST_URL))
+                .perform(get(REST_URL_RETAIL))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
 
     private void givenErrorScenario() {
         Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
+        when(priceTypeValidator.isValidPriceRequest(any(PriceRequest.class))).thenReturn(true);
         when(dataExtractService.extractData(any(PriceRequest.class))).thenThrow(throwable);
         when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
     }
 
     private void assertErrorResponse() throws Exception {
         mockMvc
-                .perform(get(REST_URL))
+                .perform(get(REST_URL_RETAIL))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
 
@@ -128,8 +158,18 @@ public class ParallelPriceExtractControllerTest  {
         assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
     }
 
+    private void assertInvalidArguments(final String url) throws Exception {
+        mockMvc
+                .perform(get(url))
+                .andExpect(status().is(HTTP_CODE_INVALID_ARGUMENTS));
+    }
+
     private String asJson(DataExtractResponse response) throws JsonProcessingException {
         return new ObjectMapper().writeValueAsString(response);
+    }
+
+    private void setPriceRequestValidity(final boolean isValid) {
+        when(priceTypeValidator.isValidPriceRequest(any(PriceRequest.class))).thenReturn(isValid);
     }
 
 }
