@@ -229,9 +229,9 @@ public class PriceServiceImpl implements PriceService {
 		if (notStoreId) {
 			return false;
 		} else if (CommonUtils.isSapSiteCode(nodeId)) {
-			return null != priceRetriever.getMappedGln(nodeId) ? true : false;
+			return null != priceRetriever.getMappedGln(nodeId);
 		} else {
-			return null != priceRetriever.getMappedSiteCode(nodeId) ? true : false;
+			return null != priceRetriever.getMappedSiteCode(nodeId);
 		}
 	}
 
@@ -239,10 +239,7 @@ public class PriceServiceImpl implements PriceService {
 		boolean isPriceListId = null != nodeId ? nodeId.length() == 2 : false;
 		boolean isWholeSalePriceListId = Constant.WHOLESALE_PRICE.equals(priceType) && isPriceListId && Arrays.asList(Constant.whiteListPriceLists).contains(nodeId);
 		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId);
-		if (isWholeSalePriceListId || isRetailPriceListId) {
-			return true;
-		}
-		return false;
+		return isWholeSalePriceListId || isRetailPriceListId;
 	}
 
 }
