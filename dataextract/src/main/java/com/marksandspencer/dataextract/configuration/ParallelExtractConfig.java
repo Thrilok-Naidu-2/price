@@ -5,6 +5,7 @@ import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+import com.marksandspencer.dataextract.service.AciHelper;
 import com.marksandspencer.dataextract.service.AciService;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
@@ -49,10 +50,19 @@ public class ParallelExtractConfig {
     }
 
     @Bean
-    public ParallelDataextractService parallelDataextractService(
-            @Qualifier("parallelExtractDataExtractStatusHelper") final DataExtractStatusHelper parallelExtractDataExtractStatusHelper, final AciService aciService, final AzureParameters azureParameters) {
-        return new ParallelDataextractServiceImpl(parallelExtractDataExtractStatusHelper, aciService, azureParameters);
+    public AciHelper aciHelper(@Qualifier("parallelExtractDataExtractStatusHelper") final DataExtractStatusHelper parallelExtractDataExtractStatusHelper) {
+        return new AciHelper(parallelExtractDataExtractStatusHelper);
     }
+
+    @Bean
+    public ParallelDataextractService parallelDataextractService(
+            @Qualifier("parallelExtractDataExtractStatusHelper") final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
+            final AciService aciService, final AzureParameters azureParameters,
+            final AciHelper aciHelper) {
+        return new ParallelDataextractServiceImpl(parallelExtractDataExtractStatusHelper, aciService, azureParameters , aciHelper);
+    }
+
+
 
     @Bean
     public AzureParameters azureParameters(@Value("${azure.containerinstance.client}") final String clientId, @Value("${azure.containerinstance.tenantId}") final String tenantId,
