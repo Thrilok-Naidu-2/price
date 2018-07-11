@@ -53,6 +53,6 @@ public class ParallelPriceListController {
     private void updateUrlAndDbQuery(final PriceRequest priceRequest , final HttpServletRequest request) {
         final String url = request.getRequestURI() + "?" + request.getQueryString();
         priceRequest.setUrl(url);
-        parallelPriceQueryHelper.setDbQuery(priceRequest);
+        parallelPriceQueryHelper.getDbQueryAndUpdate(priceRequest);
     }
 }
