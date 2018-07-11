@@ -9,13 +9,13 @@ import java.util.List;
 @Component
 public class PriceParserFactory {
     @Value("#{'${kafka.topic.i0020}'.split(',')}")
-    private List<String> i0020Interface;
+    private List<String> i0020Topics;
 
     @Value("#{'${kafka.topic.i0165}'.split(',')}")
-    private List<String> i0165Interface;
+    private List<String> i0165Topics;
 
     @Value("#{'${kafka.topic.i0036}'.split(',')}")
-    private List<String> i0036Interface;
+    private List<String> i0036Topics;
 
     @Autowired
     private RetailPriceParser retailPriceParser;
@@ -24,11 +24,11 @@ public class PriceParserFactory {
     private StorePriceParser storePriceParser;
 
     public GenericPriceParser getParser(final String topic) {
-        if (i0020Interface.contains(topic)) {
+        if (i0020Topics.contains(topic)) {
             return retailPriceParser;
-        } else if (i0165Interface.contains(topic)) {
+        } else if (i0165Topics.contains(topic)) {
             return storePriceParser;
-        } else if (i0036Interface.contains(topic)) {
+        } else if (i0036Topics.contains(topic)) {
             return retailPriceParser;
         } else {
             throw new RuntimeException("Price parser not available for topic: " + topic);

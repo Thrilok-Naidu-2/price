@@ -15,20 +15,20 @@ import java.util.Map;
 public class ParserConfig {
 
     @Value("#{'${kafka.topic.i0020}'.split(',')}")
-    private List<String> i0020Interface;
+    private List<String> i0020Topics;
 
     @Value("#{'${kafka.topic.i0165}'.split(',')}")
-    private List<String> i0165Interface;
+    private List<String> i0165Topics;
 
     @Value("#{'${kafka.topic.i0036}'.split(',')}")
-    private List<String> i0036Interface;
+    private List<String> i0036Topics;
 
     @Bean
     public Map<String, Class> messageClasses() {
         final Map<String, Class> messageClasses = new HashMap<>();
-        i0020Interface.stream().forEach(topic -> messageClasses.put(topic, I0020Message.class));
-        i0165Interface.stream().forEach(topic -> messageClasses.put(topic, I0165Message.class));
-        i0036Interface.stream().forEach(topic -> messageClasses.put(topic, I0036Message.class));
+        i0020Topics.stream().forEach(topic -> messageClasses.put(topic, I0020Message.class));
+        i0165Topics.stream().forEach(topic -> messageClasses.put(topic, I0165Message.class));
+        i0036Topics.stream().forEach(topic -> messageClasses.put(topic, I0036Message.class));
         return messageClasses;
     }
 }

@@ -27,7 +27,7 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
 		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_PRICELIST_DIRC);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_DIRC);
 		processMessages();
 
 		expect(PriceListPriceFactory.buildPrice());
@@ -37,10 +37,10 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	@Test
 	public void shouldSaveDircAndModiPrice() throws Exception {
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_DIRC_PRICELIST);
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_MODI_PRICELIST);
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_MODI_PRICELIST2);
-		//addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_MODI_PRICELIST2);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
+		//addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
 
 		processMessages();
 		expect(PriceFactory.getPriceWithDircAndModi());
@@ -49,9 +49,9 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	@Test
 	public void shouldSaveModiAndDircPrice() throws Exception {
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_MODI_PRICELIST2);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
 		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_DIRC_PRICELIST2);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST2);
 		processMessages();
 		expect(PriceFactory.getPriceWithModiAndDirc());
 		assertActualIsExpected();
@@ -59,11 +59,11 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	@Test
 	public void shouldSaveDircModiAndDircPrice() throws Exception {
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_DIRC_PRICELIST);
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_MODI_PRICELIST);
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_MODI_PRICELIST2);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
 		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_DIRC_PRICELIST2);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST2);
 		processMessages();
 		expect(PriceFactory.getPriceWithDircModiAndDirc());
 		assertActualIsExpected();
@@ -72,7 +72,7 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	@Test
 	public void shouldIgnoreEmptyPriceAndSaveNextPrice() throws Exception {
-		addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
 		processMessages();
 
 		expect(OrganisationPriceFactory.buildPrice());
@@ -82,7 +82,7 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	@Test
 	public void shouldSaveWholesalePrice() throws Exception {
-		addMessageFromFile(i0036Interface.get(0), FILENAME_PRICES_PRICELIST_WHOLESALE);
+		addMessageFromFile(i0036Topics.get(0), FILENAME_PRICES_PRICELIST_WHOLESALE);
 
 		processMessages();
 

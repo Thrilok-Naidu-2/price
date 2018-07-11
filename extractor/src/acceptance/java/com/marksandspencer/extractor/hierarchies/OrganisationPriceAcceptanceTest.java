@@ -12,7 +12,7 @@ public class OrganisationPriceAcceptanceTest extends AbstractPriceAcceptanceTest
 
     @Test
     public void shouldSavePrice_Organisation() throws Exception {
-        addMessageFromFile(i0020Interface.get(0), FILENAME_PRICES_ORGANISATION);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION);
         processMessages();
 
         expect(OrganisationPriceFactory.buildPrice());

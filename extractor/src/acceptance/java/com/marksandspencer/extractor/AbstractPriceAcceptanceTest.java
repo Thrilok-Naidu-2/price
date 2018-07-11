@@ -64,13 +64,13 @@ public abstract class AbstractPriceAcceptanceTest {
     private int kafkaTimeout;
 
     @Value("#{'${kafka.topic.i0020}'.split(',')}")
-    protected List<String> i0020Interface;
+    protected List<String> i0020Topics;
 
     @Value("#{'${kafka.topic.i0165}'.split(',')}")
-    protected List<String> i0165Interface;
+    protected List<String> i0165Topics;
 
     @Value("#{'${kafka.topic.i0036}'.split(',')}")
-    protected List<String> i0036Interface;
+    protected List<String> i0036Topics;
 
     private static String articleNo = "000000060121084006";
 
