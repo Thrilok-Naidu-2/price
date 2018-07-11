@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import javax.servlet.http.HttpServletRequest;
+
 @RestController
 @RequestMapping(value = "/api/prices/v1")
 public class ParallelPriceListController {
@@ -35,12 +37,12 @@ public class ParallelPriceListController {
     }
 
     @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtractForAzure(@RequestParam(value = "priceListId") final String priceListId) {
+    public ResponseEntity<DataExtractResponse> getDataExtractForAzure(@RequestParam(value = "priceListId") final String priceListId , final HttpServletRequest request) {
         final PriceRequest priceRequest = new PriceRequest();
         priceRequest.setPriceListId(priceListId);
         priceRequest.setQueryType(PriceConstants.PRICELISTID);
-        updateUrlAndDbQuery(priceRequest);
 
+        updateUrlAndDbQuery(priceRequest , request );
         final DataExtractStatus dataExtractStatus = parallelDataextractService.extractData(priceRequest);
         final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
@@ -48,8 +50,9 @@ public class ParallelPriceListController {
     }
 
     //TODO - should this be moved to service class ?
-    private void updateUrlAndDbQuery(final PriceRequest priceRequest) {
+    private void updateUrlAndDbQuery(final PriceRequest priceRequest , final HttpServletRequest request) {
+        final String url = request.getRequestURI() + "?" + request.getQueryString();
+        priceRequest.setUrl(url);
         parallelPriceQueryHelper.setDbQuery(priceRequest);
-        parallelPriceQueryHelper.setUrl(priceRequest);
     }
 }
