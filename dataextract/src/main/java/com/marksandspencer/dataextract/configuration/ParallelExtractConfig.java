@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.AciHelper;
 import com.marksandspencer.dataextract.service.AciService;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -47,6 +48,11 @@ public class ParallelExtractConfig {
     @Bean
     public AciService aciService() {
         return new AciService();
+    }
+
+    @Bean
+    public ParallelPriceQueryHelper parallelPriceQueryHelper() {
+        return new ParallelPriceQueryHelper();
     }
 
     @Bean

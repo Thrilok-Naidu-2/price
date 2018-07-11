@@ -22,11 +22,16 @@ public class ParallelPriceListController {
 
     private final ResponseBuilder responseBuilder;
 
+
+    private ParallelPriceQueryHelper parallelPriceQueryHelper;
+
     public ParallelPriceListController(
             @Qualifier("parallelDataextractService") final ParallelDataextractService parallelDataextractService,
-            @Qualifier("parallelExtractResponseBuilder") final ResponseBuilder responseBuilder) {
+            @Qualifier("parallelExtractResponseBuilder") final ResponseBuilder responseBuilder,
+            @Qualifier("parallelPriceQueryHelper") final ParallelPriceQueryHelper parallelPriceQueryHelper) {
         this.parallelDataextractService = parallelDataextractService;
         this.responseBuilder = responseBuilder;
+        this.parallelPriceQueryHelper = parallelPriceQueryHelper;
     }
 
     @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
@@ -43,13 +48,8 @@ public class ParallelPriceListController {
     }
 
     //TODO - should this be moved to service class ?
-    private PriceRequest updateUrlAndDbQuery(final PriceRequest priceRequest) {
-        // TODO add to spring
-        final ParallelPriceQueryHelper queryHelper = new ParallelPriceQueryHelper();
-        final String dbQuery = queryHelper.getDbQuery(priceRequest);
-        final String url = queryHelper.getUrl(priceRequest);
-        priceRequest.setDbQuery(dbQuery);
-        priceRequest.setUrl(url);
-        return priceRequest;
+    private void updateUrlAndDbQuery(final PriceRequest priceRequest) {
+        parallelPriceQueryHelper.setDbQuery(priceRequest);
+        parallelPriceQueryHelper.setUrl(priceRequest);
     }
 }
