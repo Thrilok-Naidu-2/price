@@ -83,7 +83,7 @@ public class AciHelperTest {
 
     private void givenEnvironmentVariables(){
         ReflectionTestUtils.setField(aciHelper , "retailCollectionName" , collectionName );
-        ReflectionTestUtils.setField(aciHelper , "dbUsername" , null );
+        ReflectionTestUtils.setField(aciHelper , "dbUsername" , dbUsername );
         ReflectionTestUtils.setField(aciHelper , "dbPassword" , dbPassword );
         ReflectionTestUtils.setField(aciHelper , "dbName" , dbName );
         ReflectionTestUtils.setField(aciHelper , "host" , host );
