@@ -3,7 +3,6 @@ package com.marksandspencer.dataextract.configuration;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
-import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.AciHelper;
 import com.marksandspencer.dataextract.service.AciService;
@@ -19,8 +18,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ParallelExtractConfig {
 
-    private static final String TEMP_FILE_PREFIX = "parallelprice_";
-
     public static final String EXTRACT_STATUS_RECORD_NAME = "parallelPriceList";
 
     @Bean
@@ -28,10 +25,6 @@ public class ParallelExtractConfig {
         return new DataExtractTimeUtils(processingConfig);
     }
 
-    @Bean
-    public DataExtractUtils parallelExtractDataExtractUtils() {
-        return new DataExtractUtils(TEMP_FILE_PREFIX);
-    }
 
     @Bean
     public ResponseBuilder parallelExtractResponseBuilder(@Qualifier("parallelExtractDataExtractTimeUtils") final DataExtractTimeUtils parallelExtractDataExtractTimeUtils) {
