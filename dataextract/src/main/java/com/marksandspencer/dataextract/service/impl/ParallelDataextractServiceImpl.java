@@ -49,7 +49,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     }
 
     private DataExtractStatus startDataExtractBySalesOrg(final PriceRequest priceRequest) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusAzure(STARTED, priceRequest.getUrl());
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl());
         logger.info("Starting azure client");
         final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId());
         aciService.startAciContainer(aciVariables, azureParameters);
