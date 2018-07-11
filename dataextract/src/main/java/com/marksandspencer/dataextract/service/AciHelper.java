@@ -55,12 +55,23 @@ public class AciHelper {
         this.statusHelper = statusHelper ;
     }
 
+    /** Creates AciVariables and populates environment variable to be passed to aci.
+     * @param priceRequest Input pricerequest.
+     * @param statusId MongoId of parallel price dataextractstatus.
+     * @return AciVariables
+     */
     public AciVariables populateAciVariables(final PriceRequest priceRequest, final String statusId) {
         final AciVariables aciVariables = new AciVariables();
         aciVariables.setEnvironmentVariables(populateAciEnvironmentVariables(priceRequest, statusId));
         return aciVariables;
     }
 
+
+    /** Populates a map of Azure Container Instance environment variable.
+     * @param priceRequest Input pricerequest.
+     * @param statusId MongoId of parallel price dataextractstatus.
+     * @return Map of Aci Enviroment variable.
+     */
     public Map<String, String> populateAciEnvironmentVariables(final PriceRequest priceRequest , final String statusId) {
         final Map<String, String> aciEnvironmentVariable = new HashMap<>();
         final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
