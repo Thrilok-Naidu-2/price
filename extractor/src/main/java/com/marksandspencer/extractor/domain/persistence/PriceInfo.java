@@ -18,10 +18,7 @@ public class PriceInfo {
 	private LocalDate validTo;
 
 	@JsonProperty
-	private Instant lastUpdated;
-
-	@JsonProperty
-	private String messageId;
+	private ReconciliationData reconciliationData;
 
 	@JsonProperty
 	private PriceEnums.ConditionType conditionType;
@@ -78,20 +75,12 @@ public class PriceInfo {
 		this.conditionTypeSap = conditionTypeSap;
 	}
 
-	public Instant getLastUpdated() {
-		return lastUpdated;
+	public ReconciliationData getReconciliationData() {
+		return reconciliationData;
 	}
 
-	public void setLastUpdated(final Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
-	}
-
-	public String getMessageId() {
-		return messageId;
-	}
-
-	public void setMessageId(final String messageId) {
-		this.messageId = messageId;
+	public void setReconciliationData(final ReconciliationData reconciliationData) {
+		this.reconciliationData = reconciliationData;
 	}
 
 	public BigDecimal getAmount() {
@@ -115,9 +104,8 @@ public class PriceInfo {
 		return "PriceInfo{"
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo.toString() + '\''
-				+ ", lastUpdated='" + lastUpdated.toString() + '\''
-				+ ", messageId='" + messageId.toString() + '\''
-				+ ", conditionType='" + conditionType + '\''
+				+ ", reconciliationData='" + reconciliationData.toString() + '\''
+			    + ", conditionType='" + conditionType + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
 				+ ", conditionTypeSap='" + conditionTypeSap + '\''
 				+ ", amount='" + amount.toString() + '\''
@@ -136,8 +124,6 @@ public class PriceInfo {
 		return new EqualsBuilder()
 				.append(validFrom, priceInfo.validFrom)
 				.append(validTo, priceInfo.validTo)
-				.append(lastUpdated, priceInfo.lastUpdated)
-				.append(messageId, priceInfo.messageId)
 				.append(conditionType, priceInfo.conditionType)
 				.append(markdownIndicator, priceInfo.markdownIndicator)
 				.append(conditionTypeSap, priceInfo.conditionTypeSap)
@@ -151,8 +137,6 @@ public class PriceInfo {
 		return new HashCodeBuilder(17, 37)
 				.append(validFrom)
 				.append(validTo)
-				.append(lastUpdated)
-				.append(messageId)
 				.append(conditionType)
 				.append(markdownIndicator)
 				.append(conditionTypeSap)

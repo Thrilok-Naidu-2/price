@@ -25,15 +25,15 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	private static final String FILENAME_PRICES_DIRC_PRICELIST2 = "sample-price-dirc-pricelist1.xml";
 
-	private static final String FILENAME_WHOLESALE_PRICE_MULTIPLE_ARTICLES = "sample-wholesale-price-with-multiple-articles.xml";
+	private static final String FILENAME_PRICE_MULTIPLE_ARTICLES = "sample-price-with-multiple-articles.xml";
 
-	private static final String FILENAME_WHOLESALE_LATEST_PRICE_MULTIPLE_ARTICLES = "sample-wholesale-latest-price-with-multiple-articles.xml";
+	private static final String FILENAME_LATEST_PRICE_MULTIPLE_ARTICLES = "sample-latest-price-with-multiple-articles.xml";
 
-	private static final String FILENAME_WHOLESALE_PRICE_MULTIPLE_NODES = "sample-price-wholesale-multiple-nodes.xml";
+	private static final String FILENAME_PRICE_DIFFERENT_NODE = "sample-price-different-node.xml";
 
-	private static final String FILENAME_LATEST_WHOLESALE_PRICE_MULTIPLE_NODES = "sample-price-latest-wholesale-multiple-nodes.xml";
+	private static final String FILENAME_LATEST_PRICE_DIFFERENT_NODE = "sample-latest-price-different-node.xml";
 
-	private static final String FILENAME_WHOLESALE_WITH_VKA0 = "sample-price-wholesale-with-vka0.xml";
+	private static final String FILENAME_PRICE_WITH_VKA0 = "sample-price-with-vka0.xml";
 
 
 	@Test
@@ -103,9 +103,9 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	}
 
 	@Test
-	public void shouldNotUpdateLastUpdatedAndMessageIdForArticlesNotInNewMessage() throws Exception {
+	public void shouldNotUpdateReconciliationDataForArticlesNotInNewMessage() throws Exception {
 
-		addMessageFromFile(i0036Topic, FILENAME_WHOLESALE_PRICE_MULTIPLE_ARTICLES);
+		addMessageFromFile(i0036Topic, FILENAME_PRICE_MULTIPLE_ARTICLES);
 
 		addMessageFromFile(i0036Topic, FILENAME_PRICES_PRICELIST_WHOLESALE);
 
@@ -121,11 +121,11 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	}
 
 	@Test
-	public void shouldUpdateLastUpdatedAndMessageIdForArticlesOnlyInNewMessage() throws Exception {
+	public void shouldUpdateReconciliationDataForArticlesOnlyInNewMessage() throws Exception {
 
 		addMessageFromFile(i0036Topic, FILENAME_PRICES_PRICELIST_WHOLESALE);
 
-		addMessageFromFile(i0036Topic, FILENAME_WHOLESALE_LATEST_PRICE_MULTIPLE_ARTICLES);
+		addMessageFromFile(i0036Topic, FILENAME_LATEST_PRICE_MULTIPLE_ARTICLES);
 
 		processMessages();
 
@@ -139,9 +139,9 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	}
 
 	@Test
-	public void shouldNotUpdateLastUpdatedAndMessageIdForNodesNotInNewMessage() throws Exception {
+	public void shouldNotUpdateReconciliationDataForNodesNotInNewMessage() throws Exception {
 
-		addMessageFromFile(i0036Topic, FILENAME_WHOLESALE_PRICE_MULTIPLE_NODES);
+		addMessageFromFile(i0036Topic, FILENAME_PRICE_DIFFERENT_NODE);
 
 		addMessageFromFile(i0036Topic, FILENAME_PRICES_PRICELIST_WHOLESALE);
 
@@ -154,11 +154,11 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	}
 
 	@Test
-	public void shoulUpdateLastUpdatedAndMessageIdForNodesOnlyInNewMessage() throws Exception {
+	public void shouldUpdateReconciliationDataForNodesOnlyInNewMessage() throws Exception {
 
 		addMessageFromFile(i0036Topic, FILENAME_PRICES_PRICELIST_WHOLESALE);
 
-		addMessageFromFile(i0036Topic, FILENAME_LATEST_WHOLESALE_PRICE_MULTIPLE_NODES);
+		addMessageFromFile(i0036Topic, FILENAME_LATEST_PRICE_DIFFERENT_NODE);
 
 		processMessages();
 
@@ -169,9 +169,9 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	}
 
 	@Test
-	public void shouldNotUpdateLastUpdatedAndMessageIdWhenNoVka0InNewMessage() throws Exception {
+	public void shouldNotUpdateReconciliationDataWhenNoVka0InNewMessage() throws Exception {
 
-		addMessageFromFile(i0036Topic, FILENAME_WHOLESALE_WITH_VKA0);
+		addMessageFromFile(i0036Topic, FILENAME_PRICE_WITH_VKA0);
 
 		addMessageFromFile(i0036Topic, FILENAME_PRICES_PRICELIST_WHOLESALE);
 

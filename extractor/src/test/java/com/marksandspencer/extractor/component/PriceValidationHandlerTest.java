@@ -51,4 +51,14 @@ public class PriceValidationHandlerTest {
 		priceValidationHandler.validatePrices(nonContiguousPrice);
 		verify(priceHelper, times(0)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildVka0PriceInfo(PriceValues.START_OF_2016, PriceValues.END_OF_2016), PriceHierarchyFactory.buildVka0PriceInfo(PriceValues.START_OF_2018, PriceValues.END_OF_2018));
 	}
+
+	@Test
+	public void shouldNotCheckForNonOverlappingPrices() {
+		final Price contiguousPrice = PriceListPriceFactory.buildOrderedPrice();
+		priceValidationHandler.validatePrices(contiguousPrice);
+		verify(priceHelper, times(0)).logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPrice(PriceValues.START_OF_2017, PriceValues.END_OF_2017), PriceHierarchyFactory.buildPrice(PriceValues.START_OF_2018, PriceValues.START_OF_2018));
+		verify(priceHelper, times(0)).logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPrice(PriceValues.START_OF_2018, PriceValues.END_OF_2018), PriceHierarchyFactory.buildPrice(PriceValues.START_OF_2019, PriceValues.END_OF_TIME));
+		verify(priceHelper, times(0)).logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPrice(PriceValues.START_OF_2017, PriceValues.END_OF_2017), PriceHierarchyFactory.buildPrice(PriceValues.START_OF_2019, PriceValues.END_OF_TIME));
+
+	}
 }

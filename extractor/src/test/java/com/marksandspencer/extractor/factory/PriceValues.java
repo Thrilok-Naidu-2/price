@@ -15,6 +15,10 @@ public final class PriceValues {
 
     public static final String MESSAGE_ID_2019 = "590DB8B204D00970E10080000A9044F0";
 
+    public static final  String IDOC_NUMBER = "0000001688445950";
+
+    public static final  String IDOC_NUMBER_PAST = "0000001688445940";
+
     public static final String MESSAGE_ID_STORE = "a6627ad380d611e7a52700001a761956";
 
     public static final String ARTICLE_NUMBER = "000000060121084006";

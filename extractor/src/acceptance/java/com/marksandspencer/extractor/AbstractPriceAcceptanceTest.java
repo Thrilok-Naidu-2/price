@@ -176,8 +176,8 @@ public abstract class AbstractPriceAcceptanceTest {
         assertObjectsHaveSameData(expected, actual);
     }
 
-	protected void assertActualIsExpected(String articleNo1) {
-		final Price actual = findByArticleNo(articleNo1);
+	protected void assertActualIsExpected(String articleNo) {
+		final Price actual = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expected, actual);
 	}
 

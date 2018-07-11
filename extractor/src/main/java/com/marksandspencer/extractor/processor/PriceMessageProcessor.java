@@ -43,7 +43,7 @@ public class PriceMessageProcessor {
             if (processorUtils.isMessageOnTopicToProcess(message, record.topic())) {
                 List<Price> priceList = generatePriceListFromMessage(message, record.topic());
 
-                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), record.topic(), Long.valueOf(record.offset()).toString());
+                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), record.topic(), Long.valueOf(record.offset()).toString(), message.getIdocNumber());
             }
         } finally {
             MDC.clear();

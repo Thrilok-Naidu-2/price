@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.slf4j.Logger;
@@ -64,10 +65,6 @@ public class PriceHelper {
 		List<PriceInfo> updatedMergedPriceInfoList = new ArrayList<>();
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 		for (PriceInfo vkp0priceInfo : tempVkp0List) {
-//			if (updatedMergedPriceInfoList.contains(null)) {
-//				updatedMergedPriceInfoList.add(vkp0priceInfo);
-//				continue;
-//			}
 			if (!updatedMergedPriceInfoList.isEmpty()) {
 				List<PriceInfo> tempMergedList = new ArrayList<>(updatedMergedPriceInfoList);
 				pastDatesList = filterPastDates(tempMergedList, vkp0priceInfo);
@@ -75,25 +72,14 @@ public class PriceHelper {
 			}
 			List<PriceInfo> mergedPriceInfoList = processVkp0(vkp0priceInfo, tempVka0List, updatedMergedPriceInfoList);
 
-//			if (mergedPriceInfoList.contains(null)) {
-//				updatedMergedPriceInfoList = mergedPriceInfoList;
-//				//updatedMergedPriceInfoList.remove(null);
-//				continue;
-//			} else {
-			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
-			//	}
+		    updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+
 			updatedMergedPriceInfoList.addAll(pastDatesList);
 			updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
 		}
-//		if (updatedMergedPriceInfoList.contains(null)) {
-//			updatedMergedPriceInfoList.remove(null);
-//			updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
-//		}
 		if (tempVkp0List.isEmpty()) {
 			updatedMergedPriceInfoList.addAll(tempVka0List);
 		}
-		//List<PriceInfo> finalMergeInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
-
 		sortList(updatedMergedPriceInfoList);
 
 		return updatedMergedPriceInfoList;
@@ -130,7 +116,6 @@ public class PriceHelper {
 	private List<PriceInfo> filterPastDatesForVka0(final List<PriceInfo> priceInfoList, PriceInfo priceInfo) {
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 		for (PriceInfo tempPriceInfo : priceInfoList) {
-			//	if (!tempPriceInfo.getValidFrom().isAfter(priceInfo.getValidFrom())) {
 			if (tempPriceInfo.getValidFrom().isBefore(priceInfo.getValidFrom()) && tempPriceInfo.getValidTo().isBefore(priceInfo.getValidFrom())) {
 				pastDatesList.add(tempPriceInfo);
 			}
@@ -183,9 +168,6 @@ public class PriceHelper {
 
 		for (PriceInfo vka0PriceInfo : vka0PriceInfoList) {
 
-
-			//TODO
-			//	if (!updatedMergedPriceInfoList.isEmpty() && !updatedMergedPriceInfoList.contains(null)) {
 			if (!updatedMergedPriceInfoList.isEmpty()) {
 
 				List<PriceInfo> tempMergedList = new ArrayList<>(updatedMergedPriceInfoList);
@@ -194,23 +176,12 @@ public class PriceHelper {
 
 
 			} else {
-//				if (mergedPriceInfoList.contains(null)) {
-//					mergedPriceInfoList.remove(null);
-//				}
-//				if (updatedMergedPriceInfoList.contains(null)) {
-//					updatedMergedPriceInfoList.remove(null);
-//				}
 				updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
 
 				updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
 			}
 			mergedPriceInfoList = arrangeLayers(updatedMergedPriceInfoList, vka0PriceInfo);
 
-//			if (mergedPriceInfoList.contains(null)) {
-//				updatedMergedPriceInfoList = mergedPriceInfoList;
-//				updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
-//				continue;
-//			}
 			updatedMergedPriceInfoList = new ArrayList<>();
 			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
 			updatedMergedPriceInfoList.addAll(pastDatesList);
@@ -267,9 +238,6 @@ public class PriceHelper {
 		List<PriceInfo> mergedPriceInfoList = new ArrayList<>(priceInfoList);
 		if (priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)) {
 			mergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, vka0PriceInfo);
-//			if (mergedPriceInfoList.contains(priceInfo)) {
-//				mergedPriceInfoList.remove(priceInfo);
-//			}
 			mergedPriceInfoList = removePriceInfo(priceInfo, mergedPriceInfoList);
 			if (priceInfo.getValidTo().isAfter(vka0PriceInfo.getValidTo())) {
 
@@ -292,10 +260,6 @@ public class PriceHelper {
 		List<PriceInfo> mergedPriceInfoList = new ArrayList<>(priceInfoList);
 
 		if (priceInfo.getValidTo().isAfter(vka0PriceInfo.getValidFrom()) && priceInfo.getValidTo().isAfter(vka0PriceInfo.getValidTo())) {
-//			if (mergedPriceInfoList.contains(vka0PriceInfo)) {
-//				mergedPriceInfoList.remove(vka0PriceInfo);
-//				mergedPriceInfoList.add(null);
-//			}
 			mergedPriceInfoList = addToListIfPriceInfoDoesNotExist(mergedPriceInfoList, vka0PriceInfo);
 			if (mergedPriceInfoList.contains(priceInfo)) {
 				mergedPriceInfoList.remove(priceInfo);
@@ -375,13 +339,13 @@ public class PriceHelper {
 		return updatedPriceinfo;
 	}
 
-	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, final String messageId, final Instant lastUpdated) {
+	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, final ReconciliationData reconciliationData) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = new ArrayList<>();
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
-				final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), messageId, lastUpdated);
-				final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), messageId, lastUpdated);
+				final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), reconciliationData);
+				final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), reconciliationData);
 
 				newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
 				newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);

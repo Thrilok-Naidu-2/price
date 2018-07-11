@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
@@ -288,5 +289,13 @@ public class PriceHierarchyFactory {
 
 		return Arrays.asList(vkp0PriceInfo1, vkp0PriceInfo2, vkp0PriceInfo3);
 	}
+
+	public static PriceInfo buildPrice(LocalDate validFrom, LocalDate validTo) {
+		return new PriceInfoBuilder()
+				.validFrom(validFrom)
+				.validTo(validTo)
+				.build();
+	}
+
 
 }

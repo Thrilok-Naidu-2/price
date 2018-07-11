@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.slf4j.Logger;
@@ -26,7 +27,7 @@ public class OutOfSequencePriceUpdateProcessor extends AbstractPriceUpdateProces
 
 	/*Modified for out of sequence processing */
 
-	protected void processLatestPrices(final Price newPrice, String messageId, String topic, String offset) {
+	protected void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData, String topic, String offset) {
 		try {
 			logger.info("ProductId out of sequence processing*****");
 			Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
@@ -34,7 +35,7 @@ public class OutOfSequencePriceUpdateProcessor extends AbstractPriceUpdateProces
 				if (!existingPrice.getCreatedTimeStamp().equals(newPrice.getCreatedTimeStamp())) {
 					//  final Price existingPriceForHierarchy = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getNodeId());
 
-					outOfSequencePriceHandler.processPrice(existingPrice, newPrice, messageId);
+					outOfSequencePriceHandler.processPrice(existingPrice, newPrice);
 				}
 			} else {
 				logger.warn("Error getting existing price");

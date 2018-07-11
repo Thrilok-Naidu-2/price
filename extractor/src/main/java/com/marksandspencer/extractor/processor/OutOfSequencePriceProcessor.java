@@ -7,6 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import org.slf4j.Logger;
@@ -41,9 +42,9 @@ public class OutOfSequencePriceProcessor {
 	private PriceAssembler priceAssembler;
 
 
-	public void processPrice(Price existingPrice, Price newPrice, String messageId) {
+	public void processPrice(final Price existingPrice, Price newPrice) {
 
-		Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, messageId);
+		Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice);
 
 		updateExistingPrice(updatedNewPrice, existingPrice);
 
@@ -135,7 +136,7 @@ public class OutOfSequencePriceProcessor {
 			List<PriceInfo> pastDatesList = new ArrayList<>();
 			List<PriceInfo> futureDatesList = new ArrayList<>();
 			for (PriceInfo existingPriceInfo : existingPricePriceInfoList) {
-				if (existingPriceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
+				if (existingPriceInfo.getReconciliationData().getLastUpdated().equals(newPriceInfo.getReconciliationData().getLastUpdated())) {
 					priceInfoList.add(existingPriceInfo);
 				} else if (compareLastUpdated(existingPriceInfo, newPriceInfo)) {
 					pastDatesList.add(existingPriceInfo);
@@ -167,7 +168,7 @@ public class OutOfSequencePriceProcessor {
 		List<PriceInfo> updatedNewPriceInfoList = new ArrayList<>(priceInfoList);
 		if (updatedNewPriceInfoList.size() > 0) {
 			for (PriceInfo priceInfo : newPriceInfoList) {
-				if (!priceInfo.getLastUpdated().equals(newPriceInfo.getLastUpdated())) {
+				if (!priceInfo.getReconciliationData().getLastUpdated().equals(newPriceInfo.getReconciliationData().getLastUpdated())) {
 					updatedNewPriceInfoList.add(priceInfo);
 				}
 			}
@@ -210,7 +211,7 @@ public class OutOfSequencePriceProcessor {
 						priceInfoList.add(newPriceInfo);
 						status = false;
 						addExistingPrice = true;
-					} else if (newPriceInfo.getLastUpdated().isAfter(existingPriceInfo.getLastUpdated()) && (!newPriceInfo.getValidTo().isEqual(existingPriceInfo.getValidTo()))) {
+					} else if (newPriceInfo.getReconciliationData().getLastUpdated().isAfter(existingPriceInfo.getReconciliationData().getLastUpdated()) && (!newPriceInfo.getValidTo().isEqual(existingPriceInfo.getValidTo()))) {
 						addExistingPrice = true;
 					}
 				}
@@ -268,11 +269,11 @@ public class OutOfSequencePriceProcessor {
 	}
 
 	private boolean checkNewPriceFromDateIsBeforeFutureDate(final PriceInfo futurePriceInfo, final PriceInfo priceInfo) {
-		return priceInfo.getValidFrom().isBefore(convertInstantToLocalDate(futurePriceInfo.getLastUpdated())) && priceInfo.getValidFrom().isBefore(futurePriceInfo.getValidFrom());
+		return priceInfo.getValidFrom().isBefore(convertInstantToLocalDate(futurePriceInfo.getReconciliationData().getLastUpdated())) && priceInfo.getValidFrom().isBefore(futurePriceInfo.getValidFrom());
 	}
 
 	private boolean compareLastUpdated(final PriceInfo priceInfo1, final PriceInfo priceInfo2) {
-		return priceInfo1.getLastUpdated().isBefore(priceInfo2.getLastUpdated());
+		return priceInfo1.getReconciliationData().getLastUpdated().isBefore(priceInfo2.getReconciliationData().getLastUpdated());
 	}
 
 	private Price createPrice(final Price newPrice, List<PriceByUnitOfPrice> updatedPriceByUnitOfPriceList, final Instant createdTimeStamp) {

@@ -2,7 +2,7 @@
 <NS1:MnSDocument xmlns:NS1="marksspencer.com/is/2009/schemas/envelope/">
     <NS1:Header>
         <MessageId>590DB8B204D00970E10080000A9044F0</MessageId>
-        <CorrelationId>0000001458073084</CorrelationId>
+        <CorrelationId>0000001688445950</CorrelationId>
         <CreatedTimestamp>2018-01-01T00:00:00</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I020</InterfaceId>
@@ -13,7 +13,7 @@
         <NS1:IntegrationExtension>
             <TableName>EDI_DC40</TableName>
             <Client>400</Client>
-            <IDocNum>0000001458073084</IDocNum>
+            <IDocNum>0000001688445950</IDocNum>
             <SAPIDocRel>731</SAPIDocRel>
             <IDocStatus>30</IDocStatus>
             <Direction>1</Direction>

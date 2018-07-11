@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.component.PriceValidationHandler;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import org.jboss.logging.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,7 +17,7 @@ public abstract class AbstractPriceUpdateProcessor {
 	@Autowired
 	private PriceValidationHandler priceValidationHandler;
 
-	public void processPriceList(List<Price> priceList, String messageId, String topic, String offset) {
+	public void processPriceList(List<Price> priceList, String messageId, String topic, String offset, String idocNumber) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
 
 		logger.info(priceSize + " prices found.");
@@ -28,13 +29,21 @@ public abstract class AbstractPriceUpdateProcessor {
 				MDC.put("productID", price.getProductId());
 				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
 				priceValidationHandler.validatePrices(price);
-				processLatestPrices(price, messageId, topic, offset);
+				ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
+				processLatestPrices(price, reconciliationData, topic, offset);
 				index++;
 			}
 		}
 	}
 
+	private ReconciliationData createReconciliationData(final Price newPrice, String messageId, String iDocNumber) {
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(messageId);
+		reconciliationData.setIdocNumber(iDocNumber);
+		reconciliationData.setLastUpdated(newPrice.getCreatedTimeStamp());
+		return reconciliationData;
+	}
 
-	abstract void processLatestPrices(final Price newPrice, String messageId, String topic, String offset);
+	abstract void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData, String topic, String offset);
 
 }
