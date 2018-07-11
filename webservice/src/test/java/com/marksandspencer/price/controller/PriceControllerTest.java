@@ -28,6 +28,7 @@ import java.util.List;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -92,11 +93,19 @@ public class PriceControllerTest {
 
     private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
 
+    private static final String RETAIL_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/12345";
+
     private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PRICELIST/05";
+
+    private static final String RETAIL_PRICES_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/12345";
 
     private static final String STORE_PRICE_PATH = "/api/prices/v1/retailPrice/123400/STORE/05";
 
+    private static final String STORE_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/STORE/12345";
+
     private static final String STORE_PRICES_PATH = "/api/prices/v1/retailPrice/STORE/05";
+
+    private static final String STORE_PRICES_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/STORE/12345";
 
     private static final String ORGANISATION_PRICE_PATH = "/api/prices/v1/retailPrice/123400/ORGANISATION/1000";
 
@@ -120,12 +129,18 @@ public class PriceControllerTest {
 
     private static final String CURRENT_PRICE_PATH = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + OUTLET_NODE_ID;
 
+    private static final String INVALID_NODE_ID = "12345";
+
+    private static final String CURRENT_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + INVALID_NODE_ID;
+
     private static final String MINPRICE_NODE_ID = "01";
+
 
     @Before
     public void setup() {
         final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new PriceController(priceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
+        when(priceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
     @Test
@@ -236,9 +251,9 @@ public class PriceControllerTest {
                 .queryParam(PARAMETER_START_DATE, END_DATE.toString())
                 .queryParam(PARAMETER_END_DATE, START_DATE.toString())
                 .contentType(ContentType.JSON).body(POST_PRODUCT_IDS)
-        .when()
+                .when()
                 .post(RETAIL_PRICES_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
@@ -622,6 +637,75 @@ public class PriceControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .when()
                 .get(RETAIL_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForRetailPriceInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_PRICE_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForRetailPricesInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, START_DATE.toString())
+                .contentType(ContentType.JSON).body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForStorePriceInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)).thenReturn(false);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(STORE_PRICE_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForStorePricesInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)).thenReturn(false);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(STORE_PRICES_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForCurrentPriceInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)).thenReturn(false);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(CURRENT_PRICE_PATH_INVALID_NODE_ID)
                 .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
