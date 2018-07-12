@@ -62,7 +62,7 @@ public class PriceController {
                                                                                        @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                        @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
+		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE) || priceService.isRequestForMinPrice(nodeId, level)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 
@@ -76,15 +76,11 @@ public class PriceController {
                                                                                      @PathVariable final String nodeId,
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
+		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE) || priceService.isRequestForMinPrice(nodeId, level)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
-		//Filter out request for scottish min price from this endpoint
-		if (!priceService.isRequestForMinPrice(nodeId, level)) {
-			return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
-		}
-		return new ResponseEntity<>(new MessageResponse("Please try for min pricing PRICELIST in endpoint /minprice"), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
     }
 
 	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.GET)
@@ -117,7 +113,7 @@ public class PriceController {
 		if (priceService.isRequestForMinPrice(nodeId, level)) {
 			return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 		}
-		return new ResponseEntity<>(new MessageResponse("Please try for min pricing PRICELIST ,example 02,03"), HttpStatus.BAD_REQUEST);
+		return new ResponseEntity<>(new MessageResponse("Node ID " + nodeId + " is not a valid minPrice ID"), HttpStatus.BAD_REQUEST);
 	}
 
 }
