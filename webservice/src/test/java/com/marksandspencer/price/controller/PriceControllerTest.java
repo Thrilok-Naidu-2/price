@@ -619,21 +619,6 @@ public class PriceControllerTest {
 
 
     @Test
-    public void shouldNotGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
-        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
-        when(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.MIN_PRICE)).thenReturn(false);
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .when()
-                .get(RETAIL_MINPRICE_PATH)
-                .then()
-                .statusCode(HttpStatus.BAD_REQUEST.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
-    }
-
-
-    @Test
     public void shouldNotGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
         when(priceService.isValidNodeId(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
