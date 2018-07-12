@@ -602,7 +602,7 @@ public class PriceControllerTest {
     @Test
     public void shouldGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, MINPRICE_NODE_ID, null, null)).thenReturn(PRICE);
-        when(priceService.isRequestForMinPrice(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(true);
+        when(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.MIN_PRICE)).thenReturn(true);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -617,7 +617,7 @@ public class PriceControllerTest {
     @Test
     public void shouldNotGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
-        when(priceService.isRequestForMinPrice(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(false);
+        when(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.MIN_PRICE)).thenReturn(false);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -632,7 +632,7 @@ public class PriceControllerTest {
     @Test
     public void shouldNotGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
-        when(priceService.isRequestForMinPrice(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(true);
+        when(priceService.isValidNodeId(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .when()

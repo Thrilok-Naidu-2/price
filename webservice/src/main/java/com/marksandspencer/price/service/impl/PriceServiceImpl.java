@@ -203,12 +203,6 @@ public class PriceServiceImpl implements PriceService {
 		return priceHierarchy;
 	}
 
-
-	@Override
-	public boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level) {
-		return ( priceConfig.getMinpricenodeid().contains(nodeId) && level.equals(PriceEnums.Level.PRICELIST));
-	}
-
 	public boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType) {
 
 		switch (level) {
@@ -238,8 +232,9 @@ public class PriceServiceImpl implements PriceService {
 	public boolean isValidPriceList(final String nodeId, final String priceType) {
 		boolean isPriceListId = null != nodeId ? nodeId.length() == 2 : false;
 		boolean isWholeSalePriceListId = Constant.WHOLESALE_PRICE.equals(priceType) && isPriceListId && Arrays.asList(Constant.whiteListPriceLists).contains(nodeId);
-		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId);
-		return isWholeSalePriceListId || isRetailPriceListId;
+		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId) && !priceConfig.getMinpricenodeid().contains(nodeId);
+		boolean isMinPricePriceListId = isPriceListId && Constant.MIN_PRICE.equals(priceType) && priceConfig.getMinpricenodeid().contains(nodeId);
+		return isWholeSalePriceListId || isRetailPriceListId || isMinPricePriceListId;
 	}
 
 }

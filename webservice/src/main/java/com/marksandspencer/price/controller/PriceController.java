@@ -62,7 +62,7 @@ public class PriceController {
                                                                                        @RequestBody final ProductIds productIds,
                                                                                        @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                        @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE) || priceService.isRequestForMinPrice(nodeId, level)) {
+		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 
@@ -76,7 +76,7 @@ public class PriceController {
                                                                                      @PathVariable final String nodeId,
                                                                                      @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                                      @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE) || priceService.isRequestForMinPrice(nodeId, level)) {
+		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
@@ -108,12 +108,12 @@ public class PriceController {
 																					 @PathVariable final String nodeId,
 																					 @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
 																					 @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
-		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
-		//Confirm if the request is for scottish min price based on level and nodeid
-		if (priceService.isRequestForMinPrice(nodeId, level)) {
-			return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
+
+		if (!priceService.isValidNodeId(nodeId, level, Constant.MIN_PRICE)) {
+			return new ResponseEntity<>(new MessageResponse("Node ID " + nodeId + " is not a valid minPrice ID"), HttpStatus.BAD_REQUEST);
 		}
-		return new ResponseEntity<>(new MessageResponse("Node ID " + nodeId + " is not a valid minPrice ID"), HttpStatus.BAD_REQUEST);
+		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
+		return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 	}
 
 }
