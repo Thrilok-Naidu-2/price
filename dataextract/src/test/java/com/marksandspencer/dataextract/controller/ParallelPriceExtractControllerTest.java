@@ -97,13 +97,13 @@ public class ParallelPriceExtractControllerTest  {
         assertErrorResponse();
     }
 
-    private void givenPriceRequestAndSuccessInput(){
+    private void givenPriceRequestAndSuccessInput() {
         when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
         when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
     }
 
-    private void assertExpectedSuccessResponse() throws Exception{
+    private void assertExpectedSuccessResponse() throws Exception {
         mockMvc
                 .perform(get(REST_URL))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))

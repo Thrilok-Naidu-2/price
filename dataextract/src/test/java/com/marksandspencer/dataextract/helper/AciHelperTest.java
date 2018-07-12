@@ -21,7 +21,7 @@ import java.util.Map;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.when;
-import static org.hamcrest.CoreMatchers.not;
+
 
 @RunWith(MockitoJUnitRunner.class)
 public class AciHelperTest {
@@ -54,15 +54,16 @@ public class AciHelperTest {
 
     private final String endPointSuffix = "endpoint";
 
-    private final String containerName ="priceextracts";
+    private final String containerName = "priceextracts";
 
-    private final String storageAccessPolicyName ="devpolicy";
+    private final String storageAccessPolicyName = "devpolicy";
 
     private final String blobName = "price.json";
 
     private final String zippedBlobName = "price.json.gz";
 
     private Map<String, String> aciEnvironmentVariable;
+
     private DataExtractStatus dataExtractStatus;
 
     @Before

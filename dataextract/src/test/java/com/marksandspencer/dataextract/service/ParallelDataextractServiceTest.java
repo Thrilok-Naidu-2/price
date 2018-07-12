@@ -17,9 +17,11 @@ import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 import static org.mockito.Matchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.never;
 
 @RunWith(MockitoJUnitRunner.class)
 public class ParallelDataextractServiceTest {
@@ -39,7 +41,7 @@ public class ParallelDataextractServiceTest {
     @InjectMocks
     private ParallelDataextractServiceImpl parallelDataextractService;
 
-    private static final String URL="api/prices/v1/dataextract/pricelist?priceListId=1000";
+    private static final String URL = "api/prices/v1/dataextract/pricelist?priceListId=1000";
 
     private static final String EXTRACT_NAME = "parallelPriceList";
 
@@ -50,13 +52,13 @@ public class ParallelDataextractServiceTest {
     DataExtractStatus dataExtractStatus;
 
     @Before
-    public void setUp(){
+    public void setUp() {
         priceRequest = new PriceRequest();
         dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , Instant.now(), null , null);
     }
 
     @Test
-    public void shouldStartNewExtractIfNeedNewExtract(){
+    public void shouldStartNewExtractIfNeedNewExtract() {
 
         givenPriceRequest();
 
@@ -71,7 +73,7 @@ public class ParallelDataextractServiceTest {
 
 
     @Test
-    public void shouldNotStartNewExtractIfDoesNotNeedNewExtract(){
+    public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() {
 
         givenPriceRequest();
 
@@ -86,7 +88,7 @@ public class ParallelDataextractServiceTest {
     }
 
     @Test
-    public void shouldSetStatusAsInProgressIfExtractIsRunning(){
+    public void shouldSetStatusAsInProgressIfExtractIsRunning() {
 
         givenPriceRequest();
 
@@ -104,18 +106,18 @@ public class ParallelDataextractServiceTest {
         priceRequest.setUrl(URL);
     }
 
-    private void mockCommonBehaviour(){
+    private void mockCommonBehaviour() {
         when(statusHelper.getDataExtractStatusByRequestUrl(URL)).thenReturn(dataExtractStatus);
         when(statusHelper.setExtractionStatusByUrl(any() , any())).thenReturn(dataExtractStatus);
         dataExtractStatus.setId(statusId);
         when(aciHelper.populateAciVariables(priceRequest , dataExtractStatus.getId())).thenReturn(new AciVariables());
     }
 
-    private void mockNeedNewExtractTrue(){
+    private void mockNeedNewExtractTrue() {
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
     }
 
-    private void mockNeedNewExtractFalse(){
+    private void mockNeedNewExtractFalse() {
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(dataExtractStatus)).thenReturn(true);
     }

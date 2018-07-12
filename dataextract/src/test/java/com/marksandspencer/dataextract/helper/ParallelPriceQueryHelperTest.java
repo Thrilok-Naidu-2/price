@@ -22,17 +22,18 @@ public class ParallelPriceQueryHelperTest {
     PriceRequest priceRequest;
 
     private final String priceListId = "1000";
+
     private final String dbQueryForPriceListId = "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}},{'$addFields':{'productId':'$_id'}},"
             + "{'$project':{'_id':0}},{'$project':{'_class':0}},{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList':0}},"
             + "{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList':0}}";
 
     @Before
-    public void setUp(){
+    public void setUp() {
         priceRequest = new PriceRequest();
     }
 
     @Test
-    public void testGetDbQueryAndUpdateForGivenPriceListId(){
+    public void testGetDbQueryAndUpdateForGivenPriceListId() {
         givenPriceRequestWithPriceListIdOnly();
 
         whenInvokeGetQuery();
