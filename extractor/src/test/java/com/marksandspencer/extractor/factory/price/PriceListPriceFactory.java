@@ -18,6 +18,11 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
+    public static Price buildPriceWithOutOfSequence() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyWithoutMergedPriceInfo(PriceValues.LAST_UPDATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
     public static Price buildPriceWithMarkdown() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyForVka0(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 new PriceInfoBuilder()
@@ -134,5 +139,7 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
+
+
 
 }

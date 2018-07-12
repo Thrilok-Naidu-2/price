@@ -46,6 +46,7 @@
     {
       "level": "PRICELIST",
       "nodeId": "05",
+      "sapSiteCode": "1371",
       "priceByCurrency": [
         {
           "currency": "EUR",
@@ -74,5 +75,5 @@
         }
       ]
     }
-    ]
+  ]
 }
