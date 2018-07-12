@@ -29,18 +29,18 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
-    public static Price buildPriceWithMarkdown() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyForVka0(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
-                new PriceInfoBuilder()
-                        .isMarkdownPrice()
-                        .validTo(PriceValues.END_OF_2018)
-                        .build(),
-                new PriceInfoBuilder()
-                        .validFrom(PriceValues.START_OF_2019)
-                        .build()
-        );
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
-    }
+	public static Price buildPriceWithMarkdown() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyForVka0(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+				new PriceInfoBuilder()
+						.isMarkdownPrice()
+						.validTo(PriceValues.END_OF_2018)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(PriceValues.START_OF_2019)
+						.build()
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
 
 	public static Price buildPriceWithMarkdownWithoutMergedPriceInfo() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyWithoutMergedPriceInfo(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
@@ -139,7 +139,9 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildPriceSameAsExisting() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, PriceValues.CREATED_TIMESTAMP_START_OF_2019, new PriceInfoBuilder().lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019).idocNumber(PriceValues.IDOC_NUMBER_0000001688445940).build());
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, PriceValues.CREATED_TIMESTAMP_START_OF_2019, new PriceInfoBuilder()
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
+				.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940).build());
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
