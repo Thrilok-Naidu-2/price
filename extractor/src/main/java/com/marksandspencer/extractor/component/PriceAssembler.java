@@ -24,6 +24,10 @@ public class PriceAssembler {
 	@Autowired
 	private PriceHelper priceHelper;
 
+	public PriceAssembler(PriceHelper priceHelper) {
+		this.priceHelper = priceHelper;
+	}
+
 	public Price returnPriceWithValidDatesArrangedinSequence(final Price newPrice) {
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
 

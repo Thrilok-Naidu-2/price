@@ -39,6 +39,9 @@ public class PriceHelper {
 
 	public static final String PRICE_INFO_MESSAGE = " PriceInfo :";
 
+	public PriceHelper(PriceArranger priceArranger) {
+		this.priceArranger = priceArranger;
+	}
 
 	public List<PriceByCurrency> arrangePriceByCurrencyDatesInSequence(final List<PriceByCurrency> priceByCurrencyList) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = priceByCurrencyList

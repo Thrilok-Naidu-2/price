@@ -33,6 +33,8 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP_START_OF_2018 = InstantUtils.fromIsoDateTime("2018-01-01T00:00:00Z");
 
+    public static final Instant LAST_UPDATED_TIMESTAMP_START_OF_2018 = InstantUtils.fromIsoDateTime("2018-02-01T00:00:00Z");
+
     public static final Instant CREATED_TIMESTAMP_START_OF_2019 = InstantUtils.fromIsoDateTime("2019-01-01T00:00:00Z");
 
     public static final Instant CREATED_TIMESTAMP_PAST = PriceValues.CREATED_TIMESTAMP.minusSeconds(SECONDS_IN_HOUR);

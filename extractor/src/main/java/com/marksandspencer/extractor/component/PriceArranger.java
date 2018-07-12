@@ -20,6 +20,10 @@ public class PriceArranger {
 	@Autowired
 	private PriceValidityDatesHandler priceValidityDatesHandler;
 
+	public PriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
+		this.priceValidityDatesHandler = priceValidityDatesHandler;
+	}
+
 	public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final ReconciliationData reconciliationData) {
 		final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
 		if (!highPriorityPriceInfoList.isEmpty()) {

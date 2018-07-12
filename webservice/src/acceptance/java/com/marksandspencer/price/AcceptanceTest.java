@@ -10,6 +10,7 @@ import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
+import com.marksandspencer.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -28,12 +29,15 @@ import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.times;
@@ -92,6 +96,9 @@ public class AcceptanceTest {
 
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
+	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
 	@Autowired
 	private UserConfig userConfig;
@@ -109,6 +116,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
+		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
 	@Test
@@ -184,6 +192,12 @@ public class AcceptanceTest {
 		verify(mockAdminPriceService, times(1)).updateLabelType(anyString(), anyString());
 	}
 
+	@Test
+	public void shouldValidateRamlForApiConsole() {
+		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+		validationResults.forEach(validationResult -> System.out.println(validationResult));
+		assertTrue(validationResults.isEmpty());
+	}
 }
 
 

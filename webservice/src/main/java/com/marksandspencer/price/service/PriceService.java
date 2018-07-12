@@ -22,4 +22,6 @@ public interface PriceService {
 	Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId,  final LocalDate startDate, final LocalDate endDate);
 
     boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level);
+
+	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType);
 }
