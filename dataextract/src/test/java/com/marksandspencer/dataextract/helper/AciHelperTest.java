@@ -12,7 +12,6 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.HashMap;
@@ -36,32 +35,45 @@ public class AciHelperTest {
     PriceRequest priceRequest;
 
     private final String collectionName = "Price";
+
     private final String dbUsername = "username";
+
     private final String dbPassword = "password";
+
     private final String dbName = "dbname";
+
     private final String host = "hostname";
+
     private final String clusterUrl = "dev-azure-cls";
+
     private final String defaultEndPoint = "https";
+
     private final String accountName = "devdataextract";
+
     private final String accountKey = "accountKey";
+
     private final String endPointSuffix = "endpoint";
+
     private final String containerName ="priceextracts";
+
     private final String storageAccessPolicyName ="devpolicy";
+
     private final String blobName = "price.json";
+
     private final String zippedBlobName = "price.json.gz";
 
     private Map<String, String> aciEnvironmentVariable;
     private DataExtractStatus dataExtractStatus;
 
     @Before
-    public void setUp(){
+    public void setUp() {
         priceRequest = new PriceRequest();
         aciEnvironmentVariable = new HashMap<String , String>();
         dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null);
     }
 
     @Test
-    public void testPopulatingAciVariables(){
+    public void testPopulatingAciVariables() {
         givenPriceRequest(priceRequest);
 
         givenEnvironmentVariables();
@@ -81,7 +93,7 @@ public class AciHelperTest {
 
     }
 
-    private void givenEnvironmentVariables(){
+    private void givenEnvironmentVariables() {
         ReflectionTestUtils.setField(aciHelper , "retailCollectionName" , collectionName );
         ReflectionTestUtils.setField(aciHelper , "dbUsername" , dbUsername );
         ReflectionTestUtils.setField(aciHelper , "dbPassword" , dbPassword );
