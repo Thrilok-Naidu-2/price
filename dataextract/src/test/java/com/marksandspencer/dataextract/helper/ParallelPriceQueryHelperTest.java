@@ -23,9 +23,47 @@ public class ParallelPriceQueryHelperTest {
 
     private final String priceListId = "1000";
 
-    private final String dbQueryForPriceListId = "{'$unwind':'$priceHierarchies'},{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}},{'$addFields':{'productId':'$_id'}},"
-            + "{'$project':{'_id':0}},{'$project':{'_class':0}},{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList':0}},"
-            + "{'$project':{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList':0}}";
+    private final String dbQueryForPriceListId = "{"
+            + "'$unwind':'$priceHierarchies'}#"
+            + "{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}#"
+            + "{'$unwind':'$priceHierarchies.priceByUnitOfPriceList'}#"
+            + "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#"
+            + "{'$addFields': {"
+            + "'productId': '$_id',"
+            + "'priceHierarchies.priceByCurrency': {"
+            + "'$arrayElemAt': ["
+            + "'$priceHierarchies.priceByUnitOfPriceList.priceByCurrency', 0"
+            + "]"
+            + "}}"
+            + "}#"
+            + "{'$addFields':{'priceHierarchies.priceByCurrency.priceInfoList': '$priceHierarchies.priceByCurrency.mergedPriceInfoList'}}#"
+            + "{'$unwind':'$priceHierarchies.priceByCurrency.priceInfoList'}#"
+            + "{'$addFields': {"
+            + "'priceHierarchies.priceByCurrency.priceInfoList.validFrom': {"
+            + "'$dateToString': {"
+            + "'format': '%Y-%m-%d',"
+            + "'date': '$priceHierarchies.priceByCurrency.priceInfoList.validFrom'"
+            + "}}}}#"
+
+            + "{'$addFields': {"
+            + "'priceHierarchies.priceByCurrency.priceInfoList.validTo': {"
+            + "'$dateToString': {"
+            + "'format': '%Y-%m-%d',"
+            + "'date': '$priceHierarchies.priceByCurrency.priceInfoList.validTo'"
+            + "}}}}#"
+
+            + "{'$project': {"
+            + "'_id': 0,"
+            + "'_class': 0,"
+            + "'createdTimeStamp': 0,"
+            + "'lastUpdated':0,"
+            + "'priceHierarchies.lastUpdated': 0,"
+            + "'priceHierarchies.priceByUnitOfPriceList': 0,"
+            + "'priceHierarchies.priceByCurrency.vkp0PriceInfoList': 0,"
+            + "'priceHierarchies.priceByCurrency.vka0PriceInfoList': 0,"
+            + "'priceHierarchies.priceByCurrency.mergedPriceInfoList': 0,"
+            + "'priceHierarchies.priceByCurrency.priceInfoList.lastUpdated': 0,"
+            + "}}}";
 
     @Before
     public void setUp() {
