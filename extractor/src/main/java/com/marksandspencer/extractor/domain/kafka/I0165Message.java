@@ -351,12 +351,7 @@ public class I0165Message implements PriceMessage {
 
 	public String getIdocNumber() {
 		//TODO
-		if (header != null) {
-			final GenericPriceMessage.IntegrationExtension integrationExtension = header.getIntegrationExtension();
-			return integrationExtension == null ? null : integrationExtension.getIdocNum();
-		} else {
-			return null;
-		}
+		return null;
 
 	}
 }

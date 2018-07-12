@@ -188,7 +188,7 @@ public class PriceUpdateProcessorTest {
 
 		//when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019)).thenReturn(expected);
 
-		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET, PriceValues.IDOC_NUMBER_PAST);
+		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET, PriceValues.IDOC_NUMBER_0000001688445940);
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST);
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(expected);

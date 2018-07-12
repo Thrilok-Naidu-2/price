@@ -68,7 +68,7 @@ public class PriceAssemblerTest {
 
 		PriceAssembler priceAssemblerObj = generatePriceAssembler();
 
-		final ReconciliationData reconciliationData = PriceListPriceFactory.buildReconciliationData(PriceValues.MESSAGE_ID_2019, PriceValues.IDOC_NUMBER_PAST, PriceValues.CREATED_TIMESTAMP_START_OF_2017);
+		final ReconciliationData reconciliationData = PriceListPriceFactory.buildReconciliationData(PriceValues.MESSAGE_ID_2019, PriceValues.IDOC_NUMBER_0000001688445940, PriceValues.CREATED_TIMESTAMP_START_OF_2017);
 
 		Price actualPrice = priceAssemblerObj.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, reconciliationData);
 

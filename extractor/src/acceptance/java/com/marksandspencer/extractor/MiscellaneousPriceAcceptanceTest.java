@@ -35,6 +35,9 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	private static final String FILENAME_PRICE_WITH_VKA0 = "sample-price-with-vka0.xml";
 
+	private static final String FILENAME_PRICE_WITH_SAME_PRICES_AS_EXISTING = "sample-price-pricelist-prices-same-as-existing.xml";
+
+
 
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
@@ -178,6 +181,21 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		processMessages();
 
 		expect(PriceListPriceFactory.buildWholesalePriceWithVka0());
+
+		assertActualIsExpected();
+
+	}
+
+	@Test
+	public void shouldUpdateReconciliationDataWhenSamePricesInNewMessage() throws Exception {
+
+		addMessageFromFile(i0036Topic, FILENAME_PRICES_PRICELIST_WHOLESALE);
+
+		addMessageFromFile(i0036Topic, FILENAME_PRICE_WITH_SAME_PRICES_AS_EXISTING);
+
+		processMessages();
+
+		expect(PriceListPriceFactory.buildPriceSameAsExisting());
 
 		assertActualIsExpected();
 
