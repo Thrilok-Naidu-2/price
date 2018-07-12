@@ -4,6 +4,7 @@ package com.marksandspencer.extractor.component;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
@@ -52,7 +53,7 @@ public class PriceAssemblerTest {
 		final Price priceWithValidityDatesUpdatedForTimestamp = PriceListPriceFactory.buildUnorderedPrice();
 
 		when(priceHelper.arrangePriceByCurrencyDatesInSequence(priceWithValidityDatesUpdatedForTimestamp.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency())).thenReturn(expectedPriceByCurrencyList);
-		Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price, MESSAGE_ID);
+		Price updatedPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(price);
 
 		assertThat(updatedPrice, is(expectedPrice));
 
@@ -67,7 +68,9 @@ public class PriceAssemblerTest {
 
 		PriceAssembler priceAssemblerObj = generatePriceAssembler();
 
-		Price actualPrice = priceAssemblerObj.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019);
+		final ReconciliationData reconciliationData = PriceListPriceFactory.buildReconciliationData(PriceValues.MESSAGE_ID_2019, PriceValues.IDOC_NUMBER_PAST, PriceValues.CREATED_TIMESTAMP_START_OF_2017);
+
+		Price actualPrice = priceAssemblerObj.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, reconciliationData);
 
 		assertEquals(expected, actualPrice);
 	}

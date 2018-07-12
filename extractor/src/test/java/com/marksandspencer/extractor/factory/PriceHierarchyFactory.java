@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;

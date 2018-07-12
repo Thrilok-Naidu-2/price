@@ -58,14 +58,14 @@ public class DataAccessExceptionTest {
         final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
 
         when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
-        when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(updatedPrice);
+        when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
         when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
         when(mongoTemplate.getCollection(any())).thenThrow(DataAccessException.class);
 
         ReflectionTestUtils.setField(priceRepositoryImpl, "collectionName", collectionName);
         ReflectionTestUtils.setField(outOfSequencePriceProcessor, "priceRepositoryImpl", priceRepositoryImpl);
 
-        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, "");
+        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice);
 
         expectedEx.expect(DataAccessException.class);
         expectedEx.expectMessage("Exception while updating price");

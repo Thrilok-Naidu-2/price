@@ -160,11 +160,11 @@ public class PriceUpdateProcessorTest {
 		final Price mergedPrice = PriceListPriceFactory.buildPrice();
 		final Price existing = PriceListPriceFactory.buildPriceWithOutOfSequence();
 		when(priceRepository.findByProductId(anyString())).thenReturn(existing);
-		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
 		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
 		when(outOfSequenceOffsetRepository.save(isA(OutOfSequenceOffset.class))).thenReturn(isA(OutOfSequenceOffset.class));
-		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 		verify(outOfSequenceOffsetRepository, times(1)).save(isA(OutOfSequenceOffset.class));
 	}
 
@@ -176,7 +176,7 @@ public class PriceUpdateProcessorTest {
 
 		when(priceRepository.findByProductId(existingPrice.getProductId())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(mergedPrice, existingPrice)).thenReturn(true);
-		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, PriceValues.MESSAGE_ID_2019)).thenReturn(newPrice);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice)).thenReturn(newPrice);
 		//	when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(mergedPrice, PriceValues.MESSAGE_ID_2019)).thenReturn(mergedPrice);
 
 		final PriceHierarchy existingPriceListPriceHierarchy = existingPrice.getPriceHierarchies().get(0);
@@ -188,7 +188,7 @@ public class PriceUpdateProcessorTest {
 
 		//when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019)).thenReturn(expected);
 
-		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET);
+		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET, PriceValues.IDOC_NUMBER_PAST);
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST);
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(expected);
@@ -204,13 +204,13 @@ public class PriceUpdateProcessorTest {
 
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(false);
-		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(newPrice);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
 
 		ReflectionTestUtils.setField(priceUpdateProcessor, "outOfSequenceOffsetFactory", OutOfSeqOffsetFactBean );
 
-		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 
 		verify(outOfSequenceOffsetRepository, times(1)).save(isA(OutOfSequenceOffset.class));
 	}
