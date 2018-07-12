@@ -147,8 +147,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
                 + "'priceHierarchies.priceByCurrency.vkp0PriceInfoList': 0,"
                 + "'priceHierarchies.priceByCurrency.vka0PriceInfoList': 0,"
                 + "'priceHierarchies.priceByCurrency.mergedPriceInfoList': 0,"
-                + "'priceHierarchies.priceByCurrency.priceInfoList.lastUpdated': 0,"
-                + "}}}";
+                + "'priceHierarchies.priceByCurrency.priceInfoList.lastUpdated': 0"
+                + "}}";
     }
 
     public AciVariables createAciVariables(final String priceListId, final String statusId) {
