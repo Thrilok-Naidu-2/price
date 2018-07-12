@@ -30,3 +30,7 @@ task stackTest(type: Test) {
     classpath = sourceSets.stackTest.runtimeClasspath
     mainClassName = "com.marksandspencer.stacktest.StackTest"
 }
+
+stackTest {
+    systemProperties = System.properties
+}
