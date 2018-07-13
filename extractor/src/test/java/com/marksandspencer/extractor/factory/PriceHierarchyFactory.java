@@ -193,11 +193,7 @@ public class PriceHierarchyFactory {
 		return buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
 	}
 
-	public static PriceHierarchy buildNonContiguousPrice() {
-		return buildNonContiguousPriceHierarchy();
-	}
-
-	private static PriceHierarchy buildNonContiguousPriceHierarchy() {
+	public static PriceHierarchy buildNonContiguousPriceHierarchy() {
 
 		final PriceInfo vka0PriceInfo1 = buildVka0PriceInfo(PriceValues.START_OF_2016, PriceValues.END_OF_2016);
 

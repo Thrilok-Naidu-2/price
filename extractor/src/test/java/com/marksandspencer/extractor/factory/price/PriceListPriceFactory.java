@@ -146,7 +146,7 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildNonContiguousPrice() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildNonContiguousPrice();
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildNonContiguousPriceHierarchy();
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
