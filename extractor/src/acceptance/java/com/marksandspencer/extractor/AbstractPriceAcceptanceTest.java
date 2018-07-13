@@ -176,6 +176,11 @@ public abstract class AbstractPriceAcceptanceTest {
         assertObjectsHaveSameData(expected, actual);
     }
 
+	protected void assertActualIsExpected(String articleNo) {
+		final Price actual = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expected, actual);
+	}
+
     private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
         final Javers javers = JaversBuilder.javers().build();
         final Diff diff = javers.compare(expectedPrice, actualPrice);
@@ -192,6 +197,8 @@ public abstract class AbstractPriceAcceptanceTest {
         mockM032(PriceValues.NODE_ID_PRICE_LIST, false);
         mockM031(PriceValues.SITE_REFERENCE_PRICE_LIST_WHOLESALE, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE);
         mockM032(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, false);
+		mockM031(PriceValues.SITE_REFERENCE_PRICE_LIST_WHOLESALE_41, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE_41);
+		mockM032(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE_41, false);
     }
 
 }

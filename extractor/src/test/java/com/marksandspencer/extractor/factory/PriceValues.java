@@ -15,9 +15,17 @@ public final class PriceValues {
 
     public static final String MESSAGE_ID_2019 = "590DB8B204D00970E10080000A9044F0";
 
+    public static final  String IDOC_NUMBER = "0000001688445950";
+
+    public static final  String IDOC_NUMBER_0000001688445940 = "0000001688445940";
+
+    public static final  String IDOC_NUMBER_0000001688445930 = "0000001688445930";
+
     public static final String MESSAGE_ID_STORE = "a6627ad380d611e7a52700001a761956";
 
     public static final String ARTICLE_NUMBER = "000000060121084006";
+
+    public static final String ARTICLE_NUMBER_WHOLESALE = "000000000021107179";
 
     private static final String CREATED_TIMESTAMP_STRING = "2017-05-12T07:01:13Z";
 
@@ -44,6 +52,10 @@ public final class PriceValues {
     public static final Instant CREATED_TIMESTAMP_DIRC_FUTURE_DAY = InstantUtils.fromIsoDateTime("2017-06-21T08:26:11Z");
 
     public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
+
+    public static final LocalDate START_OF_2016 = DateUtils.parseStringIntoLocalDate("20160101");
+
+    public static final LocalDate END_OF_2016 = DateUtils.parseStringIntoLocalDate("20161231");
 
     public static final LocalDate START_OF_2017 = DateUtils.parseStringIntoLocalDate("20170101");
 
@@ -135,7 +147,11 @@ public final class PriceValues {
 
     public static final String SITE_REFERENCE_PRICE_LIST_WHOLESALE = "Z531";
 
+    public static final String SITE_REFERENCE_PRICE_LIST_WHOLESALE_41 = "Z541";
+
     public static final String NODE_ID_PRICE_LIST_WHOLESALE = "31";
+
+    public static final String NODE_ID_PRICE_LIST_WHOLESALE_41 = "41";
 
     private PriceValues() {}
 

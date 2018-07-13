@@ -77,14 +77,14 @@ public class OutOfSequencePriceProcessorTest {
         when(priceHelper.filterExistingPriceByNodeId(existingPrice, updatedPrice)).thenReturn(priceHierarchyList);
         initializeOutOfSequencePriceProcessor();
 
-        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, "");
+        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice);
         verify(mongoTemplate, atLeastOnce()).getCollection(collectionName);
     }
 
     @Test
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
         initializeOutOfSequencePriceProcessor();
-        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, "");
+        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice);
         verify(mongoTemplate, times(1)).getCollection(collectionName);
     }
 
@@ -95,7 +95,7 @@ public class OutOfSequencePriceProcessorTest {
 
         when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
         when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
-        when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(updatedPrice);
+        when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
         when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
         when(mongoTemplate.getCollection(any())).thenReturn(dbCollection);
 
