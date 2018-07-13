@@ -31,4 +31,6 @@ public class Constant {
 
 	public static final String RETAIL_PRICE = "Retail";
 
+	public static final String MIN_PRICE = "MinPrice";
+
 }

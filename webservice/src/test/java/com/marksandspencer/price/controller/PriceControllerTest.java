@@ -95,7 +95,11 @@ public class PriceControllerTest {
 
     private static final String RETAIL_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/12345";
 
+    private static final String RETAIL_PRICE_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/01";
+
     private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PRICELIST/05";
+
+    private static final String RETAIL_PRICES_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/01";
 
     private static final String RETAIL_PRICES_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/12345";
 
@@ -602,7 +606,7 @@ public class PriceControllerTest {
     @Test
     public void shouldGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, MINPRICE_NODE_ID, null, null)).thenReturn(PRICE);
-        when(priceService.isRequestForMinPrice(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(true);
+        when(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.MIN_PRICE)).thenReturn(true);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -615,24 +619,9 @@ public class PriceControllerTest {
 
 
     @Test
-    public void shouldNotGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
-        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
-        when(priceService.isRequestForMinPrice(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(false);
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .when()
-                .get(RETAIL_MINPRICE_PATH)
-                .then()
-                .statusCode(HttpStatus.BAD_REQUEST.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
-    }
-
-
-    @Test
     public void shouldNotGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
-        when(priceService.isRequestForMinPrice(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST)).thenReturn(true);
+        when(priceService.isValidNodeId(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .when()
@@ -655,6 +644,18 @@ public class PriceControllerTest {
     }
 
     @Test
+    public void shouldGet400ForRetailPriceMinPriceNodeId() {
+        when(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_PRICE_PATH_MIN_PRICE_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
     public void shouldGet400ForRetailPricesInvalidNodeId() {
         when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
 
@@ -665,6 +666,22 @@ public class PriceControllerTest {
                 .contentType(ContentType.JSON).body(POST_PRODUCT_IDS)
                 .when()
                 .post(RETAIL_PRICES_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForRetailPricesMinPriceNodeId() {
+        when(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, START_DATE.toString())
+                .contentType(ContentType.JSON).body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH_MIN_PRICE_NODE_ID)
                 .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));

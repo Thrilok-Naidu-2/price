@@ -21,12 +21,10 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import static junit.framework.Assert.assertFalse;
 import static junit.framework.TestCase.assertTrue;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.isOneOf;
@@ -351,16 +349,6 @@ public class PriceServiceTest {
     private void mockPriceRetrieverResponseForNoPrice() {
         mockPriceRetrieverFactory();
         when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
-    }
-
-    @Test
-    public void validateisRequestForMinPrice() {
-        when(priceConfig.getMinpricenodeid()).thenReturn(new ArrayList<String>(Arrays.asList("01", "02")));
-        assertTrue(priceService.isRequestForMinPrice("01", PriceEnums.Level.PRICELIST));
-        assertFalse(priceService.isRequestForMinPrice("05", PriceEnums.Level.PRICELIST));
-        assertFalse(priceService.isRequestForMinPrice("02", PriceEnums.Level.ORGANISATION));
-        assertFalse(priceService.isRequestForMinPrice("02", PriceEnums.Level.STORE));
-
     }
 
 }
