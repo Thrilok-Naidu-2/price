@@ -57,7 +57,7 @@ public class PriceArranger {
         final boolean nonOverlappingvalidTo = (validTo.isAfter(timePeriodStart) || validTo.isEqual(timePeriodStart)) && (validTo.isBefore(timePeriodEnd) || validTo.isEqual(timePeriodEnd));
         if (nonOverlappingvalidFrom && nonOverlappingvalidTo) {
             return priceInfo;
-            }
+        }
         return null;
     }
 

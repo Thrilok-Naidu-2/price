@@ -106,6 +106,20 @@
                 </EAN-UPC>
                 <UoMCondition>
                     <CondType>VKP0</CondType>
+                    <ValidFromDate>20180101</ValidFromDate>
+                    <PriceActivTime>0000</PriceActivTime>
+                    <ValidToDate>20181231</ValidToDate>
+                    <PriceDeactivTime>0000</PriceDeactivTime>
+                    <MarkDownInd>N</MarkDownInd>
+                    <UoMConditionValue>
+                        <ConditionSign>+</ConditionSign>
+                        <Amount>30.00</Amount>
+                        <Quantity>1</Quantity>
+                        <CurrencyKey>GBP</CurrencyKey>
+                    </UoMConditionValue>
+                </UoMCondition>
+                <UoMCondition>
+                    <CondType>VKP0</CondType>
                     <ValidFromDate>20190101</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
                     <ValidToDate>20191231</ValidToDate>
