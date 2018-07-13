@@ -40,7 +40,7 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
-		//addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
+
 
 		processMessages();
 		expect(PriceFactory.getPriceWithDircAndModi());
