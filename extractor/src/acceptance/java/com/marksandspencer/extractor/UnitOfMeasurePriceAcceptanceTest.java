@@ -22,9 +22,10 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_EMPTY_ACTIVE_UOM_AND_PRICED_INACTIVE_UOM = "sample-price-empty-active-uom-priced-inactive-uom.xml";
 
+   
     @Test
     public void shouldSavePriceWithKgmUom() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_KGM_UOM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
 
         processMessages();
 
@@ -36,7 +37,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldSavePriceWithEaUom() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_EA_UOM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM);
 
         processMessages();
 
@@ -48,7 +49,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldSavePriceWithKgmAndEaUom() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_KGM_EA_UOM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_EA_UOM);
 
         processMessages();
 
@@ -59,7 +60,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldSaveKgmPriceAsActiveWithUnitTypeCodeCw() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE);
 
         processMessages();
 
@@ -71,7 +72,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldSaveEaPriceAsInactiveWithUnitTypeCodeCw() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE);
 
         processMessages();
 
@@ -82,7 +83,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldSavePriceWithBaseUomWithUnitTypeCodeSl() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_EA_UOM_SL_UNIT_TYPE_CODE);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_SL_UNIT_TYPE_CODE);
 
         processMessages();
 
@@ -93,7 +94,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldSavePriceWithEmptyActiveEaUomAndPricedInactiveKgmUom() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_EMPTY_ACTIVE_UOM_AND_PRICED_INACTIVE_UOM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EMPTY_ACTIVE_UOM_AND_PRICED_INACTIVE_UOM);
 
         processMessages();
 
