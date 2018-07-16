@@ -35,6 +35,11 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_VKP0_OVERLAPPING_VKA0 = BASE_DIRECTORY + "/vkp0-overlapping-vka0.xml";
 
+    private static final String FILENAME_PRICES_VKA0_SHORTENED_SINGLE_DAY = BASE_DIRECTORY + "/single-vka0-shortened-single-day.xml";
+
+    private static final String FILENAME_PRICES_VKA0_SHORTENED_MULTIPLE_DAYS = BASE_DIRECTORY + "/single-vka0-shortened-multiple-days.xml";
+
+    private static final String FILENAME_PRICES_VKP0_SHORTENED_TO_ONE_DAY = BASE_DIRECTORY + "/single-vkp0-shortened-to-one-day.xml";
 
     @Test
     // 2018        2019
@@ -182,7 +187,9 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     // 2018        2019           2020     2021
+    // (Message 1)
     //             <----VKA0--><---VKA0---><---------VKP0----->
+    // (Message 2)
     // <----------VKP0---------------------------------------->
     //
     // merged:
@@ -216,7 +223,9 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     // 2017   2018     2019
+    // (Message 1)
     // <---VKA0--------><--VKP0-------------->
+    // (Message 2)
     //        <-VKP0---><--VKP0-------------->
 
     // merged:
@@ -231,5 +240,45 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         assertActualIsExpected();
     }
 
+    @Test
+    // 2018     2019
+    // (Message 1)
+    // <--VKA0-->
+    // (Message 2)
+    // <-VKA0->
+
+    // output:
+    // <-VKA0->
+    public void shouldShortenExistingVka0PriceByOneDay() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_SHORTENED_SINGLE_DAY);
+
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildShortenedVka0Price(1));
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldShortenExistingVka0PriceByMultipleDays() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_SHORTENED_MULTIPLE_DAYS);
+
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildShortenedVka0Price(2));
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldShortenVkp0ToOneDay() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKP0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKP0_SHORTENED_TO_ONE_DAY);
+
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildShortenedVkp0Price(1));
+        assertActualIsExpected();
+    }
 
 }

@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.factory.OutOfSequenceOffsetFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
@@ -96,7 +95,7 @@ public class PriceUpdateProcessorTest {
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
 
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(mergedPrice);
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
 
@@ -115,7 +114,7 @@ public class PriceUpdateProcessorTest {
 
 		when(priceHelper.filterExistingPriceByNodeId(existingPrice, mergedPrice)).thenReturn(priceHierarchies);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(mergedPrice);
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(mergedPrice);
 		when(priceAssembler.createMergedPriceInfoList(mergedPrice)).thenReturn(mergedPrice);
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
@@ -129,11 +128,6 @@ public class PriceUpdateProcessorTest {
 		final Price existingPrice = MultipleHierarchyPriceFactory.getPriceListAndOrganisationPrice();
 		final Price newPrice = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecordsWithoutMergedPriceInfo();
 		final Price mergedPrice = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
-		//tODO
-		ReconciliationData reconciliationData = new ReconciliationData();
-		reconciliationData.setMessageId(PriceValues.MESSAGE_ID_2019);
-		reconciliationData.setIdocNumber(PriceValues.IDOC_NUMBER);
-		reconciliationData.setLastUpdated(newPrice.getCreatedTimeStamp());
 		when(priceRepository.findByProductId(existingPrice.getProductId())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(mergedPrice, existingPrice)).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice)).thenReturn(newPrice);
@@ -144,7 +138,7 @@ public class PriceUpdateProcessorTest {
 		final Price expected = MultipleHierarchyPriceFactory.getUpdatedPriceListAndOrganisationPrice();
 		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedPrice, expected);
 
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, reconciliationData)).thenReturn(expected);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy)).thenReturn(expected);
 
 		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET, PriceValues.IDOC_NUMBER);
 
@@ -206,7 +200,7 @@ public class PriceUpdateProcessorTest {
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(false);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(mergedPrice);
 
 		ReflectionTestUtils.setField(priceUpdateProcessor, "outOfSequenceOffsetFactory", OutOfSeqOffsetFactBean );
 
