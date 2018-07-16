@@ -26,9 +26,11 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final Price FULL_PRICE = PriceListPriceFactory.buildPrice();
 
+    private final String i0020Topic = i0020Topics.get(0);
+
     @Test
     public void shouldSavePrice_PriceList() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
         processMessages();
 
         expect(FULL_PRICE);
@@ -38,7 +40,7 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     @Test
     public void shouldSavePrices_PriceListMarkdown() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_TPR);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_TPR);
         processMessages();
 
         expect(PriceListPriceFactory.buildPriceWithMarkdown());
@@ -48,8 +50,8 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     @Test
     public void shouldNotSaveOutofSequencePrice() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_OOS);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_OOS);
         processMessages();
 
         expect(FULL_PRICE);
@@ -59,8 +61,8 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     @Test
     public void shouldNotSavePrice_DuplicateTimestamp() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_ALTERNATIVE_PRICE);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_ALTERNATIVE_PRICE);
         processMessages();
 
         expect(FULL_PRICE);
@@ -70,8 +72,8 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     @Test
     public void shouldUpdatePrice_PriceList_ClosingOldPrice() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_FUTURE_CLOSING_OLD_PRICE);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_FUTURE_CLOSING_OLD_PRICE);
         processMessages();
 
         expect(PriceListPriceFactory.buildPriceWithPastAndFutureDates());
@@ -81,8 +83,8 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     @Test
     public void shouldSavePrice_PriceList_PastAndFuture() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_FUTURE_RECORDS);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_FUTURE_RECORDS);
         processMessages();
 
         expect(PriceListPriceFactory.buildPriceWithPastAndFutureDates());
@@ -93,7 +95,7 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
     @Test
     @Ignore
     public void shouldSavePrices_PriceList_UpdatePriceStartDateWithCurrentTimestamp() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_VALID_FROM_DATE_BEFORE_MESSAGE_TIMESTAMP);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_VALID_FROM_DATE_BEFORE_MESSAGE_TIMESTAMP);
         processMessages();
 
         expect(FULL_PRICE);

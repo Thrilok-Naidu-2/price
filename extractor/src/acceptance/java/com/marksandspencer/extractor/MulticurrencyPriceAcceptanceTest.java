@@ -20,10 +20,11 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_MULTIPLE_PRICES_STORE = "store-price-multiple-currencies.xml";
 
+    private final String i0020Topic = i0020Topics.get(0);
 
     @Test
     public void testMessagesWithMainchainAndMultipleCurrencies() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTIPLE_PRICES);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTIPLE_PRICES);
         processMessages();
 
         expect(OrganisationPriceFactory.buildMulticurrencyPrice());
@@ -33,7 +34,7 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldSaveMessageWithMultipleCurrenciesAndDifferentDateRanges() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE);
         processMessages();
 
         expect(OrganisationPriceFactory.buildMulticurrencyPriceWithDifferentDateRanges());
@@ -43,8 +44,8 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldUpdatePriceWithMultipleCurrenciesAndDifferentDateRanges() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE_UPDATED);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE_UPDATED);
 
         processMessages();
 
@@ -65,8 +66,8 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     //	@Test
 //	public void shouldSavePrice_Multicurrency_DifferentDateRanges() throws Exception {
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_MULTICURRENCY_DIFFERENT_DATE_RANGE);
+//		addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+//		addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_MULTICURRENCY_DIFFERENT_DATE_RANGE);
 //
 //		processMessages();
 //

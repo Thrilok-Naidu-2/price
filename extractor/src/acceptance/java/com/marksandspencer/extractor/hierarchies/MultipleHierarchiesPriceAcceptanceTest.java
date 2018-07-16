@@ -20,10 +20,14 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
     private static final String FILENAME_PRICES_STORE = "sample-price-store.xml";
 
+    private final String i0020Topic = i0020Topics.get(0);
+
+    private final String i0165Topic = i0165Topics.get(0);
+
     @Test
     public void shouldSavePrice_PriceListOrganisation() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_ORGANISATION);
 
         processMessages();
 
@@ -34,8 +38,8 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
     @Test
     public void shouldSavePrices_PriceListOldOrganisation() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_OLD);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_ORGANISATION_OLD);
         processMessages();
 
         expect(MultipleHierarchyPriceFactory.getPriceListAndOldOrganisationPrice());
@@ -45,9 +49,9 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
     @Test
     public void shouldSavePrices_NewPriceListOldOrganisations() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_2017);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_2019);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_2018);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_ORGANISATION_2017);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST_2019);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_ORGANISATION_2018);
         processMessages();
 
         expect(MultipleHierarchyPriceFactory.getPriceListAndMultipleOrganisationPrices());
@@ -57,8 +61,8 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
     @Test
     public void shouldSavePrice_PriceListStore() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-        addMessageFromFile(i0165Topics.get(0), FILENAME_PRICES_STORE);
+        addMessageFromFile(i0020Topic, FILENAME_PRICES_PRICELIST);
+        addMessageFromFile(i0165Topic, FILENAME_PRICES_STORE);
 
         processMessages();
 
