@@ -45,7 +45,7 @@ public class ParallelPriceListController {
     }
 
     @RequestMapping(value = "dataextract/pricelist", method = RequestMethod.GET)
-    public ResponseEntity<DataExtractResponse> getDataExtractForAzure(@RequestParam(value = "priceListId") final String priceListId , final HttpServletRequest request) {
+    public ResponseEntity<DataExtractResponse> getParallelDataExtract(@RequestParam(value = "priceListId") final String priceListId , final HttpServletRequest request) {
         final PriceRequest priceRequest = new PriceRequest();
         priceRequest.setPriceListId(priceListId);
         priceRequest.setQueryType(PriceConstants.PRICELISTID);
