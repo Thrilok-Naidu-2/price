@@ -250,8 +250,8 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // output:
     // <-VKA0->
     public void shouldShortenExistingVka0PriceByOneDay() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_SHORTENED_SINGLE_DAY);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_SHORTENED_SINGLE_DAY);
 
         processMessages();
 
@@ -261,8 +261,8 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldShortenExistingVka0PriceByMultipleDays() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_SHORTENED_MULTIPLE_DAYS);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_SHORTENED_MULTIPLE_DAYS);
 
         processMessages();
 
@@ -272,8 +272,8 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
     public void shouldShortenVkp0ToOneDay() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKP0);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKP0_SHORTENED_TO_ONE_DAY);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKP0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKP0_SHORTENED_TO_ONE_DAY);
 
         processMessages();
 
