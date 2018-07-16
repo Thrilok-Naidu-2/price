@@ -6,6 +6,7 @@ import com.microsoft.azure.AzureEnvironment;
 import com.microsoft.azure.credentials.ApplicationTokenCredentials;
 import com.microsoft.azure.management.Azure;
 import com.microsoft.azure.management.containerinstance.ContainerGroup;
+import com.microsoft.azure.management.containerinstance.ContainerGroupRestartPolicy;
 import com.microsoft.azure.management.resources.fluentcore.arm.Region;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
@@ -35,11 +36,12 @@ public class AciService {
                     .withRegion(Region.EUROPE_NORTH)
                     .withNewResourceGroup(azureParameters.getResourceGroupName())
                     .withLinux()
-                    .withPrivateImageRegistry(azureParameters.getImageRegistryUrl() , azureParameters.getImageRegistryUserId() , azureParameters.getImageRegistryPassword()).withoutVolume()
+                    .withPrivateImageRegistry(azureParameters.getImageRegistryUrl() , azureParameters.getImageRegistryUserId() , azureParameters.getImageRegistryPassword())
+                    .withoutVolume()
                     .defineContainerInstance(azureParameters.getAciName() + currentTime)
                     .withImage(azureParameters.getImageName())
                     .withExternalTcpPort(80).withEnvironmentVariables(aciVariables.getEnvironmentVariables())
-                    .attach()
+                    .attach().withRestartPolicy(ContainerGroupRestartPolicy.NEVER)
              //       .withDnsPrefix(azureParameters.getAciName())
                     .create();
             logger.info("Container Group Id " + containerGroup.id());
