@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor;
 
-
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;
@@ -36,7 +35,6 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_VKP0_OVERLAPPING_VKA0 = BASE_DIRECTORY + "/vkp0-overlapping-vka0.xml";
 
-    private final String i0020Topic = i0020Topics.get(0);
 
     @Test
     // 2018        2019
@@ -46,7 +44,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <-----VKA0----->
     public void shouldProcessVka0Price() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildSingleVka0Price());
@@ -62,7 +60,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <-----VKP0----->
     public void shouldProcessVkp0Price() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKP0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKP0);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildSingleVkp0Price());
@@ -78,7 +76,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <---VKA0---><-----VKP0----->
     public void shouldProcessVka0AndVkp0Prices() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_AND_VKP0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_AND_VKP0);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildVka0AndVkp0Price());
@@ -94,7 +92,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <---VKA0--->
     public void shouldProcessVka0AndVkp0PricesWithSameDateRange() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_AND_VKP0_WITH_SAME_DATE_RANGE);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_AND_VKP0_WITH_SAME_DATE_RANGE);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildVka0AndVkp0PriceWithSameDateRange());
@@ -110,7 +108,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <---VKP0---><-----------VKA0-------><---VKP0--->
     public void shouldProcessVka0WithDateRangeAcrossMultipleVkp0s() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_WITH_DATE_RANGE_ACROSS_MULTIPLE_VKP0S);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_WITH_DATE_RANGE_ACROSS_MULTIPLE_VKP0S);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildVka0WithDateRangeAcrossMultipleVkp0s());
@@ -127,7 +125,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <---VKP0---><--VKA0-----><---VKP0------>
     public void shouldProcessVka0WithFromDateAfterVkp0AndToDateBeforeVkp0() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_WITH_VALIDFROM_AFTER_VKP0_AND_VALIDTO_BEFORE_VKP0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_WITH_VALIDFROM_AFTER_VKP0_AND_VALIDTO_BEFORE_VKP0);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildVka0WithToDateBeforeVkp0AndFromDateAfterVkP0());
@@ -143,7 +141,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <---VKA0---><--VKP0-------------------->
     public void shouldProcessVka0WithFromDateEqualToVkp0AndToDateBeforeVkp0() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_WITH_VALIDFROM_EQUAL_VKP0_AND_VALIDTO_BEFORE_VKP0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_WITH_VALIDFROM_EQUAL_VKP0_AND_VALIDTO_BEFORE_VKP0);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildVka0WithFromDateEqualToVkp0AndToDateBeforeVkP0());
@@ -159,7 +157,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <---VKA0------------><--VKP0------->
     public void shouldProcessVkaEarlierThanVkp0AndValidToAfterVkp0ValidFrom() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKA0_BEFORE_VKP0_AND_VALIDTO_AFTER_VKP0_VALIDFROM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_BEFORE_VKP0_AND_VALIDTO_AFTER_VKP0_VALIDFROM);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildVka0BeforeVkp0AndValidToAfterVkp0ValidFrom());
@@ -175,7 +173,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <---VKP0---><---VKA0---><---VKA0---><------VKP0------>
     public void shouldProcessMultipleVka0PricesOnTopOfVkp0() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTIPLE_VKA0_ON_VKP0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTIPLE_VKA0_ON_VKP0);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildMultipleVka0PricesOnVkp0Price());
@@ -190,8 +188,8 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <---VKP0---><---VKA0---><---VKA0---><------VKP0-------->
     public void shouldProcessNewVkp0ForEntireDateRangeofOldVka0Vkp0() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_NON_OVERLAPPING_VKP0_VKA0_DATES);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKP0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_NON_OVERLAPPING_VKP0_VKA0_DATES);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKP0);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildNewVkp0OverEntireDateRangeOfOldVka0AndVkp0());
@@ -208,7 +206,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <VKA0><VKA0---------><------VKP0-------->
     public void shouldProcessVkp0AndMultipleVka0sHavingSameStartDate() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_MULTIPLE_VKA0S_AND_VKP0_WITH_SAME_START_DATE);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTIPLE_VKA0S_AND_VKP0_WITH_SAME_START_DATE);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildOverLappingVkA0());
@@ -224,8 +222,8 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // merged:
     // <VKA0-----------><-----VKP0----------->
     public void shouldProcessVkp0OverlappingVka0() throws Exception {
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKP0_AFTER_VKA0);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_VKP0_OVERLAPPING_VKA0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKP0_AFTER_VKA0);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKP0_OVERLAPPING_VKA0);
 
         processMessages();
 

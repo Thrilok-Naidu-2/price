@@ -25,13 +25,11 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
 
     private static final String UNFILTERED_PRICE_LIST = PriceValues.SITE_REFERENCE_ORGANISATION;
 
-    private final String i0020Topic = i0020Topics.get(0);
-
     @Test
     public void shouldNotProcessFilteredPriceListMessage() throws Exception {
         mockMessageFilteringConfiguration();
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_FILTERED_PRICE_LIST);
-        addMessageFromFile(i0020Topic, FILENAME_PRICES_UNFILTERED_PRICE_LIST);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_FILTERED_PRICE_LIST);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_UNFILTERED_PRICE_LIST);
         processMessages();
 
         expect(OrganisationPriceFactory.buildPrice());
@@ -40,7 +38,7 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
     }
 
     private void mockMessageFilteringConfiguration() {
-        String filteredTopic = i0020Topic;
+        String filteredTopic = i0020Topics.get(0);
         when(messageFilteringConfiguration.getAllowedPriceLists()).thenReturn(Arrays.asList(UNFILTERED_PRICE_LIST));
         when(messageFilteringConfiguration.getFilteredTopics()).thenReturn(Arrays.asList(filteredTopic));
     }
