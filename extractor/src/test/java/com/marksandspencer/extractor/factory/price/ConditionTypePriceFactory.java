@@ -34,6 +34,50 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
+	public static Price buildShortenedVka0Price(final int shortenedDays) {
+		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
+                .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
+				.isMarkdownPrice()
+				.validTo(PriceValues.END_OF_2018.minusDays(shortenedDays))
+				.build();
+
+		final List<PriceInfo> vkp0PriceInfoList = Collections.emptyList();
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);
+		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2019,
+				vkp0PriceInfoList,
+				vka0PriceInfoList,
+				mergedPriceInfoList
+		);
+
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
+    public static Price buildShortenedVkp0Price(final int validForDays) {
+        final PriceInfo shortenedPriceInfo = new PriceInfoBuilder()
+                .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
+                .validTo(PriceValues.START_OF_2018.plusDays(validForDays - 1))
+                .build();
+
+        final PriceInfo newPriceInfo = new PriceInfoBuilder()
+                .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
+                .validFrom(PriceValues.START_OF_2018.plusDays(validForDays))
+                .build();
+
+        final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(shortenedPriceInfo, newPriceInfo);
+        final List<PriceInfo> vka0PriceInfoList = Collections.emptyList();
+        final List<PriceInfo> mergedPriceInfoList = Arrays.asList(shortenedPriceInfo, newPriceInfo);
+
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2019,
+                vkp0PriceInfoList,
+                vka0PriceInfoList,
+                mergedPriceInfoList
+        );
+
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
 	public static Price buildSingleVkp0Price() {
 		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder().messageId(PriceValues.MESSAGE_ID_2019).build();
 
