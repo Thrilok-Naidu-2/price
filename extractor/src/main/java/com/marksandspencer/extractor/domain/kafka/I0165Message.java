@@ -348,4 +348,10 @@ public class I0165Message implements PriceMessage {
 			return null;
 		}
 	}
+
+	public String getIdocNumber() {
+		//TODO
+		return null;
+
+	}
 }

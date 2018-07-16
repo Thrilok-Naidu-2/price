@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;

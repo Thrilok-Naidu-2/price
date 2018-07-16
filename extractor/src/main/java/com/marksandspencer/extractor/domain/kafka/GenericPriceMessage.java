@@ -263,22 +263,33 @@ public class GenericPriceMessage implements PriceMessage {
 
     public static class IntegrationExtension {
 
-        @XStreamAlias("ReceiverPartnerNum")
-        private String receiverPartnerNum;
+		@XStreamAlias("IDocNum")
+		private String idocNum;
 
-        public void setReceiverPartnerNum(final String receiverPartnerNum) {
-            this.receiverPartnerNum = receiverPartnerNum;
-        }
+		@XStreamAlias("ReceiverPartnerNum")
+		private String receiverPartnerNum;
 
-        public String getReceiverPartnerNum() {
-            return receiverPartnerNum;
-        }
+		public String getIdocNum() {
+			return idocNum;
+		}
 
-    }
+		public void setIdocNum(final String idocNum) {
+			this.idocNum = idocNum;
+		}
 
-    public Payload getPayload() {
-        return payload;
-    }
+		public void setReceiverPartnerNum(final String receiverPartnerNum) {
+			this.receiverPartnerNum = receiverPartnerNum;
+		}
+
+		public String getReceiverPartnerNum() {
+			return receiverPartnerNum;
+		}
+
+	}
+
+	public Payload getPayload() {
+		return payload;
+	}
 
     public void setPayload(final Payload payload) {
         this.payload = payload;
@@ -304,12 +315,22 @@ public class GenericPriceMessage implements PriceMessage {
         return payload == null ? null : payload.getAssortmentList();
     }
 
-    public String getPriceList() {
-        if (header != null) {
-            final IntegrationExtension integrationExtension = header.getIntegrationExtension();
-            return integrationExtension == null ? null : integrationExtension.getReceiverPartnerNum();
-        } else {
-            return null;
-        }
-    }
+	public String getPriceList() {
+		if (header != null) {
+			final IntegrationExtension integrationExtension = header.getIntegrationExtension();
+			return integrationExtension == null ? null : integrationExtension.getReceiverPartnerNum();
+		} else {
+			return null;
+		}
+	}
+
+	public String getIdocNumber() {
+		if (header != null) {
+			final IntegrationExtension integrationExtension = header.getIntegrationExtension();
+			return integrationExtension == null ? null : integrationExtension.getIdocNum();
+		} else {
+			return null;
+		}
+
+	}
 }

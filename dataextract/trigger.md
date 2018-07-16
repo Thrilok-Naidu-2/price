@@ -3,3 +3,5 @@
 corrected ingress path in service-whisks
 trigger new build 
 trigger build for vault
+trigger build for dataextract
+trigger build for dataextract for stage
