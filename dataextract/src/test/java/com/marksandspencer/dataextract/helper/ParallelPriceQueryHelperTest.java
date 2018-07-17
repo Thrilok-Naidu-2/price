@@ -62,8 +62,8 @@ public class ParallelPriceQueryHelperTest {
             + "'priceHierarchies.priceByCurrency.vkp0PriceInfoList': 0,"
             + "'priceHierarchies.priceByCurrency.vka0PriceInfoList': 0,"
             + "'priceHierarchies.priceByCurrency.mergedPriceInfoList': 0,"
-            + "'priceHierarchies.priceByCurrency.priceInfoList.lastUpdated': 0,"
-            + "}}}";
+            + "'priceHierarchies.priceByCurrency.priceInfoList.lastUpdated': 0"
+            + "}}";
 
     @Before
     public void setUp() {
