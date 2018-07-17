@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.handler;
+package com.marksandspencer.extractor.exception;
 
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
@@ -7,25 +7,29 @@ import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.processor.OutOfSequencePriceProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.ExpectedException;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/**
+ * Created by 897728 on 6/26/2018.
+ */
 @RunWith(MockitoJUnitRunner.class)
-public class OutOfSequencePriceUpdateProcessorTest {
-
+public class DataAccessExceptionTest {
     @Mock
     private PriceRepository priceRepository;
 
-    @Mock
+    @InjectMocks
     private PriceRepositoryImpl priceRepositoryImpl;
 
     @Mock
@@ -37,19 +41,33 @@ public class OutOfSequencePriceUpdateProcessorTest {
     @InjectMocks
     private OutOfSequencePriceProcessor outOfSequencePriceProcessor;
 
-    @Test
-    public void shouldSaveOutOfSequencePrice() {
+    @Mock
+    private MongoTemplate mongoTemplate;
+
+    private String collectionName = "Price_v14";
+
+    @Rule
+    public ExpectedException expectedEx = ExpectedException.none();
+
+
+    @Test (expected = DataAccessException.class)
+    public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
+
         final Price newPrice = OutOfSequencePriceFactory.getOutofSequencePriceListPrice();
         final Price existingPrice = OutOfSequencePriceFactory.buildExistingPrice();
         final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
-      //  final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
 
         when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
-        when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
-        when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any(), any())).thenReturn(updatedPrice);
+        when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
         when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
-        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, "");
-        verify(priceRepositoryImpl, times(1)).updateHierarchy(updatedPrice);
+        when(mongoTemplate.getCollection(any())).thenThrow(DataAccessException.class);
+
+        ReflectionTestUtils.setField(priceRepositoryImpl, "collectionName", collectionName);
+        ReflectionTestUtils.setField(outOfSequencePriceProcessor, "priceRepositoryImpl", priceRepositoryImpl);
+
+        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice);
+
+        expectedEx.expect(DataAccessException.class);
+        expectedEx.expectMessage("Exception while updating price");
     }
 }
-

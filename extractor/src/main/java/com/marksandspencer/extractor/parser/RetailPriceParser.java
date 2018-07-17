@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.kafka.PricedArticle;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.utils.datetime.DateUtils;
@@ -37,6 +38,10 @@ public class RetailPriceParser extends GenericPriceParser {
 
     protected LocalDate parseDate(final String date) {
         return DateUtils.parseStringIntoLocalDate(date);
+    }
+
+    protected  String getIdocNumber(final PriceMessage priceMessage) {
+        return priceMessage.getIdocNumber();
     }
 
 }

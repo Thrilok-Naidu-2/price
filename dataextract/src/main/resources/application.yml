@@ -113,7 +113,7 @@ spring:
       port: 27017
       username: botman
       database: stage-es-0001
-      retailCollectionName: Price_v13
+      retailCollectionName: Price_v22
       wholesaleCollectionName: Price_Wholesale_v16
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -149,7 +149,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      retailCollectionName: Price_v13
+      retailCollectionName: Price_v19
       wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net

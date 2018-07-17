@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,6 +44,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
             final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
             Instant createdTimeStamp = message.getCreatedAt();
             String messageId = message.getMessageId();
+            String iDocNumber = message.getIdocNumber();
             for (final PricedArticle pricedArticle : pricedArticleList) {
                 if (isAssortmentListIndicatorToParse(pricedArticle.getAssortmentListChangeIndicator())) {
                     String nodeId = null;
@@ -53,7 +55,11 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
                     }
                     if (nodeId != null) {
                         try {
-                            Price price = createPrice(pricedArticle, createdTimeStamp, nodeId, messageId);
+                            ReconciliationData reconciliationData = new ReconciliationData();
+                            reconciliationData.setLastUpdated(createdTimeStamp);
+                            reconciliationData.setMessageId(messageId);
+                            reconciliationData.setIdocNumber(iDocNumber);
+                            Price price = createPrice(pricedArticle, nodeId, reconciliationData);
                             if (isPriceWithPriceInfos(price)) {
                                 priceList.add(price);
                             }
@@ -67,22 +73,22 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         return priceList;
     }
 
-    private Price createPrice(final PricedArticle pricedArticle, final Instant createdTimeStamp, final String nodeId, final String messageId) {
+    private Price createPrice(final PricedArticle pricedArticle, final String nodeId, final ReconciliationData reconciliationData) {
         final Price price = new Price();
         MDC.put("productID", pricedArticle.getArticleNo());
         price.setProductId(pricedArticle.getArticleNo());
-        price.setCreatedTimeStamp(createdTimeStamp);
-        final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, createdTimeStamp, messageId);
+        price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
+        final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, reconciliationData);
         price.setPriceHierarchies(priceHierarchies);
         return price;
     }
 
-    private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final Instant createdTimeStamp, final String messageId) {
+    private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final ReconciliationData reconciliationData) {
         final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         MDC.put("nodeId", nodeId);
         priceHierarchy.setNodeId(nodeId);
-        priceHierarchy.setLastUpdated(createdTimeStamp);
+        priceHierarchy.setLastUpdated(reconciliationData.getLastUpdated());
 
         final PriceEnums.Level priceLevel = getPriceLevel(nodeId);
 
@@ -95,7 +101,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 
         final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
                 .filter(this::isPricedUom)
-                .map(uom -> createPriceByUnitOfPrice(uom, activeUom, createdTimeStamp, messageId))
+                .map(uom -> createPriceByUnitOfPrice(uom, activeUom, reconciliationData))
                 .filter(this::isPriceByUnitOfPriceWithPriceInfos)
                 .collect(Collectors.toList());
 
@@ -105,23 +111,23 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         return priceHierarchies;
     }
 
-    private PriceByUnitOfPrice createPriceByUnitOfPrice(final UnitOfPrice uom, final String activeUom, final Instant createdTimeStamp, final String messageId) {
+    private PriceByUnitOfPrice createPriceByUnitOfPrice(final UnitOfPrice uom, final String activeUom, final ReconciliationData reconciliationData) {
         final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
         priceByUnitOfPrice.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(uom.getUom()));
 
         final boolean active = uom.getUom().equalsIgnoreCase(activeUom);
         priceByUnitOfPrice.setActive(active);
 
-        final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, createdTimeStamp, messageId);
+        final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, reconciliationData);
 
         priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 
         return priceByUnitOfPrice;
     }
 
-    private List<PriceByCurrency> createPriceByCurrencyList(final UnitOfPrice uom, final Instant createdTimeStamp, final String messageId) {
+    private List<PriceByCurrency> createPriceByCurrencyList(final UnitOfPrice uom, final ReconciliationData reconciliationData) {
         final List<String> currencies = getCurrenciesFromUom(uom);
-        final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(currency, uom, createdTimeStamp, messageId)).collect(Collectors.toList());
+        final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(currency, uom, reconciliationData)).collect(Collectors.toList());
         return priceByCurrencyList;
     }
 
@@ -141,11 +147,11 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         return currencies;
     }
 
-    private PriceByCurrency createPriceByCurrency(final String currency, final UnitOfPrice uom, final Instant createdTimeStamp, final String messageId) {
+    private PriceByCurrency createPriceByCurrency(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData) {
         final PriceByCurrency priceByCurrency = new PriceByCurrency();
         priceByCurrency.setCurrency(currency);
 
-        final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, createdTimeStamp, messageId);
+        final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, reconciliationData);
         List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
         List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
 
@@ -155,7 +161,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         return priceByCurrency;
     }
 
-    private List<PriceInfo> createPriceInfo(final String currency, final UnitOfPrice uom, final Instant createdTimeStamp, final String messageId) {
+    private List<PriceInfo> createPriceInfo(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData) {
         final List<PriceInfo> priceInfoList = new ArrayList<>();
         boolean markdownIndicator = false;
 
@@ -178,8 +184,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
                         priceInfo.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
                         priceInfo.setValidFrom(parseDate(condition.getValidFromDate()));
                         priceInfo.setValidTo(parseDate(condition.getValidToDate()));
-                        priceInfo.setLastUpdated(createdTimeStamp);
-                        priceInfo.setMessageId(messageId);
+                        priceInfo.setReconciliationData(reconciliationData);
                         priceInfo.setMarkdownIndicator(markdownIndicator);
                         priceInfoList.add(priceInfo);
                     }
@@ -247,4 +252,6 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
     abstract String getNodeId(final PricedArticle pricedArticle) throws Exception;
 
     abstract LocalDate parseDate(final String date);
+
+    abstract String getIdocNumber(final PriceMessage priceMessage);
 }

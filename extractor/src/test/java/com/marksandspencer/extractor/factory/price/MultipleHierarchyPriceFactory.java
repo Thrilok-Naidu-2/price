@@ -33,6 +33,7 @@ public class MultipleHierarchyPriceFactory extends AbstractPriceFactory {
         final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2019, new PriceInfoBuilder()
                 .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
                 .validFrom(PriceValues.START_OF_2019)
+                .idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
                 .build());
         final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder()
                 .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
@@ -49,7 +50,7 @@ public class MultipleHierarchyPriceFactory extends AbstractPriceFactory {
 
     public static Price getPriceListAndStorePrice() {
         final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
-        final PriceHierarchy storePriceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isMarkdownPrice().messageId(PriceValues.MESSAGE_ID_STORE).build());
+        final PriceHierarchy storePriceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isMarkdownPrice().messageId(PriceValues.MESSAGE_ID_STORE).idocNumber(null).build());
 
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, storePriceHierarchy, priceListPriceHierarchy);
 
