@@ -10,9 +10,9 @@ public class PriceEnums {
 	public static final String NOT_DEFINED = "NotDefined";
 
 	public enum Group {
-		RETAIL("RETAIL"),
-		WHOLESALE("WHOLESALE"),
-		MINIMUM_SELLING_PRICE("MINIMUM_SELLING_PRICE");
+		RETAIL("retail"),
+		WHOLESALE("wholesale"),
+		MINIMUM_SELLING_PRICE("minPrice");
 
 		private String value;
 

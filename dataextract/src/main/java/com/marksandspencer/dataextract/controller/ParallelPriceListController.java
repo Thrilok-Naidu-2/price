@@ -70,7 +70,7 @@ public class ParallelPriceListController {
         if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
             return getDataExtract(priceRequest, request);
         } else {
-            return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a valid " + group.toString() + " node ID"), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a valid " + group.value() + " node ID"), HttpStatus.BAD_REQUEST);
         }
     }
 
