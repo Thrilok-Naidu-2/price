@@ -12,7 +12,7 @@ public class PriceTypeValidator {
 
     private List<String> wholesaleNodeIds = Arrays.asList("88");
 
-    private List<String> minimumSellingPriceNodeIds = Arrays.asList("01","02");
+    private List<String> minimumSellingPriceNodeIds = Arrays.asList("01", "02");
 
     public boolean isValidPriceRequest(final PriceRequest priceRequest) {
         final PriceEnums.Group group = priceRequest.getGroup();
