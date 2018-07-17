@@ -29,7 +29,6 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -139,16 +138,6 @@ public class DownstreamIntegrationTest {
 			priceRepository.delete(newlyCreatedPrices);
             wholesalePriceRepository.delete(wholeSalePrice);
 		}
-	}
-	
-	@Test
-	public void getsPrices() {
-		final int priceListSize = Math.min(PAGE_MAX_SIZE, initialData + newlyCreatedPrices.size());
-
-		given().config(relaxedValidationConfig).get(path + V1 + "listing?page=0&size=99")
-				.then()
-				.statusCode(200)
-				.body("prices.listing.content.size()", equalTo(priceListSize));
 	}
 
 	@Test

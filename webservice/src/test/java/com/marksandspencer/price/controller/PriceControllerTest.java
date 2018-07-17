@@ -1,8 +1,8 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.Constant;
-import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
@@ -31,7 +31,6 @@ import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -145,23 +144,6 @@ public class PriceControllerTest {
         final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new PriceController(priceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
         when(priceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
-    }
-
-    @Test
-    public void shouldGetPriceListing() throws Exception {
-        when(priceService.getPricesListings(any(Pageable.class))).thenReturn(PriceFactory.getPriceList());
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
-                .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-        .when()
-                .get(PRICE_LISTING_PATH)
-        .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_LISTING_200_EXAMPLE_JSON));
-
-        verify(priceService, times(1)).getPricesListings(any(Pageable.class));
     }
 
     @Test
