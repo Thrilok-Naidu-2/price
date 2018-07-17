@@ -11,8 +11,8 @@ import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.mapper.objects.Price;
-import com.marksandspencer.price.domain.newtask.NewPrice;
+import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingResponse;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -212,10 +212,10 @@ public class PriceServiceImpl implements PriceService {
 	// new endpoint
 
     @Override
-	public List<NewPrice> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate)
+	public List<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate)
     {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-        final List<NewPrice> priceList = priceRetriever.getPricesByStartDate(nodeId, startDate);
+        final List<PriceListingResponse> priceList = priceRetriever.getPricesByStartDate(nodeId, startDate);
         return priceList;
     }
 

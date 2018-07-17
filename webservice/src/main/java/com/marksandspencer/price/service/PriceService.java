@@ -4,7 +4,7 @@ import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.newtask.NewPrice;
+import com.marksandspencer.price.domain.PriceListingResponse;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -26,6 +26,6 @@ public interface PriceService {
     boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level);
 
     // new endpoint future list of prices from start date
-	List<NewPrice> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate);
+	List<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate);
 
 }

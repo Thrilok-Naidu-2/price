@@ -5,8 +5,9 @@ import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.newtask.NewPrice;
+import com.marksandspencer.price.domain.PriceListingResponse;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.PriceListFilterByDate;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
 import org.springframework.stereotype.Component;
@@ -20,6 +21,8 @@ import java.util.stream.Collectors;
 public abstract class PriceRetriever {
 
     protected PriceRepository repository;
+
+    protected PriceListFilterByDate priceListFilterByDate;
 
     protected WholesalePriceRepository wholesalePriceRepository;
 
@@ -117,10 +120,8 @@ public abstract class PriceRetriever {
 
     // new endpoint
 
-    public List<NewPrice> getPricesByStartDate(final String nodeId, final LocalDate startDate) {
-        //final List<NewPrice> priceList = repository.findBynodeIdInAndStartDate(nodeId, startDate);
-        System.out.println("welcome============================");
-
+    public List<PriceListingResponse> getPricesByStartDate(final String nodeId, final LocalDate startDate) {
+        final List<PriceListingResponse> priceList = priceListFilterByDate.findBynodeIdInAndStartDate(nodeId, startDate);
         return null;
     }
 }
