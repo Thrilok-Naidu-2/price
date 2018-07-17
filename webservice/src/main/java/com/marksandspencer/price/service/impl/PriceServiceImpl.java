@@ -11,6 +11,8 @@ import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.mapper.objects.Price;
+import com.marksandspencer.price.domain.newtask.NewPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -64,7 +66,7 @@ public class PriceServiceImpl implements PriceService {
 		if (price != null) {
 			filteredPrice = filterPriceByActiveUnitofPrice(price);
 		} else {
-			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
+			throw new NoPriceFoundException("NewPrice for product with id " + productId + " was not found.");
 		}
 
 		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
@@ -81,7 +83,7 @@ public class PriceServiceImpl implements PriceService {
 		final String sapSiteCode = isStore ? CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId) : null;
 		final String gln = isStore ? CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId : null;
 		if (filteredPrice == null) {
-			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+			throw new NoPriceFoundException("NewPrice could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
 
         com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = isStore ? PriceMapper.mapStorePrice(filteredPrice, gln, sapSiteCode) : PriceMapper.mapPrice(filteredPrice);
@@ -206,5 +208,15 @@ public class PriceServiceImpl implements PriceService {
 	public boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level) {
 		return ( priceConfig.getMinpricenodeid().contains(nodeId) && level.equals(PriceEnums.Level.PRICELIST));
 	}
+
+	// new endpoint
+
+    @Override
+	public List<NewPrice> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate)
+    {
+        final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
+        final List<NewPrice> priceList = priceRetriever.getPricesByStartDate(nodeId, startDate);
+        return priceList;
+    }
 
 }

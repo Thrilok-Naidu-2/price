@@ -97,7 +97,7 @@ public abstract class Price {
 
     @Override
     public String toString() {
-        String str = "Price{"
+        String str = "NewPrice{"
                 + "productId='" + productId + '\''
                 + ", priceHierarchies=" + priceHierarchies
                 + ", adminPrice=" + adminPrice

@@ -30,7 +30,7 @@ public class PriceRetrieverFactory {
             case ORGANISATION:
                 return new OrganisationPriceRetriever(repository, wholesalePriceRepository, priceHelper, this, shouldGetParentHierarchyPrices);
             default:
-                throw new RuntimeException("Price retriever for unrecongised level " + level + " not found.");
+                throw new RuntimeException("NewPrice retriever for unrecongised level " + level + " not found.");
         }
     }
 

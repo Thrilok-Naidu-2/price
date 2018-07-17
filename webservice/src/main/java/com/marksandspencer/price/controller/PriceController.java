@@ -107,4 +107,19 @@ public class PriceController {
 		return new ResponseEntity<>(new MessageResponse("Please try for min pricing PRICELIST ,example 02,03"), HttpStatus.BAD_REQUEST);
 	}
 
+
+	// new endpoint
+
+    @RequestMapping(value = "/v1/priceListByStartDate/{level}/{nodeId}/{startDate}", method = RequestMethod.GET)
+    public ResponseEntity getPriceListByStartDate(@PathVariable final PriceEnums.Level level,
+                                                                                     @PathVariable final String nodeId,
+                                                                                     @PathVariable final String startDate
+                                                                                     ) {
+        LocalDate ValidFromDate = LocalDate.parse(startDate);
+
+        System.out.println("===================="+ValidFromDate);
+
+        return new ResponseEntity<>(priceService.getPricesByStartDate(level, nodeId, ValidFromDate), HttpStatus.OK);
+    }
+
 }

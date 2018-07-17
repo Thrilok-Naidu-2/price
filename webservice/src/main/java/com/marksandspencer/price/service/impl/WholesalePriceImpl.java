@@ -50,7 +50,7 @@ public class WholesalePriceImpl implements WholesalePriceService {
         final WholesalePrice activeUnitOfPrice = filterPriceByActiveUnitofPrice(nodePrice);
         final WholesalePrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
         if (filteredPrice == null) {
-            throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+            throw new NoPriceFoundException("NewPrice could not be found for product ID: " + productId + " and node ID: " + nodeId);
         }
         com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
 

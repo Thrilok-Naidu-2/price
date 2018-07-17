@@ -50,7 +50,7 @@ public class PriceFactory {
 	}
 
 	/**
-	 * Default Price.
+	 * Default NewPrice.
 	 *
 	 * @return default mock price object
 	 */
@@ -60,7 +60,7 @@ public class PriceFactory {
 	}
 
 	/**
-	 * The fields of Price with mock data added in.
+	 * The fields of NewPrice with mock data added in.
 	 *
 	 * @return mocked price object
 	 */

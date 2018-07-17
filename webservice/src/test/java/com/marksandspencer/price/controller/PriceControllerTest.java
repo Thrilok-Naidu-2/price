@@ -486,7 +486,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGet404ForUnavailablePriceByPriceHierarchy() {
-        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, null, null)).thenThrow(new NoPriceFoundException("Price not found"));
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, null, null)).thenThrow(new NoPriceFoundException("NewPrice not found"));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -501,7 +501,7 @@ public class PriceControllerTest {
     public void shouldGet404ForUnavailablePriceByPriceHierarchyAndDates() {
         final LocalDate now = LocalDate.now();
 
-        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, START_DATE, now)).thenThrow(new NoPriceFoundException("Price not found"));
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.ORGANISATION, ORGANISATION_NODE_ID, START_DATE, now)).thenThrow(new NoPriceFoundException("NewPrice not found"));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)

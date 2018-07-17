@@ -5,11 +5,13 @@ import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.newtask.NewPrice;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -112,4 +114,13 @@ public abstract class PriceRetriever {
         return wholesalePrice;
     }
 
+
+    // new endpoint
+
+    public List<NewPrice> getPricesByStartDate(final String nodeId, final LocalDate startDate) {
+        //final List<NewPrice> priceList = repository.findBynodeIdInAndStartDate(nodeId, startDate);
+        System.out.println("welcome============================");
+
+        return null;
+    }
 }
