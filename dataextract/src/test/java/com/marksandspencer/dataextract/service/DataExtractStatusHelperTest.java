@@ -77,16 +77,30 @@ public class DataExtractStatusHelperTest {
     }
 
     @Test
-    public void shouldCreateNewStatusAzureIfDoesNotExistWhenSettingStatus() throws InterruptedException {
-        when(dataExtractStatusRepository.findByExtractName(EXTRACT_NAME)).thenReturn(null);
+    public void shouldCreateNewStatusIfDoesNotExistWhenSettingStatusByUrl() throws InterruptedException {
+        when(dataExtractStatusRepository.findByExtractNameAndExtractUrl(EXTRACT_NAME , EXTRACT_URL)).thenReturn(null);
         when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
 
-        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatusAzure(IN_PROGRESS, EXTRACT_URL);
+        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatusByUrl(IN_PROGRESS, EXTRACT_URL);
 
         assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
         assertEquals(EXTRACT_NAME, dataExtractStatus.getExtractName());
         assertEquals(EXTRACT_TIME, dataExtractStatus.getExtractTime());
         verify(dataExtractStatusRepository).save(eq(new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL)));
+    }
+
+    @Test
+    public void shouldSetStatusAndTimeForExistingStatusWhenSettingStatusByUrl() {
+        when(dataExtractStatusRepository.findByExtractNameAndExtractUrl(EXTRACT_NAME , EXTRACT_URL)).thenReturn(dataExtractStatus);
+        when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
+
+        dataExtractStatusHelper.setExtractionStatusByUrl(COMPLETED , EXTRACT_URL);
+
+        verify(dataExtractStatus).setExtractStatus(COMPLETED);
+        verify(dataExtractStatus).setExtractTime(EXTRACT_TIME);
+        verify(dataExtractStatus, never()).setId(anyString());
+        verify(dataExtractStatus, never()).setExtractName(anyString());
+        verify(dataExtractStatusRepository).save(dataExtractStatus);
     }
 
     @Test

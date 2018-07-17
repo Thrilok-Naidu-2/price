@@ -23,12 +23,7 @@ public class AciService {
     @Async
     public void startAciContainer(final AciVariables aciVariables, final AzureParameters azureParameters) {
         final Azure azure = getAzureInstance(azureParameters);
-
-        logger.info("---------------------");
-        logger.info(azureParameters.toString());
-        logger.info("---------------------");
-        logger.info("aciVariables.getEnvironmentVariables()"  + aciVariables.getEnvironmentVariables());
-
+        logger.info("Starting aci container");
         final String currentTime = getCurrentTimestampAsString();
 
         try {

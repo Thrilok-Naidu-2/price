@@ -1,0 +1,145 @@
+package com.marksandspencer.dataextract.service;
+
+import com.marksandspencer.dataextract.domain.PriceRequest;
+import com.marksandspencer.dataextract.domain.aci.AciVariables;
+import com.marksandspencer.dataextract.domain.aci.AzureParameters;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
+import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+
+import java.time.Instant;
+
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static org.junit.Assert.assertEquals;
+import static org.mockito.Matchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.never;
+
+@RunWith(MockitoJUnitRunner.class)
+public class ParallelDataextractServiceTest {
+
+    @Mock
+    private  DataExtractStatusHelper statusHelper;
+
+    @Mock
+    private  AciService aciService;
+
+    @Mock
+    private  AzureParameters azureParameters;
+
+    @Mock
+    private  AciHelper aciHelper;
+
+    @InjectMocks
+    private ParallelDataextractServiceImpl parallelDataextractService;
+
+    private static final String URL = "api/prices/v1/dataextract/pricelist?priceListId=1000";
+
+    private static final String EXTRACT_NAME = "parallelPriceList";
+
+    private static final String statusId = "1000";
+
+    PriceRequest priceRequest;
+
+    DataExtractStatus dataExtractStatus;
+
+    @Before
+    public void setUp() {
+        priceRequest = new PriceRequest();
+        dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , Instant.now(), null , null);
+    }
+
+    @Test
+    public void shouldStartNewExtractIfNeedNewExtract() {
+
+        givenPriceRequest();
+
+        mockCommonBehaviour();
+
+        mockNeedNewExtractTrue();
+
+        whenExtractData();
+
+        thenAssertNewExtractIsStartedAndAciContainerIsInvoked();
+    }
+
+
+    @Test
+    public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() {
+
+        givenPriceRequest();
+
+        mockCommonBehaviour();
+
+        mockNeedNewExtractFalse();
+
+        whenExtractData();
+
+        thenAssertAciContainerIsNotInvoked();
+
+    }
+
+    @Test
+    public void shouldSetStatusAsInProgressIfExtractIsRunning() {
+
+        givenPriceRequest();
+
+        mockCommonBehaviour();
+
+        mockNeedNewExtractFalse();
+
+        whenExtractData();
+
+        thenAssertExtractIsInProgress();
+    }
+
+
+    private void givenPriceRequest() {
+        priceRequest.setUrl(URL);
+    }
+
+    private void mockCommonBehaviour() {
+        when(statusHelper.getDataExtractStatusByRequestUrl(URL)).thenReturn(dataExtractStatus);
+        when(statusHelper.setExtractionStatusByUrl(any() , any())).thenReturn(dataExtractStatus);
+        dataExtractStatus.setId(statusId);
+        when(aciHelper.populateAciVariables(priceRequest , dataExtractStatus.getId())).thenReturn(new AciVariables());
+    }
+
+    private void mockNeedNewExtractTrue() {
+        when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
+    }
+
+    private void mockNeedNewExtractFalse() {
+        when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(false);
+        when(statusHelper.isDataExtractionRunning(dataExtractStatus)).thenReturn(true);
+    }
+
+    private void whenExtractData() {
+        parallelDataextractService.extractData(priceRequest);
+    }
+
+    private void thenAssertNewExtractIsStartedAndAciContainerIsInvoked() {
+        verify(statusHelper , times(1) ).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl());
+        verify(aciService , times(1)).startAciContainer( any() , any());
+    }
+
+    private void thenAssertAciContainerIsNotInvoked() {
+        verify(statusHelper , never()).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl());
+        verify(aciService , never() ).startAciContainer( any() , any());
+        assertEquals(dataExtractStatus.getExtractStatus() , IN_PROGRESS);
+    }
+
+    private void thenAssertExtractIsInProgress() {
+        verify(statusHelper , never()).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl());
+        verify(aciService , never() ).startAciContainer( any() , any());
+        assertEquals(dataExtractStatus.getExtractStatus() , IN_PROGRESS);
+    }
+}

@@ -5,6 +5,6 @@ import org.springframework.context.annotation.Configuration;
 
 @ConfigurationProperties(prefix = "processing.parallelPriceExtract")
 @Configuration
-public class AzureProcessingConfig extends ChunkedProcessingConfig {
+public class ParallelExtractProcessingConfig extends ChunkedProcessingConfig {
 
 }
