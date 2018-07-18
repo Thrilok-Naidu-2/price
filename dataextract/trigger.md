@@ -6,3 +6,4 @@ trigger build for vault
 trigger build for dataextract
 trigger build for dataextract for stage
 trigger build for dataextract after the cluster issue fix 
+trigger integration test
