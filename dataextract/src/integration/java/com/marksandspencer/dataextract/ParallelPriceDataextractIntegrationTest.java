@@ -77,7 +77,7 @@ public class ParallelPriceDataextractIntegrationTest {
     private static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
 
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/pricelist?priceListId=6000";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail?nodeId=1000";
 
     private static final int NUM_OF_RETAIL_PRICES = 3;
 
