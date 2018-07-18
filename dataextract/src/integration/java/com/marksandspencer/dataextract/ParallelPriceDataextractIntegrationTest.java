@@ -90,26 +90,26 @@ public class ParallelPriceDataextractIntegrationTest {
     private RetailPrice price;
 
     @LocalServerPort
-    protected int port;
+    private int port;
 
     @Autowired
-    protected PriceConfig priceConfig;
+    private PriceConfig priceConfig;
 
     @Autowired
-    protected DataExtractStatusRepository dataExtractStatusRepository;
+    private DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
     private RetailPriceRepository priceRepository;
 
     @Autowired
-    protected UserConfig userConfig;
+    private UserConfig userConfig;
 
     @Autowired
     ParallelExtractProcessingConfig processingConfig;
 
     private static final  String EXTRACT_NAME = "parallelPriceList";
 
-    protected List<RetailPrice> retailPrices = new ArrayList<>(NUM_OF_RETAIL_PRICES);
+    private List<RetailPrice> retailPrices = new ArrayList<>(NUM_OF_RETAIL_PRICES);
 
     @Before
     public void setup() {
@@ -203,7 +203,7 @@ public class ParallelPriceDataextractIntegrationTest {
 
 
 
-    protected void setAuthentication() {
+    private void setAuthentication() {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
@@ -306,12 +306,12 @@ public class ParallelPriceDataextractIntegrationTest {
         return priceRepository.save(price);
     }
 
-    protected void assertEmptyCollection() {
+    private void assertEmptyCollection() {
         final long numOfRetailPricesBeforeTest = priceRepository.count();
         assertThat(USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
     }
 
-    protected void buildTestFixture() {
+    private void buildTestFixture() {
         createTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, retailPrices);
         ensureStatusEmpty();
     }
@@ -323,7 +323,7 @@ public class ParallelPriceDataextractIntegrationTest {
         }
     }
 
-    protected void clearUpTestFixure() {
+    private void clearUpTestFixure() {
         deleteTestPrices();
         ensureStatusEmpty();
     }
@@ -345,7 +345,7 @@ public class ParallelPriceDataextractIntegrationTest {
         return URLDecoder.decode(sasUri, "UTF-8");
     }
 
-    protected String getExtractName() {
+    private String getExtractName() {
         return EXTRACT_NAME;
     }
 

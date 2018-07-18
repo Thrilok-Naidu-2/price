@@ -27,9 +27,6 @@ types:
   Price:
       type: !include responses/get-price-200.schema.json
       example: !include responses/get-price-200.example.json
-  PriceListing:
-      type: !include responses/get-prices-listing-200.schema.json
-      example: !include responses/get-prices-listing-200.example.json
   CurrentPrice:
       type: !include responses/get-current-price-200.schema.json
       example: !include responses/get-current-price-200.example.json
@@ -44,24 +41,6 @@ documentation:
 resourceTypes: 
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
-/listing:
-  description: |
-    TO BE REMOVED
-    listing of prices
-  type: general-types
-  get:
-    (deprecate): To be removed
-    displayName: GET_prices_listing
-    description: This will return a collection list of all the prices and the hypermedia
-    queryParameters:
-    securedBy: basic
-    is: [with-common-error-responses-json,with-paging]
-    responses:
-      200:
-        body:
-          application/json:
-            type: !include responses/get-prices-listing-200.schema.json
-            example: !include responses/get-prices-listing-200.example.json
 /{productId}:
   description: |
     This returns the price records of a particular product.
