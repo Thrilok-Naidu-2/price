@@ -120,8 +120,9 @@ public abstract class PriceRetriever {
 
     // new endpoint
 
-    public List<PriceListingResponse> getPricesByStartDate(final String nodeId, final LocalDate startDate) {
+   /* public List<PriceListingResponse> getPricesByStartDate(final String nodeId, final LocalDate startDate) {
+        System.out.println("in price retiriever --------------");
         final List<PriceListingResponse> priceList = priceListFilterByDate.findBynodeIdInAndStartDate(nodeId, startDate);
-        return null;
-    }
+        return priceList;
+    }*/
 }

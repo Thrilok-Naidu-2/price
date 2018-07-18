@@ -3,7 +3,6 @@ package com.marksandspencer.price.domain.newtask;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceEnums;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -33,13 +32,13 @@ public class PriceHierarchy {
 
     @JsonProperty
     @Field(value = "priceByUnitOfPriceList")
-    private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
+    private List<com.marksandspencer.price.domain.newtask.PriceByUnitOfPrice> priceByUnitOfPriceList;
 
-    public List<PriceByUnitOfPrice> getPriceByUnitOfPriceList() {
+    public List<com.marksandspencer.price.domain.newtask.PriceByUnitOfPrice> getPriceByUnitOfPriceList() {
         return priceByUnitOfPriceList;
     }
 
-    public void setPriceByUnitOfPriceList(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+    public void setPriceByUnitOfPriceList(final List<com.marksandspencer.price.domain.newtask.PriceByUnitOfPrice> priceByUnitOfPriceList) {
         this.priceByUnitOfPriceList = priceByUnitOfPriceList;
     }
 
