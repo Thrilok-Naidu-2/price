@@ -41,7 +41,7 @@ public class ParallelDataextractServiceTest {
     @InjectMocks
     private ParallelDataextractServiceImpl parallelDataextractService;
 
-    private static final String URL = "api/prices/v1/dataextract/pricelist?priceListId=1000";
+    private static final String URL = "api/prices/v1/dataextract/retail?nodeId=1000";
 
     private static final String EXTRACT_NAME = "parallelPriceList";
 

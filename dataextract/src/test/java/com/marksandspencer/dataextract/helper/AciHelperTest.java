@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.domain.PriceConstants;
+import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.AciHelper;
@@ -35,6 +36,8 @@ public class AciHelperTest {
     PriceRequest priceRequest;
 
     private final String collectionName = "Price";
+
+    private final Map<PriceEnums.Group, String> collections = new HashMap<>();
 
     private final String dbUsername = "username";
 
@@ -71,6 +74,11 @@ public class AciHelperTest {
         priceRequest = new PriceRequest();
         aciEnvironmentVariable = new HashMap<String , String>();
         dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null);
+        setUpCollections();
+    }
+
+    private void setUpCollections() {
+        collections.put(PriceEnums.Group.RETAIL, collectionName);
     }
 
     @Test
@@ -90,12 +98,13 @@ public class AciHelperTest {
         priceRequest.setQueryType(PriceConstants.PRICELISTID);
         priceRequest.setUrl("url");
         priceRequest.setPriceListId("1000");
+        priceRequest.setGroup(PriceEnums.Group.RETAIL);
         return priceRequest;
 
     }
 
     private void givenEnvironmentVariables() {
-        ReflectionTestUtils.setField(aciHelper , "retailCollectionName" , collectionName );
+        ReflectionTestUtils.setField(aciHelper , "collections" , collections );
         ReflectionTestUtils.setField(aciHelper , "dbUsername" , dbUsername );
         ReflectionTestUtils.setField(aciHelper , "dbPassword" , dbPassword );
         ReflectionTestUtils.setField(aciHelper , "dbName" , dbName );
