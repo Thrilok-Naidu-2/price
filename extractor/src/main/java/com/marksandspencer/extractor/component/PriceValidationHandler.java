@@ -51,7 +51,8 @@ public class PriceValidationHandler {
 			PriceInfo pastPriceInfo = priceInfoList.get(i);
 			PriceInfo priceInfo = priceInfoList.get(i + 1);
 			if (!pastPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS).equals(priceInfo.getValidFrom())) {
-				priceHelper.logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, pastPriceInfo, priceInfo);
+                logger.info("Non Contiguous prices found");
+			    priceHelper.logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, pastPriceInfo, priceInfo);
 			}
 		}
 	}
@@ -62,7 +63,8 @@ public class PriceValidationHandler {
 			for (int j = i + 1; j <= priceInfoList.size() - 1; j++) {
 				PriceInfo priceInfo = priceInfoList.get(j);
 				if (!isNotOverlapping(pastPriceInfo, priceInfo)) {
-					priceHelper.logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, pastPriceInfo, priceInfo);
+                    logger.info("Overlapping prices found");
+                    priceHelper.logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, pastPriceInfo, priceInfo);
 				}
 			}
 		}
