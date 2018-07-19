@@ -34,6 +34,13 @@ public class PriceMessageProcessor {
 
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    public PriceMessageProcessor(PriceMessageUnmarshaller unmarshaller, AbstractPriceUpdateProcessor priceUpdateProcessor, PriceParserFactory priceParserFactory, ProcessorUtils processorUtils) {
+        this.unmarshaller = unmarshaller;
+        this.priceUpdateProcessor = priceUpdateProcessor;
+        this.priceParserFactory = priceParserFactory;
+        this.processorUtils = processorUtils;
+    }
+
     public void processMessage(final ConsumerRecord<?, ?> record) {
         try {
             PriceMessage message = getMessage(record);
@@ -43,7 +50,7 @@ public class PriceMessageProcessor {
             if (processorUtils.isMessageOnTopicToProcess(message, record.topic())) {
                 List<Price> priceList = generatePriceListFromMessage(message, record.topic());
 
-                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), record.topic(), Long.valueOf(record.offset()).toString());
+                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), record.topic(), Long.valueOf(record.offset()).toString(), message.getIdocNumber());
             }
         } finally {
             MDC.clear();

@@ -25,5 +25,12 @@ public class Constant {
 
 	public static final String CURRENCY_GBP = "GBP";
 
+	public static final String[] whiteListPriceLists = {"88"};
+
+	public static final String WHOLESALE_PRICE = "WholeSale";
+
+	public static final String RETAIL_PRICE = "Retail";
+
+	public static final String MIN_PRICE = "MinPrice";
 
 }

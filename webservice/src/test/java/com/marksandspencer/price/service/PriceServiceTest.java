@@ -21,12 +21,10 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import static junit.framework.Assert.assertFalse;
 import static junit.framework.TestCase.assertTrue;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.isOneOf;
@@ -101,9 +99,9 @@ public class PriceServiceTest {
         PRICE_1 = PriceFactory.getPrice();
         PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
         ORGANISATION_PRICE = PriceFactory.getOrganisationPrice(PRODUCT_ID_3);
-		PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMultipleCurrencies();
-		PRICE_MULTIPLE_UNIT_OF_PRICES = PriceFactory.getPriceWithMultipleUnitOfPrices();
-		STORE_PRICE_MULTIPLE_CURRENCIES = PriceFactory.getStorePriceWithMultipleCurrencies(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
+        PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMultipleCurrencies();
+        PRICE_MULTIPLE_UNIT_OF_PRICES = PriceFactory.getPriceWithMultipleUnitOfPrices();
+        STORE_PRICE_MULTIPLE_CURRENCIES = PriceFactory.getStorePriceWithMultipleCurrencies(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
         START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidFrom();
         END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidTo();
 
@@ -351,16 +349,6 @@ public class PriceServiceTest {
     private void mockPriceRetrieverResponseForNoPrice() {
         mockPriceRetrieverFactory();
         when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
-    }
-
-    @Test
-    public void validateisRequestForMinPrice() {
-        when(priceConfig.getMinpricenodeid()).thenReturn(new ArrayList<String>(Arrays.asList("01", "02")));
-        assertTrue(priceService.isRequestForMinPrice("01", PriceEnums.Level.PRICELIST));
-        assertFalse(priceService.isRequestForMinPrice("05", PriceEnums.Level.PRICELIST));
-        assertFalse(priceService.isRequestForMinPrice("02", PriceEnums.Level.ORGANISATION));
-        assertFalse(priceService.isRequestForMinPrice("02", PriceEnums.Level.STORE));
-
     }
 
 }

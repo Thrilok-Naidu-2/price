@@ -1,11 +1,14 @@
 package com.marksandspencer.price.controller;
 
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
 import com.marksandspencer.price.mapper.PriceMapper;
+import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.service.WholesalePriceService;
+import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import com.marksandspencer.price.service.impl.WholesalePriceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
@@ -20,6 +23,8 @@ import java.time.LocalDate;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -33,21 +38,30 @@ public class WholeSalePriceControllerTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
+    private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
+
     private static final Price WHOLESALEPRICE = PriceMapper.mapPrice(PriceFactory.getWholesalePrice());
 
     private static final LocalDate START_DATE = WHOLESALEPRICE.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidFrom();
 
     private static final String WHOLESALE_PRICE_PATH = "/api/prices/v1/wholesalePrice/123400/PRICELIST/05";
 
+    private static final String WHOLESALE_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/wholesalePrice/123400/PRICELIST/12345";
+
     private final WholesalePriceService wholesalePriceService = mock(WholesalePriceImpl.class);
 
+    private final PriceService priceService = mock(PriceServiceImpl.class);
+
     private static final String OUTLET_NODE_ID = "05";
+
+    private static final String INVALID_NODE_ID = "12345";
 
 
     @Before
     public void setup() {
-        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new WholesalePriceController(wholesalePriceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
+        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new WholesalePriceController(wholesalePriceService, priceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
+        when(priceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
     @Test
@@ -104,6 +118,19 @@ public class WholeSalePriceControllerTest {
                 .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForWholeSaleInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.PRICELIST, Constant.WHOLESALE_PRICE)).thenReturn(false);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(WHOLESALE_PRICE_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
 }

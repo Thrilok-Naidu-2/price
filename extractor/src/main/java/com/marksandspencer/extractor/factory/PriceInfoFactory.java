@@ -22,8 +22,7 @@ public class PriceInfoFactory {
         }
 
         tempVkp0PriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
-        tempVkp0PriceInfo.setLastUpdated(priceInfo.getLastUpdated());
-        tempVkp0PriceInfo.setMessageId(priceInfo.getMessageId());
+        tempVkp0PriceInfo.setReconciliationData(priceInfo.getReconciliationData());
         tempVkp0PriceInfo.setAmount(priceInfo.getAmount());
         tempVkp0PriceInfo.setConditionType(priceInfo.getConditionType());
         tempVkp0PriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());

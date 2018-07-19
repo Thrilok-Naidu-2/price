@@ -7,44 +7,7 @@
     <con:endpoints>
       <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
     </con:endpoints>
-    <con:resource name="listing" path="/api/prices/v1/listing" id="2039ee3a-dd63-4741-8b9e-aad85f4720ce">
-      <con:settings/>
-      <con:parameters/>
-      <con:method name="price listing" id="4e0d1388-78e8-42c5-8bda-ba531d112090" method="GET">
-        <con:settings/>
-        <con:parameters/>
-        <con:representation type="FAULT">
-          <con:mediaType>application/json;charset=UTF-8</con:mediaType>
-          <con:status>401</con:status>
-          <con:params/>
-          <con:element xmlns:lis="http://localhost/api/prices/v1/listing">lis:Fault</con:element>
-        </con:representation>
-        <con:representation type="RESPONSE">
-          <con:mediaType>application/json;charset=UTF-8</con:mediaType>
-          <con:status>200</con:status>
-          <con:params/>
-          <con:element xmlns:lis="http://localhost/api/prices/v1/listing">lis:Response</con:element>
-        </con:representation>
-        <con:request name="price_listing_json" id="791d7b5c-6b6f-451e-be7b-859ea96de162" mediaType="application/json">
-          <con:settings>
-            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
-          </con:settings>
-          <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
-          <con:request/>
-          <con:originalUri>http://localhost/api/prices/v1/listing</con:originalUri>
-          <con:credentials>
-            <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
-            <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
-            <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
-            <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
-            <con:authType>Global HTTP Settings</con:authType>
-          </con:credentials>
-          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
-          <con:jmsPropertyConfig/>
-          <con:parameters/>
-        </con:request>
-      </con:method>
-    </con:resource>
+    
     <con:resource name="product_price" path="/api/prices/v1/{productId}" id="96130e52-394c-478e-a57b-6522e14750c0">
       <con:settings/>
       <con:parameters>
@@ -213,38 +176,7 @@
   <con:testSuite id="a52c4561-4a89-4316-bd06-a19ed2078b41" name="Price-Service-TestSuite">
     <con:settings/>
     <con:runType>SEQUENTIAL</con:runType>
-    <con:testCase id="0fb71e44-31d4-4814-9fe2-13164e2431b6" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Price_Listing" searchProperties="true">
-      <con:settings/>
-      <con:testStep type="restrequest" name="price_listing_json" id="afba406f-a16f-4b06-80f8-d4a7a2849684">
-        <con:settings/>
-        <con:config service="price-service-http" resourcePath="/api/prices/v1/listing" methodName="price listing" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-          <con:restRequest name="price_listing_json" id="791d7b5c-6b6f-451e-be7b-859ea96de162" mediaType="application/json">
-            <con:settings>
-              <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
-            </con:settings>
-            <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
-            <con:request/>
-            <con:originalUri>http://localhost/api/prices/v1/listing</con:originalUri>
-            <con:assertion type="Valid HTTP Status Codes" id="a5679015-1c8e-418d-9aba-cf9bd5774887" name="Valid HTTP Status Codes">
-              <con:configuration>
-                <codes>200</codes>
-              </con:configuration>
-            </con:assertion>
-            <con:credentials>
-              <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
-              <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
-              <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
-              <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
-              <con:authType>Global HTTP Settings</con:authType>
-            </con:credentials>
-            <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
-            <con:jmsPropertyConfig/>
-            <con:parameters/>
-          </con:restRequest>
-        </con:config>
-      </con:testStep>
-      <con:properties/>
-    </con:testCase>
+    
     <con:testCase id="65725b8f-009b-4bde-9a07-ded5e65d6aa1" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="Get_Product_Price" searchProperties="true">
       <con:settings/>
       <con:testStep type="restrequest" name="get_product_price_json" id="2c80adee-6bc2-4457-903b-5c2d2c841cfb">

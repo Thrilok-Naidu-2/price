@@ -52,7 +52,7 @@ public class DataExtractStatusHelper {
         return dataExtractStatus;
     }
 
-    public DataExtractStatus setExtractionStatusAzure(final ExtractStatus status, final String urlCheck) {
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck) {
         DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
         if (dataExtractStatus == null) {
             dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck);
