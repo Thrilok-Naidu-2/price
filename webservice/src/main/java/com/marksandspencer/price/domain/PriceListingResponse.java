@@ -15,13 +15,12 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
-        "_id",
-        "priceInfo",
+        "productId",
         "level",
-        "nodeID",
-        "currency"
+        "nodeId",
+        "currency",
+        "priceInfo"
 })
-
 public class PriceListingResponse {
 
     @JsonProperty
@@ -40,12 +39,15 @@ public class PriceListingResponse {
     @Field("priceInfo")
     private PriceInfo priceInfo;
 
+    @JsonProperty
+    @Field("currency")
+    private String currency;
 
     public String getProductId() {
         return productId;
     }
 
-    public void setProductId(final String productId) {
+    public void setProductId(String productId) {
         this.productId = productId;
     }
 
@@ -53,7 +55,7 @@ public class PriceListingResponse {
         return level;
     }
 
-    public void setLevel(final PriceEnums.Level level) {
+    public void setLevel(PriceEnums.Level level) {
         this.level = level;
     }
 
@@ -61,7 +63,7 @@ public class PriceListingResponse {
         return nodeId;
     }
 
-    public void setNodeId(final String nodeId) {
+    public void setNodeId(String nodeId) {
         this.nodeId = nodeId;
     }
 
@@ -71,5 +73,13 @@ public class PriceListingResponse {
 
     public void setPriceInfo(PriceInfo priceInfo) {
         this.priceInfo = priceInfo;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
     }
 }
