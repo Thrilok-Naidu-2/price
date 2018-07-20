@@ -60,7 +60,7 @@ public class ParallelPriceListController {
         return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.WHOLESALE, request);
     }
 
-    @RequestMapping(value = "dataextract/minimumsellingprice", method = RequestMethod.GET)
+    @RequestMapping(value = "dataextract/minPrice", method = RequestMethod.GET)
     public ResponseEntity getMinimumSellingPriceDataExtractForAzure(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.MINIMUM_SELLING_PRICE, request);
     }

@@ -52,7 +52,7 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final String REST_URL_WHOLESALE = "/api/prices/v1/dataextract/wholesale?nodeId=88";
 
-    private static final String REST_URL_MIN_PRICE = "/api/prices/v1/dataextract/minimumsellingprice?nodeId=01";
+    private static final String REST_URL_MIN_PRICE = "/api/prices/v1/dataextract/minPrice?nodeId=01";
 
     protected static final int HTTP_CODE_INVALID_ARGUMENTS = 400;
 
