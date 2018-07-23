@@ -6,10 +6,12 @@ import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
-import com.marksandspencer.price.repository.PriceListFilterByDate;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
@@ -22,9 +24,9 @@ public abstract class PriceRetriever {
 
     protected PriceRepository repository;
 
-    protected PriceListFilterByDate priceListFilterByDate;
-
     protected WholesalePriceRepository wholesalePriceRepository;
+
+    protected PriceListFilterByDateRepository priceListFilterByDateRepo;
 
     protected PriceHelper priceHelper;
 
@@ -118,11 +120,11 @@ public abstract class PriceRetriever {
     }
 
 
-    // new endpoint
+    // new endpoint for Price listing by validfrom date
 
-   /* public List<PriceListingResponse> getPricesByStartDate(final String nodeId, final LocalDate startDate) {
-        System.out.println("in price retiriever --------------");
-        final List<PriceListingResponse> priceList = priceListFilterByDate.findBynodeIdInAndStartDate(nodeId, startDate);
+   public Page<PriceListingResponse> getPricesByStartDate(final String nodeId, final LocalDate startDate, final Pageable pageable) {
+       System.out.println("============retriever "+priceListFilterByDateRepo.getClass().getName());
+        final Page<PriceListingResponse> priceList = priceListFilterByDateRepo.findBynodeIdInAndStartDate(nodeId, startDate, pageable);
         return priceList;
-    }*/
+    }
 }

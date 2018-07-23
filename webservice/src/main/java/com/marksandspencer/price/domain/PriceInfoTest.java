@@ -1,47 +1,22 @@
-package com.marksandspencer.price.domain.newtask;
+package com.marksandspencer.price.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
-import java.time.LocalDate;
 
-
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "validFrom",
-        "validTo",
-        "unitOfPrice",
-        "markdownIndicator",
-        "conditionType",
-        "conditionTypeSap",
-        "amount",
-        "unitQty"
-        })
-/*
- The @Field annotations are the field names in the Mongo database we want to interact with.
- */
-// This is the annotation for MongoDB
-//@Document(collection = "PriceInfo")
-public class PriceInfo {
-
+public class PriceInfoTest
+{
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @Field(value = "validFrom")
-    private LocalDate validFrom;
+    private String validFrom;
 
     @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @Field(value = "validTo")
-    private LocalDate validTo;
+    private String validTo;
 
     @Field(value = "lastUpdated")
     @JsonIgnore
@@ -67,44 +42,21 @@ public class PriceInfo {
     @Field(value = "conditionTypeSap")
     private PriceEnums.ConditionTypeSap conditionTypeSap;
 
-    public LocalDate getValidFrom() {
+    public String getValidFrom() {
         return validFrom;
     }
 
-    public void setValidFrom(final LocalDate validFrom) {
+    public void setValidFrom(String validFrom) {
         this.validFrom = validFrom;
+
     }
 
-    public LocalDate getValidTo() {
+    public String getValidTo() {
         return validTo;
     }
 
-    public void setValidTo(final LocalDate validTo) {
+    public void setValidTo(String validTo) {
         this.validTo = validTo;
-    }
-
-    public PriceEnums.ConditionType getConditionType() {
-        return conditionType;
-    }
-
-    public void setConditionType(final PriceEnums.ConditionType conditionType) {
-        this.conditionType = conditionType;
-    }
-
-    public Boolean isMarkdownIndicator() {
-        return markdownIndicator;
-    }
-
-    public void setMarkdownIndicator(final Boolean markdownIndicator) {
-        this.markdownIndicator = markdownIndicator;
-    }
-
-    public PriceEnums.ConditionTypeSap getConditionTypeSap() {
-        return conditionTypeSap;
-    }
-
-    public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
-        this.conditionTypeSap = conditionTypeSap;
     }
 
     public Instant getLastUpdated() {
@@ -115,6 +67,22 @@ public class PriceInfo {
         this.lastUpdated = lastUpdated;
     }
 
+    public PriceEnums.ConditionType getConditionType() {
+        return conditionType;
+    }
+
+    public void setConditionType(PriceEnums.ConditionType conditionType) {
+        this.conditionType = conditionType;
+    }
+
+    public Integer getUnitQty() {
+        return unitQty;
+    }
+
+    public void setUnitQty(Integer unitQty) {
+        this.unitQty = unitQty;
+    }
+
     public String getAmount() {
         return amount;
     }
@@ -123,13 +91,22 @@ public class PriceInfo {
         this.amount = amount;
     }
 
-    public void setUnitQty(Integer unitQty) {
-        this.unitQty = unitQty;
+    public Boolean getMarkdownIndicator() {
+        return markdownIndicator;
     }
 
-    public Integer getUnitQty() {
-        return unitQty;
+    public void setMarkdownIndicator(Boolean markdownIndicator) {
+        this.markdownIndicator = markdownIndicator;
     }
+
+    public PriceEnums.ConditionTypeSap getConditionTypeSap() {
+        return conditionTypeSap;
+    }
+
+    public void setConditionTypeSap(PriceEnums.ConditionTypeSap conditionTypeSap) {
+        this.conditionTypeSap = conditionTypeSap;
+    }
+
 
     @Override
     public boolean equals(final Object o) {
@@ -137,7 +114,7 @@ public class PriceInfo {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        PriceInfo priceInfo = (PriceInfo) o;
+        final PriceInfoTest priceInfo = (PriceInfoTest) o;
 
         return new EqualsBuilder()
                 .append(validFrom, priceInfo.validFrom)

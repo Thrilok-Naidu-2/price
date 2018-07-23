@@ -1,7 +1,6 @@
 package com.marksandspencer.price.repository;
 
 import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.newtask.NewPrice;
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
@@ -50,25 +49,5 @@ public interface PriceRepository extends PagingAndSortingRepository<RetailPrice,
 	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
     List<RetailPrice> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, String nodeId, LocalDate startDate, LocalDate endDate);
 
-	// new task
-
-  /*  @Query("{priceHierarchies: { $elemMatch:{ nodeId : ?0 } } ,priceByUnitOfPriceList.priceByCurrency:{$elemMatch: { $or:[{vkp0PriceInfoList.validFrom : { $gte: ?1 } },{vka0PriceInfoList.validFrom : { $gte: ?1 } } ] }} }")
-        List<NewPrice> findBynodeIdInAndStartDate(String nodeId, LocalDate startDate);
-
-        }*/
-
-
-/*@Query(value = "{ priceHierarchies : { $elemMatch : { " +
-		"nodeId : ?0, " +
-				"priceByUnitOfPriceList.priceByCurrency : { $elemMatch : " +
-				"{ $or: [" +
-				"{vkp0PriceInfoList.validFrom : { $gte: ?1 } }" +
-		"{vka0PriceInfoList.validFrom : { $gte: ?1 } }" +
-		"] } " +
-		"}" +
-		" } }" +
-		"}")
-
-List<NewPrice> findBynodeIdInAndStartDate(String nodeId, LocalDate startDate);*/
 
 }

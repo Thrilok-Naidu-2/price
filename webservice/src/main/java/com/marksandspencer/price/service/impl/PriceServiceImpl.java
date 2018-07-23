@@ -12,10 +12,8 @@ import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.PriceListingResponse;
-import com.marksandspencer.price.domain.PriceListingResponse;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.mapper.PriceMapper;
-import com.marksandspencer.price.repository.PriceListFilterByDate;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.CommonUtils;
@@ -36,8 +34,6 @@ public class PriceServiceImpl implements PriceService {
 
 	private final PriceRepository priceRepository;
 
-	private final PriceListFilterByDate priceListFilterByDate;
-
 	private final PriceHelper priceHelper;
 
 	private final PriceRetrieverFactory priceRetrieverFactory;
@@ -47,12 +43,11 @@ public class PriceServiceImpl implements PriceService {
 	private PriceConfig priceConfig;
 
 
-	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig, PriceListFilterByDate priceListFilterByDate) {
+	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig) {
 		this.priceRepository = priceRepository;
 		this.priceHelper = priceHelper;
 		this.priceRetrieverFactory = priceRetrieverFactory;
 		this.priceConfig = priceConfig;
-		this.priceListFilterByDate = priceListFilterByDate;
 	}
 
 	@Override
@@ -216,13 +211,11 @@ public class PriceServiceImpl implements PriceService {
 	// new endpoint
 
     @Override
-	public List<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate)
+	public Page<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable)
     {
-		System.out.println("in price service impl--------------");
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-        final List<PriceListingResponse> priceList = priceListFilterByDate.findBynodeIdInAndStartDate(nodeId, startDate);
-       // final List<PriceListingResponse> priceList = priceRetriever.getPricesByStartDate(nodeId, startDate);
-        return priceList;
+       final Page<PriceListingResponse> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate, pageable);
+        return priceListResponse;
     }
 
 }

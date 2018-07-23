@@ -5,17 +5,23 @@ package com.marksandspencer.price;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceListingResponseTest;
+import com.marksandspencer.price.domain.PriceInfoTest;
+
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
 import com.mongodb.MongoException;
+import com.sun.scenario.effect.impl.sw.sse.SSEBlend_SRC_OUTPeer;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
+import org.json.JSONObject;
+import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -26,8 +32,12 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
+import org.json.JSONArray;
+import org.json.JSONException;
 
+import java.io.IOException;
 import java.time.LocalDate;
+import java.time.Month;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
@@ -41,6 +51,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import org.springframework.test.annotation.DirtiesContext;
+
+import java.util.List;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 /**
@@ -68,6 +82,8 @@ public class AcceptanceTest {
 
 	private String currentPricePath = "";
 
+	private String priceListPath = "";
+
     @MockBean(name = "priceService")
 	private PriceService mockPriceService;
 
@@ -77,6 +93,8 @@ public class AcceptanceTest {
 	private final String productId = "123400";
 
 	private final String nodeId = "2002";
+
+    private final String nodeId1 = "/21/";
 
     private final LocalDate today = LocalDate.now();
 
@@ -88,12 +106,20 @@ public class AcceptanceTest {
 
     private static final String level = "PRICELIST";
 
+    private static final String validFromDate = "2016-08-07";
+
+    private static final String priceListUri = "priceListByStartDate/";
+
 	private static final String errorMessage = "test error message that should be output in response body";
 
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
+    private static String expectedNodeId = "21";
 
-	@Autowired
+    private static LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
+
+
+    @Autowired
 	private UserConfig userConfig;
 
 
@@ -109,6 +135,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
+        priceListPath = baseUrl + "8080" + priceServiceUri + priceListUri + level  + nodeId1 + validFromDate;
     }
 
 	@Test
@@ -184,6 +211,32 @@ public class AcceptanceTest {
 		verify(mockAdminPriceService, times(1)).updateLabelType(anyString(), anyString());
 	}
 
-}
+	// price listing by validfrom date
+
+	@Test
+	public void shouldGetPricelistByValidFromDate() throws JSONException,IOException{
+
+
+         String responseJsonString = given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+         .get(priceListPath).getBody().prettyPrint().toString();
+
+        ObjectMapper mapper = new ObjectMapper();
+
+        List<PriceListingResponseTest> priceList = mapper.readValue(responseJsonString, new TypeReference<List<PriceListingResponseTest>>(){});
+
+        for(PriceListingResponseTest priceListingResponse  : priceList)
+        {
+            Assert.assertEquals(expectedNodeId,priceListingResponse.getNodeId());
+
+            LocalDate actualValidFromDate = LocalDate.parse(priceListingResponse.getPriceInfo().getValidFrom());
+
+            Assert.assertTrue((actualValidFromDate.isAfter(startDate))|(actualValidFromDate.isEqual(startDate)));
+        }
+
+        }
+
+	}
+
+
 
 

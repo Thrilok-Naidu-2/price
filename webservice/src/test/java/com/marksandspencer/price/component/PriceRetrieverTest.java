@@ -5,10 +5,7 @@ import com.marksandspencer.price.component.retriever.OrganisationPriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceListPriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.component.retriever.StorePriceRetriever;
-import com.marksandspencer.price.domain.Price;
-import com.marksandspencer.price.domain.WholesalePrice;
-import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.*;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
@@ -18,6 +15,7 @@ import org.junit.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -45,6 +43,9 @@ public class PriceRetrieverTest {
     private OrganisationPriceRetriever organisationPriceRetriever;
 
     private PriceListPriceRetriever priceListPriceRetriever;
+
+    @Mock
+    private PriceListFilterByDateRepository priceListFilterByDateRepository;
 
     private StorePriceRetriever storePriceRetrieverGetParentHierarchy;
 
@@ -76,13 +77,15 @@ public class PriceRetrieverTest {
 
     private static final String GLN = "1234567896321";
 
+    private static final List<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
+
     @Before
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        organisationPriceRetriever = new OrganisationPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false);
-        priceListPriceRetriever = new PriceListPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false);
-        storePriceRetriever = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false);
-        storePriceRetrieverGetParentHierarchy = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, true);
+        organisationPriceRetriever = new OrganisationPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
+        priceListPriceRetriever = new PriceListPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
+        storePriceRetriever = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
+        storePriceRetrieverGetParentHierarchy = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, true, priceListFilterByDateRepository);
     }
 
     @Test
@@ -333,6 +336,15 @@ public class PriceRetrieverTest {
 
     private WholesalePrice getWholesalePriceListPrice(final String productId) {
         return PriceFactory.getWholeSaleBasicPrice(productId);
+    }
+
+    // junit for new endpoint - price listing by validfrom date
+
+    @Test
+    public void getPricesByStartDateTest()
+    {
+        LocalDate startDate = LocalDate.now();
+        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate("21",startDate)).thenReturn(priceList);
     }
 
 }

@@ -1,18 +1,12 @@
 package com.marksandspencer.price.factory;
 
 import com.marksandspencer.price.configuration.Constant;
-import com.marksandspencer.price.domain.WholesalePrice;
+import com.marksandspencer.price.domain.*;
 import org.springframework.data.domain.PageImpl;
-import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.PriceHierarchy;
-import com.marksandspencer.price.domain.PriceByUnitOfPrice;
-import com.marksandspencer.price.domain.PriceByCurrency;
-import com.marksandspencer.price.domain.PriceInfo;
-import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.AdminPrice;
-import com.marksandspencer.price.domain.PriceEnums;
+import java.time.LocalDate;
 
 
+import java.time.Month;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -362,5 +356,29 @@ public class PriceFactory {
         return wholesalePrice;
     }
 
-    //
+    //new enpoint price listing by validfrom date
+
+    public static List<PriceListingResponse> getPriceListByValidFromDate()
+    {
+        List<PriceListingResponse> priceListing = new ArrayList<>();
+        PriceListingResponse priceListingResponse1 = new PriceListingResponse();
+        LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
+        LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
+        PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount("43");
+        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+        priceInfo.setUnitQty(1);
+        priceInfo.setValidFrom(startDate);
+        priceInfo.setValidTo(null);
+        priceListingResponse1.setProductId("1234");
+        priceListingResponse1.setLevel(PriceEnums.Level.PRICELIST);
+        priceListingResponse1.setNodeId("21");
+        priceListingResponse1.setCurrency("GBP");
+
+        priceListing.add(priceListingResponse1);
+
+        return priceListing;
+    }
+
 }
