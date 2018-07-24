@@ -4,10 +4,15 @@ import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.domain.*;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import org.junit.Before;
 import org.junit.Ignore;
@@ -82,13 +87,13 @@ public class PriceServiceTest {
 
     private final PriceRetrieverFactory priceRetrieverFactory = mock(PriceRetrieverFactory.class);
 
-   private final PriceListFilterByDateRepository priceListFilterByDate = mock(PriceListFilterByDateRepository.class);
+    private final PriceListFilterByDateRepository priceListFilterByDate = mock(PriceListFilterByDateRepository.class);
 
     private PriceConfig priceConfig = mock(com.marksandspencer.price.configuration.PriceConfig.class);
 
-    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig, priceListFilterByDate);
+    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig);
 
-    private static final List<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
+    private static final PageImpl<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
 
     private static final String OUTLET_NODE_ID = "05";
 
@@ -364,25 +369,15 @@ public class PriceServiceTest {
 
     }
 
-
-    public List<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate)
-    {
-        System.out.println("in price service impl--------------");
-        final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-        //  final List<PriceListingResponse> priceList = priceListFilterByDate.findBynodeIdInAndStartDate(nodeId, startDate);
-        final List<PriceListingResponse> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate);
-        return priceListResponse;
-    }
-
-
     // junit for new end point - price listing by validfrom date
 
     @Test
-    public void validateGetPricesByStartDateTest()
-    {
+    public void validateGetPricesByStartDateTest() {
+        PageRequest pageRequest = new PageRequest(1, 7, null);
+
         LocalDate startDate = LocalDate.now();
         when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
-        when(priceRetriever.getPricesByStartDate("21",startDate)).thenReturn(priceList);
+        when(priceRetriever.getPricesByStartDate("21", startDate, pageRequest)).thenReturn(priceList);
 
     }
 

@@ -1,7 +1,16 @@
 package com.marksandspencer.price.factory;
 
 import com.marksandspencer.price.configuration.Constant;
-import com.marksandspencer.price.domain.*;
+import com.marksandspencer.price.domain.AdminPrice;
+import com.marksandspencer.price.domain.PriceByUnitOfPrice;
+import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceByCurrency;
+import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.WholesalePrice;
+import com.marksandspencer.price.domain.PriceListingResponse;
 import org.springframework.data.domain.PageImpl;
 import java.time.LocalDate;
 
@@ -358,8 +367,7 @@ public class PriceFactory {
 
     //new enpoint price listing by validfrom date
 
-    public static List<PriceListingResponse> getPriceListByValidFromDate()
-    {
+    public static PageImpl<PriceListingResponse> getPriceListByValidFromDate() {
         List<PriceListingResponse> priceListing = new ArrayList<>();
         PriceListingResponse priceListingResponse1 = new PriceListingResponse();
         LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
@@ -370,15 +378,34 @@ public class PriceFactory {
         priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(startDate);
-        priceInfo.setValidTo(null);
+        priceInfo.setValidTo(endDate);
         priceListingResponse1.setProductId("1234");
         priceListingResponse1.setLevel(PriceEnums.Level.PRICELIST);
         priceListingResponse1.setNodeId("21");
         priceListingResponse1.setCurrency("GBP");
 
-        priceListing.add(priceListingResponse1);
+        PriceListingResponse priceListingResponse2 = new PriceListingResponse();
+        LocalDate startDate2 = LocalDate.of(2016, Month.AUGUST, 07);
+        LocalDate endDate2 = LocalDate.of(2017, Month.AUGUST, 07);
+        PriceInfo priceInfo2 = new PriceInfo();
+        priceInfo2.setAmount("32");
+        priceInfo2.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo2.setConditionType(PriceEnums.ConditionType.RETAIL);
+        priceInfo2.setUnitQty(1);
+        priceInfo2.setValidFrom(startDate2);
+        priceInfo2.setValidTo(endDate2);
+        priceListingResponse2.setProductId("12345");
+        priceListingResponse2.setLevel(PriceEnums.Level.PRICELIST);
+        priceListingResponse2.setNodeId("21");
+        priceListingResponse2.setCurrency("GBP");
 
-        return priceListing;
+        priceListing.add(priceListingResponse1);
+        priceListing.add(priceListingResponse2);
+
+        final PageImpl<PriceListingResponse> pagePriceListings;
+		pagePriceListings = new PageImpl<>(priceListing);
+
+        return pagePriceListings;
     }
 
 }

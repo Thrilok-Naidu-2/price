@@ -14,6 +14,7 @@ import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.HttpStatus;
@@ -34,6 +35,9 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
+import org.springframework.data.domain.PageImpl;
+
 
 public class PriceControllerTest {
 
@@ -79,7 +83,7 @@ public class PriceControllerTest {
 
     private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
 
-    private static final List<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
+    private static final PageImpl<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
 
     private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapStorePrice(PriceFactory.getStorePrice(), Constant.GLN, Constant.SAP_SITE_CODE);
 
@@ -97,7 +101,7 @@ public class PriceControllerTest {
 
     private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
 
-    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21/2016-08-07";
+    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21/2016-08-07?page=0&size=2";
 
     private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PRICELIST/05";
 
@@ -638,11 +642,14 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceListingByValidFromDate() {
-        LocalDate ValidFromDate = LocalDate.parse("2016-08-07");
-        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST,"21", ValidFromDate)).thenReturn(priceList);
+        LocalDate validFromDate = LocalDate.parse("2016-08-07");
+        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
 
+        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", validFromDate, pageRequest)).thenReturn(priceList);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
+               // .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+               // .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
                 .when()
                 .get(PRICE_LIST_PATH)
                 .then()

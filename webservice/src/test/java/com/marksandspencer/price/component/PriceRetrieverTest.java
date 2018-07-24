@@ -5,15 +5,22 @@ import com.marksandspencer.price.component.retriever.OrganisationPriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceListPriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.component.retriever.StorePriceRetriever;
-import com.marksandspencer.price.domain.*;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
+import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -77,7 +84,7 @@ public class PriceRetrieverTest {
 
     private static final String GLN = "1234567896321";
 
-    private static final List<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
+    private static final PageImpl<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
 
     @Before
     public void setup() {
@@ -341,10 +348,11 @@ public class PriceRetrieverTest {
     // junit for new endpoint - price listing by validfrom date
 
     @Test
-    public void getPricesByStartDateTest()
-    {
+    public void getPricesByStartDateTest() {
+        PageRequest pageRequest = new PageRequest(1, 2, null);
+
         LocalDate startDate = LocalDate.now();
-        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate("21",startDate)).thenReturn(priceList);
+        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate("21", startDate, pageRequest)).thenReturn(priceList);
     }
 
 }

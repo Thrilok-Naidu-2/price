@@ -5,8 +5,7 @@ package com.marksandspencer.price;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceListingResponseTest;
-import com.marksandspencer.price.domain.PriceInfoTest;
+import com.marksandspencer.price.domain.PriceListingResponse;
 
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
@@ -14,14 +13,11 @@ import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
 import com.mongodb.MongoException;
-import com.sun.scenario.effect.impl.sw.sse.SSEBlend_SRC_OUTPeer;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-import org.json.JSONObject;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -29,10 +25,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
-import org.json.JSONArray;
 import org.json.JSONException;
 
 import java.io.IOException;
@@ -51,10 +48,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 import org.springframework.test.annotation.DirtiesContext;
-
-import java.util.List;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 /**
@@ -118,6 +111,7 @@ public class AcceptanceTest {
 
     private static LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
 
+    private static final PageImpl<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
 
     @Autowired
 	private UserConfig userConfig;
@@ -135,7 +129,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
-        priceListPath = baseUrl + "8080" + priceServiceUri + priceListUri + level  + nodeId1 + validFromDate;
+        priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + nodeId1 + validFromDate + "?page=1&size=2";
     }
 
 	@Test
@@ -214,28 +208,25 @@ public class AcceptanceTest {
 	// price listing by validfrom date
 
 	@Test
-	public void shouldGetPricelistByValidFromDate() throws JSONException,IOException{
+	public void shouldGetPricelistByValidFromDate() throws JSONException, IOException {
 
+        LocalDate validFromDate = LocalDate.parse("2016-08-07");
 
-         String responseJsonString = given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-         .get(priceListPath).getBody().prettyPrint().toString();
+        PageRequest pageRequest = new PageRequest(1, 2, null);
 
-        ObjectMapper mapper = new ObjectMapper();
+        when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", validFromDate, pageRequest)).thenReturn(priceList);
 
-        List<PriceListingResponseTest> priceList = mapper.readValue(responseJsonString, new TypeReference<List<PriceListingResponseTest>>(){});
+        int exp = (int) priceList.getTotalElements();
 
-        for(PriceListingResponseTest priceListingResponse  : priceList)
-        {
-            Assert.assertEquals(expectedNodeId,priceListingResponse.getNodeId());
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(priceListPath).then().statusCode(HttpStatus.SC_OK)
+                .body("totalElements", equalTo(exp));
 
-            LocalDate actualValidFromDate = LocalDate.parse(priceListingResponse.getPriceInfo().getValidFrom());
+        verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", validFromDate, pageRequest);
 
-            Assert.assertTrue((actualValidFromDate.isAfter(startDate))|(actualValidFromDate.isEqual(startDate)));
-        }
+    }
 
-        }
-
-	}
+}
 
 
 

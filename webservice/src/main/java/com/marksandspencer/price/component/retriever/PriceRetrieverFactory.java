@@ -18,7 +18,7 @@ public class PriceRetrieverFactory {
 
     private PriceHelper priceHelper;
 
-    public PriceRetrieverFactory(final PriceRepository repository, final  WholesalePriceRepository wholesalePriceRepository, final PriceHelper priceHelper,final PriceListFilterByDateRepository priceListFilterByDateRepo) {
+    public PriceRetrieverFactory(final PriceRepository repository, final  WholesalePriceRepository wholesalePriceRepository, final PriceHelper priceHelper, final PriceListFilterByDateRepository priceListFilterByDateRepo) {
         this.repository = repository;
         this.wholesalePriceRepository = wholesalePriceRepository;
         this.priceHelper = priceHelper;

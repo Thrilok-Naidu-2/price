@@ -1,6 +1,5 @@
 package com.marksandspencer.price.service;
 
-import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
@@ -26,6 +25,6 @@ public interface PriceService {
     boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level);
 
     // new endpoint future list of prices from start date
-	Page<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate,final Pageable pageable);
+	Page<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable);
 
 }

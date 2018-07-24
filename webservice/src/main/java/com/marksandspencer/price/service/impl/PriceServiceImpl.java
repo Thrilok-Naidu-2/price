@@ -211,11 +211,10 @@ public class PriceServiceImpl implements PriceService {
 	// new endpoint
 
     @Override
-	public Page<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable)
-    {
+	public Page<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-       final Page<PriceListingResponse> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate, pageable);
-        return priceListResponse;
+        final Page<PriceListingResponse> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate, pageable);
+		return priceListResponse;
     }
 
 }
