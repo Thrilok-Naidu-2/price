@@ -22,8 +22,6 @@ public interface PriceService {
 
 	Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId,  final LocalDate startDate, final LocalDate endDate);
 
-    boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level);
-
     // new endpoint future list of prices from start date
 	Page<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable);
 
