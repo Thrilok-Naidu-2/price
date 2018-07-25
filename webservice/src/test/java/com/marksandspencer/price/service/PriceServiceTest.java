@@ -4,7 +4,11 @@ import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.domain.*;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
@@ -18,15 +22,18 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
 import static junit.framework.TestCase.assertTrue;
+import static junit.framework.TestCase.fail;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.isOneOf;
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertThat;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyBoolean;
 import static org.mockito.Mockito.mock;
@@ -359,7 +366,7 @@ public class PriceServiceTest {
         when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
         when(priceRetriever.getPricesByStartDate("21", startDate, pageRequest)).thenReturn(priceList);
         final Page<PriceListingResponse> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", startDate, pageRequest);
-        assertThat(listingResponse.getTotalElements(), is(2));
+        assertThat(listingResponse.getTotalElements(), is(2L));
     }
 
 
