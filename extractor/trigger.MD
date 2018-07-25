@@ -4,7 +4,7 @@
  * trigger with a altered helm
  * trigger a new build
  * trigger for helm and concourse changes
- * mem/cpu values 
+ * mem/cpu values  
  * triggering redpeloyment for new cluster 
  * redeployment to dev cluster
  * upgraded cpu 
