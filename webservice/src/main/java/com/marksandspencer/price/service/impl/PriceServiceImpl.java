@@ -67,7 +67,7 @@ public class PriceServiceImpl implements PriceService {
 		if (price != null) {
 			filteredPrice = filterPriceByActiveUnitofPrice(price);
 		} else {
-			throw new NoPriceFoundException("NewPrice for product with id " + productId + " was not found.");
+			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
 
 		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
@@ -84,7 +84,7 @@ public class PriceServiceImpl implements PriceService {
 		final String sapSiteCode = isStore ? CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId) : null;
 		final String gln = isStore ? CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId : null;
 		if (filteredPrice == null) {
-			throw new NoPriceFoundException("NewPrice could not be found for product ID: " + productId + " and node ID: " + nodeId);
+			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
 
         com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = isStore ? PriceMapper.mapStorePrice(filteredPrice, gln, sapSiteCode) : PriceMapper.mapPrice(filteredPrice);

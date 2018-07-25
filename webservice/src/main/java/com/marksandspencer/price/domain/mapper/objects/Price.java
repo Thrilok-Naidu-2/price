@@ -42,7 +42,7 @@ public class Price {
 
 	@Override
 	public String toString() {
-		return "NewPrice{"
+		return "Price{"
 				+ "productId='" + productId + '\''
 				+ ", priceHierarchies='" + priceHierarchies.toString() + '\''
 				+ '}';

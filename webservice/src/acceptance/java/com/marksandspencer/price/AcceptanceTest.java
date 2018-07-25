@@ -47,8 +47,11 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import org.springframework.test.annotation.DirtiesContext;
 
 
 /**
@@ -88,7 +91,7 @@ public class AcceptanceTest {
 
 	private final String nodeId = "2002";
 
-    private final String nodeId1 = "/21/";
+    private final String NODEID_21 = "/21/";
 
     private final LocalDate today = LocalDate.now();
 
@@ -134,7 +137,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
-        priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + nodeId1 + validFromDate + "?page=1&size=2";
+        priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + validFromDate + "?page=1&size=2";
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 

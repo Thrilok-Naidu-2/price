@@ -42,7 +42,7 @@ public class PriceHelper {
 	public  RetailPrice getPriceListPrice(final String productId, final String nodeId) {
 		RetailPrice price = priceRepository.findByProductIdAndNodeId(productId, nodeId);
 		if (price == null) {
-			throw new NoPriceFoundException("NewPrice for product with id " + productId + " and nodeId " + nodeId + "was not found.");
+			throw new NoPriceFoundException("Price for product with id " + productId + " and nodeId " + nodeId + "was not found.");
 		}
 		RetailPrice priceFilteredByNodeId = filterPriceByNodeId(price, nodeId);
 		return priceFilteredByNodeId;

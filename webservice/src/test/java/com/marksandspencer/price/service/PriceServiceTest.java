@@ -308,7 +308,7 @@ public class PriceServiceTest {
             priceService.getPrice(PRODUCT_ID);
             fail("Expected an exception to be thrown as price does not exist");
         } catch (NoPriceFoundException e) {
-            assertTrue(e.getMessage().equalsIgnoreCase("NewPrice for product with id " + PRODUCT_ID + " was not found."));
+            assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));
         }
     }
 
@@ -328,7 +328,7 @@ public class PriceServiceTest {
             priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
             fail("Expected an exception to be thrown as price does not exist");
         } catch (NoPriceFoundException e) {
-            assertTrue(e.getMessage().equalsIgnoreCase("NewPrice for product with id " + PRODUCT_ID + " was not found."));
+            assertTrue(e.getMessage().equalsIgnoreCase("Price for product with id " + PRODUCT_ID + " was not found."));
         }
     }
 
