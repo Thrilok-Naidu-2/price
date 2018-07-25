@@ -52,21 +52,33 @@ public class ParallelPriceListController {
 
     @RequestMapping(value = "dataextract/retail", method = RequestMethod.GET)
     public ResponseEntity getRetailDataExtractForAzure(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.RETAIL, request);
+        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.RETAIL, PriceConstants.PRICELISTID, request);
     }
 
     @RequestMapping(value = "dataextract/wholesale", method = RequestMethod.GET)
     public ResponseEntity getWholesaleDataExtractForAzure(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.WHOLESALE, request);
+        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.WHOLESALE, PriceConstants.PRICELISTID, request);
     }
 
     @RequestMapping(value = "dataextract/minPrice", method = RequestMethod.GET)
     public ResponseEntity getMinimumSellingPriceDataExtractForAzure(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.MINIMUM_SELLING_PRICE, request);
+        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.PRICELISTID, request);
     }
 
-    private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final PriceEnums.Group group, final HttpServletRequest request) {
-        final PriceRequest priceRequest = buildPriceRequest(nodeId, group);
+    @RequestMapping(value = "dataextract/costPrice", method = RequestMethod.GET)
+    public ResponseEntity getCostPriceDataExtractForAzure( final HttpServletRequest request) {
+        return getDataExtractWithoutNodeValidation( PriceEnums.Group.COSTPRICE, PriceConstants.COSTPRICE, request);
+    }
+
+    private ResponseEntity getDataExtractWithoutNodeValidation(PriceEnums.Group group, String queryType, HttpServletRequest request) {
+        final PriceRequest costpriceRequest = buildPriceRequest(group, queryType);
+        return getDataExtract(costpriceRequest, request);
+    }
+
+
+
+    private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final PriceEnums.Group group, final String queryType, final HttpServletRequest request) {
+        final PriceRequest priceRequest = buildPriceRequest(nodeId, group, queryType);
         if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
             return getDataExtract(priceRequest, request);
         } else {
@@ -84,16 +96,24 @@ public class ParallelPriceListController {
 
     //TODO - should this be moved to service class ?
     private void updateUrlAndDbQuery(final PriceRequest priceRequest , final HttpServletRequest request) {
-        final String url = request.getRequestURI() + "?" + request.getQueryString();
+        final String url = (request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI() );
         priceRequest.setUrl(url);
         parallelPriceQueryHelper.getDbQueryAndUpdate(priceRequest);
     }
 
-    private PriceRequest buildPriceRequest(final String nodeId, final PriceEnums.Group group) {
+    private PriceRequest buildPriceRequest(final String nodeId, final PriceEnums.Group group, final String queryType) {
         final PriceRequest priceRequest = new PriceRequest();
         priceRequest.setPriceListId(nodeId);
         priceRequest.setGroup(group);
-        priceRequest.setQueryType(PriceConstants.PRICELISTID);
+        priceRequest.setQueryType(queryType);
+
+        return priceRequest;
+    }
+
+    private PriceRequest buildPriceRequest( final PriceEnums.Group group, final String queryType) {
+        final PriceRequest priceRequest = new PriceRequest();
+        priceRequest.setGroup(group);
+        priceRequest.setQueryType(queryType);
 
         return priceRequest;
     }

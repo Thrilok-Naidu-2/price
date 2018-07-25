@@ -27,6 +27,9 @@ public class ApplicationConfig {
 	@Value("${spring.data.mongodb.wholesaleCollectionName}")
 	private String wholesaleCollectionName;
 
+	@Value("${spring.data.mongodb.CostPriceCollectionName}")
+	private String CostPriceCollectionName;
+
 	@Bean
 	public FilterRegistrationBean filterBean() {
 		final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
@@ -79,4 +82,13 @@ public class ApplicationConfig {
 	public void setWholesaleCollectionName(String wholesaleCollectionName) {
 		this.wholesaleCollectionName = wholesaleCollectionName;
 	}
+
+	public void setCostPriceCollectionName(String costPriceCollectionName) {
+		CostPriceCollectionName = costPriceCollectionName;
+	}
+
+	public String getCostPriceCollectionName() {
+		return CostPriceCollectionName;
+	}
+
 }

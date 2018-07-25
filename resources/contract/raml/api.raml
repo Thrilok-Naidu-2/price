@@ -333,6 +333,25 @@ traits: !include common/common-traits.yaml
               application/json:
                 type: !include responses/get-dataextract-ongoing-response.schema.json
                 example: !include responses/get-dataextract-ongoing-response.example.json    
+  /costPrice:
+    description: Extracting all costPrice prices 
+    type: general-types
+    get:
+        displayName: GET_Cost_prices_extract
+        description: Getting the cost prices extract
+        securedBy: basic
+        is: [with-common-error-responses-json]
+        responses:
+          201:
+            body:
+              application/json:
+                type: !include responses/get-dataextract-completed-response.schema.json
+                example: !include responses/get-dataextract-completed-response.example.json
+          202:
+            body:
+              application/json:
+                type: !include responses/get-dataextract-ongoing-response.schema.json
+                example: !include responses/get-dataextract-ongoing-response.example.json				
   /wholesalepricelist:
     description: Extracting all wholesale prices
     type: general-types

@@ -55,6 +55,8 @@ public class ParallelPriceQueryHelper {
                     + "'priceHierarchies.priceByCurrency.mergedPriceInfoList': 0,"
                     + "'priceHierarchies.priceByCurrency.priceInfoList.lastUpdated': 0"
                     + "}}";
+        }  else if ( StringUtils.equals(priceRequest.getQueryType() , PriceConstants.COSTPRICE)) {
+            dbQuery = "{ '$project':{'UPC':1 , 'costPrices':1} }";
         }
         priceRequest.setDbQuery(dbQuery);
     }
