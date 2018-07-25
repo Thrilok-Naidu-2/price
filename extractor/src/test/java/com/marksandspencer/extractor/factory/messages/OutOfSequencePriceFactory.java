@@ -1,17 +1,21 @@
 package com.marksandspencer.extractor.factory.messages;
 
+import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Stream;
 
 public class OutOfSequencePriceFactory {
@@ -189,12 +193,14 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_FEB_28)
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.amount(new BigDecimal(AMOUNT_26))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445930)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_01)
 						.validTo(VALID_TO_DATE_MAR_03)
 						.lastUpdated(CREATED_TIMESTAMP6)
 						.amount(new BigDecimal(AMOUNT_25))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_05)
@@ -220,6 +226,7 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_FEB_28)
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.amount(new BigDecimal(AMOUNT_26))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445930)
 						.build(),
 
 				new PriceInfoBuilder()
@@ -227,6 +234,7 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_MAR_03)
 						.lastUpdated(CREATED_TIMESTAMP6)
 						.amount(new BigDecimal(AMOUNT_25))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_04)
@@ -257,18 +265,21 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_FEB_28)
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.amount(new BigDecimal(AMOUNT_26))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445930)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_01)
 						.validTo(VALID_TO_DATE_MAR_03)
 						.lastUpdated(CREATED_TIMESTAMP7)
 						.amount(new BigDecimal(AMOUNT_25))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_04)
 						.validTo(VALID_TO_DATE_MAR_04)
 						.lastUpdated(CREATED_TIMESTAMP7)
 						.amount(new BigDecimal(AMOUNT_26))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_05)
@@ -305,6 +316,7 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_MAR_03)
 						.lastUpdated(CREATED_TIMESTAMP6)
 						.amount(new BigDecimal(AMOUNT_25))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_05)
@@ -329,12 +341,14 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_FEB_28)
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.amount(new BigDecimal(AMOUNT_26))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445930)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_01)
 						.validTo(VALID_TO_DATE_MAR_03)
 						.lastUpdated(CREATED_TIMESTAMP6)
 						.amount(new BigDecimal(AMOUNT_25))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_04)
@@ -504,6 +518,7 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_MAR_04)
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.amount(new BigDecimal(AMOUNT_26))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445930)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_05)
@@ -552,12 +567,14 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_MAR_03)
 						.lastUpdated(CREATED_TIMESTAMP7)
 						.amount(new BigDecimal(AMOUNT_25))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_04)
 						.validTo(VALID_TO_DATE_MAR_04)
 						.lastUpdated(CREATED_TIMESTAMP7)
 						.amount(new BigDecimal(AMOUNT_26))
+						.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_05)
@@ -574,5 +591,16 @@ public class OutOfSequencePriceFactory {
 		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
+	public static OutOfSequenceOffset buildOutOfSequenceOffset() {
+
+		OutOfSequenceOffset outOfSequenceOffset =  new OutOfSequenceOffset();
+		List<String> offsets = new ArrayList<>();
+		offsets.add("1");
+		offsets.add("2");
+		offsets.add("3");
+		outOfSequenceOffset.setOffset(offsets);
+
+		return  outOfSequenceOffset;
+	}
 
 }

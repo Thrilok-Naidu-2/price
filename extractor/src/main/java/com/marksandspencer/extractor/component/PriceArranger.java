@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -17,6 +16,10 @@ public class PriceArranger {
 
     @Autowired
     private PriceValidityDatesHandler priceValidityDatesHandler;
+
+    public PriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
+        this.priceValidityDatesHandler = priceValidityDatesHandler;
+    }
 
     public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList) {
         final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
@@ -50,26 +53,12 @@ public class PriceArranger {
         final LocalDate timePeriodEnd = timePeriod.getEnd();
         final LocalDate validFrom = priceInfo.getValidFrom();
         final LocalDate validTo = priceInfo.getValidTo();
-        LocalDate updatedValidFrom = null;
-        LocalDate updatedValidTo = null;
-
-        if (validFrom.isBefore(timePeriodStart) || validFrom.equals(timePeriodStart)) {
-            if (validTo.isAfter(timePeriodStart)) {
-                updatedValidFrom = timePeriodStart;
-                updatedValidTo = validTo.isAfter(timePeriodEnd) ? timePeriodEnd : validTo;
-            }
-        } else if (validFrom.isBefore(timePeriodEnd) || validFrom.equals(timePeriodEnd)) {
-            updatedValidFrom = validFrom;
-            updatedValidTo = validTo.isBefore(timePeriodEnd) ? validTo : timePeriodEnd;
+        final boolean nonOverlappingvalidFrom = (validFrom.isAfter(timePeriodStart) || validFrom.isEqual(timePeriodStart)) && (validFrom.isBefore(timePeriodEnd) || validFrom.isEqual(timePeriodEnd));
+        final boolean nonOverlappingvalidTo = (validTo.isAfter(timePeriodStart) || validTo.isEqual(timePeriodStart)) && (validTo.isBefore(timePeriodEnd) || validTo.isEqual(timePeriodEnd));
+        if (nonOverlappingvalidFrom && nonOverlappingvalidTo) {
+            return priceInfo;
         }
-
-        PriceInfo newPriceInfo = null;
-
-        if (updatedValidFrom != null && updatedValidTo != null) {
-            newPriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, updatedValidFrom, updatedValidTo);
-        }
-
-        return newPriceInfo;
+        return null;
     }
 
 }

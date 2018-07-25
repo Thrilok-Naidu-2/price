@@ -3,6 +3,7 @@ package com.marksandspencer.price.service.impl;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -26,6 +27,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -202,10 +204,38 @@ public class PriceServiceImpl implements PriceService {
 		return priceHierarchy;
 	}
 
+	public boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType) {
 
-	@Override
-	public boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level) {
-		return ( priceConfig.getMinpricenodeid().contains(nodeId) && level.equals(PriceEnums.Level.PRICELIST));
+		switch (level) {
+			case STORE:
+				return isValidStoreId(nodeId);
+			case PRICELIST:
+				return isValidPriceList(nodeId, priceType);
+			case ORGANISATION:
+				return true;
+			default:
+		}
+		return false;
+	}
+
+	public boolean isValidStoreId(final String nodeId) {
+		PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(PriceEnums.Level.STORE, true);
+		boolean notStoreId = null != nodeId ? nodeId.length() != 4 && nodeId.length() != 13 : true;
+		if (notStoreId) {
+			return false;
+		} else if (CommonUtils.isSapSiteCode(nodeId)) {
+			return null != priceRetriever.getMappedGln(nodeId);
+		} else {
+			return null != priceRetriever.getMappedSiteCode(nodeId);
+		}
+	}
+
+	public boolean isValidPriceList(final String nodeId, final String priceType) {
+		boolean isPriceListId = null != nodeId ? nodeId.length() == 2 : false;
+		boolean isWholeSalePriceListId = Constant.WHOLESALE_PRICE.equals(priceType) && isPriceListId && Arrays.asList(Constant.whiteListPriceLists).contains(nodeId);
+		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId) && !priceConfig.getMinpricenodeid().contains(nodeId);
+		boolean isMinPricePriceListId = isPriceListId && Constant.MIN_PRICE.equals(priceType) && priceConfig.getMinpricenodeid().contains(nodeId);
+		return isWholeSalePriceListId || isRetailPriceListId || isMinPricePriceListId;
 	}
 
 	// new endpoint

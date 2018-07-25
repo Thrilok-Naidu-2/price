@@ -13,4 +13,6 @@ public interface PriceMessage {
 
     Instant getCreatedAt();
 
+    String getIdocNumber();
+
 }

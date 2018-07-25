@@ -45,7 +45,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v15
+      collectionName: Price_v19
+      wholesalePriceCollectionName: Price_Wholesale_v13
 
 security:
   azureConn: true

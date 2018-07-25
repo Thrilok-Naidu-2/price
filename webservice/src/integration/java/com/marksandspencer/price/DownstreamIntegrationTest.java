@@ -2,6 +2,7 @@
 
 package com.marksandspencer.price;
 
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.RetailPrice;
@@ -28,7 +29,6 @@ import java.util.List;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.core.IsEqual.equalTo;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -81,11 +81,11 @@ public class DownstreamIntegrationTest {
 
     private List<WholesalePrice> newlyCreatedWholesalePrices;
 
-	private RetailPrice testService = buildTestService();
+	private RetailPrice retailPrice = buildRetailPrice();
 
-    private WholesalePrice testWholesaleService = buildTestWholesaleService();
+    private WholesalePrice wholeSalePrice = buildWholeSalePrice();
 
-	private RetailPrice testStoreService = buildStoreTestService();
+	private RetailPrice storePrice = buildStorePrice();
 
 	private final String PRODUCT_ID = "214234234";
 
@@ -93,16 +93,16 @@ public class DownstreamIntegrationTest {
 
 	private final String SAP_SITE_CODE_FOR_5012068020222 = "2022";
 
-	private RetailPrice buildTestService() {
+	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
 	}
 
-    private WholesalePrice buildTestWholesaleService() {
+    private WholesalePrice buildWholeSalePrice() {
         return PriceFactory.getWholesalePrice();
     }
 
 
-    private RetailPrice buildStoreTestService() {
+    private RetailPrice buildStorePrice() {
 		return PriceFactory.getStorePrice(PRODUCT_ID, SAP_SITE_CODE_FOR_5012068020222);
 	}
 
@@ -123,36 +123,26 @@ public class DownstreamIntegrationTest {
         newlyCreatedWholesalePrices = new ArrayList<>();
 
 		initialData = (int) priceRepository.count();
-		priceRepository.save(testService);
-        newlyCreatedPrices.add(testService);
-		priceRepository.save(testStoreService);
-		newlyCreatedPrices.add(testStoreService);
+		priceRepository.save(retailPrice);
+        newlyCreatedPrices.add(retailPrice);
+		priceRepository.save(storePrice);
+		newlyCreatedPrices.add(storePrice);
 
-        wholesalePriceRepository.save(testWholesaleService);
-        newlyCreatedWholesalePrices.add(testWholesaleService);
+        wholesalePriceRepository.save(wholeSalePrice);
+        newlyCreatedWholesalePrices.add(wholeSalePrice);
 	}
 
 	@After
 	public void tearDown() {
 		if (newlyCreatedPrices != null && newlyCreatedPrices.size() > 0) {
 			priceRepository.delete(newlyCreatedPrices);
-            wholesalePriceRepository.delete(testWholesaleService);
+            wholesalePriceRepository.delete(wholeSalePrice);
 		}
-	}
-	
-	@Test
-	public void getsPrices() {
-		final int priceListSize = Math.min(PAGE_MAX_SIZE, initialData + newlyCreatedPrices.size());
-
-		given().config(relaxedValidationConfig).get(path + V1 + "listing?page=0&size=99")
-				.then()
-				.statusCode(200)
-				.body("prices.listing.content.size()", equalTo(priceListSize));
 	}
 
 	@Test
 	public void getsPriceById() {
-		given().config(relaxedValidationConfig).get(path + V1 + testService.getProductId())
+		given().config(relaxedValidationConfig).get(path + V1 + retailPrice.getProductId())
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
@@ -173,7 +163,7 @@ public class DownstreamIntegrationTest {
 				.contentType(ContentType.JSON)
 				.body(BODY_POST_LABEL_TYPE_JSON)
 		.when()
-				.post(path + V1 + PATH_POST_LABEL_TYPE + testService.getProductId())
+				.post(path + V1 + PATH_POST_LABEL_TYPE + retailPrice.getProductId())
 		.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_SUCCESS_JSON));
@@ -182,13 +172,16 @@ public class DownstreamIntegrationTest {
 	// wholesale price test case
 
     @Test
-    public void getWholeSalePrice() {
-        given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + testWholesaleService.getProductId() + "/" + testWholesaleService.getPriceHierarchies().get(0).getLevel() + "/" + testWholesaleService.getPriceHierarchies().get(0).getNodeId())
+	public void getWholeSalePrice() {
+		wholeSalePrice.getPriceHierarchies().get(0).setNodeId(Constant.whiteListPriceLists[0]);
+		wholesalePriceRepository.save(wholeSalePrice);
 
-                .then()
-                .statusCode(200)
-                .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
-    }
+		given().config(relaxedValidationConfig).get(path + V1 + wholesalePriceUri + wholeSalePrice.getProductId() + "/" + wholeSalePrice.getPriceHierarchies().get(0).getLevel() + "/" + wholeSalePrice.getPriceHierarchies().get(0).getNodeId())
+
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+	}
 
 }
 

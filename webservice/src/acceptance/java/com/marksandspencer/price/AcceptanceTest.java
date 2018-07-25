@@ -6,18 +6,19 @@ import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingResponse;
-
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.PriceService;
+import com.marksandspencer.utils.raml.RamlValidator;
 import com.mongodb.MongoException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
+import org.json.JSONException;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -27,27 +28,27 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
-import org.json.JSONException;
 
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.List;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import org.springframework.test.annotation.DirtiesContext;
 
 
 /**
@@ -109,6 +110,10 @@ public class AcceptanceTest {
 
     private static String expectedNodeId = "21";
 
+	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
+
     private static LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
 
     private static final PageImpl<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
@@ -130,6 +135,7 @@ public class AcceptanceTest {
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
         priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + nodeId1 + validFromDate + "?page=1&size=2";
+		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
 	@Test
@@ -225,6 +231,13 @@ public class AcceptanceTest {
         verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", validFromDate, pageRequest);
 
     }
+
+	@Test
+	public void shouldValidateRamlForApiConsole() {
+		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+		validationResults.forEach(validationResult -> System.out.println(validationResult));
+		assertTrue(validationResults.isEmpty());
+	}
 
 }
 

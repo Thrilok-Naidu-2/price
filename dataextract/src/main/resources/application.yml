@@ -58,6 +58,7 @@ processing:
       firstChunkNo: 0
       maxNumOfChunks: 1
   parallelPriceExtract:
+    estimatedTimeToCreateInSec: 300
     extractInterval:  1
 
 storage:
@@ -112,7 +113,7 @@ spring:
       port: 27017
       username: botman
       database: stage-es-0001
-      retailCollectionName: Price_v13
+      retailCollectionName: Price_v22
       wholesaleCollectionName: Price_Wholesale_v16
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -148,7 +149,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      retailCollectionName: Price_v13
+      retailCollectionName: Price_v19
       wholesaleCollectionName: Price_Wholesale_v15
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -161,6 +162,8 @@ processing:
     estimatedTimeToCreateInSec: 3600
   wholesalePriceExtract:
      estimatedTimeToCreateInSec: 3600
+  parallelPriceExtract:
+    estimatedTimeToCreateInSec: 3200
 
 storage:
   blob:
@@ -173,6 +176,23 @@ storage:
 azure:
   containerinstance:
     resourceGroupName:  devaciresourcegroup
+
+---
+spring:
+  profiles: integration
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001-mock
+      retailCollectionName: Price_Test
+      wholesaleCollectionName: Price_Wholesale_v15
+      authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+
+security:
+  azureConn: true
 
 ---
 spring:
@@ -196,6 +216,8 @@ processing:
     estimatedTimeToCreateInSec: 21600
   wholesalePriceExtract:
      estimatedTimeToCreateInSec: 21600
+  parallelPriceExtract:
+    estimatedTimeToCreateInSec: 3200
 
 storage:
   blob:

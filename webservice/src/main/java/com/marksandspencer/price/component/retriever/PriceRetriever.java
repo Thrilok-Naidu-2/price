@@ -1,6 +1,7 @@
 package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
@@ -42,7 +43,7 @@ public abstract class PriceRetriever {
         if (isAvailablePrice(price)) {
             filteredPrice = priceHelper.filterPriceByNodeId(price, mappedNodeId);
         } else if (shouldGetParentHierarchyPrices) {
-            boolean isSapSiteCode = null != nodeId && nodeId.length() == 4;
+            boolean isSapSiteCode = null != nodeId && !Constant.ORGANISATION_ID_DEFAULT.equals(nodeId) && nodeId.length() == 4;
             String gln = isSapSiteCode ? getMappedGln(nodeId) : nodeId;
             filteredPrice = getParentHierarchyLevelPrice(productId, gln);
         }
