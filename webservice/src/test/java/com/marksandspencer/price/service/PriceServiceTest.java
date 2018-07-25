@@ -349,16 +349,6 @@ public class PriceServiceTest {
         when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
     }
 
-    @Test
-    public void validateisRequestForMinPrice() {
-        when(priceConfig.getMinpricenodeid()).thenReturn(new ArrayList<String>(Arrays.asList("01", "02")));
-        assertTrue(priceService.isRequestForMinPrice("01", PriceEnums.Level.PRICELIST));
-        assertFalse(priceService.isRequestForMinPrice("05", PriceEnums.Level.PRICELIST));
-        assertFalse(priceService.isRequestForMinPrice("02", PriceEnums.Level.ORGANISATION));
-        assertFalse(priceService.isRequestForMinPrice("02", PriceEnums.Level.STORE));
-
-    }
-
     // junit for new end point - price listing by validfrom date
 
     @Test
