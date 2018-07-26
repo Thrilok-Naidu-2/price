@@ -369,5 +369,4 @@ public class PriceServiceTest {
         assertThat(listingResponse.getTotalElements(), is(2L));
     }
 
-
 }

@@ -44,7 +44,6 @@ public class PriceServiceImpl implements PriceService {
 
 	private PriceConfig priceConfig;
 
-
 	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig) {
 		this.priceRepository = priceRepository;
 		this.priceHelper = priceHelper;

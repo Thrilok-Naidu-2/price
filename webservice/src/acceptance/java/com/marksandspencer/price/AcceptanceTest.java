@@ -51,8 +51,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import org.springframework.test.annotation.DirtiesContext;
-
 
 /**
  * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
