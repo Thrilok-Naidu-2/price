@@ -19,6 +19,7 @@ import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
@@ -357,7 +358,8 @@ public class PriceRetrieverTest {
         PageRequest pageRequest = new PageRequest(1, 2, null);
 
         when(priceListFilterByDateRepository.findBynodeIdInAndStartDate(NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
-
+        final Page<PriceListingByStartDate> listingResponse = priceListPriceRetriever.getPricesByStartDate("21", VALIDFROMDATE, pageRequest);
+        assertThat(listingResponse.getTotalElements(), is(2L));
     }
 
 }
