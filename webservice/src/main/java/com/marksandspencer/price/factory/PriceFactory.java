@@ -28,9 +28,9 @@ public class PriceFactory {
 
 	private static final String DATE_FORMAT = "dd/M/yyyy";
 
-    private static final String PRODUCT1 = "1234";
+    private static final String PRODUCT1 = "000000022492447002";
 
-    private static final String PRODUCT2 = "12345";
+    private static final String PRODUCT2 = "000000000060059727";
 
     private static final String AMOUNT = "43";
 
@@ -381,13 +381,13 @@ public class PriceFactory {
         List<PriceListingByStartDate> priceListing = new ArrayList<>();
 
         PriceListingByStartDate priceListingByStartDate1 = getPriceListing(PRODUCT1);
-		PriceListingByStartDate priceListingByStartDate2 = getPriceListing(PRODUCT2);
+        PriceListingByStartDate priceListingByStartDate2 = getPriceListing(PRODUCT2);
 
         priceListing.add(priceListingByStartDate1);
         priceListing.add(priceListingByStartDate2);
 
         final PageImpl<PriceListingByStartDate> pagePriceListings;
-		pagePriceListings = new PageImpl<>(priceListing);
+        pagePriceListings = new PageImpl<>(priceListing);
 
         return pagePriceListings;
     }
