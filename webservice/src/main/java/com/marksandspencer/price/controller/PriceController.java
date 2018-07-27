@@ -2,7 +2,7 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.response.MessageResponse;
@@ -111,7 +111,7 @@ public class PriceController {
                         })
     public ResponseEntity getPriceListByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId, @PathVariable final String startDate, final Pageable pageable) {
         LocalDate validFromDate = LocalDate.parse(startDate);
-        return new ResponseEntity<>((PageImpl<PriceListingResponse>) priceService.getPricesByStartDate(level, nodeId, validFromDate, pageable), HttpStatus.OK);
+        return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, validFromDate, pageable), HttpStatus.OK);
 
     }
 

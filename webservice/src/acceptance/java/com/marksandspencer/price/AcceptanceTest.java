@@ -5,7 +5,7 @@ package com.marksandspencer.price;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
@@ -35,7 +35,6 @@ import org.springframework.web.context.request.async.AsyncRequestTimeoutExceptio
 
 import java.io.IOException;
 import java.time.LocalDate;
-import java.time.Month;
 import java.util.List;
 
 import static io.restassured.RestAssured.basic;
@@ -63,6 +62,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @DirtiesContext
 public class AcceptanceTest {
+
+	private static final String NODEID = "21";
 
 	@LocalServerPort
 	private int port;
@@ -115,9 +116,11 @@ public class AcceptanceTest {
 
 	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
-    private static LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
+   // private static LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
 
-    private static final PageImpl<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
+	private static LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
+
+    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
     @Autowired
 	private UserConfig userConfig;
@@ -135,7 +138,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
-        priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + validFromDate + "?page=1&size=2";
+        priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + VALIDFROMDATE + "?page=1&size=2";
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
@@ -217,11 +220,9 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetPricelistByValidFromDate() throws JSONException, IOException {
 
-        LocalDate validFromDate = LocalDate.parse("2016-08-07");
-
         PageRequest pageRequest = new PageRequest(1, 2, null);
 
-        when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", validFromDate, pageRequest)).thenReturn(priceList);
+        when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
 
         int exp = (int) priceList.getTotalElements();
 
@@ -229,7 +230,7 @@ public class AcceptanceTest {
 				.get(priceListPath).then().statusCode(HttpStatus.SC_OK)
                 .body("totalElements", equalTo(exp));
 
-        verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", validFromDate, pageRequest);
+        verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest);
 
     }
 

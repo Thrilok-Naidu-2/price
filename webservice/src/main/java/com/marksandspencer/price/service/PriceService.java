@@ -3,7 +3,7 @@ package com.marksandspencer.price.service;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -23,7 +23,7 @@ public interface PriceService {
 	Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId,  final LocalDate startDate, final LocalDate endDate);
 
     // new endpoint future list of prices from start date
-	Page<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable);
+	Page<PriceListingByStartDate> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable);
 
 	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType);
 }

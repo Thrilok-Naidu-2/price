@@ -10,7 +10,7 @@ import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.WholesalePrice;
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import org.springframework.data.domain.PageImpl;
 import java.time.LocalDate;
 
@@ -28,7 +28,17 @@ public class PriceFactory {
 
 	private static final String DATE_FORMAT = "dd/M/yyyy";
 
-	/**
+    private static final String PRODUCT1 = "1234";
+
+    private static final String PRODUCT2 = "12345";
+
+    private static final String AMOUNT = "43";
+
+    private static final String NODEID = "21";
+
+    private static final String CURRENCY = "GBP";
+
+    /**
 	 * Create a mock list of prices.
 	 *
 	 * @return list of mocked prices
@@ -367,45 +377,40 @@ public class PriceFactory {
 
     //new enpoint price listing by validfrom date
 
-    public static PageImpl<PriceListingResponse> getPriceListByValidFromDate() {
-        List<PriceListingResponse> priceListing = new ArrayList<>();
-        PriceListingResponse priceListingResponse1 = new PriceListingResponse();
+    public static PageImpl<PriceListingByStartDate> getPriceListByValidFromDate() {
+        List<PriceListingByStartDate> priceListing = new ArrayList<>();
+
+        PriceListingByStartDate priceListingByStartDate1 = getPriceListing(PRODUCT1);
+		PriceListingByStartDate priceListingByStartDate2 = getPriceListing(PRODUCT2);
+
+        priceListing.add(priceListingByStartDate1);
+        priceListing.add(priceListingByStartDate2);
+
+        final PageImpl<PriceListingByStartDate> pagePriceListings;
+		pagePriceListings = new PageImpl<>(priceListing);
+
+        return pagePriceListings;
+    }
+
+    public static PriceListingByStartDate getPriceListing(String productId) {
+
+        PriceListingByStartDate priceListingByStartDate = new PriceListingByStartDate();
+
         LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
         LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
         PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount("43");
+        priceInfo.setAmount(AMOUNT);
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(startDate);
         priceInfo.setValidTo(endDate);
-        priceListingResponse1.setProductId("1234");
-        priceListingResponse1.setLevel(PriceEnums.Level.PRICELIST);
-        priceListingResponse1.setNodeId("21");
-        priceListingResponse1.setCurrency("GBP");
+        priceListingByStartDate.setProductId(PRODUCT1);
+        priceListingByStartDate.setLevel(PriceEnums.Level.PRICELIST);
+        priceListingByStartDate.setNodeId(NODEID);
+        priceListingByStartDate.setCurrency(CURRENCY);
 
-        PriceListingResponse priceListingResponse2 = new PriceListingResponse();
-        LocalDate startDate2 = LocalDate.of(2016, Month.AUGUST, 07);
-        LocalDate endDate2 = LocalDate.of(2017, Month.AUGUST, 07);
-        PriceInfo priceInfo2 = new PriceInfo();
-        priceInfo2.setAmount("32");
-        priceInfo2.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
-        priceInfo2.setConditionType(PriceEnums.ConditionType.RETAIL);
-        priceInfo2.setUnitQty(1);
-        priceInfo2.setValidFrom(startDate2);
-        priceInfo2.setValidTo(endDate2);
-        priceListingResponse2.setProductId("12345");
-        priceListingResponse2.setLevel(PriceEnums.Level.PRICELIST);
-        priceListingResponse2.setNodeId("21");
-        priceListingResponse2.setCurrency("GBP");
-
-        priceListing.add(priceListingResponse1);
-        priceListing.add(priceListingResponse2);
-
-        final PageImpl<PriceListingResponse> pagePriceListings;
-		pagePriceListings = new PageImpl<>(priceListing);
-
-        return pagePriceListings;
+        return priceListingByStartDate;
     }
 
 }

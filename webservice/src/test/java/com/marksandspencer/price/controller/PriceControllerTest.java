@@ -2,7 +2,7 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
@@ -48,6 +48,8 @@ public class PriceControllerTest {
 
     private static final String PRODUCT_ID_2 = "5678";
 
+    private static final String NODEID = "21";
+
     private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
     private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID +  "found.";
@@ -82,7 +84,7 @@ public class PriceControllerTest {
 
     private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
 
-    private static final PageImpl<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
+    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
     private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapStorePrice(PriceFactory.getStorePrice(), Constant.GLN, Constant.SAP_SITE_CODE);
 
@@ -147,6 +149,8 @@ public class PriceControllerTest {
     private static final String CURRENT_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + INVALID_NODE_ID;
 
     private static final String MINPRICE_NODE_ID = "01";
+
+    private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
 
     @Before
@@ -724,10 +728,10 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceListingByValidFromDate() {
-        LocalDate validFromDate = LocalDate.parse("2016-08-07");
+
         PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
 
-        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", validFromDate, pageRequest)).thenReturn(priceList);
+        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                // .queryParam(PARAMETER_PAGE_NO, PAGE_NO)

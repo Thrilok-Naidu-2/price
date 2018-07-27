@@ -12,7 +12,7 @@ import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -239,11 +239,11 @@ public class PriceServiceImpl implements PriceService {
 
 	// new endpoint
 
-    @Override
-	public Page<PriceListingResponse> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable) {
+	@Override
+	public Page<PriceListingByStartDate> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-        final Page<PriceListingResponse> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate, pageable);
+		final Page<PriceListingByStartDate> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate, pageable);
 		return priceListResponse;
-    }
+	}
 
 }

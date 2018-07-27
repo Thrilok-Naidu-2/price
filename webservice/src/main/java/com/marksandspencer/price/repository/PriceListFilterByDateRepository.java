@@ -1,19 +1,21 @@
 package com.marksandspencer.price.repository;
 
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.aggregation.Aggregation;
-import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.aggregation.AggregationOperation;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.stereotype.Repository;
+
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
-
-import org.springframework.stereotype.Repository;
 
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.newAggregation;
@@ -22,50 +24,48 @@ import static org.springframework.data.mongodb.core.aggregation.Aggregation.proj
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.skip;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.limit;
 
+
 @Repository
 public class PriceListFilterByDateRepository {
 
     @Autowired
     MongoTemplate mongoTemplate;
 
-    public String vkp0AndVka0PriceInfoList = "vkp0AndVka0PriceInfoList";
 
     @Value("#{applicationConfig.getCollectionName()}")
     private String collectionName;
 
-    public Page<PriceListingResponse> findBynodeIdInAndStartDate(final String nodeId, final LocalDate startDate, final Pageable pageable) {
+    public Page<PriceListingByStartDate> findBynodeIdInAndStartDate(final String nodeId, final LocalDate startDate, final Pageable pageable) {
 
+        final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperations(nodeId,
+                Date.from(startDate.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()));
 
-        final Date date = Date.from(startDate.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant());
-        Aggregation agg = newAggregation(
-                unwind("$priceHierarchies"),
-                match(Criteria.where("priceHierarchies.nodeId").is(nodeId)),
-                unwind("$priceHierarchies.priceByUnitOfPriceList"),
-                unwind("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency"),
-                project().and("$priceHierarchies.nodeId").as("nodeId")
-                        .and("$priceHierarchies.level").as("level")
-                        .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.currency").as("currency")
-                        .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList")
-                        .concatArrays("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList")
-                        .as(vkp0AndVka0PriceInfoList),
-                unwind(vkp0AndVka0PriceInfoList),
-                match(Criteria.where("vkp0AndVka0PriceInfoList.validFrom").gte(date)),
-                project().and("$nodeId").as("nodeId")
-                        .and("$level").as("level")
-                        .and("$currency").as("currency")
-                        .and(vkp0AndVka0PriceInfoList).as("priceInfo"),
-                skip(Long.valueOf(pageable.getPageNumber() * pageable.getPageSize())),
-                limit(pageable.getPageSize())
-        );
+        final List<PriceListingByStartDate> priceInfoList = getPriceInfoList(unwindAndMatchOperations, pageable);
+        final long totalCount = getTotalCount(unwindAndMatchOperations);
 
-        final List<PriceListingResponse> results = mongoTemplate.aggregate(agg, collectionName, PriceListingResponse.class).getMappedResults();
-
-        return new PageImpl<PriceListingResponse>(results, pageable, getCount(nodeId, startDate));
+        return new PageImpl<PriceListingByStartDate>(priceInfoList, pageable, totalCount);
     }
 
-    public long getCount(final String nodeId, final LocalDate startDate) {
-        final Date date = Date.from(startDate.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant());
-        Aggregation aggCount = newAggregation(
+    private List<PriceListingByStartDate> getPriceInfoList(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
+        List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
+        operations.add(project().and("$nodeId").as("nodeId")
+                .and("$level").as("level")
+                .and("$currency").as("currency")
+                .and("vkp0AndVka0PriceInfoList").as("priceInfo"));
+        operations.add(skip(Long.valueOf(pageable.getPageNumber() * pageable.getPageSize())));
+        operations.add(limit(pageable.getPageSize()));
+        return mongoTemplate.aggregate(newAggregation(operations), collectionName, PriceListingByStartDate.class).getMappedResults();
+    }
+
+    private long getTotalCount(List<AggregationOperation> unwindAndMatchOperations) {
+        List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
+        // operations.add(Aggregation.count().as("count"));
+        //  return mongoTemplate.aggregate(newAggregation(operations), collectionName, PriceListingByStartDate.class).getMappedResults().toArray().length;
+        return mongoTemplate.aggregate(newAggregation(unwindAndMatchOperations), collectionName, PriceListingByStartDate.class).getMappedResults().toArray().length;
+    }
+
+    private List<AggregationOperation> getUnwindAndMatchOperations(String nodeId, Date date) {
+        return Arrays.asList(
                 unwind("$priceHierarchies"),
                 match(Criteria.where("priceHierarchies.nodeId").is(nodeId)),
                 unwind("$priceHierarchies.priceByUnitOfPriceList"),
@@ -75,13 +75,10 @@ public class PriceListFilterByDateRepository {
                         .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.currency").as("currency")
                         .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList")
                         .concatArrays("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList")
-                        .as(vkp0AndVka0PriceInfoList),
-                unwind(vkp0AndVka0PriceInfoList),
+                        .as("vkp0AndVka0PriceInfoList"),
+                unwind("vkp0AndVka0PriceInfoList"),
                 match(Criteria.where("vkp0AndVka0PriceInfoList.validFrom").gte(date))
         );
-
-        final long count = mongoTemplate.aggregate(aggCount, collectionName, PriceListingResponse.class).getMappedResults().toArray().length;
-
-        return count;
     }
+
 }

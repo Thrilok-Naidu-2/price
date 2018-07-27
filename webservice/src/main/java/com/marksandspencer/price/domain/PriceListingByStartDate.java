@@ -13,7 +13,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
         "currency",
         "priceInfo"
         })
-public class PriceListingResponse {
+public class PriceListingByStartDate {
 
     @JsonProperty
     @Field(value = "_id")

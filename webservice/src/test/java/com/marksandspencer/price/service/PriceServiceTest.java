@@ -7,7 +7,7 @@ import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
@@ -90,7 +90,7 @@ public class PriceServiceTest {
 
     private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig);
 
-    private static final PageImpl<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
+    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
     private static final String OUTLET_NODE_ID = "05";
 
@@ -365,7 +365,7 @@ public class PriceServiceTest {
         LocalDate startDate = LocalDate.now();
         when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
         when(priceRetriever.getPricesByStartDate("21", startDate, pageRequest)).thenReturn(priceList);
-        final Page<PriceListingResponse> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", startDate, pageRequest);
+        final Page<PriceListingByStartDate> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", startDate, pageRequest);
         assertThat(listingResponse.getTotalElements(), is(2L));
     }
 

@@ -6,7 +6,7 @@ import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
@@ -123,8 +123,8 @@ public abstract class PriceRetriever {
 
     // new endpoint for Price listing by validfrom date
 
-    public Page<PriceListingResponse> getPricesByStartDate(final String nodeId, final LocalDate startDate, final Pageable pageable) {
-        final Page<PriceListingResponse> priceList = priceListFilterByDateRepo.findBynodeIdInAndStartDate(nodeId, startDate, pageable);
+    public Page<PriceListingByStartDate> getPricesByStartDate(final String nodeId, final LocalDate startDate, final Pageable pageable) {
+        final Page<PriceListingByStartDate> priceList = priceListFilterByDateRepo.findBynodeIdInAndStartDate(nodeId, startDate, pageable);
         return priceList;
     }
 }

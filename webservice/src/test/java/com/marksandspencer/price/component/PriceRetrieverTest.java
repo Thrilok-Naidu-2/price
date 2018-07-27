@@ -7,7 +7,7 @@ import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.component.retriever.StorePriceRetriever;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.PriceListingResponse;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.factory.PriceFactory;
@@ -84,7 +84,12 @@ public class PriceRetrieverTest {
 
     private static final String GLN = "1234567896321";
 
-    private static final PageImpl<PriceListingResponse> priceList = PriceFactory.getPriceListByValidFromDate();
+    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
+
+    private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
+
+    private static final String NODEID = "21";
+
 
     @Before
     public void setup() {
@@ -351,8 +356,8 @@ public class PriceRetrieverTest {
     public void getPricesByStartDateTest() {
         PageRequest pageRequest = new PageRequest(1, 2, null);
 
-        LocalDate startDate = LocalDate.now();
-        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate("21", startDate, pageRequest)).thenReturn(priceList);
+        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate(NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
+
     }
 
 }
