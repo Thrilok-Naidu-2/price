@@ -13,6 +13,7 @@ spring:
       database: regDB
       retailCollectionName: Price_v6
       wholesaleCollectionName: Price_wholesale_v2
+      CostPriceCollectionName: Price_Cost
       maxConnectionIdleTimeInMs: 1740000
 
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -115,6 +116,7 @@ spring:
       database: stage-es-0001
       retailCollectionName: Price_v22
       wholesaleCollectionName: Price_Wholesale_v16
+      CostPriceCollectionName: Price_Cost
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
@@ -151,6 +153,7 @@ spring:
       database: dev-es-0001
       retailCollectionName: Price_v19
       wholesaleCollectionName: Price_Wholesale_v15
+      CostPriceCollectionName: Price_Cost
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
@@ -206,6 +209,7 @@ spring:
       authentication-database: admin
       retailCollectionName: Price_v12
       wholesaleCollectionName: Price_Wholesale_v12
+      CostPriceCollectionName: Price_Cost
       customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
 
 security:

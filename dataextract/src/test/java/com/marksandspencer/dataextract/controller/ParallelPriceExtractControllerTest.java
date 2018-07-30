@@ -54,6 +54,8 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final String REST_URL_MIN_PRICE = "/api/prices/v1/dataextract/minPrice?nodeId=01";
 
+    private static final String REST_URL_COST_PRICE = "/api/prices/v1/dataextract/costPrice";
+
     protected static final int HTTP_CODE_INVALID_ARGUMENTS = 400;
 
     protected static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
@@ -125,6 +127,21 @@ public class ParallelPriceExtractControllerTest  {
         assertErrorResponse();
     }
 
+    @Test
+    public void shouldReturnResponseBasedOnStatusForCostPrice() throws Exception {
+        givenPriceRequestAndSuccessInput();
+
+        assertExpectedSuccessResponseforCostPriceRequest();
+    }
+
+    @Test
+    public void shouldReturnErrorMessageForExceptionForCostPrice() throws Exception {
+        givenErrorScenario();
+
+        assertErrorResponseForCostPrice();
+    }
+
+
     private void givenPriceRequestAndSuccessInput() {
         setPriceRequestValidity(true);
         when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
@@ -139,6 +156,13 @@ public class ParallelPriceExtractControllerTest  {
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
 
+    private void assertExpectedSuccessResponseforCostPriceRequest() throws Exception {
+        mockMvc
+                .perform(get(REST_URL_COST_PRICE))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
+
     private void givenErrorScenario() {
         Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
         when(priceTypeValidator.isValidPriceRequest(any(PriceRequest.class))).thenReturn(true);
@@ -149,6 +173,18 @@ public class ParallelPriceExtractControllerTest  {
     private void assertErrorResponse() throws Exception {
         mockMvc
                 .perform(get(REST_URL_RETAIL))
+                .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
+                .andExpect(content().json(asJson(ERROR_RESPONSE)));
+
+        ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
+        verify(responseBuilder).createErrorResponse(argument.capture());
+        String message = argument.getValue();
+        assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
+    }
+
+    private void assertErrorResponseForCostPrice() throws Exception {
+        mockMvc
+                .perform(get(REST_URL_COST_PRICE))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
 
