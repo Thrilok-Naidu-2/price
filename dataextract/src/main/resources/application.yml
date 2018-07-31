@@ -128,8 +128,9 @@ processing:
   retailPriceExtract:
     estimatedTimeToCreateInSec: 3600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 3600
-
+    estimatedTimeToCreateInSec: 3600
+  parallelPriceExtract:
+    estimatedTimeToCreateInSec: 10800
 
 storage:
   blob:
@@ -167,7 +168,7 @@ processing:
   retailPriceExtract:
     estimatedTimeToCreateInSec: 3600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 3600
   parallelPriceExtract:
     estimatedTimeToCreateInSec: 3600
 
