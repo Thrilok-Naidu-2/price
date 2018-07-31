@@ -1,0 +1,15 @@
+{
+  "_id" : "000000000060133108",
+  "priceInfo" : {
+    "validFrom" : "2017-12-29",
+    "validTo" : "2018-01-01",
+    "conditionType" : "RETAIL",
+    "markdownIndicator" : false,
+    "conditionTypeSap" : "VKP0",
+    "unitQty" : 1,
+    "amount" : "43"
+  },
+  "nodeId" : "21",
+  "level" : "PRICELIST",
+  "currency" : "GBP"
+}

@@ -1,18 +1,21 @@
 package com.marksandspencer.price.factory;
 
 import com.marksandspencer.price.configuration.Constant;
-import com.marksandspencer.price.domain.WholesalePrice;
-import org.springframework.data.domain.PageImpl;
-import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.PriceHierarchy;
-import com.marksandspencer.price.domain.PriceByUnitOfPrice;
-import com.marksandspencer.price.domain.PriceByCurrency;
-import com.marksandspencer.price.domain.PriceInfo;
-import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.AdminPrice;
+import com.marksandspencer.price.domain.PriceByUnitOfPrice;
+import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceByCurrency;
+import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.WholesalePrice;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
+import org.springframework.data.domain.PageImpl;
+import java.time.LocalDate;
 
 
+import java.time.Month;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -25,7 +28,17 @@ public class PriceFactory {
 
 	private static final String DATE_FORMAT = "dd/M/yyyy";
 
-	/**
+    private static final String PRODUCT1 = "000000022492447002";
+
+    private static final String PRODUCT2 = "000000000060059727";
+
+    private static final String AMOUNT = "43";
+
+    private static final String NODEID = "21";
+
+    private static final String CURRENCY = "GBP";
+
+    /**
 	 * Create a mock list of prices.
 	 *
 	 * @return list of mocked prices
@@ -362,5 +375,42 @@ public class PriceFactory {
         return wholesalePrice;
     }
 
-    //
+    //new enpoint price listing by validfrom date
+
+    public static PageImpl<PriceListingByStartDate> getPriceListByValidFromDate() {
+        List<PriceListingByStartDate> priceListing = new ArrayList<>();
+
+        PriceListingByStartDate priceListingByStartDate1 = getPriceListing(PRODUCT1);
+        PriceListingByStartDate priceListingByStartDate2 = getPriceListing(PRODUCT2);
+
+        priceListing.add(priceListingByStartDate1);
+        priceListing.add(priceListingByStartDate2);
+
+        final PageImpl<PriceListingByStartDate> pagePriceListings;
+        pagePriceListings = new PageImpl<>(priceListing);
+
+        return pagePriceListings;
+    }
+
+    public static PriceListingByStartDate getPriceListing(String productId) {
+
+        PriceListingByStartDate priceListingByStartDate = new PriceListingByStartDate();
+
+        LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
+        LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
+        PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount(AMOUNT);
+        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+        priceInfo.setUnitQty(1);
+        priceInfo.setValidFrom(startDate);
+        priceInfo.setValidTo(endDate);
+        priceListingByStartDate.setProductId(PRODUCT1);
+        priceListingByStartDate.setLevel(PriceEnums.Level.PRICELIST);
+        priceListingByStartDate.setNodeId(NODEID);
+        priceListingByStartDate.setCurrency(CURRENCY);
+
+        return priceListingByStartDate;
+    }
+
 }

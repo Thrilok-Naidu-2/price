@@ -2,11 +2,16 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.DateUtility;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -93,5 +98,21 @@ public class PriceController {
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 		return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 	}
+
+
+	// new endpoint for price listing by validfrom date
+
+    @RequestMapping(value = "/v1/priceListByStartDate/{level}/{nodeId}/{startDate}", method = RequestMethod.GET)
+	   @ApiImplicitParams({
+            @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page.")
+                        })
+    public ResponseEntity getPriceListByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId, @PathVariable final String startDate, final Pageable pageable) {
+        LocalDate validFromDate = LocalDate.parse(startDate);
+        return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, validFromDate, pageable), HttpStatus.OK);
+
+    }
 
 }

@@ -6,11 +6,16 @@ import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -21,6 +26,8 @@ public abstract class PriceRetriever {
     protected PriceRepository repository;
 
     protected WholesalePriceRepository wholesalePriceRepository;
+
+    protected PriceListFilterByDateRepository priceListFilterByDateRepo;
 
     protected PriceHelper priceHelper;
 
@@ -113,4 +120,11 @@ public abstract class PriceRetriever {
         return wholesalePrice;
     }
 
+
+    // new endpoint for Price listing by validfrom date
+
+    public Page<PriceListingByStartDate> getPricesByStartDate(final String nodeId, final LocalDate startDate, final Pageable pageable) {
+        final Page<PriceListingByStartDate> priceList = priceListFilterByDateRepo.findBynodeIdInAndStartDate(nodeId, startDate, pageable);
+        return priceList;
+    }
 }
