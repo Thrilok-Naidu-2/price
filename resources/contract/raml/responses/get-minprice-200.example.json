@@ -3,7 +3,7 @@
   "priceHierarchies": [
     {
       "level": "PRICELIST",
-      "nodeId": "02",
+      "nodeId": "A9",
       "sapSiteCode": "1200",
       "priceByCurrency": [
         {
