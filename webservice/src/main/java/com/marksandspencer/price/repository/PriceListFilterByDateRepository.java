@@ -59,8 +59,6 @@ public class PriceListFilterByDateRepository {
 
     private long getTotalCount(List<AggregationOperation> unwindAndMatchOperations) {
         List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
-        // operations.add(Aggregation.count().as("count"));
-        //  return mongoTemplate.aggregate(newAggregation(operations), collectionName, PriceListingByStartDate.class).getMappedResults().toArray().length;
         return mongoTemplate.aggregate(newAggregation(unwindAndMatchOperations), collectionName, PriceListingByStartDate.class).getMappedResults().toArray().length;
     }
 
