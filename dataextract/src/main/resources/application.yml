@@ -180,7 +180,7 @@ storage:
       wholesalePriceExtract:
         containerName: dev-priceextracts
       parallelExtract:
-        containerName: stage-priceextracts
+        containerName: dev-priceextracts
 
 azure:
   containerinstance:
