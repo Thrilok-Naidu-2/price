@@ -225,7 +225,7 @@ processing:
   retailPriceExtract:
     estimatedTimeToCreateInSec: 21600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 21600
   parallelPriceExtract:
     estimatedTimeToCreateInSec: 21600
 
