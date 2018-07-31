@@ -60,7 +60,7 @@ processing:
       maxNumOfChunks: 1
   parallelPriceExtract:
     estimatedTimeToCreateInSec: 300
-    extractInterval:  1
+    extractInterval:  4
 
 storage:
   blob:
@@ -118,7 +118,8 @@ spring:
       wholesaleCollectionName: Price_Wholesale_v16
       CostPriceCollectionName: Price_Cost
       authentication-database: admin
-      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+
 
 security:
   azureConn: true
@@ -127,8 +128,9 @@ processing:
   retailPriceExtract:
     estimatedTimeToCreateInSec: 3600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 3600
-
+    estimatedTimeToCreateInSec: 3600
+  parallelPriceExtract:
+    estimatedTimeToCreateInSec: 10800
 
 storage:
   blob:
@@ -136,6 +138,8 @@ storage:
       retailPriceExtract:
         containerName: stage-priceextracts
       wholesalePriceExtract:
+        containerName: stage-priceextracts
+      parallelExtract:
         containerName: stage-priceextracts
 
 azure:
@@ -164,9 +168,9 @@ processing:
   retailPriceExtract:
     estimatedTimeToCreateInSec: 3600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 3600
   parallelPriceExtract:
-    estimatedTimeToCreateInSec: 3200
+    estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
@@ -174,6 +178,8 @@ storage:
       retailPriceExtract:
         containerName: dev-priceextracts
       wholesalePriceExtract:
+        containerName: dev-priceextracts
+      parallelExtract:
         containerName: dev-priceextracts
 
 azure:
@@ -219,9 +225,9 @@ processing:
   retailPriceExtract:
     estimatedTimeToCreateInSec: 21600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 21600
   parallelPriceExtract:
-    estimatedTimeToCreateInSec: 3200
+    estimatedTimeToCreateInSec: 21600
 
 storage:
   blob:
@@ -229,6 +235,8 @@ storage:
       retailPriceExtract:
         containerName: prod-priceextracts
       wholesalePriceExtract:
+        containerName: prod-priceextracts
+      parallelExtract:
         containerName: prod-priceextracts
 
 azure:
