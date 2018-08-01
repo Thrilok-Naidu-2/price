@@ -2,7 +2,7 @@ price:
   apiKey: DummyKey
   endpoint: http://localhost
   #Adding minpricenoid to filter nodeids for Z202,Z203(scottish minimum price for alcohol) pricelist
-  minpricenodeid: 02,03
+  minpricenodeid: A9
 security:
   azureConn: false
   ignored: /metrics
