@@ -22,7 +22,6 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -48,9 +47,6 @@ public class DownstreamIntegrationTest {
 
 	public static final String V1 = "v1/";
 
-	@Value("${spring.profiles.active:default}")
-	private String activeProfile;
-
 	@Autowired
 	private PriceRepository priceRepository;
 
@@ -73,8 +69,6 @@ public class DownstreamIntegrationTest {
 	private int port;
 
 	private String path;
-
-	private static String DEFAULT_PROFILE = "default";
 
 	private static final String PATH_POST_LABEL_TYPE = "admin/labelType/";
 
@@ -106,9 +100,9 @@ public class DownstreamIntegrationTest {
 
 	private final String PRODUCT_ID = "214234234";
 
-    private final String NODE_ID = "5012068020222";
+    private final String TEST_NODE_ID = "7777777777777";
 
-	private final String SAP_SITE_CODE_FOR_5012068020222 = "2022";
+	private final String TEST_SAP_SITE_CODE = "7777";
 
 	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
@@ -120,11 +114,11 @@ public class DownstreamIntegrationTest {
 
 
     private RetailPrice buildStorePrice() {
-		return PriceFactory.getStorePrice(PRODUCT_ID, SAP_SITE_CODE_FOR_5012068020222);
+		return PriceFactory.getStorePrice(PRODUCT_ID, TEST_SAP_SITE_CODE);
 	}
 
 	private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
-		return PriceFactory.getGlnToSapSiteCodeCache(NODE_ID, SAP_SITE_CODE_FOR_5012068020222);
+		return PriceFactory.getGlnToSapSiteCodeCache(TEST_NODE_ID, TEST_SAP_SITE_CODE);
 	}
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
@@ -150,10 +144,8 @@ public class DownstreamIntegrationTest {
         wholesalePriceRepository.save(wholeSalePrice);
         newlyCreatedWholesalePrices.add(wholeSalePrice);
 
-        if (DEFAULT_PROFILE.equals(activeProfile)) {
-        	glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
-        	cacheLoader.refreshSapSiteCodeToGlnCache();
-		}
+        glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+        cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 
 	@After
@@ -161,8 +153,6 @@ public class DownstreamIntegrationTest {
 		if (newlyCreatedPrices != null && newlyCreatedPrices.size() > 0) {
 			priceRepository.delete(newlyCreatedPrices);
             wholesalePriceRepository.delete(wholeSalePrice);
-		}
-		if (DEFAULT_PROFILE.equals(activeProfile)) {
 			glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache.getId());
 			cacheLoader.refreshSapSiteCodeToGlnCache();
 		}
@@ -178,7 +168,7 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getCurrentPrice() {
-		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + NODE_ID + currentPriceDate)
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + TEST_NODE_ID + currentPriceDate)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
