@@ -11,6 +11,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.springframework.data.domain.PageImpl;
 import java.time.LocalDate;
 
@@ -412,5 +413,12 @@ public class PriceFactory {
 
         return priceListingByStartDate;
     }
+
+    public static GlnToSapSiteCodeCache getGlnToSapSiteCodeCache(String nodeId, String value) {
+		GlnToSapSiteCodeCache glnToSapSiteCodeCache = new GlnToSapSiteCodeCache();
+		glnToSapSiteCodeCache.setId(nodeId);
+		glnToSapSiteCodeCache.setValue(value);
+		return glnToSapSiteCodeCache;
+	}
 
 }
