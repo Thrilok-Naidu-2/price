@@ -10,6 +10,9 @@ import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -19,6 +22,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
@@ -44,6 +48,9 @@ public class DownstreamIntegrationTest {
 
 	public static final String V1 = "v1/";
 
+	@Value("${spring.profiles.active:default}")
+	private String activeProfile;
+
 	@Autowired
 	private PriceRepository priceRepository;
 
@@ -56,10 +63,18 @@ public class DownstreamIntegrationTest {
 	@Autowired
 	private UserConfig userConfig;
 
+	@Autowired
+	private CacheLoader cacheLoader;
+
+	@Autowired
+	private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
+
 	@LocalServerPort
 	private int port;
 
 	private String path;
+
+	private static String DEFAULT_PROFILE = "default";
 
 	private static final String PATH_POST_LABEL_TYPE = "admin/labelType/";
 
@@ -87,6 +102,8 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice storePrice = buildStorePrice();
 
+	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
+
 	private final String PRODUCT_ID = "214234234";
 
     private final String NODE_ID = "5012068020222";
@@ -106,14 +123,16 @@ public class DownstreamIntegrationTest {
 		return PriceFactory.getStorePrice(PRODUCT_ID, SAP_SITE_CODE_FOR_5012068020222);
 	}
 
+	private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
+		return PriceFactory.getGlnToSapSiteCodeCache(NODE_ID, SAP_SITE_CODE_FOR_5012068020222);
+	}
+
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 
-/**
+	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
-
-
 	@Before
 	public void setup() {
 		path = priceConfig.getEndpoint() + ":" + port + "/api/prices/";
@@ -130,6 +149,11 @@ public class DownstreamIntegrationTest {
 
         wholesalePriceRepository.save(wholeSalePrice);
         newlyCreatedWholesalePrices.add(wholeSalePrice);
+
+        if (DEFAULT_PROFILE.equals(activeProfile)) {
+        	glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+        	cacheLoader.refreshSapSiteCodeToGlnCache();
+		}
 	}
 
 	@After
@@ -137,6 +161,10 @@ public class DownstreamIntegrationTest {
 		if (newlyCreatedPrices != null && newlyCreatedPrices.size() > 0) {
 			priceRepository.delete(newlyCreatedPrices);
             wholesalePriceRepository.delete(wholeSalePrice);
+		}
+		if (DEFAULT_PROFILE.equals(activeProfile)) {
+			glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache.getId());
+			cacheLoader.refreshSapSiteCodeToGlnCache();
 		}
 	}
 
@@ -148,13 +176,13 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
 	}
 
-	/*@Test
+	@Test
 	public void getCurrentPrice() {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + NODE_ID + currentPriceDate)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
-	}*/
+	}
 
 	@Test
 	public void postsLabelTypeById() {
