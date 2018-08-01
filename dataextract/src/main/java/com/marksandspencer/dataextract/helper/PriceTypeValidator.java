@@ -10,9 +10,9 @@ import java.util.List;
 @Component
 public class PriceTypeValidator {
 
-    private List<String> wholesaleNodeIds = Arrays.asList("88");
+    private List<String> wholesaleNodeIds = Arrays.asList("76", "77", "78", "79", "81", "82", "83", "84", "86", "87", "88", "89", "90", "91", "92", "93", "97", "A2", "A4", "A6", "A7", "A8");
 
-    private List<String> minimumSellingPriceNodeIds = Arrays.asList("01", "02");
+    private List<String> minimumSellingPriceNodeIds = Arrays.asList("A9");
 
     public boolean isValidPriceRequest(final PriceRequest priceRequest) {
         final PriceEnums.Group group = priceRequest.getGroup();

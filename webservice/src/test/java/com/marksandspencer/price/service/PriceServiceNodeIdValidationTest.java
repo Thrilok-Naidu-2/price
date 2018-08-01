@@ -40,12 +40,12 @@ public class PriceServiceNodeIdValidationTest {
 
     private static final String STORE_NODE_ID = "0000012345";
 
-    private static final String MINPRICE_NODE_ID = "01";
+    private static final String MINPRICE_NODE_ID = "A9";
 
     @Before
     public void setup() {
         when(priceRetrieverFactory.getPriceRetriever(any(PriceEnums.Level.class), anyBoolean())).thenReturn(priceRetriever);
-        when(priceConfig.getMinpricenodeid()).thenReturn(new ArrayList<>(Arrays.asList("01", "02")));
+        when(priceConfig.getMinpricenodeid()).thenReturn(new ArrayList<>(Arrays.asList("A9")));
     }
 
     @Test
