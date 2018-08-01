@@ -96,7 +96,9 @@ public class PriceServiceTest {
 
     private static final String STORE_NODE_ID = "0000012345";
 
+    private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
+    private static final LocalDate VALIDTODATE = LocalDate.parse("2017-08-07");
 
 
     @Before
@@ -364,8 +366,8 @@ public class PriceServiceTest {
 
         LocalDate startDate = LocalDate.now();
         when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
-        when(priceRetriever.getPricesByStartDate("21", startDate, pageRequest)).thenReturn(priceList);
-        final Page<PriceListingByStartDate> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", startDate, pageRequest);
+        when(priceRetriever.getPricesByStartDate("21", VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
+        final Page<PriceListingByStartDate> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", VALIDFROMDATE, VALIDTODATE, pageRequest);
         assertThat(listingResponse.getTotalElements(), is(2L));
     }
 
