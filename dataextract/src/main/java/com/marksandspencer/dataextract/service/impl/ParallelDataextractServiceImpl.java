@@ -12,6 +12,7 @@ import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
@@ -41,7 +42,13 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
             dataExtractStatus = startDataExtractBySalesOrg(priceRequest);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
-                dataExtractStatus.setExtractStatus(IN_PROGRESS);
+                if (statusHelper.isDataExtractFailed(dataExtractStatus)) {
+                    logger.error("Data extract has failed for " + priceRequest.getPriceListId());
+                    dataExtractStatus.setExtractStatus(FAILED);
+                    statusHelper.setExtractionStatusByUrl(FAILED, priceRequest.getUrl());
+                } else {
+                    dataExtractStatus.setExtractStatus(IN_PROGRESS);
+                }
             }
         }
         return dataExtractStatus;
@@ -54,4 +61,5 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         aciService.startAciContainer(aciVariables, azureParameters);
         return dataExtractStatus;
     }
+
 }

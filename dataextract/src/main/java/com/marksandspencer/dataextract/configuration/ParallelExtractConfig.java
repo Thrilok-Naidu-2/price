@@ -34,8 +34,9 @@ public class ParallelExtractConfig {
     @Bean
     public DataExtractStatusHelper parallelExtractDataExtractStatusHelper(
             final DataExtractStatusRepository dataExtractStatusRepository,
-            @Qualifier ("parallelExtractDataExtractTimeUtils") final DataExtractTimeUtils parallelExtractDataExtractUtils) {
-        return new DataExtractStatusHelper(dataExtractStatusRepository, parallelExtractDataExtractUtils , EXTRACT_STATUS_RECORD_NAME);
+            @Qualifier ("parallelExtractDataExtractTimeUtils") final DataExtractTimeUtils parallelExtractDataExtractUtils,
+            final ParallelExtractProcessingConfig parallelExtractProcessingConfig) {
+        return new DataExtractStatusHelper(dataExtractStatusRepository, parallelExtractDataExtractUtils , EXTRACT_STATUS_RECORD_NAME, parallelExtractProcessingConfig);
     }
 
     @Bean

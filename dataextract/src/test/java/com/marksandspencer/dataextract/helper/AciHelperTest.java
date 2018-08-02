@@ -73,7 +73,7 @@ public class AciHelperTest {
     public void setUp() {
         priceRequest = new PriceRequest();
         aciEnvironmentVariable = new HashMap<String , String>();
-        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null);
+        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null);
         setUpCollections();
     }
 

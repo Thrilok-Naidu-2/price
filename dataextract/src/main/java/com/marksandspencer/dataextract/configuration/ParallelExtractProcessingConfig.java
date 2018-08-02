@@ -7,4 +7,14 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ParallelExtractProcessingConfig extends ChunkedProcessingConfig {
 
+    private int maxHeartbeatAgeInSec;
+
+    public int getMaxHeartbeatAgeInSec() {
+        return maxHeartbeatAgeInSec;
+    }
+
+    public void setMaxHeartbeatAgeInSec(final int maxHeartbeatAgeInSec) {
+        this.maxHeartbeatAgeInSec = maxHeartbeatAgeInSec;
+    }
+
 }

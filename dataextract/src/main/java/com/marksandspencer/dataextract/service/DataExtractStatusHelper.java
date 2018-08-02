@@ -1,10 +1,13 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 
+import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -17,6 +20,8 @@ public class DataExtractStatusHelper {
 
     private final DataExtractTimeUtils dataExtractTimeUtils;
 
+    private final ParallelExtractProcessingConfig parallelExtractProcessingConfig;
+
     private final String extractName;
 
     private final String dataextractExtension = ".json";
@@ -25,10 +30,11 @@ public class DataExtractStatusHelper {
 
     private final String parallelExtractName = "extract";
 
-    public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final DataExtractTimeUtils dataExtractTimeUtils, final String extractName) {
+    public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final DataExtractTimeUtils dataExtractTimeUtils, final String extractName, final ParallelExtractProcessingConfig parallelExtractProcessingConfig) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
         this.dataExtractTimeUtils = dataExtractTimeUtils;
         this.extractName = extractName;
+        this.parallelExtractProcessingConfig = parallelExtractProcessingConfig;
     }
 
     public DataExtractStatus getDataExtractStatus() {
@@ -42,7 +48,7 @@ public class DataExtractStatusHelper {
     public DataExtractStatus setExtractionStatus(final ExtractStatus status) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractName, null, null, null);
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, null, null);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
@@ -55,7 +61,7 @@ public class DataExtractStatusHelper {
     public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck) {
         DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck);
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
@@ -68,6 +74,10 @@ public class DataExtractStatusHelper {
 
     public boolean isDataExtractionRunning(final DataExtractStatus dataExtractStatus) {
         return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
+    }
+
+    public boolean isDataExtractFailed(final DataExtractStatus dataExtractStatus) {
+        return isOldDataExtractHeartbeat(dataExtractStatus) && isOldDataExtractTime(dataExtractStatus);
     }
 
     public boolean needNewExtract(final DataExtractStatus dataExtractStatus) {
@@ -105,5 +115,30 @@ public class DataExtractStatusHelper {
     private String getCurrentTimestampAsString() {
         final LocalDateTime localDateTime =  LocalDateTime.now();
         return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
+    }
+
+    private boolean isOldDataExtractTime(final DataExtractStatus dataExtractStatus) {
+        if (isDataExtractWithExtractTime(dataExtractStatus)) {
+            return isOldTime(dataExtractStatus.getExtractTime());
+        }
+        return isDataExtractWithExtractTime(dataExtractStatus) ? isOldTime(dataExtractStatus.getExtractTime()) : true;
+    }
+
+    private boolean isOldDataExtractHeartbeat(final DataExtractStatus dataExtractStatus) {
+        return isDataExtractWithHeartbeat(dataExtractStatus) ? isOldTime(dataExtractStatus.getHeartbeat()) : true;
+    }
+
+    private boolean isDataExtractWithHeartbeat(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus.getHeartbeat() != null;
+    }
+
+    private boolean isDataExtractWithExtractTime(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus.getExtractTime() != null;
+    }
+
+    private boolean isOldTime(final Instant time) {
+        final Instant currentTime = dataExtractTimeUtils.getCurrentTime();
+        final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
+        return ageInSeconds > parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec();
     }
 }
