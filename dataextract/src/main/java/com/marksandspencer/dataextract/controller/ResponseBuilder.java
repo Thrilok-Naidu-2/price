@@ -61,7 +61,8 @@ public class ResponseBuilder {
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
-            case STARTED: {
+            case STARTED:
+            case RESTARTED: {
                 return createStartedResponse(dataExtractStatus);
             }
             case IN_PROGRESS: {
@@ -70,10 +71,6 @@ public class ResponseBuilder {
 
             case COMPLETED: {
                 return createCompletedResponse(dataExtractStatus);
-            }
-
-            case FAILED: {
-                return createFailedResponse(dataExtractStatus);
             }
 
             default: {
@@ -88,7 +85,8 @@ public class ResponseBuilder {
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
-            case STARTED: {
+            case STARTED:
+            case RESTARTED: {
                 return HttpStatus.ACCEPTED;
             }
             case IN_PROGRESS: {
@@ -112,7 +110,7 @@ public class ResponseBuilder {
 
     private OngoingResponse createStartedResponse(final DataExtractStatus dataExtractStatus) {
 
-        return createOngoingResponse(dataExtractStatus, ExtractStatus.STARTED);
+        return createOngoingResponse(dataExtractStatus, dataExtractStatus.getExtractStatus());
     }
 
     private OngoingResponse createInProgressResponse(final DataExtractStatus dataExtractStatus) {

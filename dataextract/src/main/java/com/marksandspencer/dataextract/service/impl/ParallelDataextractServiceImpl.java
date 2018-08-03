@@ -12,8 +12,8 @@ import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
 public class ParallelDataextractServiceImpl implements ParallelDataextractService {
@@ -43,9 +43,9 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
                 if (statusHelper.isDataExtractFailed(dataExtractStatus)) {
-                    logger.error("Data extract has failed for " + priceRequest.getPriceListId());
-                    dataExtractStatus.setExtractStatus(FAILED);
-                    statusHelper.setExtractionStatusByUrl(FAILED, priceRequest.getUrl());
+                    logger.error("Data extract has failed for " + priceRequest.getPriceListId() + "; restarting.");
+                    dataExtractStatus = startDataExtractBySalesOrg(priceRequest);
+                    dataExtractStatus.setExtractStatus(RESTARTED);
                 } else {
                     dataExtractStatus.setExtractStatus(IN_PROGRESS);
                 }

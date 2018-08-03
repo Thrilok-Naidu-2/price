@@ -15,8 +15,8 @@ import org.mockito.runners.MockitoJUnitRunner;
 
 import java.time.Instant;
 
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.verify;
@@ -107,7 +107,7 @@ public class ParallelDataextractServiceTest {
     }
 
     @Test
-    public void shouldSetStatusAsFailedIfExtractHasFailed() {
+    public void shouldSetStatusAsRestartedIfExtractHasFailed() {
 
         givenPriceRequest();
 
@@ -119,7 +119,7 @@ public class ParallelDataextractServiceTest {
 
         whenExtractData();
 
-        thenAssertExtractIsFailed();
+        thenAssertExtractIsRestarted();
     }
 
     private void givenPriceRequest() {
@@ -167,10 +167,10 @@ public class ParallelDataextractServiceTest {
         assertEquals(dataExtractStatus.getExtractStatus() , IN_PROGRESS);
     }
 
-    private void thenAssertExtractIsFailed() {
-        verify(statusHelper , times(1)).setExtractionStatusByUrl(FAILED , priceRequest.getUrl());
-        verify(aciService , never() ).startAciContainer( any() , any());
-        assertEquals(dataExtractStatus.getExtractStatus() , FAILED);
+    private void thenAssertExtractIsRestarted() {
+        verify(statusHelper , times(1) ).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl());
+        verify(aciService , times(1)).startAciContainer( any() , any());
+        assertEquals(dataExtractStatus.getExtractStatus() , RESTARTED);
     }
 
 }
