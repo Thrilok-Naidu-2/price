@@ -13,6 +13,9 @@ public class Listener {
     @Autowired
     private AbstractPriceMessageHandler priceMessageHandler;
 
+    @Autowired(required = true)
+    KafkaTopics kafkaTopics;
+
     public CountDownLatch getLatch() {
         return latch;
     }
@@ -23,7 +26,7 @@ public class Listener {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "#{'${kafka.topics}'.split(',')}")
+    @KafkaListener(topics = "#{kafkaTopics.getTopics()}")
     public void consumeMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         priceMessageHandler.handleMessage(record);
         acknowledgment.acknowledge();

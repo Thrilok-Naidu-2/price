@@ -1,0 +1,57 @@
+package com.marksandspencer.dataextract.service.impl;
+
+import com.marksandspencer.dataextract.domain.PriceRequest;
+import com.marksandspencer.dataextract.domain.aci.AciVariables;
+import com.marksandspencer.dataextract.domain.aci.AzureParameters;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+
+import com.marksandspencer.dataextract.service.AciHelper;
+import com.marksandspencer.dataextract.service.AciService;
+import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+
+public class ParallelDataextractServiceImpl implements ParallelDataextractService {
+
+    private final DataExtractStatusHelper statusHelper;
+
+    private final AciService aciService;
+
+    private final AzureParameters azureParameters;
+
+    private final AciHelper aciHelper;
+
+    Logger logger = LoggerFactory.getLogger(ParallelDataextractServiceImpl.class);
+
+    public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper, final AciService aciService, final AzureParameters azureParameters , final AciHelper aciHelper) {
+        this.statusHelper = statusHelper;
+        this.aciService = aciService;
+        this.azureParameters = azureParameters;
+        this.aciHelper = aciHelper;
+    }
+
+    @Override
+    public DataExtractStatus extractData(final PriceRequest priceRequest) {
+        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
+        if (statusHelper.needNewExtract(dataExtractStatus)) {
+            dataExtractStatus = startDataExtractBySalesOrg(priceRequest);
+        } else {
+            if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
+                dataExtractStatus.setExtractStatus(IN_PROGRESS);
+            }
+        }
+        return dataExtractStatus;
+    }
+
+    private DataExtractStatus startDataExtractBySalesOrg(final PriceRequest priceRequest) {
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl());
+        logger.info("Starting azure client");
+        final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId());
+        aciService.startAciContainer(aciVariables, azureParameters);
+        return dataExtractStatus;
+    }
+}

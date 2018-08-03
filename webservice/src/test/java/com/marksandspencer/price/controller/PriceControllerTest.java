@@ -1,7 +1,9 @@
 package com.marksandspencer.price.controller;
 
-import com.marksandspencer.price.domain.mapper.objects.Price;
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
@@ -12,7 +14,8 @@ import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
-import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -27,21 +30,22 @@ import java.util.List;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
 
 public class PriceControllerTest {
 
     private static final String PRICE_PATH = "/api/prices/v1/";
 
-    private static final String PRICE_LISTING_PATH = PRICE_PATH + "listing?page=0&size=2";
-
     private static final String PRODUCT_ID = "123400";
 
     private static final String PRODUCT_ID_2 = "5678";
+
+    private static final String NODEID = "21";
 
     private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
@@ -61,6 +65,8 @@ public class PriceControllerTest {
 
     private static final String PARAMETER_DATE = "date";
 
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON = "contract/raml/responses/price-listing-by-validfromdate-200.example.json";
+
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON = "contract/raml/responses/get-prices-productIds-200.schema.json";
@@ -71,7 +77,13 @@ public class PriceControllerTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_LISTING_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-listing-200.example.json";
 
+    private static final String CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON = "contract/raml/responses/get-minprice-200.schema.json";
+
     private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
+
+    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
+
+    private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapStorePrice(PriceFactory.getStorePrice(), Constant.GLN, Constant.SAP_SITE_CODE);
 
     private static final Price PRICE_2 = PriceMapper.mapPrice(PriceFactory.getPrice(PRODUCT_ID_2));
 
@@ -87,15 +99,31 @@ public class PriceControllerTest {
 
     private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
 
+    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21/2016-08-07?page=0&size=2";
+
+    private static final String RETAIL_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/12345";
+
+    private static final String RETAIL_PRICE_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/01";
+
     private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PRICELIST/05";
+
+    private static final String RETAIL_PRICES_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/01";
+
+    private static final String RETAIL_PRICES_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/12345";
 
     private static final String STORE_PRICE_PATH = "/api/prices/v1/retailPrice/123400/STORE/05";
 
+    private static final String STORE_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/STORE/12345";
+
     private static final String STORE_PRICES_PATH = "/api/prices/v1/retailPrice/STORE/05";
+
+    private static final String STORE_PRICES_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/STORE/12345";
 
     private static final String ORGANISATION_PRICE_PATH = "/api/prices/v1/retailPrice/123400/ORGANISATION/1000";
 
     private static final String ORGANISATION_PRICES_PATH = "/api/prices/v1/retailPrice/ORGANISATION/1000";
+
+    private static final String RETAIL_MINPRICE_PATH = "/api/prices/v1/minPrice/123400/PRICELIST/01";
 
     private static final String PATH_PARAM_PRODUCT_ID = "productId";
 
@@ -113,27 +141,20 @@ public class PriceControllerTest {
 
     private static final String CURRENT_PRICE_PATH = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + OUTLET_NODE_ID;
 
+    private static final String INVALID_NODE_ID = "12345";
+
+    private static final String CURRENT_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + INVALID_NODE_ID;
+
+    private static final String MINPRICE_NODE_ID = "01";
+
+    private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
+
+
     @Before
     public void setup() {
         final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new PriceController(priceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
-    }
-
-    @Test
-    public void shouldGetPriceListing() throws Exception {
-        when(priceService.getPricesListings(any(Pageable.class))).thenReturn(PriceFactory.getPriceList());
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
-                .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-        .when()
-                .get(PRICE_LISTING_PATH)
-        .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_LISTING_200_EXAMPLE_JSON));
-
-        verify(priceService, times(1)).getPricesListings(any(Pageable.class));
+        when(priceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
     @Test
@@ -174,8 +195,8 @@ public class PriceControllerTest {
                 .statusCode(400)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
-
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
     }
 
     @Test
@@ -189,7 +210,8 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
     }
 
     @Test
@@ -203,7 +225,8 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
     }
 
     @Test
@@ -227,9 +250,9 @@ public class PriceControllerTest {
                 .queryParam(PARAMETER_START_DATE, END_DATE.toString())
                 .queryParam(PARAMETER_END_DATE, START_DATE.toString())
                 .contentType(ContentType.JSON).body(POST_PRODUCT_IDS)
-        .when()
+                .when()
                 .post(RETAIL_PRICES_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
@@ -367,12 +390,26 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
     }
 
     @Test
     public void shouldGetStorePriceByProductIdAndPriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(STORE_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+    }
+
+    @Test
+    public void shouldGetStorePriceWithSapSiteCode() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, null, null)).thenReturn(PRICE_WITH_SAPSITECODE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -403,6 +440,21 @@ public class PriceControllerTest {
     @Test
     public void shouldGetStorePricesByProductIdAndStartDateAndEndDatePriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(STORE_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGetStorePricesWithSapSiteCode() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, null, null)).thenReturn(PRICE_WITH_SAPSITECODE);
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -497,7 +549,7 @@ public class PriceControllerTest {
     public void shouldGetCurrentPrice() {
         LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
 
-        when(priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), ORGANISATION_NODE_ID, today));
+        when(priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), ORGANISATION_NODE_ID, today, Constant.SAP_SITE_CODE));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -543,7 +595,153 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
+    }
+
+
+    @Test
+    public void shouldGetMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, MINPRICE_NODE_ID, null, null)).thenReturn(PRICE);
+        when(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.MIN_PRICE)).thenReturn(true);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_MINPRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON));
+    }
+
+
+    @Test
+    public void shouldNotGetRetailPriceByProductIdAndEndDateAndPriceHierarchy() {
+        when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(PRICE);
+        when(priceService.isValidNodeId(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForRetailPriceInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_PRICE_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForRetailPriceMinPriceNodeId() {
+        when(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(RETAIL_PRICE_PATH_MIN_PRICE_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForRetailPricesInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, START_DATE.toString())
+                .contentType(ContentType.JSON).body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForRetailPricesMinPriceNodeId() {
+        when(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(false);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, END_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, START_DATE.toString())
+                .contentType(ContentType.JSON).body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH_MIN_PRICE_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForStorePriceInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)).thenReturn(false);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(STORE_PRICE_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForStorePricesInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)).thenReturn(false);
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, END_DATE.toString())
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(STORE_PRICES_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForCurrentPriceInvalidNodeId() {
+        when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)).thenReturn(false);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(CURRENT_PRICE_PATH_INVALID_NODE_ID)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    // new endpoint price listing by valid from date
+
+    @Test
+    public void shouldGetPriceListingByValidFromDate() {
+
+        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+
+        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+               // .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+               // .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+                .when()
+                .get(PRICE_LIST_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON));
     }
 
 }

@@ -5,6 +5,9 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
@@ -16,7 +19,13 @@ public class DataExtractStatusHelper {
 
     private final String extractName;
 
-    public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, String extractName) {
+    private final String dataextractExtension = ".json";
+
+    private final String zippedDataextractExtension = ".json.gz";
+
+    private final String parallelExtractName = "extract";
+
+    public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final DataExtractTimeUtils dataExtractTimeUtils, final String extractName) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
         this.dataExtractTimeUtils = dataExtractTimeUtils;
         this.extractName = extractName;
@@ -26,10 +35,14 @@ public class DataExtractStatusHelper {
         return dataExtractStatusRepository.findByExtractName(extractName);
     }
 
-    public DataExtractStatus setExtractionStatus(ExtractStatus status) {
+    public DataExtractStatus getDataExtractStatusByRequestUrl(final String extractUrl) {
+        return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName , extractUrl );
+    }
+
+    public DataExtractStatus setExtractionStatus(final ExtractStatus status) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractName, null, null);
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, null);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
@@ -39,16 +52,30 @@ public class DataExtractStatusHelper {
         return dataExtractStatus;
     }
 
-    public boolean isDataExtractionRunning(DataExtractStatus dataExtractStatus) {
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck) {
+        DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
+        if (dataExtractStatus == null) {
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck);
+        }
+        dataExtractStatus.setExtractStatus(status);
+        dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
+        dataExtractStatus.setBlobName(parallelExtractName + getCurrentTimestampAsString() + dataextractExtension);
+        dataExtractStatus.setZippedBlobName(parallelExtractName + getCurrentTimestampAsString() + zippedDataextractExtension );
+        dataExtractStatusRepository.save(dataExtractStatus);
+
+        return dataExtractStatus;
+    }
+
+    public boolean isDataExtractionRunning(final DataExtractStatus dataExtractStatus) {
         return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
     }
 
-    public boolean needNewExtract(DataExtractStatus dataExtractStatus) {
+    public boolean needNewExtract(final DataExtractStatus dataExtractStatus) {
         if (dataExtractStatus == null) {
             return true;
         }
 
-        ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
+        final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
             case STARTED:
@@ -67,11 +94,16 @@ public class DataExtractStatusHelper {
         }
     }
 
-    private boolean hasExpired(DataExtractStatus dataExtractStatus) {
+    private boolean hasExpired(final DataExtractStatus dataExtractStatus) {
         return dataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime());
     }
 
     public String getExtractName() {
         return extractName;
+    }
+
+    private String getCurrentTimestampAsString() {
+        final LocalDateTime localDateTime =  LocalDateTime.now();
+        return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
     }
 }

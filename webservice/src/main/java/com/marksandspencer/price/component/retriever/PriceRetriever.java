@@ -1,15 +1,21 @@
 package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -21,6 +27,8 @@ public abstract class PriceRetriever {
 
     protected WholesalePriceRepository wholesalePriceRepository;
 
+    protected PriceListFilterByDateRepository priceListFilterByDateRepo;
+
     protected PriceHelper priceHelper;
 
     protected PriceRetrieverFactory priceRetrieverFactory;
@@ -28,20 +36,22 @@ public abstract class PriceRetriever {
     protected boolean shouldGetParentHierarchyPrices;
 
     public RetailPrice getPrice(final String productId, final String nodeId) {
-        final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
+        final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? nodeId : requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
         System.out.println(productId + "       " + nodeId);
         final RetailPrice price = repository.findByProductIdAndNodeId(productId, mappedNodeId);
         RetailPrice filteredPrice = null;
         if (isAvailablePrice(price)) {
             filteredPrice = priceHelper.filterPriceByNodeId(price, mappedNodeId);
         } else if (shouldGetParentHierarchyPrices) {
-            filteredPrice = getParentHierarchyLevelPrice(productId, nodeId);
+            boolean isSapSiteCode = null != nodeId && !Constant.ORGANISATION_ID_DEFAULT.equals(nodeId) && nodeId.length() == 4;
+            String gln = isSapSiteCode ? getMappedGln(nodeId) : nodeId;
+            filteredPrice = getParentHierarchyLevelPrice(productId, gln);
         }
         return filteredPrice;
     }
 
     public List<RetailPrice> getPrices(final List<String> productIds, final String nodeId) {
-        final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
+        final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? nodeId : requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
         final List<RetailPrice> priceList = repository.findByProductIdInAndNodeId(productIds, mappedNodeId);
         final List<RetailPrice> filteredPriceList = priceHelper.filterPricesByNodeId(priceList, mappedNodeId);
         if (!CommonUtils.areListsWithEqualSize(productIds, filteredPriceList) && shouldGetParentHierarchyPrices) {
@@ -54,6 +64,12 @@ public abstract class PriceRetriever {
     protected abstract boolean requiresMappedNodeId();
 
     protected abstract String getMappedNodeId(final String nodeId);
+
+    public String getMappedSiteCode(final String nodeId) {
+        return getMappedNodeId(nodeId);
+    }
+
+    public abstract String getMappedGln(final String sapSiteCode);
 
     protected abstract PriceEnums.Level getLevel();
 
@@ -104,4 +120,11 @@ public abstract class PriceRetriever {
         return wholesalePrice;
     }
 
+
+    // new endpoint for Price listing by validfrom date
+
+    public Page<PriceListingByStartDate> getPricesByStartDate(final String nodeId, final LocalDate startDate, final Pageable pageable) {
+        final Page<PriceListingByStartDate> priceList = priceListFilterByDateRepo.findBynodeIdInAndStartDate(nodeId, startDate, pageable);
+        return priceList;
+    }
 }

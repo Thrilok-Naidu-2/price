@@ -4,6 +4,7 @@ import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
+import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 
 public class StorePriceRetriever extends PriceRetriever {
 
@@ -11,12 +12,14 @@ public class StorePriceRetriever extends PriceRetriever {
 
     private static boolean REQUIRES_MAPPED_NODE_ID = true;
 
-    public StorePriceRetriever(final PriceRepository repository, final WholesalePriceRepository wholesalePriceRepository,  final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory, final boolean shouldGetParentHierarchyPrices) {
+    public StorePriceRetriever(final PriceRepository repository, final WholesalePriceRepository wholesalePriceRepository,
+                               final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory, final boolean shouldGetParentHierarchyPrices, final PriceListFilterByDateRepository priceListFilterByDateRepo) {
         this.repository = repository;
         this.wholesalePriceRepository = wholesalePriceRepository;
         this.priceHelper = priceHelper;
         this.priceRetrieverFactory = priceRetrieverFactory;
         this.shouldGetParentHierarchyPrices = shouldGetParentHierarchyPrices;
+        this.priceListFilterByDateRepo = priceListFilterByDateRepo;
     }
 
 
@@ -27,6 +30,11 @@ public class StorePriceRetriever extends PriceRetriever {
     protected String getMappedNodeId(final String nodeId) {
         return priceHelper.getSapSiteCode(nodeId);
     }
+
+    public String getMappedGln(final String sapSiteCode) {
+        return priceHelper.getGln(sapSiteCode);
+    }
+
 
     protected PriceEnums.Level getLevel() {
         return level;

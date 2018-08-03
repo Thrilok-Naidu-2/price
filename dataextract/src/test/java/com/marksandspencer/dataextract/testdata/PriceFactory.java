@@ -144,6 +144,8 @@ public class PriceFactory {
 		priceInfo.setAmount("10090");
 		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
 		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+		priceInfo.setMarkdownIndicator(false);
+		priceInfo.setUnitQty(0);
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
 		priceInfoList.add(priceInfo);
 		return priceInfoList;
@@ -169,6 +171,28 @@ public class PriceFactory {
 		priceHierarchies.add(priceListPriceHierarchy);
 		priceHierarchies.add(storePriceHierarchy);
 
+		price.setPriceHierarchies(priceHierarchies);
+		price.setCreatedTimeStamp(Instant.now());
+
+		return price;
+	}
+
+
+	public static RetailPrice createSinglePriceListPrice(final String productId, LocalDate validToDate) {
+
+		LocalDate startDate = LocalDate.now();
+
+		startDate = startDate.minusDays(99);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
+
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  BP_SALESORG);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(salesOrgPriceHierarchy);
 		price.setPriceHierarchies(priceHierarchies);
 		price.setCreatedTimeStamp(Instant.now());
 

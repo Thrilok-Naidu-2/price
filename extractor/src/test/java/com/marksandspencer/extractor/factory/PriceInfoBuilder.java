@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -18,6 +19,8 @@ public class PriceInfoBuilder {
     private Instant lastUpdated = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
 
     private String messageId = "059e2cc936d011e78a8900001a7618f4";
+
+    private String idocNumber = "0000001688445950";
 
     private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
@@ -54,6 +57,11 @@ public class PriceInfoBuilder {
 
     public PriceInfoBuilder messageId(final String messageId) {
         this.messageId = messageId;
+        return this;
+    }
+
+    public PriceInfoBuilder idocNumber(final String idocNumber) {
+        this.idocNumber = idocNumber;
         return this;
     }
 
@@ -102,8 +110,11 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
-        priceInfo.setMessageId(messageId);
-        priceInfo.setLastUpdated(lastUpdated);
+        ReconciliationData reconciliationData = new ReconciliationData();
+        reconciliationData.setMessageId(messageId);
+        reconciliationData.setLastUpdated(lastUpdated);
+        reconciliationData.setIdocNumber(idocNumber);
+        priceInfo.setReconciliationData(reconciliationData);
         priceInfo.setConditionType(priceTypeCondition);
         priceInfo.setAmount(amount);
         priceInfo.setUnitQty(unitQty);
@@ -116,17 +127,14 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
-        priceInfo.setMessageId(messageId);
-        priceInfo.setLastUpdated(lastUpdated);
+        ReconciliationData reconciliationData = new ReconciliationData();
+        reconciliationData.setMessageId(messageId);
+        reconciliationData.setLastUpdated(lastUpdated);
+        reconciliationData.setIdocNumber(idocNumber);
         priceInfo.setConditionType(priceTypeCondition);
         priceInfo.setMarkdownIndicator(markdownIndicator);
         priceInfo.setAmount(amount);
         priceInfo.setUnitQty(unitQty);
-//        final PriceByCurrency priceByCurrency2 = new PriceByCurrency();
-//        priceByCurrency2.setAmount(AMOUNT_13);
-//        priceByCurrency2.setUnitQty(unitQty);
-//        priceByCurrency2.setCurrency(CURRENCY_EURO);
-//        priceByCurrencyList.add(priceByCurrency2);
         priceInfo.setConditionTypeSap(conditionTypeSap);
 
         return priceInfo;
@@ -136,15 +144,12 @@ public class PriceInfoBuilder {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);
         priceInfo.setValidTo(validTo);
-        priceInfo.setMessageId(messageId);
-        priceInfo.setLastUpdated(lastUpdated);
+        ReconciliationData reconciliationData = new ReconciliationData();
+        reconciliationData.setMessageId(messageId);
+        reconciliationData.setLastUpdated(lastUpdated);
+        reconciliationData.setIdocNumber(idocNumber);
         priceInfo.setConditionType(priceTypeCondition);
         priceInfo.setMarkdownIndicator(markdownIndicator);
-//        final PriceByCurrency priceByCurrency1 = new PriceByCurrency();
-//        priceByCurrency1.setAmount(AMOUNT_2);
-//        priceByCurrency1.setUnitQty(unitQty);
-//        priceByCurrency1.setCurrency(CURRENCY_EURO);
-//        priceByCurrencyList.add(priceByCurrency1);
         priceInfo.setAmount(AMOUNT_13);
         priceInfo.setUnitQty(unitQty);
         priceInfo.setConditionTypeSap(conditionTypeSap);

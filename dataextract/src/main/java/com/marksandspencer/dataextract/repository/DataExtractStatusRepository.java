@@ -8,4 +8,6 @@ import org.springframework.stereotype.Repository;
 public interface DataExtractStatusRepository extends MongoRepository<DataExtractStatus, String> {
 
     DataExtractStatus findByExtractName(String extractName);
+
+    DataExtractStatus findByExtractNameAndExtractUrl(String extractName , String extractUrl);
 }

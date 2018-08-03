@@ -5,19 +5,25 @@ import com.marksandspencer.price.component.retriever.OrganisationPriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceListPriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.component.retriever.StorePriceRetriever;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.WholesalePrice;
-import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
+import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -45,6 +51,9 @@ public class PriceRetrieverTest {
     private OrganisationPriceRetriever organisationPriceRetriever;
 
     private PriceListPriceRetriever priceListPriceRetriever;
+
+    @Mock
+    private PriceListFilterByDateRepository priceListFilterByDateRepository;
 
     private StorePriceRetriever storePriceRetrieverGetParentHierarchy;
 
@@ -74,13 +83,22 @@ public class PriceRetrieverTest {
 
     private static final String NODE_ID_STORE = "1234";
 
+    private static final String GLN = "1234567896321";
+
+    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
+
+    private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
+
+    private static final String NODEID = "21";
+
+
     @Before
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        organisationPriceRetriever = new OrganisationPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false);
-        priceListPriceRetriever = new PriceListPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false);
-        storePriceRetriever = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false);
-        storePriceRetrieverGetParentHierarchy = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, true);
+        organisationPriceRetriever = new OrganisationPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
+        priceListPriceRetriever = new PriceListPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
+        storePriceRetriever = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
+        storePriceRetrieverGetParentHierarchy = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, true, priceListFilterByDateRepository);
     }
 
     @Test
@@ -99,6 +117,26 @@ public class PriceRetrieverTest {
         final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertThat(actual, is(PRICE_ORGANISATION));
+    }
+
+    @Test
+    public void shouldGetCurrentPriceForStoreAtOrganisationLevelWhenNotAtStoreLevelWhenSapSiteCode() {
+        mockHierarchyTraversingToOrganisation(PRODUCT_ID);
+        when(priceHelper.getGln(NODE_ID_STORE)).thenReturn(GLN);
+
+        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
+
+        assertThat(actual, is(PRICE_ORGANISATION));
+    }
+
+    @Test
+    public void shouldGetCurrentPriceForStoreAtPriceListLevelWhenNotAtStoreLevelWhenSapSiteCode() {
+        mockHierarchyTraversingToPriceList(PRODUCT_ID);
+        when(priceHelper.getGln(NODE_ID_STORE)).thenReturn(GLN);
+
+        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
+
+        assertThat(actual, is(PRICE_PRICELIST));
     }
 
     @Test
@@ -311,6 +349,17 @@ public class PriceRetrieverTest {
 
     private WholesalePrice getWholesalePriceListPrice(final String productId) {
         return PriceFactory.getWholeSaleBasicPrice(productId);
+    }
+
+    // junit for new endpoint - price listing by validfrom date
+
+    @Test
+    public void getPricesByStartDateTest() {
+        PageRequest pageRequest = new PageRequest(1, 2, null);
+
+        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate(NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
+        final Page<PriceListingByStartDate> listingResponse = priceListPriceRetriever.getPricesByStartDate("21", VALIDFROMDATE, pageRequest);
+        assertThat(listingResponse.getTotalElements(), is(2L));
     }
 
 }

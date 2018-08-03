@@ -9,6 +9,47 @@ import java.util.Map;
 public class PriceEnums {
 	public static final String NOT_DEFINED = "NotDefined";
 
+	public enum Group {
+		RETAIL("retail"),
+		WHOLESALE("wholesale"),
+		MINIMUM_SELLING_PRICE("minPrice"),
+		COSTPRICE("costPrice");
+
+		private String value;
+
+		private static final Map<String, Group> CONSTANTS = new HashMap<>(3);
+
+		static {
+			for (Group t : values()) {
+				CONSTANTS.put(t.value, t);
+			}
+		}
+
+		Group(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static Group fromValue(final String value) {
+			final Group constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
 	public enum Level {
 
 		ORGANISATION("ORGANISATION"),

@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
+import com.mongodb.DuplicateKeyException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,8 +63,6 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				final List<BasicDBObject> vka0PriceInfoDboList = createPriceInfoDbo(priceByCurrency, priceByCurrency.getVka0PriceInfoList());
 
 				List<BasicDBObject> mergedPriceInfoDboList = createPriceInfoDbo(priceByCurrency, priceByCurrency.getMergedPriceInfoList());
-			//	mergedPriceInfoDboList.addAll(vkp0PriceInfoDboList);
-			//	mergedPriceInfoDboList.addAll(vka0PriceInfoDboList);
 
 				priceByCurrencyDbo.put("currency", priceByCurrency.getCurrency());
 				priceByCurrencyDbo.put("vkp0PriceInfoList", vkp0PriceInfoDboList);
@@ -77,20 +76,27 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		hierarchyDbo.put("priceByUnitOfPriceList", priceByUnitOfPriceDboList);
 
-		final BasicDBObject updateDbo = new BasicDBObject().append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
+		final BasicDBObject updateDbo = new BasicDBObject()
+				.append("$set", new BasicDBObject("_id", price.getProductId()))
+				.append("$set", new BasicDBObject("createdTimeStamp", convertInstantToMongoDate(price.getCreatedTimeStamp())));
 		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
 
 
 		try {
 			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
-			priceCollection.update(queryDbo, updateDbo, false, true);
+			priceCollection.update(queryDbo, updateDbo, true, false);
+		} catch (DuplicateKeyException exception) {
+			// seems there is an occasional issue when first trying to insert to the collection,
+			// so catching and manually inserting just in case.
+			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
+			priceCollection.update(queryDbo, updateDbo, false, false);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
 		}
 	}
 
-	private List<BasicDBObject> createPriceInfoDbo(final PriceByCurrency priceByCurrency , List<PriceInfo> priceInfoList) {
-		final List<BasicDBObject> priceInfoDboList = new ArrayList<>() ;
+	private List<BasicDBObject> createPriceInfoDbo(final PriceByCurrency priceByCurrency, List<PriceInfo> priceInfoList) {
+		final List<BasicDBObject> priceInfoDboList = new ArrayList<>();
 		for (final PriceInfo priceInfo : priceInfoList) {
 			final BasicDBObject priceInfoDbo = new BasicDBObject();
 			priceInfoDbo.put("amount", priceInfo.getAmount().toString());
@@ -99,14 +105,22 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			priceInfoDbo.put("validFrom", convertLocalDateToMongoDate(priceInfo.getValidFrom()));
 			priceInfoDbo.put("validTo", convertLocalDateToMongoDate(priceInfo.getValidTo()));
 			priceInfoDbo.put("markdownIndicator", priceInfo.isMarkdownIndicator());
-			priceInfoDbo.put("lastUpdated", convertInstantToMongoDate(priceInfo.getLastUpdated()));
-			priceInfoDbo.put("messageId", priceInfo.getMessageId());
+			priceInfoDbo.put("reconciliationData", createReconcilationDataDbo(priceInfo));
+
 			priceInfoDbo.put("unitQty", priceInfo.getUnitQty());
 			priceInfoDboList.add(priceInfoDbo);
 		}
 		return priceInfoDboList;
 	}
 
+
+	private BasicDBObject createReconcilationDataDbo(final PriceInfo priceInfo) {
+		final BasicDBObject reconciliationDbo = new BasicDBObject();
+		reconciliationDbo.put("lastUpdated", convertInstantToMongoDate(priceInfo.getReconciliationData().getLastUpdated()));
+		reconciliationDbo.put("messageId", priceInfo.getReconciliationData().getMessageId());
+		reconciliationDbo.put("idocNumber", priceInfo.getReconciliationData().getIdocNumber());
+		return reconciliationDbo;
+	}
 
 	public void removePriceHierarchy(final String productId, final String nodeId) {
 		final BasicDBObject queryDbo = new BasicDBObject();

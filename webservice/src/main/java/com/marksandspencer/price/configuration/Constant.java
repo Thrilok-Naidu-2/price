@@ -15,9 +15,22 @@ public class Constant {
 
 	public static final String PRICELIST_ID_DEFAULT = "05";
 
+	public static final String STORE_ID_DEFAULT = "1371";
+
+	public static final String SAP_SITE_CODE = "1371";
+
+	public static final String GLN = "5012068013712";
+
 	public static final String CURRENCY_EUR = "EUR";
 
 	public static final String CURRENCY_GBP = "GBP";
 
+	public static final String[] whiteListPriceLists = {"76", "77", "78", "79", "81", "82", "83", "84", "86", "87", "88", "89", "90", "91", "92", "93", "97", "A2", "A4", "A6", "A7", "A8"};
+
+	public static final String WHOLESALE_PRICE = "WholeSale";
+
+	public static final String RETAIL_PRICE = "Retail";
+
+	public static final String MIN_PRICE = "MinPrice";
 
 }

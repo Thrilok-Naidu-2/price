@@ -76,10 +76,20 @@ public class PriceHelper {
 		List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
 		List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache =  cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> glnToSapSiteCode.getId().equals(gln)).collect(Collectors.toList());
 		if (filteredGlnToSapSiteCodeCache.isEmpty()) {
-			throw new NoPriceFoundException("No Sap SiteCode Found for GLN" + gln);
+			return null;
 		}
 		return filteredGlnToSapSiteCodeCache.stream().findAny().get().getValue();
 	}
+
+	public String getGln(String sapSiteCode) {
+		List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
+		List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache =  cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> null != glnToSapSiteCode.getValue() && glnToSapSiteCode.getValue().equals(sapSiteCode)).collect(Collectors.toList());
+		if (filteredGlnToSapSiteCodeCache.isEmpty()) {
+			return null;
+		}
+		return filteredGlnToSapSiteCodeCache.stream().findAny().get().getId();
+	}
+
 
 	public List<RetailPrice> getPriceListPriceForProductsNotHavingStorePrice(List<RetailPrice> prices, List<String> productIds, String nodeId) {
 		List<String> priceListProductId = getProductIdsNotInPriceList(productIds, prices);

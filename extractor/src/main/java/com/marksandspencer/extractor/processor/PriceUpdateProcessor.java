@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.factory.OutOfSequenceOffsetFactory;
 import com.marksandspencer.extractor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -41,7 +42,7 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
     @Autowired
     private OutOfSequenceOffsetFactory outOfSequenceOffsetFactory;
 
-    public void processPrice(List<Price> priceList, String messageId, String topic, String offset) {
+    public void processPrice(List<Price> priceList, String messageId, String topic, String offset, String idocNumber) {
         final int priceSize = (priceList != null ? priceList.size() : 0);
 
         logger.info(priceSize + " prices found.");
@@ -52,24 +53,25 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
             for (Price price : priceList) {
                 MDC.put("productID", price.getProductId());
                 logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
-                processLatestPrices(price, messageId, topic, offset);
+				ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
+				processLatestPrices(price, reconciliationData, topic, offset);
                 index++;
             }
         }
     }
 
-    protected void processLatestPrices(final Price newPrice, String messageId, String topic, String offset) {
+	protected void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData, String topic, String offset) {
         try {
             final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
             if (priceHelper.checkPriceIsLatest(newPrice, existingPrice)) {
-                Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice, messageId);
+                Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice);
                 Price mergedPrice =  priceAssembler.createMergedPriceInfoList(updatedNewPrice);
                 if (existingPrice == null) {
 
-                    priceRepository.save(mergedPrice);
+                    priceRepositoryImpl.updateHierarchy(mergedPrice);
                     logger.info("Price Saved Successfully");
                 } else {
-                    updateExistingPrice(mergedPrice, existingPrice, messageId);
+                    updateExistingPrice(mergedPrice, existingPrice);
                 }
             } else {
                 logger.warn("ProductId out of sequence*****");
@@ -103,10 +105,10 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
         outOfSequenceOffsetRepository.save(outOfSequenceOffset);
     }
 
-    private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice, String messageId) {
+    private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
         List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
         if (priceHierarchies.size() > 0) {
-            Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0), messageId);
+            Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0));
             //logger.info("priceWithMergedDates : " + priceWithMergedDates);
             Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates);
             priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
@@ -116,4 +118,12 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
         }
         logger.info("Price Updated Successfully");
     }
+
+	private ReconciliationData createReconciliationData(final Price newPrice, String messageId, String iDocNumber) {
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(messageId);
+		reconciliationData.setIdocNumber(iDocNumber);
+		reconciliationData.setLastUpdated(newPrice.getCreatedTimeStamp());
+		return reconciliationData;
+	}
 }

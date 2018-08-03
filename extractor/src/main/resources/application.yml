@@ -1,3 +1,6 @@
+################################################
+# Many properties now stored in Service Whisks #
+################################################
 price:
   apiKey: DummyKey
   endpoint: http://localhost
@@ -39,6 +42,7 @@ kafka:
     i0165: I0165
     i0036: I0036
   topics: I0020,I0165,I0036
+  listeningInterfaces: i0020,i0165,i0036
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
@@ -54,30 +58,30 @@ assortmentListIndicator:
 shouldProcessOutOfSequencePrices: false
 messageFilters:
   filteredTopics: I0020_V1,I0036
-  allowedPriceLists: Z200,Z205,Z209,Z210,Z211,Z221,Z531
+  allowedPriceLists: Z200,Z205,Z209,Z210,Z211,Z221,Z531,Z202,Z203
 ---
 spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001
+      #database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v17
-      offsetCollectionName: Out_of_sequence_offset_v17
+      #collectionName: Price_v17
+      #offsetCollectionName: Out_of_sequence_offset_v17
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  #bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: dev_priceextractor_15
+  #group: dev_priceextractor_15
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
-  topic:
-    i0020: I0020_V1
+  #topic:
+    #i0020: I0020_V1
 
 mocked:
   data: false
@@ -85,6 +89,8 @@ mocked:
 spring:
   profiles: test
   mongodb:
+    host: localhost
+    database: regDB
     embedded:
       features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
       version: 3.6.4
@@ -98,20 +104,20 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: stage-es-0001
+      #database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v19
-      offsetCollectionName: Out_of_sequence_offset_v19
+      #collectionName: Price_v19
+      #offsetCollectionName: Out_of_sequence_offset_v19
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  #bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  group: stage_priceextractor_v14
+  #group: stage_priceextractor_v14
   concurrency: 2
   handler:
     baseProductUrl: price-service-stage.dev.platform.mnscorp.net
@@ -119,29 +125,29 @@ kafka:
 mocked:
   data: false
   
-messageFilters:
-  filteredTopics: I0020_Cleaned_v2
+#messageFilters:
+  #filteredTopics: I0020_Cleaned_v2
 
 ---
 spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      #host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
       port: 27017
       username: botman
-      database: prod-es-0001
+      #database: prod-es-0001
       authentication-database: admin
-      collectionName: Price_v14
-      offsetCollectionName: Out_of_sequence_offset_v14
+      #collectionName: Price_v14
+      #offsetCollectionName: Out_of_sequence_offset_v14
 
 kafka:
-  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092
+  #bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic:
-    i0020: I0020
+  #topic:
+    #i0020: I0020
   # remember to set the offset for prod to 222402 if changing group
-  group: prod_priceextractor_v13
+  #group: prod_priceextractor_v13
   concurrency: 2
   handler:
     baseProductUrl: price-service.prod.services.mnscorp.net

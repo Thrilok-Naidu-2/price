@@ -3,35 +3,35 @@ package com.marksandspencer.price.service;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
+import com.marksandspencer.price.configuration.PriceConfig;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
+import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
-import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.PriceInfo;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDate;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import static junit.framework.TestCase.assertTrue;
+import static junit.framework.TestCase.fail;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.isOneOf;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
-import static org.junit.Assert.fail;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyBoolean;
 import static org.mockito.Mockito.mock;
@@ -82,35 +82,33 @@ public class PriceServiceTest {
 
     private final PriceRetrieverFactory priceRetrieverFactory = mock(PriceRetrieverFactory.class);
 
-    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory);
+    private final PriceListFilterByDateRepository priceListFilterByDate = mock(PriceListFilterByDateRepository.class);
+
+    private PriceConfig priceConfig = mock(com.marksandspencer.price.configuration.PriceConfig.class);
+
+    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig);
+
+    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
     private static final String OUTLET_NODE_ID = "05";
 
     private static final String STORE_NODE_ID = "0000012345";
+
+
+
 
     @Before
     public void setup() {
         PRICE_1 = PriceFactory.getPrice();
         PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
         ORGANISATION_PRICE = PriceFactory.getOrganisationPrice(PRODUCT_ID_3);
-		PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMultipleCurrencies();
-		PRICE_MULTIPLE_UNIT_OF_PRICES = PriceFactory.getPriceWithMultipleUnitOfPrices();
-		STORE_PRICE_MULTIPLE_CURRENCIES = PriceFactory.getStorePriceWithMultipleCurrencies(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
+        PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMultipleCurrencies();
+        PRICE_MULTIPLE_UNIT_OF_PRICES = PriceFactory.getPriceWithMultipleUnitOfPrices();
+        STORE_PRICE_MULTIPLE_CURRENCIES = PriceFactory.getStorePriceWithMultipleCurrencies(PRODUCT_ID, PriceEnums.Level.STORE, STORE_NODE_ID);
         START_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidFrom();
         END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidTo();
 
         when(priceRetrieverFactory.getPriceRetriever(any(PriceEnums.Level.class), anyBoolean())).thenReturn(priceRetriever);
-    }
-
-    @Test
-    public void shouldGetPriceListing() {
-        final Page<RetailPrice> pagePrice = new PageImpl<>(Collections.singletonList(PRICE_1));
-        when(priceRepository.findAll(defaultPageRequest)).thenReturn(pagePrice);
-
-        final Page<PriceListing> listing = priceService.getPricesListings(defaultPageRequest);
-
-        assertThat(listing.getContent().size(), is(1));
-        assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
     }
 
     @Test
@@ -343,6 +341,19 @@ public class PriceServiceTest {
     private void mockPriceRetrieverResponseForNoPrice() {
         mockPriceRetrieverFactory();
         when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
+    }
+
+    // junit for new end point - price listing by validfrom date
+
+    @Test
+    public void validateGetPricesByStartDateTest() {
+        PageRequest pageRequest = new PageRequest(1, 7, null);
+
+        LocalDate startDate = LocalDate.now();
+        when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
+        when(priceRetriever.getPricesByStartDate("21", startDate, pageRequest)).thenReturn(priceList);
+        final Page<PriceListingByStartDate> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", startDate, pageRequest);
+        assertThat(listingResponse.getTotalElements(), is(2L));
     }
 
 }

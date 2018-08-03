@@ -63,14 +63,14 @@ public abstract class AbstractPriceAcceptanceTest {
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
-    @Value("${kafka.topic.i0020}")
-    protected String i0020Topic;
+    @Value("#{'${kafka.topic.i0020}'.split(',')}")
+    protected List<String> i0020Topics;
 
-    @Value("${kafka.topic.i0165}")
-    protected String i0165Topic;
+    @Value("#{'${kafka.topic.i0165}'.split(',')}")
+    protected List<String> i0165Topics;
 
-    @Value("${kafka.topic.i0036}")
-    protected String i0036Topic;
+    @Value("#{'${kafka.topic.i0036}'.split(',')}")
+    protected List<String> i0036Topics;
 
     private static String articleNo = "000000060121084006";
 
@@ -176,6 +176,11 @@ public abstract class AbstractPriceAcceptanceTest {
         assertObjectsHaveSameData(expected, actual);
     }
 
+	protected void assertActualIsExpected(String articleNo) {
+		final Price actual = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expected, actual);
+	}
+
     private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
         final Javers javers = JaversBuilder.javers().build();
         final Diff diff = javers.compare(expectedPrice, actualPrice);
@@ -192,6 +197,8 @@ public abstract class AbstractPriceAcceptanceTest {
         mockM032(PriceValues.NODE_ID_PRICE_LIST, false);
         mockM031(PriceValues.SITE_REFERENCE_PRICE_LIST_WHOLESALE, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE);
         mockM032(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, false);
+		mockM031(PriceValues.SITE_REFERENCE_PRICE_LIST_WHOLESALE_41, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE_41);
+		mockM032(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE_41, false);
     }
 
 }
