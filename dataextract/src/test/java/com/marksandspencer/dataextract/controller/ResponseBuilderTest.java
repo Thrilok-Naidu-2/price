@@ -33,8 +33,6 @@ public class ResponseBuilderTest {
 
 	private static final String EXTRACT_NAME = "anyExtractName";
 
-	private static final String EXTRACT_NAME_PARALLEL = "parallelPriceList";
-
 	private static final String EXTRACT_URL = "/api/prices/v1/dataextract/price";
 
 	private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");

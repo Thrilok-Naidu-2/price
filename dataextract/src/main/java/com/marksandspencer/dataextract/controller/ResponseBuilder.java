@@ -7,11 +7,11 @@ import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
-import com.marksandspencer.dataextract.domain.response.FailedResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
+import org.apache.commons.lang3.NotImplementedException;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -73,6 +73,10 @@ public class ResponseBuilder {
                 return createCompletedResponse(dataExtractStatus);
             }
 
+            case FAILED: {
+                throw new NotImplementedException("There is no use case where we return response with FAILED status.");
+            }
+
             default: {
                 throw new IllegalArgumentException("Unexpected extract status: " + extractStatus);
             }
@@ -98,7 +102,7 @@ public class ResponseBuilder {
             }
 
             case FAILED: {
-                return HttpStatus.ACCEPTED;
+                throw new NotImplementedException("There is no use case where we return response with FAILED status.");
             }
 
             default: {
@@ -145,19 +149,6 @@ public class ResponseBuilder {
         return response;
     }
 
-    private FailedResponse createFailedResponse(final DataExtractStatus dataExtractStatus) {
-        FailedResponse response = null;
-        final Instant startedAt = dataExtractStatus.getExtractTime();
-        final Instant heartbeat = dataExtractStatus.getHeartbeat();
-        if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
-            response = (FailedResponse) getParallelPriceResponse( dataExtractStatus , ExtractStatus.FAILED , "FAILED" , startedAt , heartbeat , null, null);
-        } else {
-            response = new FailedResponse(ExtractStatus.FAILED, getSasUrl(), getZippedSasUrl(), startedAt, heartbeat);
-        }
-
-        return response;
-    }
-
     private DataExtractResponse getParallelPriceResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
         final BlobManager blobManager = getBlobManager(getDataextractBlobContext(dataExtractStatus));
         final BlobManager zippedBlobManager = getBlobManager(getZippedDataextractBlobContext(dataExtractStatus));
@@ -166,8 +157,6 @@ public class ResponseBuilder {
             response = new OngoingResponse(extractStatus, getSharedAccessUrl(blobManager) , getSharedAccessUrl(zippedBlobManager), startedAt, expectedAt);
         } else if (StringUtils.equals(responseType , COMPLETED_STATUS)) {
             response = new CompletedResponse(ExtractStatus.COMPLETED, getSharedAccessUrl(blobManager), getSharedAccessUrl(zippedBlobManager), startedAt, expiresAt);
-        } else if (StringUtils.equals(responseType, FAILED_STATUS)) {
-            response = new FailedResponse(extractStatus, getSharedAccessUrl(blobManager), getSharedAccessUrl(zippedBlobManager), startedAt, heartbeat);
         }
         return response;
 

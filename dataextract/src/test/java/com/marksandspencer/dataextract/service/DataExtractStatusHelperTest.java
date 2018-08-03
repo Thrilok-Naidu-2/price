@@ -210,15 +210,6 @@ public class DataExtractStatusHelperTest {
     }
 
     @Test
-    public void shouldNeedNewExtractIfFailed() {
-        final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, FAILED, EXTRACT_URL, EXTRACT_TIME);
-
-        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
-
-        assertTrue(needNewExtract);
-    }
-
-    @Test
     public void shouldFailExtractWithOldHeartbeat() {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL, EXTRACT_TIME);
         final Instant futureTime = EXTRACT_TIME.plus(parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec() + 1, ChronoUnit.SECONDS);
