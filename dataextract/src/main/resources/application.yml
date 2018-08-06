@@ -61,7 +61,7 @@ processing:
   parallelPriceExtract:
     estimatedTimeToCreateInSec: 300
     extractInterval:  4
-    maxHeartbeatAgeInSec: 30
+    maxHeartbeatAgeInSec: 120
 
 storage:
   blob:
