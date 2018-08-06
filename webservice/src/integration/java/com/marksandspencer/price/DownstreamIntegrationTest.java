@@ -10,6 +10,9 @@ import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -56,6 +59,12 @@ public class DownstreamIntegrationTest {
 	@Autowired
 	private UserConfig userConfig;
 
+	@Autowired
+	private CacheLoader cacheLoader;
+
+	@Autowired
+	private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
+
 	@LocalServerPort
 	private int port;
 
@@ -87,11 +96,13 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice storePrice = buildStorePrice();
 
+	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
+
 	private final String PRODUCT_ID = "214234234";
 
-    private final String NODE_ID = "5012068020222";
+    private final String TEST_NODE_ID = "7777777777777";
 
-	private final String SAP_SITE_CODE_FOR_5012068020222 = "2022";
+	private final String TEST_SAP_SITE_CODE = "7777";
 
 	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
@@ -103,17 +114,19 @@ public class DownstreamIntegrationTest {
 
 
     private RetailPrice buildStorePrice() {
-		return PriceFactory.getStorePrice(PRODUCT_ID, SAP_SITE_CODE_FOR_5012068020222);
+		return PriceFactory.getStorePrice(PRODUCT_ID, TEST_SAP_SITE_CODE);
+	}
+
+	private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
+		return PriceFactory.getGlnToSapSiteCodeCache(TEST_NODE_ID, TEST_SAP_SITE_CODE);
 	}
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 
-/**
+	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
-
-
 	@Before
 	public void setup() {
 		path = priceConfig.getEndpoint() + ":" + port + "/api/prices/";
@@ -130,6 +143,9 @@ public class DownstreamIntegrationTest {
 
         wholesalePriceRepository.save(wholeSalePrice);
         newlyCreatedWholesalePrices.add(wholeSalePrice);
+
+        glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+        cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 
 	@After
@@ -137,6 +153,8 @@ public class DownstreamIntegrationTest {
 		if (newlyCreatedPrices != null && newlyCreatedPrices.size() > 0) {
 			priceRepository.delete(newlyCreatedPrices);
             wholesalePriceRepository.delete(wholeSalePrice);
+			glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache.getId());
+			cacheLoader.refreshSapSiteCodeToGlnCache();
 		}
 	}
 
@@ -148,13 +166,13 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
 	}
 
-	/*@Test
+	@Test
 	public void getCurrentPrice() {
-		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + NODE_ID + currentPriceDate)
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + TEST_NODE_ID + currentPriceDate)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
-	}*/
+	}
 
 	@Test
 	public void postsLabelTypeById() {

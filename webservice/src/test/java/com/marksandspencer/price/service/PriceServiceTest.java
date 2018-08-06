@@ -4,9 +4,8 @@ import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
@@ -23,7 +22,6 @@ import org.springframework.data.domain.PageRequest;
 
 import java.time.LocalDate;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import static junit.framework.TestCase.assertTrue;
@@ -111,17 +109,6 @@ public class PriceServiceTest {
         END_DATE = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidTo();
 
         when(priceRetrieverFactory.getPriceRetriever(any(PriceEnums.Level.class), anyBoolean())).thenReturn(priceRetriever);
-    }
-
-    @Test
-    public void shouldGetPriceListing() {
-        final Page<RetailPrice> pagePrice = new PageImpl<>(Collections.singletonList(PRICE_1));
-        when(priceRepository.findAll(defaultPageRequest)).thenReturn(pagePrice);
-
-        final Page<PriceListing> listing = priceService.getPricesListings(defaultPageRequest);
-
-        assertThat(listing.getContent().size(), is(1));
-        assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
     }
 
     @Test
