@@ -44,7 +44,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
                 if (statusHelper.isDataExtractFailed(dataExtractStatus)) {
                     logger.error("Data extract has failed for " + priceRequest.getPriceListId() + "; restarting.");
-                    dataExtractStatus = startDataExtractBySalesOrg(priceRequest);
+                    dataExtractStatus = restartDataExtractBySalesOrg(priceRequest, dataExtractStatus);
                     dataExtractStatus.setExtractStatus(RESTARTED);
                 } else {
                     dataExtractStatus.setExtractStatus(IN_PROGRESS);
@@ -56,10 +56,20 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private DataExtractStatus startDataExtractBySalesOrg(final PriceRequest priceRequest) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl());
+        triggerDataExtract(priceRequest, dataExtractStatus);
+        return dataExtractStatus;
+    }
+
+    private DataExtractStatus restartDataExtractBySalesOrg(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus);
+        triggerDataExtract(priceRequest, dataExtractStatus);
+        return dataExtractStatus;
+    }
+
+    private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
         logger.info("Starting azure client");
         final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId());
         aciService.startAciContainer(aciVariables, azureParameters);
-        return dataExtractStatus;
     }
 
 }

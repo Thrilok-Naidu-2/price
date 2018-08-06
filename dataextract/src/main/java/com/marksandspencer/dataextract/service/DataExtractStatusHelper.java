@@ -59,17 +59,31 @@ public class DataExtractStatusHelper {
     }
 
     public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck) {
+        final String blobName = getBlobName(getCurrentTimestampAsString(), dataextractExtension);
+        final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), zippedDataextractExtension);
+        return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName);
+    }
+
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus) {
+        return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName());
+    }
+
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName) {
         DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
         if (dataExtractStatus == null) {
             dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
-        dataExtractStatus.setBlobName(parallelExtractName + getCurrentTimestampAsString() + dataextractExtension);
-        dataExtractStatus.setZippedBlobName(parallelExtractName + getCurrentTimestampAsString() + zippedDataextractExtension );
+        dataExtractStatus.setBlobName(blobName);
+        dataExtractStatus.setZippedBlobName(zippedBlobName);
         dataExtractStatusRepository.save(dataExtractStatus);
 
         return dataExtractStatus;
+    }
+
+    private String getBlobName(final String timestamp, final String extension) {
+        return parallelExtractName + timestamp + extension;
     }
 
     public boolean isDataExtractionRunning(final DataExtractStatus dataExtractStatus) {
