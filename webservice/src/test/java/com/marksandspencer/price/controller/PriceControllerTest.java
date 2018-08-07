@@ -50,8 +50,6 @@ public class PriceControllerTest {
 
     private static final String NODEID = "21";
 
-    private static final LocalDate VALIDTODATE = LocalDate.parse("2017-08-07");
-
     private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
     private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID +  "found.";
@@ -104,8 +102,6 @@ public class PriceControllerTest {
 
     private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
 
-    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21/2016-08-07/2017-08-07?page=0&size=2";
-
     private static final String RETAIL_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/12345";
 
     private static final String RETAIL_PRICE_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/01";
@@ -154,6 +150,9 @@ public class PriceControllerTest {
 
     private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
+    private static final LocalDate VALIDTODATE = LocalDate.parse("2018-08-07");
+
+    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDateAndEndDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
 
     @Before
     public void setup() {

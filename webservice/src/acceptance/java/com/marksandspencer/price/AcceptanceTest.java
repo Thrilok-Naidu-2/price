@@ -90,7 +90,7 @@ public class AcceptanceTest {
 
 	private final String nodeId = "2002";
 
-    private final String NODEID_21 = "/21/";
+    private final String NODEID_21 = "/21";
 
     private final LocalDate today = LocalDate.now();
 
@@ -104,7 +104,7 @@ public class AcceptanceTest {
 
     private static final String validFromDate = "2016-08-07";
 
-    private static final String priceListUri = "priceListByStartDate/";
+    private static final String priceListUri = "priceListByStartDateAndEndDate/";
 
 	private static final String errorMessage = "test error message that should be output in response body";
 
@@ -138,7 +138,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
-        priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + VALIDFROMDATE + "/" + VALIDTODATE + "?page=1&size=2";
+		priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
@@ -225,8 +225,6 @@ public class AcceptanceTest {
         when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
 
         int exp = (int) priceList.getTotalElements();
-
-        System.out.println(priceListPath);
 
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(priceListPath).then().statusCode(HttpStatus.SC_OK)
