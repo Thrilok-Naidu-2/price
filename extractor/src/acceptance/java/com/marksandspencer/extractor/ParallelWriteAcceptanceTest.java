@@ -41,9 +41,9 @@ public class ParallelWriteAcceptanceTest {
 
     private static final String IDOC_NUMBER = PriceValues.IDOC_NUMBER;
 
-    private static final String TOPIC = "I0020";
-
-    private static final String OFFSET = "100";
+//    private static final String TOPIC = "I0020";
+//
+//    private static final String OFFSET = "100";
 
     @Autowired
     private PriceRepository priceRepository;
@@ -86,7 +86,7 @@ public class ParallelWriteAcceptanceTest {
     private void processRecordsForPriceList(final String priceList, final int numberOfRecords) {
         for (int i = 0; i < numberOfRecords; i++) {
             final Price price = buildPrice(i, priceList);
-            priceUpdateProcessor.processPrice(Arrays.asList(price), MESSAGE_ID, TOPIC, OFFSET, IDOC_NUMBER);
+            priceUpdateProcessor.processPrice(Arrays.asList(price), MESSAGE_ID, IDOC_NUMBER);
         }
     }
 
