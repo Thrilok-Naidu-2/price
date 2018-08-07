@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.processor;
 
-import com.marksandspencer.extractor.component.PriceArranger;
+import com.marksandspencer.extractor.component.OutofSequencePriceArranger;
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
@@ -39,7 +39,7 @@ public class OutOfSequencePriceProcessor {
 	private PriceAssembler priceAssembler;
 
 	@Autowired
-	private PriceArranger priceArranger;
+	private OutofSequencePriceArranger outofSequencePriceArranger;
 
 	public void processPrice(final Price existingPrice, Price newPrice, ReconciliationData reconciliationData) {
 
@@ -123,9 +123,9 @@ public class OutOfSequencePriceProcessor {
 				}
 			}
 
-			final List<PriceInfo> priceDates = priceArranger.mergePriceInfoLists(newPriceInfoList, futureDatesList);
+			final List<PriceInfo> priceDates = outofSequencePriceArranger.mergePriceInfoLists(newPriceInfoList, futureDatesList, reconciliationData);
 
-			return priceArranger.mergePriceInfoLists(pastDatesList, priceDates);
+			return outofSequencePriceArranger.mergePriceInfoLists(pastDatesList, priceDates, pastDatesList.get(0).getReconciliationData());
 		}
 	}
 
