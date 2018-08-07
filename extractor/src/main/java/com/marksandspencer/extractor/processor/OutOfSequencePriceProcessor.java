@@ -123,9 +123,9 @@ public class OutOfSequencePriceProcessor {
 				}
 			}
 
-			final List<PriceInfo> priceDates = priceArranger.mergePriceInfoLists(newPriceInfoList, futureDatesList, reconciliationData);
+			final List<PriceInfo> priceDates = priceArranger.mergePriceInfoLists(newPriceInfoList, futureDatesList);
 
-			return priceArranger.mergePriceInfoLists(pastDatesList, priceDates, pastDatesList.get(0).getReconciliationData());
+			return priceArranger.mergePriceInfoLists(pastDatesList, priceDates);
 		}
 	}
 
