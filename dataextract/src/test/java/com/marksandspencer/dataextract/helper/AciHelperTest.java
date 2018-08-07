@@ -1,0 +1,144 @@
+package com.marksandspencer.dataextract.helper;
+
+import com.marksandspencer.dataextract.domain.PriceConstants;
+import com.marksandspencer.dataextract.domain.PriceEnums;
+import com.marksandspencer.dataextract.domain.PriceRequest;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.service.AciHelper;
+import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import org.hamcrest.collection.IsMapContaining;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import java.util.HashMap;
+import java.util.Map;
+
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.mockito.Matchers.any;
+import static org.mockito.Mockito.when;
+
+
+@RunWith(MockitoJUnitRunner.class)
+public class AciHelperTest {
+
+    @Mock
+    DataExtractStatusHelper dataExtractStatusHelper;
+
+    @InjectMocks
+    private AciHelper aciHelper;
+
+    PriceRequest priceRequest;
+
+    private final String collectionName = "Price";
+
+    private final Map<PriceEnums.Group, String> collections = new HashMap<>();
+
+    private final String dbUsername = "username";
+
+    private final String dbPassword = "password";
+
+    private final String dbName = "dbname";
+
+    private final String host = "hostname";
+
+    private final String clusterUrl = "dev-azure-cls";
+
+    private final String defaultEndPoint = "https";
+
+    private final String accountName = "devdataextract";
+
+    private final String accountKey = "accountKey";
+
+    private final String endPointSuffix = "endpoint";
+
+    private final String containerName = "priceextracts";
+
+    private final String storageAccessPolicyName = "devpolicy";
+
+    private final String blobName = "price.json";
+
+    private final String zippedBlobName = "price.json.gz";
+
+    private Map<String, String> aciEnvironmentVariable;
+
+    private DataExtractStatus dataExtractStatus;
+
+    @Before
+    public void setUp() {
+        priceRequest = new PriceRequest();
+        aciEnvironmentVariable = new HashMap<String , String>();
+        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null);
+        setUpCollections();
+    }
+
+    private void setUpCollections() {
+        collections.put(PriceEnums.Group.RETAIL, collectionName);
+    }
+
+    @Test
+    public void testPopulatingAciVariables() {
+        givenPriceRequest(priceRequest);
+
+        givenEnvironmentVariables();
+
+        whenPopulateAciVariables(priceRequest);
+
+        thenAssertIfVariablesAreCorrectlyPopulated(aciEnvironmentVariable);
+    }
+
+
+
+    private PriceRequest givenPriceRequest(PriceRequest priceRequest) {
+        priceRequest.setQueryType(PriceConstants.PRICELISTID);
+        priceRequest.setUrl("url");
+        priceRequest.setPriceListId("1000");
+        priceRequest.setGroup(PriceEnums.Group.RETAIL);
+        return priceRequest;
+
+    }
+
+    private void givenEnvironmentVariables() {
+        ReflectionTestUtils.setField(aciHelper , "collections" , collections );
+        ReflectionTestUtils.setField(aciHelper , "dbUsername" , dbUsername );
+        ReflectionTestUtils.setField(aciHelper , "dbPassword" , dbPassword );
+        ReflectionTestUtils.setField(aciHelper , "dbName" , dbName );
+        ReflectionTestUtils.setField(aciHelper , "host" , host );
+        ReflectionTestUtils.setField(aciHelper , "clusterUrl" , clusterUrl );
+        ReflectionTestUtils.setField(aciHelper , "defaultEndPoint" , defaultEndPoint );
+        ReflectionTestUtils.setField(aciHelper , "accountName" , accountName );
+        ReflectionTestUtils.setField(aciHelper , "accountKey" , accountKey );
+        ReflectionTestUtils.setField(aciHelper , "endPointSuffix" , endPointSuffix );
+        ReflectionTestUtils.setField(aciHelper , "containerName" , containerName );
+        ReflectionTestUtils.setField(aciHelper , "storageAccessPolicyName" , storageAccessPolicyName );
+    }
+
+    private void whenPopulateAciVariables(PriceRequest priceRequest) {
+        dataExtractStatus.setBlobName("abc.json");
+        dataExtractStatus.setZippedBlobName("abc.json.gz");
+        when(dataExtractStatusHelper.getDataExtractStatusByRequestUrl(any())).thenReturn(dataExtractStatus);
+        aciEnvironmentVariable = aciHelper.populateAciEnvironmentVariables(priceRequest , "1001");
+    }
+
+
+
+    private void thenAssertIfVariablesAreCorrectlyPopulated(Map<String , String> map) {
+        assertThat(map, IsMapContaining.hasEntry("username", dbUsername));
+        assertThat(map, IsMapContaining.hasEntry("password", dbPassword));
+        assertThat(map, IsMapContaining.hasEntry("database", dbName));
+        assertThat(map, IsMapContaining.hasEntry("host", clusterUrl));
+        assertThat(map, IsMapContaining.hasEntry("collection", collectionName));
+        assertThat(map, IsMapContaining.hasEntry("accountName", accountName));
+        assertThat(map, IsMapContaining.hasEntry("accountKey", accountKey));
+        assertThat(map, IsMapContaining.hasEntry("endPointSuffix", endPointSuffix));
+        assertThat(map, IsMapContaining.hasEntry("blobName", dataExtractStatus.getBlobName()));
+        assertThat(map, IsMapContaining.hasEntry("containerName", containerName));
+    }
+
+}
+

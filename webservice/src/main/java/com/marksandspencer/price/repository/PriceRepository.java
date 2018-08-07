@@ -45,8 +45,7 @@ public interface PriceRepository extends PagingAndSortingRepository<RetailPrice,
 	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
 	List<RetailPrice> findByProductIdInAndNodeId(List<String> productIds, String nodeId);
 
-//    @Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1, priceInfoList : { $elemMatch : { $or: [{ validTo : { $gte: new Date(?2) }, validFrom : {$lte: new Date(?2)} },{validFrom: {$gte:new Date(?3), $lte: new Date(?2)}} ] } } } }}")
+	//    @Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { hierarchyType : ?1, priceInfoList : { $elemMatch : { $or: [{ validTo : { $gte: new Date(?2) }, validFrom : {$lte: new Date(?2)} },{validFrom: {$gte:new Date(?3), $lte: new Date(?2)}} ] } } } }}")
 	@Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
-    List<RetailPrice> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, String nodeId, LocalDate startDate, LocalDate endDate);
+	List<RetailPrice> findByProductIdInAndPriceHierarchyAndStartDateAndEndDate(List<String> productIds, String nodeId, LocalDate startDate, LocalDate endDate);
 }
-

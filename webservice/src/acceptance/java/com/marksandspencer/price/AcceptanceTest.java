@@ -5,6 +5,7 @@ package com.marksandspencer.price;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
@@ -17,6 +18,7 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
+import org.json.JSONException;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -24,10 +26,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -44,8 +50,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import org.springframework.test.annotation.DirtiesContext;
-
 
 /**
  * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
@@ -58,6 +62,8 @@ import org.springframework.test.annotation.DirtiesContext;
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @DirtiesContext
 public class AcceptanceTest {
+
+	private static final String NODEID = "21";
 
 	@LocalServerPort
 	private int port;
@@ -72,6 +78,8 @@ public class AcceptanceTest {
 
 	private String currentPricePath = "";
 
+	private String priceListPath = "";
+
     @MockBean(name = "priceService")
 	private PriceService mockPriceService;
 
@@ -81,6 +89,8 @@ public class AcceptanceTest {
 	private final String productId = "123400";
 
 	private final String nodeId = "2002";
+
+    private final String NODEID_21 = "/21/";
 
     private final LocalDate today = LocalDate.now();
 
@@ -92,15 +102,27 @@ public class AcceptanceTest {
 
     private static final String level = "PRICELIST";
 
+    private static final String validFromDate = "2016-08-07";
+
+    private static final String priceListUri = "priceListByStartDate/";
+
 	private static final String errorMessage = "test error message that should be output in response body";
 
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
+
+    private static String expectedNodeId = "21";
 
 	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
 	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
-	@Autowired
+   // private static LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
+
+	private static LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
+
+    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
+
+    @Autowired
 	private UserConfig userConfig;
 
 
@@ -116,6 +138,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
+        priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + VALIDFROMDATE + "?page=1&size=2";
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
@@ -192,12 +215,34 @@ public class AcceptanceTest {
 		verify(mockAdminPriceService, times(1)).updateLabelType(anyString(), anyString());
 	}
 
+	// price listing by validfrom date
+
+	@Test
+	public void shouldGetPricelistByValidFromDate() throws JSONException, IOException {
+
+        PageRequest pageRequest = new PageRequest(1, 2, null);
+
+        when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
+
+        int exp = (int) priceList.getTotalElements();
+
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(priceListPath).then().statusCode(HttpStatus.SC_OK)
+                .body("totalElements", equalTo(exp));
+
+        verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest);
+
+    }
+
 	@Test
 	public void shouldValidateRamlForApiConsole() {
 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
 		validationResults.forEach(validationResult -> System.out.println(validationResult));
 		assertTrue(validationResults.isEmpty());
 	}
+
 }
+
+
 
 

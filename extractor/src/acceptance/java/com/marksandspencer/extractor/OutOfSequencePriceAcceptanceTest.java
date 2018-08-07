@@ -75,7 +75,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	@Test
 	public void shouldSaveOutOfSequencePrice() throws Exception {
 		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getPriceListPrice());
 		assertActualIsExpected();
@@ -84,7 +84,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	@Test
 	public void shouldSaveVka0OutOfSequencePrice() throws Exception {
 		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_VKA0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_VKA0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getVKa0PriceListPrice());
 		assertActualIsExpected();
@@ -93,7 +93,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	@Test
 	public void shouldSaveVkaAndVkp00OutOfSequencePrice() throws Exception {
 		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_VKA0_AND_VKP0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_VKA0_AND_VKP0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getVKa0AndVkp0PriceListPrice());
 		assertActualIsExpected();
@@ -102,17 +102,35 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	@Test
 	public void shouldSaveMultipleVkaAndVkp00OutOfSequencePrice() throws Exception {
 		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_MULTIPLE_VKA0_AND_VKP0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_MULTIPLE_VKA0_AND_VKP0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getMultipleVKa0AndVkp0PriceListPrice());
 		assertActualIsExpected();
 	}
+	£27 26 - 28 Feb
+
+	£28 28 - 02 Mar
+
+	£30 02 - 05 Mar
+
+	£31 05 - 07 Mar
+
+	£35 07 - EOT
+	 */
+    @Test
+    public void shouldSaveOutOfSequencePrice() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getPriceListPrice());
+        assertActualIsExpected();
+    }
 
 
 	@Test
 	public void shouldSaveOverlappingVkaAndVkp00OutOfSequencePrice() throws Exception {
 		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_OVERLAPPING_VKA0_AND_VKP0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_OVERLAPPING_VKA0_AND_VKP0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getOverlappingVKa0AndVkp0PriceListPrice());
 		assertActualIsExpected();
@@ -122,10 +140,10 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	Out of sequence price :
 	validFrom: 2018-02-22 validTo: 2018-02-23 lastUpdated=2018-02-21T07:01:13Z
 	 */
-	@Test
+  	@Test
 	public void testOutOfSequenceMessagesWithSameLastUpdatedDatesAsExisting() throws Exception {
 		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_LAST_UPDATED_DATES_AS_EXISTING);
 		processMessages();
 		expect(OutOfSequencePriceFactory.buildExistingPrice());
 		assertActualIsExpected();
@@ -135,10 +153,23 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	Out of sequence price :
 	validFrom: 2018-02-24 validTo: 2018-02-28 lastUpdated=2018-02021T07:01:13Z
 	 */
+    @Test
+    public void shouldNotSaveOutOfSequencePriceInTheSameDateRangeAsExisting() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_DATE_RANGE_AS_EXISTING);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getPriceListWithSameLastUpdatedDatesAsExistingPrice());
+        assertActualIsExpected();
+    }
+
+	/*
+Out of sequence price :
+validFrom: 2018-02-24 validTo: 2018-02-27 lastUpdated=2018-02021T07:01:13Z
+ */
 	@Test
 	public void shouldNotSaveOutOfSequencePriceInTheSameDateRangeAsExisting() throws Exception {
 		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_DATE_RANGE_AS_EXISTING);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_DATE_RANGE_AS_EXISTING);
 		processMessages();
 		expect(OutOfSequencePriceFactory.buildExistingPrice());
 		assertActualIsExpected();
@@ -148,6 +179,23 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	Out of sequence price :
 	validFrom: 2018-02-24 validTo: 2018-02-27 lastUpdated=2018-02021T07:01:13Z
 	 */
+    @Test
+    public void shouldNotSaveOutOfSequencePriceWithDifferentDateRangeAsExisting() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getPriceListWithSameLastUpdatedDatesAsExistingPrice());
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldNotProcessInSequenceMessage() throws Exception {
+        mockEmptyOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE);
+        processMessages();
+        expect(OutOfSequencePriceFactory.buildExistingPrice());
+        assertActualIsExpected();
+    }
 	@Test
 	public void shouldNotSaveOutOfSequencePriceWithOverlappingDateRangeAsExisting() throws Exception {
 		mockOffsetData();
@@ -157,96 +205,103 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		assertActualIsExpected();
 	}
 
-	@Test
-	public void shouldSaveOutOfSequenceDircPrice() throws Exception {
-		mockOffsetData();
-		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceDircPrice() throws Exception {
+        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircPrice());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveOutOfSequenceDircModiPrice() throws Exception {
-		mockOffsetData();
-		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircModiPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceDircModiPrice() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiPrice());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveOutOfSequenceDircModiModiPrice() throws Exception {
-		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircModiModiPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceDircModiModiPrice() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiModiPrice());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveOutOfSequenceDircModiDircPrice() throws Exception {
-		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircModiDircPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceDircModiDircPrice() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiDircPrice());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveOutOfSequenceModiPrice() throws Exception {
-		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getModiPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceModiPrice() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getModiPrice());
+        assertActualIsExpected();
+    }
 
-	@Test
-	public void shouldSaveOutOfSequenceModiDircPrice() throws Exception {
-		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getModiDircPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceModiDircPrice() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getModiDircPrice());
+        assertActualIsExpected();
+    }
 
+    @Test
+    public void shouldSaveOutOfSequenceModiDircModiPrice() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getModiDircModiPrice());
+        //assertActualIsExpected();
+    }
 	@Test
 	public void shouldSaveOutOfSequenceModiDircModiPrice() throws Exception {
 		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_MAR_04);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getDircModiModiPrice());
 		assertActualIsExpected();
 	}
 
-	@Test
-	public void shouldSaveOutOfSequenceModiDircDircPrice() throws Exception {
-		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
-		processMessages();
-		expect(OutOfSequencePriceFactory.getDircModiDircPrice());
-		assertActualIsExpected();
-	}
+    @Test
+    public void shouldSaveOutOfSequenceModiDircDircPrice() throws Exception {
+        mockOffsetData();
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_09AM);
+        processMessages();
+        expect(OutOfSequencePriceFactory.getDircModiDircPrice());
+        assertActualIsExpected();
+    }
 
 	@Test
 	public void shouldSaveOutOfSequenceDifferentHierarchy() throws Exception {
 		mockOffsetData();
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST);
-		addMessageFromFile(i0020Topic, FILENAME_PRICES_OUT_OF_SEQUENCE_DIFFERENT_HIERARCHY);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_DIFFERENT_HIERARCHY);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getPriceListPriceForDifferentNode());
 		assertActualIsExpected();

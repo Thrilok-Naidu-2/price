@@ -5,12 +5,12 @@ import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.domain.PriceHierarchy;
-import com.marksandspencer.price.domain.PriceInfo;
-import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
-import com.marksandspencer.price.domain.PriceListing;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceInfo;
+import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.mapper.PriceMapper;
@@ -43,19 +43,11 @@ public class PriceServiceImpl implements PriceService {
 
 	private PriceConfig priceConfig;
 
-
 	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig) {
 		this.priceRepository = priceRepository;
 		this.priceHelper = priceHelper;
 		this.priceRetrieverFactory = priceRetrieverFactory;
 		this.priceConfig = priceConfig;
-	}
-
-	@Override
-	public Page<PriceListing> getPricesListings(final Pageable pageable) {
-		final Page<RetailPrice> pagePrice = priceRepository.findAll(pageable);
-		final Page<PriceListing> pagePriceListing = pagePrice.map(r -> new PriceListing(r.getProductId()));
-		return pagePriceListing;
 	}
 
 
@@ -203,12 +195,6 @@ public class PriceServiceImpl implements PriceService {
 		return priceHierarchy;
 	}
 
-
-	@Override
-	public boolean isRequestForMinPrice(String nodeId, PriceEnums.Level level) {
-		return ( priceConfig.getMinpricenodeid().contains(nodeId) && level.equals(PriceEnums.Level.PRICELIST));
-	}
-
 	public boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType) {
 
 		switch (level) {
@@ -238,8 +224,18 @@ public class PriceServiceImpl implements PriceService {
 	public boolean isValidPriceList(final String nodeId, final String priceType) {
 		boolean isPriceListId = null != nodeId ? nodeId.length() == 2 : false;
 		boolean isWholeSalePriceListId = Constant.WHOLESALE_PRICE.equals(priceType) && isPriceListId && Arrays.asList(Constant.whiteListPriceLists).contains(nodeId);
-		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId);
-		return isWholeSalePriceListId || isRetailPriceListId;
+		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId) && !priceConfig.getMinpricenodeid().contains(nodeId);
+		boolean isMinPricePriceListId = isPriceListId && Constant.MIN_PRICE.equals(priceType) && priceConfig.getMinpricenodeid().contains(nodeId);
+		return isWholeSalePriceListId || isRetailPriceListId || isMinPricePriceListId;
+	}
+
+	// new endpoint
+
+	@Override
+	public Page<PriceListingByStartDate> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final Pageable pageable) {
+		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
+		final Page<PriceListingByStartDate> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate, pageable);
+		return priceListResponse;
 	}
 
 }

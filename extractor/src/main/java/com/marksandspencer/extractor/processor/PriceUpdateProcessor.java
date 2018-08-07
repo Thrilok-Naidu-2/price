@@ -71,7 +71,7 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
                     priceRepositoryImpl.updateHierarchy(mergedPrice);
                     logger.info("Price Saved Successfully");
                 } else {
-                    updateExistingPrice(mergedPrice, existingPrice, reconciliationData);
+                    updateExistingPrice(mergedPrice, existingPrice);
                 }
             } else {
                 logger.warn("ProductId out of sequence*****");
@@ -105,10 +105,10 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
         outOfSequenceOffsetRepository.save(outOfSequenceOffset);
     }
 
-    private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice, final ReconciliationData reconciliationData) {
+    private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
         List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
         if (priceHierarchies.size() > 0) {
-            Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0), reconciliationData);
+            Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0));
             //logger.info("priceWithMergedDates : " + priceWithMergedDates);
             Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates);
             priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());

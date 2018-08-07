@@ -56,18 +56,9 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
                 Arrays.asList(
                         new PriceInfoBuilder()
-                            .validFrom(PriceValues.START_OF_2017)
-                            .validTo(PriceValues.END_OF_2019)
-                            .build(),
-                        new PriceInfoBuilder()
                             .validFrom(PriceValues.START_OF_2020)
                             .build()
                 ), Arrays.asList(
-                    new PriceInfoBuilder()
-                            .isMulticurrencyPrice()
-                            .validFrom(PriceValues.START_OF_2018)
-                            .validTo(PriceValues.END_OF_2018)
-                            .build(),
                     new PriceInfoBuilder()
                             .isMulticurrencyPrice()
                             .validFrom(PriceValues.START_OF_2019)

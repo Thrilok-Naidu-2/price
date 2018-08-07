@@ -12,6 +12,9 @@ import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 import static junit.framework.Assert.assertFalse;
 import static junit.framework.Assert.assertTrue;
 import static org.mockito.Matchers.any;
@@ -37,9 +40,12 @@ public class PriceServiceNodeIdValidationTest {
 
     private static final String STORE_NODE_ID = "0000012345";
 
+    private static final String MINPRICE_NODE_ID = "A9";
+
     @Before
     public void setup() {
         when(priceRetrieverFactory.getPriceRetriever(any(PriceEnums.Level.class), anyBoolean())).thenReturn(priceRetriever);
+        when(priceConfig.getMinpricenodeid()).thenReturn(new ArrayList<>(Arrays.asList("A9")));
     }
 
     @Test
@@ -102,6 +108,16 @@ public class PriceServiceNodeIdValidationTest {
     @Test
     public void shouldGetFalseForNullNodeIdForRetailPriceList() {
         assertFalse(priceService.isValidNodeId(null, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE));
+    }
+
+    @Test
+    public void shouldGetTrueForValidMinPriceList() {
+        assertTrue(priceService.isValidNodeId(MINPRICE_NODE_ID, PriceEnums.Level.PRICELIST, Constant.MIN_PRICE));
+    }
+
+    @Test
+    public void shouldGetFalseForInValidMinPriceList() {
+        assertFalse(priceService.isValidNodeId(OUTLET_NODE_ID, PriceEnums.Level.PRICELIST, Constant.MIN_PRICE));
     }
 
 }

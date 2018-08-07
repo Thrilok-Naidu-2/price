@@ -23,9 +23,12 @@ import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import java.util.Map;
-import java.util.HashMap;
+
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.ArrayList;
 
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.isA;
@@ -84,10 +87,17 @@ public class OutOfSequencePriceMessageHandlerTest {
     }
 
     private PriceMessageProcessor generatePriceMessageProcessor() {
-        final String  i0036Topic = "I0036";
+        final List<String> i0036Topics = new ArrayList<String>() ;
+        i0036Topics.add("I0036");
+        final List<String> i0165Topics = new ArrayList<String>() ;
+        i0165Topics.add("I0165");
+        final List<String> i0020Topics = new ArrayList<String>() ;
+        i0020Topics.add("I0020");
         Map<String, Class> messageClasses = new HashMap<>();
         messageClasses.put("I0036", I0036Message.class);
-        ReflectionTestUtils.setField(priceParserFactory, "i0036Topic", i0036Topic);
+        ReflectionTestUtils.setField(priceParserFactory, "i0036Topics", i0036Topics);
+        ReflectionTestUtils.setField(priceParserFactory, "i0165Topics", i0165Topics);
+        ReflectionTestUtils.setField(priceParserFactory, "i0020Topics", i0020Topics);
         ReflectionTestUtils.setField(unmarshaller, "messageClasses", messageClasses);
         PriceMessageProcessor processor = new PriceMessageProcessor(unmarshaller, priceUpdateProcessor, priceParserFactory, processorUtils);
         return processor;
