@@ -105,14 +105,14 @@ public class PriceController {
 
 	// new endpoint for price listing by validfrom date
 
-	@RequestMapping(value = "/v1/priceListByStartDateAndEndDate/{level}/{nodeId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/priceListByStartDate/{level}/{nodeId}", method = RequestMethod.GET)
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")
 	        })
-	public ResponseEntity getPriceListByStartDateAndEndDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
+	public ResponseEntity getPriceListByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
                                                   @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                   @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {

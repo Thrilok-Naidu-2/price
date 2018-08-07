@@ -152,7 +152,7 @@ public class PriceControllerTest {
 
     private static final LocalDate VALIDTODATE = LocalDate.parse("2018-08-07");
 
-    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDateAndEndDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
+    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
 
     @Before
     public void setup() {
