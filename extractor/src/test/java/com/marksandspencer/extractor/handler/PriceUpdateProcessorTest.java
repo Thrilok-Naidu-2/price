@@ -35,10 +35,10 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public class PriceUpdateProcessorTest {
 
-	@Value("${kafka.topics.i0020}")
-	private static String TOPIC_I0020;
-
-	private static String OFFSET = "0";
+//	@Value("${kafka.topics.i0020}")
+//	private static String TOPIC_I0020;
+//
+//	private static String OFFSET = "0";
 
 	@Mock
 	private PriceRepository priceRepository;
@@ -78,7 +78,7 @@ public class PriceUpdateProcessorTest {
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
 		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
-		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(mergedPrice);
 	}
 
@@ -97,7 +97,7 @@ public class PriceUpdateProcessorTest {
 
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(mergedPrice);
 
-		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(mergedPrice);
 	}
@@ -117,7 +117,7 @@ public class PriceUpdateProcessorTest {
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(mergedPrice);
 		when(priceAssembler.createMergedPriceInfoList(mergedPrice)).thenReturn(mergedPrice);
 
-		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(anyString(), anyString());
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(mergedPrice);
@@ -140,7 +140,7 @@ public class PriceUpdateProcessorTest {
 
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy)).thenReturn(expected);
 
-		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET, PriceValues.IDOC_NUMBER);
+		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, PriceValues.IDOC_NUMBER);
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST);
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(expected);
@@ -158,7 +158,7 @@ public class PriceUpdateProcessorTest {
 		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
 		when(outOfSequenceOffsetFactory.getOutOfSequenceOffset(any())).thenReturn(null);
 		when(outOfSequenceOffsetRepository.save(isA(OutOfSequenceOffset.class))).thenReturn(isA(OutOfSequenceOffset.class));
-		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 		verify(outOfSequenceOffsetRepository, times(1)).save(isA(OutOfSequenceOffset.class));
 	}
 
@@ -182,7 +182,7 @@ public class PriceUpdateProcessorTest {
 
 		//when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019)).thenReturn(expected);
 
-		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, TOPIC_I0020, OFFSET, PriceValues.IDOC_NUMBER_0000001688445940);
+		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, PriceValues.IDOC_NUMBER_0000001688445940);
 
 		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST);
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(expected);
@@ -204,7 +204,7 @@ public class PriceUpdateProcessorTest {
 
 		ReflectionTestUtils.setField(priceUpdateProcessor, "outOfSequenceOffsetFactory", OutOfSeqOffsetFactBean );
 
-		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING, EMPTY_STRING);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 
 		verify(outOfSequenceOffsetRepository, times(1)).save(isA(OutOfSequenceOffset.class));
 	}
