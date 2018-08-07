@@ -27,7 +27,7 @@ public class OutOfSequencePriceUpdateProcessor extends AbstractPriceUpdateProces
 
 	/*Modified for out of sequence processing */
 
-	protected void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData, String topic, String offset) {
+	protected void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData) {
 		try {
 			logger.info("ProductId out of sequence processing*****");
 			Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());

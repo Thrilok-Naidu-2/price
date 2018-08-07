@@ -17,7 +17,7 @@ public abstract class AbstractPriceUpdateProcessor {
 	@Autowired
 	private PriceValidationHandler priceValidationHandler;
 
-	public void processPriceList(List<Price> priceList, String messageId, String topic, String offset, String idocNumber) {
+	public void processPriceList(List<Price> priceList, String messageId, String idocNumber) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
 
 		logger.info(priceSize + " prices found.");
@@ -30,7 +30,7 @@ public abstract class AbstractPriceUpdateProcessor {
 				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
 				priceValidationHandler.validatePrices(price);
 				ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
-				processLatestPrices(price, reconciliationData, topic, offset);
+				processLatestPrices(price, reconciliationData);
 				index++;
 			}
 		}
@@ -44,6 +44,6 @@ public abstract class AbstractPriceUpdateProcessor {
 		return reconciliationData;
 	}
 
-	abstract void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData, String topic, String offset);
+	abstract void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData);
 
 }

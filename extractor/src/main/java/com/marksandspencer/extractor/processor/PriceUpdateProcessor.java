@@ -2,11 +2,9 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
-import com.marksandspencer.extractor.domain.persistence.OutOfSequenceOffset;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
-import com.marksandspencer.extractor.factory.OutOfSequenceOffsetFactory;
 import com.marksandspencer.extractor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
@@ -40,9 +38,12 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
     private PriceAssembler priceAssembler;
 
     @Autowired
-    private OutOfSequenceOffsetFactory outOfSequenceOffsetFactory;
+    private  OutOfSequencePriceUpdateProcessor outOfSequencePriceUpdateProcessor;
 
-    public void processPrice(List<Price> priceList, String messageId, String topic, String offset, String idocNumber) {
+//    @Autowired
+//    private OutOfSequenceOffsetFactory outOfSequenceOffsetFactory;
+
+    public void processPrice(List<Price> priceList, String messageId, String idocNumber) {
         final int priceSize = (priceList != null ? priceList.size() : 0);
 
         logger.info(priceSize + " prices found.");
@@ -54,13 +55,13 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
                 MDC.put("productID", price.getProductId());
                 logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
 				ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
-				processLatestPrices(price, reconciliationData, topic, offset);
+				processLatestPrices(price, reconciliationData);
                 index++;
             }
         }
     }
 
-	protected void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData, String topic, String offset) {
+	protected void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData) {
         try {
             final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
             if (priceHelper.checkPriceIsLatest(newPrice, existingPrice)) {
@@ -74,8 +75,9 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
                     updateExistingPrice(mergedPrice, existingPrice);
                 }
             } else {
-                logger.warn("ProductId out of sequence*****");
-                saveOrUpdateOutOfSequenceOffset(topic, offset);
+               logger.warn("ProductId out of sequence*****");
+              //  saveOrUpdateOutOfSequenceOffset(topic, offset);
+                outOfSequencePriceUpdateProcessor.processLatestPrices(newPrice, reconciliationData);
 
             }
         } catch (Exception exception) {
@@ -84,26 +86,26 @@ public class PriceUpdateProcessor extends AbstractPriceUpdateProcessor {
         }
     }
 
-    private void saveOrUpdateOutOfSequenceOffset(final String topic, final String offset) {
-        OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetFactory.getOutOfSequenceOffset(topic);
-        if (outOfSequenceOffset != null) {
-            final List<String> offsetList = outOfSequenceOffset.getOffset();
-            if (!offsetList.contains(offset)) {
-                saveOffset(offset, offsetList, outOfSequenceOffset);
-            }
+//    private void saveOrUpdateOutOfSequenceOffset(final String topic, final String offset) {
+//        OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetFactory.getOutOfSequenceOffset(topic);
+//        if (outOfSequenceOffset != null) {
+//            final List<String> offsetList = outOfSequenceOffset.getOffset();
+//            if (!offsetList.contains(offset)) {
+//                saveOffset(offset, offsetList, outOfSequenceOffset);
+//            }
+//
+//        } else {
+//            outOfSequenceOffset = new OutOfSequenceOffset();
+//            outOfSequenceOffset.setTopic(topic);
+//            saveOffset(offset, new ArrayList<>(), outOfSequenceOffset);
+//        }
+//    }
 
-        } else {
-            outOfSequenceOffset = new OutOfSequenceOffset();
-            outOfSequenceOffset.setTopic(topic);
-            saveOffset(offset, new ArrayList<>(), outOfSequenceOffset);
-        }
-    }
-
-    private void saveOffset(final String offset, final List<String> offsetList, final OutOfSequenceOffset outOfSequenceOffset) {
-        offsetList.add(offset);
-        outOfSequenceOffset.setOffset(offsetList);
-        outOfSequenceOffsetRepository.save(outOfSequenceOffset);
-    }
+//    private void saveOffset(final String offset, final List<String> offsetList, final OutOfSequenceOffset outOfSequenceOffset) {
+//        offsetList.add(offset);
+//        outOfSequenceOffset.setOffset(offsetList);
+//        outOfSequenceOffsetRepository.save(outOfSequenceOffset);
+//    }
 
     private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
         List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
