@@ -33,9 +33,7 @@ public class OutOfSequencePriceUpdateProcessor extends AbstractPriceUpdateProces
 			Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (existingPrice != null) {
 				if (!existingPrice.getCreatedTimeStamp().equals(newPrice.getCreatedTimeStamp())) {
-					//  final Price existingPriceForHierarchy = priceRepository.findByProductIdAndHierarchyType(newPrice.getProductId(), newPrice.getPriceHierarchies().get(0).getNodeId());
-
-					outOfSequencePriceHandler.processPrice(existingPrice, newPrice);
+					outOfSequencePriceHandler.processPrice(existingPrice, newPrice, reconciliationData);
 				}
 			} else {
 				logger.warn("Error getting existing price");

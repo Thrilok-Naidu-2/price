@@ -72,7 +72,9 @@ public class OutOfSequencePriceIntegrationTest {
 
     private static String articleNo = "000000060121084006";
 
-    private final String priceListPriceMessage = "sample-price-out-of-sequence-pricelist.xml";
+    private static final String BASE_DIRECTORY = "outOfSequence";
+
+    private final String priceListPriceMessage = BASE_DIRECTORY +  "/sample-price-out-of-sequence-pricelist.xml";
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);

@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
@@ -66,6 +67,8 @@ public class OutOfSequencePriceProcessorTest {
 
     private Price newPrice;
 
+    private ReconciliationData reconciliationData;
+
     @Test
     public void shouldSaveOutOfSequencePriceWithPriceHierarchy() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
@@ -77,14 +80,14 @@ public class OutOfSequencePriceProcessorTest {
         when(priceHelper.filterExistingPriceByNodeId(existingPrice, updatedPrice)).thenReturn(priceHierarchyList);
         initializeOutOfSequencePriceProcessor();
 
-        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice);
+        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
         verify(mongoTemplate, atLeastOnce()).getCollection(collectionName);
     }
 
     @Test
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
         initializeOutOfSequencePriceProcessor();
-        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice);
+        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
         verify(mongoTemplate, times(1)).getCollection(collectionName);
     }
 
@@ -92,6 +95,7 @@ public class OutOfSequencePriceProcessorTest {
         newPrice = OutOfSequencePriceFactory.getOutofSequencePriceListPrice();
         existingPrice = OutOfSequencePriceFactory.buildExistingPrice();
         updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
+        reconciliationData = OutOfSequencePriceFactory.buildReconciliationData();
 
         when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
         when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);

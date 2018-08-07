@@ -3,7 +3,7 @@
     <NS1:Header>
         <MessageId>059e2cc936d011e78a8900001a7618f4</MessageId>
         <CorrelationId>0000001688445950</CorrelationId>
-        <CreatedTimestamp>2018-03-04T07:01:13</CreatedTimestamp>
+        <CreatedTimestamp>2018-02-24T07:01:13</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I020</InterfaceId>
         <InterfaceName>Article Master Distribution(InclSellingPrice)</InterfaceName>
@@ -106,18 +106,114 @@
                 </EAN-UPC>
                 <UoMCondition>
                     <CondType>VKP0</CondType>
-                    <ValidFromDate>20180304</ValidFromDate>
+                    <ValidFromDate>20180224</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
-                    <ValidToDate>20180308</ValidToDate>
+                    <ValidToDate>20180225</ValidToDate>
                     <PriceDeactivTime>0000</PriceDeactivTime>
                     <MarkDownInd>N</MarkDownInd>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
-                        <Amount>26.00</Amount>
+                        <Amount>25.00</Amount>
                         <Quantity>1</Quantity>
                         <CurrencyKey>GBP</CurrencyKey>
                     </UoMConditionValue>
                 </UoMCondition>
+                <UoMCondition>
+                    <CondType>VKP0</CondType>
+                    <ValidFromDate>20180226</ValidFromDate>
+                    <PriceActivTime>0000</PriceActivTime>
+                    <ValidToDate>20180227</ValidToDate>
+                    <PriceDeactivTime>0000</PriceDeactivTime>
+                    <MarkDownInd>N</MarkDownInd>
+                    <UoMConditionValue>
+                        <ConditionSign>+</ConditionSign>
+                        <Amount>28.00</Amount>
+                        <Quantity>1</Quantity>
+                        <CurrencyKey>GBP</CurrencyKey>
+                    </UoMConditionValue>
+                </UoMCondition>
+                <UoMCondition>
+                    <CondType>VKA0</CondType>
+                    <ValidFromDate>20180227</ValidFromDate>
+                    <PriceActivTime>0000</PriceActivTime>
+                    <ValidToDate>20180301</ValidToDate>
+                    <PriceDeactivTime>0000</PriceDeactivTime>
+                    <UoMConditionValue>
+                        <ConditionSign>+</ConditionSign>
+                        <Amount>13.00</Amount>
+                        <Quantity>1</Quantity>
+                        <CurrencyKey>GBP</CurrencyKey>
+                    </UoMConditionValue>
+                </UoMCondition>
+                <UoMCondition>
+                <CondType>VKP0</CondType>
+                <ValidFromDate>20180228</ValidFromDate>
+                <PriceActivTime>0000</PriceActivTime>
+                <ValidToDate>20180301</ValidToDate>
+                <PriceDeactivTime>0000</PriceDeactivTime>
+                <MarkDownInd>N</MarkDownInd>
+                <UoMConditionValue>
+                    <ConditionSign>+</ConditionSign>
+                    <Amount>27.00</Amount>
+                    <Quantity>1</Quantity>
+                    <CurrencyKey>GBP</CurrencyKey>
+                </UoMConditionValue>
+            </UoMCondition>
+            <UoMCondition>
+                    <CondType>VKA0</CondType>
+                    <ValidFromDate>20180302</ValidFromDate>
+                    <PriceActivTime>0000</PriceActivTime>
+                    <ValidToDate>20180305</ValidToDate>
+                    <PriceDeactivTime>0000</PriceDeactivTime>
+                    <UoMConditionValue>
+                        <ConditionSign>+</ConditionSign>
+                        <Amount>13.00</Amount>
+                        <Quantity>1</Quantity>
+                        <CurrencyKey>GBP</CurrencyKey>
+                    </UoMConditionValue>
+             </UoMCondition>
+             <UoMCondition>
+                    <CondType>VKP0</CondType>
+                    <ValidFromDate>20180306</ValidFromDate>
+                    <PriceActivTime>0000</PriceActivTime>
+                    <ValidToDate>20180307</ValidToDate>
+                    <PriceDeactivTime>0000</PriceDeactivTime>
+                    <MarkDownInd>N</MarkDownInd>
+                    <UoMConditionValue>
+                        <ConditionSign>+</ConditionSign>
+                        <Amount>30.00</Amount>
+                        <Quantity>1</Quantity>
+                        <CurrencyKey>GBP</CurrencyKey>
+                    </UoMConditionValue>
+             </UoMCondition>
+                <UoMCondition>
+                    <CondType>VKP0</CondType>
+                    <ValidFromDate>20180308</ValidFromDate>
+                    <PriceActivTime>0000</PriceActivTime>
+                    <ValidToDate>20180309</ValidToDate>
+                    <PriceDeactivTime>0000</PriceDeactivTime>
+                    <MarkDownInd>N</MarkDownInd>
+                    <UoMConditionValue>
+                        <ConditionSign>+</ConditionSign>
+                        <Amount>31.00</Amount>
+                        <Quantity>1</Quantity>
+                        <CurrencyKey>GBP</CurrencyKey>
+                    </UoMConditionValue>
+                </UoMCondition>
+             <UoMCondition>
+                    <CondType>VKP0</CondType>
+                    <ValidFromDate>20180310</ValidFromDate>
+                    <PriceActivTime>0000</PriceActivTime>
+                    <ValidToDate>99991231</ValidToDate>
+                    <PriceDeactivTime>0000</PriceDeactivTime>
+                    <MarkDownInd>N</MarkDownInd>
+                    <UoMConditionValue>
+                        <ConditionSign>+</ConditionSign>
+                        <Amount>35.00</Amount>
+                        <Quantity>1</Quantity>
+                        <CurrencyKey>GBP</CurrencyKey>
+                    </UoMConditionValue>
+              </UoMCondition>
                 <UoMDescription>
                     <LangKey>E</LangKey>
                     <ShortTextId>02</ShortTextId>

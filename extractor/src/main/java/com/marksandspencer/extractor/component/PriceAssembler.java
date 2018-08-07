@@ -112,7 +112,7 @@ public class PriceAssembler {
 		return priceByUnitOfPrice;
 	}
 
-	private PriceByUnitOfPrice filterUnitOfPriceList(final PriceEnums.UnitOfPrice unitOfPrice, final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+	public PriceByUnitOfPrice filterUnitOfPriceList(final PriceEnums.UnitOfPrice unitOfPrice, final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
 		final List<PriceByUnitOfPrice> filterResultList = priceByUnitOfPriceList.stream()
 				.filter(priceByUnitOfPrice -> priceByUnitOfPrice.getUnitOfPrice().equals(unitOfPrice))
 				.collect(Collectors.toList());
