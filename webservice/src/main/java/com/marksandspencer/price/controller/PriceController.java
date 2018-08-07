@@ -6,6 +6,7 @@ import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.response.MessageResponse;
+import com.marksandspencer.price.exception.ValidationException;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.DateUtility;
 import io.swagger.annotations.ApiImplicitParam;
@@ -30,6 +31,8 @@ public class PriceController {
 
 	private final PriceService priceService;
 
+	private Integer maximumPageSizeForPrice = 100;
+
 	public PriceController(PriceService priceService) {
 		this.priceService = priceService;
 	}
@@ -39,32 +42,32 @@ public class PriceController {
 		return new ResponseEntity<>(priceService.getPrice(productId), HttpStatus.OK);
 	}
 
-    @RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
-    public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable  final PriceEnums.Level level,
+	@RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
+	public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable  final PriceEnums.Level level,
 																					   @PathVariable final String nodeId,
-                                                                                       @RequestBody final ProductIds productIds,
-                                                                                       @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-                                                                                       @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
+																					   @RequestBody final ProductIds productIds,
+																					   @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+																					   @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 
-        DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
-        return new ResponseEntity<>(priceService.getPrices(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
-    }
+		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
+		return new ResponseEntity<>(priceService.getPrices(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
+	}
 
-    @RequestMapping(value = "/v1/retailPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
-    public ResponseEntity getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
-                                                                                     @PathVariable final PriceEnums.Level level,
-                                                                                     @PathVariable final String nodeId,
-                                                                                     @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-                                                                                     @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
+	@RequestMapping(value = "/v1/retailPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
+	public ResponseEntity getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
+																					 @PathVariable final PriceEnums.Level level,
+																					 @PathVariable final String nodeId,
+																					 @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+																					 @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 		return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
-    }
+	}
 
 	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.GET)
 	public ResponseEntity getCurrentPriceByProductId(@PathVariable final String productId,
@@ -87,10 +90,10 @@ public class PriceController {
 
 	@RequestMapping(value = "/v1/minPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
 	public ResponseEntity getMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
-																					 @PathVariable final PriceEnums.Level level,
-																					 @PathVariable final String nodeId,
-																					 @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-																					 @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
+																						@PathVariable final PriceEnums.Level level,
+																						@PathVariable final String nodeId,
+																						@RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+																						@RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
 
 		if (!priceService.isValidNodeId(nodeId, level, Constant.MIN_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("Node ID " + nodeId + " is not a valid minPrice ID"), HttpStatus.BAD_REQUEST);
@@ -102,18 +105,21 @@ public class PriceController {
 
 	// new endpoint for price listing by validfrom date
 
-    @RequestMapping(value = "/v1/priceListByStartDate/{level}/{nodeId}/{startDate}/{endDate}", method = RequestMethod.GET)
-	   @ApiImplicitParams({
-            @ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+	@RequestMapping(value = "/v1/priceListByStartDate/{level}/{nodeId}/{startDate}/{endDate}", method = RequestMethod.GET)
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")
-                        })
-    public ResponseEntity getPriceListByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId, @PathVariable final String startDate, @PathVariable final String endDate, final Pageable pageable) {
-        LocalDate validFromDate = LocalDate.parse(startDate);
-        LocalDate validToDate = LocalDate.parse(endDate);
-        return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, validFromDate, validToDate, pageable), HttpStatus.OK);
+	        })
+	public ResponseEntity getPriceListByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId, @PathVariable final String startDate, @PathVariable final String endDate, final Pageable pageable) {
+		if (pageable.getPageSize() > maximumPageSizeForPrice) {
+			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPrice);
+		}
+		LocalDate validFromDate = LocalDate.parse(startDate);
+		LocalDate validToDate = LocalDate.parse(endDate);
+		return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, validFromDate, validToDate, pageable), HttpStatus.OK);
 
-    }
+	}
 
 }
