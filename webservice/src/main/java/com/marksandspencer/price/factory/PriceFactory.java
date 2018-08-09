@@ -3,7 +3,6 @@ package com.marksandspencer.price.factory;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
-import com.marksandspencer.price.domain.PriceListing;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.RetailPrice;
@@ -11,6 +10,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.springframework.data.domain.PageImpl;
 import java.time.LocalDate;
 
@@ -37,30 +37,6 @@ public class PriceFactory {
     private static final String NODEID = "21";
 
     private static final String CURRENCY = "GBP";
-
-    /**
-	 * Create a mock list of prices.
-	 *
-	 * @return list of mocked prices
-	 */
-	public static PageImpl<PriceListing> getPriceList() {
-
-		final List<PriceListing> priceListings = new ArrayList<>();
-
-		final PriceListing list_one = new PriceListing();
-		list_one.setProductId("1234");
-
-		final PriceListing list_two = new PriceListing();
-		list_two.setProductId("5678");
-
-		priceListings.add(list_one);
-		priceListings.add(list_two);
-
-		final PageImpl<PriceListing> pagePriceListings;
-		pagePriceListings = new PageImpl<>(priceListings);
-
-		return pagePriceListings;
-	}
 
 	/**
 	 * Default Price.
@@ -412,5 +388,12 @@ public class PriceFactory {
 
         return priceListingByStartDate;
     }
+
+    public static GlnToSapSiteCodeCache getGlnToSapSiteCodeCache(String nodeId, String value) {
+		GlnToSapSiteCodeCache glnToSapSiteCodeCache = new GlnToSapSiteCodeCache();
+		glnToSapSiteCodeCache.setId(nodeId);
+		glnToSapSiteCodeCache.setValue(value);
+		return glnToSapSiteCodeCache;
+	}
 
 }

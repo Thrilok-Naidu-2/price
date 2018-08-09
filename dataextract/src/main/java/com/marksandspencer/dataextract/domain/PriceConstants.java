@@ -4,4 +4,6 @@ public class PriceConstants {
 
     public static final String PRICELISTID = "PRICELISTID";
 
+    public static final String COSTPRICE = "COSTPRICE";
+
 }

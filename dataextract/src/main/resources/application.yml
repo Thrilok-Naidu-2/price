@@ -13,6 +13,7 @@ spring:
       database: regDB
       retailCollectionName: Price_v6
       wholesaleCollectionName: Price_wholesale_v2
+      CostPriceCollectionName: Price_Cost
       maxConnectionIdleTimeInMs: 1740000
 
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -59,7 +60,7 @@ processing:
       maxNumOfChunks: 1
   parallelPriceExtract:
     estimatedTimeToCreateInSec: 300
-    extractInterval:  1
+    extractInterval:  4
 
 storage:
   blob:
@@ -115,8 +116,10 @@ spring:
       database: stage-es-0001
       retailCollectionName: Price_v22
       wholesaleCollectionName: Price_Wholesale_v16
+      CostPriceCollectionName: Price_Cost
       authentication-database: admin
-      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+
 
 security:
   azureConn: true
@@ -125,8 +128,9 @@ processing:
   retailPriceExtract:
     estimatedTimeToCreateInSec: 3600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 3600
-
+    estimatedTimeToCreateInSec: 3600
+  parallelPriceExtract:
+    estimatedTimeToCreateInSec: 10800
 
 storage:
   blob:
@@ -134,6 +138,8 @@ storage:
       retailPriceExtract:
         containerName: stage-priceextracts
       wholesalePriceExtract:
+        containerName: stage-priceextracts
+      parallelExtract:
         containerName: stage-priceextracts
 
 azure:
@@ -151,6 +157,7 @@ spring:
       database: dev-es-0001
       retailCollectionName: Price_v19
       wholesaleCollectionName: Price_Wholesale_v15
+      CostPriceCollectionName: Price_Cost
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
@@ -161,9 +168,9 @@ processing:
   retailPriceExtract:
     estimatedTimeToCreateInSec: 3600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 3600
   parallelPriceExtract:
-    estimatedTimeToCreateInSec: 3200
+    estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
@@ -171,6 +178,8 @@ storage:
       retailPriceExtract:
         containerName: dev-priceextracts
       wholesalePriceExtract:
+        containerName: dev-priceextracts
+      parallelExtract:
         containerName: dev-priceextracts
 
 azure:
@@ -206,6 +215,7 @@ spring:
       authentication-database: admin
       retailCollectionName: Price_v12
       wholesaleCollectionName: Price_Wholesale_v12
+      CostPriceCollectionName: Price_Cost
       customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
 
 security:
@@ -215,9 +225,9 @@ processing:
   retailPriceExtract:
     estimatedTimeToCreateInSec: 21600
   wholesalePriceExtract:
-     estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 21600
   parallelPriceExtract:
-    estimatedTimeToCreateInSec: 3200
+    estimatedTimeToCreateInSec: 21600
 
 storage:
   blob:
@@ -225,6 +235,8 @@ storage:
       retailPriceExtract:
         containerName: prod-priceextracts
       wholesalePriceExtract:
+        containerName: prod-priceextracts
+      parallelExtract:
         containerName: prod-priceextracts
 
 azure:

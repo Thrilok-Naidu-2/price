@@ -5,14 +5,13 @@ import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.domain.PriceHierarchy;
-import com.marksandspencer.price.domain.PriceInfo;
-import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
-import com.marksandspencer.price.domain.PriceListing;
-import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.PriceHierarchy;
+import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -49,13 +48,6 @@ public class PriceServiceImpl implements PriceService {
 		this.priceHelper = priceHelper;
 		this.priceRetrieverFactory = priceRetrieverFactory;
 		this.priceConfig = priceConfig;
-	}
-
-	@Override
-	public Page<PriceListing> getPricesListings(final Pageable pageable) {
-		final Page<RetailPrice> pagePrice = priceRepository.findAll(pageable);
-		final Page<PriceListing> pagePriceListing = pagePrice.map(r -> new PriceListing(r.getProductId()));
-		return pagePriceListing;
 	}
 
 

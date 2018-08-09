@@ -16,7 +16,6 @@ import org.junit.Before;
 import org.junit.Test;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -32,17 +31,15 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.mock;
 
 
 public class PriceControllerTest {
 
     private static final String PRICE_PATH = "/api/prices/v1/";
-
-    private static final String PRICE_LISTING_PATH = PRICE_PATH + "listing?page=0&size=2";
 
     private static final String PRODUCT_ID = "123400";
 
@@ -199,8 +196,8 @@ public class PriceControllerTest {
                 .statusCode(400)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
-
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
     }
 
     @Test
@@ -214,7 +211,8 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
     }
 
     @Test
@@ -228,7 +226,8 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
     }
 
     @Test
@@ -392,7 +391,8 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
     }
 
     @Test
@@ -596,7 +596,8 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
-        verify(priceService, never()).getPricesListings(any(Pageable.class));
+        verify(priceService, never())
+                .getPrice(anyString(), any(PriceEnums.Level.class), anyString(), any(LocalDate.class), any(LocalDate.class));
     }
 
 

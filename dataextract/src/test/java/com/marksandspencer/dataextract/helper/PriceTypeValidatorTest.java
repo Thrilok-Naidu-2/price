@@ -15,7 +15,7 @@ public class PriceTypeValidatorTest {
 
     private static final String NODE_ID_WHOLESALE = "88";
 
-    private static final String NODE_ID_MIN_PRICE = "01";
+    private static final String NODE_ID_MIN_PRICE = "A9";
 
     @Test
     public void shouldValidateTrueForRetailNodeIdAtRetailLevel() {

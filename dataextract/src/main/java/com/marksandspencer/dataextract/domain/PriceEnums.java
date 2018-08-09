@@ -12,7 +12,8 @@ public class PriceEnums {
 	public enum Group {
 		RETAIL("retail"),
 		WHOLESALE("wholesale"),
-		MINIMUM_SELLING_PRICE("minPrice");
+		MINIMUM_SELLING_PRICE("minPrice"),
+		COSTPRICE("costPrice");
 
 		private String value;
 
