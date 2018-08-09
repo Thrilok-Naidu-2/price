@@ -123,8 +123,8 @@ public abstract class PriceRetriever {
 
     // new endpoint for Price listing by validfrom date
 
-    public Page<PriceListingByStartDate> getPricesByStartDate(final String nodeId, final LocalDate startDate, final Pageable pageable) {
-        final Page<PriceListingByStartDate> priceList = priceListFilterByDateRepo.findBynodeIdInAndStartDate(nodeId, startDate, pageable);
+    public Page<PriceListingByStartDate> getPricesByStartDate(final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+        final Page<PriceListingByStartDate> priceList = priceListFilterByDateRepo.findBynodeIdInAndStartDate(nodeId, startDate, endDate, pageable);
         return priceList;
     }
 }

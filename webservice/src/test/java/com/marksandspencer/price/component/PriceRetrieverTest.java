@@ -89,6 +89,8 @@ public class PriceRetrieverTest {
 
     private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
+    private static final LocalDate VALIDTODATE = LocalDate.parse("2017-08-07");
+
     private static final String NODEID = "21";
 
 
@@ -357,8 +359,8 @@ public class PriceRetrieverTest {
     public void getPricesByStartDateTest() {
         PageRequest pageRequest = new PageRequest(1, 2, null);
 
-        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate(NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
-        final Page<PriceListingByStartDate> listingResponse = priceListPriceRetriever.getPricesByStartDate("21", VALIDFROMDATE, pageRequest);
+        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate(NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
+        final Page<PriceListingByStartDate> listingResponse = priceListPriceRetriever.getPricesByStartDate("21", VALIDFROMDATE, VALIDTODATE, pageRequest);
         assertThat(listingResponse.getTotalElements(), is(2L));
     }
 

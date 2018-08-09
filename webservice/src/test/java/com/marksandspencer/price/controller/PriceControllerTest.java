@@ -99,8 +99,6 @@ public class PriceControllerTest {
 
     private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
 
-    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21/2016-08-07?page=0&size=2";
-
     private static final String RETAIL_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/12345";
 
     private static final String RETAIL_PRICE_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/01";
@@ -149,6 +147,9 @@ public class PriceControllerTest {
 
     private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
+    private static final LocalDate VALIDTODATE = LocalDate.parse("2018-08-07");
+
+    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
 
     @Before
     public void setup() {
@@ -732,11 +733,9 @@ public class PriceControllerTest {
 
         PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
 
-        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
+        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-               // .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
-               // .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
                 .when()
                 .get(PRICE_LIST_PATH)
                 .then()
