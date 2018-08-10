@@ -25,7 +25,7 @@ public class ParallelPriceQueryHelperTest {
 
     private final String dbQueryForPriceListId = "{"
             + "'$unwind':'$priceHierarchies'}#"
-            + "{'$match':{'priceHierarchies.nodeId':'" + priceRequest.getPriceListId() + "'}}#"
+            + "{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}#"
             + "{'$unwind':'$priceHierarchies.priceByUnitOfPriceList'}#"
             + "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#"
 
