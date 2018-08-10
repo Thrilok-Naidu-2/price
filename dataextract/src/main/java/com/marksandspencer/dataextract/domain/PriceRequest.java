@@ -13,6 +13,8 @@ public class PriceRequest {
 
     private String queryType;
 
+    private String allowDiskUse;
+
     public String getPriceListId() {
         return priceListId;
     }
@@ -51,5 +53,13 @@ public class PriceRequest {
 
     public void setQueryType(final String queryType) {
         this.queryType = queryType;
+    }
+
+    public String getAllowDiskUse() {
+        return allowDiskUse;
+    }
+
+    public void setAllowDiskUse(String allowDiskUse) {
+        this.allowDiskUse = allowDiskUse;
     }
 }
