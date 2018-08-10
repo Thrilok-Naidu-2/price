@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mns:MnSDocument xmlns:mns="http://www.marksandspencer.com/common/envelope/v2">
+    <mns:Header>
+        <EnvelopeVersion>2.0</EnvelopeVersion>
+        <Language>en-GB</Language>
+        <MessageId>b4f849617b9711e8ad6900001a80b5be</MessageId>
+        <CorrelationId>0000001261199301</CorrelationId>
+        <CreatedTimestamp>2018-06-29T12:44:46</CreatedTimestamp>
+        <SequenceId>0</SequenceId>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I0882</InterfaceId>
+        <InterfaceName>SAP Franchise</InterfaceName>
+        <PayloadName>SAP Franchise</PayloadName>
+        <BatchMessageCount>1</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+        <mns:Filter>
+            <Level1>I0882</Level1>
+            <Level2>/FRANCHISE_MANIFEST/SAP/I0882/ES</Level2>
+        </mns:Filter>
+    </mns:Header>
+    <mns:Payload>
+        <mns:ZSDB_FDS>
+            <IDOC BEGIN="1">
+                <EDI_DC40 SEGMENT="1">
+                    <TABNAM>EDI_DC40</TABNAM>
+                    <MANDT>400</MANDT>
+                    <DOCNUM>0000001261199301</DOCNUM>
+                    <DOCREL>731</DOCREL>
+                    <STATUS>30</STATUS>
+                    <DIRECT>1</DIRECT>
+                    <OUTMOD>4</OUTMOD>
+                    <IDOCTYP>ZSDB_FDS</IDOCTYP>
+                    <MESTYP>ZSD_FDS</MESTYP>
+                    <SNDPOR>SAPFCJ</SNDPOR>
+                    <SNDPRT>LS</SNDPRT>
+                    <SNDPRN>FCJCLNT400</SNDPRN>
+                    <RCVPOR>SAPFQP</RCVPOR>
+                    <RCVPRT>LS</RCVPRT>
+                    <RCVPRN>FXJCLNT470</RCVPRN>
+                    <CREDAT>20180629</CREDAT>
+                    <CRETIM>124446</CRETIM>
+                    <SERIAL>20180629123459</SERIAL>
+                </EDI_DC40>
+                <Z1MD_HEADER_FP SEGMENT="1">
+                    <FP_SITE_CAT>ES</FP_SITE_CAT>
+                    <STATIM>01.06.2018 00:00:00</STATIM>
+                    <ENDTIM>29.06.2018 23:59:59</ENDTIM>
+                    <Z1MD_INTERFACE SEGMENT="1">
+                        <INTERFACE>I0016</INTERFACE>
+                        <MESTYP>ARTMAS</MESTYP>
+                        <IDOCTP>ZMDB_ARTMAS05</IDOCTP>
+                        <DIRECT>1</DIRECT>
+                        <IDOC_COUNT>9371</IDOC_COUNT>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934289</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070301</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060029668</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934288</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070301</CRETIM>
+                            <ARTL_CAT>00-Single article</ARTL_CAT>
+                            <ARTICLE>000000000020085678</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934290</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070301</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060020933</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934291</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070301</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019397</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934287</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070300</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060020028</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934286</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070300</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019396</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934285</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070259</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019395</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934284</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070259</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019646</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934283</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070259</CRETIM>
+                            <ARTL_CAT>01-Generic article</ARTL_CAT>
+                            <ARTICLE>000000000020041885</ARTICLE>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020041885001</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020041885002</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020041885003</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020041885004</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020041885005</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020041885006</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020041885007</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020041885008</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020041885009</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934292</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070301</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000021106191</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934293</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070302</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000021105975</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934294</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070302</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019401</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934295</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070303</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060023640</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934296</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070303</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019402</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934297</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070304</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060032255</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934298</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070304</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060020046</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934299</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070304</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060031699</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934300</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070304</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060023917</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934282</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070258</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000021126754</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934281</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070258</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000021106047</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934280</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070258</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000021106312</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934279</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070258</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019394</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934278</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070257</CRETIM>
+                            <ARTL_CAT>00-Single article</ARTL_CAT>
+                            <ARTICLE>000000000060000171</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934277</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070257</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019392</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934276</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070256</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019390</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934275</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070255</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019389</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934274</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070254</CRETIM>
+                            <ARTL_CAT>01-Generic article</ARTL_CAT>
+                            <ARTICLE>000000000020031060</ARTICLE>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020031060001</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020031060002</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020031060003</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020031060004</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020031060005</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934273</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070254</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000021105972</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934272</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070253</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000021106171</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934271</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070251</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019388</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934270</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070251</CRETIM>
+                            <ARTL_CAT>01-Generic article</ARTL_CAT>
+                            <ARTICLE>000000000020024520</ARTICLE>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020024520001</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020024520002</VARIANT>
+                            </Z1MD_ART_VARKEY>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934269</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070250</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000021106044</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934268</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070250</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000021106303</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934267</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070250</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019386</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934266</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070249</CRETIM>
+                            <ARTL_CAT>00-Single article</ARTL_CAT>
+                            <ARTICLE>000000000022510812</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934265</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070249</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019385</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934301</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070305</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060019411</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001260934337</IDOC_NO>
+                            <CREDAT>20180122</CREDAT>
+                            <CRETIM>070315</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060032326</ARTICLE>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_ARTICLE_STATS SEGMENT="1">
+                            <GENERIC_ART_CNT>2558</GENERIC_ART_CNT>
+                            <VAR_ARTCNT>18961</VAR_ARTCNT>
+                            <SINGLE_SS_ART_COUNT>6222</SINGLE_SS_ART_COUNT>
+                        </Z1MD_ARTICLE_STATS>
+                    </Z1MD_INTERFACE>
+                </Z1MD_HEADER_FP>
+            </IDOC>
+        </mns:ZSDB_FDS>
+    </mns:Payload>
+</mns:MnSDocument>

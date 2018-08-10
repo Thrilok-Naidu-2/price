@@ -1,0 +1,71 @@
+package com.marksandspencer.extractor.processor;
+
+
+import com.marksandspencer.extractor.domain.kafka.I0882Message;
+import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
+import com.marksandspencer.extractor.repository.PriceRepository;
+
+import com.marksandspencer.helper.price.DataReconciliationHelper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Component
+@Qualifier("PriceDataIntegrityProcessor")
+public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
+
+    @Autowired
+    PriceRepository priceRepository;
+
+    public PriceDataIntegrityProcessor(final PriceRepository priceRepository) {
+        this.priceRepository = priceRepository;
+    }
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Override
+    public DataIntegrityResult getDataIntegrityResult(I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime) {
+
+        DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+        final I0882Message.MdArticleStats articleStatus = mdInterface.getMdArticleStatus();
+        reconcileIDocDetails(mdInterface, startTime, endTime, dataIntegrityResult);
+        return dataIntegrityResult;
+    }
+
+    private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface , Instant startTime, Instant endTime, DataIntegrityResult dataIntegrityResult) {
+        List<String> iDocsPresentInSapNotInMongo = new ArrayList<>();
+        List<String> iDocsPresentInMongoNotInSap = new ArrayList<>();
+        final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
+        final List<PriceQueryResultSet> priceQueryResultSetList = priceRepository.findintegritydataBetweenDates(startTime, endTime);
+        logger.info("Count of IDocs in Mongo {}", priceQueryResultSetList.size());
+        final List<String> iDocsListFromMongo = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).distinct().collect(Collectors.toList());
+
+        iDocsListFromMongo.sort(null);
+        iDocsListFromSap.sort(null);
+
+        DataReconciliationHelper.compareSortedLists(iDocsListFromSap, iDocsListFromMongo, iDocsPresentInSapNotInMongo, iDocsPresentInMongoNotInSap);
+
+        dataIntegrityResult.setiDocCountInMongo(iDocsListFromMongo.size());
+        dataIntegrityResult.setiDocCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getIdocCount()));
+        dataIntegrityResult.setChangeIndicatorInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getChangeIndicator()).collect(Collectors.toList()));
+        dataIntegrityResult.setPrcDircCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getPriceDirectCount()));
+        dataIntegrityResult.setPriceModifiedCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getPriceModifiedCount()));
+        dataIntegrityResult.setSiteNumInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getPricingSiteNum()).collect(Collectors.toList()));
+        dataIntegrityResult.setChangeIndicatorInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getChangeIndicator()).collect(Collectors.toList()));
+        dataIntegrityResult.setConditionTypeInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getConditionType()).collect(Collectors.toList()));
+        dataIntegrityResult.setUomInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getUom()).collect(Collectors.toList()));
+        dataIntegrityResult.setPriceQueryResultSetList(priceQueryResultSetList);
+        dataIntegrityResult.setAdditionalIDocsInMongo(iDocsPresentInMongoNotInSap);
+        dataIntegrityResult.setAdditionalIDocsInSap(iDocsPresentInSapNotInMongo);
+    }
+
+
+}

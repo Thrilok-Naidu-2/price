@@ -1,0 +1,55 @@
+package com.marksandspencer.helper.price;
+
+import com.google.common.collect.Iterators;
+import com.google.common.collect.PeekingIterator;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAccessor;
+import java.util.Collection;
+
+
+public class DataReconciliationHelper {
+
+	/*
+	* This method accepts four lists as inputs.
+	* list1 and list2 will be compared for each values.
+	* results of comparison will be stored in onlyInList1 and onlyInList2
+	* */
+	public static <T extends Comparable<? super T>> void compareSortedLists(
+			Iterable<T> list1, Iterable<T> list2,
+			Collection<T> onlyInList1, Collection<T> onlyInList2) {
+		PeekingIterator<T> it1 = Iterators.peekingIterator(list1.iterator());
+		PeekingIterator<T> it2 = Iterators.peekingIterator(list2.iterator());
+		while (it1.hasNext() && it2.hasNext()) {
+			int comp = it1.peek().compareTo(it2.peek());
+			if (comp < 0) {
+				onlyInList1.add(it1.next());
+			} else if (comp > 0) {
+				onlyInList2.add(it2.next());
+			} else /* comp == 0 */ {
+				it1.next();
+				it2.next();
+			}
+		}
+		it1.forEachRemaining(onlyInList1::add);
+		it2.forEachRemaining(onlyInList2::add);
+	}
+
+	public static Instant getInstantForDateTime(String dateTime, String pattern) {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+
+		TemporalAccessor temporalAccessor = formatter.parse(dateTime);
+		LocalDateTime localDateTime = LocalDateTime.from(temporalAccessor);
+		return localDateTime.toInstant(ZoneOffset.UTC);
+	}
+
+	public static long getLongForString(String string) {
+		if (string != null && !string.isEmpty()) {
+			return Long.parseLong(string);
+		}
+		return 0L;
+	}
+}

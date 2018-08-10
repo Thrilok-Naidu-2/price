@@ -1,0 +1,132 @@
+{
+  "$id": "http://example.com/example.json",
+  "type": "object",
+  "definitions": {},
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "properties": {
+    "productId": {
+      "$id": "/properties/productId",
+      "type": "string",
+      "title": "The Productid Schema ",
+      "default": "",
+      "examples": [
+        "0000001261199301"
+      ]
+    },
+    "startTime": {
+      "$id": "/properties/startTime",
+      "type": "string",
+      "title": "The Starttime Schema ",
+      "default": "",
+      "examples": [
+        "2017-06-01T00:00:00.000Z"
+      ]
+    },
+    "endTime": {
+      "$id": "/properties/endTime",
+      "type": "string",
+      "title": "The Endtime Schema ",
+      "default": "",
+      "examples": [
+        "2017-06-01T00:00:00.000Z"
+      ]
+    },
+    "offset": {
+      "$id": "/properties/offset",
+      "type": "string",
+      "title": "The Offset Schema ",
+      "default": "",
+      "examples": [
+        "0"
+      ]
+    },
+    "interfaceType": {
+      "$id": "/properties/interfaceType",
+      "type": "string",
+      "title": "The Interfacetype Schema ",
+      "default": "",
+      "enum": [
+        "I0006",
+        "I0020",
+        "I0036",
+        "I0165",
+        "I0035",
+        "I0160",
+        "I0005",
+        "I0016",
+        "NotDefined"
+      ]
+    },
+    "varArticleCountInMongo": {
+      "$id": "/properties/varArticleCountInMongo",
+      "type": "string",
+      "title": "The Vararticlecountinmongo Schema ",
+      "default": "",
+      "examples": [
+        "18961"
+      ]
+    },
+    "singleArticleCountInSap": {
+      "$id": "/properties/singleArticleCountInSap",
+      "type": "long",
+      "title": "The Singlearticlecountinsap Schema ",
+      "default": "",
+      "examples": [
+        6222
+      ]
+    },
+    "iDocCountInMongo": {
+      "$id": "/properties/iDocCountInMongo",
+      "type": "long",
+      "title": "The Idoccountinmongo Schema ",
+      "default": "",
+      "examples": [
+        0
+      ]
+    },
+    "iDocCountInSap": {
+      "$id": "/properties/iDocCountInSap",
+      "type": "long",
+      "title": "The Idoccountinsap Schema ",
+      "default": "",
+      "examples": [
+        9371
+      ]
+    },
+    "additionalIDocsInSap": {
+      "$id": "/properties/additionalIDocsInSap",
+      "type": "array",
+      "items": {
+        "$id": "/properties/additionalIDocsInSap/items",
+        "type": "string",
+        "title": "The 0th Schema ",
+        "default": "",
+        "examples": [
+          "0000001260934265",
+          "0000001260934337"
+        ]
+      }
+    },
+    "additionalIDocsInMongo": {
+      "$id": "/properties/additionalIDocsInMongo",
+      "type": "array"
+    },
+    "additionalVarArticlesInSap": {
+      "$id": "/properties/additionalVarArticlesInSap",
+      "type": "array"
+    },
+    "additionalVarArticlesInMongo": {
+      "$id": "/properties/additionalVarArticlesInMongo",
+      "type": "array"
+    },
+    "lastUpdatedSource": {
+      "$id": "/properties/lastUpdatedSource",
+      "type": "string",
+      "title": "The Lastupdatedsource Schema ",
+      "default": "",
+      "examples": [
+        "2018-06-29T12:44:46.000Z"
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mns:MnSDocument xmlns:mns="http://www.marksandspencer.com/common/envelope/v2">
+    <mns:Header>
+        <EnvelopeVersion>2.0</EnvelopeVersion>
+        <Language>en-GB</Language>
+        <MessageId>e43744b47de611e8c3b700001a80b5bf</MessageId>
+        <CorrelationId>0000001261199686</CorrelationId>
+        <CreatedTimestamp>2018-07-02T11:56:54</CreatedTimestamp>
+        <SequenceId>0</SequenceId>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I0882</InterfaceId>
+        <InterfaceName>SAP Franchise</InterfaceName>
+        <PayloadName>SAP Franchise</PayloadName>
+        <BatchMessageCount>1</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+        <mns:Filter>
+            <Level1>I0882</Level1>
+            <Level2>/FRANCHISE_MANIFEST/SAP/I0882/ES</Level2>
+        </mns:Filter>
+    </mns:Header>
+    <mns:Payload>
+        <mns:ZSDB_FDS>
+            <IDOC BEGIN="1">
+                <EDI_DC40 SEGMENT="1">
+                    <TABNAM>EDI_DC40</TABNAM>
+                    <MANDT>400</MANDT>
+                    <DOCNUM>0000001261199686</DOCNUM>
+                    <DOCREL>731</DOCREL>
+                    <STATUS>30</STATUS>
+                    <DIRECT>1</DIRECT>
+                    <OUTMOD>4</OUTMOD>
+                    <IDOCTYP>ZSDB_FDS</IDOCTYP>
+                    <MESTYP>ZSD_FDS</MESTYP>
+                    <SNDPOR>SAPFCJ</SNDPOR>
+                    <SNDPRT>LS</SNDPRT>
+                    <SNDPRN>FCJCLNT400</SNDPRN>
+                    <RCVPOR>SAPFQP</RCVPOR>
+                    <RCVPRT>LS</RCVPRT>
+                    <RCVPRN>FXJCLNT470</RCVPRN>
+                    <CREDAT>20180702</CREDAT>
+                    <CRETIM>115654</CRETIM>
+                    <SERIAL>20180702115654</SERIAL>
+                </EDI_DC40>
+                <Z1MD_HEADER_FP SEGMENT="1">
+                    <FP_SITE_CAT>ES</FP_SITE_CAT>
+                    <STATIM>02.07.2018 11:38:49</STATIM>
+                    <ENDTIM>02.07.2018 11:56:54</ENDTIM>
+                    <Z1MD_INTERFACE SEGMENT="1">
+                        <INTERFACE>I0006</INTERFACE>
+                        <MESTYP>CLFMAS</MESTYP>
+                        <IDOCTP>CLFMAS01</IDOCTP>
+                        <CIMTYP>ZMDE_CLFMAS01EXT001</CIMTYP>
+                        <DIRECT>1</DIRECT>
+                        <IDOC_COUNT>1</IDOC_COUNT>
+                        <SITE_COUNT>1</SITE_COUNT>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001261199684</IDOC_NO>
+                            <CREDAT>20180702</CREDAT>
+                            <CRETIM>115156</CRETIM>
+                            <WERKS>1131</WERKS>
+                        </Z1MD_INTERFACEITEM>
+                    </Z1MD_INTERFACE>
+                    <Z1MD_INTERFACE SEGMENT="1">
+                        <INTERFACE>I0006</INTERFACE>
+                        <MESTYP>CLSMAS</MESTYP>
+                        <IDOCTP>CLSMAS03</IDOCTP>
+                        <DIRECT>1</DIRECT>
+                        <IDOC_COUNT>2</IDOC_COUNT>
+                        <CLASS_COUNT>2</CLASS_COUNT>
+                        <CLASS_GROUP_COUNT>1</CLASS_GROUP_COUNT>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001261199682</IDOC_NO>
+                            <CREDAT>20180702</CREDAT>
+                            <CRETIM>115138</CRETIM>
+                            <CLASS>ZTEST_TEST02-Test02</CLASS>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000001261199683</IDOC_NO>
+                            <CREDAT>20180702</CREDAT>
+                            <CRETIM>115138</CRETIM>
+                            <CLASS>ZTEST_TEST03-Test03</CLASS>
+                        </Z1MD_INTERFACEITEM>
+                    </Z1MD_INTERFACE>
+                </Z1MD_HEADER_FP>
+            </IDOC>
+        </mns:ZSDB_FDS>
+    </mns:Payload>
+</mns:MnSDocument>

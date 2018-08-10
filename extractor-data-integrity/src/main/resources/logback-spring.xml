@@ -1,0 +1,75 @@
+<configuration>
+    <!-- These logstash encoders transform the output into JSON -->
+    <appender name="logstashConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <timeZone>UTC</timeZone>
+            <fieldNames>
+                <timestamp>time</timestamp>
+                <message>msg</message>
+                <version>[ignore]</version>
+                <levelValue>[ignore]</levelValue>
+                <thread>[ignore]</thread>
+            </fieldNames>
+            <customFields>{"app": "data-integrity-extractor-service"}</customFields>
+        </encoder>
+    </appender>
+    <!-- elastic Search appender added to move info , debug and trace logs to elastic search and reduce the load on log stash. it wil only be used for inital load extractor run-->
+    <appender name="elasticSearchAppender" class="com.internetitem.logback.elasticsearch.ElasticsearchAppender">
+        <url>http://10.105.206.11:9200/_bulk</url>
+        <index>logs-%date{yyyy-MM-dd}</index>
+        <type>logger</type>
+        <loggerName>data-integrity-extractor-service-logger</loggerName> <!-- optional -->
+        <errorLoggerName>data-integrity-extractor-service-error-logger</errorLoggerName> <!-- optional -->
+        <connectTimeout>30000</connectTimeout> <!-- optional (in ms, default 30000) -->
+        <errorsToStderr>false</errorsToStderr> <!-- optional (default false) -->
+        <includeCallerData>false</includeCallerData> <!-- optional (default false) -->
+        <logsToStderr>false</logsToStderr> <!-- optional (default false) -->
+        <maxQueueSize>104857600</maxQueueSize> <!-- optional (default 104857600) -->
+        <maxRetries>3</maxRetries> <!-- optional (default 3) -->
+        <readTimeout>30000</readTimeout> <!-- optional (in ms, default 30000) -->
+        <sleepTime>250</sleepTime> <!-- optional (in ms, default 250) -->
+        <rawJsonMessage>false</rawJsonMessage> <!-- optional (default false) -->
+        <includeMdc>true</includeMdc> <!-- optional (default false) -->
+        <maxMessageSize>100</maxMessageSize> <!-- optional (default -1 -->
+        <authentication class="com.internetitem.logback.elasticsearch.config.BasicAuthentication" /> <!-- optional -->
+        <properties>
+            <property>
+                <name>host</name>
+                <value>${HOSTNAME}</value>
+                <allowEmpty>false</allowEmpty>
+            </property>
+            <property>
+                <name>severity</name>
+                <value>%level</value>
+            </property>
+            <property>
+                <name>thread</name>
+                <value>%thread</value>
+            </property>
+            <property>
+                <name>stacktrace</name>
+                <value>%ex</value>
+            </property>
+            <property>
+                <name>logger</name>
+                <value>%logger</value>
+            </property>
+        </properties>
+        <headers>
+            <header>
+                <name>Content-Type</name>
+                <value>text/plain</value>
+            </header>
+        </headers>
+    </appender>
+
+    <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
+    <logger name="dataintegrity-extractor-service-aop" additivity="false" level="debug">
+        <appender-ref ref = "logstashConsoleAppender"/>
+        <appender-ref ref = "elasticSearchAppender"/>
+    </logger>
+    <root level="INFO">
+        <appender-ref ref = "logstashConsoleAppender"/>
+        <appender-ref ref = "elasticSearchAppender"/>
+    </root>
+</configuration>
