@@ -132,14 +132,11 @@ public class DataExtractStatusHelper {
     }
 
     private boolean isOldDataExtractTime(final DataExtractStatus dataExtractStatus) {
-        if (isDataExtractWithExtractTime(dataExtractStatus)) {
-            return isOldTime(dataExtractStatus.getExtractTime());
-        }
-        return isDataExtractWithExtractTime(dataExtractStatus) ? isOldTime(dataExtractStatus.getExtractTime()) : true;
+        return !isDataExtractWithExtractTime(dataExtractStatus) || isOldTime(dataExtractStatus.getExtractTime());
     }
 
     private boolean isOldDataExtractHeartbeat(final DataExtractStatus dataExtractStatus) {
-        return isDataExtractWithHeartbeat(dataExtractStatus) ? isOldTime(dataExtractStatus.getHeartbeat()) : true;
+        return !isDataExtractWithHeartbeat(dataExtractStatus) || isOldTime(dataExtractStatus.getHeartbeat());
     }
 
     private boolean isDataExtractWithHeartbeat(final DataExtractStatus dataExtractStatus) {
