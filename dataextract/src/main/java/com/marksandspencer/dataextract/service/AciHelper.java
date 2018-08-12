@@ -96,6 +96,7 @@ public class AciHelper {
         aciEnvironmentVariable.put("endPointSuffix", endPointSuffix);
         aciEnvironmentVariable.put("statusId", statusId);
         aciEnvironmentVariable.put("query", priceRequest.getDbQuery());
+        aciEnvironmentVariable.put("allowDiskUse", priceRequest.getAllowDiskUse());
         return aciEnvironmentVariable;
     }
 
