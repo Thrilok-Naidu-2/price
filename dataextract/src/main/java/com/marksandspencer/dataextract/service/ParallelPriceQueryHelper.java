@@ -59,7 +59,7 @@ public class ParallelPriceQueryHelper {
 
                     + "{'$group': {"
                     + "'_id':'$_id',"
-                    + "'priceHierarchies':{'$push':'$priceHierarchies'}"
+                    + "'priceHierarchies':{'$push':'$priceHierarchies'},"
                     + "'priceByCurrency':{'$push':'$priceByCurrency'}"
                     + "}}#"
 
