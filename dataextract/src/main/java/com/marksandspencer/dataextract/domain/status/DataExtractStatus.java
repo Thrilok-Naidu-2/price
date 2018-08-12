@@ -10,11 +10,12 @@ import java.time.Instant;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl) {
+    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl, Instant heartbeat) {
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
         this.extractUrl = extractUrl;
+        this.heartbeat = heartbeat;
     }
 
     @Id
@@ -27,6 +28,8 @@ public class DataExtractStatus {
     private ExtractStatus extractStatus;
 
     private String extractUrl;
+
+    private Instant heartbeat;
 
     private String blobName;
 
@@ -72,6 +75,13 @@ public class DataExtractStatus {
         this.extractUrl = extractUrl;
     }
 
+    public Instant getHeartbeat() {
+        return heartbeat;
+    }
+
+    public void setHeartbeat(Instant heartbeat) {
+        this.heartbeat = heartbeat;
+    }
 
     public String getBlobName() {
         return blobName;
@@ -125,6 +135,7 @@ public class DataExtractStatus {
                 + ", extractTime=" + extractTime
                 + ", extractStatus=" + extractStatus
                 + ", extractUrl='" + extractUrl + '\''
+                + ", heartbeat=" + heartbeat + '\''
                 + ", blobName='" + blobName + '\''
                 + ", zippedBlobName='" + zippedBlobName + '\''
                 + '}';
