@@ -22,7 +22,6 @@ public class ParallelPriceQueryHelper {
                     + "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#"
 
                     + "{'$addFields': {"
-                    + "'productId': '$_id',"
                     + "'priceHierarchies.unitOfPrice':'$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
                     + "'priceByCurrency': {"
                     + "'$arrayElemAt': ["
@@ -39,32 +38,32 @@ public class ParallelPriceQueryHelper {
                     + "'input':'$priceByCurrency.mergedPriceInfoList',"
                     + "'as':'priceInfoList',"
                     + "'in': {"
-                    + "'amount': '$$priceInfoList.amount',"
-                    + "'conditonType': '$$priceInfoList.conditonType',"
-                    + "'conditonTypeSap': '$$priceInfoList.conditonTypeSap',"
+                    + "'amount': '$$$priceInfoList.amount',"
+                    + "'conditonType': '$$$priceInfoList.conditonType',"
+                    + "'conditonTypeSap': '$$$priceInfoList.conditonTypeSap',"
 
                     + "'validFrom': {"
                     + "'$dateToString': {"
                     + "'format': '%Y-%m-%d',"
-                    + "'date': '$$priceInfoList.validFrom'"
+                    + "'date': '$$$$priceInfoList.validFrom'"
                     + "}},"
 
                     + "'validTo': {"
                     + "'$dateToString': {"
                     + "'format': '%Y-%m-%d',"
-                    + "'date': '$$priceInfoList.validTo'"
+                    + "'date': '$$$priceInfoList.validTo'"
                     + "}},"
 
-                    + "'markdownIndicator': '$$priceInfoList.markdownIndicator',"
-                    + "'unitQty': '$$priceInfoList.unitQty'"
+                    + "'markdownIndicator': '$$$priceInfoList.markdownIndicator',"
+                    + "'unitQty': '$$$priceInfoList.unitQty'"
 
                     + "}}}}}#"
 
                     + "{'$group': {"
-                    + "'_id':'$productId',"
-                    + "'priceHierarchies':{'$push':'$priceHierarchies'},"
-                    + "'priceByCurrency':{'$push':'$priceByCurrency'},"
-                    + "}},"
+                    + "'_id':'$_id',"
+                    + "'priceHierarchies':{'$push':'$priceHierarchies'}"
+                    + "'priceByCurrency':{'$push':'$priceByCurrency'}"
+                    + "}}#"
 
                     + "{'$addFields':{'priceHierarchies.priceByCurrency': '$priceByCurrency','productId':'$_id'}}#"
 
