@@ -22,15 +22,12 @@ public class ParallelPriceQueryHelper {
                     + "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#"
 
                     + "{'$addFields': {"
-                    + "'priceHierarchies.unitOfPrice':'$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
                     + "'priceByCurrency': {"
                     + "'$arrayElemAt': ["
                     + "'$priceHierarchies.priceByUnitOfPriceList.priceByCurrency', 0"
                     + "]"
                     + "}}"
                     + "}#"
-
-                    + "{'$addFields':{'priceByCurrency.priceInfoList': '$priceHierarchies.priceByCurrency.mergedPriceInfoList'}}#"
 
                     + "{'$addFields': {"
                     + "'priceByCurrency.priceInfoList': {"
@@ -39,6 +36,7 @@ public class ParallelPriceQueryHelper {
                     + "'as':'priceInfoList',"
                     + "'in': {"
                     + "'amount': '$$$priceInfoList.amount',"
+                    + "'unitOfPrice': '$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
                     + "'conditonType': '$$$priceInfoList.conditonType',"
                     + "'conditonTypeSap': '$$$priceInfoList.conditonTypeSap',"
 
