@@ -7,6 +7,8 @@
 .idea/
 webservice/build
 webservice/out
+webservice-meta/build
+webservice-meta/out
 stackTest/build
 stacktest/out
 dataextract/build
@@ -21,6 +23,7 @@ outofsequence-processor/out
 /extractor-wholesaleprice/src/main/resources/application-credentials.yml
 /outofsequence-processor/src/main/resources/application-credentials.yml
 /webservice/src/main/resources/application-credentials.yml
+/webservice-meta/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/application-credentials.yml
 /infra/helm/price-service-jmsbridge/credentials_dev.yaml
 /infra/helm/price-service-jmsbridge/credentials_prod.yaml
@@ -36,4 +39,6 @@ price-service.iml
 /webservice/node_modules
 /webservice/package-lock.json
 /webservice/package.json
+/webservice-meta/package-lock.json
+/webservice-meta/package.json
 /resources/contract/raml-deref
