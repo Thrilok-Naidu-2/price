@@ -22,8 +22,6 @@ public class ParallelPriceQueryHelper {
                     + "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#"
 
                     + "{'$addFields': {"
-                    + "'productId': '$_id',"
-                    + "'priceHierarchies.unitOfPrice':'$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
                     + "'priceByCurrency': {"
                     + "'$arrayElemAt': ["
                     + "'$priceHierarchies.priceByUnitOfPriceList.priceByCurrency', 0"
@@ -31,40 +29,39 @@ public class ParallelPriceQueryHelper {
                     + "}}"
                     + "}#"
 
-                    + "{'$addFields':{'priceByCurrency.priceInfoList': '$priceHierarchies.priceByCurrency.mergedPriceInfoList'}}#"
-
                     + "{'$addFields': {"
                     + "'priceByCurrency.priceInfoList': {"
                     + "'$map': {"
                     + "'input':'$priceByCurrency.mergedPriceInfoList',"
                     + "'as':'priceInfoList',"
                     + "'in': {"
-                    + "'amount': '$$priceInfoList.amount',"
-                    + "'conditonType': '$$priceInfoList.conditonType',"
-                    + "'conditonTypeSap': '$$priceInfoList.conditonTypeSap',"
+                    + "'amount': '$$$priceInfoList.amount',"
+                    + "'unitOfPrice': '$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
+                    + "'conditonType': '$$$priceInfoList.conditonType',"
+                    + "'conditonTypeSap': '$$$priceInfoList.conditonTypeSap',"
 
                     + "'validFrom': {"
                     + "'$dateToString': {"
                     + "'format': '%Y-%m-%d',"
-                    + "'date': '$$priceInfoList.validFrom'"
+                    + "'date': '$$$$priceInfoList.validFrom'"
                     + "}},"
 
                     + "'validTo': {"
                     + "'$dateToString': {"
                     + "'format': '%Y-%m-%d',"
-                    + "'date': '$$priceInfoList.validTo'"
+                    + "'date': '$$$priceInfoList.validTo'"
                     + "}},"
 
-                    + "'markdownIndicator': '$$priceInfoList.markdownIndicator',"
-                    + "'unitQty': '$$priceInfoList.unitQty'"
+                    + "'markdownIndicator': '$$$priceInfoList.markdownIndicator',"
+                    + "'unitQty': '$$$priceInfoList.unitQty'"
 
                     + "}}}}}#"
 
                     + "{'$group': {"
-                    + "'_id':'$productId',"
+                    + "'_id':'$_id',"
                     + "'priceHierarchies':{'$push':'$priceHierarchies'},"
-                    + "'priceByCurrency':{'$push':'$priceByCurrency'},"
-                    + "}},"
+                    + "'priceByCurrency':{'$push':'$priceByCurrency'}"
+                    + "}}#"
 
                     + "{'$addFields':{'priceHierarchies.priceByCurrency': '$priceByCurrency','productId':'$_id'}}#"
 

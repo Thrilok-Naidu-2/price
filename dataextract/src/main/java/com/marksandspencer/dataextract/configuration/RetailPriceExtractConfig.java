@@ -71,17 +71,18 @@ public class RetailPriceExtractConfig {
 
 	@Bean
 	public ResponseBuilder retailPriceResponseBuilder(DataExtractTimeUtils retailPriceExtractDataExtractTimeUtils,
-	                                                  @Qualifier(value = "retailPriceBlobManagerJson") BlobManager retailPriceBlobManagerJson,
-	                                                  @Qualifier(value = "retailPriceBlobManagerZipped") BlobManager retailPriceBlobManagerZipped) {
+													  @Qualifier(value = "retailPriceBlobManagerJson") BlobManager retailPriceBlobManagerJson,
+													  @Qualifier(value = "retailPriceBlobManagerZipped") BlobManager retailPriceBlobManagerZipped) {
 		return new ResponseBuilder(retailPriceExtractDataExtractTimeUtils, retailPriceBlobManagerJson, retailPriceBlobManagerZipped);
 	}
 
 	@Bean
 	public DataExtractStatusHelper retailPriceExtractDataExtractStatusHelper(
 			DataExtractStatusRepository dataExtractStatusRepository,
-			DataExtractTimeUtils retailPriceExtractDataExtractTimeUtils) {
+			DataExtractTimeUtils retailPriceExtractDataExtractTimeUtils,
+			ParallelExtractProcessingConfig parallelExtractProcessingConfig) {
 
-		return new DataExtractStatusHelper(dataExtractStatusRepository, retailPriceExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME);
+		return new DataExtractStatusHelper(dataExtractStatusRepository, retailPriceExtractDataExtractTimeUtils, EXTRACT_STATUS_RECORD_NAME, parallelExtractProcessingConfig);
 	}
 
 	@Bean
