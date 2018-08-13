@@ -89,7 +89,7 @@ storage:
 azure:
   containerinstance:
     aciName:  price
-    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.0
+    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.8
     imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
     imageRegistryUserId:  enterprise-services-botman
     resourceGroupName:  localaciresourcegroup
@@ -111,11 +111,11 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
       database: stage-es-0001
-      retailCollectionName: Price_v22
+      retailCollectionName: Price_v24
       wholesaleCollectionName: Price_Wholesale_v16
       CostPriceCollectionName: Price_Cost
       authentication-database: admin
