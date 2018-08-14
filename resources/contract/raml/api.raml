@@ -118,8 +118,8 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              type: !include responses/get-price-listing-200.schema.json
-              example: !include responses/get-price-listing-200.example.json
+              type: !include responses/get-price-listing-paging-200.schema.json
+              example: !include responses/get-price-listing-paging-200.example.json
 /retailPrice:
   description: |
     This returns the price records as set up by the user against the price hierarchy - i.e. a price per:

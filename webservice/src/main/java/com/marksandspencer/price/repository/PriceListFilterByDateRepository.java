@@ -51,7 +51,11 @@ public class PriceListFilterByDateRepository {
         operations.add(project().and("$nodeId").as("nodeId")
                 .and("$level").as("level")
                 .and("$currency").as("currency")
-                .and("vkp0AndVka0PriceInfoList").as("priceInfo"));
+                .and("$vkp0AndVka0PriceInfoList.validFrom").as("validFrom")
+                .and("$vkp0AndVka0PriceInfoList.validTo").as("validTo")
+                .and("$vkp0AndVka0PriceInfoList.conditionType").as("conditionType")
+                .and("$vkp0AndVka0PriceInfoList.markdownIndicator").as("markdownIndicator")
+                .and("$vkp0AndVka0PriceInfoList.amount").as("amount"));
         operations.add(skip(Long.valueOf(pageable.getPageNumber() * pageable.getPageSize())));
         operations.add(limit(pageable.getPageSize()));
         return mongoTemplate.aggregate(newAggregation(operations), collectionName, PriceListingByStartDate.class).getMappedResults();
