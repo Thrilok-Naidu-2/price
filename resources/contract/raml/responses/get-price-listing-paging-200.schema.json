@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Provides a listing of prices based on query parameters - start date, end date, currency and price hierarchy",
+	"description": "Provides a listing of prices based on query parameters",
 	"type": "object",
 	"properties": {
 		"content": {
