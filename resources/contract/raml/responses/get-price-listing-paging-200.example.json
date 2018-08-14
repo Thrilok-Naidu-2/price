@@ -3,6 +3,7 @@
       "productId": "000000022492446004",
       "level": "PRICELIST",
       "nodeId": "12",
+      "sapSiteCode": "1234",
       "currency": "EUR",
       "validFrom": "2016-08-06",
       "validTo": "2016-08-06",
