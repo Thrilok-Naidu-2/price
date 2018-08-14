@@ -51,18 +51,19 @@ public class ParallelPriceListController {
     }
 
     @RequestMapping(value = "dataextract/retail", method = RequestMethod.GET)
-    public ResponseEntity getRetailDataExtractForAzure(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.RETAIL, PriceConstants.PRICELISTID, request);
+    public ResponseEntity getRetailDataExtractForAzure(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "isStorePrice", required=false) final boolean isStorePrice ,
+                                                       final HttpServletRequest request) {
+        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.RETAIL, PriceConstants.PRICELISTID, isStorePrice, request);
     }
 
     @RequestMapping(value = "dataextract/wholesale", method = RequestMethod.GET)
     public ResponseEntity getWholesaleDataExtractForAzure(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.WHOLESALE, PriceConstants.PRICELISTID, request);
+        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.WHOLESALE, PriceConstants.PRICELISTID, false, request);
     }
 
     @RequestMapping(value = "dataextract/minPrice", method = RequestMethod.GET)
     public ResponseEntity getMinimumSellingPriceDataExtractForAzure(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.PRICELISTID, request);
+        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.PRICELISTID, false, request);
     }
 
     @RequestMapping(value = "dataextract/costPrice", method = RequestMethod.GET)
@@ -77,8 +78,8 @@ public class ParallelPriceListController {
 
 
 
-    private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final PriceEnums.Group group, final String queryType, final HttpServletRequest request) {
-        final PriceRequest priceRequest = buildPriceRequest(nodeId, group, queryType);
+    private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final PriceEnums.Group group, final String queryType, final boolean isStorePrice, final HttpServletRequest request) {
+        final PriceRequest priceRequest = buildPriceRequest(nodeId, group, queryType, isStorePrice);
         if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
             return getDataExtract(priceRequest, request);
         } else {
@@ -101,12 +102,12 @@ public class ParallelPriceListController {
         parallelPriceQueryHelper.getDbQueryAndUpdate(priceRequest);
     }
 
-    private PriceRequest buildPriceRequest(final String nodeId, final PriceEnums.Group group, final String queryType) {
+    private PriceRequest buildPriceRequest(final String nodeId, final PriceEnums.Group group, final String queryType, final boolean isStorePrice) {
         final PriceRequest priceRequest = new PriceRequest();
         priceRequest.setPriceListId(nodeId);
         priceRequest.setGroup(group);
         priceRequest.setQueryType(queryType);
-
+        priceRequest.setStorePrice(isStorePrice);
         return priceRequest;
     }
 

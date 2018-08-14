@@ -15,6 +15,8 @@ public class PriceRequest {
 
     private String allowDiskUse;
 
+    private boolean isStorePrice;
+
     public String getPriceListId() {
         return priceListId;
     }
@@ -61,5 +63,13 @@ public class PriceRequest {
 
     public void setAllowDiskUse(String allowDiskUse) {
         this.allowDiskUse = allowDiskUse;
+    }
+
+    public boolean isStorePrice() {
+        return isStorePrice;
+    }
+
+    public void setStorePrice(boolean storePrice) {
+        isStorePrice = storePrice;
     }
 }
