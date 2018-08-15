@@ -38,6 +38,7 @@ public class ParallelPriceQueryHelper {
                     + "'amount': '$$$priceInfoList.amount',"
                     + "'unitOfPrice': '$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
                     + "'conditionType': '$$$priceInfoList.conditionType',"
+                    + "'conditionTypeSap': '$$$priceInfoList.conditionTypeSap',"
 
                     + "'validFrom': {"
                     + "'$dateToString': {"
