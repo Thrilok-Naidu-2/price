@@ -65,7 +65,7 @@ public class PriceControllerTest {
 
     private static final String PARAMETER_DATE = "date";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON = "contract/raml/responses/price-listing-by-validfromdate-200.example.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON = "contract/raml/responses/get-price-listing-paging-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
@@ -74,8 +74,6 @@ public class PriceControllerTest {
     private static final String CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON = "contract/raml/responses/get-current-price-200.schema.json";
 
     private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
-
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_LISTING_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-listing-200.example.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON = "contract/raml/responses/get-minprice-200.schema.json";
 
@@ -725,8 +723,6 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
-
-    // new endpoint price listing by valid from date
 
     @Test
     public void shouldGetPriceListingByValidFromDate() {

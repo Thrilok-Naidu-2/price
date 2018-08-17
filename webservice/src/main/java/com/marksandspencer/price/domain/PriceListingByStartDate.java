@@ -3,7 +3,11 @@ package com.marksandspencer.price.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.springframework.data.mongodb.core.mapping.Field;
+
+import java.time.LocalDate;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
@@ -11,7 +15,10 @@ import org.springframework.data.mongodb.core.mapping.Field;
         "level",
         "nodeId",
         "currency",
-        "priceInfo"
+        "validFrom",
+        "validTo",
+        "conditionType",
+        "amount"
         })
 public class PriceListingByStartDate {
 
@@ -28,12 +35,26 @@ public class PriceListingByStartDate {
     private String nodeId;
 
     @JsonProperty
-    @Field("priceInfo")
-    private PriceInfo priceInfo;
-
-    @JsonProperty
     @Field("currency")
     private String currency;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @Field(value = "validFrom")
+    private LocalDate validFrom;
+
+    @JsonProperty
+    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @Field(value = "validTo")
+    private LocalDate validTo;
+
+    @JsonProperty
+    @Field(value = "conditionType")
+    private PriceEnums.ConditionType conditionType;
+
+    @JsonProperty
+    @Field(value = "amount")
+    private String amount;
 
     public String getProductId() {
         return productId;
@@ -59,12 +80,36 @@ public class PriceListingByStartDate {
         this.nodeId = nodeId;
     }
 
-    public PriceInfo getPriceInfo() {
-        return priceInfo;
+    public LocalDate getValidFrom() {
+        return validFrom;
     }
 
-    public void setPriceInfo(PriceInfo priceInfo) {
-        this.priceInfo = priceInfo;
+    public void setValidFrom(final LocalDate validFrom) {
+        this.validFrom = validFrom;
+    }
+
+    public LocalDate getValidTo() {
+        return validTo;
+    }
+
+    public void setValidTo(final LocalDate validTo) {
+        this.validTo = validTo;
+    }
+
+    public PriceEnums.ConditionType getConditionType() {
+        return conditionType;
+    }
+
+    public void setConditionType(final PriceEnums.ConditionType conditionType) {
+        this.conditionType = conditionType;
+    }
+
+    public String getAmount() {
+        return amount;
+    }
+
+    public void setAmount(String amount) {
+        this.amount = amount;
     }
 
     public String getCurrency() {

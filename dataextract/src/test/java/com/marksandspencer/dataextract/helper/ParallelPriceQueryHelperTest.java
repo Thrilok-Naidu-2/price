@@ -45,8 +45,8 @@ public class ParallelPriceQueryHelperTest {
             + "'in': {"
             + "'amount': '$$$priceInfoList.amount',"
             + "'unitOfPrice': '$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
-            + "'conditonType': '$$$priceInfoList.conditonType',"
-            + "'conditonTypeSap': '$$$priceInfoList.conditonTypeSap',"
+            + "'conditionType': '$$$priceInfoList.conditionType',"
+            + "'conditionTypeSap': '$$$priceInfoList.conditionTypeSap',"
 
             + "'validFrom': {"
             + "'$dateToString': {"
