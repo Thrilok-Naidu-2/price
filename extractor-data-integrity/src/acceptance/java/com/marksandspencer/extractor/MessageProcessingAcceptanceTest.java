@@ -39,15 +39,15 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public class MessageProcessingAcceptanceTest {
 
-	private static final String FILE_NAME_PRODUCT = "sample-I0016.xml";
+	private static final String FILE_NAME_PRICE = "sample-I0020.xml";
 
 	private static final String FILE_NAME_LOCATION = "sample-I0006.xml";
 
-	public static final String FILE_NAME_PRODUCT_MD_INTERFACE_MISSING = "sample-I0016-mdinterface-missing.xml";
+	public static final String FILE_NAME_PRICE_MD_INTERFACE_MISSING = "sample-I0020-mdinterface-missing.xml";
 
-	public static final String FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0016-daterange-exceeds-maximum.xml";
+	public static final String FILE_NAME_PRICE_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0020-daterange-exceeds-maximum.xml";
 
-	public static final String FILE_NAME_PRODUCT_INVALID_FRANCHISE_NAME = "sample-I0020-invalid-franchise.xml";
+	public static final String FILE_NAME_PRICE_INVALID_FRANCHISE_NAME = "sample-I0020-invalid-franchise.xml";
 
 	@Value("${kafka.topic}")
 	private String topic;
@@ -90,32 +90,20 @@ public class MessageProcessingAcceptanceTest {
 	}
 
 	@Test
-	public void shouldAddOneDataIntegrityResultsForProductFromKafkaMessage() throws InterruptedException {
-		addMessageToKafkaFromFile(FILE_NAME_PRODUCT);
+	public void shouldAddOneDataIntegrityResultsForPriceFromKafkaMessage() throws InterruptedException {
+		addMessageToKafkaFromFile(FILE_NAME_PRICE);
 
 		getDataIntegrityResultsList();
 
 		assertNumberOfRepositoryEntries(1);
 
-		assertProductData();
-	}
-
-
-	@Test
-	public void shouldAddTwoDataIntegrityResultsForLocationFromKafkaMessage() throws InterruptedException {
-		addMessageToKafkaFromFile(FILE_NAME_LOCATION);
-
-		getDataIntegrityResultsList();
-
-		assertNumberOfRepositoryEntries(2);
-
-		assertLocationData();
+		assertPriceData();
 	}
 
 
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithoutMdInterfaceFromKafkaMessage() throws InterruptedException {
-		addMessageToKafkaFromFile(FILE_NAME_PRODUCT_MD_INTERFACE_MISSING);
+		addMessageToKafkaFromFile(FILE_NAME_PRICE_MD_INTERFACE_MISSING);
 
 		getDataIntegrityResultsList();
 
@@ -125,7 +113,7 @@ public class MessageProcessingAcceptanceTest {
 
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithDateRangeExceedsMaximumFromKafkaMessage() throws InterruptedException {
-		addMessageToKafkaFromFile(FILE_NAME_PRODUCT_DATE_RANGE_EXCEEDS_MAXIMUM);
+		addMessageToKafkaFromFile(FILE_NAME_PRICE_DATE_RANGE_EXCEEDS_MAXIMUM);
 
 		getDataIntegrityResultsList();
 
@@ -134,7 +122,7 @@ public class MessageProcessingAcceptanceTest {
 
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithInvalidFranchiseNameFromKafkaMessage() throws InterruptedException {
-		addMessageToKafkaFromFile(FILE_NAME_PRODUCT_INVALID_FRANCHISE_NAME);
+		addMessageToKafkaFromFile(FILE_NAME_PRICE_INVALID_FRANCHISE_NAME);
 
 		getDataIntegrityResultsList();
 
@@ -145,19 +133,12 @@ public class MessageProcessingAcceptanceTest {
 		dataIntegrityResults = dataIntegrityRepository.findAll();
 	}
 
-	private void assertProductData() {
-		assertEquals(0L, dataIntegrityResults.get(0).getiDocCountInMongo());
-		assertEquals(InterfaceType.I0016, dataIntegrityResults.get(0).getInterfaceType());
-		assertEquals(9371L, dataIntegrityResults.get(0).getiDocCountInSap());
-	}
 
-	private void assertLocationData() {
-		assertEquals(InterfaceType.I0006, dataIntegrityResults.get(0).getInterfaceType());
-		assertEquals(InterfaceType.I0006, dataIntegrityResults.get(1).getInterfaceType());
-		assertEquals("CLFMAS01_0000001261199686", dataIntegrityResults.get(0).getSourceTransactionId());
-		assertEquals("CLSMAS03_0000001261199686", dataIntegrityResults.get(1).getSourceTransactionId());
-		assertEquals(null, dataIntegrityResults.get(0).getAdditionalIDocsInSap());
-		assertEquals(null, dataIntegrityResults.get(1).getAdditionalIDocsInSap());
+	private void assertPriceData() {
+		assertEquals(InterfaceType.I0020, dataIntegrityResults.get(0).getInterfaceType());
+		assertEquals("WBBDLD05_0000001261206889", dataIntegrityResults.get(0).getSourceTransactionId());
+		assertEquals(2, dataIntegrityResults.get(0).getAdditionalIDocsInSap().size());
+		/*assertEquals(null, dataIntegrityResults.get(1).getAdditionalIDocsInSap());*/
 	}
 
 

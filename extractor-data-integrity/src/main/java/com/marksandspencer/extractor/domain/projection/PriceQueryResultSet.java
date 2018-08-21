@@ -15,6 +15,9 @@ public class PriceQueryResultSet {
 
     private  String unitOfPrice;
 
+    private String productId;
+
+
     public String getIdocNumber() {
         return idocNumber;
     }
@@ -53,6 +56,14 @@ public class PriceQueryResultSet {
 
     public void setUnitOfPrice(String unitOfPrice) {
         this.unitOfPrice = unitOfPrice;
+    }
+
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(String productId) {
+        this.productId = productId;
     }
 
 

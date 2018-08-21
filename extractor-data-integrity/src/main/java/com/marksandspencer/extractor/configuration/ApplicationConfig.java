@@ -34,6 +34,10 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.priceCollectionName}")
 	private String priceCollectionName;
 
+
+	@Value("${spring.data.mongodb.wholeSalePriceCollectionName}")
+	private String wholeSalePriceCollectionName;
+
 	@Bean
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
 		if (securityConfig.getAzureConn()) {
@@ -78,5 +82,13 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	public void setPriceCollectionName(String priceCollectionName) {
 		this.priceCollectionName = priceCollectionName;
+	}
+
+	public String getWholeSalePriceCollectionName() {
+		return wholeSalePriceCollectionName;
+	}
+
+	public void setWholesalePriceCollectionName(String wholeSalePriceCollectionName) {
+		this.wholeSalePriceCollectionName = wholeSalePriceCollectionName;
 	}
 }

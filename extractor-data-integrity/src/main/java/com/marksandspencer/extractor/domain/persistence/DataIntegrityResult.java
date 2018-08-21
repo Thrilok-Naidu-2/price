@@ -65,6 +65,9 @@ public class DataIntegrityResult {
 	private List<String> siteNumInSap;
 
 	@JsonProperty
+	private List<String> priceListFromSiteNuminSap;
+
+	@JsonProperty
 	private List<String> changeIndicatorInSap;
 
 	@JsonProperty
@@ -74,7 +77,7 @@ public class DataIntegrityResult {
 	private List<String> uomInSap;
 
 	@JsonProperty
-	private List<PriceQueryResultSet> priceQueryResultSetList;
+	private List<PriceQueryResultSet> priceDataSavedInDb;
 
 
 	@JsonProperty
@@ -229,14 +232,21 @@ public class DataIntegrityResult {
 		this.uomInSap = uomInSap;
 	}
 
-	public List<PriceQueryResultSet> getPriceQueryResultSetList() {
-		return priceQueryResultSetList;
+	public List<PriceQueryResultSet> getPriceDataSavedInDb() {
+		return priceDataSavedInDb;
 	}
 
-	public void setPriceQueryResultSetList(List<PriceQueryResultSet> priceQueryResultSetList) {
-		this.priceQueryResultSetList = priceQueryResultSetList;
+	public void setPriceDataSavedInDb(List<PriceQueryResultSet> priceDataSavedInDb) {
+		this.priceDataSavedInDb = priceDataSavedInDb;
 	}
 
+	public List<String> getPriceListFromSiteNuminSap() {
+		return priceListFromSiteNuminSap;
+	}
+
+	public void setPriceListFromSiteNuminSap(List<String> priceListFromSiteNuminSap) {
+		this.priceListFromSiteNuminSap = priceListFromSiteNuminSap;
+	}
 
 
 	@Override

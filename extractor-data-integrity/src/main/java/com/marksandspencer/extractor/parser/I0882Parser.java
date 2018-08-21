@@ -90,10 +90,7 @@ public class I0882Parser {
 		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
 		String sourceTransactionId = getSourceTransactionId(message, mdInterface);
 		try {
-			if (InterfaceType.I0016.value().equals(mdInterface.getInterfaceName())) {
-				// below method will run db queries and compare mongo content and sap message content and share the differences
-				//dataIntegrityResult = productDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
-			} else if ((InterfaceType.I0020.value().equals(mdInterface.getInterfaceName()))) {
+			if ((InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0165.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0036.value().equals(mdInterface.getInterfaceName())) ) {
 				dataIntegrityResult = priceDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 			}
 			//Save basic parsed data

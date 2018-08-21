@@ -32,11 +32,6 @@ public class PriceRepositoryImpl implements PriceRepositoryDistinct {
 
     @Override
     public List<PriceQueryResultSet> findintegritydataBetweenDates(Instant dateFrom, Instant dateTo) {
-        /*Aggregation agg = newAggregation(
-                match(Criteria.where("lastUpdated").gte(dateFrom)
-                        .lt(dateTo))
-
-        );*/
 
         Aggregation agg = newAggregation(
                 unwind("$priceHierarchies"),
@@ -44,7 +39,8 @@ public class PriceRepositoryImpl implements PriceRepositoryDistinct {
                 unwind("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency"),
                 unwind("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList"),
                 match(Criteria.where("priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.lastUpdated").gte(dateFrom).lt(dateTo)),
-                project().and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.idocNumber").as("idocNumber")
+                project().and("$productId").as("productId")
+                        .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.idocNumber").as("idocNumber")
                 .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.lastUpdated").as("lastUpdated")
                 .and("$priceHierarchies.nodeId").as("nodeId")
                 .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.conditionTypeSap").as("conditionTypeSap")
@@ -59,4 +55,7 @@ public class PriceRepositoryImpl implements PriceRepositoryDistinct {
 
         return result;
     }
+
+
+
 }

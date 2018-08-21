@@ -3,6 +3,7 @@ package com.marksandspencer.helper.price;
 import com.google.common.collect.Iterators;
 import com.google.common.collect.PeekingIterator;
 
+
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -12,6 +13,7 @@ import java.util.Collection;
 
 
 public class DataReconciliationHelper {
+
 
 	/*
 	* This method accepts four lists as inputs.
@@ -52,4 +54,5 @@ public class DataReconciliationHelper {
 		}
 		return 0L;
 	}
+
 }

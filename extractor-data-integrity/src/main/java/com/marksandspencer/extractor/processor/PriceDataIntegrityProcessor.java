@@ -1,11 +1,13 @@
 package com.marksandspencer.extractor.processor;
 
 
+import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.extractor.repository.PriceRepository;
 
+import com.marksandspencer.extractor.repository.WholeSalePriceRepository;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,6 +26,11 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
     @Autowired
     PriceRepository priceRepository;
+
+
+    @Autowired
+    WholeSalePriceRepository wholeSalePriceRepository;
+
 
     public PriceDataIntegrityProcessor(final PriceRepository priceRepository) {
         this.priceRepository = priceRepository;
@@ -44,8 +51,14 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         List<String> iDocsPresentInSapNotInMongo = new ArrayList<>();
         List<String> iDocsPresentInMongoNotInSap = new ArrayList<>();
         final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
-        final List<PriceQueryResultSet> priceQueryResultSetList = priceRepository.findintegritydataBetweenDates(startTime, endTime);
-        logger.info("Count of IDocs in Mongo {}", priceQueryResultSetList.size());
+        List<PriceQueryResultSet> priceQueryResultSetList = new ArrayList<>();
+        if ( mdInterface.getInterfaceName().equals(InterfaceType.I0165.value()) || mdInterface.getInterfaceName().equals(InterfaceType.I0020.value())) {
+            priceQueryResultSetList = priceRepository.findintegritydataBetweenDates(startTime, endTime);
+        } else if ( mdInterface.getInterfaceName().equals(InterfaceType.I0036.value())) {
+            priceQueryResultSetList = wholeSalePriceRepository.findintegritydataBetweenDates(startTime, endTime);
+        }
+
+     //   logger.info("Count of IDocs in Mongo {}", priceQueryResultSetList.size());
         final List<String> iDocsListFromMongo = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).distinct().collect(Collectors.toList());
 
         iDocsListFromMongo.sort(null);
@@ -62,10 +75,12 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         dataIntegrityResult.setChangeIndicatorInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getChangeIndicator()).collect(Collectors.toList()));
         dataIntegrityResult.setConditionTypeInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getConditionType()).collect(Collectors.toList()));
         dataIntegrityResult.setUomInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getUom()).collect(Collectors.toList()));
-        dataIntegrityResult.setPriceQueryResultSetList(priceQueryResultSetList);
+        dataIntegrityResult.setPriceDataSavedInDb(priceQueryResultSetList);
         dataIntegrityResult.setAdditionalIDocsInMongo(iDocsPresentInMongoNotInSap);
         dataIntegrityResult.setAdditionalIDocsInSap(iDocsPresentInSapNotInMongo);
     }
+
+
 
 
 }
