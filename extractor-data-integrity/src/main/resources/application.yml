@@ -1,4 +1,4 @@
-product:
+price:
   apiKey: DummyKey
   endpoint: http://localhost
 security:
@@ -12,7 +12,8 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      priceCollectionName: Price_v11
+      priceCollectionName: Price_v21
+      wholeSalePriceCollectionName: Price_Wholesale_v2
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -26,11 +27,12 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
+
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: I0882_test2
-  group: local_dataintegrityextractor1
+  topic: I0882_test7
+  group: local_dataintegrityextractor7
   concurrency: 2
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
@@ -46,7 +48,9 @@ spring:
       port: 27017
       database: stage-es-0001
       authentication-database: admin
-      productCollectionName: Product_v3_07
+      priceCollectionName: Price_v11
+      wholeSalePriceCollectionName: Price_Wholesale_v2
+
 
 ---
 spring:
@@ -58,7 +62,8 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      productCollectionName: Product_v3_07
+      priceCollectionName: Price_v11
+      wholeSalePriceCollectionName: Price_Wholesale_v2
 security:
   azureConn: true
 
@@ -82,7 +87,8 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      productCollectionName: Product_v3_03
+      priceCollectionName: Price_v11
+      wholeSalePriceCollectionName: Price_Wholesale_v2
 
 security:
   azureConn: true
@@ -106,7 +112,8 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      productCollectionName: Product_06
+      priceCollectionName: Price_v11
+      wholeSalePriceCollectionName: Price_Wholesale_v2
 
 security:
   azureConn: true
