@@ -78,7 +78,7 @@ subprojects {
 
 def springBootVersion = '1.5.12.RELEASE'
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","webservice","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor"]}){
 
     // all java
     apply plugin: "application"
@@ -134,7 +134,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         }
 }
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","webservice","dataextract","extractor-wholesaleprice","outofsequence-processor"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor"]}){
         // not stack
         apply plugin: "com.bmuschko.docker-remote-api"
         apply plugin: "com.bmuschko.docker-java-application"
@@ -150,6 +150,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
             compile "io.prometheus:simpleclient_pushgateway:0.0.23"
             compile "io.prometheus:simpleclient_spring_boot:0.0.23"
             compile "org.codehaus.janino:janino:3.0.7"
+            compile "ch.qos.logback:logback-access:1.2.1"
         }
 
         // not stack
