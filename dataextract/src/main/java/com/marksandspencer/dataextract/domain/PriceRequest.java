@@ -3,7 +3,7 @@ package com.marksandspencer.dataextract.domain;
 
 public class PriceRequest {
 
-    private String priceListId;
+    private String nodeId;
 
     private PriceEnums.Group group;
 
@@ -17,12 +17,12 @@ public class PriceRequest {
 
     private boolean isStorePrice;
 
-    public String getPriceListId() {
-        return priceListId;
+    public String getNodeId() {
+        return nodeId;
     }
 
-    public void setPriceListId(final String priceListId) {
-        this.priceListId = priceListId;
+    public void setNodeId(final String nodeId) {
+        this.nodeId = nodeId;
     }
 
     public PriceEnums.Group getGroup() {

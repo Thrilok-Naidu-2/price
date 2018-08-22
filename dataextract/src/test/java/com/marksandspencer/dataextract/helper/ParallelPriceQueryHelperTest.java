@@ -111,7 +111,7 @@ public class ParallelPriceQueryHelperTest {
     }
 
     private void givenPriceRequestWithPriceListIdOnly() {
-        priceRequest.setPriceListId(priceListId);
-        priceRequest.setQueryType(PriceConstants.PRICELISTID);
+        priceRequest.setNodeId(priceListId);
+        priceRequest.setQueryType(PriceConstants.NODEID);
     }
 }

@@ -19,6 +19,23 @@ public class PriceProcessorHelper {
 		this.cacheLoader = cacheLoader;
 	}
 
+	/**
+	 * method to return storeid for the corresponding pricelist id including the pricelistid  in a comma seperated format
+	 * to be passed to the query
+	 * @param priceListId
+	 * @return
+	 */
+	public String getStoresForPriceListAndPriceList(final String priceListId) {
+		List<String> stores = getStoresForPriceList(priceListId);
+		stores.add(priceListId);
+		StringBuffer storeandPriceList = new StringBuffer();
+		for (String storeId :stores) {
+			storeandPriceList.append("'" + storeId + "',");
+		}
+		storeandPriceList.deleteCharAt(storeandPriceList.length() - 1);
+		return storeandPriceList.toString();
+	}
+
 	public List<String> getStoresForPriceList(final String priceList) {
 		List<String> glnForPriceList = getGlnForPriceList(priceList);
 		List<String> stores = getStoresForGlns(glnForPriceList);

@@ -5,19 +5,69 @@ import com.marksandspencer.dataextract.domain.PriceConstants;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import org.apache.commons.lang3.StringUtils;
 
-public class ParallelPriceQueryHelper {
+public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
+
+    private PriceProcessorHelper priceProcessorHelper;
+
+    public ParallelPriceQueryHelper(final PriceProcessorHelper priceProcessorHelper) {
+        this.priceProcessorHelper  = priceProcessorHelper;
+    }
+
+    public String getQueryForNodeIdAndStoreIds(final String nodeIds) {
+        String dbQuery = matchStageForPriceListIdAndStoreIds(nodeIds)
+                + unwindStage("priceHierarchies")
+                + matchStageForPriceListIdAndStoreIds(nodeIds)
+                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
+                + matchStageForPriceByUnitOfPriceList()
+                + addFieldsStageForPriceCurrency()
+                + addFieldStageForPriceInfoList()
+                + groupStage()
+                + addFieldsStageForPriceCurrencyAndProductId()
+                + projectStage();
+
+        return dbQuery;
+    }
+
+    public String getQueryForNodeId(final String nodeId) {
+        String dbQuery = matchStageForNodeId(nodeId)
+                + unwindStage("priceHierarchies")
+                + matchStageForNodeId(nodeId)
+                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
+                + matchStageForPriceByUnitOfPriceList()
+                + addFieldsStageForPriceCurrency()
+                + addFieldStageForPriceInfoList()
+                + groupStage()
+                + addFieldsStageForPriceCurrencyAndProductId()
+                + projectStage();
+
+        return dbQuery;
+    }
+
+    public String getQueryForCostPrice() {
+        String dbQuery = "{'$project':{'_id':0,'productId':'$_id','UPC':1,'costPrices':1}}";
+        return dbQuery;
+    }
+
+    private String matchStageForNodeId(String nodeId) {
+        return "{'$match':{'priceHierarchies.nodeId':'" + nodeId + "'}}#";
+    }
+
+    private String matchStageForPriceListIdAndStoreIds(String nodeIds) {
+        return "'$match':{'priceHierarchies.nodeId': { '$in':[" + nodeIds + "]}}}#";
+
+    }
 
 
-    /** Sets the dbquery (to be passed to the aci container)based on query type in the Pricerequest.
-     * @param priceRequest Input pricerequest
-     */
+        /** Sets the dbquery (to be passed to the aci container)based on query type in the Pricerequest.
+         * @param priceRequest Input pricerequest
+         */
     public void getDbQueryAndUpdate(final PriceRequest priceRequest ) {
         String dbQuery = null;
-        if (StringUtils.equals(priceRequest.getQueryType() , PriceConstants.PRICELISTID) && !priceRequest.isStorePrice()) {
-            priceRequest.setAllowDiskUse("true");
+        if (StringUtils.equals(priceRequest.getQueryType() , PriceConstants.NODEID) && !priceRequest.isStorePrice()) {
             dbQuery = "{"
-                    + "'$unwind':'$priceHierarchies'}#"
-                    + "{'$match':{'priceHierarchies.nodeId':'" + priceRequest.getPriceListId() + "'}}#"
+                    + "'$match':{'priceHierarchies.nodeId':'" + priceRequest.getNodeId() + "'}}#"
+                    + "{'$unwind':'$priceHierarchies'}#"
+                    + "{'$match':{'priceHierarchies.nodeId':'" + priceRequest.getNodeId() + "'}}#"
                     + "{'$unwind':'$priceHierarchies.priceByUnitOfPriceList'}#"
                     + "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#"
 
@@ -79,28 +129,12 @@ public class ParallelPriceQueryHelper {
                     + "'priceHierarchies.priceByCurrency.priceInfoList.messageId': 0,"
                     + "'priceByCurrency':0"
                     + "}}";
-        } else  if (StringUtils.equals(priceRequest.getQueryType() , PriceConstants.PRICELISTID) && priceRequest.isStorePrice()) {
-            priceRequest.setAllowDiskUse("true");
+        } else  if (StringUtils.equals(priceRequest.getQueryType() , PriceConstants.NODEID) && priceRequest.isStorePrice()) {
+            String storeId = priceProcessorHelper.getStoresForPriceListAndPriceList(priceRequest.getNodeId());
             dbQuery = "{"
-                    + "'$lookup': {"
-                    + "'from' : 'Cache_GLN_PriceList',"
-                    + "'pipeline': [ { '$match' : {'value':'" + priceRequest.getPriceListId() + "'}}],"
-                    + "'as': 'GLN_PriceList'"
-                    + "}}#"
-                    + "{'$unwind':'$GLN_PriceList'}#"
-                    + "{'$lookup' : {"
-                    + "'from': 'Cache_GLN_SAPSiteCode',"
-                    + "'localField': 'GLN_PriceList._id',"
-                    + "'foreignField': '_id',"
-                    + "'as': 'GLN_SAPSiteCode'"
-                    + "}}#"
-                    + "{'$unwind':'$GLN_SAPSiteCode'}#"
+                    + "'$match':{'priceHierarchies.nodeId': { '$in':[" + storeId + "]}}}#"
                     + "{'$unwind':'$priceHierarchies'}#"
-                    + "{'$match':"
-                    + "{'$expr':{"
-                    + "'$or':[{'$eq':["
-                    + "'$priceHierarchies.nodeId', '$GLN_SAPSiteCode.value']},"
-                    + "{'$eq':['$priceHierarchies.nodeId', '$GLN_PriceList.value']}]}}}#"
+                    + "{'$match':{'priceHierarchies.nodeId': { '$in':[" + storeId + "]}}}#"
                     + "{'$unwind':'$priceHierarchies.priceByUnitOfPriceList'}#"
                     + "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#"
 
@@ -120,8 +154,8 @@ public class ParallelPriceQueryHelper {
                     + "'in': {"
                     + "'amount': '$$$priceInfoList.amount',"
                     + "'unitOfPrice': '$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
-                    + "'conditonType': '$$$priceInfoList.conditonType',"
-                    + "'conditonTypeSap': '$$$priceInfoList.conditonTypeSap',"
+                    + "'conditionType': '$$$priceInfoList.conditionType',"
+                    + "'conditionTypeSap': '$$$priceInfoList.conditionTypeSap',"
 
                     + "'validFrom': {"
                     + "'$dateToString': {"

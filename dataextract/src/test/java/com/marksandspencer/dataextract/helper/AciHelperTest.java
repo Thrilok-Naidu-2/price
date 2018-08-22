@@ -95,9 +95,9 @@ public class AciHelperTest {
 
 
     private PriceRequest givenPriceRequest(PriceRequest priceRequest) {
-        priceRequest.setQueryType(PriceConstants.PRICELISTID);
+        priceRequest.setQueryType(PriceConstants.NODEID);
         priceRequest.setUrl("url");
-        priceRequest.setPriceListId("1000");
+        priceRequest.setNodeId("1000");
         priceRequest.setGroup(PriceEnums.Group.RETAIL);
         return priceRequest;
 
