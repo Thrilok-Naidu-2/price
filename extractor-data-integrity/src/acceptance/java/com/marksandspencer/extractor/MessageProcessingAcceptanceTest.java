@@ -83,7 +83,6 @@ public class MessageProcessingAcceptanceTest {
 	@After
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
-
 		for (String id : ids) {
 			dataIntegrityRepository.delete(id);
 		}
@@ -92,11 +91,8 @@ public class MessageProcessingAcceptanceTest {
 	@Test
 	public void shouldAddOneDataIntegrityResultsForPriceFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_PRICE);
-
 		getDataIntegrityResultsList();
-
 		assertNumberOfRepositoryEntries(1);
-
 		assertPriceData();
 	}
 
@@ -104,9 +100,7 @@ public class MessageProcessingAcceptanceTest {
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithoutMdInterfaceFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_PRICE_MD_INTERFACE_MISSING);
-
 		getDataIntegrityResultsList();
-
 		assertNumberOfRepositoryEntries(0);
 	}
 
@@ -114,18 +108,14 @@ public class MessageProcessingAcceptanceTest {
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithDateRangeExceedsMaximumFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_PRICE_DATE_RANGE_EXCEEDS_MAXIMUM);
-
 		getDataIntegrityResultsList();
-
 		assertNumberOfRepositoryEntries(0);
 	}
 
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithInvalidFranchiseNameFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_PRICE_INVALID_FRANCHISE_NAME);
-
 		getDataIntegrityResultsList();
-
 		assertNumberOfRepositoryEntries(0);
 	}
 

@@ -15,7 +15,7 @@ public class ParserUtilsTest {
 
 	@Before
 	public void getMessage() {
-		message = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
+		message = I0882MessageCreator.createBareMinimumI0882MessageForI0020();
 	}
 
 	@Test
@@ -49,7 +49,7 @@ public class ParserUtilsTest {
 
 	@Test
 	public void testGetMessageIdocNumber() {
-		assertEquals("0000001261199301", ParserUtils.getMessageIDocNumber(message));
+		assertEquals("0000001261206889", ParserUtils.getMessageIDocNumber(message));
 	}
 
 	@Test

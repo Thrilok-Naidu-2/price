@@ -28,7 +28,7 @@ public class DataIntegrityHandlerTest {
 
 	private final DataIntegrityHandler dataIntegrityHandler = new DataIntegrityHandler(dataIntegrityRepository, i0882Parser);
 
-	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsListForI0016();
+	final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsListForI0020();
 
 	public static I0882Message message;
 
@@ -38,7 +38,7 @@ public class DataIntegrityHandlerTest {
 
 	@BeforeClass
 	public static void getMessage() {
-		message = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
+		message = I0882MessageCreator.createBareMinimumI0882MessageForI0020();
 		messageWithoutMdInterface = I0882MessageCreator.createI0882MessageWithoutMdInterface();
 		messageWithoutMdHeader = I0882MessageCreator.createI0882MessageWithoutMdHeader();
 	}

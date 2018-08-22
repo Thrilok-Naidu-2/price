@@ -11,11 +11,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DataIntegrityResultFactory {
-	public static List<DataIntegrityResult> createDataIntegrityResultsListForI0016() {
+	public static List<DataIntegrityResult> createDataIntegrityResultsListForI0020() {
 
 		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<DataIntegrityResult>();
-		dataIntegrityResults.add(createDataIntegrityResultForInterface(InterfaceType.I0016, "ZMDB_ARTMAS05", "0000001261199301"));
-		dataIntegrityResults.add(createDataIntegrityResultForInterface(InterfaceType.I0016, "ZMDB_ARTMAS05", "0000001261199302"));
+		dataIntegrityResults.add(createDataIntegrityResultForInterface(InterfaceType.I0020, "WBBDLD05", "0000001261206817"));
+		dataIntegrityResults.add(createDataIntegrityResultForInterface(InterfaceType.I0020, "WBBDLD05", "0000001261206888"));
 		return dataIntegrityResults;
 
 	}
