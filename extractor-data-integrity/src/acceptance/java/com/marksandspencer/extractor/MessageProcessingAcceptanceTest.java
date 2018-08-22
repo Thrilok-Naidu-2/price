@@ -41,8 +41,6 @@ public class MessageProcessingAcceptanceTest {
 
 	private static final String FILE_NAME_PRICE = "sample-I0020.xml";
 
-	private static final String FILE_NAME_LOCATION = "sample-I0006.xml";
-
 	public static final String FILE_NAME_PRICE_MD_INTERFACE_MISSING = "sample-I0020-mdinterface-missing.xml";
 
 	public static final String FILE_NAME_PRICE_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0020-daterange-exceeds-maximum.xml";
