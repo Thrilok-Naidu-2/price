@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.domain.projection.SourceTransactionIdCount;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
 
 
@@ -32,30 +31,4 @@ public class DataIntegrityResultFactory {
 
 	}
 
-	public static List<SourceTransactionIdCount> getSourceTransactionIdCounts() {
-
-		List<SourceTransactionIdCount> sourceTransactionIdCounts = new ArrayList<>();
-		SourceTransactionIdCount obj = new SourceTransactionIdCount();
-		obj.setTotal(1);
-		obj.setSourceTransactionId("0000001260934283");
-		sourceTransactionIdCounts.add(obj);
-
-		obj = new SourceTransactionIdCount();
-		obj.setTotal(1);
-		obj.setSourceTransactionId("0000001260934292");
-		sourceTransactionIdCounts.add(obj);
-
-		obj = new SourceTransactionIdCount();
-		obj.setTotal(2);
-		obj.setSourceTransactionId("0000001260934293");
-		sourceTransactionIdCounts.add(obj);
-
-		obj = new SourceTransactionIdCount();
-		obj.setTotal(2);
-		obj.setSourceTransactionId("0000001261199301");
-		sourceTransactionIdCounts.add(obj);
-
-		return sourceTransactionIdCounts;
-
-	}
 }

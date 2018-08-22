@@ -11,7 +11,6 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
-import java.util.UUID;
 
 @Component
 public class KafkaMessageParser {
@@ -24,7 +23,6 @@ public class KafkaMessageParser {
 
     public I0882Message unmarshal(final ConsumerRecord<?, ?> record) {
         try {
-            MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(record.offset()));
             //logger.info("Reading message from Kafka");
             I0882Message i0882Message  = unmarshal((String) record.value());

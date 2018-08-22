@@ -53,7 +53,7 @@ public class WholeSalePrice {
 
     @Override
     public String toString() {
-        return "Price{"
+        return "WholeSalePrice{"
                 + "productId='" + productId + '\''
                 + "createdTimeStamp='" + createdTimeStamp + '\''
                 + ", priceHierarchies='" + priceHierarchies.toString() + '\''
