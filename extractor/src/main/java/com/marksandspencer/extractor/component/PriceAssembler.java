@@ -131,7 +131,7 @@ public class PriceAssembler {
 
 	public Price createPrice(final Price newPrice, List<PriceByUnitOfPrice> priceByUnitOfPriceList, final Instant createdTimestamp) {
 		Price price = new Price();
-		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
+		price.setCreatedTimeStamp(createdTimestamp);
 		price.setProductId(newPrice.getProductId());
 		price.setPriceHierarchies(createPriceHierarchy(priceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));
 		return price;

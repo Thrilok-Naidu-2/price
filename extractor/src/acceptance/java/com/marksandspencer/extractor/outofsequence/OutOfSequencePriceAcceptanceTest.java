@@ -247,7 +247,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		expect(OutOfSequencePriceFactory.buildExistingPrice());
 		assertActualIsExpected();
 	}
-	
+
 	/*
 	CreatedTimestamp : 2018-02-24T07:01:13
 		£13 26 - 27 Feb
