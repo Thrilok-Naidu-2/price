@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
-import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -14,12 +13,12 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Component
-public class OutofSequencePriceArranger {
+public class OutOfSequencePriceArranger {
 
 	@Autowired
 	private PriceValidityDatesHandler priceValidityDatesHandler;
 
-	public OutofSequencePriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
+	public OutOfSequencePriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
 		this.priceValidityDatesHandler = priceValidityDatesHandler;
 	}
 
@@ -50,36 +49,50 @@ public class OutofSequencePriceArranger {
 		return timePeriodList.stream().map(timePeriod -> slotPriceInfoValidityDatesIntoTimePeriod(priceInfo, timePeriod, reconciliationData)).filter(Objects::nonNull).collect(Collectors.toList());
 	}
 
+//	private PriceInfo slotPriceInfoValidityDatesIntoTimePeriod(final PriceInfo priceInfo, final PeriodOfTime timePeriod, final ReconciliationData reconciliationData) {
+//		final LocalDate timePeriodStart = timePeriod.getStart();
+//		final LocalDate timePeriodEnd = timePeriod.getEnd();
+//		final LocalDate validFrom = priceInfo.getValidFrom();
+//		final LocalDate validTo = priceInfo.getValidTo();
+//		LocalDate updatedValidFrom = null;
+//		LocalDate updatedValidTo = null;
+//
+//		if (validFrom.isBefore(timePeriodStart) || validFrom.equals(timePeriodStart)) {
+//			if (validTo.isAfter(timePeriodStart)) {
+//				updatedValidFrom = timePeriodStart;
+//				updatedValidTo = validTo.isAfter(timePeriodEnd) ? timePeriodEnd : validTo;
+//			}
+//		} else if (validFrom.isBefore(timePeriodEnd) || validFrom.equals(timePeriodEnd)) {
+//
+//			updatedValidFrom = validFrom;
+//			updatedValidTo = validTo.isBefore(timePeriodEnd) ? validTo : timePeriodEnd;
+//		}
+//
+//		PriceInfo newPriceInfo = null;
+//
+//		if (updatedValidFrom != null && updatedValidTo != null) {
+//			newPriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, updatedValidFrom, updatedValidTo);
+//		}
+//
+//
+//		if (newPriceInfo != null && !priceInfo.equals(newPriceInfo)) {
+//			newPriceInfo.setReconciliationData(reconciliationData);
+//		}
+//		return newPriceInfo;
+//	}
+
 	private PriceInfo slotPriceInfoValidityDatesIntoTimePeriod(final PriceInfo priceInfo, final PeriodOfTime timePeriod, final ReconciliationData reconciliationData) {
 		final LocalDate timePeriodStart = timePeriod.getStart();
 		final LocalDate timePeriodEnd = timePeriod.getEnd();
 		final LocalDate validFrom = priceInfo.getValidFrom();
 		final LocalDate validTo = priceInfo.getValidTo();
-		LocalDate updatedValidFrom = null;
-		LocalDate updatedValidTo = null;
-
-		if (validFrom.isBefore(timePeriodStart) || validFrom.equals(timePeriodStart)) {
-			if (validTo.isAfter(timePeriodStart)) {
-				updatedValidFrom = timePeriodStart;
-				updatedValidTo = validTo.isAfter(timePeriodEnd) ? timePeriodEnd : validTo;
-			}
-		} else if (validFrom.isBefore(timePeriodEnd) || validFrom.equals(timePeriodEnd)) {
-
-			updatedValidFrom = validFrom;
-			updatedValidTo = validTo.isBefore(timePeriodEnd) ? validTo : timePeriodEnd;
+		final boolean nonOverlappingvalidFrom = (validFrom.isAfter(timePeriodStart) || validFrom.isEqual(timePeriodStart)) && (validFrom.isBefore(timePeriodEnd) || validFrom.isEqual(timePeriodEnd));
+		final boolean nonOverlappingvalidTo = (validTo.isAfter(timePeriodStart) || validTo.isEqual(timePeriodStart)) && (validTo.isBefore(timePeriodEnd) || validTo.isEqual(timePeriodEnd));
+		if (nonOverlappingvalidFrom && nonOverlappingvalidTo) {
+			priceInfo.setReconciliationData(reconciliationData);
+			return priceInfo;
 		}
-
-		PriceInfo newPriceInfo = null;
-
-		if (updatedValidFrom != null && updatedValidTo != null) {
-			newPriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, updatedValidFrom, updatedValidTo);
-		}
-
-
-		if (newPriceInfo != null && !priceInfo.equals(newPriceInfo)) {
-			newPriceInfo.setReconciliationData(reconciliationData);
-		}
-		return newPriceInfo;
+		return null;
 	}
 
 }

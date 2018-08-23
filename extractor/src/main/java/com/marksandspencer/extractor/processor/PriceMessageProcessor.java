@@ -24,7 +24,7 @@ public class PriceMessageProcessor {
     private PriceMessageUnmarshaller unmarshaller;
 
     @Autowired
-    private AbstractPriceUpdateProcessor priceUpdateProcessor;
+    private PriceUpdateProcessor priceUpdateProcessor;
 
     @Autowired
     private PriceParserFactory priceParserFactory;
@@ -34,7 +34,7 @@ public class PriceMessageProcessor {
 
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public PriceMessageProcessor(PriceMessageUnmarshaller unmarshaller, AbstractPriceUpdateProcessor priceUpdateProcessor, PriceParserFactory priceParserFactory, ProcessorUtils processorUtils) {
+    public PriceMessageProcessor(PriceMessageUnmarshaller unmarshaller, PriceUpdateProcessor priceUpdateProcessor, PriceParserFactory priceParserFactory, ProcessorUtils processorUtils) {
         this.unmarshaller = unmarshaller;
         this.priceUpdateProcessor = priceUpdateProcessor;
         this.priceParserFactory = priceParserFactory;

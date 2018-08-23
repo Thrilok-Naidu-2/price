@@ -41,10 +41,6 @@ public class ParallelWriteAcceptanceTest {
 
     private static final String IDOC_NUMBER = PriceValues.IDOC_NUMBER;
 
-//    private static final String TOPIC = "I0020";
-//
-//    private static final String OFFSET = "100";
-
     @Autowired
     private PriceRepository priceRepository;
 

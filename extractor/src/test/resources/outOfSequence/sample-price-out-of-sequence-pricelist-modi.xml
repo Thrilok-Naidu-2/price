@@ -127,7 +127,7 @@
                     <MarkDownInd>N</MarkDownInd>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
-                        <Amount>25.00</Amount>
+                        <Amount>26.00</Amount>
                         <Quantity>1</Quantity>
                         <CurrencyKey>GBP</CurrencyKey>
                     </UoMConditionValue>

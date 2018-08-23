@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;
 
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
 public class OrganisationPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String FILENAME_PRICES_ORGANISATION = "sample-price-organisation.xml";

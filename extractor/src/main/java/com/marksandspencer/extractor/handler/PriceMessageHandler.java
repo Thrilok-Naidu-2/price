@@ -3,8 +3,10 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.processor.PriceMessageProcessor;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
-public class PriceMessageHandler extends AbstractPriceMessageHandler {
+@Component
+public class PriceMessageHandler {
 
     @Autowired
     private PriceMessageProcessor processor;

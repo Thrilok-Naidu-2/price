@@ -146,7 +146,7 @@
                 </UoMConditionValue>
             </UoMCondition>
             <UoMCondition>
-                    <CondType>VKA0</CondType>
+                    <CondType>VKP0</CondType>
                     <ValidFromDate>20180302</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
                     <ValidToDate>20180305</ValidToDate>
@@ -154,7 +154,7 @@
                     <MarkDownInd>N</MarkDownInd>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
-                        <Amount>13.00</Amount>
+                        <Amount>28.00</Amount>
                         <Quantity>1</Quantity>
                         <CurrencyKey>GBP</CurrencyKey>
                     </UoMConditionValue>

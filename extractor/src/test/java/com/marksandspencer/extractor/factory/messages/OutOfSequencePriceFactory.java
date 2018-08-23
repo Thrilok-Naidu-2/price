@@ -28,11 +28,16 @@ public class OutOfSequencePriceFactory {
 
 	private static final Instant CREATED_TIMESTAMP2 = CREATED_TIMESTAMP_DEFAULT.plus(2, ChronoUnit.DAYS);
 
+	private static final Instant CREATED_TIMESTAMP3 = CREATED_TIMESTAMP_DEFAULT.minus(1, ChronoUnit.DAYS);
+
+	private static final Instant CREATED_TIMESTAMP4 = CREATED_TIMESTAMP1.plus(1, ChronoUnit.DAYS);
+
 	private static final Instant CREATED_TIMESTAMP6 = CREATED_TIMESTAMP2.plus(1, ChronoUnit.HOURS);
 
 	private static final Instant CREATED_TIMESTAMP7 = CREATED_TIMESTAMP2.plus(2, ChronoUnit.HOURS);
 
 	private static final Instant CREATED_TIMESTAMP8 = CREATED_TIMESTAMP1.minus(1, ChronoUnit.DAYS);
+
 
 	private static final String AMOUNT_10 = "10.00";
 
@@ -90,6 +95,16 @@ public class OutOfSequencePriceFactory {
 
 	private static final LocalDate VALID_TO_DATE_MAR_10 = LocalDate.parse("2018-03-10");
 
+	private static final LocalDate VALID_TO_DATE_MAR_11 = LocalDate.parse("2018-03-11");
+
+	private static final LocalDate VALID_TO_DATE_MAR_12 = LocalDate.parse("2018-03-12");
+
+	private static final LocalDate VALID_TO_DATE_MAR_13 = LocalDate.parse("2018-03-13");
+
+	private static final LocalDate VALID_TO_DATE_MAR_15 = LocalDate.parse("2018-03-15");
+
+	private static final LocalDate VALID_TO_DATE_MAR_16 = LocalDate.parse("2018-03-16");
+
 
 	private static Price buildPrice(final Instant createdTimestamp, final String productId, final PriceHierarchy... priceHierarchies) {
 		final Price price = new Price();
@@ -146,6 +161,499 @@ public class OutOfSequencePriceFactory {
 						.amount(new BigDecimal(AMOUNT_38))
 						.build()};
 		return buildPriceFromPriceInfos(priceInfos, CREATED_TIMESTAMP1);
+
+	}
+
+	public static Price buildSlottedPrices() {
+
+		PriceInfo[] priceInfos = new PriceInfo[] {
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_33))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_10)
+						.validTo(VALID_TO_DATE_MAR_12)
+						.lastUpdated(CREATED_TIMESTAMP3)
+						.amount(new BigDecimal(AMOUNT_27))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_13)
+						.validTo(VALID_TO_DATE_MAR_15)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_25))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_16)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_35))
+						.build()};
+		return buildPriceFromPriceInfos(priceInfos, CREATED_TIMESTAMP4);
+
+	}
+
+	public static Price buildVka0SlottedPrices() {
+
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(new PriceInfoBuilder()
+				.validFrom(VALID_TO_DATE_MAR_10)
+				.validTo(VALID_TO_DATE_MAR_12)
+				.isMarkdownPrice()
+				.lastUpdated(CREATED_TIMESTAMP3)
+				.build());
+
+		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_33))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_13)
+						.validTo(VALID_TO_DATE_MAR_15)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_25))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_16)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_35))
+						.build());
+
+
+		List<PriceInfo> mergedPriceInfoList = Arrays.asList(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_33))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_10)
+						.validTo(VALID_TO_DATE_MAR_12)
+						.lastUpdated(CREATED_TIMESTAMP3)
+						.isMarkdownPrice()
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_13)
+						.validTo(VALID_TO_DATE_MAR_15)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_25))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_16)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_35))
+						.build());
+
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP4, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
+		return buildPrice(CREATED_TIMESTAMP4, PRODUCT_ID_DEFAULT, priceHierarchy);
+
+
+	}
+
+	public static Price buildSlottedPricesForSingleDay() {
+
+		PriceInfo[] priceInfos = new PriceInfo[] {
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_33))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_10)
+						.validTo(VALID_TO_DATE_MAR_10)
+						.lastUpdated(CREATED_TIMESTAMP3)
+						.amount(new BigDecimal(AMOUNT_27))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_11)
+						.validTo(VALID_TO_DATE_MAR_15)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_25))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_16)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_35))
+						.build()};
+		return buildPriceFromPriceInfos(priceInfos, CREATED_TIMESTAMP4);
+
+	}
+
+
+	public static Price buildVka0SlottedPricesForSingleDay() {
+
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(new PriceInfoBuilder()
+				.validFrom(VALID_TO_DATE_MAR_10)
+				.validTo(VALID_TO_DATE_MAR_10)
+				.isMarkdownPrice()
+				.lastUpdated(CREATED_TIMESTAMP3)
+				.build());
+
+		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_33))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_11)
+						.validTo(VALID_TO_DATE_MAR_15)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_25))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_16)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_35))
+						.build());
+
+
+		List<PriceInfo> mergedPriceInfoList = Arrays.asList(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_33))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_10)
+						.validTo(VALID_TO_DATE_MAR_10)
+						.lastUpdated(CREATED_TIMESTAMP3)
+						.isMarkdownPrice()
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_11)
+						.validTo(VALID_TO_DATE_MAR_15)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_25))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_16)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP4)
+						.amount(new BigDecimal(AMOUNT_35))
+						.build());
+
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP4, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
+		return buildPrice(CREATED_TIMESTAMP4, PRODUCT_ID_DEFAULT, priceHierarchy);
+
+
+	}
+
+	public static Price buildPricesWithNonOverLappingPeriod() {
+
+		PriceInfo[] priceInfos = new PriceInfo[] {
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP2)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_10)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_38))
+						.build()};
+		return buildPriceFromPriceInfos(priceInfos, CREATED_TIMESTAMP1);
+
+	}
+
+	public static Price buildVka0PricesWithNonOverLappingPeriod() {
+
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_26)
+						.validTo(VALID_TO_DATE_FEB_27)
+						.isMarkdownPrice()
+						.lastUpdated(CREATED_TIMESTAMP2)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_08)
+						.isMarkdownPrice()
+						.lastUpdated(CREATED_TIMESTAMP3)
+						.build()
+		);
+
+		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_33))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_10)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_38))
+						.build()
+		);
+
+		List<PriceInfo> mergedPriceInfoList = Arrays.asList(
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_25)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_26)
+						.validTo(VALID_TO_DATE_FEB_27)
+						.isMarkdownPrice()
+						.lastUpdated(CREATED_TIMESTAMP2)
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_28)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_33))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_08)
+						.lastUpdated(CREATED_TIMESTAMP3)
+						.isMarkdownPrice()
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_09)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_10)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_38))
+						.build()
+		);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
+		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
 
 	}
 
@@ -375,7 +883,7 @@ public class OutOfSequencePriceFactory {
 	}
 
 	private static Price buildPriceFromPriceInfos(final PriceInfo[] priceInfos, final Instant createdTimeStamp) {
-		PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1, priceInfos);
+		PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(createdTimeStamp, priceInfos);
 		return buildPrice(createdTimeStamp, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
@@ -665,13 +1173,14 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_FEB_27)
 						.isMarkdownPrice()
 						.lastUpdated(CREATED_TIMESTAMP2)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_MAR_02)
-						.validTo(VALID_TO_DATE_MAR_05)
-						.isMarkdownPrice()
-						.lastUpdated(CREATED_TIMESTAMP2)
 						.build()
+//				,
+//				new PriceInfoBuilder()
+//						.validFrom(VALID_TO_DATE_MAR_02)
+//						.validTo(VALID_TO_DATE_MAR_05)
+//						.isMarkdownPrice()
+//						.lastUpdated(CREATED_TIMESTAMP2)
+//						.build()
 		);
 
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(
@@ -688,12 +1197,6 @@ public class OutOfSequencePriceFactory {
 						.amount(new BigDecimal(AMOUNT_25))
 						.build(),
 				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_FEB_26)
-						.validTo(VALID_TO_DATE_FEB_27)
-						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-						.amount(new BigDecimal(AMOUNT_30))
-						.build(),
-				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_FEB_28)
 						.validTo(VALID_TO_DATE_MAR_01)
 						.lastUpdated(CREATED_TIMESTAMP2)
@@ -702,8 +1205,8 @@ public class OutOfSequencePriceFactory {
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_02)
 						.validTo(VALID_TO_DATE_MAR_05)
-						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-						.amount(new BigDecimal(AMOUNT_32))
+						.lastUpdated(CREATED_TIMESTAMP2)
+						.amount(new BigDecimal(AMOUNT_28))
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_06)
@@ -753,7 +1256,7 @@ public class OutOfSequencePriceFactory {
 						.validFrom(VALID_TO_DATE_MAR_02)
 						.validTo(VALID_TO_DATE_MAR_05)
 						.lastUpdated(CREATED_TIMESTAMP2)
-						.isMarkdownPrice()
+						.amount(new BigDecimal(AMOUNT_28))
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_06)
@@ -811,22 +1314,10 @@ public class OutOfSequencePriceFactory {
 						.amount(new BigDecimal(AMOUNT_25))
 						.build(),
 				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_FEB_26)
-						.validTo(VALID_TO_DATE_FEB_27)
-						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-						.amount(new BigDecimal(AMOUNT_30))
-						.build(),
-				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_FEB_28)
 						.validTo(VALID_TO_DATE_MAR_01)
 						.lastUpdated(CREATED_TIMESTAMP7)
 						.amount(new BigDecimal(AMOUNT_27))
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_MAR_02)
-						.validTo(VALID_TO_DATE_MAR_05)
-						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-						.amount(new BigDecimal(AMOUNT_32))
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_06)
@@ -945,12 +1436,6 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_MAR_01)
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.amount(new BigDecimal(AMOUNT_27))
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_MAR_02)
-						.validTo(VALID_TO_DATE_MAR_05)
-						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-						.amount(new BigDecimal(AMOUNT_32))
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_06)

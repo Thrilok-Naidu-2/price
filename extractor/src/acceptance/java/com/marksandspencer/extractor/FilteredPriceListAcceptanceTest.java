@@ -13,7 +13,6 @@ import java.util.Arrays;
 
 import static org.mockito.Mockito.when;
 
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
 public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     @MockBean

@@ -10,30 +10,28 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
-public class OutOfSequencePriceUpdateProcessor extends AbstractPriceUpdateProcessor {
+public class OutOfSequencePriceUpdateProcessor {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
 	private PriceRepository priceRepository;
 
-    /*Modified for out of sequence processing */
 
 	@Autowired
 	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
 	@Autowired
-	private OutOfSequencePriceProcessor outOfSequencePriceHandler;
+	private OutOfSequencePriceProcessor outOfSequencePriceProcessor;
 
-	/*Modified for out of sequence processing */
 
-	protected void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData) {
+	public void processOutOfSequencePrices(final Price newPrice, ReconciliationData reconciliationData) {
 		try {
 			logger.info("ProductId out of sequence processing*****");
 			Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (existingPrice != null) {
 				if (!existingPrice.getCreatedTimeStamp().equals(newPrice.getCreatedTimeStamp())) {
-					outOfSequencePriceHandler.processPrice(existingPrice, newPrice, reconciliationData);
+					outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
 				}
 			} else {
 				logger.warn("Error getting existing price");

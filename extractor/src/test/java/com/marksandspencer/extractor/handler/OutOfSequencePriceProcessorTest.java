@@ -26,7 +26,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
@@ -97,8 +96,6 @@ public class OutOfSequencePriceProcessorTest {
         updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
         reconciliationData = OutOfSequencePriceFactory.buildReconciliationData();
 
-        when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
-        when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
         when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
         when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
         when(mongoTemplate.getCollection(any())).thenReturn(dbCollection);
