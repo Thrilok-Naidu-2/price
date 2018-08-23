@@ -14,8 +14,10 @@ import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.verify;
@@ -47,6 +49,8 @@ public class ParallelDataextractServiceTest {
 
     private static final String statusId = "1000";
 
+    private static final Instant START_TIMESTAMP = Instant.now().minus(1, ChronoUnit.DAYS);
+
     PriceRequest priceRequest;
 
     DataExtractStatus dataExtractStatus;
@@ -54,7 +58,7 @@ public class ParallelDataextractServiceTest {
     @Before
     public void setUp() {
         priceRequest = new PriceRequest();
-        dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , Instant.now(), null , null);
+        dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , START_TIMESTAMP, null , null, START_TIMESTAMP);
     }
 
     @Test
@@ -81,6 +85,8 @@ public class ParallelDataextractServiceTest {
 
         mockNeedNewExtractFalse();
 
+        mockFailedExtract(false);
+
         whenExtractData();
 
         thenAssertAciContainerIsNotInvoked();
@@ -96,11 +102,28 @@ public class ParallelDataextractServiceTest {
 
         mockNeedNewExtractFalse();
 
+        mockFailedExtract(false);
+
         whenExtractData();
 
         thenAssertExtractIsInProgress();
     }
 
+    @Test
+    public void shouldSetStatusAsRestartedIfExtractHasFailed() {
+
+        givenPriceRequest();
+
+        mockCommonBehaviour();
+
+        mockNeedNewExtractFalse();
+
+        mockFailedExtract(true);
+
+        whenExtractData();
+
+        thenAssertExtractIsRestarted();
+    }
 
     private void givenPriceRequest() {
         priceRequest.setUrl(URL);
@@ -109,6 +132,7 @@ public class ParallelDataextractServiceTest {
     private void mockCommonBehaviour() {
         when(statusHelper.getDataExtractStatusByRequestUrl(URL)).thenReturn(dataExtractStatus);
         when(statusHelper.setExtractionStatusByUrl(any() , any())).thenReturn(dataExtractStatus);
+        when(statusHelper.setExtractionStatusByUrl(any() , any(), any())).thenReturn(dataExtractStatus);
         dataExtractStatus.setId(statusId);
         when(aciHelper.populateAciVariables(priceRequest , dataExtractStatus.getId())).thenReturn(new AciVariables());
     }
@@ -120,6 +144,11 @@ public class ParallelDataextractServiceTest {
     private void mockNeedNewExtractFalse() {
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(dataExtractStatus)).thenReturn(true);
+    }
+
+    private void mockFailedExtract(final boolean hasFailed) {
+        when(statusHelper.isDataExtractFailed(dataExtractStatus)).thenReturn(hasFailed);
+
     }
 
     private void whenExtractData() {
@@ -142,4 +171,11 @@ public class ParallelDataextractServiceTest {
         verify(aciService , never() ).startAciContainer( any() , any());
         assertEquals(dataExtractStatus.getExtractStatus() , IN_PROGRESS);
     }
+
+    private void thenAssertExtractIsRestarted() {
+        verify(statusHelper , times(1) ).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl(), dataExtractStatus);
+        verify(aciService , times(1)).startAciContainer( any() , any());
+        assertEquals(dataExtractStatus.getExtractStatus() , RESTARTED);
+    }
+
 }

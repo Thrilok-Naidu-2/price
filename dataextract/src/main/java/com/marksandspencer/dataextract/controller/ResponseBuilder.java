@@ -44,6 +44,8 @@ public class ResponseBuilder {
 
     private static final String COMPLETED_STATUS = "COMPLETED";
 
+    private static final String FAILED_STATUS = "FAILED";
+
     public static final String PARALLEL_PRICE = "parallelPriceList";
 
     public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils,
@@ -59,7 +61,8 @@ public class ResponseBuilder {
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
-            case STARTED: {
+            case STARTED:
+            case RESTARTED: {
                 return createStartedResponse(dataExtractStatus);
             }
             case IN_PROGRESS: {
@@ -86,7 +89,8 @@ public class ResponseBuilder {
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
-            case STARTED: {
+            case STARTED:
+            case RESTARTED: {
                 return HttpStatus.ACCEPTED;
             }
             case IN_PROGRESS: {
@@ -110,7 +114,7 @@ public class ResponseBuilder {
 
     private OngoingResponse createStartedResponse(final DataExtractStatus dataExtractStatus) {
 
-        return createOngoingResponse(dataExtractStatus, ExtractStatus.STARTED);
+        return createOngoingResponse(dataExtractStatus, dataExtractStatus.getExtractStatus());
     }
 
     private OngoingResponse createInProgressResponse(final DataExtractStatus dataExtractStatus) {
@@ -122,8 +126,9 @@ public class ResponseBuilder {
         OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime();
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
+        final Instant heartbeat = dataExtractStatus.getHeartbeat();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
-            response = (OngoingResponse) getParallelPriceResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , expectedAt , null);
+            response = (OngoingResponse) getParallelPriceResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , heartbeat , expectedAt, null);
         } else {
             response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
         }
@@ -135,16 +140,16 @@ public class ResponseBuilder {
         CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
         final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
-
+        final Instant heartbeat = dataExtractStatus.getHeartbeat();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
-            response = (CompletedResponse) getParallelPriceResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , null , expiresAt);
+            response = (CompletedResponse) getParallelPriceResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
         } else {
             response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
         }
         return response;
     }
 
-    private DataExtractResponse getParallelPriceResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant expectedAt , final Instant expiresAt) {
+    private DataExtractResponse getParallelPriceResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
         final BlobManager blobManager = getBlobManager(getDataextractBlobContext(dataExtractStatus));
         final BlobManager zippedBlobManager = getBlobManager(getZippedDataextractBlobContext(dataExtractStatus));
         DataExtractResponse response = null;

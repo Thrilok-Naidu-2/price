@@ -1,0 +1,22 @@
+{
+  "content": [{
+      "productId": "000000022492446004",
+      "level": "PRICELIST",
+      "nodeId": "12",
+      "sapSiteCode": "1234",
+      "currency": "EUR",
+      "validFrom": "2016-08-06",
+      "validTo": "2016-08-06",
+      "conditionType": "Retail",
+      "amount": "40.95"
+    }
+  ],
+  "last": true,
+  "totalElements": 1,
+  "totalPages": 1,
+  "sort": null,
+  "first": true,
+  "numberOfElements": 1,
+  "size": 7,
+  "number": 0
+}

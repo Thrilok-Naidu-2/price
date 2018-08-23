@@ -65,7 +65,7 @@ public class PriceControllerTest {
 
     private static final String PARAMETER_DATE = "date";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON = "contract/raml/responses/price-listing-by-validfromdate-200.example.json";
+    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON = "contract/raml/responses/get-price-listing-paging-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
@@ -74,8 +74,6 @@ public class PriceControllerTest {
     private static final String CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON = "contract/raml/responses/get-current-price-200.schema.json";
 
     private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
-
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_LISTING_200_EXAMPLE_JSON = "contract/raml/responses/get-prices-listing-200.example.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON = "contract/raml/responses/get-minprice-200.schema.json";
 
@@ -98,8 +96,6 @@ public class PriceControllerTest {
     private static final String POST_PRODUCT_IDS = "{ \"productIds\": [\"" + PRODUCT_ID + "\", \"" + PRODUCT_ID_2 + "\"]}";
 
     private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
-
-    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21/2016-08-07?page=0&size=2";
 
     private static final String RETAIL_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/12345";
 
@@ -149,6 +145,9 @@ public class PriceControllerTest {
 
     private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
+    private static final LocalDate VALIDTODATE = LocalDate.parse("2018-08-07");
+
+    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
 
     @Before
     public void setup() {
@@ -725,18 +724,14 @@ public class PriceControllerTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
-    // new endpoint price listing by valid from date
-
     @Test
     public void shouldGetPriceListingByValidFromDate() {
 
         PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
 
-        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
+        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-               // .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
-               // .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
                 .when()
                 .get(PRICE_LIST_PATH)
                 .then()

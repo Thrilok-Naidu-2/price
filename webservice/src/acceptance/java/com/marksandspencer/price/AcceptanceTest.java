@@ -90,7 +90,7 @@ public class AcceptanceTest {
 
 	private final String nodeId = "2002";
 
-    private final String NODEID_21 = "/21/";
+    private final String NODEID_21 = "/21";
 
     private final LocalDate today = LocalDate.now();
 
@@ -116,9 +116,9 @@ public class AcceptanceTest {
 
 	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
-   // private static LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
+    private static final LocalDate VALIDTODATE = LocalDate.parse("2017-08-07");
 
-	private static LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
+    private static LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
@@ -138,7 +138,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
-        priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + VALIDFROMDATE + "?page=1&size=2";
+		priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
@@ -222,7 +222,7 @@ public class AcceptanceTest {
 
         PageRequest pageRequest = new PageRequest(1, 2, null);
 
-        when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest)).thenReturn(priceList);
+        when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
 
         int exp = (int) priceList.getTotalElements();
 
@@ -230,7 +230,7 @@ public class AcceptanceTest {
 				.get(priceListPath).then().statusCode(HttpStatus.SC_OK)
                 .body("totalElements", equalTo(exp));
 
-        verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, pageRequest);
+        verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest);
 
     }
 

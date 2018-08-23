@@ -4,3 +4,4 @@
 * trigger a new build API Console - Data Extract
 * trigger new build
 * re-trigger new build for stackTest
+* triggering for collection change
