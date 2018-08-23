@@ -32,8 +32,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     WholeSalePriceRepository wholeSalePriceRepository;
 
 
-    public PriceDataIntegrityProcessor(final PriceRepository priceRepository) {
+    public PriceDataIntegrityProcessor(final PriceRepository priceRepository , final WholeSalePriceRepository wholeSalePriceRepository) {
         this.priceRepository = priceRepository;
+        this.wholeSalePriceRepository = wholeSalePriceRepository;
     }
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -58,7 +59,6 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             priceQueryResultSetList = wholeSalePriceRepository.findintegritydataBetweenDates(startTime, endTime);
         }
 
-     //   logger.info("Count of IDocs in Mongo {}", priceQueryResultSetList.size());
         final List<String> iDocsListFromMongo = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).distinct().collect(Collectors.toList());
 
         iDocsListFromMongo.sort(null);

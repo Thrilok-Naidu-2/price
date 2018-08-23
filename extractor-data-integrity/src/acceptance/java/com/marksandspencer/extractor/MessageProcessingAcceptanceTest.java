@@ -57,7 +57,7 @@ public class MessageProcessingAcceptanceTest {
 	private KafkaMessageParser kafkaMessageParser;
 
 	@Autowired
-	private Listener productExtractor;
+	private Listener priceExtractor;
 
 	@Autowired
 	private DataIntegrityRepository dataIntegrityRepository;
@@ -142,8 +142,8 @@ public class MessageProcessingAcceptanceTest {
 
 	private void putMessageOnKafka(final String message) throws InterruptedException {
 		template.send(topic, message);
-		productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-		productExtractor.resetLatch();
+		priceExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		priceExtractor.resetLatch();
 	}
 
 

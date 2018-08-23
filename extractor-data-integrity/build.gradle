@@ -34,9 +34,6 @@ dependencies {
 
 }
 
-checkstyleMain.enabled = false
-checkstyleTest.enabled = false
-check.dependsOn checkstyleMain, checkstyleTest
-test.dependsOn checkstyleMain, checkstyleTest
+
 
 

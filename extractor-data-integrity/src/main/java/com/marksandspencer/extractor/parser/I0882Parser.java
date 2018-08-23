@@ -92,17 +92,20 @@ public class I0882Parser {
 		try {
 			if ((InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0165.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0036.value().equals(mdInterface.getInterfaceName())) ) {
 				dataIntegrityResult = priceDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
+				MDC.put(LOGGING_FIELD_START_TIME, dataIntegrityResult.getStartTime().toString());
+				MDC.put(LOGGING_FIELD_END_TIME, dataIntegrityResult.getEndTime().toString());
+				MDC.put(INTERFACE_TYPE, dataIntegrityResult.getInterfaceType().value());
+				dataIntegrityResult.setSourceTransactionId(sourceTransactionId);
+				dataIntegrityResult.setInterfaceType(InterfaceType.fromValue(mdInterface.getInterfaceName()));
+				dataIntegrityResult.setStartTime(startTime);
+				dataIntegrityResult.setEndTime(endTime);
+				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
+				dataIntegrityResult.setOffset(MDC.get("offset"));
+				logger.info("DataIntegrityResult Created");
 			}
-			//Save basic parsed data
-			dataIntegrityResult.setSourceTransactionId(sourceTransactionId);
-			dataIntegrityResult.setInterfaceType(InterfaceType.fromValue(mdInterface.getInterfaceName()));
-			dataIntegrityResult.setStartTime(startTime);
-			dataIntegrityResult.setEndTime(endTime);
-			dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
-			dataIntegrityResult.setOffset(MDC.get("offset"));
-			putDataIntegrityResultFieldsToMdc(dataIntegrityResult);
-			logger.info("DataIntegrityResult Created");
-			removeDataIntegrityResultFieldsMdc();
+			//do not save if interfacetype is not of Price, i.e. (I0020,I0165,I0036)
+			logger.warn("Ignoring message as interface type is not valid for price ", mdInterface.getInterfaceName());
+
 		} catch (Exception e) {
 			logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);
 			throw e;
@@ -114,41 +117,6 @@ public class I0882Parser {
 		return dataIntegrityResult;
 	}
 
-	private void removeDataIntegrityResultFieldsMdc() {
-		MDC.remove(LOGGING_FIELD_START_TIME);
-		MDC.remove(LOGGING_FIELD_END_TIME);
-		MDC.remove(INTERFACE_TYPE);
-		MDC.remove("iDocCountInMongo");
-		MDC.remove("iDocCountInSap");
-		MDC.remove("singleOrSSArticleCountInMongo");
-		MDC.remove("singleOrSSArticleCountInSap");
-		MDC.remove("varArticleCountInMongo");
-		MDC.remove("varArticleCountInSap");
-		MDC.remove("additionalIDocsInMongo");
-		MDC.remove("additionalIDocsInSap");
-		MDC.remove("prcDircCountInSap");
-		MDC.remove("priceModifiedCountInSap");
-		MDC.remove("siteNumInSap");
-		MDC.remove("changeIndicatorInSap");
-		MDC.remove("conditionTypeInSap");
-		MDC.remove("uomInSap");
-	}
-
-	private void putDataIntegrityResultFieldsToMdc(final DataIntegrityResult dataIntegrityResult) {
-		MDC.put(LOGGING_FIELD_START_TIME, dataIntegrityResult.getStartTime().toString());
-		MDC.put(LOGGING_FIELD_END_TIME, dataIntegrityResult.getEndTime().toString());
-		MDC.put(INTERFACE_TYPE, dataIntegrityResult.getInterfaceType().value());
-		MDC.put("iDocCountInMongo", String.valueOf(dataIntegrityResult.getiDocCountInMongo()));
-		MDC.put("iDocCountInSap", String.valueOf(dataIntegrityResult.getiDocCountInSap()));
-		MDC.put("additionalIDocsInMongo", String.valueOf(dataIntegrityResult.getAdditionalIDocsInSap()));
-		MDC.put("additionalIDocsInSap", String.valueOf(dataIntegrityResult.getAdditionalIDocsInSap()));
-		MDC.put("prcDircCountInSap", String.valueOf(dataIntegrityResult.getPrcDircCountInSap()));
-		MDC.put("priceModifiedCountInSap", String.valueOf(dataIntegrityResult.getPriceModifiedCountInSap()));
-		MDC.put("siteNumInSap", String.valueOf(dataIntegrityResult.getSiteNumInSap()));
-		MDC.put("changeIndicatorInSap", String.valueOf(dataIntegrityResult.getChangeIndicatorInSap()));
-		MDC.put("conditionTypeInSap", String.valueOf(dataIntegrityResult.getConditionTypeInSap()));
-		MDC.put("uomInSap", String.valueOf(dataIntegrityResult.getUomInSap()));
-	}
 
 	public I0882Parser(final CommonUtils commonUtils, final DataIntegrityProcessor priceDataIntegrityProcessor) {
 		this.commonUtils = commonUtils;
