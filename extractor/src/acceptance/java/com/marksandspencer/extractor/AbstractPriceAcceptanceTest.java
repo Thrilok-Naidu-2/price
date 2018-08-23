@@ -155,9 +155,6 @@ public abstract class AbstractPriceAcceptanceTest {
     private void mockReferenceData() throws Exception {
         mockOrganisationReferenceData();
         mockPriceListReferenceData();
-        forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
-
     }
 
     protected void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
