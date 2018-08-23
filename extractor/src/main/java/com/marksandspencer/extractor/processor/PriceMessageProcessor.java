@@ -45,7 +45,7 @@ public class PriceMessageProcessor {
         try {
             PriceMessage message = getMessage(record);
 
-            logMessageId(message);
+            logMessageIdAndIDocNumber(message);
 
             if (processorUtils.isMessageOnTopicToProcess(message, record.topic())) {
                 List<Price> priceList = generatePriceListFromMessage(message, record.topic());
@@ -75,13 +75,19 @@ public class PriceMessageProcessor {
         return message;
     }
 
-    private void logMessageId(final PriceMessage message) {
+    private void logMessageIdAndIDocNumber(final PriceMessage message) {
         String messageId = message.getMessageId();
         if (messageId.isEmpty()) {
             logger.warn("Parsing message. No Message ID found");
         } else {
             MDC.put("messageId", messageId);
             logger.info("Parsing message");
+        }
+        String iDocNumber = message.getIdocNumber() ;
+        if (null != iDocNumber && ! iDocNumber.isEmpty()) {
+            MDC.put("iDocNumber", iDocNumber);
+        } else {
+            logger.warn("Parsing message. No IDoc number found");
         }
     }
 

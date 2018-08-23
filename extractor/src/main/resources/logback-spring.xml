@@ -65,7 +65,7 @@
     </appender>
 
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="price-service-extractor-aop" additivity="false" level="TRACE">
+    <logger name="price-service-extractor-aop" additivity="false" level="DEBUG">
         <appender-ref ref = "${appender}" />
     </logger>
    <root level= "INFO" >
