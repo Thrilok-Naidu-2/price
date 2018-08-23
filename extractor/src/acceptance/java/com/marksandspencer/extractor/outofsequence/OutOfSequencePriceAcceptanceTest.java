@@ -219,7 +219,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		£25 09 Mar - EOT
 	*/
 	@Test
-	public void shouldDropOOSRecordWithOverlappingDates() throws Exception {
+	public void shouldDropOosRecordWithOverlappingDates() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_OVERLAPPING_PERIOD);
 		processMessages();
 		expect(OutOfSequencePriceFactory.buildExistingPrice());
@@ -230,7 +230,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	£13 25 - 28 Feb
 	*/
 	@Test
-	public void shouldDropOOSRecordWithOverlappingVka0Dates() throws Exception {
+	public void shouldDropOosRecordWithOverlappingVka0Dates() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_VKA0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_OVERLAPPING_VKA0_PERIOD);
 		processMessages();
@@ -242,7 +242,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		£25 09 Mar - 09 Mar
 	*/
 	@Test
-	public void shouldDropOOSRecordWithOverlappingDatesForSingleDay() throws Exception {
+	public void shouldDropOosRecordWithOverlappingDatesForSingleDay() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_OVERLAPPING_PERIOD_SINGLE_DAY);
 		processMessages();
 		expect(OutOfSequencePriceFactory.buildExistingPrice());
@@ -256,7 +256,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		£13 27 - 27 Feb
 	*/
 	@Test
-	public void shouldDropOOSRecordWithVka0OverlappingDatesForSingleDay() throws Exception {
+	public void shouldDropOosRecordWithVka0OverlappingDatesForSingleDay() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_VKA0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_OVERLAPPING_PERIOD_VKA0_SINGLE_DAY);
 		processMessages();
@@ -269,7 +269,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		£25 22 Feb - EOT
 	*/
 	@Test
-	public void shouldDropOOSRecordWithMatchingValidFrom() throws Exception {
+	public void shouldDropOosRecordWithMatchingValidFrom() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_MATCHING_VALID_FROM);
 		processMessages();
 		expect(OutOfSequencePriceFactory.buildExistingPrice());
@@ -285,7 +285,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	£13 26 - 28 Feb
 	*/
 	@Test
-	public void shouldDropOOSRecordWithMatchingVka0ValidFrom() throws Exception {
+	public void shouldDropOosRecordWithMatchingVka0ValidFrom() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_VKA0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_MATCHING_VKA0_VALID_FROM);
 		processMessages();
@@ -299,7 +299,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		£25 08 Mar - EOT
 	*/
 	@Test
-	public void shouldSavePartialOOSRecordWithoutOverlapOfExistingPrices() throws Exception {
+	public void shouldSavePartialOosRecordWithoutOverlapOfExistingPrices() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_NON_OVERLAPPING_PERIOD);
 		processMessages();
 		expect(OutOfSequencePriceFactory.buildPricesWithNonOverLappingPeriod());
@@ -318,7 +318,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 
 	@Test
-	public void shouldSavePartialVka0OOSRecordWithoutOverlapOfExistingPrices() throws Exception {
+	public void shouldSavePartialVka0OosRecordWithoutOverlapOfExistingPrices() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_VKA0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_VKA0_NON_OVERLAPPING_PERIOD);
@@ -338,7 +338,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	*/
 
 	@Test
-	public void shouldSaveOOSRecordSlottedBetweenMessages() throws Exception {
+	public void shouldSaveOosRecordSlottedBetweenMessages() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST1);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_SLOTTED_PRICES);
 		processMessages();
@@ -357,7 +357,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	*/
 
 	@Test
-	public void shouldSaveOOSVka0RecordSlottedBetweenMessages() throws Exception {
+	public void shouldSaveOosVka0RecordSlottedBetweenMessages() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST1);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_SLOTTED_VKA0_PRICES);
 		processMessages();
@@ -374,7 +374,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		£27 10 Mar - 10 Mar
 	*/
 	@Test
-	public void shouldSaveOOSRecordForSingleDaySlottedBetweenMessages() throws Exception {
+	public void shouldSaveOosRecordForSingleDaySlottedBetweenMessages() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST2);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_SINGLE_DAY_SLOTTED_PRICES);
 		processMessages();
@@ -392,7 +392,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	*/
 
 	@Test
-	public void shouldSaveOOSRecordForSingleDayVka0SlottedBetweenMessages() throws Exception {
+	public void shouldSaveOosRecordForSingleDayVka0SlottedBetweenMessages() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST2);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_SINGLE_DAY_VKA0_SLOTTED_PRICES);
 		processMessages();
