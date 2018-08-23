@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,7 +34,7 @@ public class PriceAssembler {
 				.map(priceByUnitOfPrice -> arrangeDatesInSequence(priceByUnitOfPrice))
 				.collect(Collectors.toList());
 
-		Price updatedPrice = createPrice(newPrice, arrangedPriceByUnitOfPriceList);
+		Price updatedPrice = createPrice(newPrice, arrangedPriceByUnitOfPriceList, newPrice.getCreatedTimeStamp());
 		return updatedPrice;
 	}
 
@@ -90,7 +91,7 @@ public class PriceAssembler {
 				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice))
 				.collect(Collectors.toList());
 
-		Price updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice);
+		Price updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice, newPrice.getCreatedTimeStamp());
 		return updatedPrice;
 	}
 
@@ -128,7 +129,7 @@ public class PriceAssembler {
 		return filterResult;
 	}
 
-	private Price createPrice(final Price newPrice, List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+	public Price createPrice(final Price newPrice, List<PriceByUnitOfPrice> priceByUnitOfPriceList, final Instant createdTimestamp) {
 		Price price = new Price();
 		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
 		price.setProductId(newPrice.getProductId());

@@ -75,7 +75,7 @@ public class OutOfSequencePriceProcessor {
 
 		Price updatedPrice = null;
 		if (updatedPricesByUnitOfPrice.size() > 0) {
-			updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice, createdTimestamp);
+			updatedPrice = priceAssembler.createPrice(newPrice, updatedPricesByUnitOfPrice, createdTimestamp);
 			updatedPrice.getPriceHierarchies().get(0).setLastUpdated(existingPriceHierarchy.getLastUpdated());
 		}
 		return updatedPrice;
@@ -157,14 +157,6 @@ public class OutOfSequencePriceProcessor {
 
 	private boolean isPriceEqualToExisting(final PriceInfo newPriceInfo, final PriceInfo existingPriceInfo) {
 		return newPriceInfo.getReconciliationData().getLastUpdated().isBefore(existingPriceInfo.getReconciliationData().getLastUpdated());
-	}
-
-	private Price createPrice(final Price newPrice, final List<PriceByUnitOfPrice> updatedPriceByUnitOfPriceList, final Instant createdTimestamp) {
-		Price price = new Price();
-		price.setCreatedTimeStamp(createdTimestamp);
-		price.setProductId(newPrice.getProductId());
-		price.setPriceHierarchies(createPriceHierarchy(updatedPriceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));
-		return price;
 	}
 
 	private List<PriceHierarchy> createPriceHierarchy(List<PriceByUnitOfPrice> updatedPriceByUnitOfPriceList, final PriceHierarchy newPriceHierarchy) {
