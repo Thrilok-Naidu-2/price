@@ -2,8 +2,8 @@
 # Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 #
 # Previous tag:
-# 1.0.58
+# 1.0.59
 # Date   Name	Reason
 # 5-july Hail	Moving MFS-1500,MFS-1509,MFS-1443 to prod
 # Deploy tag:
-1.0.59
+1.0.76
