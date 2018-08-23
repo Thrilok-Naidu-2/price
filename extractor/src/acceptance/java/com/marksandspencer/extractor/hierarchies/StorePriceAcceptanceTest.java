@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.hierarchies;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import org.junit.Test;
-import org.springframework.test.context.TestPropertySource;
 
 public class StorePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 

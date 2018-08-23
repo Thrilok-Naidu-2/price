@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import org.junit.Test;
 //import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.test.context.TestPropertySource;
 
 import java.util.Arrays;
 //import java.util.List;

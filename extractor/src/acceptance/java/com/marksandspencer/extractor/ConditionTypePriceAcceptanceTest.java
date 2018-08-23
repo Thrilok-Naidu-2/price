@@ -2,7 +2,6 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
 import org.junit.Test;
-import org.springframework.test.context.TestPropertySource;
 
 public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 

@@ -14,7 +14,7 @@ import org.springframework.boot.test.mock.mockito.MockBean;
   these kind of messages
   */
 
-public class OOSPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPriceAcceptanceTest {
+public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	@MockBean
 	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
