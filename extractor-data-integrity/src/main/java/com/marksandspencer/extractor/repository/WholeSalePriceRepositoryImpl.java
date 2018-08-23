@@ -27,7 +27,7 @@ public class WholeSalePriceRepositoryImpl implements  WholeSalePriceRepositoryDi
     }
 
     @Override
-    public List<PriceQueryResultSet> findintegritydataBetweenDates(Instant dateFrom, Instant dateTo) {
+    public List<PriceQueryResultSet> findIntegrityDataBetweenDates(Instant dateFrom, Instant dateTo) {
 
         Aggregation agg = newAggregation(
                 unwind("$priceHierarchies"),

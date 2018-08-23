@@ -126,7 +126,6 @@ public class MessageProcessingAcceptanceTest {
 		assertEquals(InterfaceType.I0020, dataIntegrityResults.get(0).getInterfaceType());
 		assertEquals("WBBDLD05_0000001261206889", dataIntegrityResults.get(0).getSourceTransactionId());
 		assertEquals(2, dataIntegrityResults.get(0).getAdditionalIDocsInSap().size());
-		/*assertEquals(null, dataIntegrityResults.get(1).getAdditionalIDocsInSap());*/
 	}
 
 

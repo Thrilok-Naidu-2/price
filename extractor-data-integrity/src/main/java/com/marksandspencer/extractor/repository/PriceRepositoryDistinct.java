@@ -7,5 +7,5 @@ import java.time.Instant;
 import java.util.List;
 
 public interface PriceRepositoryDistinct {
-    List<PriceQueryResultSet> findintegritydataBetweenDates(Instant dateFrom, Instant dateTo);
+    List<PriceQueryResultSet> findIntegrityDataBetweenDates(Instant dateFrom, Instant dateTo);
 }
