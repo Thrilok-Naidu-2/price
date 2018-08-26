@@ -46,11 +46,9 @@ public class ParallelExtractConfig {
         return new AciService();
     }
 
-
-
     @Bean
-    public ParallelPriceQueryHelper parallelPriceQueryHelper(PriceProcessorHelper priceProcessorHelper) {
-        return new ParallelPriceQueryHelper(priceProcessorHelper);
+    public ParallelPriceQueryHelper parallelPriceQueryHelper() {
+        return new ParallelPriceQueryHelper();
     }
 
     @Bean
@@ -59,8 +57,9 @@ public class ParallelExtractConfig {
     }
 
     @Bean
-    public AciHelper aciHelper(@Qualifier("parallelExtractDataExtractStatusHelper") final DataExtractStatusHelper parallelExtractDataExtractStatusHelper) {
-        return new AciHelper(parallelExtractDataExtractStatusHelper);
+    public AciHelper aciHelper( final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
+                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig) {
+        return new AciHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig);
     }
 
     @Bean

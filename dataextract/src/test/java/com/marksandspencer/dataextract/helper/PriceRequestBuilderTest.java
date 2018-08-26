@@ -1,0 +1,103 @@
+package com.marksandspencer.dataextract.helper;
+
+import com.marksandspencer.dataextract.domain.PriceConstants;
+import com.marksandspencer.dataextract.domain.PriceEnums;
+import com.marksandspencer.dataextract.domain.PriceRequest;
+import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
+import com.marksandspencer.dataextract.service.PriceProcessorHelper;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
+
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.mockito.Mockito.when;
+import static org.hamcrest.CoreMatchers.is;
+
+
+@RunWith(MockitoJUnitRunner.class)
+public class PriceRequestBuilderTest {
+
+    @InjectMocks
+    private PriceRequestBuilder priceRequestBuilder;
+
+    @Mock
+    private ParallelPriceQueryHelper parallelPriceQueryHelper;
+
+    @Mock
+    private PriceProcessorHelper priceProcessorHelper;
+
+    private PriceRequest priceRequest;
+
+    private String nodeId = "1000";
+
+    private String nodeIds = "'1000','21'";
+
+    private String retailUrl = "/api/v1/price/retail";
+
+    private String costPriceUrl = "/api/v1/price/costPrice";
+
+    @Before
+    public void setup() {
+        priceRequest = new PriceRequest();
+    }
+
+    @Test
+    public void testPriceRequestForRetail() {
+        when(parallelPriceQueryHelper.getQueryForPriceListId(nodeId)).thenReturn("test");
+        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).url(retailUrl).isStorePrice(false)
+                .build();
+        PriceRequest expectedPriceRequest = createPriceRequest(false, PriceEnums.Group.RETAIL, "true", nodeId, retailUrl, PriceConstants.NODEID);
+
+        assertPriceRequestIsAsExpected(expectedPriceRequest, actualPriceRequest);
+    }
+
+    @Test
+    public void testPriceRequestForRetailIncludingStorePrice() {
+        when(priceProcessorHelper.getStoresForPriceListAndPriceList(nodeId)).thenReturn(nodeIds);
+        when(parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(nodeIds)).thenReturn("test");
+        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).url("/api/v1/price/retail").isStorePrice(true)
+                .build();
+        PriceRequest expectedPriceRequest = createPriceRequest(true, PriceEnums.Group.RETAIL, "true", nodeId, "/api/v1/price/retail", PriceConstants.NODEID);
+
+        assertPriceRequestIsAsExpected(expectedPriceRequest, actualPriceRequest);
+    }
+
+    @Test
+    public void testPriceRequestForCostPrice() {
+        when(parallelPriceQueryHelper.getQueryForCostPrice()).thenReturn("test");
+        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.COSTPRICE).queryType(PriceConstants.COSTPRICE).url(costPriceUrl).isStorePrice(false)
+                .build();
+
+        PriceRequest expectedPriceRequest = createPriceRequest(false, PriceEnums.Group.COSTPRICE, "false", null, costPriceUrl, PriceConstants.COSTPRICE);
+        assertPriceRequestIsAsExpected(expectedPriceRequest, actualPriceRequest);
+    }
+
+    private void assertPriceRequestIsAsExpected(final PriceRequest expectedPriceRequest, final PriceRequest actualPriceRequest) {
+        assertThat(actualPriceRequest.getGroup(), is(expectedPriceRequest.getGroup()));
+        assertThat(actualPriceRequest.getUrl(), is(expectedPriceRequest.getUrl()));
+        assertThat(actualPriceRequest.getNodeId(), is(expectedPriceRequest.getNodeId()));
+        assertThat(actualPriceRequest.getAllowDiskUse(), is(expectedPriceRequest.getAllowDiskUse()));
+        assertThat(actualPriceRequest.getDbQuery(), is(expectedPriceRequest.getDbQuery()));
+        assertThat(actualPriceRequest.getQueryType(), is(expectedPriceRequest.getQueryType()));
+        assertThat(actualPriceRequest.isStorePrice(), is(expectedPriceRequest.isStorePrice()));
+    }
+
+    private PriceRequest createPriceRequest(boolean isStorePrice, PriceEnums.Group group, String allowDiskUse, String nodeId, String url, String queryType) {
+        PriceRequest priceRequest = new PriceRequest();
+        priceRequest.setAllowDiskUse(allowDiskUse);
+        priceRequest.setDbQuery("test");
+        priceRequest.setStorePrice(isStorePrice);
+        priceRequest.setQueryType(queryType);
+        priceRequest.setUrl(url);
+        priceRequest.setGroup(group);
+        priceRequest.setNodeId(nodeId);
+        return priceRequest;
+
+    }
+
+
+
+}

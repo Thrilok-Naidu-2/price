@@ -9,7 +9,6 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
-import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
@@ -26,7 +25,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping(value = "/api/prices/v1")
-public class ParallelPriceListController {
+public class ParallelPriceDataExtractController {
 
     private final ParallelDataextractService parallelDataextractService;
 
@@ -40,7 +39,7 @@ public class ParallelPriceListController {
 
     public static final String ERROR_MESSAGE_HEAD = "Internal Server Error. Reference: ";
 
-    public ParallelPriceListController(
+    public ParallelPriceDataExtractController(
             @Qualifier("parallelDataextractService") final ParallelDataextractService parallelDataextractService,
             @Qualifier("parallelExtractResponseBuilder") final ResponseBuilder responseBuilder,
             @Qualifier("priceRequestBuilder") final PriceRequestBuilder priceRequestBuilder,
@@ -52,7 +51,7 @@ public class ParallelPriceListController {
     }
 
     @RequestMapping(value = "dataextract/retail", method = RequestMethod.GET)
-    public ResponseEntity getRetailDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "isStorePrice", required = false) final boolean isStorePrice ,
+    public ResponseEntity getRetailDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
                                                        final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, request);
     }
@@ -73,16 +72,17 @@ public class ParallelPriceListController {
     }
 
     private ResponseEntity getDataExtractWithoutNodeValidation(PriceEnums.Group group, String queryType, HttpServletRequest request) {
-        final PriceRequest costpriceRequest =  priceRequestBuilder.group(group).queryType(queryType)
-                .url(request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI())
+        final PriceRequest costpriceRequest =  priceRequestBuilder.group(group)
+                .queryType(queryType)
+                .url(getRequestUrl(request))
                 .build();
         return getDataExtract(costpriceRequest);
     }
 
     private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final PriceEnums.Group group, final String queryType, final boolean isStorePrice, final HttpServletRequest request) {
-        final PriceRequest priceRequest = priceRequestBuilder.group(group).queryType(queryType).nodeId(nodeId)
-                .url(request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI())
-                .isStorePrice(isStorePrice).build();
+        final PriceRequest priceRequest = priceRequestBuilder.group(group).queryType(queryType)
+                .nodeId(nodeId).url(getRequestUrl(request)).isStorePrice(isStorePrice)
+                .build();
         if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
             return getDataExtract(priceRequest);
         } else {
@@ -103,5 +103,9 @@ public class ParallelPriceListController {
         logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
         final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    private String getRequestUrl(final HttpServletRequest request) {
+        return request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI();
     }
 }

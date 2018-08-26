@@ -29,8 +29,7 @@ public class PriceRequestBuilder {
         this.parallelPriceQueryHelper = parallelPriceQueryHelper;
         this.priceProcessorHelper = priceProcessorHelper;
     }
-
-
+    
     public PriceRequestBuilder nodeId(final String nodeId) {
         this.nodeId = nodeId;
         return this;
@@ -59,7 +58,7 @@ public class PriceRequestBuilder {
     public PriceRequest build() {
         String query = buildQuery(nodeId, queryType, isStorePrice);
         String allowDiskUse = setAllowDiskUse(queryType);
-        return buildPriceRequest(query,allowDiskUse);
+        return buildPriceRequest(query, allowDiskUse);
     }
 
     private PriceRequest buildPriceRequest(String query, String allowDiskUse) {
@@ -74,13 +73,13 @@ public class PriceRequestBuilder {
         return  priceRequest;
     }
 
-    private String buildQuery(String queryType, String nodeId, boolean isStorePrice) {
+    private String buildQuery(String nodeId, String queryType, boolean isStorePrice) {
         String dbQuery = null;
         if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID) && isStorePrice) {
             String nodeIds = priceProcessorHelper.getStoresForPriceListAndPriceList(nodeId);
-            dbQuery =  parallelPriceQueryHelper.getQueryForNodeIdAndStoreIds(nodeIds);
+            dbQuery =  parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(nodeIds);
         } else if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID) && !isStorePrice) {
-            dbQuery =   parallelPriceQueryHelper.getQueryForNodeId(nodeId);
+            dbQuery =   parallelPriceQueryHelper.getQueryForPriceListId(nodeId);
         } else if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.COSTPRICE)) {
             dbQuery = parallelPriceQueryHelper.getQueryForCostPrice();
         }

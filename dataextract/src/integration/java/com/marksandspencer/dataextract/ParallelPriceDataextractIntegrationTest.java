@@ -217,7 +217,7 @@ public class ParallelPriceDataextractIntegrationTest {
     private void givenExtractStarted() {
         ensureStatusEmpty();
 
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, DATA_EXTRACT_PATH,Instant.now());
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, DATA_EXTRACT_PATH, Instant.now());
         dataExtractStatus.setBlobName(blobName);
         dataExtractStatus.setZippedBlobName(zippedBlobName);
         dataExtractStatusRepository.save(dataExtractStatus);
@@ -226,7 +226,7 @@ public class ParallelPriceDataextractIntegrationTest {
     private void givenExtractExpired() {
         ensureStatusEmpty();
 
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, DATA_EXTRACT_PATH,Instant.now());
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, DATA_EXTRACT_PATH, Instant.now());
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 

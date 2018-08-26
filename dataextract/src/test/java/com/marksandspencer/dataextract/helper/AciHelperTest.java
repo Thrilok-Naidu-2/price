@@ -1,5 +1,7 @@
 package com.marksandspencer.dataextract.helper;
 
+import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
+import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.domain.PriceConstants;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
@@ -28,7 +30,13 @@ import static org.mockito.Mockito.when;
 public class AciHelperTest {
 
     @Mock
-    DataExtractStatusHelper dataExtractStatusHelper;
+   private  DataExtractStatusHelper dataExtractStatusHelper;
+
+    @Mock
+    private BlobAccountConfig blobAccountConfig;
+
+    @Mock
+    private DatabaseConfig databaseConfig;
 
     @InjectMocks
     private AciHelper aciHelper;
@@ -105,23 +113,26 @@ public class AciHelperTest {
 
     private void givenEnvironmentVariables() {
         ReflectionTestUtils.setField(aciHelper , "collections" , collections );
-        ReflectionTestUtils.setField(aciHelper , "dbUsername" , dbUsername );
-        ReflectionTestUtils.setField(aciHelper , "dbPassword" , dbPassword );
-        ReflectionTestUtils.setField(aciHelper , "dbName" , dbName );
-        ReflectionTestUtils.setField(aciHelper , "host" , host );
-        ReflectionTestUtils.setField(aciHelper , "clusterUrl" , clusterUrl );
-        ReflectionTestUtils.setField(aciHelper , "defaultEndPoint" , defaultEndPoint );
-        ReflectionTestUtils.setField(aciHelper , "accountName" , accountName );
-        ReflectionTestUtils.setField(aciHelper , "accountKey" , accountKey );
-        ReflectionTestUtils.setField(aciHelper , "endPointSuffix" , endPointSuffix );
-        ReflectionTestUtils.setField(aciHelper , "containerName" , containerName );
-        ReflectionTestUtils.setField(aciHelper , "storageAccessPolicyName" , storageAccessPolicyName );
     }
 
     private void whenPopulateAciVariables(PriceRequest priceRequest) {
         dataExtractStatus.setBlobName("abc.json");
         dataExtractStatus.setZippedBlobName("abc.json.gz");
         when(dataExtractStatusHelper.getDataExtractStatusByRequestUrl(any())).thenReturn(dataExtractStatus);
+        when(blobAccountConfig.getAccountName()).thenReturn(accountName);
+        when(blobAccountConfig.getAccountKey()).thenReturn(accountKey);
+        when(blobAccountConfig.getAccessExpiryInHours()).thenReturn("4");
+        when(blobAccountConfig.getContainerName()).thenReturn(containerName);
+        when(blobAccountConfig.getDefaultEndPoint()).thenReturn(defaultEndPoint);
+        when(blobAccountConfig.getStorageAccessPolicyName()).thenReturn(storageAccessPolicyName);
+        when(blobAccountConfig.getEndPointSuffix()).thenReturn(endPointSuffix);
+
+
+        when(databaseConfig.getDbUsername()).thenReturn(dbUsername);
+        when(databaseConfig.getDbName()).thenReturn(dbName);
+        when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
+        when(databaseConfig.getDbPassword()).thenReturn(dbPassword);
+        when(databaseConfig.getHost()).thenReturn(host);
         aciEnvironmentVariable = aciHelper.populateAciEnvironmentVariables(priceRequest , "1001");
     }
 
