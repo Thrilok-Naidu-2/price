@@ -89,7 +89,7 @@ storage:
 azure:
   containerinstance:
     aciName:  price
-    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.8
+    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.9
     imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
     imageRegistryUserId:  enterprise-services-botman
     resourceGroupName:  localaciresourcegroup
