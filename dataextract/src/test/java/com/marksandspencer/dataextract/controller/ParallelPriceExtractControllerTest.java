@@ -10,7 +10,6 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
-import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
