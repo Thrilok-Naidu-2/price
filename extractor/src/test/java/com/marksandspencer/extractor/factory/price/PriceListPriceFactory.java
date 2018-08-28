@@ -232,4 +232,12 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 		reconciliationData.setMessageId(messageId);
 		return reconciliationData;
 	}
+
+	public static Price buildOosBrandNewProduct() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2017, new PriceInfoBuilder().build());
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
+	}
+
+
+
 }

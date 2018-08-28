@@ -1,0 +1,130 @@
+price:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  user.name: mfs
+  ignored: /metrics
+  azureConn: false
+spring.profiles.include: 'credentials'
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      priceCollectionName: Price_v21
+      wholeSalePriceCollectionName: Price_Wholesale_v2
+      maxConnectionIdleTimeInMs: 1740000
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: info
+
+kafka:
+  bootstrap-server: localhost:9092
+  timeout: 10000
+  topic: I0882
+  group: local_dataintegrityextractor
+  concurrency: 2
+  handler:
+    baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
+
+server:
+  port: 8080
+
+---
+spring:
+  profiles: acceptanceTest
+  data:
+    mongodb:
+      port: 27017
+      database: stage-es-0001
+      authentication-database: admin
+      priceCollectionName: Price_v11
+      wholeSalePriceCollectionName: Price_Wholesale_v2
+
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      priceCollectionName: Price_v25
+      wholeSalePriceCollectionName: Price_Wholesale_v21
+security:
+  azureConn: true
+
+
+kafka:
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: I0882
+  group: stage_pricedataintegrityextractor
+  concurrency: 2
+  handler:
+    baseProductUrl: dataintegrity-service-stage.dev.platform.mnscorp.net
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      priceCollectionName: Price_v21
+      wholeSalePriceCollectionName: Price_Wholesale_v16
+
+security:
+  azureConn: true
+
+kafka:
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: I0882_dev
+  group: dev_pricedataintegrityextractor
+  concurrency: 2
+  handler:
+    baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      priceCollectionName: Price_v2
+      wholeSalePriceCollectionName: Price_Wholesale_v2
+
+security:
+  azureConn: true
+
+kafka:
+  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: I0882
+  group: prod_pricedataintegrityextractor
+  concurrency: 2
+  handler:
+    baseProductUrl: dataintegrity-service.prod.services.mnscorp.net
+
+---

@@ -24,7 +24,7 @@ public class PriceMessageProcessor {
     private PriceMessageUnmarshaller unmarshaller;
 
     @Autowired
-    private AbstractPriceUpdateProcessor priceUpdateProcessor;
+    private PriceUpdateProcessor priceUpdateProcessor;
 
     @Autowired
     private PriceParserFactory priceParserFactory;
@@ -34,7 +34,7 @@ public class PriceMessageProcessor {
 
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public PriceMessageProcessor(PriceMessageUnmarshaller unmarshaller, AbstractPriceUpdateProcessor priceUpdateProcessor, PriceParserFactory priceParserFactory, ProcessorUtils processorUtils) {
+    public PriceMessageProcessor(PriceMessageUnmarshaller unmarshaller, PriceUpdateProcessor priceUpdateProcessor, PriceParserFactory priceParserFactory, ProcessorUtils processorUtils) {
         this.unmarshaller = unmarshaller;
         this.priceUpdateProcessor = priceUpdateProcessor;
         this.priceParserFactory = priceParserFactory;
@@ -45,12 +45,12 @@ public class PriceMessageProcessor {
         try {
             PriceMessage message = getMessage(record);
 
-            logMessageId(message);
+            logMessageIdAndIDocNumber(message);
 
             if (processorUtils.isMessageOnTopicToProcess(message, record.topic())) {
                 List<Price> priceList = generatePriceListFromMessage(message, record.topic());
 
-                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), record.topic(), Long.valueOf(record.offset()).toString(), message.getIdocNumber());
+                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber());
             }
         } finally {
             MDC.clear();
@@ -75,13 +75,19 @@ public class PriceMessageProcessor {
         return message;
     }
 
-    private void logMessageId(final PriceMessage message) {
+    private void logMessageIdAndIDocNumber(final PriceMessage message) {
         String messageId = message.getMessageId();
         if (messageId.isEmpty()) {
             logger.warn("Parsing message. No Message ID found");
         } else {
             MDC.put("messageId", messageId);
             logger.info("Parsing message");
+        }
+        String iDocNumber = message.getIdocNumber() ;
+        if (null != iDocNumber && ! iDocNumber.isEmpty()) {
+            MDC.put("iDocNumber", iDocNumber);
+        } else {
+            logger.warn("Parsing message. No IDoc number found");
         }
     }
 
