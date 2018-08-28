@@ -58,15 +58,20 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         } else if ( mdInterface.getInterfaceName().equals(InterfaceType.I0036.value())) {
             priceQueryResultSetList = wholeSalePriceRepository.findIntegrityDataBetweenDates(startTime, endTime);
         }
+        if ( ! priceQueryResultSetList.isEmpty()) {
+            final List<String> iDocsListFromMongo = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).distinct().collect(Collectors.toList());
+            iDocsListFromMongo.sort(null);
+            DataReconciliationHelper.compareSortedLists(iDocsListFromSap, iDocsListFromMongo, iDocsPresentInSapNotInMongo, iDocsPresentInMongoNotInSap);
+            dataIntegrityResult.setiDocCountInMongo(iDocsListFromMongo.size());
+        } else {
+            dataIntegrityResult.setiDocCountInMongo(0);
+        }
 
-        final List<String> iDocsListFromMongo = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).distinct().collect(Collectors.toList());
 
-        iDocsListFromMongo.sort(null);
+
         iDocsListFromSap.sort(null);
 
-        DataReconciliationHelper.compareSortedLists(iDocsListFromSap, iDocsListFromMongo, iDocsPresentInSapNotInMongo, iDocsPresentInMongoNotInSap);
 
-        dataIntegrityResult.setiDocCountInMongo(iDocsListFromMongo.size());
         dataIntegrityResult.setiDocCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getIdocCount()));
         dataIntegrityResult.setChangeIndicatorInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getChangeIndicator()).collect(Collectors.toList()));
         dataIntegrityResult.setPrcDircCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getPriceDirectCount()));
