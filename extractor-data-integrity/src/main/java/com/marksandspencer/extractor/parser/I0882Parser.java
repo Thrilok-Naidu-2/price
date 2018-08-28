@@ -92,9 +92,9 @@ public class I0882Parser {
 		try {
 			if ((InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0165.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0036.value().equals(mdInterface.getInterfaceName())) ) {
 				dataIntegrityResult = priceDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
-				MDC.put(LOGGING_FIELD_START_TIME, dataIntegrityResult.getStartTime().toString());
-				MDC.put(LOGGING_FIELD_END_TIME, dataIntegrityResult.getEndTime().toString());
-				MDC.put(INTERFACE_TYPE, dataIntegrityResult.getInterfaceType().value());
+				MDC.put(LOGGING_FIELD_START_TIME, startTime.toString());
+				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString().toString());
+				MDC.put(INTERFACE_TYPE, mdInterface.getInterfaceName());
 				dataIntegrityResult.setSourceTransactionId(sourceTransactionId);
 				dataIntegrityResult.setInterfaceType(InterfaceType.fromValue(mdInterface.getInterfaceName()));
 				dataIntegrityResult.setStartTime(startTime);
