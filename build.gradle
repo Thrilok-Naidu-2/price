@@ -78,7 +78,9 @@ subprojects {
 
 def springBootVersion = '1.5.12.RELEASE'
 
+
 configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor"]}){
+
 
     // all java
     apply plugin: "application"
@@ -134,7 +136,9 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         }
 }
 
+
 configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor"]}){
+
         // not stack
         apply plugin: "com.bmuschko.docker-remote-api"
         apply plugin: "com.bmuschko.docker-java-application"

@@ -13,6 +13,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
 public class ParallelDataextractServiceImpl implements ParallelDataextractService {
@@ -41,7 +42,13 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
             dataExtractStatus = startDataExtractBySalesOrg(priceRequest);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
-                dataExtractStatus.setExtractStatus(IN_PROGRESS);
+                if (statusHelper.isDataExtractFailed(dataExtractStatus)) {
+                    logger.error("Data extract has failed for " + priceRequest.getPriceListId() + "; restarting.");
+                    dataExtractStatus = restartDataExtractBySalesOrg(priceRequest, dataExtractStatus);
+                    dataExtractStatus.setExtractStatus(RESTARTED);
+                } else {
+                    dataExtractStatus.setExtractStatus(IN_PROGRESS);
+                }
             }
         }
         return dataExtractStatus;
@@ -49,9 +56,20 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private DataExtractStatus startDataExtractBySalesOrg(final PriceRequest priceRequest) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl());
+        triggerDataExtract(priceRequest, dataExtractStatus);
+        return dataExtractStatus;
+    }
+
+    private DataExtractStatus restartDataExtractBySalesOrg(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus);
+        triggerDataExtract(priceRequest, dataExtractStatus);
+        return dataExtractStatus;
+    }
+
+    private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
         logger.info("Starting azure client");
         final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId());
         aciService.startAciContainer(aciVariables, azureParameters);
-        return dataExtractStatus;
     }
+
 }

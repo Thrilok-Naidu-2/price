@@ -374,13 +374,10 @@ public class PriceFactory {
 
         LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
         LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
-        PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount(AMOUNT);
-        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
-        priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
-        priceInfo.setUnitQty(1);
-        priceInfo.setValidFrom(startDate);
-        priceInfo.setValidTo(endDate);
+		priceListingByStartDate.setAmount(AMOUNT);
+		priceListingByStartDate.setConditionType(PriceEnums.ConditionType.RETAIL);
+		priceListingByStartDate.setValidFrom(startDate);
+		priceListingByStartDate.setValidTo(endDate);
         priceListingByStartDate.setProductId(PRODUCT1);
         priceListingByStartDate.setLevel(PriceEnums.Level.PRICELIST);
         priceListingByStartDate.setNodeId(NODEID);

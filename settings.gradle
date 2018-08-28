@@ -6,4 +6,3 @@ include 'webservice-meta'
 include 'extractor-data-integrity'
 rootProject.name = 'price-service'
 
-
