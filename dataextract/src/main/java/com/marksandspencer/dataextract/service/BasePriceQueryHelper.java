@@ -1,15 +1,31 @@
 package com.marksandspencer.dataextract.service;
 
+/**
+ * this class is used to store all the common aggregation stages being used in prie aggregation query
+ */
 public class BasePriceQueryHelper {
 
+    /**
+     * this method is used return Mongo unwind stage of Aggregation.
+     * @param arrayFieldName
+     * @return  String
+     */
     public String unwindStage(String arrayFieldName) {
         return "{'$unwind':'$" + arrayFieldName + "'}#";
     }
 
+    /**
+     * this method return the match stage of aggretaion fpr priceByUnitOfPriceList field
+     * @return  String
+     */
     public String matchStageForPriceByUnitOfPriceList() {
         return "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#";
     }
 
+    /**
+     * (addFields stage of aggretaion )method is used to move the pricecurrency field to top positon/layer along with priceHierarchy
+     * @return  String
+     */
     public String addFieldsStageForPriceCurrency() {
         return  "{'$addFields': {"
                 + "'priceByCurrency': {"
@@ -20,6 +36,10 @@ public class BasePriceQueryHelper {
                 + "}#";
     }
 
+    /**
+     * addFields stage of aggretaion  is used to position the priceinfolist and format the datetime field as per the schema
+     * @return  String
+     */
     public String addFieldStageForPriceInfoList() {
         return  "{'$addFields': {"
                 + "'priceByCurrency.priceInfoList': {"
@@ -50,6 +70,10 @@ public class BasePriceQueryHelper {
                 + "}}}}}#";
     }
 
+    /**
+     * the group stage method is used to group the field which will rewind all the unwinded arrays
+     * @return  String
+     */
     public String groupStage() {
         return "{'$group': {"
                 + "'_id':'$_id',"
@@ -58,39 +82,18 @@ public class BasePriceQueryHelper {
                 + "}}#";
     }
 
+    /**
+     * this method is used to reposition all the fields as per the schema once the grouping/rewind is done
+     * @return  String
+     */
     public String addFieldsStageForPriceCurrencyAndProductId() {
         return "{'$addFields':{'priceHierarchies.priceByCurrency': '$priceByCurrency','productId':'$_id'}}#";
     }
 
-    public String addFieldsStageForProductId() {
-        return addFieldStage("productId", "_id");
-    }
-
-    public String addFieldsStageForPriceInfoList1() {
-        return addFieldStage("priceHierarchies.priceByCurrency.priceInfoList", "priceHierarchies.priceByCurrency.mergedPriceInfoList");
-    }
-
-    private String addFieldStage(final String newField, final String oldField) {
-        return  "{'$addFields': {'" + newField + "': '$" + oldField + "'}}#";
-    }
-
-    public String addFieldStageForValidFrom() {
-        return addFieldsStageForDateFormat("priceHierarchies.priceByCurrency.priceInfoList.validFrom", "%Y-%m-%d");
-    }
-
-    public String addFieldStageForValidTo() {
-        return addFieldsStageForDateFormat("priceHierarchies.priceByCurrency.priceInfoList.validTo", "%Y-%m-%d");
-    }
-
-    private String addFieldsStageForDateFormat(final String dateFieldName, final  String format) {
-        return  "{'$addFields': {"
-                + "'" + dateFieldName + "': {"
-                + "'$dateToString': {"
-                + "'format': '" + format + "',"
-                + "'date': '$" + dateFieldName + "'"
-                + "}}}}#";
-    }
-
+    /**
+     * Project stage method is iused to remove all the unnecessary fields as per schema/domain model
+     * @return
+     */
     public String projectStage() {
         return "{'$project': {"
                 + "'_id': 0,"
