@@ -20,6 +20,8 @@ public class ParallelCostPriceDataextractIntegrationTest extends AbstractParalle
 
 
 
+
+
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/costPrice";
 
 
@@ -33,10 +35,12 @@ public class ParallelCostPriceDataextractIntegrationTest extends AbstractParalle
     private int port;
 
 
+
     @Override
-    protected String getPath() {
+    protected  String getPath() {
         return baseUrl + port + DATA_EXTRACT_PATH;
     }
+
 
 
 

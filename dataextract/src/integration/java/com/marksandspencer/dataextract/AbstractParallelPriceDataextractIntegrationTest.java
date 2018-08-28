@@ -75,13 +75,6 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
 
     private static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
-    protected static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-price.schema.json";
-
-    //private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail?nodeId=1000";
-    //private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale?nodeId=1000";
-    //private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice?nodeId=A9";
-   // private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/costPrice";
-
     private static final int NUM_OF_RETAIL_PRICES = 3;
 
     private static final String TEST_ID_BASE = "0000";
@@ -126,26 +119,6 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
     public void teardown() {
         clearUpTestFixure();
     }
-
-   @Test
-    public void shouldStartExtractionWhenFirstExtract() {
-        givenFirstExtract();
-
-        sendExtractRequestAndAssertStartedResponse();
-
-        waitForCompletion();
-
-    }
-
-    @Test
-       public void shouldStartExtractionWhenExtractExpired() {
-           givenExtractExpired();
-
-           sendExtractRequestAndAssertStartedResponse();
-
-           waitForCompletion();
-       }
-
        @Test
        public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
            givenExtractStarted();
@@ -165,121 +138,18 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
            sendExtractRequestAndAssertCompletedResponse();
        }
 
-       @Test
-       public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
-           givenFirstExtract();
-
-           startExtraction();
-
-           waitForCompletion();
-
-           final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
-
-           final String sasUri = getSasUri(completedMessage);
-
-           final ValidatableResponse blobContent =
-                   when()
-                           .get(sasUri)
-                           .then()
-                           .statusCode(HTTP_CODE_OK);
-       }
-
-        @Test
-       public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
-           givenFirstExtract();
-
-           startExtraction();
-
-           waitForCompletion();
-
-           final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
-
-           final String zippedSasUri = getZippedSasUri(completedMessage);
-
-           final ValidatableResponse blobContentZipped =
-                   when()
-                           .get(zippedSasUri)
-                           .then()
-                           .statusCode(HTTP_CODE_OK);
-       }
-
-
-   /*      @Test
-       public void shouldProvideValidZippedBlobUrlInCompletedMessageContent() throws IOException {
-           givenExtractExpired();
-
-           startExtraction();
-
-           waitForCompletion();
-
-           ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
-
-           final String zippedSasUri = getZippedSasUri(completedMessage);
-
-           Response blobContentZipped =
-                   when()
-                           .get(zippedSasUri)
-                           .then()
-                           .statusCode(HTTP_CODE_OK)
-                           .extract()
-                           .response();
-
-           // unzip
-           String blobContent = extractUnZipValidateAndReturnContent(blobContentZipped);
-           logger.info("blobContent=="+blobContent);
-
-           assertContentValues(blobContent);
-       }
-
-
-
-    private String extractUnZipValidateAndReturnContent(Response response) throws IOException {
-        byte[] contentAsByte = response.asByteArray();
-
-        String content = "";
-        try (
-                GZIPInputStream gzis = new GZIPInputStream(new ByteArrayInputStream(contentAsByte));
-                InputStreamReader reader = new InputStreamReader(gzis);
-                BufferedReader in = new BufferedReader(reader)
-        ) {
-
-            String read;
-            while ((read = in.readLine()) != null) {
-                content = content + read;
-            }
-        }
-
-        JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
-
-        assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
-
-        return content;
-    }
-
-
-    protected void assertContentValues(String blobContent) throws IOException {
-        ObjectMapper mapper = new ObjectMapper();
-
-        com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
-                mapper.readValue(blobContent, com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
-
-        assertThat(prices.length, equalTo(3));
-        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(price);
-        assertTrue((asList(prices).contains(mappedPrice)));
-    }
-    */
     private void setAuthentication() {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
 
-    private void givenFirstExtract() {
+    protected void givenFirstExtract() {
         ensureStatusEmpty();
     }
 
 
-    private void givenExtractStarted() {
+    protected void givenExtractStarted() {
         ensureStatusEmpty();
 
         final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getPath(),Instant.now());
@@ -289,7 +159,7 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
     }
 
 
-    private void givenExtractExpired() {
+    protected void givenExtractExpired() {
         ensureStatusEmpty();
 
         final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, getPath(),Instant.now());
@@ -298,11 +168,11 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
 
 
 
-    private void startExtraction() {
+    protected void startExtraction() {
         sendExtractRequestAndAssertStartedResponse();
     }
 
-    private void sendExtractRequestAndAssertStartedResponse() {
+    protected void sendExtractRequestAndAssertStartedResponse() {
         final ValidatableResponse body =
                 when()
                         .get(getPath())
@@ -315,7 +185,7 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
 
 
 
-    private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
+    protected ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
         final ValidatableResponse completedMessage =
                 when()
                         .get(getPath())
@@ -326,7 +196,7 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
         return completedMessage;
     }
 
-    private void waitForCompletion() {
+    protected void waitForCompletion() {
         final Instant start = getCurrentTime();
         final int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;
         final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
@@ -392,13 +262,13 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
         priceRepository.delete(retailPrices);
     }
 
-    private String getSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
+    protected String getSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
         final String sasUri = body.extract().path(RESOURCE_URL_FIELD);
 
         return URLDecoder.decode(sasUri, "UTF-8");
     }
 
-    private String getZippedSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
+    protected String getZippedSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
         final String sasUri = body.extract().path(ZIPPED_RESOURCE_URL_FIELD);
 
         return URLDecoder.decode(sasUri, "UTF-8");

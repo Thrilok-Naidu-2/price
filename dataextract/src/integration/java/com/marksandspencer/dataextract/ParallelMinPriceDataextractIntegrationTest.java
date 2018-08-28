@@ -21,6 +21,7 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
 
 
 
+
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice?nodeId=A9";
 
 
@@ -39,6 +40,8 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
     protected String getPath() {
         return baseUrl + port + DATA_EXTRACT_PATH;
     }
+
+
 
 }
 

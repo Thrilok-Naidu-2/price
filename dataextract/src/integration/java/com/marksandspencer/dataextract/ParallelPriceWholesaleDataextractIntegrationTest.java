@@ -24,6 +24,7 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
 
 
 
+
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale?nodeId=88";
 
 
@@ -43,6 +44,7 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
     protected String getPath() {
         return baseUrl + port + DATA_EXTRACT_PATH;
     }
+
 
 }
 
