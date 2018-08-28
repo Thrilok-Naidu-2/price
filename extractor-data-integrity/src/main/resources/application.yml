@@ -72,7 +72,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0882
-  group: stage_dataintegrityextractor_02
+  group: stage_pricedataintegrityextractor
   concurrency: 2
   handler:
     baseProductUrl: dataintegrity-service-stage.dev.platform.mnscorp.net
@@ -97,7 +97,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0882_dev
-  group: dev_dataintegrityextractor_v4
+  group: dev_pricedataintegrityextractor
   concurrency: 2
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
@@ -122,7 +122,7 @@ kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0882
-  group: prod_dataintegrityextractor
+  group: prod_pricedataintegrityextractor
   concurrency: 2
   handler:
     baseProductUrl: dataintegrity-service.prod.services.mnscorp.net
