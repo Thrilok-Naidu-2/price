@@ -47,7 +47,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
 @ActiveProfiles("test")
 @DirtiesContext
 public class PriceIntegrationTest {

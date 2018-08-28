@@ -48,7 +48,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true"})
 @DirtiesContext
 @ActiveProfiles("test")
 public class OutOfSequencePriceIntegrationTest {
@@ -67,12 +66,11 @@ public class OutOfSequencePriceIntegrationTest {
     @Autowired
     private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
-    @Autowired
-    private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
-
     private static String articleNo = "000000060121084006";
 
-    private final String priceListPriceMessage = "sample-price-out-of-sequence-pricelist.xml";
+    private static final String BASE_DIRECTORY = "outOfSequence";
+
+    private final String priceListPriceMessage = BASE_DIRECTORY +  "/sample-price-out-of-sequence-pricelist.xml";
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -108,7 +106,6 @@ public class OutOfSequencePriceIntegrationTest {
     public void setUpBeforeTest() {
         prepareM031Service();
         prepareM032Service();
-        prepareOffsetData();
         preparePriceData();
     }
 
@@ -133,15 +130,6 @@ public class OutOfSequencePriceIntegrationTest {
         priceRepository.save(price);
     }
 
-    private void prepareOffsetData()  {
-        OutOfSequenceOffset outOfSequenceOffset = OutOfSequenceOffsetFactory.buildOutOfSequenceOffset();
-        outOfSequenceOffsetRepository.save(outOfSequenceOffset);
-    }
-
-    private void mockOutOfSeqOffsetRepository(final String topic, final OutOfSequenceOffset outOfSequenceOffset) throws Exception {
-        when(outOfSequenceOffsetRepository.findOne(topic)).thenReturn(outOfSequenceOffset);
-    }
-
     private void setAssortmentListIndicatorProperty() {
         assortmentListIndicatorConfig.setAssortmentListIndicator(messageTypes);
     }
@@ -164,18 +152,7 @@ public class OutOfSequencePriceIntegrationTest {
         assertResponseForPriceListPrice();
     }
 
-    @Test
-    public void shouldDeleteOutOfSequenceOffsetAfterProcessing() throws Exception {
-        final int outOfSequenceMessagesNumber = getOutOfSequenceMessagesNumber();
-        forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-        setAssortmentListIndicatorProperty();
-        addMessageFromFile(priceListPriceMessage);
-        processMessage(i0020Topics.get(0));
-        final int newOutOfSequenceMessagesNumber = getOutOfSequenceMessagesNumber();
-        assertThat(newOutOfSequenceMessagesNumber).isEqualTo(outOfSequenceMessagesNumber - 1);
-    }
-
-    private void addMessageFromFile(final String message) throws Exception {
+     private void addMessageFromFile(final String message) throws Exception {
         final String messageFromFile = FileUtils.readFile(message);
         priceMessage.add(messageFromFile);
     }
@@ -201,10 +178,6 @@ public class OutOfSequencePriceIntegrationTest {
         assertThat(diff.getChanges()).hasSize(0);
     }
 
-    private int getOutOfSequenceMessagesNumber() {
-        final OutOfSequenceOffset outOfSequenceOffset = outOfSequenceOffsetRepository.findOne(OutOfSequenceOffsetFactory.OUT_OF_SEQ_TOPIC);
-        return outOfSequenceOffset.getOffset().size();
-    }
 
     private Price findByArticleNo(final String productId) {
         return priceRepository.findByProductId(productId);

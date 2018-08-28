@@ -2,8 +2,8 @@
 <NS1:MnSDocument xmlns:NS1="marksspencer.com/is/2009/schemas/envelope/">
     <NS1:Header>
         <MessageId>059e2cc936d011e78a8900001a7618f4</MessageId>
-        <CorrelationId>0000001688445930</CorrelationId>
-        <CreatedTimestamp>2018-02-24T07:01:13</CreatedTimestamp>
+        <CorrelationId>0000001688445950</CorrelationId>
+        <CreatedTimestamp>2018-03-06T07:01:13</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I020</InterfaceId>
         <InterfaceName>Article Master Distribution(InclSellingPrice)</InterfaceName>
@@ -13,7 +13,7 @@
         <NS1:IntegrationExtension>
             <TableName>EDI_DC40</TableName>
             <Client>400</Client>
-            <IDocNum>0000001688445930</IDocNum>
+            <IDocNum>0000001688445950</IDocNum>
             <SAPIDocRel>731</SAPIDocRel>
             <IDocStatus>30</IDocStatus>
             <Direction>1</Direction>
@@ -37,7 +37,7 @@
             <SiteNo>Z205</SiteNo>
             <ArticleNo>000000060121084006</ArticleNo>
             <ChangeValidFrom>20170511</ChangeValidFrom>
-            <AssortListChangeInd>DIRC</AssortListChangeInd>
+            <AssortListChangeInd>MODI</AssortListChangeInd>
             <LangCodeInd>E</LangCodeInd>
             <CurrKey>GBP</CurrKey>
             <LangIsoCode>EN</LangIsoCode>
@@ -106,14 +106,27 @@
                 </EAN-UPC>
                 <UoMCondition>
                     <CondType>VKP0</CondType>
-                    <ValidFromDate>20180224</ValidFromDate>
+                    <ValidFromDate>20180313</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
+                    <ValidToDate>20180315</ValidToDate>
+                    <PriceDeactivTime>0000</PriceDeactivTime>
+                    <MarkDownInd>N</MarkDownInd>
+                    <UoMConditionValue>
+                        <ConditionSign>+</ConditionSign>
+                        <Amount>25.00</Amount>
+                        <Quantity>1</Quantity>
+                        <CurrencyKey>GBP</CurrencyKey>
+                    </UoMConditionValue>
+                </UoMCondition>
+                <UoMCondition>
+                    <CondType>VKP0</CondType>
+                    <ValidFromDate>20180316</ValidFromDate>
                     <ValidToDate>99991231</ValidToDate>
                     <PriceDeactivTime>0000</PriceDeactivTime>
                     <MarkDownInd>N</MarkDownInd>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
-                        <Amount>26.00</Amount>
+                        <Amount>35.00</Amount>
                         <Quantity>1</Quantity>
                         <CurrencyKey>GBP</CurrencyKey>
                     </UoMConditionValue>

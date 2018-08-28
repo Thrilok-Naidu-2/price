@@ -25,6 +25,8 @@ public final class PriceValues {
 
     public static final String ARTICLE_NUMBER = "000000060121084006";
 
+    public static final String ARTICLE_NUMBER1 = "000000060121084007";
+
     public static final String ARTICLE_NUMBER_WHOLESALE = "000000000021107179";
 
     private static final String CREATED_TIMESTAMP_STRING = "2017-05-12T07:01:13Z";

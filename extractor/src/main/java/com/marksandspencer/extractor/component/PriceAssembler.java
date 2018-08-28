@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -33,7 +34,7 @@ public class PriceAssembler {
 				.map(priceByUnitOfPrice -> arrangeDatesInSequence(priceByUnitOfPrice))
 				.collect(Collectors.toList());
 
-		Price updatedPrice = createPrice(newPrice, arrangedPriceByUnitOfPriceList);
+		Price updatedPrice = createPrice(newPrice, arrangedPriceByUnitOfPriceList, newPrice.getCreatedTimeStamp());
 		return updatedPrice;
 	}
 
@@ -90,7 +91,7 @@ public class PriceAssembler {
 				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice))
 				.collect(Collectors.toList());
 
-		Price updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice);
+		Price updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice, newPrice.getCreatedTimeStamp());
 		return updatedPrice;
 	}
 
@@ -111,7 +112,7 @@ public class PriceAssembler {
 		return priceByUnitOfPrice;
 	}
 
-	private PriceByUnitOfPrice filterUnitOfPriceList(final PriceEnums.UnitOfPrice unitOfPrice, final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+	public PriceByUnitOfPrice filterUnitOfPriceList(final PriceEnums.UnitOfPrice unitOfPrice, final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
 		final List<PriceByUnitOfPrice> filterResultList = priceByUnitOfPriceList.stream()
 				.filter(priceByUnitOfPrice -> priceByUnitOfPrice.getUnitOfPrice().equals(unitOfPrice))
 				.collect(Collectors.toList());
@@ -128,9 +129,9 @@ public class PriceAssembler {
 		return filterResult;
 	}
 
-	private Price createPrice(final Price newPrice, List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+	public Price createPrice(final Price newPrice, List<PriceByUnitOfPrice> priceByUnitOfPriceList, final Instant createdTimestamp) {
 		Price price = new Price();
-		price.setCreatedTimeStamp(newPrice.getCreatedTimeStamp());
+		price.setCreatedTimeStamp(createdTimestamp);
 		price.setProductId(newPrice.getProductId());
 		price.setPriceHierarchies(createPriceHierarchy(priceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));
 		return price;

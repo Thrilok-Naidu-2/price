@@ -24,7 +24,7 @@ public class PriceMessageProcessor {
     private PriceMessageUnmarshaller unmarshaller;
 
     @Autowired
-    private AbstractPriceUpdateProcessor priceUpdateProcessor;
+    private PriceUpdateProcessor priceUpdateProcessor;
 
     @Autowired
     private PriceParserFactory priceParserFactory;
@@ -34,7 +34,7 @@ public class PriceMessageProcessor {
 
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public PriceMessageProcessor(PriceMessageUnmarshaller unmarshaller, AbstractPriceUpdateProcessor priceUpdateProcessor, PriceParserFactory priceParserFactory, ProcessorUtils processorUtils) {
+    public PriceMessageProcessor(PriceMessageUnmarshaller unmarshaller, PriceUpdateProcessor priceUpdateProcessor, PriceParserFactory priceParserFactory, ProcessorUtils processorUtils) {
         this.unmarshaller = unmarshaller;
         this.priceUpdateProcessor = priceUpdateProcessor;
         this.priceParserFactory = priceParserFactory;
@@ -50,7 +50,7 @@ public class PriceMessageProcessor {
             if (processorUtils.isMessageOnTopicToProcess(message, record.topic())) {
                 List<Price> priceList = generatePriceListFromMessage(message, record.topic());
 
-                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), record.topic(), Long.valueOf(record.offset()).toString(), message.getIdocNumber());
+                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber());
             }
         } finally {
             MDC.clear();

@@ -36,7 +36,7 @@ public class PriceMessageListenerTest {
     private Acknowledgment acknowledgment;
 
     @Mock
-    private AbstractPriceMessageHandler priceMessageHandler;
+    private PriceMessageHandler priceMessageHandler;
 
     @Test
     public void shouldHandleOutOfSequencePriceMessage() {
