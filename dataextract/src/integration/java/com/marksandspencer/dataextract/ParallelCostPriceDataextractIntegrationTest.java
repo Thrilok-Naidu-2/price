@@ -16,7 +16,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties =
         { "security.basic.enabled = false"})
 @ActiveProfiles("integration")
-public class ParallelCostPriceDataextractIntegrationTest {//extends AbstractParallelPriceDataextractIntegrationTest{
+public class ParallelCostPriceDataextractIntegrationTest extends AbstractParallelPriceDataextractIntegrationTest{
 
 
 
@@ -33,16 +33,12 @@ public class ParallelCostPriceDataextractIntegrationTest {//extends AbstractPara
     private int port;
 
 
-   /* @Override
+    @Override
     protected String getPath() {
         return baseUrl + port + DATA_EXTRACT_PATH;
-    }*/
-
-    @Test
-    public void shouldStartExtractionWhenFirstExtract() {
-
-
     }
+
+
 
 
 }

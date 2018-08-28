@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract;
 
 
 
+import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import org.springframework.boot.context.embedded.LocalServerPort;
@@ -23,16 +24,17 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
 
 
 
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale?nodeId=1000";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale?nodeId=88";
 
 
 
     private String baseUrl = "http://localhost:";
 
- ;
+
 
     @LocalServerPort
     private int port;
+
 
 
 

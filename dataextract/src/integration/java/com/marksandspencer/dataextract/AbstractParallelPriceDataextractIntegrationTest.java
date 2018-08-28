@@ -79,7 +79,7 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
 
     //private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail?nodeId=1000";
     //private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale?nodeId=1000";
-    //private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice?nodeId=1000";
+    //private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice?nodeId=A9";
    // private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/costPrice";
 
     private static final int NUM_OF_RETAIL_PRICES = 3;
