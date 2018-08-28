@@ -102,9 +102,10 @@ public class I0882Parser {
 				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
 				dataIntegrityResult.setOffset(MDC.get("offset"));
 				logger.info("DataIntegrityResult Created");
+			} else {
+				//do not save if interfacetype is not of Price, i.e. (I0020,I0165,I0036)
+				logger.warn("Ignoring message as interface type is not valid for price ", mdInterface.getInterfaceName());
 			}
-			//do not save if interfacetype is not of Price, i.e. (I0020,I0165,I0036)
-			logger.warn("Ignoring message as interface type is not valid for price ", mdInterface.getInterfaceName());
 
 		} catch (Exception e) {
 			logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);

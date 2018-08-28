@@ -51,6 +51,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface , Instant startTime, Instant endTime, DataIntegrityResult dataIntegrityResult) {
         List<String> iDocsPresentInSapNotInMongo = new ArrayList<>();
         List<String> iDocsPresentInMongoNotInSap = new ArrayList<>();
+        List<String> iDocsListFromMongo = new ArrayList<>();
         final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
         List<PriceQueryResultSet> priceQueryResultSetList = new ArrayList<>();
         if ( mdInterface.getInterfaceName().equals(InterfaceType.I0165.value()) || mdInterface.getInterfaceName().equals(InterfaceType.I0020.value())) {
@@ -59,18 +60,17 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             priceQueryResultSetList = wholeSalePriceRepository.findIntegrityDataBetweenDates(startTime, endTime);
         }
         if ( ! priceQueryResultSetList.isEmpty()) {
-            final List<String> iDocsListFromMongo = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).distinct().collect(Collectors.toList());
-            iDocsListFromMongo.sort(null);
-            DataReconciliationHelper.compareSortedLists(iDocsListFromSap, iDocsListFromMongo, iDocsPresentInSapNotInMongo, iDocsPresentInMongoNotInSap);
-            dataIntegrityResult.setiDocCountInMongo(iDocsListFromMongo.size());
+            iDocsListFromMongo = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).distinct().collect(Collectors.toList());
+
         } else {
             dataIntegrityResult.setiDocCountInMongo(0);
         }
 
-
+        iDocsListFromMongo.sort(null);
+        DataReconciliationHelper.compareSortedLists(iDocsListFromSap, iDocsListFromMongo, iDocsPresentInSapNotInMongo, iDocsPresentInMongoNotInSap);
+        dataIntegrityResult.setiDocCountInMongo(iDocsListFromMongo.size());
 
         iDocsListFromSap.sort(null);
-
 
         dataIntegrityResult.setiDocCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getIdocCount()));
         dataIntegrityResult.setChangeIndicatorInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getChangeIndicator()).collect(Collectors.toList()));
