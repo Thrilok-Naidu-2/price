@@ -21,9 +21,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties =
         { "security.basic.enabled = false"})
 @ActiveProfiles("integration")
-public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParallelPriceDataextractIntegrationTest {
+public class ParallelPriceRetailOptionalDataextractIntegrationTest extends AbstractParallelPriceDataextractIntegrationTest {
 
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail?nodeId=1000";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail?nodeId=1000&includeStorePrice=true";
 
     private static final int HTTP_CODE_OK = 200;
 
