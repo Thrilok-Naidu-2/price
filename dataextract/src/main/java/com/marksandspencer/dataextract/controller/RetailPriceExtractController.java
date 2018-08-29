@@ -9,12 +9,21 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.http.HttpStatus;
+import java.util.UUID;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+import org.slf4j.LoggerFactory;
 
 @RestController
 @RequestMapping(value = "/api/prices/v1")
 public class RetailPriceExtractController extends AbstractExtractController {
 
-	@Autowired
+    public static final String BAD_REQUEST_ERROR_MESSAGE = "Bad Request. Reference: ";
+
+    private final org.slf4j.Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Autowired
 	public RetailPriceExtractController(
 			@Qualifier("retailPriceExtractDataExtractService") DataExtractService dataExtractService,
 			@Qualifier("retailPriceResponseBuilder") ResponseBuilder responseBuilder) {
@@ -24,5 +33,13 @@ public class RetailPriceExtractController extends AbstractExtractController {
 	@RequestMapping(value = "dataextract/retailpricelist", method = RequestMethod.GET)
 	public ResponseEntity<DataExtractResponse> getDataExtractForRetailPriceBySalesOrgPriceList(@RequestParam(value = "salesOrg") String salesOrg, @RequestParam(value = "priceList") String priceList) {
 		return super.getDataExtract(salesOrg, priceList);
+	}
+
+	@ExceptionHandler(MissingServletRequestParameterException.class)
+	public ResponseEntity<DataExtractResponse> requiredParamExceptionHandler(final MissingServletRequestParameterException exception) {
+		final UUID uuid = UUID.randomUUID();
+		logger.error("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
+		final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(BAD_REQUEST_ERROR_MESSAGE + uuid);
+		return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
 	}
 }
