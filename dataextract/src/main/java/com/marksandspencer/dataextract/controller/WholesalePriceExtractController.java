@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.http.HttpStatus;
-import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import java.util.UUID;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.slf4j.LoggerFactory;
@@ -36,7 +35,7 @@ public class WholesalePriceExtractController  extends AbstractExtractController 
 		return super.getDataExtract(salesOrg, priceList);
 	}
 
-   @ExceptionHandler(MissingServletRequestParameterException.class)
+    @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<DataExtractResponse> requiredParamExceptionHandler(final MissingServletRequestParameterException exception) {
         final UUID uuid = UUID.randomUUID();
         logger.error("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
