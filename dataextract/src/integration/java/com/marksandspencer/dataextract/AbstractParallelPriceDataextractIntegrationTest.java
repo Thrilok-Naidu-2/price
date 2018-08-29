@@ -19,13 +19,12 @@ import org.junit.Before;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import java.io.*;
+import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -35,12 +34,15 @@ import java.util.Collection;
 import java.util.List;
 
 
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.*;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.*;
+import static org.junit.Assert.fail;
+import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -119,24 +121,21 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
     public void teardown() {
         clearUpTestFixure();
     }
-       @Test
-       public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
-           givenExtractStarted();
 
-           sendExtractRequestAndAssertStartedResponse();
-       }
+    @Test
+    public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
+        givenExtractStarted();
+        sendExtractRequestAndAssertStartedResponse();
+    }
 
 
-       @Test
-       public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
-           givenFirstExtract();
-
-           startExtraction();
-
-           waitForCompletion();
-
-           sendExtractRequestAndAssertCompletedResponse();
-       }
+    @Test
+    public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
+        givenFirstExtract();
+        startExtraction();
+        waitForCompletion();
+        sendExtractRequestAndAssertCompletedResponse();
+    }
 
     private void setAuthentication() {
         final UserConfig.User user = userConfig.getUser();
@@ -151,8 +150,7 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
 
     protected void givenExtractStarted() {
         ensureStatusEmpty();
-
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getPath(),Instant.now());
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getPath(), Instant.now());
         dataExtractStatus.setBlobName(blobName);
         dataExtractStatus.setZippedBlobName(zippedBlobName);
         dataExtractStatusRepository.save(dataExtractStatus);
@@ -161,8 +159,7 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
 
     protected void givenExtractExpired() {
         ensureStatusEmpty();
-
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, getPath(),Instant.now());
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, getPath(), Instant.now());
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 

@@ -21,14 +21,10 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties =
         { "security.basic.enabled = false"})
 @ActiveProfiles("integration")
-public class ParallelPriceDataextractIntegrationTest extends AbstractParallelPriceDataextractIntegrationTest{
-
-
-
+public class ParallelPriceDataextractIntegrationTest extends AbstractParallelPriceDataextractIntegrationTest {
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail?nodeId=1000";
-    //private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale?nodeId=1000";
-    //private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice?nodeId=1000";
+
     private static final int HTTP_CODE_OK = 200;
 
     private String baseUrl = "http://localhost:";
@@ -37,8 +33,8 @@ public class ParallelPriceDataextractIntegrationTest extends AbstractParallelPri
     private int port;
 
 
-   @Override
-    protected  String getPath() {
+    @Override
+    protected String getPath() {
         return baseUrl + port + DATA_EXTRACT_PATH;
     }
 
@@ -48,7 +44,7 @@ public class ParallelPriceDataextractIntegrationTest extends AbstractParallelPri
 
         super.sendExtractRequestAndAssertStartedResponse();
 
-       waitForCompletion();
+        waitForCompletion();
 
     }
 
@@ -60,6 +56,7 @@ public class ParallelPriceDataextractIntegrationTest extends AbstractParallelPri
 
         waitForCompletion();
     }
+
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         givenFirstExtract();
 
@@ -97,6 +94,4 @@ public class ParallelPriceDataextractIntegrationTest extends AbstractParallelPri
                         .statusCode(HTTP_CODE_OK);
     }
 
-
 }
-

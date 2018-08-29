@@ -1,8 +1,6 @@
 package com.marksandspencer.dataextract;
 
 
-
-import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import org.springframework.boot.context.embedded.LocalServerPort;
@@ -18,33 +16,18 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties =
         { "security.basic.enabled = false"})
 @ActiveProfiles("integration")
-public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractParallelPriceDataextractIntegrationTest{
-
-
-
-
-
+public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractParallelPriceDataextractIntegrationTest {
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale?nodeId=88";
 
-
-
     private String baseUrl = "http://localhost:";
-
-
 
     @LocalServerPort
     private int port;
-
-
-
-
 
     @Override
     protected String getPath() {
         return baseUrl + port + DATA_EXTRACT_PATH;
     }
 
-
 }
-
