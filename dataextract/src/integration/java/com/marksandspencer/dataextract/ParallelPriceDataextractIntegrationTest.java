@@ -42,7 +42,7 @@ public class ParallelPriceDataextractIntegrationTest extends AbstractParallelPri
     public void shouldStartExtractionWhenFirstExtract() {
         givenFirstExtract();
 
-        super.sendExtractRequestAndAssertStartedResponse();
+        sendExtractRequestAndAssertStartedResponse();
 
         waitForCompletion();
 
