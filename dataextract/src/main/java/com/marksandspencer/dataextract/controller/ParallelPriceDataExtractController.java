@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.UUID;
@@ -38,6 +39,8 @@ public class ParallelPriceDataExtractController {
     private final org.slf4j.Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public static final String ERROR_MESSAGE_HEAD = "Internal Server Error. Reference: ";
+
+    public static final String BAD_REQUEST_ERROR_MESSAGE = "Bad Request. Reference: ";
 
     public ParallelPriceDataExtractController(
             @Qualifier("parallelDataextractService") final ParallelDataextractService parallelDataextractService,
@@ -103,6 +106,14 @@ public class ParallelPriceDataExtractController {
         logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
         final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<DataExtractResponse> requiredParamExceptionHandler(final MissingServletRequestParameterException exception) {
+        final UUID uuid = UUID.randomUUID();
+        logger.error("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
+        final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(BAD_REQUEST_ERROR_MESSAGE + uuid);
+        return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
     }
 
     private String getRequestUrl(final HttpServletRequest request) {
