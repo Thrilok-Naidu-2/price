@@ -87,7 +87,7 @@ public class I0882Parser {
 	}
 
 	private DataIntegrityResult parseInterfaceToDataIntegrityResult(final I0882Message message, final I0882Message.MdInterface mdInterface, final Instant startTime, final Instant endTime) {
-		DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+		DataIntegrityResult dataIntegrityResult = null;
 		String sourceTransactionId = getSourceTransactionId(message, mdInterface);
 		try {
 			if ((InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0165.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0036.value().equals(mdInterface.getInterfaceName())) ) {

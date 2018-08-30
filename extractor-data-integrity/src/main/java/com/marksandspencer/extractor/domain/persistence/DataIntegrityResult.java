@@ -18,7 +18,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.Instant;
 import java.util.List;
 
-@Document(collection = "Price-data-integrity-admin")
+@Document(collection = "price-data-integrity-admin")
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class DataIntegrityResult {
 
