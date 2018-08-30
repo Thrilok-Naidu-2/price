@@ -39,12 +39,12 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     public DataExtractStatus extractData(final PriceRequest priceRequest) {
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
         if (statusHelper.needNewExtract(dataExtractStatus)) {
-            dataExtractStatus = startDataExtractBySalesOrg(priceRequest);
+            dataExtractStatus = startDataExtract(priceRequest);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
                 if (statusHelper.isDataExtractFailed(dataExtractStatus)) {
-                    logger.error("Data extract has failed for " + priceRequest.getPriceListId() + "; restarting.");
-                    dataExtractStatus = restartDataExtractBySalesOrg(priceRequest, dataExtractStatus);
+                    logger.error("Data extract has failed for " + priceRequest.getNodeId() + "; restarting.");
+                    dataExtractStatus = restartDataExtract(priceRequest, dataExtractStatus);
                     dataExtractStatus.setExtractStatus(RESTARTED);
                 } else {
                     dataExtractStatus.setExtractStatus(IN_PROGRESS);
@@ -54,13 +54,13 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         return dataExtractStatus;
     }
 
-    private DataExtractStatus startDataExtractBySalesOrg(final PriceRequest priceRequest) {
+    private DataExtractStatus startDataExtract(final PriceRequest priceRequest) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl());
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }
 
-    private DataExtractStatus restartDataExtractBySalesOrg(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
+    private DataExtractStatus restartDataExtract(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus);
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;

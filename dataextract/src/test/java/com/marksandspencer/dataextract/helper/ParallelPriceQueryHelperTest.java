@@ -1,8 +1,8 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.domain.PriceConstants;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
+import com.marksandspencer.dataextract.testdata.QueryFactory;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -23,70 +23,7 @@ public class ParallelPriceQueryHelperTest {
 
     private final String priceListId = "1000";
 
-    private final String dbQueryForPriceListId = "{"
-            + "'$unwind':'$priceHierarchies'}#"
-            + "{'$match':{'priceHierarchies.nodeId':'" + priceListId + "'}}#"
-            + "{'$unwind':'$priceHierarchies.priceByUnitOfPriceList'}#"
-            + "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#"
-
-            + "{'$addFields': {"
-            + "'priceByCurrency': {"
-            + "'$arrayElemAt': ["
-            + "'$priceHierarchies.priceByUnitOfPriceList.priceByCurrency', 0"
-            + "]"
-            + "}}"
-            + "}#"
-
-            + "{'$addFields': {"
-            + "'priceByCurrency.priceInfoList': {"
-            + "'$map': {"
-            + "'input':'$priceByCurrency.mergedPriceInfoList',"
-            + "'as':'priceInfoList',"
-            + "'in': {"
-            + "'amount': '$$$priceInfoList.amount',"
-            + "'unitOfPrice': '$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
-            + "'conditionType': '$$$priceInfoList.conditionType',"
-            + "'conditionTypeSap': '$$$priceInfoList.conditionTypeSap',"
-
-            + "'validFrom': {"
-            + "'$dateToString': {"
-            + "'format': '%Y-%m-%d',"
-            + "'date': '$$$$priceInfoList.validFrom'"
-            + "}},"
-
-            + "'validTo': {"
-            + "'$dateToString': {"
-            + "'format': '%Y-%m-%d',"
-            + "'date': '$$$priceInfoList.validTo'"
-            + "}},"
-
-            + "'markdownIndicator': '$$$priceInfoList.markdownIndicator',"
-            + "'unitQty': '$$$priceInfoList.unitQty'"
-
-            + "}}}}}#"
-
-            + "{'$group': {"
-            + "'_id':'$_id',"
-            + "'priceHierarchies':{'$push':'$priceHierarchies'},"
-            + "'priceByCurrency':{'$push':'$priceByCurrency'}"
-            + "}}#"
-
-            + "{'$addFields':{'priceHierarchies.priceByCurrency': '$priceByCurrency','productId':'$_id'}}#"
-
-            + "{'$project': {"
-            + "'_id': 0,"
-            + "'_class': 0,"
-            + "'createdTimeStamp': 0,"
-            + "'lastUpdated':0,"
-            + "'priceHierarchies.lastUpdated': 0,"
-            + "'priceHierarchies.priceByUnitOfPriceList': 0,"
-            + "'priceHierarchies.priceByCurrency.vkp0PriceInfoList': 0,"
-            + "'priceHierarchies.priceByCurrency.vka0PriceInfoList': 0,"
-            + "'priceHierarchies.priceByCurrency.mergedPriceInfoList': 0,"
-            + "'priceHierarchies.priceByCurrency.priceInfoList.lastUpdated': 0,"
-            + "'priceHierarchies.priceByCurrency.priceInfoList.messageId': 0,"
-            + "'priceByCurrency':0"
-            + "}}";
+    private final String priceListIdwithComma = "'1000'";
 
     @Before
     public void setUp() {
@@ -94,24 +31,40 @@ public class ParallelPriceQueryHelperTest {
     }
 
     @Test
-    public void testGetDbQueryAndUpdateForGivenPriceListId() {
-        givenPriceRequestWithPriceListIdOnly();
-
-        whenInvokeGetQuery();
-
-        thenAsserDbQueryIsAsExpected();
+    public void testQueryForPriceListId() {
+        String actualQuery = whenPriceListIdQueryMethodInvoked();
+        String expectedQuery = QueryFactory.getQueryForPriceListId(priceListId);
+        thenAsserDbQueryIsAsExpected(expectedQuery, actualQuery);
     }
 
-    private void thenAsserDbQueryIsAsExpected() {
-        assertThat(dbQueryForPriceListId , is(priceRequest.getDbQuery()));
+    @Test
+    public void testQueryForPriceListIdAndStoreId() {
+        String actualQuery = whenPriceListIdAndStoreIdQueryMethodInvoked();
+        String expectedQuery = QueryFactory.getQueryForPriceListIdAndStoreId(priceListId);
+        thenAsserDbQueryIsAsExpected(expectedQuery , actualQuery);
     }
 
-    private void whenInvokeGetQuery() {
-        parallelPriceQueryHelper.getDbQueryAndUpdate(priceRequest);
+    @Test
+    public void testQueryForCostPrice() {
+        String actualQuery = whenCostPriceMethodInvoked();
+        String expectedQuery = QueryFactory.getCostPriceQuery();
+        thenAsserDbQueryIsAsExpected(expectedQuery , actualQuery);
     }
 
-    private void givenPriceRequestWithPriceListIdOnly() {
-        priceRequest.setPriceListId(priceListId);
-        priceRequest.setQueryType(PriceConstants.PRICELISTID);
+    private void thenAsserDbQueryIsAsExpected(String expectedQuery, String actualQuery) {
+        assertThat(actualQuery, is(expectedQuery));
     }
+
+    private String whenPriceListIdQueryMethodInvoked() {
+        return parallelPriceQueryHelper.getQueryForPriceListId(priceListId);
+    }
+
+    private String whenPriceListIdAndStoreIdQueryMethodInvoked() {
+        return parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(priceListIdwithComma);
+    }
+
+    private String whenCostPriceMethodInvoked() {
+        return parallelPriceQueryHelper.getQueryForCostPrice();
+    }
+
 }

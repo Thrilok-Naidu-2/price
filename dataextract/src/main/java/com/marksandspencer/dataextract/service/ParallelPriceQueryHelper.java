@@ -1,88 +1,48 @@
 package com.marksandspencer.dataextract.service;
 
+public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
 
-import com.marksandspencer.dataextract.domain.PriceConstants;
-import com.marksandspencer.dataextract.domain.PriceRequest;
-import org.apache.commons.lang3.StringUtils;
+    public String getQueryForPriceListIdAndStoreIds(final String nodeIds) {
+        String dbQuery = matchStageForPriceListIdAndStoreIds(nodeIds)
+                + unwindStage("priceHierarchies")
+                + matchStageForPriceListIdAndStoreIds(nodeIds)
+                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
+                + matchStageForPriceByUnitOfPriceList()
+                + addFieldsStageForPriceCurrency()
+                + addFieldStageForPriceInfoList()
+                + groupStage()
+                + addFieldsStageForPriceCurrencyAndProductId()
+                + projectStage();
 
-public class ParallelPriceQueryHelper {
+        return dbQuery;
+    }
 
+    public String getQueryForPriceListId(final String nodeId) {
+        String dbQuery = matchStageForNodeId(nodeId)
+                + unwindStage("priceHierarchies")
+                + matchStageForNodeId(nodeId)
+                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
+                + matchStageForPriceByUnitOfPriceList()
+                + addFieldsStageForPriceCurrency()
+                + addFieldStageForPriceInfoList()
+                + groupStage()
+                + addFieldsStageForPriceCurrencyAndProductId()
+                + projectStage();
 
-    /** Sets the dbquery (to be passed to the aci container)based on query type in the Pricerequest.
-     * @param priceRequest Input pricerequest
-     */
-    public void getDbQueryAndUpdate(final PriceRequest priceRequest ) {
-        String dbQuery = null;
-        if (StringUtils.equals(priceRequest.getQueryType() , PriceConstants.PRICELISTID)) {
-            priceRequest.setAllowDiskUse("true");
-            dbQuery = "{"
-                    + "'$unwind':'$priceHierarchies'}#"
-                    + "{'$match':{'priceHierarchies.nodeId':'" + priceRequest.getPriceListId() + "'}}#"
-                    + "{'$unwind':'$priceHierarchies.priceByUnitOfPriceList'}#"
-                    + "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#"
+        return dbQuery;
+    }
 
-                    + "{'$addFields': {"
-                    + "'priceByCurrency': {"
-                    + "'$arrayElemAt': ["
-                    + "'$priceHierarchies.priceByUnitOfPriceList.priceByCurrency', 0"
-                    + "]"
-                    + "}}"
-                    + "}#"
+    public String getQueryForCostPrice() {
+        String dbQuery = "{'$project':{'_id':0,'productId':'$_id','UPC':1,'costPrices':1}}";
+        return dbQuery;
+    }
 
-                    + "{'$addFields': {"
-                    + "'priceByCurrency.priceInfoList': {"
-                    + "'$map': {"
-                    + "'input':'$priceByCurrency.mergedPriceInfoList',"
-                    + "'as':'priceInfoList',"
-                    + "'in': {"
-                    + "'amount': '$$$priceInfoList.amount',"
-                    + "'unitOfPrice': '$priceHierarchies.priceByUnitOfPriceList.unitOfPrice',"
-                    + "'conditionType': '$$$priceInfoList.conditionType',"
-                    + "'conditionTypeSap': '$$$priceInfoList.conditionTypeSap',"
+    private String matchStageForNodeId(String nodeId) {
+        return "{'$match':{'priceHierarchies.nodeId':'" + nodeId + "'}}#";
+    }
 
-                    + "'validFrom': {"
-                    + "'$dateToString': {"
-                    + "'format': '%Y-%m-%d',"
-                    + "'date': '$$$$priceInfoList.validFrom'"
-                    + "}},"
+    private String matchStageForPriceListIdAndStoreIds(String nodeIds) {
+        return "{'$match':{'priceHierarchies.nodeId': { '$in':[" + nodeIds + "]}}}#";
 
-                    + "'validTo': {"
-                    + "'$dateToString': {"
-                    + "'format': '%Y-%m-%d',"
-                    + "'date': '$$$priceInfoList.validTo'"
-                    + "}},"
-
-                    + "'markdownIndicator': '$$$priceInfoList.markdownIndicator',"
-                    + "'unitQty': '$$$priceInfoList.unitQty'"
-
-                    + "}}}}}#"
-
-                    + "{'$group': {"
-                    + "'_id':'$_id',"
-                    + "'priceHierarchies':{'$push':'$priceHierarchies'},"
-                    + "'priceByCurrency':{'$push':'$priceByCurrency'}"
-                    + "}}#"
-
-                    + "{'$addFields':{'priceHierarchies.priceByCurrency': '$priceByCurrency','productId':'$_id'}}#"
-
-                    + "{'$project': {"
-                    + "'_id': 0,"
-                    + "'_class': 0,"
-                    + "'createdTimeStamp': 0,"
-                    + "'lastUpdated':0,"
-                    + "'priceHierarchies.lastUpdated': 0,"
-                    + "'priceHierarchies.priceByUnitOfPriceList': 0,"
-                    + "'priceHierarchies.priceByCurrency.vkp0PriceInfoList': 0,"
-                    + "'priceHierarchies.priceByCurrency.vka0PriceInfoList': 0,"
-                    + "'priceHierarchies.priceByCurrency.mergedPriceInfoList': 0,"
-                    + "'priceHierarchies.priceByCurrency.priceInfoList.lastUpdated': 0,"
-                    + "'priceHierarchies.priceByCurrency.priceInfoList.messageId': 0,"
-                    + "'priceByCurrency':0"
-                    + "}}";
-        }  else if ( StringUtils.equals(priceRequest.getQueryType() , PriceConstants.COSTPRICE)) {
-            dbQuery = "{'$project':{'_id':0,'productId':'$_id','UPC':1,'costPrices':1}}";
-            priceRequest.setAllowDiskUse("false");
-        }
-        priceRequest.setDbQuery(dbQuery);
     }
 }

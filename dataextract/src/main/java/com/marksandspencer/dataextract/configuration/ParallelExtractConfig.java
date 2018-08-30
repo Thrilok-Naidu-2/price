@@ -3,12 +3,14 @@ package com.marksandspencer.dataextract.configuration;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.service.AciHelper;
-import com.marksandspencer.dataextract.service.AciService;
-import com.marksandspencer.dataextract.service.ParallelDataextractService;
-import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.AciService;
+import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
+import com.marksandspencer.dataextract.service.PriceProcessorHelper;
+import com.marksandspencer.dataextract.service.AciHelper;
+import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -50,8 +52,14 @@ public class ParallelExtractConfig {
     }
 
     @Bean
-    public AciHelper aciHelper(@Qualifier("parallelExtractDataExtractStatusHelper") final DataExtractStatusHelper parallelExtractDataExtractStatusHelper) {
-        return new AciHelper(parallelExtractDataExtractStatusHelper);
+    public PriceRequestBuilder priceRequestBuilder(ParallelPriceQueryHelper parallelPriceQueryHelper, PriceProcessorHelper priceProcessorHelper) {
+        return new PriceRequestBuilder(parallelPriceQueryHelper, priceProcessorHelper);
+    }
+
+    @Bean
+    public AciHelper aciHelper( final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
+                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig) {
+        return new AciHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig);
     }
 
     @Bean

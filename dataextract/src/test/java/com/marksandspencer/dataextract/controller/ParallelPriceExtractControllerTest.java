@@ -7,9 +7,9 @@ import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
-import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -78,13 +78,13 @@ public class ParallelPriceExtractControllerTest  {
     private DataExtractStatus dataExtractStatus;
 
     @Mock
-    private ParallelPriceQueryHelper parallelPriceQueryHelper;
+    private PriceRequestBuilder priceRequestBuilder;
 
     @Mock
     private PriceTypeValidator priceTypeValidator;
 
     @InjectMocks
-    private ParallelPriceListController controller;
+    private ParallelPriceDataExtractController controller;
 
     private PriceRequest priceRequest;
 
@@ -143,6 +143,7 @@ public class ParallelPriceExtractControllerTest  {
 
 
     private void givenPriceRequestAndSuccessInput() {
+        buildPriceRequest();
         setPriceRequestValidity(true);
         when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
         when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
@@ -205,7 +206,18 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     private void setPriceRequestValidity(final boolean isValid) {
+        buildPriceRequest();
         when(priceTypeValidator.isValidPriceRequest(any(PriceRequest.class))).thenReturn(isValid);
+    }
+
+    private void buildPriceRequest() {
+        when(priceRequestBuilder.group(any())).thenReturn(priceRequestBuilder);
+        when(priceRequestBuilder.queryType(anyString())).thenReturn(priceRequestBuilder);
+        when(priceRequestBuilder.nodeId(anyString())).thenReturn(priceRequestBuilder);
+        when(priceRequestBuilder.url(anyString())).thenReturn(priceRequestBuilder);
+        when(priceRequestBuilder.isStorePrice(false)).thenReturn(priceRequestBuilder);
+
+        when(priceRequestBuilder.build()).thenReturn(priceRequest);
     }
 
 }

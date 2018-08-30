@@ -16,7 +16,7 @@ public class PriceTypeValidator {
 
     public boolean isValidPriceRequest(final PriceRequest priceRequest) {
         final PriceEnums.Group group = priceRequest.getGroup();
-        final String nodeId = priceRequest.getPriceListId();
+        final String nodeId = priceRequest.getNodeId();
         switch (group) {
             case RETAIL:
                 return isValidRetailNodeId(nodeId);
