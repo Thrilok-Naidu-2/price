@@ -97,7 +97,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0882_dev
-  group: dev_pricedataintegrityextractor
+  group: dev_pricedataintegrityextractor_1
   concurrency: 2
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net

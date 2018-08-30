@@ -47,6 +47,8 @@ public class MessageProcessingAcceptanceTest {
 
 	public static final String FILE_NAME_PRICE_INVALID_FRANCHISE_NAME = "sample-I0020-invalid-franchise.xml";
 
+	private static final String FILE_NAME_LOCATION = "sample-I0006.xml";
+
 	@Value("${kafka.topic}")
 	private String topic;
 
@@ -94,6 +96,14 @@ public class MessageProcessingAcceptanceTest {
 		assertPriceData();
 	}
 
+
+	@Test
+	public void shouldNotAddDataIntegrityResultsForLocationFromKafkaMessage() throws InterruptedException {
+		addMessageToKafkaFromFile(FILE_NAME_LOCATION);
+		getDataIntegrityResultsList();
+		assertNumberOfRepositoryEntries(0);
+		assertLocationData();
+	}
 
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithoutMdInterfaceFromKafkaMessage() throws InterruptedException {
@@ -149,6 +159,10 @@ public class MessageProcessingAcceptanceTest {
 	private Set<String> getUniqueSourceTransactionIdsFromMessages() {
 		final List<DataIntegrityResult> results = dataIntegrityRepository.findAll();
 		return results.stream().map(result -> result.getSourceTransactionId()).collect(Collectors.toSet());
+	}
+
+	private void assertLocationData() {
+		assertEquals(0, dataIntegrityResults.size());
 	}
 
 }
