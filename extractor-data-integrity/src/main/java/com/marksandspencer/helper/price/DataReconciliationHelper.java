@@ -63,7 +63,7 @@ public class DataReconciliationHelper {
 		return 0L;
 	}
 
-	public static Aggregation getAggregation(Instant dateFrom, Instant dateTo) {
+	public static Aggregation getPriceDataUpdatedBetweenDatesQuery(Instant dateFrom, Instant dateTo) {
 
 		Aggregation agg = newAggregation(
 				unwind("$priceHierarchies"),
