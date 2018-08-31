@@ -79,7 +79,7 @@ public class ExceptionControllerTest {
     }
 
     @Test()
-    public void throwsUnauthorisedUIJson() {
+    public void throwsUnauthorisedUiJson() {
         RestAssured.authentication = basic("wrong", "wrong");
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + META_SERVICE_PATH)
                 .then()

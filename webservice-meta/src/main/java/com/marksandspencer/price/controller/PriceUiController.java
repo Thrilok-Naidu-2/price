@@ -23,7 +23,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 @RestController
 @RequestMapping(value = "/api/meta", produces = {APPLICATION_JSON_VALUE})
-public class PriceUIController {
+public class PriceUiController {
 
     private final String ramlFolderPath = "contract/raml/api.raml";
 
