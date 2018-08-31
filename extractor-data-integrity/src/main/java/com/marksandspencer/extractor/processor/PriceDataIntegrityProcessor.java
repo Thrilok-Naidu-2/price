@@ -55,9 +55,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         final List<String> iDocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
         List<PriceQueryResultSet> priceQueryResultSetList = new ArrayList<>();
         if ( mdInterface.getInterfaceName().equals(InterfaceType.I0165.value()) || mdInterface.getInterfaceName().equals(InterfaceType.I0020.value())) {
-            priceQueryResultSetList = priceRepository.findIntegrityDataBetweenDates(startTime, endTime);
+            priceQueryResultSetList = priceRepository.getPriceDataUpdatedBetweenDates(startTime, endTime);
         } else if ( mdInterface.getInterfaceName().equals(InterfaceType.I0036.value())) {
-            priceQueryResultSetList = wholeSalePriceRepository.findIntegrityDataBetweenDates(startTime, endTime);
+            priceQueryResultSetList = wholeSalePriceRepository.getPriceDataUpdatedBetweenDates(startTime, endTime);
         }
         if ( ! priceQueryResultSetList.isEmpty()) {
             iDocsListFromMongo = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).distinct().collect(Collectors.toList());

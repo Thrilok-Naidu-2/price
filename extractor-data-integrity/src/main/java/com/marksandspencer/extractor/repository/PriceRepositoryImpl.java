@@ -4,6 +4,7 @@ package com.marksandspencer.extractor.repository;
 
 import com.marksandspencer.extractor.domain.persistence.price.Price;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
+import com.marksandspencer.helper.price.DataReconciliationHelper;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
 
@@ -21,10 +22,10 @@ public class PriceRepositoryImpl implements PriceRepositoryDistinct {
     }
 
     @Override
-    public List<PriceQueryResultSet> findIntegrityDataBetweenDates(Instant dateFrom, Instant dateTo) {
+    public List<PriceQueryResultSet> getPriceDataUpdatedBetweenDates(Instant dateFrom, Instant dateTo) {
         //Convert the aggregation result into a List
         AggregationResults<PriceQueryResultSet> groupResults
-                = mongoTemplate.aggregate(getAggregation(dateFrom, dateTo), Price.class, PriceQueryResultSet.class);
+                = mongoTemplate.aggregate(DataReconciliationHelper.getAggregation(dateFrom, dateTo), Price.class, PriceQueryResultSet.class);
         List<PriceQueryResultSet> result = groupResults.getMappedResults();
         return result;
     }
