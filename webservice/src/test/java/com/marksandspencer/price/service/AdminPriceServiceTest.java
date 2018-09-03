@@ -1,20 +1,29 @@
 package com.marksandspencer.price.service;
 
 import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
+import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHandler;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
+import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.runners.MockitoJUnitRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.fail;
+import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+@RunWith(MockitoJUnitRunner.class)
 public class AdminPriceServiceTest {
 	
     private static final String productId = "87654321";
@@ -25,11 +34,23 @@ public class AdminPriceServiceTest {
 
     final PriceRepository priceRepository = mock(PriceRepository.class);
 
-    final AdminPriceServiceImpl adminPriceService = new AdminPriceServiceImpl(priceRepository);
+    @Mock
+    private AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler;
+
+    @InjectMocks
+    private AdminPriceServiceImpl adminPriceService;
 
     private static final RetailPrice defaultPrice = PriceFactory.getPrice();
 
     private static final RetailPrice basicPrice = PriceFactory.getBasicPrice();
+
+
+    @Before
+    public void setup() {
+
+        adminPriceService = new AdminPriceServiceImpl(priceRepository, adminPriceLabelUpdateEventHandler);
+    }
+
 
     @Test
     public void shouldThrowExceptionWhenPriceNotFound() {
@@ -58,7 +79,10 @@ public class AdminPriceServiceTest {
         when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
         adminPriceService.updateLabelType(productId, labelType);
         defaultPrice.getAdminPrice().setLabelType(labelType);
+        ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
         verify(priceRepository, times(1)).save(defaultPrice);
+        verify(adminPriceLabelUpdateEventHandler, times(1)).sendEventMessage(productAdminPriceLabel);
+
     }
 
     @Test(expected = NoPriceFoundException.class)
@@ -71,6 +95,8 @@ public class AdminPriceServiceTest {
     public void shouldThrowExceptionWhenUpdatingLabelTypeWithUnsupportedValue() {
         when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
         adminPriceService.updateLabelType(productId, UNSUPPORTED_LABEL_TYPE);
+        verify(adminPriceLabelUpdateEventHandler, times(0)).sendEventMessage(any());
+
     }
 
     @Test

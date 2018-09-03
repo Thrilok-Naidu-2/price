@@ -37,6 +37,14 @@ cache:
   collectionName:
     glntopricelist: Cache_GLN_PriceList
     glntosapsitecode: Cache_GLN_SAPSiteCode
+kafka:
+  bootstrap-server: localhost:9092
+  timeout: 10000
+  topic: AdminPriceLabelUpdate
+  acks: all
+  maxrequest-size: "25000000"
+  handler:
+      basePriceUrl: localhost:8080
 
 ---
 spring:
@@ -50,6 +58,12 @@ spring:
       authentication-database: admin
       collectionName: Price_v21
       wholesalePriceCollectionName: Price_Wholesale_v16
+  kafka:
+    bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+    timeout: 10000
+    topic: AdminPriceLabelUpdate_dev
+    handler:
+        basePriceUrl: price-service.dev.platform.mnscorp.net
 
 security:
   azureConn: true
@@ -66,6 +80,12 @@ spring:
       authentication-database: admin
       collectionName: Price_v23
       wholesalePriceCollectionName: Price_Wholesale_v16
+  kafka:
+    bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+    timeout: 10000
+    topic: AdminPriceLabelUpdate
+    handler:
+          basePriceUrl: price-service-stage.dev.platform.mnscorp.net
 
 security:
   azureConn: true
@@ -82,6 +102,12 @@ spring:
       authentication-database: admin
       collectionName: Price_v12
       wholesalePriceCollectionName: Price_Wholesale_v12
+  kafka:
+    bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+    timeout: 10000
+    topic: AdminPriceLabelUpdate
+    handler:
+        basePriceUrl: price-service.prod.services.mnscorp.net
 
 security:
   azureConn: true
