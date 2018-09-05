@@ -29,6 +29,8 @@ public class ExceptionControllerTest {
 
     private static final String PRICE_META_API_URI = "/meta/v1/iDoc/count";
 
+    private static final String META_SERVICE_PATH = "/api/meta/gettabdata";
+
     @Autowired
     private PriceConfig priceConfig;
 
@@ -74,6 +76,15 @@ public class ExceptionControllerTest {
                 .then()
                 .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
                 .header("Allow", containsString("GET"));
+    }
+
+    @Test()
+    public void throwsUnauthorisedUiJson() {
+        RestAssured.authentication = basic("wrong", "wrong");
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + META_SERVICE_PATH)
+                .then()
+                .statusCode(HttpStatus.UNAUTHORIZED.value())
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
     }
 
 
