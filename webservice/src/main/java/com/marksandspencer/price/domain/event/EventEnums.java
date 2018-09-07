@@ -8,7 +8,7 @@ import java.util.Map;
 
 public enum EventEnums {
 
-	ADMIN_PRICE_LABEL_UPDATE_EVENT("AdminPriceLabelUpdated"),
+	ADMIN_PRICE_LABEL_UPDATE_EVENT("AdminPriceLabelUpdate"),
 	NOT_DEFINED("NotDefined");
 
 	private String value;

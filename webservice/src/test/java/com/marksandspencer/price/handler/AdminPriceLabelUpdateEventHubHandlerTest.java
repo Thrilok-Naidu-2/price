@@ -35,7 +35,7 @@ public class AdminPriceLabelUpdateEventHubHandlerTest {
 
 	private static final String SEND_EVENTS_FLAG = "sendAdminPriceLabelUpdateEvent";
 
-	private static final String EVENT_NAME = "AdminPriceLabelUpdated";
+	private static final String EVENT_NAME = "AdminPriceLabelUpdate";
 
 	private static final String URL = "price-service.dev.platform.mnscorp.net";
 

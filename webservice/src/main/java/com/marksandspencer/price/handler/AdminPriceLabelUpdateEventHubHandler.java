@@ -24,8 +24,9 @@ public class AdminPriceLabelUpdateEventHubHandler {
 
 	private static final String PATH_TO_RESOURCE = "/api/prices/v1/admin/labelType/";
 
-	private static final String PRICE_UPDATE_TRIGGER = "Update admin price end point";
+	private static final String PRICE_UPDATE_TRIGGER = "Admin price end point update";
 
+	private static final String LABEL_TYPE = "labelType";
 
 	@Value("${eventhub.sendEvents}")
 	private boolean sendEvents;
@@ -49,7 +50,7 @@ public class AdminPriceLabelUpdateEventHubHandler {
 			logger.info("Sending event to event hub");
 			Map<String, String> changedAttributesMap = new HashMap<>();
 			for (ProductAdminPriceLabel productAdminPriceLabel : productAdminPriceLabelList) {
-				changedAttributesMap.put(productAdminPriceLabel.getProductId(), productAdminPriceLabel.getLabelType());
+				changedAttributesMap.put(LABEL_TYPE, productAdminPriceLabel.getLabelType());
 			}
 
 			if (changedAttributesMap.size() > 0) {
@@ -69,17 +70,17 @@ public class AdminPriceLabelUpdateEventHubHandler {
 
 	    EventMetaData eventMetaData = new EventMetaData();
 
-		EventTrigger eventTrigger = new EventTrigger();
-		//TODO
-		eventTrigger.setSourceTriggerID(price.getProductId());
-		eventTrigger.setTrigger(PRICE_UPDATE_TRIGGER);
-		eventTrigger.setTriggerTimestamp(String.valueOf(price.getLastUpdated()));
+//		EventTrigger eventTrigger = new EventTrigger();
+//		//TODO
+//		eventTrigger.setSourceTriggerID(price.getProductId());
+//		eventTrigger.setTrigger(PRICE_UPDATE_TRIGGER);
+//		eventTrigger.setTriggerTimestamp(String.valueOf(price.getLastUpdated()));
 
 
 		eventMetaData.setChangedAttributes(changedAttributes);
 		eventMetaData.setId(price.getProductId());
 		eventMetaData.setUrl(generateUri(price));
-		eventMetaData.setEventTrigger(eventTrigger);
+//		eventMetaData.setEventTrigger(eventTrigger);
 
 		return eventMetaData;
 
