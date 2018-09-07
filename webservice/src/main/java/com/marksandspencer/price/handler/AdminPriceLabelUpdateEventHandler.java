@@ -13,7 +13,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
+
+import static java.util.stream.Collectors.toList;
+
 
 
 @Component
@@ -38,9 +42,9 @@ public class AdminPriceLabelUpdateEventHandler {
 
 	}
 
-	public void sendEventMessage(final ProductAdminPriceLabel productAdminPriceLabel) {
+	public void sendEventMessage(final List<ProductAdminPriceLabel> productAdminPriceLabelList) {
 
-		final Event adminPriceLabelUpdateEvent = buildAdminPriceLabelUpdateEvent(productAdminPriceLabel);
+		final Event adminPriceLabelUpdateEvent = buildAdminPriceLabelUpdateEvent(productAdminPriceLabelList);
 		try {
 			logger.info("Sending AdminPriceLabelUpdate Event to Kafka for Update:" + adminPriceLabelUpdateEvent.toString());
 
@@ -51,7 +55,7 @@ public class AdminPriceLabelUpdateEventHandler {
 
 	}
 
-	protected AdminPriceLabelUpdateEvent buildAdminPriceLabelUpdateEvent(final ProductAdminPriceLabel productAdminPriceLabel) {
+	protected AdminPriceLabelUpdateEvent buildAdminPriceLabelUpdateEvent(final List<ProductAdminPriceLabel> productAdminPriceLabelList) {
 		final AdminPriceLabelUpdateEvent adminPriceLabelUpdateEvent = new AdminPriceLabelUpdateEvent();
 		UUID eventId = UUID.randomUUID();
 		adminPriceLabelUpdateEvent.setEventId(eventId.toString());
@@ -59,9 +63,9 @@ public class AdminPriceLabelUpdateEventHandler {
 		adminPriceLabelUpdateEvent.setEventType(EventType.UPDATE.toString());
 		adminPriceLabelUpdateEvent.setEventTime(Instant.now());
 
-		final AdminPriceLabelUpdateEvent.EventMessage eventMessage = buildEventMessage(productAdminPriceLabel);
+		final List<AdminPriceLabelUpdateEvent.EventMessage> eventMessages = productAdminPriceLabelList.stream().map(this::buildEventMessage).collect(toList());
 
-		adminPriceLabelUpdateEvent.setEventMessages(eventMessage);
+		adminPriceLabelUpdateEvent.setEventMessages(eventMessages);
 
 		adminPriceLabelUpdateEvent.setEventUrl(generateUri());
 

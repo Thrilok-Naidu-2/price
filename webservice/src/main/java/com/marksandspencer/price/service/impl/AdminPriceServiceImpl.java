@@ -7,11 +7,15 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHandler;
+import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHubHandler;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.AdminPriceService;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class AdminPriceServiceImpl implements AdminPriceService {
@@ -19,6 +23,11 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 	private final PriceRepository priceRepository;
 
 	private final AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler;
+
+	private final AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler;
+
+	@Value("#{applicationConfig.isSendAdminPriceLabelChangeEvent()}")
+	private boolean sendAdminPriceLabelUpdateEvent;
 
 	@Override
 	public AdminPrice getAdminPriceByProductId(final String productId) {
@@ -30,9 +39,10 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		return adminPrice;
 	}
 
-	public AdminPriceServiceImpl(final PriceRepository priceRepository, final AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler) {
+	public AdminPriceServiceImpl(final PriceRepository priceRepository, final AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler, final AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler) {
 		this.priceRepository = priceRepository;
 		this.adminPriceLabelUpdateEventHandler = adminPriceLabelUpdateEventHandler;
+		this.adminPriceLabelUpdateEventHubHandler = adminPriceLabelUpdateEventHubHandler;
 	}
 
 	@Override
@@ -43,15 +53,24 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		if (AdminPrice.LabelType.fromValue(labelType) == null) {
 			throw new IllegalArgumentException(labelType + " is not a supported label type.");
 		}
-
-		ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
-		adminPriceLabelUpdateEventHandler.sendEventMessage(productAdminPriceLabel);
-
+		if (sendAdminPriceLabelUpdateEvent) {
+			adminPriceLabelUpdateEventHandler.sendEventMessage(createProductAdminPriceLabelList(productId, labelType));
+		}
 		adminPrice.setLabelType(labelType);
 		price.setAdminPrice(adminPrice);
 		price.setLastUpdated(Instant.now());
+
+		adminPriceLabelUpdateEventHubHandler.process(price, createProductAdminPriceLabelList(productId, labelType));
 		priceRepository.save(price);
 		return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);
+	}
+
+	private List<ProductAdminPriceLabel> createProductAdminPriceLabelList(final String productId, final String labelType) {
+		ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
+
+		List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
+		productAdminPriceLabelList.add(productAdminPriceLabel);
+		return productAdminPriceLabelList;
 	}
 
 

@@ -10,6 +10,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.time.Instant;
+import java.util.List;
 
 @JsonPropertyOrder(value =
         {"eventId",
@@ -17,7 +18,7 @@ import java.time.Instant;
                 "eventType",
                 "eventUrl",
                 "eventTime",
-                "eventMessage"})
+                "eventMessages"})
 public class AdminPriceLabelUpdateEvent implements Event {
 
     private String eventId;
@@ -32,8 +33,15 @@ public class AdminPriceLabelUpdateEvent implements Event {
     @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
     private Instant eventTime;
 
-    private EventMessage eventMessage;
+    private List<EventMessage> eventMessages;
 
+    public List<EventMessage> getEventMessages() {
+        return eventMessages;
+    }
+
+    public void setEventMessages(final List<EventMessage> eventMessages) {
+        this.eventMessages = eventMessages;
+    }
 
     public String getEventId() {
         return eventId;
@@ -75,13 +83,6 @@ public class AdminPriceLabelUpdateEvent implements Event {
         this.eventTime = eventTime;
     }
 
-	public EventMessage getEventMessage() {
-		return eventMessage;
-	}
-
-	public void setEventMessages(EventMessage eventMessage) {
-        this.eventMessage = eventMessage;
-    }
 
     @Override
     public boolean equals(Object o) {
@@ -97,7 +98,7 @@ public class AdminPriceLabelUpdateEvent implements Event {
                 .append(eventType, that.eventType)
                 .append(eventUrl, that.eventUrl)
                 .append(eventTime, that.eventTime)
-                .append(eventMessage, that.eventMessage)
+                .append(eventMessages, that.eventMessages)
                 .isEquals();
     }
 
@@ -109,7 +110,7 @@ public class AdminPriceLabelUpdateEvent implements Event {
                 .append(eventType)
                 .append(eventUrl)
                 .append(eventTime)
-                .append(eventMessage)
+                .append(eventMessages)
                 .toHashCode();
     }
 
@@ -121,7 +122,7 @@ public class AdminPriceLabelUpdateEvent implements Event {
                 .append("eventType", eventType)
                 .append("eventUrl", eventUrl)
                 .append("eventTime", eventTime)
-                .append("eventMessage", eventMessage)
+                .append("eventMessages", eventMessages)
                 .toString();
     }
 
