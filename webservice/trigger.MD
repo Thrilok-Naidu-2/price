@@ -5,3 +5,4 @@
 * trigger new build
 * re-trigger new build for stackTest
 * triggering for collection change
+* trigger for example changes

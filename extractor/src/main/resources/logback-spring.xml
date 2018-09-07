@@ -17,7 +17,7 @@
     <!-- elastic Search appender added to move info , debug and trace logs to elastic search and reduce the load on log stash. it wil only be used for inital load extractor run-->
     <appender name="elasticSearchAppender" class="com.internetitem.logback.elasticsearch.ElasticsearchAppender">
         <url>${elasticSearchUrl}/_bulk</url>
-        <index>logs-%date{yyyy-MM-dd}</index>
+        <index>price-service-extractor-logs-%date{yyyy-MM-dd}</index>
         <type>logger</type>
         <loggerName>price-service-logger</loggerName> <!-- optional -->
         <errorLoggerName>price-service-error-logger</errorLoggerName> <!-- optional -->

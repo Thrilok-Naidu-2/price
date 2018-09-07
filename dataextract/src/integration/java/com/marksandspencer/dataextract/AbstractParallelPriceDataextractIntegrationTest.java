@@ -6,25 +6,24 @@ import com.marksandspencer.dataextract.configuration.PriceConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.junit.After;
+import org.junit.Before;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
-import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
@@ -34,15 +33,16 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
-import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
 import static org.junit.Assert.fail;
+import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -50,8 +50,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties =
         { "security.basic.enabled = false"})
 @ActiveProfiles("integration")
-public class ParallelPriceDataextractIntegrationTest {
+public abstract class AbstractParallelPriceDataextractIntegrationTest {
 
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
 
@@ -76,21 +77,19 @@ public class ParallelPriceDataextractIntegrationTest {
 
     private static final String COMPLETED_RESPONSE_SCHEMA_JSON = "contract/raml/responses/get-dataextract-completed-response.schema.json";
 
-
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail?nodeId=1000";
-
     private static final int NUM_OF_RETAIL_PRICES = 3;
 
     private static final String TEST_ID_BASE = "0000";
 
     private static final String RETAIL_ID_BASE = TEST_ID_BASE + "1";
 
-    private String baseUrl = "http://localhost:";
+    private static final  String EXTRACT_NAME = "parallelPriceList";
 
     private RetailPrice price;
 
-    @LocalServerPort
-    private int port;
+
+    protected abstract String getPath();
+
 
     @Autowired
     private PriceConfig priceConfig;
@@ -107,7 +106,6 @@ public class ParallelPriceDataextractIntegrationTest {
     @Autowired
     ParallelExtractProcessingConfig processingConfig;
 
-    private static final  String EXTRACT_NAME = "parallelPriceList";
 
     private List<RetailPrice> retailPrices = new ArrayList<>(NUM_OF_RETAIL_PRICES);
 
@@ -125,83 +123,19 @@ public class ParallelPriceDataextractIntegrationTest {
     }
 
     @Test
-    public void shouldStartExtractionWhenFirstExtract() {
-        givenFirstExtract();
-
-        sendExtractRequestAndAssertStartedResponse();
-
-        waitForCompletion();
-
-    }
-
-    @Test
-    public void shouldStartExtractionWhenExtractExpired() {
-        givenExtractExpired();
-
-        sendExtractRequestAndAssertStartedResponse();
-
-        waitForCompletion();
-    }
-
-    @Test
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
         givenExtractStarted();
-
-        sendExtractRequestAndAssertInProgressResponse();
+        sendExtractRequestAndAssertStartedResponse();
     }
 
 
     @Test
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         givenFirstExtract();
-
         startExtraction();
-
         waitForCompletion();
-
         sendExtractRequestAndAssertCompletedResponse();
     }
-
-    @Test
-    public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
-        givenFirstExtract();
-
-        startExtraction();
-
-        waitForCompletion();
-
-        final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
-
-        final String sasUri = getSasUri(completedMessage);
-
-        final ValidatableResponse blobContent =
-                when()
-                        .get(sasUri)
-                        .then()
-                        .statusCode(HTTP_CODE_OK);
-    }
-
-
-    @Test
-    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
-        givenFirstExtract();
-
-        startExtraction();
-
-        waitForCompletion();
-
-        final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse();
-
-        final String zippedSasUri = getZippedSasUri(completedMessage);
-
-        final ValidatableResponse blobContentZipped =
-                when()
-                        .get(zippedSasUri)
-                        .then()
-                        .statusCode(HTTP_CODE_OK);
-    }
-
-
 
     private void setAuthentication() {
         final UserConfig.User user = userConfig.getUser();
@@ -209,33 +143,33 @@ public class ParallelPriceDataextractIntegrationTest {
     }
 
 
-    private void givenFirstExtract() {
+    protected void givenFirstExtract() {
         ensureStatusEmpty();
     }
 
 
-    private void givenExtractStarted() {
+    protected void givenExtractStarted() {
         ensureStatusEmpty();
-
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, DATA_EXTRACT_PATH, Instant.now());
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getPath(), Instant.now());
         dataExtractStatus.setBlobName(blobName);
         dataExtractStatus.setZippedBlobName(zippedBlobName);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
-    private void givenExtractExpired() {
-        ensureStatusEmpty();
 
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, DATA_EXTRACT_PATH, Instant.now());
+    protected void givenExtractExpired() {
+        ensureStatusEmpty();
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, getPath(), Instant.now());
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
 
-    private void startExtraction() {
+
+    protected void startExtraction() {
         sendExtractRequestAndAssertStartedResponse();
     }
 
-    private void sendExtractRequestAndAssertStartedResponse() {
+    protected void sendExtractRequestAndAssertStartedResponse() {
         final ValidatableResponse body =
                 when()
                         .get(getPath())
@@ -245,18 +179,10 @@ public class ParallelPriceDataextractIntegrationTest {
                         .body(STATUS_FIELD, is(STARTED.name()));
     }
 
-    private void sendExtractRequestAndAssertInProgressResponse() {
-        final ValidatableResponse body =
-                when()
-                        .get(getPath())
-                        .then()
-                        .statusCode(HTTP_CODE_ACCEPTED)
-                        .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()));
-    }
 
 
-    private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
+
+    protected ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
         final ValidatableResponse completedMessage =
                 when()
                         .get(getPath())
@@ -267,7 +193,7 @@ public class ParallelPriceDataextractIntegrationTest {
         return completedMessage;
     }
 
-    private void waitForCompletion() {
+    protected void waitForCompletion() {
         final Instant start = getCurrentTime();
         final int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;
         final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
@@ -333,21 +259,18 @@ public class ParallelPriceDataextractIntegrationTest {
         priceRepository.delete(retailPrices);
     }
 
-    private String getSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
+    protected String getSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
         final String sasUri = body.extract().path(RESOURCE_URL_FIELD);
 
         return URLDecoder.decode(sasUri, "UTF-8");
     }
 
-    private String getZippedSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
+    protected String getZippedSasUri(final ValidatableResponse body) throws UnsupportedEncodingException {
         final String sasUri = body.extract().path(ZIPPED_RESOURCE_URL_FIELD);
 
         return URLDecoder.decode(sasUri, "UTF-8");
     }
 
-    private String getExtractName() {
-        return EXTRACT_NAME;
-    }
 
     private Instant getCurrentTime() {
         return Instant.now();
@@ -357,8 +280,8 @@ public class ParallelPriceDataextractIntegrationTest {
         return Instant.now().minus(processingConfig.getExtractInterval() + 3, HOURS);
     }
 
-    private String getPath() {
-        return baseUrl + port + DATA_EXTRACT_PATH;
+    protected String getExtractName() {
+        return EXTRACT_NAME;
     }
 
 }
