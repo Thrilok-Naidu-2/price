@@ -7,7 +7,7 @@ public class BasePriceQueryHelper {
 
     /**
      * this method is used return Mongo unwind stage of Aggregation.
-     * @param arrayFieldName.
+     * @param arrayFieldName String.
      * @return  String.
      */
     public String unwindStage(String arrayFieldName) {
@@ -55,13 +55,13 @@ public class BasePriceQueryHelper {
                 + "'validFrom': {"
                 + "'$dateToString': {"
                 + "'format': '%Y-%m-%d',"
-                + "'date': '$$$$priceInfoList.validFrom'"
+                + "'date': {'$add': ['$$$$priceInfoList.validFrom', 3600000]}"
                 + "}},"
 
                 + "'validTo': {"
                 + "'$dateToString': {"
                 + "'format': '%Y-%m-%d',"
-                + "'date': '$$$priceInfoList.validTo'"
+                + "'date': {'$add': ['$$$$priceInfoList.validTo', 3600000]}"
                 + "}},"
 
                 + "'markdownIndicator': '$$$priceInfoList.markdownIndicator',"

@@ -27,7 +27,6 @@ import org.springframework.test.context.junit4.SpringRunner;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.time.Instant;
-import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -227,7 +226,7 @@ public abstract class AbstractParallelPriceDataextractIntegrationTest {
     }
 
     private RetailPrice createTestRetailPrice(final String id) {
-        price = PriceFactory.createSinglePriceListPrice(id, LocalDate.now().plusDays(2));
+        price = PriceFactory.createSinglePriceListPrice(id, "21");
         priceRepository.save(price);
         return priceRepository.save(price);
     }
