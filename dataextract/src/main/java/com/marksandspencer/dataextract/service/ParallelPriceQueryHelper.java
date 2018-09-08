@@ -17,10 +17,42 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
         return dbQuery;
     }
 
+    public String getQueryForDeltaPriceListIdAndStoreIds(final String nodeIds, final String updatedSince) {
+        String dbQuery = matchStageForPriceListIdAndStoreIds(nodeIds)
+                + unwindStage("priceHierarchies")
+                + matchStageForPriceListIdAndStoreIds(nodeIds)
+                + deltaSinceUpdatedDate(updatedSince)
+                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
+                + matchStageForPriceByUnitOfPriceList()
+                + addFieldsStageForPriceCurrency()
+                + addFieldStageForPriceInfoList()
+                + groupStage()
+                + addFieldsStageForPriceCurrencyAndProductId()
+                + projectStage();
+
+        return dbQuery;
+    }
+
     public String getQueryForPriceListId(final String nodeId) {
         String dbQuery = matchStageForNodeId(nodeId)
                 + unwindStage("priceHierarchies")
                 + matchStageForNodeId(nodeId)
+                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
+                + matchStageForPriceByUnitOfPriceList()
+                + addFieldsStageForPriceCurrency()
+                + addFieldStageForPriceInfoList()
+                + groupStage()
+                + addFieldsStageForPriceCurrencyAndProductId()
+                + projectStage();
+
+        return dbQuery;
+    }
+
+    public String getDeltaQueryForPriceListId(final String nodeId, final String updatedSince) {
+        String dbQuery = matchStageForNodeId(nodeId)
+                + unwindStage("priceHierarchies")
+                + matchStageForNodeId(nodeId)
+                + deltaSinceUpdatedDate(updatedSince)
                 + unwindStage("priceHierarchies.priceByUnitOfPriceList")
                 + matchStageForPriceByUnitOfPriceList()
                 + addFieldsStageForPriceCurrency()
@@ -40,6 +72,12 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
     private String matchStageForNodeId(String nodeId) {
         return "{'$match':{'priceHierarchies.nodeId':'" + nodeId + "'}}#";
     }
+
+    private String deltaSinceUpdatedDate(String lastUpdated) {
+        //return "{'$match':{'priceHierarchies.nodeId':'" + nodeId + "'}, {'priceHierarchies.lastUpdated': { '$gte': " + lastUpdated + " }}}#";
+        return "{'$match':{ 'priceHierarchies.lastUpdated': { $gte: new ISODate('" + lastUpdated + "')}}}#";
+    }
+
 
     private String matchStageForPriceListIdAndStoreIds(String nodeIds) {
         return "{'$match':{'priceHierarchies.nodeId': { '$in':[" + nodeIds + "]}}}#";
