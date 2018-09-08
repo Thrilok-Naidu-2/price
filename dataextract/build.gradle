@@ -23,7 +23,6 @@ jar {
 
 integrationTest {
     systemProperties = System.properties
-    runWithMongoDb = true
 }
 
 dependencies {
@@ -47,10 +46,5 @@ dependencies {
     testCompile "junit:junit:4.12"
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
-
-    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
 }
 
-mongo {
-    logging 'console'
-}

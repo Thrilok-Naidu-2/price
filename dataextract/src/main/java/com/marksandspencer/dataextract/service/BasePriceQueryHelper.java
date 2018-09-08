@@ -55,15 +55,13 @@ public class BasePriceQueryHelper {
                 + "'validFrom': {"
                 + "'$dateToString': {"
                 + "'format': '%Y-%m-%d',"
-                + "'date': '$$$$priceInfoList.validFrom',"
-                + "'timezone': 'Europe/London'"
+                + "'date': {'$add': ['$$$$priceInfoList.validFrom', 3600000]}"
                 + "}},"
 
                 + "'validTo': {"
                 + "'$dateToString': {"
                 + "'format': '%Y-%m-%d',"
-                + "'date': '$$$priceInfoList.validTo',"
-                + "'timezone': 'Europe/London'"
+                + "'date': {'$add': ['$$$$priceInfoList.validTo', 3600000]}"
                 + "}},"
 
                 + "'markdownIndicator': '$$$priceInfoList.markdownIndicator',"
