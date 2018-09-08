@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.time.Instant;
 import java.util.List;
 
 
@@ -15,6 +16,9 @@ public class PriceHierarchy {
 
 	@JsonProperty
 	private String nodeId;
+
+	@JsonProperty
+	private Instant lastUpdated;
 
 	@JsonProperty
 	private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
@@ -41,6 +45,14 @@ public class PriceHierarchy {
 
 	public void setPriceByUnitOfPriceList(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
 		this.priceByUnitOfPriceList = priceByUnitOfPriceList;
+	}
+
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
 	}
 
 	@Override
