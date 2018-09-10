@@ -14,10 +14,10 @@ import com.marksandspencer.dataextract.service.ChunkExtractor;
 import com.marksandspencer.dataextract.service.Chunker;
 import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
 import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
-import com.marksandspencer.dataextract.service.DataExtractService;
+
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
+
 import com.marksandspencer.dataextract.service.PriceFilterPostProcessor;
 import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -127,10 +127,5 @@ public class WholesalePriceExtractConfig {
 				wholesalePriceExtractChunker, wholesalePriceExtractFailSafeChunkExtractor, processingConfig, priceProcessorHelper);
 	}
 
-	@Bean
-	public DataExtractService wholesalePriceExtractDataExtractService(
-			DataExtractStatusHelper wholesalePriceExtractDataExtractStatusHelper,
-			ChunkedAsyncExtractor<WholesalePrice> wholesalePriceExtractChunkedAsyncExtractor) {
-		return new DataExtractServiceImpl(wholesalePriceExtractDataExtractStatusHelper, wholesalePriceExtractChunkedAsyncExtractor);
-	}
+
 }
