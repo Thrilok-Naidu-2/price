@@ -81,8 +81,8 @@ public class PriceRequestBuilder {
 
     private String buildQuery(String nodeId, String queryType, boolean isStorePrice, String updatedSince) {
         String dbQuery = null;
-
-        if (null != updatedSince) {
+        boolean isDeltaPrice = null != updatedSince;
+        if (isDeltaPrice) {
             if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID) && isStorePrice) {
                 String nodeIds = priceProcessorHelper.getStoresForPriceListAndPriceList(nodeId);
                 dbQuery = parallelPriceQueryHelper.getQueryForDeltaPriceListIdAndStoreIds(nodeIds, updatedSince);
