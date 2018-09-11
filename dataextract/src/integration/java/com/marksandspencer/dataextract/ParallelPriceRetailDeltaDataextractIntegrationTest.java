@@ -70,7 +70,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest {
 
     private static final String STORE_ID_BASE = TEST_ID_BASE + "2";
 
-    private static final String RAML_FOLDER_PATH = "contract/raml/";
+    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 

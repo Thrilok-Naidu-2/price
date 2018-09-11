@@ -7,6 +7,7 @@ import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
@@ -25,7 +26,9 @@ import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static org.hamcrest.Matchers.startsWith;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.verify;
@@ -55,6 +58,16 @@ public class ParallelPriceExtractControllerTest  {
     private static final String REST_URL_MIN_PRICE = "/api/prices/v1/dataextract/minPrice?nodeId=A9";
 
     private static final String REST_URL_COST_PRICE = "/api/prices/v1/dataextract/costPrice";
+
+    private static final String REST_URL_RETAIL_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
+
+    private static final String REST_URL_WHOLESALE_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
+
+    private static final String REST_URL_MIN_PRICE_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
+
+    private static final String INVALID_DATE = "2017-10-23T00:00";
+
+    private static final String VALID_DATE = "2017-11-08T15:01:45.000Z";
 
     protected static final int HTTP_CODE_INVALID_ARGUMENTS = 400;
 
@@ -103,6 +116,13 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     @Test
+    public void shouldReturnResponseBasedOnStatusForDelta() throws Exception {
+        givenPriceDeltaRequestAndSuccessInput();
+
+        assertExpectedSuccessResponseForRetailDeltaRequest();
+    }
+
+    @Test
     public void shouldReturn400ForInvalidNodeIdForRetail() throws Exception {
         setPriceRequestValidity(false);
         assertInvalidArguments(REST_URL_RETAIL);
@@ -118,6 +138,34 @@ public class ParallelPriceExtractControllerTest  {
     public void shouldReturn400ForInvalidNodeIdForMinPrice() throws Exception {
         setPriceRequestValidity(false);
         assertInvalidArguments(REST_URL_MIN_PRICE);
+    }
+
+    @Test
+    public void shouldReturn400ForInvalidNodeIdForRetailDelta() throws Exception {
+        setPriceRequestDeltaValidity(false);
+        assertInvalidArguments(REST_URL_RETAIL_DELTA);
+    }
+
+    @Test
+    public void shouldReturn400ForInvalidNodeIdForWholesaleDelta() throws Exception {
+        setPriceRequestDeltaValidity(false);
+        assertInvalidArguments(REST_URL_WHOLESALE_DELTA);
+    }
+
+    @Test
+    public void shouldReturn400ForInvalidNodeIdForMinPriceDelta() throws Exception {
+        setPriceRequestDeltaValidity(false);
+        assertInvalidArguments(REST_URL_MIN_PRICE_DELTA);
+    }
+
+    @Test
+    public void isInvalidDate() throws Exception {
+        assertFalse(DataExtractTimeUtils.isValidDate(INVALID_DATE));
+    }
+
+    @Test
+    public void isValidDate() throws Exception {
+        assertTrue(DataExtractTimeUtils.isValidDate(VALID_DATE));
     }
 
     @Test
@@ -150,9 +198,24 @@ public class ParallelPriceExtractControllerTest  {
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
     }
 
+    private void givenPriceDeltaRequestAndSuccessInput() {
+        buildPriceRequest();
+        setPriceRequestValidity(true);
+        when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
+        when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
+    }
+
     private void assertExpectedSuccessResponse() throws Exception {
         mockMvc
                 .perform(get(REST_URL_RETAIL))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
+
+    private void assertExpectedSuccessResponseForRetailDeltaRequest() throws Exception {
+        mockMvc
+                .perform(get(REST_URL_RETAIL_DELTA))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
@@ -210,12 +273,18 @@ public class ParallelPriceExtractControllerTest  {
         when(priceTypeValidator.isValidPriceRequest(any(PriceRequest.class))).thenReturn(isValid);
     }
 
+    private void setPriceRequestDeltaValidity(final boolean isValid) {
+        buildPriceRequest();
+        when(priceTypeValidator.isValidPriceRequest(any(PriceRequest.class))).thenReturn(isValid);
+    }
+
     private void buildPriceRequest() {
         when(priceRequestBuilder.group(any())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.queryType(anyString())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.nodeId(anyString())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.url(anyString())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.isStorePrice(false)).thenReturn(priceRequestBuilder);
+        when(priceRequestBuilder.updatedSince(any())).thenReturn(priceRequestBuilder);
 
         when(priceRequestBuilder.build()).thenReturn(priceRequest);
     }
