@@ -11,7 +11,6 @@ import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
-import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
@@ -68,7 +67,7 @@ public class ParallelPriceRetailDataextractIntegrationTest {
 
     private static final String STORE_ID_BASE = TEST_ID_BASE + "2";
 
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+    private static final String RAML_FOLDER_PATH = "contract/raml/";
 
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 

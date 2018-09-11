@@ -38,7 +38,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("integration")
 public class ParallelMinPriceDeltaDataextractIntegrationTest {
 
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice/deltas?nodeId=A9&updatedSince=2018-09-02";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice/deltas?nodeId=A9&updatedSince=2018-09-02T00:00:00.000Z";
 
     private String baseUrl = "http://localhost:";
 
@@ -117,11 +117,7 @@ public class ParallelMinPriceDeltaDataextractIntegrationTest {
         assertThat(prices.length, equalTo(1));
 
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
-        System.out.print("***********Prices From DB*************" + retailPrices.get(0));
-        System.out.print("***********Prices From DB*************" + retailPrices.get(1));
-        System.out.print("***********Prices From DB*************" + retailPrices.get(2));
         com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2));
-        System.out.print("***********Prices From DataExtract*************" + prices[0]);
         assertTrue((asList(prices).contains(mappedPrice)));
     }
 

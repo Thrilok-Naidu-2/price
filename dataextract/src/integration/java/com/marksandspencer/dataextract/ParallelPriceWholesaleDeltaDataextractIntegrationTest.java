@@ -39,7 +39,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("integration")
 public class ParallelPriceWholesaleDeltaDataextractIntegrationTest {
 
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale/deltas?nodeId=88&updatedSince=2018-09-02";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale/deltas?nodeId=88&updatedSince=2018-09-02T00:00:00.000Z";
 
     private String baseUrl = "http://localhost:";
 
