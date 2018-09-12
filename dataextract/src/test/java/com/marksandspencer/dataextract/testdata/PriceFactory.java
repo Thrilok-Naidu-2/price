@@ -18,19 +18,21 @@ import static java.util.Arrays.asList;
 
 public class PriceFactory {
 
-	//private static final String PRICELIST = "PRICELIST";
-
-	//private static final String ORGANISATION = "ORGANISATION";
-
 	private static final String BP_SALESORG = "6000";
 
-	private static final String BP_PRICELIST = "21";
+	private static final String MAINCHAIN_SALESORG = "1000";
+
+	private static final String MIN_SELLPRICE = "A9";
+
+	private static final String WHOLESALE_NODEID = "88";
+
+	private static final String PRICELIST_NODEID = "21";
 
 	private static final String STORE_NODE_ID = "5526";
 
 	private static final String CURRENCY_GBP = "GBP";
 
-	//private static final String STORE = "STORE";
+	private static final String BP_PRICELIST = "21";
 
 	public static List<RetailPrice> buildRetailPriceDataAsList() {
 
@@ -97,14 +99,10 @@ public class PriceFactory {
 		price.setProductId(productId);
 
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_SALESORG);
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_PRICELIST);
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, STORE_NODE_ID);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, WHOLESALE_NODEID);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
-		priceHierarchies.add(salesOrgPriceHierarchy);
 		priceHierarchies.add(priceListPriceHierarchy);
-		priceHierarchies.add(storePriceHierarchy);
 
 		price.setPriceHierarchies(priceHierarchies);
 		price.setCreatedTimeStamp(Instant.now());
@@ -151,6 +149,70 @@ public class PriceFactory {
 		return priceInfoList;
 	}
 
+	public static RetailPrice createPriceListPriceAndStorePrice(final String productId, final String priceListId, final String storeId) {
+
+		LocalDate startDate = LocalDate.now();
+
+		startDate = startDate.minusDays(99);
+
+		LocalDate validToDate = LocalDate.now().plusDays(2);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
+
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, priceListId);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, storeId);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceListPriceHierarchy);
+		priceHierarchies.add(storePriceHierarchy);
+
+		price.setPriceHierarchies(priceHierarchies);
+		price.setCreatedTimeStamp(Instant.now());
+
+		return price;
+	}
+
+
+	public static RetailPrice createSinglePriceListPrice(final String productId, String nodeId) {
+
+		LocalDate startDate = LocalDate.now();
+		startDate = startDate.minusDays(99);
+
+		LocalDate validToDate = LocalDate.now().plusDays(2);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
+
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  nodeId);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(salesOrgPriceHierarchy);
+		price.setPriceHierarchies(priceHierarchies);
+		price.setCreatedTimeStamp(Instant.now());
+
+		return price;
+	}
+
+	private static PriceHierarchy createPriceHierarchy(final List<PriceByUnitOfPrice> priceByUnitOfPriceList, String nodeId) {
+		final PriceHierarchy priceHierarchy = new PriceHierarchy();
+		if (nodeId.equalsIgnoreCase(BP_SALESORG) || nodeId.equalsIgnoreCase(MAINCHAIN_SALESORG)) {
+			priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
+		} else if (nodeId.equalsIgnoreCase(MIN_SELLPRICE) || nodeId.equalsIgnoreCase(WHOLESALE_NODEID) || nodeId.equalsIgnoreCase(PRICELIST_NODEID)) {
+			priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
+		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID)) {
+			priceHierarchy.setLevel(PriceEnums.Level.STORE);
+		}
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		priceHierarchy.setNodeId(nodeId);
+		return priceHierarchy;
+	}
+
 	public static RetailPrice createSalesOrgPriceListPrice(final String productId, LocalDate validToDate) {
 
 		LocalDate startDate = LocalDate.now();
@@ -175,42 +237,5 @@ public class PriceFactory {
 		price.setCreatedTimeStamp(Instant.now());
 
 		return price;
-	}
-
-
-	public static RetailPrice createSinglePriceListPrice(final String productId, LocalDate validToDate) {
-
-		LocalDate startDate = LocalDate.now();
-
-		startDate = startDate.minusDays(99);
-
-		final RetailPrice price = new RetailPrice();
-		price.setProductId(productId);
-
-		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
-
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  BP_SALESORG);
-
-		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
-		priceHierarchies.add(salesOrgPriceHierarchy);
-		price.setPriceHierarchies(priceHierarchies);
-		price.setCreatedTimeStamp(Instant.now());
-
-		return price;
-	}
-
-	private static PriceHierarchy createPriceHierarchy(final List<PriceByUnitOfPrice> priceByUnitOfPriceList, String nodeId) {
-		final PriceHierarchy salesOrgPriceHierarchy = new PriceHierarchy();
-		if (nodeId.equalsIgnoreCase(BP_SALESORG)) {
-			salesOrgPriceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
-		} else if (nodeId.equalsIgnoreCase(BP_PRICELIST)) {
-			salesOrgPriceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
-		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID)) {
-			salesOrgPriceHierarchy.setLevel(PriceEnums.Level.STORE);
-		}
-
-		salesOrgPriceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
-		salesOrgPriceHierarchy.setNodeId(nodeId);
-		return salesOrgPriceHierarchy;
 	}
 }
