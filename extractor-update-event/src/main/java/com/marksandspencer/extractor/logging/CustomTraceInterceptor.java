@@ -25,7 +25,7 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
     @Bean
     public CustomizableTraceInterceptor customizableTraceInterceptor() {
         final CustomizableTraceInterceptor cti = new CustomTraceInterceptor();
-        cti.setLoggerName("extractor-service-aop");
+        cti.setLoggerName("extractor-update-event-service-aop");
         cti.setEnterMessage("Entering method: '" + PLACEHOLDER_METHOD_NAME + " of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "]");
         cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + " ' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");
         cti.setExceptionMessage("Exception thrown in method: '" + PLACEHOLDER_METHOD_NAME + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] gave: " + PLACEHOLDER_EXCEPTION);
