@@ -1,13 +1,13 @@
-package com.marksandspencer.price.domain;
+package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
-
+import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
@@ -20,7 +20,8 @@ import java.util.List;
         "adminPrice"
 		})
 
-public abstract class Price {
+@Document(collection = "#{applicationConfig.getCollectionName()}")
+public  class Price {
 
 	@JsonProperty
 	@Id
@@ -35,9 +36,17 @@ public abstract class Price {
     @Field(value = "adminPrice")
     private AdminPrice adminPrice;
 
-    @Field(value = "lastUpdated")
+    public Instant getCreatedTimeStamp() {
+        return createdTimeStamp;
+    }
+
+    public void setCreatedTimeStamp(Instant createdTimeStamp) {
+        this.createdTimeStamp = createdTimeStamp;
+    }
+
+    @Field(value = "createdTimeStamp")
     @JsonIgnore
-    private Instant lastUpdated;
+    private Instant createdTimeStamp;
 
     public String getProductId() {
         return productId;
@@ -45,14 +54,6 @@ public abstract class Price {
 
     public void setProductId(final String productId) {
         this.productId = productId;
-    }
-
-    public List<PriceHierarchy> getPriceHierarchies() {
-        return priceHierarchies;
-    }
-
-    public void setPriceHierarchies(final List<PriceHierarchy> priceHierarchies) {
-        this.priceHierarchies = priceHierarchies;
     }
 
     public AdminPrice getAdminPrice() {
@@ -63,13 +64,16 @@ public abstract class Price {
         this.adminPrice = testprice;
     }
 
-    public Instant getLastUpdated() {
-        return lastUpdated;
+    public List<PriceHierarchy> getPriceHierarchies() {
+        return priceHierarchies;
     }
 
-    public void setLastUpdated(Instant lastUpdated) {
-        this.lastUpdated = lastUpdated;
+    public void setPriceHierarchies(List<PriceHierarchy> priceHierarchies) {
+        this.priceHierarchies = priceHierarchies;
     }
+
+
+
 
     @Override
     public boolean equals(final Object o) {
@@ -81,8 +85,8 @@ public abstract class Price {
 
         return new EqualsBuilder()
                 .append(productId, price.productId)
-                .append(priceHierarchies, price.priceHierarchies)
                 .append(adminPrice, price.adminPrice)
+                .append(priceHierarchies, price.priceHierarchies)
                 .isEquals();
     }
 
@@ -90,8 +94,8 @@ public abstract class Price {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
-                .append(priceHierarchies)
                 .append(adminPrice)
+                .append(priceHierarchies)
                 .toHashCode();
     }
 
@@ -99,7 +103,7 @@ public abstract class Price {
     public String toString() {
         String str = "Price{"
                 + "productId='" + productId + '\''
-                + ", priceHierarchies=" + priceHierarchies
+                + "priceHierarchies='" + priceHierarchies + '\''
                 + ", adminPrice=" + adminPrice
                 + '}';
         return str;

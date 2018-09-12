@@ -1,4 +1,4 @@
-package com.marksandspencer.price.domain;
+package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -6,6 +6,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
+
+import java.time.Instant;
 
 import static java.util.Arrays.stream;
 
@@ -18,6 +20,18 @@ public class AdminPrice {
 	@JsonProperty(defaultValue = "")
 	@Field(value = "labelType")
 	private String labelType;
+
+
+	public Instant getLastUpdatedTimeStamp() {
+		return lastUpdatedTimeStamp;
+	}
+
+	public void setLastUpdatedTimeStamp(Instant lastUpdatedTimeStamp) {
+		this.lastUpdatedTimeStamp = lastUpdatedTimeStamp;
+	}
+
+	@JsonProperty
+	private Instant lastUpdatedTimeStamp;
 
 	public String getLabelType() {
 		return labelType;

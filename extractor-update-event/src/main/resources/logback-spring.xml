@@ -10,7 +10,7 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>[ignore]</thread>
             </fieldNames>
-            <customFields>{"app": "product-service-extractor-status-event"}</customFields>
+            <customFields>{"app": "price-service-extractor-update-event"}</customFields>
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->

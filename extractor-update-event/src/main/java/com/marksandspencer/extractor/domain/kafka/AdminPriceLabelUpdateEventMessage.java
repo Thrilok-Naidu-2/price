@@ -9,11 +9,12 @@ import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.springframework.context.annotation.Profile;
 
 import java.time.Instant;
 import java.util.List;
 
-
+@Profile(value = {"PriceUpdateEvent", "priceList"})
 @JsonPropertyOrder(value =
         {"eventId",
                 "eventName",
@@ -21,7 +22,7 @@ import java.util.List;
                 "eventUrl",
                 "eventTime",
                 "eventMessage"})
-public class AdminPriceLabelUpdateEvent implements KafkaEventMessage {
+public class AdminPriceLabelUpdateEventMessage implements KafkaEventMessage {
 
     private String eventId;
 
@@ -92,7 +93,7 @@ public class AdminPriceLabelUpdateEvent implements KafkaEventMessage {
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        AdminPriceLabelUpdateEvent that = (AdminPriceLabelUpdateEvent) o;
+        AdminPriceLabelUpdateEventMessage that = (AdminPriceLabelUpdateEventMessage) o;
 
         return new EqualsBuilder()
                 .append(eventId, that.eventId)

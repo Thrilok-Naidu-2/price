@@ -48,9 +48,7 @@ spring:
       port: 27017
       database: stage-es-0001
       authentication-database: admin
-      priceCollectionName: Price_v11
-      wholeSalePriceCollectionName: Price_Wholesale_v2
-
+      priceCollectionName: Price_v21
 
 ---
 spring:

@@ -10,9 +10,9 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @EnableConfigurationProperties
 @EnableMongoRepositories
 @EnableMongoAuditing
-public class StatusEventExtractorApplication {
+public class UpdateEventExtractorApplication {
 
 	public static void main(final String[] args) {
-		SpringApplication.run(StatusEventExtractorApplication.class, args);
+		SpringApplication.run(UpdateEventExtractorApplication.class, args);
 	}
 }

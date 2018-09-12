@@ -1,4 +1,4 @@
-package com.marksandspencer.price.domain;
+package com.marksandspencer.extractor.domain.persistence;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;

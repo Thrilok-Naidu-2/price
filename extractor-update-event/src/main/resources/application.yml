@@ -1,18 +1,19 @@
-product:
+price:
   apiKey: DummyKey
   endpoint: http://localhost
 security:
   user.name: mfs
   ignored: /metrics
   azureConn: false
-spring.profiles.include: 'credentials'
 spring:
+  profiles:
+    include: credentials
   data:
     mongodb:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: StatusEventEntity
+      collectionName: Price_v21
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -28,12 +29,10 @@ logging:
 logging.level.com.marksandspencer: info
 kafka:
   bootstrap-server: localhost:9092
+  topic: AdminPriceLabelUpdate_dev_test
+  group: local_AdminPriceLabelUpdate_dev_2
   timeout: 10000
-  topic: ProductStatusEvent_local
-  group: local_product_extractor_status_event
   concurrency: 2
-  handler:
-    baseProductUrl: product-service-local.dev.platform.mnscorp.net
 
 server:
   port: 8080
@@ -59,20 +58,18 @@ spring:
       port: 27017
       username: botman
       database: stage-es-0001
+      collectionName: Price_v27
       authentication-database: admin
-      collectionName: StatusEventEntity_v1
 security:
   azureConn: true
 
 
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  topic: AdminPriceLabelUpdate_stage
+  group: Admin_Price_Label_Update_stage
   timeout: 10000
-  topic: ProductStatusEvent
-  group: stage_product_extractor_status_event
   concurrency: 2
-  handler:
-    baseProductUrl: product-service-stage.dev.platform.mnscorp.net
 
 ---
 spring:
@@ -83,20 +80,18 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
+      collectionName: Price_v21
       authentication-database: admin
-      collectionName: StatusEventEntity_v2
 
 security:
   azureConn: true
 
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  topic: AdminPriceLabelUpdate_dev
+  group: Admin_Price_Label_Update_dev
   timeout: 10000
-  topic: ProductStatusEvent_dev
-  group: dev_product_extractor_status_event_2
   concurrency: 2
-  handler:
-     baseProductUrl: product-service.dev.platform.mnscorp.net
 
 ---
 spring:
@@ -107,19 +102,21 @@ spring:
       port: 27017
       username: botman
       database: prod-es-0001
+      collectionName: Price_v2
       authentication-database: admin
-      collectionName: StatusEventEntity_v1
 
 security:
   azureConn: true
 
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+  topic: AdminPriceLabelUpdate_prod
+  group: Admin_Price_Label_Update_prod
   timeout: 10000
-  topic: ProductStatusEvent
-  group: prod_product_extractor_status_event
   concurrency: 2
   handler:
-    baseProductUrl: product-service.prod.services.mnscorp.net
+    baseProductUrl: price-service.prod.services.mnscorp.net
 
 ---
+
+

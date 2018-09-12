@@ -1,9 +1,14 @@
 package com.marksandspencer.extractor.configuration;
 
+import com.marksandspencer.extractor.domain.kafka.AdminPriceLabelUpdateEventMessage;
+import com.marksandspencer.extractor.domain.kafka.KafkaEventMessage;
+import com.marksandspencer.extractor.handler.MessageHandler;
+import com.marksandspencer.extractor.parser.MessageParser;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
@@ -65,4 +70,17 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		DefaultExports.initialize();
 		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
 	}
+
+
+	@Bean("UpdateEventMessageHandler")
+	MessageHandler updateeventmessageHandler(@Qualifier(value = "UpdateEventMessageParser") MessageParser parser, KafkaEventMessage kafkaEventMessage) {
+		return new MessageHandler(parser, kafkaEventMessage);
+	}
+
+	@Bean
+	public KafkaEventMessage kafkaEventMessage() {
+		return new AdminPriceLabelUpdateEventMessage();
+	}
+
+
 }

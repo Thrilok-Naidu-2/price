@@ -1,5 +1,5 @@
-package com.marksandspencer.cacheExtractor.domain.kafka;
+package com.marksandspencer.extractor.domain.kafka;
 
-public interface KafkaMessage {
+public interface KafkaEventMessage {
 
 }
