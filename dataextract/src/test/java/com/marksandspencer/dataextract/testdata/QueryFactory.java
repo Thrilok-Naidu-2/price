@@ -32,13 +32,13 @@ public class QueryFactory {
                   + "'validFrom': {"
                   + "'$dateToString': {"
                   + "'format': '%Y-%m-%d',"
-                  + "'date': '$$$$priceInfoList.validFrom'"
+                  + "'date': {'$add': ['$$$$priceInfoList.validFrom', 3600000]}"
                   + "}},"
 
                   + "'validTo': {"
                   + "'$dateToString': {"
                   + "'format': '%Y-%m-%d',"
-                  + "'date': '$$$priceInfoList.validTo'"
+                  + "'date': {'$add': ['$$$$priceInfoList.validTo', 3600000]}"
                   + "}},"
 
                   + "'markdownIndicator': '$$$priceInfoList.markdownIndicator',"
@@ -102,13 +102,13 @@ public class QueryFactory {
                 + "'validFrom': {"
                 + "'$dateToString': {"
                 + "'format': '%Y-%m-%d',"
-                + "'date': '$$$$priceInfoList.validFrom'"
+                + "'date': {'$add': ['$$$$priceInfoList.validFrom', 3600000]}"
                 + "}},"
 
                 + "'validTo': {"
                 + "'$dateToString': {"
                 + "'format': '%Y-%m-%d',"
-                + "'date': '$$$priceInfoList.validTo'"
+                + "'date': {'$add': ['$$$$priceInfoList.validTo', 3600000]}"
                 + "}},"
 
                 + "'markdownIndicator': '$$$priceInfoList.markdownIndicator',"
