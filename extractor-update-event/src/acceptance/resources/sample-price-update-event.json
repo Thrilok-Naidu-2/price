@@ -1,0 +1,33 @@
+{
+  "eventId":"f23e5c6a-d1ad-499d-9485-671f6bbae88d",
+  "eventName":"ProductStatusUpdated",
+  "eventType":"UPDATE",
+  "eventUrl":"product-service-local.dev.platform.mnscorp.net/api/products/v1/details",
+  "eventTime":"2018-08-22T11:34:05.130Z",
+  "eventMessages":[
+    {
+      "productId":"000000021200085999",
+      "assortmentListType":"ClothingAndHome",
+      "status":"05",
+      "version":[
+        {
+          "version": 0,
+          "barcodes": {
+            "upc": [
+              "06478636"
+            ]
+          }
+        },
+        {
+          "version":1,
+          "barcodes":{
+            "upc":[
+              "06478631"
+            ]
+          }
+        }
+      ],
+      "lastUpdatedSource":"2017-03-14T13:23:03.000Z"
+    }
+  ]
+}
