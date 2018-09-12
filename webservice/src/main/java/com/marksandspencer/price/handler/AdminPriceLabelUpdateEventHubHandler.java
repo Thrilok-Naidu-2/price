@@ -59,28 +59,14 @@ public class AdminPriceLabelUpdateEventHubHandler {
 		}
 	}
 
-	private Map<String, String> buildChangedAttributesMap(ProductAdminPriceLabel productAdminPriceLabel) {
-		Map<String, String> changedAttributesMap = new HashMap<>();
-		changedAttributesMap.put("labelType", productAdminPriceLabel.getLabelType());
-		return changedAttributesMap;
-	}
 
 
 	private EventMetaData buildUpdateEvent(Price price, Map changedAttributes) {
 
 	    EventMetaData eventMetaData = new EventMetaData();
-
-//		EventTrigger eventTrigger = new EventTrigger();
-//		//TODO
-//		eventTrigger.setSourceTriggerID(price.getProductId());
-//		eventTrigger.setTrigger(PRICE_UPDATE_TRIGGER);
-//		eventTrigger.setTriggerTimestamp(String.valueOf(price.getLastUpdated()));
-
-
 		eventMetaData.setChangedAttributes(changedAttributes);
 		eventMetaData.setId(price.getProductId());
 		eventMetaData.setUrl(generateUri(price));
-//		eventMetaData.setEventTrigger(eventTrigger);
 
 		return eventMetaData;
 
