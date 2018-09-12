@@ -3,7 +3,6 @@ package com.marksandspencer.price.handler;
 import com.marksandspencer.domain.ChangeTypeEnums;
 import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.domain.EventTrigger;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.event.EventEnums;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
