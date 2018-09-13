@@ -120,6 +120,8 @@ public class ParallelPriceExtractControllerTest  {
         givenPriceDeltaRequestAndSuccessInput();
 
         assertExpectedSuccessResponseForRetailDeltaRequest();
+        assertExpectedSuccessResponseForWholesaleDeltaRequest();
+        assertExpectedSuccessResponseForMinPriceDeltaRequest();
     }
 
     @Test
@@ -216,6 +218,20 @@ public class ParallelPriceExtractControllerTest  {
     private void assertExpectedSuccessResponseForRetailDeltaRequest() throws Exception {
         mockMvc
                 .perform(get(REST_URL_RETAIL_DELTA))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
+
+    private void assertExpectedSuccessResponseForWholesaleDeltaRequest() throws Exception {
+        mockMvc
+                .perform(get(REST_URL_WHOLESALE_DELTA))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
+
+    private void assertExpectedSuccessResponseForMinPriceDeltaRequest() throws Exception {
+        mockMvc
+                .perform(get(REST_URL_MIN_PRICE_DELTA))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
