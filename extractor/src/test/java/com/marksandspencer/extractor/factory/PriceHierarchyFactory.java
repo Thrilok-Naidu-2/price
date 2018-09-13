@@ -17,6 +17,8 @@ public class PriceHierarchyFactory {
 
 	private static final String NODE_ID_Z205 = "05";
 
+	private static final String NODE_ID_Z4A9 = "A9";
+
 	private static final String NODE_ID_Z531 = "31";
 
 	private static final PriceEnums.UnitOfPrice UNIT_OF_PRICE = PriceEnums.UnitOfPrice.EA;
@@ -82,6 +84,12 @@ public class PriceHierarchyFactory {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
 		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
 		return buildPriceHierarchy(nodeId, lastUpdated, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);
+	}
+
+	public static PriceHierarchy buildPriceListPriceHierarchyForZmsp(final Instant lastUpdated, final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildPriceHierarchy(NODE_ID_Z4A9, lastUpdated, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);
 	}
 
 	public static PriceHierarchy buildPriceListPriceHierarchyWithoutMergedPriceInfo(final String nodeId, final Instant lastUpdated, final PriceInfo... priceInfos) {
