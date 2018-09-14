@@ -116,11 +116,23 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     @Test
-    public void shouldReturnResponseBasedOnStatusForDelta() throws Exception {
+    public void shouldReturnResponseBasedOnStatusForRetailDelta() throws Exception {
         givenPriceDeltaRequestAndSuccessInput();
 
         assertExpectedSuccessResponseForRetailDeltaRequest();
+    }
+
+    @Test
+    public void shouldReturnResponseBasedOnStatusForWholesaleDelta() throws Exception {
+        givenPriceDeltaRequestAndSuccessInput();
+
         assertExpectedSuccessResponseForWholesaleDeltaRequest();
+    }
+
+    @Test
+    public void shouldReturnResponseBasedOnStatusForMinPriceDelta() throws Exception {
+        givenPriceDeltaRequestAndSuccessInput();
+
         assertExpectedSuccessResponseForMinPriceDeltaRequest();
     }
 
