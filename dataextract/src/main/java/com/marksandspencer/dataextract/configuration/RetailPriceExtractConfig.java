@@ -4,23 +4,15 @@ import com.marksandspencer.blob.model.BlobContext;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
-import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.repository.RetailPriceExtractQueries;
-import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.FailSafeChunkExtractor;
 import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
 
 import org.springframework.beans.factory.annotation.Qualifier;
-import com.marksandspencer.dataextract.service.Chunker;
-import com.marksandspencer.dataextract.service.ChunkExtractor;
 
-import com.marksandspencer.dataextract.service.PriceProcessorHelper;
-import com.marksandspencer.dataextract.service.PriceFilterPostProcessor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -97,33 +89,6 @@ public class RetailPriceExtractConfig {
 		return new FailSafeDataExtractStatusHelper(retailPriceExtractDataExtractStatusHelper, retailPriceExtractFailSafeProcessor);
 	}
 
-	@Bean
-	public Chunker<RetailPrice> retailPriceExtractChunker(RetailPriceExtractQueries dataExtractQueries, RetailPriceExtractProcessingConfig processingConfig) {
-		return new Chunker<>(dataExtractQueries, processingConfig);
-	}
 
-	@Bean
-	public ChunkExtractor<RetailPrice> retailPriceExtractChunkExtractor(RetailPriceExtractQueries dataExtractQueries, DataExtractUtils retailPriceExtractDataExtractUtils, PriceFilterPostProcessor priceFilterPostProcessor) {
-		return new ChunkExtractor<>(dataExtractQueries, retailPriceExtractDataExtractUtils, priceFilterPostProcessor);
-	}
-
-	@Bean
-	public FailSafeChunkExtractor<RetailPrice> retailPriceExtractFailSafeChunkExtractor(ChunkExtractor<RetailPrice> retailPriceExtractChunkExtractor, FailSafeProcessor retailPriceExtractFailSafeProcessor) {
-		return new FailSafeChunkExtractor<>(retailPriceExtractChunkExtractor, retailPriceExtractFailSafeProcessor);
-	}
-
-	@Bean
-	public ChunkedAsyncExtractor<RetailPrice> retailPriceExtractChunkedAsyncExtractor(
-			@Qualifier(value = "retailPriceBlobManagerJson") BlobManager retailPriceBlobManagerJson,
-			@Qualifier(value = "retailPriceBlobManagerZipped") BlobManager retailPriceBlobManagerZipped,
-			FailSafeDataExtractStatusHelper retailPriceExtractFailSafeDataExtractStatusHelper,
-			DataExtractUtils retailPriceExtractDataExtractUtils,
-			Chunker<RetailPrice> retailPriceExtractChunker,
-			FailSafeChunkExtractor<RetailPrice> retailPriceExtractFailSafeChunkExtractor,
-			RetailPriceExtractProcessingConfig processingConfig,
-			PriceProcessorHelper priceProcessorHelper) {
-		return new ChunkedAsyncExtractor<>(retailPriceBlobManagerJson, retailPriceBlobManagerZipped, retailPriceExtractFailSafeDataExtractStatusHelper, retailPriceExtractDataExtractUtils, retailPriceExtractChunker,
-				retailPriceExtractFailSafeChunkExtractor, processingConfig, priceProcessorHelper);
-	}
 
 }
