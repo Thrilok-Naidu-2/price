@@ -35,14 +35,14 @@ cache:
     glntopricelist: Cache_GLN_PriceList
     glntosapsitecode: Cache_GLN_SAPSiteCode
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
-  topic: AdminPriceLabelUpdate_dev
+  topic: AdminPriceLabelUpdate
   sendAdminPriceLabelChangeEvent: true
   acks: all
   maxrequest-size: "25000000"
   handler:
-      basePriceUrl: localhost:8080
+      basePriceUrl: price-service-local.dev.platform.mnscorp.net:8080
 
 eventhub:
   sendEvents: true
