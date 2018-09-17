@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "description": "universally unique id"
+    },
+    "eventName": {
+      "type": "string",
+      "description": "Unique name of the event"
+    },
+    "eventType": {
+      "type": "string",
+      "description": "type to describe what triggered the event"
+    },
+    "eventTime": {
+      "type": "string",
+      "description": "time of event in milliseconds"
+    },
+    "eventUrl": {
+      "type": "string",
+      "description": "url relating to event, eg. admin price label update url"
+    },
+    "eventMessages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "description": "Article Id",
+            "type": "string"
+          },
+          "labelType": {
+            "description": "Admin price label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId",
+          "labelType"
+        ]
+      }
+    }
+  },
+  "required": [
+    "eventId",
+    "eventName",
+    "eventType",
+    "eventTime",
+    "eventUrl",
+    "eventMessages"
+  ]
+}
