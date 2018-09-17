@@ -138,7 +138,7 @@ public class OutOfSequencePriceProcessor {
 		final PriceByUnitOfPrice newPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
 		List<PriceByCurrency> updatedPriceByCurrencyList;
 		if (newPriceByUnitOfPrice != null) {
-			updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency());
+			updatedPriceByCurrencyList = splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency(), reconciliationData);
 		} else {
 			updatedPriceByCurrencyList = newPricesByUnitOfPrice.get(0).getPriceByCurrency();
 		}
