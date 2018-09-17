@@ -1,0 +1,122 @@
+package com.marksandspencer.dataextract.controller;
+
+import com.marksandspencer.dataextract.domain.PriceConstants;
+import com.marksandspencer.dataextract.domain.PriceRequest;
+import com.marksandspencer.dataextract.domain.PriceEnums;
+import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
+import com.marksandspencer.dataextract.domain.response.MessageResponse;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
+import com.marksandspencer.dataextract.helper.PriceTypeValidator;
+import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.MissingServletRequestParameterException;
+
+import javax.servlet.http.HttpServletRequest;
+import java.util.UUID;
+
+
+@RestController
+@RequestMapping(value = "/api/prices/v1")
+public class ParallelPriceDataExtractController {
+
+    private final ParallelDataextractService parallelDataextractService;
+
+    private final ResponseBuilder responseBuilder;
+
+    private PriceRequestBuilder priceRequestBuilder;
+
+    private final PriceTypeValidator priceTypeValidator;
+
+    private final org.slf4j.Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    public static final String ERROR_MESSAGE_HEAD = "Internal Server Error. Reference: ";
+
+    public static final String BAD_REQUEST_ERROR_MESSAGE = "Bad Request. Reference: ";
+
+    public ParallelPriceDataExtractController(
+            @Qualifier("parallelDataextractService") final ParallelDataextractService parallelDataextractService,
+            @Qualifier("parallelExtractResponseBuilder") final ResponseBuilder responseBuilder,
+            @Qualifier("priceRequestBuilder") final PriceRequestBuilder priceRequestBuilder,
+            @Qualifier("priceTypeValidator") final PriceTypeValidator priceTypeValidator) {
+        this.parallelDataextractService = parallelDataextractService;
+        this.responseBuilder = responseBuilder;
+        this.priceRequestBuilder = priceRequestBuilder;
+        this.priceTypeValidator = priceTypeValidator;
+    }
+
+    @RequestMapping(value = "dataextract/retail", method = RequestMethod.GET)
+    public ResponseEntity getRetailDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
+                                                       final HttpServletRequest request) {
+        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, request);
+    }
+
+    @RequestMapping(value = "dataextract/wholesale", method = RequestMethod.GET)
+    public ResponseEntity getWholesaleDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
+        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, request);
+    }
+
+    @RequestMapping(value = "dataextract/minPrice", method = RequestMethod.GET)
+    public ResponseEntity getMinimumSellingPriceDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
+        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, request);
+    }
+
+    @RequestMapping(value = "dataextract/costPrice", method = RequestMethod.GET)
+    public ResponseEntity getCostPriceDataExtract( final HttpServletRequest request) {
+        return getDataExtractWithoutNodeValidation( PriceEnums.Group.COSTPRICE, PriceConstants.COSTPRICE, request);
+    }
+
+    private ResponseEntity getDataExtractWithoutNodeValidation(PriceEnums.Group group, String queryType, HttpServletRequest request) {
+        final PriceRequest costpriceRequest =  priceRequestBuilder.group(group)
+                .queryType(queryType)
+                .url(getRequestUrl(request))
+                .build();
+        return getDataExtract(costpriceRequest);
+    }
+
+    private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final PriceEnums.Group group, final String queryType, final boolean isStorePrice, final HttpServletRequest request) {
+        final PriceRequest priceRequest = priceRequestBuilder.group(group).queryType(queryType)
+                .nodeId(nodeId).url(getRequestUrl(request)).isStorePrice(isStorePrice)
+                .build();
+        if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
+            return getDataExtract(priceRequest);
+        } else {
+            return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a valid " + group.value() + " node ID"), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    private ResponseEntity<DataExtractResponse> getDataExtract(final PriceRequest priceRequest) {
+        final DataExtractStatus dataExtractStatus = parallelDataextractService.extractData(priceRequest);
+        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
+        final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
+        return new ResponseEntity<>(response, statusCode);
+    }
+
+    @ExceptionHandler(Throwable.class)
+    public ResponseEntity<DataExtractResponse> genericExceptionHandler(final Throwable throwable) {
+        final UUID uuid = UUID.randomUUID();
+        logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
+        final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
+        return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<DataExtractResponse> requiredParamExceptionHandler(final MissingServletRequestParameterException exception) {
+        final UUID uuid = UUID.randomUUID();
+        logger.error("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
+        final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(BAD_REQUEST_ERROR_MESSAGE + uuid);
+        return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
+    }
+
+    private String getRequestUrl(final HttpServletRequest request) {
+        return request.getQueryString() != null ? request.getRequestURI() + "?" + request.getQueryString() : request.getRequestURI();
+    }
+}

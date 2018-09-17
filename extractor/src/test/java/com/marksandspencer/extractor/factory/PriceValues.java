@@ -25,6 +25,8 @@ public final class PriceValues {
 
     public static final String ARTICLE_NUMBER = "000000060121084006";
 
+    public static final String ARTICLE_NUMBER1 = "000000060121084007";
+
     public static final String ARTICLE_NUMBER_WHOLESALE = "000000000021107179";
 
     private static final String CREATED_TIMESTAMP_STRING = "2017-05-12T07:01:13Z";
@@ -140,6 +142,10 @@ public final class PriceValues {
     public static final String SITE_REFERENCE_PRICE_LIST = "Z205";
 
     public static final String NODE_ID_PRICE_LIST = "05";
+
+    public static final String SITE_REFERENCE_ZMSP_PRICE_LIST = "Z4A9";
+
+    public static final String NODE_ID_ZMSP_PRICE_LIST = "A9";
 
     public static final String STORE_ID = "2148";
 

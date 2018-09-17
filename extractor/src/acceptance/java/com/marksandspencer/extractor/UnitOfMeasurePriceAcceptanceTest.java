@@ -3,9 +3,7 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
 import org.junit.Test;
-import org.springframework.test.context.TestPropertySource;
 
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
 public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String FILENAME_PRICES_KGM_UOM = "sample-price-kgm-uom.xml";

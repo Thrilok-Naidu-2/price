@@ -6,9 +6,7 @@ import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.Test;
-import org.springframework.test.context.TestPropertySource;
 
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
 public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_PRICELIST_DIRC = "sample-price-pricelist-dirc.xml";

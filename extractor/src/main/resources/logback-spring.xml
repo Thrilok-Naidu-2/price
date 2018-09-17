@@ -17,14 +17,14 @@
     <!-- elastic Search appender added to move info , debug and trace logs to elastic search and reduce the load on log stash. it wil only be used for inital load extractor run-->
     <appender name="elasticSearchAppender" class="com.internetitem.logback.elasticsearch.ElasticsearchAppender">
         <url>${elasticSearchUrl}/_bulk</url>
-        <index>logs-%date{yyyy-MM-dd}</index>
+        <index>${indexName}-logs-%date{yyyy-MM-dd}</index>
         <type>logger</type>
         <loggerName>price-service-logger</loggerName> <!-- optional -->
         <errorLoggerName>price-service-error-logger</errorLoggerName> <!-- optional -->
         <connectTimeout>30000</connectTimeout> <!-- optional (in ms, default 30000) -->
-        <errorsToStderr>false</errorsToStderr> <!-- optional (default false) -->
+        <errorsToStderr>${errorsToStderr}</errorsToStderr> <!-- optional (default false) -->
         <includeCallerData>false</includeCallerData> <!-- optional (default false) -->
-        <logsToStderr>false</logsToStderr> <!-- optional (default false) -->
+        <logsToStderr>${logsToStderr}</logsToStderr> <!-- optional (default false) -->
         <maxQueueSize>104857600</maxQueueSize> <!-- optional (default 104857600) -->
         <maxRetries>3</maxRetries> <!-- optional (default 3) -->
         <readTimeout>30000</readTimeout> <!-- optional (in ms, default 30000) -->
@@ -65,7 +65,7 @@
     </appender>
 
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="price-service-extractor-aop" additivity="false" level="TRACE">
+    <logger name="price-service-extractor-aop" additivity="false" level="DEBUG">
         <appender-ref ref = "${appender}" />
     </logger>
    <root level= "INFO" >

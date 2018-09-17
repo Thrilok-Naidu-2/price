@@ -79,7 +79,7 @@ public class PriceTypeValidatorTest {
 
     private PriceRequest buildPriceRequest(final String nodeId, final PriceEnums.Group group) {
         final PriceRequest priceRequest = new PriceRequest();
-        priceRequest.setPriceListId(nodeId);
+        priceRequest.setNodeId(nodeId);
         priceRequest.setGroup(group);
 
         return priceRequest;

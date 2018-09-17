@@ -37,6 +37,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
+
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
@@ -234,12 +235,12 @@ public class AcceptanceTest {
 
     }
 
-	@Test
-	public void shouldValidateRamlForApiConsole() {
-		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-		validationResults.forEach(validationResult -> System.out.println(validationResult));
-		assertTrue(validationResults.isEmpty());
-	}
+ 	@Test
+ 	public void shouldValidateRamlForApiConsole() {
+ 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+ 		validationResults.forEach(validationResult -> System.out.println(validationResult));
+ 		assertTrue(validationResults.isEmpty());
+ 	}
 
 }
 

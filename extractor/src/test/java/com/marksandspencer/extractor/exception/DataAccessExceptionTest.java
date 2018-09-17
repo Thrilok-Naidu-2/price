@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.exception;
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.processor.OutOfSequencePriceProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -56,6 +57,8 @@ public class DataAccessExceptionTest {
         final Price newPrice = OutOfSequencePriceFactory.getOutofSequencePriceListPrice();
         final Price existingPrice = OutOfSequencePriceFactory.buildExistingPrice();
         final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
+        final ReconciliationData reconciliationData = OutOfSequencePriceFactory.buildReconciliationData();
+
 
         when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
         when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
@@ -65,7 +68,7 @@ public class DataAccessExceptionTest {
         ReflectionTestUtils.setField(priceRepositoryImpl, "collectionName", collectionName);
         ReflectionTestUtils.setField(outOfSequencePriceProcessor, "priceRepositoryImpl", priceRepositoryImpl);
 
-        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice);
+        outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
 
         expectedEx.expect(DataAccessException.class);
         expectedEx.expectMessage("Exception while updating price");

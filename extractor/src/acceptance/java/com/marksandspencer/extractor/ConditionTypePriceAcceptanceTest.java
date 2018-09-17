@@ -2,9 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
 import org.junit.Test;
-import org.springframework.test.context.TestPropertySource;
 
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=false"})
 public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String BASE_DIRECTORY = "conditionType";
@@ -40,6 +38,12 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     private static final String FILENAME_PRICES_VKA0_SHORTENED_MULTIPLE_DAYS = BASE_DIRECTORY + "/single-vka0-shortened-multiple-days.xml";
 
     private static final String FILENAME_PRICES_VKP0_SHORTENED_TO_ONE_DAY = BASE_DIRECTORY + "/single-vkp0-shortened-to-one-day.xml";
+
+    private static final String FILENAME_PRICES_ZMSP = BASE_DIRECTORY + "/single-zmsp.xml";
+
+    private static final String FILENAME_PRICES_ZMSP_SHORTENED_TO_ONE_DAY = BASE_DIRECTORY + "/single-zmsp-shortened-to-one-day.xml";
+
+
 
     @Test
     // 2018        2019
@@ -281,4 +285,32 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         assertActualIsExpected();
     }
 
+    @Test
+    // 2018        9999
+    // <-----ZMSP----->
+    //
+    //
+    // merged:
+    // <-----ZMSP----->
+    public void shouldProcessZmspPrice() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ZMSP);
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildSingleZmspPrice());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldShortenZmspToOneDay() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ZMSP);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ZMSP_SHORTENED_TO_ONE_DAY);
+
+        processMessages();
+
+        expect(ConditionTypePriceFactory.buildShortenedZmspPrice(1));
+        assertActualIsExpected();
+    }
+
 }
+
