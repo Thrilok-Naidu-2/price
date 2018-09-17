@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
-import com.marksandspencer.extractor.repository.OutOfSequenceOffsetRepository;
 import org.junit.Before;
 import org.junit.Test;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -15,9 +14,6 @@ import org.springframework.boot.test.mock.mockito.MockBean;
   */
 
 public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPriceAcceptanceTest {
-
-	@MockBean
-	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
 	private static final String BASE_DIRECTORY = "outOfSequence";
 
