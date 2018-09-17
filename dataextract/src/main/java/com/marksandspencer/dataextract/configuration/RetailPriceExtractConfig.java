@@ -9,7 +9,6 @@ import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.FailSafeDataExtractStatusHelper;
 
 import org.springframework.beans.factory.annotation.Qualifier;
 
@@ -82,12 +81,7 @@ public class RetailPriceExtractConfig {
 		return new FailSafeProcessor(processingConfig);
 	}
 
-	@Bean
-	public FailSafeDataExtractStatusHelper retailPriceExtractFailSafeDataExtractStatusHelper(
-			DataExtractStatusHelper retailPriceExtractDataExtractStatusHelper,
-			FailSafeProcessor retailPriceExtractFailSafeProcessor) {
-		return new FailSafeDataExtractStatusHelper(retailPriceExtractDataExtractStatusHelper, retailPriceExtractFailSafeProcessor);
-	}
+
 
 
 
