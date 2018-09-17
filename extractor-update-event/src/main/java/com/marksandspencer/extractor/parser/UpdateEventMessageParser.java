@@ -2,11 +2,8 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.AdminPriceLabelUpdateEventMessage;
 import com.marksandspencer.extractor.domain.persistence.AdminPrice;
-//import com.marksandspencer.extractor.domain.persistence.Price;
-//import com.marksandspencer.extractor.repository.PriceRepository;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
-// import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
