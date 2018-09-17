@@ -6,3 +6,4 @@
 * re-trigger new build for stackTest
 * triggering for collection change
 * trigger for example changes
+* trigger a build for zmsp changes
