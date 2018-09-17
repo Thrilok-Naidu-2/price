@@ -2,16 +2,22 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.AdminPriceLabelUpdateEventMessage;
 import com.marksandspencer.extractor.domain.persistence.AdminPrice;
-import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.repository.PriceRepository;
+//import com.marksandspencer.extractor.domain.persistence.Price;
+//import com.marksandspencer.extractor.repository.PriceRepository;
+import com.mongodb.BasicDBObject;
+import com.mongodb.DBCollection;
+// import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.Date;
 
 
 @Qualifier("UpdateEventMessageParser")
@@ -20,42 +26,49 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    @Value("${spring.data.mongodb.collectionName}")
+    private String priceCollectionName;
+
 
     @Autowired
-    private final PriceRepository priceRepository;
-
-    public UpdateEventMessageParser(PriceRepository priceRepository) {
-        this.priceRepository = priceRepository;
-    }
+    private MongoTemplate mongoTemplate;
 
 
     @Override
     public void parseAndSaveEventMessage(AdminPriceLabelUpdateEventMessage adminPriceLabelUpdateEventMessage) {
+        logger.info("Parsing message with eventId: " + adminPriceLabelUpdateEventMessage.getEventId());
         adminPriceLabelUpdateEventMessage.getEventMessages().forEach(eventmessage -> updatePriceRepo(adminPriceLabelUpdateEventMessage.getEventTime(), eventmessage));
 
     }
 
 
     public void updatePriceRepo(Instant eventTime, AdminPriceLabelUpdateEventMessage.EventMessage eventMessage) {
-        final Price price = priceRepository.findByProductId(eventMessage.getProductId());
-        MDC.put("productId", eventMessage.getProductId());
-        initializeAdminPriceToPrice(price);
-        AdminPrice adminPrice = price.getAdminPrice();
+
+        DBCollection priceCollection = mongoTemplate.getCollection(priceCollectionName);
+
+        final BasicDBObject queryDbo = new BasicDBObject();
+        queryDbo.append("_id", eventMessage.getProductId());
+
+        final BasicDBObject adminDbo = new BasicDBObject();
+        final BasicDBObject adminRootDbo = new BasicDBObject();
+        final BasicDBObject adminUpdateDbo = new BasicDBObject();
+
         if (AdminPrice.LabelType.fromValue(eventMessage.getLabelType()) == null) {
-            throw new IllegalArgumentException(eventMessage.getLabelType() + " is not a supported label type.");
+            logger.error(eventMessage.getLabelType() + " is not a supported label type.");
         }
-        adminPrice.setLabelType(eventMessage.getLabelType());
-        adminPrice.setLastUpdatedTimeStamp(eventTime);
-        price.setAdminPrice(adminPrice);
-        priceRepository.save(price);
+        MDC.put("productId", eventMessage.getProductId());
+        MDC.put("labelType", eventMessage.getLabelType());
 
+        adminDbo.put("labelType", eventMessage.getLabelType());
+        adminDbo.put("lastUpdatedTimeStamp", convertInstantToMongoDate(eventTime));
+        adminRootDbo.put("adminPrice", adminDbo);
+        adminUpdateDbo.append("$set", adminRootDbo);
+        logger.info("Updated price admin from event message : " +   eventMessage.getProductId() );
+        priceCollection.update(queryDbo, adminUpdateDbo, true, false);
     }
 
-    private void initializeAdminPriceToPrice(final Price price) {
-        AdminPrice adminPrice = price.getAdminPrice();
-        if (adminPrice == null) {
-            adminPrice = new AdminPrice();
-            price.setAdminPrice(adminPrice);
-        }
+    private Date convertInstantToMongoDate(final Instant instant) {
+        return Date.from(instant);
     }
+
 }

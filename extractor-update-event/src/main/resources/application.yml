@@ -66,7 +66,7 @@ security:
 
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-  topic: AdminPriceLabelUpdate_stage
+  topic: AdminPriceLabelUpdate
   group: Admin_Price_Label_Update_stage
   timeout: 10000
   concurrency: 2
@@ -110,12 +110,10 @@ security:
 
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
-  topic: AdminPriceLabelUpdate_prod
+  topic: AdminPriceLabelUpdate
   group: Admin_Price_Label_Update_prod
   timeout: 10000
   concurrency: 2
-  handler:
-    baseProductUrl: price-service.prod.services.mnscorp.net
 
 ---
 

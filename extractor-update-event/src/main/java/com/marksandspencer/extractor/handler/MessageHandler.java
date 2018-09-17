@@ -35,7 +35,7 @@ public class MessageHandler {
 
     public void process(ConsumerRecord<?, ?> record) {
         final KafkaEventMessage eventMessage = unmarshal(record);
-        parser.parseandsaveeventmessage(eventMessage);
+        parser.parseAndSaveEventMessage(eventMessage);
     }
 
     private KafkaEventMessage unmarshal(ConsumerRecord<?, ?> record) {
@@ -43,7 +43,7 @@ public class MessageHandler {
         KafkaEventMessage eventMessage = null;
         try {
             eventMessage = jacksonObjectMapper.readValue((String) record.value(), kafkaEventMessage.getClass());
-
+            logger.info("Event message parsed successfully");
         } catch (Exception e) {
             logger.error("Message Parsing Failed ", e);
         } finally {

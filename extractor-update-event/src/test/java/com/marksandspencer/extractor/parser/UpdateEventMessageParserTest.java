@@ -20,9 +20,9 @@ import static org.mockito.Mockito.when;
 
 public class UpdateEventMessageParserTest {
 
-    private final PriceRepository priceRepository = mock(PriceRepository.class);
+    PriceRepository priceRepository = mock(PriceRepository.class);
 
-    UpdateEventMessageParser updateEventMessageParser = new UpdateEventMessageParser(priceRepository);
+    UpdateEventMessageParser updateEventMessageParser = new UpdateEventMessageParser();
 
     AdminPriceLabelUpdateEventMessage adminPriceLabelUpdateEventMessage = buildAdminPriceLabelUpdateEventMessage();
 
@@ -37,7 +37,7 @@ public class UpdateEventMessageParserTest {
     }
 
     @Test
-    public void shouldparseandsaveeventmessage() {
+    public void shouldParseAndSaveEventMessage() {
         when(priceRepository.findByProductId("0001")).thenReturn(price);
         updateEventMessageParser.updatePriceRepo(Instant.now(), adminPriceLabelUpdateEventMessage.getEventMessages().get(0) );
         verify(priceRepository, times(1)).save(price);

@@ -45,7 +45,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String PRODUCT_ID = "000000000000000001";
 
-    private static final String EVENTIME = "2018-09-05T08:42:21Z";
+    private static final String EVENT_TIME = "2018-09-05T08:42:21Z";
 
     private Price price = new Price();
 
@@ -96,7 +96,7 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldUpdateAdminFromKafkaMessage() throws InterruptedException, ParseException {
-        createtestPricedatawithAdmin();
+        createTestPriceDataWithAdmin();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
         getUpdateEventResultSet();
         assertPriceUpdateData();
@@ -105,20 +105,20 @@ public class MessageProcessingAcceptanceTest {
 
     @Test
     public void shouldCreatedAdminFromKafkaMessage() throws InterruptedException, ParseException {
-        createtestPricedatawithoutAdmin();
+        createTestPriceDataWithoutAdmin();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
         getUpdateEventResultSet();
         assertPriceUpdateData();
 
     }
 
-    private  void createtestPricedatawithAdmin() {
+    private  void createTestPriceDataWithAdmin() {
         Price testPrice = PriceFactory.createPriceWithAdmin(PRODUCT_ID);
         priceRepository.save(testPrice);
 
     }
 
-    private void createtestPricedatawithoutAdmin() {
+    private void createTestPriceDataWithoutAdmin() {
         Price testPrice = PriceFactory.createPriceWithoutAdmin(PRODUCT_ID);
         priceRepository.save(testPrice);
     }
@@ -131,7 +131,7 @@ public class MessageProcessingAcceptanceTest {
     private void assertPriceUpdateData() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
         assertEquals(price.getAdminPrice().getLabelType(), "N");
-        assertEquals(price.getAdminPrice().getLastUpdatedTimeStamp(), Instant.parse(EVENTIME));
+        assertEquals(price.getAdminPrice().getLastUpdatedTimeStamp(), Instant.parse(EVENT_TIME));
     }
 
 }

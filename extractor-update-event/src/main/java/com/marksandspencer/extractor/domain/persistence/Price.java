@@ -11,12 +11,11 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
-import java.util.List;
+
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "productId",
-        "priceHierarchies",
         "adminPrice"
 		})
 
@@ -29,20 +28,8 @@ public  class Price {
     private String productId;
 
     @JsonProperty
-    @Field(value = "priceHierarchies")
-    private List<PriceHierarchy> priceHierarchies;
-
-    @JsonProperty
     @Field(value = "adminPrice")
     private AdminPrice adminPrice;
-
-    public Instant getCreatedTimeStamp() {
-        return createdTimeStamp;
-    }
-
-    public void setCreatedTimeStamp(Instant createdTimeStamp) {
-        this.createdTimeStamp = createdTimeStamp;
-    }
 
     @Field(value = "createdTimeStamp")
     @JsonIgnore
@@ -64,14 +51,13 @@ public  class Price {
         this.adminPrice = testprice;
     }
 
-    public List<PriceHierarchy> getPriceHierarchies() {
-        return priceHierarchies;
+    public Instant getCreatedTimeStamp() {
+        return createdTimeStamp;
     }
 
-    public void setPriceHierarchies(List<PriceHierarchy> priceHierarchies) {
-        this.priceHierarchies = priceHierarchies;
+    public void setCreatedTimeStamp(Instant createdTimeStamp) {
+        this.createdTimeStamp = createdTimeStamp;
     }
-
 
 
 
@@ -86,7 +72,6 @@ public  class Price {
         return new EqualsBuilder()
                 .append(productId, price.productId)
                 .append(adminPrice, price.adminPrice)
-                .append(priceHierarchies, price.priceHierarchies)
                 .isEquals();
     }
 
@@ -95,7 +80,6 @@ public  class Price {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
                 .append(adminPrice)
-                .append(priceHierarchies)
                 .toHashCode();
     }
 
@@ -103,7 +87,6 @@ public  class Price {
     public String toString() {
         String str = "Price{"
                 + "productId='" + productId + '\''
-                + "priceHierarchies='" + priceHierarchies + '\''
                 + ", adminPrice=" + adminPrice
                 + '}';
         return str;
