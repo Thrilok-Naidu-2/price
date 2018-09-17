@@ -113,8 +113,8 @@ public class PriceController {
 					value = "Number of records per page.")
 	        })
 	public ResponseEntity getPriceListByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
-                                                  @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-                                                  @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
+                                                  @RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+                                                  @RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPrice);
 		}
