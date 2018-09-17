@@ -100,14 +100,7 @@ public abstract class AbstractParallelPriceWholesaleDataextract {
         wholesalePriceRepository.deleteAll();
     }
 
-    private void createTestPrices(final int number, final String idBase, final Collection<WholesalePrice> wholesalePrices) {
-        for (int index = 0; index < number; index++) {
-            final WholesalePrice testWholesalePrice = createTestWholesalePrice(idBase + (index + 1), index);
-            wholesalePrices.add(testWholesalePrice);
-        }
-    }
-
-    protected abstract WholesalePrice createTestWholesalePrice(final String id, int index);
+    protected abstract void createTestPrices(final int number, final String idBase, final Collection<WholesalePrice> wholesalePrices);
 
     protected abstract void assertContentValues(ValidatableResponse blobContent);
 }

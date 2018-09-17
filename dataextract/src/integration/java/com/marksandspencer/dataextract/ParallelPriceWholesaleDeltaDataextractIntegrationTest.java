@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.Collection;
 import java.util.List;
 
 import static java.util.Arrays.asList;
@@ -32,14 +33,17 @@ public class ParallelPriceWholesaleDeltaDataextractIntegrationTest extends Abstr
         return DATA_EXTRACT_PATH;
     }
 
-    protected WholesalePrice createTestWholesalePrice(final String id, int index) {
-        LocalDate dateAfter = LocalDate.parse("2018-08-31");
-        Instant instantUpdated;
-        wholesalePrice = PriceFactory.createDefaultWholesalePrice(id, LocalDate.now().plusDays(2));
-        dateAfter = dateAfter.plusDays(index);
-        instantUpdated = dateAfter.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
-        wholesalePrice.getPriceHierarchies().get(0).setLastUpdated(instantUpdated);
-        return wholesalePriceRepository.save(wholesalePrice);
+    protected void createTestPrices(final int number, final String idBase, final Collection<WholesalePrice> wholesalePrices) {
+        for (int index = 0; index < number; index++) {
+            LocalDate dateAfter = LocalDate.parse("2018-08-31");
+            Instant instantUpdated;
+            wholesalePrice = PriceFactory.createDefaultWholesalePrice(idBase + (index + 1), LocalDate.now().plusDays(2));
+            dateAfter = dateAfter.plusDays(index);
+            instantUpdated = dateAfter.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
+            wholesalePrice.getPriceHierarchies().get(0).setLastUpdated(instantUpdated);
+            wholesalePriceRepository.save(wholesalePrice);
+            wholesalePrices.add(wholesalePrice);
+        }
     }
 
     protected void assertContentValues(ValidatableResponse blobContent) {

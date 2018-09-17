@@ -9,6 +9,7 @@ import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 
 import static java.util.Arrays.asList;
@@ -30,9 +31,12 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
         return DATA_EXTRACT_PATH;
     }
 
-    protected WholesalePrice createTestWholesalePrice(final String id, int index) {
-        wholesalePrice = PriceFactory.createDefaultWholesalePrice(id, LocalDate.now().plusDays(2));
-        return wholesalePriceRepository.save(wholesalePrice);
+    protected void createTestPrices(final int number, final String idBase, final Collection<WholesalePrice> wholesalePrices) {
+        for (int index = 0; index < number; index++) {
+            wholesalePrice = PriceFactory.createDefaultWholesalePrice(idBase + (index + 1), LocalDate.now().plusDays(2));
+            wholesalePriceRepository.save(wholesalePrice);
+            wholesalePrices.add(wholesalePrice);
+        }
     }
 
     protected void assertContentValues(ValidatableResponse blobContent) {
