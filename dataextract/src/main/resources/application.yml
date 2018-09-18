@@ -156,7 +156,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      retailCollectionName: Price_v21
+      retailCollectionName: Price_v24
       wholesaleCollectionName: Price_Wholesale_v16
       CostPriceCollectionName: Price_Cost
       authentication-database: admin
