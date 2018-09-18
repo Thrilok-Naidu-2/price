@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
+import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.aci.AciVariables;
@@ -20,13 +21,16 @@ public class AciHelper {
 
     private DatabaseConfig databaseConfig;
 
+    private EventHubConfig eventHubConfig;
+
     @Resource(name = "collections")
     private Map<PriceEnums.Group, String> collections;
 
-    public AciHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig) {
+    public AciHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig) {
         this.statusHelper = statusHelper ;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
+        this.eventHubConfig = eventHubConfig;
     }
 
     /** Creates AciVariables and populates environment variable to be passed to aci.
@@ -65,6 +69,12 @@ public class AciHelper {
         aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
         aciEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
         aciEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
+
+        aciEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
+        aciEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
+        aciEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
+        aciEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
+        aciEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
 
         aciEnvironmentVariable.put("statusId", statusId);
         aciEnvironmentVariable.put("query", priceRequest.getDbQuery());

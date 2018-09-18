@@ -57,9 +57,10 @@ public class ParallelExtractConfig {
     }
 
     @Bean
-    public AciHelper aciHelper( final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
-                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig) {
-        return new AciHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig);
+    public AciHelper aciHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
+                               final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
+                               final EventHubConfig eventHubConfig) {
+        return new AciHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig);
     }
 
     @Bean

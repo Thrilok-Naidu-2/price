@@ -86,6 +86,14 @@ storage:
         blobName: priceextract.json
         blobNameZipped: priceextract.json.gz
 
+eventhub:
+  sasKeyName: es
+  storageAccountName: es-dev-eventhub
+  nameSpaceName: es-eventhub
+  eventHubName: es-eventhub
+  consumerGroup:
+    completion: es-dataextractcompletion-consumergroup
+
 azure:
   containerinstance:
     aciName:  price
