@@ -30,7 +30,6 @@ import static org.mockito.Mockito.when;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
 
 
-
 @RunWith(MockitoJUnitRunner.class)
 public class AdminPriceLabelUpdateEventHandlerTest {
 
@@ -46,10 +45,9 @@ public class AdminPriceLabelUpdateEventHandlerTest {
 
 	private static final String ADMIN_PRICE_LABEL_SCHEMA_JSON_PATH = "/contract/raml/responses/admin-price-label-update-event.schema.json";
 
-	private static final String ADMIN_PRICE_LABEL_SCHEMA_JSON_URL  = AdminPriceController.class.getResource(ADMIN_PRICE_LABEL_SCHEMA_JSON_PATH).toString();
+	private static final String ADMIN_PRICE_LABEL_SCHEMA_JSON_URL = AdminPriceController.class.getResource(ADMIN_PRICE_LABEL_SCHEMA_JSON_PATH).toString();
 
 	private static final String BASE_URL = "baseUrl";
-
 
 
 	@Mock

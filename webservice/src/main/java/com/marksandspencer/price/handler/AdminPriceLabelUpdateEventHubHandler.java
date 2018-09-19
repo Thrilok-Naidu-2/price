@@ -6,6 +6,7 @@ import com.marksandspencer.domain.EventMetaData;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.event.EventEnums;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
+import com.marksandspencer.price.exception.EventMessageHandlerException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -73,6 +74,8 @@ public class AdminPriceLabelUpdateEventHubHandler {
 
 		} catch (Exception e) {
 			logger.error("Error Thrown in Event Hub " + e.getMessage());
+			throw new EventMessageHandlerException("Error occurred while processing the admin price label update request for Product", e);
+
 		}
 
 	}

@@ -63,7 +63,7 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		price.setAdminPrice(adminPrice);
 		price.setLastUpdated(Instant.now());
 
-		if(sendAdminPriceLabelUpdateEventHub) {
+		if (sendAdminPriceLabelUpdateEventHub) {
 			adminPriceLabelUpdateEventHubHandler.process(price, createProductAdminPriceLabelList(productId, labelType));
 		}
 		priceRepository.save(price);

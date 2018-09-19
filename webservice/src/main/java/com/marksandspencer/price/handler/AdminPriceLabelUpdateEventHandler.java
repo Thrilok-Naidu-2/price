@@ -50,7 +50,7 @@ public class AdminPriceLabelUpdateEventHandler {
 
 			kafkaMessageSender.sendMessage(adminPriceLabelUpdateEvent);
 		} catch (Exception e) {
-			throw new EventMessageHandlerException("Error occurred while processing the update admin price label request for Product", e);
+			throw new EventMessageHandlerException("Error occurred while processing the admin price label update request for Product", e);
 		}
 
 	}

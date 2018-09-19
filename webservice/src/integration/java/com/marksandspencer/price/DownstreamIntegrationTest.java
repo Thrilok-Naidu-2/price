@@ -8,10 +8,8 @@ import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.event.AdminPriceLabelUpdateEvent;
-import com.marksandspencer.price.domain.event.Event;
 import com.marksandspencer.price.domain.event.EventType;
 import com.marksandspencer.price.factory.PriceFactory;
-import com.marksandspencer.price.kafka.KafkaMessageSender;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -26,6 +24,7 @@ import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -46,9 +45,7 @@ import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static java.util.Arrays.asList;
-import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-import static org.springframework.test.util.ReflectionTestUtils.setField;
 
 
 /**
@@ -142,13 +139,12 @@ public class DownstreamIntegrationTest {
 	}
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
 	private static final String EVENT_URL = "/api/prices/v1/admin/labelType";
 
-	/**
-	 * Pre-test method to prepare the database for the tests.
-	 */
-	@Before
-	public void setup() {
+
+	@BeforeClass
+	public static void init() {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
 		Map<String, Object> props = new HashMap<>();
 		props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG,
@@ -160,11 +156,13 @@ public class DownstreamIntegrationTest {
 		props.put(ProducerConfig.ACKS_CONFIG, "all");
 
 		kafkaProducer = new KafkaProducer<>(props);
-//		kafkaMessageSender = new KafkaMessageSender(kafkaProducer);
+	}
 
-	//	setField(kafkaMessageSender, "topic", "test");
-
-
+	/**
+	 * Pre-test method to prepare the database for the tests.
+	 */
+	@Before
+	public void setup() {
 		path = priceConfig.getEndpoint() + ":" + port + "/api/prices/";
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
@@ -192,15 +190,6 @@ public class DownstreamIntegrationTest {
 			glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache.getId());
 			cacheLoader.refreshSapSiteCodeToGlnCache();
 		}
-	}
-
-	@Test
-	public void shouldSendMessage() throws Exception {
-		final Event event = buildAdminPriceLabelUpdateEvent();
-		KafkaMessageSender kafkaMessageSender = new KafkaMessageSender(kafkaProducer);
-		setField(kafkaMessageSender, "topic", "test");
-		Event eventFromKafka = kafkaMessageSender.sendMessage(event);
-		assertEquals(event, eventFromKafka);
 	}
 
 	private AdminPriceLabelUpdateEvent buildAdminPriceLabelUpdateEvent() {

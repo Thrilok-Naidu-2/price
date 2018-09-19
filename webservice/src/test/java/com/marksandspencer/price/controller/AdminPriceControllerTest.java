@@ -2,6 +2,8 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.response.MessageResponse;
+import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
+import com.marksandspencer.price.exception.EventMessageHandlerException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
@@ -17,12 +19,15 @@ import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static java.util.Arrays.asList;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 public class AdminPriceControllerTest {
 
@@ -69,6 +74,9 @@ public class AdminPriceControllerTest {
     private final Map<String, String> request = new HashMap<>();
 
     private final Map<String, String> expected = new HashMap<>();
+
+    private static final String EVENT_UPDATE_ERROR_MESSAGE = "Error occurred while processing the admin price label update request";
+
 
     @Before
     public void setup() {
@@ -142,6 +150,23 @@ public class AdminPriceControllerTest {
         expect(SCHEMA, CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON);
 
         postAndExpectJsonResponse();
+    }
+
+    @Test
+    public void shouldReturn404IfAdminPriceLabelUpdateFail() {
+
+
+        when(adminPriceService.updateLabelType(PRODUCT_ID, LABEL_TYPE)).thenThrow(new EventMessageHandlerException(EVENT_UPDATE_ERROR_MESSAGE));
+        withRequest(HEADER_CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE);
+        withRequest(PATH, POST_LABEL_TYPE_PATH + PRODUCT_ID);
+        withRequest(BODY, POST_LABEL_TYPE_BODY_JSON);
+
+        expect(STATUS_CODE, "404");
+        expect(SCHEMA, CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON);
+
+        postAndExpectJsonResponse();
+
+
     }
 
     private void withRequest(final String key, final String value) {

@@ -4,6 +4,7 @@ package com.marksandspencer.price.handler;
 
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.DateFormatException;
+import com.marksandspencer.price.exception.EventMessageHandlerException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 
 import com.marksandspencer.price.exception.ValidationException;
@@ -54,6 +55,13 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef ), HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(EventMessageHandlerException.class)
+	public ResponseEntity<MessageResponse> eventMessageExceptionHandler(final EventMessageHandlerException ex) {
+		logError(ex);
+
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.NOT_FOUND);
 	}
 
 	private String logError(Exception ex) {
