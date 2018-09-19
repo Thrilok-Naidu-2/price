@@ -21,7 +21,7 @@ public class EventHubConfig {
     @Value("${eventhub.sasKey}")
     private String sasKey;
 
-    @Value("${eventhub.consumerGroup.completion")
+    @Value("${eventhub.consumerGroup.completion}")
     private String completionEventConsumerGroup;
 
     public String getSasKeyName() {
