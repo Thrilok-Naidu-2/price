@@ -12,7 +12,9 @@ import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.PriceRepositoryImpl;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
+import com.marksandspencer.price.utility.DateUtility;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -20,9 +22,11 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 import static junit.framework.TestCase.assertTrue;
 import static junit.framework.TestCase.fail;
@@ -78,6 +82,8 @@ public class PriceServiceTest {
 
     private PriceRepository priceRepository = mock(PriceRepository.class);
 
+    private final PriceRepositoryImpl priceRepositoryImpl = mock(PriceRepositoryImpl.class);
+
     private final PriceHelper pricehelper = mock(PriceHelper.class);
 
     private final PriceRetrieverFactory priceRetrieverFactory = mock(PriceRetrieverFactory.class);
@@ -86,9 +92,11 @@ public class PriceServiceTest {
 
     private PriceConfig priceConfig = mock(com.marksandspencer.price.configuration.PriceConfig.class);
 
-    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig);
+    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig, priceRepositoryImpl);
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
+
+    PageImpl<RetailPrice> priceListByLastUpdatedDate = PriceFactory.getPriceListByLastUpdatedDateFromRepo();
 
     private static final String OUTLET_NODE_ID = "05";
 
@@ -97,6 +105,10 @@ public class PriceServiceTest {
     private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
     private static final LocalDate VALIDTODATE = LocalDate.parse("2017-08-07");
+
+    private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
+
+    private static final String LASTUPDATEDTODATE = "2017-11-10";
 
 
     @Before
@@ -357,5 +369,24 @@ public class PriceServiceTest {
         final Page<PriceListingByStartDate> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", VALIDFROMDATE, VALIDTODATE, pageRequest);
         assertThat(listingResponse.getTotalElements(), is(2L));
     }
+
+    // junit for new end point - price listing by lastupdated date
+
+    @Test
+    public void validateGetPricesByLastUpdatedDateTest() {
+
+        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+
+        final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LASTUPDATEDSTARTDATE));
+        final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LASTUPDATEDTODATE));
+
+        when(priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageRequest)).thenReturn(priceListByLastUpdatedDate);
+
+        Page<RetailPrice> priceListing = priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageRequest);
+
+        assertThat(priceListing.getTotalElements(), is(2L));
+
+    }
+
 
 }

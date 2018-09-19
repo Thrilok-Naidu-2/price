@@ -10,6 +10,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.springframework.data.domain.PageImpl;
 import java.time.LocalDate;
@@ -393,4 +394,31 @@ public class PriceFactory {
 		return glnToSapSiteCodeCache;
 	}
 
+	public static PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListByLastUpdatedDate() {
+		
+        PageImpl<RetailPrice> pagePriceListings = getPriceListByLastUpdatedDateFromRepo();
+		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
+
+		for (RetailPrice retailPrice : pagePriceListings) {
+			com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(retailPrice);
+			mappedPriceList.add(mappedPrice);
+		}
+		final PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> pagelisting;
+		pagelisting = new PageImpl<>(mappedPriceList);
+		return pagelisting;
+	}
+
+    public static PageImpl<RetailPrice> getPriceListByLastUpdatedDateFromRepo() {
+        List<RetailPrice> priceListing = new ArrayList<>();
+
+        RetailPrice retailPrice1 = getBasicPrice(PRODUCT1);
+        RetailPrice retailPrice2 = getBasicPrice(PRODUCT2);
+
+        priceListing.add(retailPrice1);
+        priceListing.add(retailPrice2);
+
+        final PageImpl<RetailPrice> pagePriceListings;
+        pagePriceListings = new PageImpl<>(priceListing);
+        return pagePriceListings;
+    }
 }

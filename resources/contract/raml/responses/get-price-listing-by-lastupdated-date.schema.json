@@ -1,0 +1,48 @@
+ {
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "description": "Provides a listing of prices based on query parameters",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "array",
+      "items": {
+        "$ref": "product.schema.json#/properties/price"
+      }
+    },
+    "totalElements": {
+      "type": "integer"
+    },
+    "totalPages": {
+      "type": "integer"
+    },
+    "last": {
+      "type": "boolean"
+    },
+    "sort": {
+      "type": ["object", "null"]
+    },
+    "first": {
+      "type": "boolean"
+    },
+    "numberOfElements": {
+      "type": "integer"
+    },
+    "size": {
+      "type": "integer"
+    },
+    "number": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "content",
+    "totalElements",
+    "totalPages",
+    "last",
+    "sort",
+    "first",
+    "numberOfElements",
+    "size",
+    "number"
+  ]
+}
