@@ -129,16 +129,11 @@ public class PriceController {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
-					value = "Number of records per page."),
-			@ApiImplicitParam(name = "sort", allowMultiple = true, dataType = "string", paramType = "query",
-					value = "Sorting criteria in the format: property(,asc|desc). "
-							+ "Default sort order is ascending. "
-							+ "Multiple sort criteria are supported.")})
+					value = "Number of records per page.")})
 
-	public ResponseEntity getAllPrices(final Pageable pageable,
-									   @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
-									   @RequestParam(value = "updatedToDate", required = false) final String updatedToDate ) {
-		return new ResponseEntity((PageImpl<com.marksandspencer.price.domain.mapper.objects.Price>) priceService.getPriceListingByLastUpdateddDate(pageable, updatedFromDate, updatedToDate), HttpStatus.OK);
+	public ResponseEntity getAllPrices(@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
+									   @RequestParam(value = "updatedToDate", required = false) final String updatedToDate, final Pageable pageable ) {
+		return new ResponseEntity((PageImpl<com.marksandspencer.price.domain.mapper.objects.Price>) priceService.getPriceListingByLastUpdatedDate(updatedFromDate, updatedToDate, pageable), HttpStatus.OK);
 	}
 
 }

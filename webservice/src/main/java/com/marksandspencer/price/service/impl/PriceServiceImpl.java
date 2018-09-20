@@ -249,19 +249,19 @@ public class PriceServiceImpl implements PriceService {
 
 
 	@Override
-	public Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdateddDate(Pageable pageable, String updatedFromDate, String updatedToDate) {
-		Page<RetailPrice> pageProduct = null;
+	public Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdatedDate(String updatedFromDate, String updatedToDate, Pageable pageable) {
+		Page<RetailPrice> pagePrice = null;
 		if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate)) {
 
 			final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(updatedFromDate));
 			final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(updatedToDate));
 
-			pageProduct = priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageable);
+			pagePrice = priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageable);
 		} else {
-			pageProduct = priceRepository.findAll(pageable);
+			pagePrice = priceRepository.findAll(pageable);
 		}
 		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
-		for (RetailPrice retailPrice : pageProduct) {
+		for (RetailPrice retailPrice : pagePrice) {
 			com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(retailPrice);
 			mappedPriceList.add(mappedPrice);
 		}

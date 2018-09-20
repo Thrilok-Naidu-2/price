@@ -24,6 +24,6 @@ public interface PriceService {
 
 	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType);
 
-	Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdateddDate(Pageable pageable, String updatedFromDate, String updatedToDate);
+	Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdatedDate(String updatedFromDate, String updatedToDate, Pageable pageable);
 
 }
