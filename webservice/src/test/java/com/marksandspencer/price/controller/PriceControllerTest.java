@@ -77,6 +77,8 @@ public class PriceControllerTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON = "contract/raml/responses/get-minprice-200.schema.json";
 
+    private static final String CONTRACT_RAML_TARGET_PRICERECORD_JSON = "contract/raml/responses/get-price-listing-by-lastupdated-date.schema.json";
+
     private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
@@ -148,6 +150,14 @@ public class PriceControllerTest {
     private static final LocalDate VALIDTODATE = LocalDate.parse("2018-08-07");
 
     private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
+
+    private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
+
+    private static final String LASTUPDATEDTODATE = "2017-11-10";
+
+    private static final String PRICE_LIST_PATH_BY_LASTUPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate/?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
+
+    PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
     @Before
     public void setup() {
@@ -737,6 +747,22 @@ public class PriceControllerTest {
                 .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON));
+    }
+
+    // junit for endpoint - price listing by lastupdated date
+
+    @Test
+    public void shouldGetPriceListingByLastUpdatedDate() {
+
+        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        when(priceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(PRICE_LIST_PATH_BY_LASTUPDATED_DATE)
+                .then().statusCode(200)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_TARGET_PRICERECORD_JSON));
+
     }
 
 }

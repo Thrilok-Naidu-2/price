@@ -6,6 +6,7 @@ import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
@@ -81,6 +82,8 @@ public class AcceptanceTest {
 
 	private String priceListPath = "";
 
+    private String priceListByLastUpdatedDatePath = "";
+
     @MockBean(name = "priceService")
 	private PriceService mockPriceService;
 
@@ -107,7 +110,9 @@ public class AcceptanceTest {
 
     private static final String priceListUri = "priceListByStartDate/";
 
-	private static final String errorMessage = "test error message that should be output in response body";
+    private static final String priceListByLastUpdatedUri = "priceListByLastUpdatedDate/";
+
+    private static final String errorMessage = "test error message that should be output in response body";
 
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
@@ -122,6 +127,12 @@ public class AcceptanceTest {
     private static LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
+
+    PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
+
+    private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
+
+    private static final String LASTUPDATEDTODATE = "2017-11-10";
 
     @Autowired
 	private UserConfig userConfig;
@@ -141,6 +152,7 @@ public class AcceptanceTest {
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
 		priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
+        priceListByLastUpdatedDatePath = baseUrl + port + priceServiceUri + priceListByLastUpdatedUri + "?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
     }
 
 	@Test
@@ -241,6 +253,23 @@ public class AcceptanceTest {
  		validationResults.forEach(validationResult -> System.out.println(validationResult));
  		assertTrue(validationResults.isEmpty());
  	}
+
+	@Test
+	public void shouldGetPricelistByLastUpdatedDate() throws JSONException, IOException {
+
+		PageRequest pageRequest = new PageRequest(0, 2, null);
+
+		when(mockPriceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
+
+		int exp = (int) priceListByLastUpdatedDate.getTotalElements();
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(priceListByLastUpdatedDatePath).then().statusCode(HttpStatus.SC_OK)
+				.body("totalElements", equalTo(exp));
+
+		verify(mockPriceService, times(1)).getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest);
+
+	}
 
 }
 

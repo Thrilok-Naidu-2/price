@@ -122,4 +122,18 @@ public class PriceController {
 
 	}
 
+    // new endpoint for price listing by lastupdated date
+
+	@RequestMapping(value = "/v1/priceListByLastUpdatedDate/", method = RequestMethod.GET, produces = "application/json")
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page.")})
+
+	public ResponseEntity getPriceListByLastUpdatedDate(@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
+									   @RequestParam(value = "updatedToDate", required = false) final String updatedToDate, final Pageable pageable ) {
+		return new ResponseEntity((PageImpl<com.marksandspencer.price.domain.mapper.objects.Price>) priceService.getPriceListingByLastUpdatedDate(updatedFromDate, updatedToDate, pageable), HttpStatus.OK);
+	}
+
 }

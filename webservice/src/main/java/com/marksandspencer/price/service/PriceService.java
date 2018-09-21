@@ -23,4 +23,7 @@ public interface PriceService {
 	Page<PriceListingByStartDate> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable);
 
 	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType);
+
+	Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdatedDate(String updatedFromDate, String updatedToDate, Pageable pageable);
+
 }
