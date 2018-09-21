@@ -3,7 +3,6 @@ package com.marksandspencer.dataextract.controller;
 import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
-import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
@@ -11,6 +10,7 @@ import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +34,9 @@ public class ResponseBuilder {
     @Autowired
     public CloudBlobService cloudBlobService;
 
+    @Autowired
+    public ParallelDataExtractUtils parallelDataExtractUtils;
+
     private final DataExtractTimeUtils dataExtractTimeUtils;
 
     private final BlobManager blobManagerJson;
@@ -49,9 +52,11 @@ public class ResponseBuilder {
     public static final String PARALLEL_PRICE = "parallelPriceList";
 
     public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils,
+                           final ParallelDataExtractUtils parallelDataExtractUtils,
                            final BlobManager blobManagerJson,
                            final BlobManager blobManagerZipped) {
         this.dataExtractTimeUtils = dataExtractTimeUtils;
+        this.parallelDataExtractUtils = parallelDataExtractUtils;
         this.blobManagerJson = blobManagerJson;
         this.blobManagerZipped = blobManagerZipped;
     }
@@ -150,13 +155,13 @@ public class ResponseBuilder {
     }
 
     private DataExtractResponse getParallelPriceResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
-        final BlobManager blobManager = getBlobManager(getDataextractBlobContext(dataExtractStatus));
-        final BlobManager zippedBlobManager = getBlobManager(getZippedDataextractBlobContext(dataExtractStatus));
+        final String uncompressedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName());
+        final String zippedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName());
         DataExtractResponse response = null;
         if (StringUtils.equals(responseType , ONGOING_STATUS)) {
-            response = new OngoingResponse(extractStatus, getSharedAccessUrl(blobManager) , getSharedAccessUrl(zippedBlobManager), startedAt, expectedAt);
+            response = new OngoingResponse(extractStatus, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expectedAt);
         } else if (StringUtils.equals(responseType , COMPLETED_STATUS)) {
-            response = new CompletedResponse(ExtractStatus.COMPLETED, getSharedAccessUrl(blobManager), getSharedAccessUrl(zippedBlobManager), startedAt, expiresAt);
+            response = new CompletedResponse(ExtractStatus.COMPLETED, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expiresAt);
         }
         return response;
 
@@ -177,23 +182,6 @@ public class ResponseBuilder {
     private String getZippedSasUrl() {
         return blobManagerZipped.getSharedAccessSignatureUriWithPolicy();
     }
-
-    private String getSharedAccessUrl(final BlobManager blobManager) {
-        return blobManager.getSharedAccessSignatureUriWithPolicy();
-    }
-
-    private DataExtractBlobContext getDataextractBlobContext(final DataExtractStatus dataExtractStatus) {
-        return new DataExtractBlobContext(dataExtractStatus.getBlobName() , storageAccessPolicyName, containerName, processingConfig);
-    }
-
-    public DataExtractBlobContext getZippedDataextractBlobContext(final DataExtractStatus dataExtractStatus) {
-        return new DataExtractBlobContext(dataExtractStatus.getZippedBlobName() , storageAccessPolicyName, containerName, processingConfig);
-    }
-
-    private BlobManager getBlobManager(final DataExtractBlobContext blobContext) {
-        return new BlobManager(cloudBlobService, blobContext);
-    }
-
 
 }
 

@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.WholesalePriceExtractQueries;
 import com.marksandspencer.dataextract.service.ChunkExtractor;
@@ -73,9 +74,10 @@ public class WholesalePriceExtractConfig {
 
 	@Bean
 	public ResponseBuilder wholesalePriceResponseBuilder(DataExtractTimeUtils wholesalePriceExtractDataExtractTimeUtils,
+														 ParallelDataExtractUtils parallelDataExtractUtils,
 														 @Qualifier(value = "wholesalePriceBlobManagerJson") BlobManager wholesalePriceBlobManagerJson,
 														 @Qualifier(value = "wholesalePriceBlobManagerZipped") BlobManager wholesalePriceBlobManagerZipped) {
-		return new ResponseBuilder(wholesalePriceExtractDataExtractTimeUtils, wholesalePriceBlobManagerJson, wholesalePriceBlobManagerZipped);
+		return new ResponseBuilder(wholesalePriceExtractDataExtractTimeUtils, parallelDataExtractUtils, wholesalePriceBlobManagerJson, wholesalePriceBlobManagerZipped);
 	}
 
 	@Bean

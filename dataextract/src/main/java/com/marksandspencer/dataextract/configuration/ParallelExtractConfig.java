@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.configuration;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
@@ -29,8 +30,9 @@ public class ParallelExtractConfig {
 
 
     @Bean
-    public ResponseBuilder parallelExtractResponseBuilder(@Qualifier("parallelExtractDataExtractTimeUtils") final DataExtractTimeUtils parallelExtractDataExtractTimeUtils) {
-        return new ResponseBuilder(parallelExtractDataExtractTimeUtils, null, null);
+    public ResponseBuilder parallelExtractResponseBuilder(@Qualifier("parallelExtractDataExtractTimeUtils") final DataExtractTimeUtils parallelExtractDataExtractTimeUtils,
+                                                          ParallelDataExtractUtils parallelDataExtractUtils) {
+        return new ResponseBuilder(parallelExtractDataExtractTimeUtils, parallelDataExtractUtils, null, null);
     }
 
     @Bean
@@ -59,8 +61,9 @@ public class ParallelExtractConfig {
     @Bean
     public AciHelper aciHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
-                               final EventHubConfig eventHubConfig) {
-        return new AciHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig);
+                               final EventHubConfig eventHubConfig,
+                               final ParallelDataExtractUtils parallelDataExtractUtils) {
+        return new AciHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, parallelDataExtractUtils);
     }
 
     @Bean
