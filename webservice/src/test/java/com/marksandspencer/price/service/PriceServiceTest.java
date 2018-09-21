@@ -96,7 +96,7 @@ public class PriceServiceTest {
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
-    PageImpl<RetailPrice> priceListByLastUpdatedDate = PriceFactory.getPriceListByLastUpdatedDateFromRepo();
+    PageImpl<RetailPrice> priceListByLastUpdatedDate = PriceFactory.getPriceListByLastUpdatedDate();
 
     private static final String OUTLET_NODE_ID = "05";
 

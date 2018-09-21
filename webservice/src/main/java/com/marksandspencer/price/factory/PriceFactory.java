@@ -394,9 +394,9 @@ public class PriceFactory {
 		return glnToSapSiteCodeCache;
 	}
 
-	public static PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListByLastUpdatedDate() {
+	public static PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> getMappedPriceListByLastUpdatedDate() {
 
-        PageImpl<RetailPrice> pagePriceListings = getPriceListByLastUpdatedDateFromRepo();
+        PageImpl<RetailPrice> pagePriceListings = getPriceListByLastUpdatedDate();
 		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
 
 		for (RetailPrice retailPrice : pagePriceListings) {
@@ -408,7 +408,7 @@ public class PriceFactory {
 		return pagelisting;
 	}
 
-    public static PageImpl<RetailPrice> getPriceListByLastUpdatedDateFromRepo() {
+    public static PageImpl<RetailPrice> getPriceListByLastUpdatedDate() {
         List<RetailPrice> priceListing = new ArrayList<>();
 
         priceListing.add(getBasicPrice(PRODUCT1));

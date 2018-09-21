@@ -128,7 +128,7 @@ public class AcceptanceTest {
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
-    PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getPriceListByLastUpdatedDate();
+    PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
     private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
 

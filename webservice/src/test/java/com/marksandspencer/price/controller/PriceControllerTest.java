@@ -157,7 +157,7 @@ public class PriceControllerTest {
 
     private static final String PRICE_LIST_PATH_BY_LASTUPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate/?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
 
-    PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getPriceListByLastUpdatedDate();
+    PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
     @Before
     public void setup() {
