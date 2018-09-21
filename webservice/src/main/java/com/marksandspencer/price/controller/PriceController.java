@@ -131,7 +131,7 @@ public class PriceController {
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")})
 
-	public ResponseEntity getAllPrices(@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
+	public ResponseEntity getPriceListByLastUpdatedDate(@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
 									   @RequestParam(value = "updatedToDate", required = false) final String updatedToDate, final Pageable pageable ) {
 		return new ResponseEntity((PageImpl<com.marksandspencer.price.domain.mapper.objects.Price>) priceService.getPriceListingByLastUpdatedDate(updatedFromDate, updatedToDate, pageable), HttpStatus.OK);
 	}

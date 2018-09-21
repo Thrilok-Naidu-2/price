@@ -102,13 +102,13 @@ public class PriceServiceTest {
 
     private static final String STORE_NODE_ID = "0000012345";
 
-    private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
+    private static final LocalDate VALID_FROM_DATE = LocalDate.parse("2016-08-07");
 
-    private static final LocalDate VALIDTODATE = LocalDate.parse("2017-08-07");
+    private static final LocalDate VALID_TO_DATE = LocalDate.parse("2017-08-07");
 
-    private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
+    private static final String LAST_UPDATED_START_DATE = "2017-08-07";
 
-    private static final String LASTUPDATEDTODATE = "2017-11-10";
+    private static final String LAST_UPDATED_TO_DATE = "2017-11-10";
 
 
     @Before
@@ -365,20 +365,20 @@ public class PriceServiceTest {
 
         LocalDate startDate = LocalDate.now();
         when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
-        when(priceRetriever.getPricesByStartDate("21", VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
-        final Page<PriceListingByStartDate> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", VALIDFROMDATE, VALIDTODATE, pageRequest);
+        when(priceRetriever.getPricesByStartDate("21", VALID_FROM_DATE, VALID_TO_DATE, pageRequest)).thenReturn(priceList);
+        final Page<PriceListingByStartDate> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", VALID_FROM_DATE, VALID_TO_DATE, pageRequest);
         assertThat(listingResponse.getTotalElements(), is(2L));
     }
 
     // junit for new end point - price listing by lastupdated date
 
     @Test
-    public void validateGetPricesByLastUpdatedDateTest() {
+    public void shouldGetPricesByLastUpdatedDate() {
 
         PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
 
-        final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LASTUPDATEDSTARTDATE));
-        final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LASTUPDATEDTODATE));
+        final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_START_DATE));
+        final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_TO_DATE));
 
         when(priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageRequest)).thenReturn(priceListByLastUpdatedDate);
 

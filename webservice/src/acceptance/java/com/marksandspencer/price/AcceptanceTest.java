@@ -259,7 +259,7 @@ public class AcceptanceTest {
 
 		PageRequest pageRequest = new PageRequest(0, 2, null);
 
-		when(mockPriceService.getPriceListingByLastUpdateddDate(pageRequest, LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE)).thenReturn(priceListByLastUpdatedDate);
+		when(mockPriceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
 
 		int exp = (int) priceListByLastUpdatedDate.getTotalElements();
 
@@ -267,7 +267,7 @@ public class AcceptanceTest {
 				.get(priceListByLastUpdatedDatePath).then().statusCode(HttpStatus.SC_OK)
 				.body("totalElements", equalTo(exp));
 
-		verify(mockPriceService, times(1)).getPriceListingByLastUpdateddDate(pageRequest, LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE);
+		verify(mockPriceService, times(1)).getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest);
 
 	}
 

@@ -28,7 +28,7 @@ public class PriceRepositoryImpl {
     public Page<RetailPrice> listPricesByLastUpdatedSource(Optional<Instant> updatedFrom, final Optional<Instant> updatedTo, final Pageable pageable) {
         Criteria criteria = new Criteria();
         if (updatedFrom.isPresent() && updatedTo.isPresent()) {
-            criteria = criteria.where(PRICE_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())).lte(Date.from(updatedTo.get()));
+            criteria = criteria.and(PRICE_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())).lte(Date.from(updatedTo.get()));
         } else if (updatedFrom.isPresent()) {
             criteria = criteria.and(PRICE_FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get()));
         } else if (updatedTo.isPresent()) {

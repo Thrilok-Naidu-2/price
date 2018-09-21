@@ -395,7 +395,7 @@ public class PriceFactory {
 	}
 
 	public static PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListByLastUpdatedDate() {
-		
+
         PageImpl<RetailPrice> pagePriceListings = getPriceListByLastUpdatedDateFromRepo();
 		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
 
@@ -411,11 +411,8 @@ public class PriceFactory {
     public static PageImpl<RetailPrice> getPriceListByLastUpdatedDateFromRepo() {
         List<RetailPrice> priceListing = new ArrayList<>();
 
-        RetailPrice retailPrice1 = getBasicPrice(PRODUCT1);
-        RetailPrice retailPrice2 = getBasicPrice(PRODUCT2);
-
-        priceListing.add(retailPrice1);
-        priceListing.add(retailPrice2);
+        priceListing.add(getBasicPrice(PRODUCT1));
+        priceListing.add(getBasicPrice(PRODUCT2));
 
         final PageImpl<RetailPrice> pagePriceListings;
         pagePriceListings = new PageImpl<>(priceListing);

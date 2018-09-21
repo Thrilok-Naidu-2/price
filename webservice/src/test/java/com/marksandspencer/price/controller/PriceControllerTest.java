@@ -755,7 +755,7 @@ public class PriceControllerTest {
     public void shouldGetPriceListingByLastUpdatedDate() {
 
         PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
-        when(priceService.getPriceListingByLastUpdateddDate(pageRequest, LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE)).thenReturn(priceListByLastUpdatedDate);
+        when(priceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .when()
