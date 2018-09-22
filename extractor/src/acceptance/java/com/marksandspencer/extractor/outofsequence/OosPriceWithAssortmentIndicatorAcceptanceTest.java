@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import org.junit.Before;
 import org.junit.Test;
-import org.springframework.boot.test.mock.mockito.MockBean;
 
 /* This class includes test scenarios which involve receiving messages with price history and one without history interchangeably.
   We don't distinguish our code based on assortment indicator , still these tests are good to have to test what happens when we receive

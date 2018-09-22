@@ -140,7 +140,7 @@ public class OutOfSequencePriceProcessor {
 		if (newPriceByUnitOfPrice != null) {
 			updatedPriceByCurrencyList = splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency(), reconciliationData);
 		} else {
-			updatedPriceByCurrencyList = newPricesByUnitOfPrice.get(0).getPriceByCurrency();
+			updatedPriceByCurrencyList = existingPriceByUnitOfPrice.getPriceByCurrency();
 		}
 
 		return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);

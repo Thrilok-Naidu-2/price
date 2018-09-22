@@ -123,6 +123,23 @@ public class PriceInfoBuilder {
         return priceInfo;
     }
 
+    public PriceInfo build(Instant lastUpdatedDate) {
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setValidFrom(validFrom);
+        priceInfo.setValidTo(validTo);
+        ReconciliationData reconciliationData = new ReconciliationData();
+        reconciliationData.setMessageId(messageId);
+        reconciliationData.setLastUpdated(lastUpdatedDate);
+        reconciliationData.setIdocNumber(idocNumber);
+        priceInfo.setReconciliationData(reconciliationData);
+        priceInfo.setConditionType(priceTypeCondition);
+        priceInfo.setAmount(amount);
+        priceInfo.setUnitQty(unitQty);
+        priceInfo.setMarkdownIndicator(markdownIndicator);
+        priceInfo.setConditionTypeSap(conditionTypeSap);
+        return priceInfo;
+    }
+
     public PriceInfo buildWithMultipleCurrencies() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setValidFrom(validFrom);

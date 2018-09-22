@@ -10,16 +10,24 @@ import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
 
+import java.time.Instant;
+
 public class UnitOfPricePriceFactory extends AbstractPriceFactory {
 
-    public static Price buildPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active) {
-        final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build());
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceEnums.Level.ORGANISATION,
+    public static Price buildPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active, Instant createdTimestamp) {
+        if (createdTimestamp == null) {
+            createdTimestamp = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
+        }
+
+        final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build(createdTimestamp));
+
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, createdTimestamp, PriceEnums.Level.ORGANISATION,
                 PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
                         priceByCurrency
                 )
         );
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
+        return buildPrice(createdTimestamp, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 
     }
 

@@ -1,8 +1,11 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
 import org.junit.Test;
+
+import java.time.temporal.ChronoUnit;
 
 public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
@@ -27,7 +30,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS)));
 
         assertActualIsExpected();
 
@@ -39,7 +42,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, null));
 
         assertActualIsExpected();
 
@@ -62,7 +65,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, null));
 
         assertActualIsExpected();
 
@@ -74,7 +77,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false, null));
 
         assertActualIsExpected();
     }
@@ -85,7 +88,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, null));
 
         assertActualIsExpected();
     }
@@ -96,9 +99,39 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, false));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, false, null));
 
         assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSavePricesWithDifferentExistingUom() throws Exception {
+
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM);
+
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS)));
+
+        assertActualIsExpected();
+
+    }
+
+    @Test
+    public void shouldSaveOosPricesWithDifferentExistingUom() throws Exception {
+
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
+
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS)));
+
+        assertActualIsExpected();
+
     }
 
 }
