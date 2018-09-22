@@ -38,7 +38,7 @@
 								"maxLength": 4
 							},
 							"priceInfoList": {
-								"description": "Used to define price status, value in given currency for retail, wholesale and selling price",
+								"description": "Used to define price status, value in given currency for retail, wholesale and selling price. Always uses Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
 								"type": "array",
 								"items": {
 									"type": "object",

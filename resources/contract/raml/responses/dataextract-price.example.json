@@ -3,6 +3,7 @@
   "priceHierarchies": [{
     "level": "ORGANISATION",
     "nodeId": "6000",
+    "sapSiteCode": "0000",
     "priceByCurrency": [{
       "currency": "GBP",
       "priceInfoList": [{
@@ -19,6 +20,7 @@
   }, {
     "level": "PRICELIST",
     "nodeId": "21",
+    "sapSiteCode": "0000",
     "priceByCurrency": [{
       "currency": "GBP",
       "priceInfoList": [{

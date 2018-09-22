@@ -173,4 +173,10 @@ public class PriceInfoBuilder {
 
         return priceInfo;
     }
+
+    public PriceInfoBuilder isZmspPrice() {
+        return amount(new BigDecimal(PriceValues.AMOUNT))
+                .priceTypeCondition(PriceEnums.ConditionType.NOT_DEFINED)
+                .conditionTypeSap(PriceEnums.ConditionTypeSap.ZMSP);
+    }
 }

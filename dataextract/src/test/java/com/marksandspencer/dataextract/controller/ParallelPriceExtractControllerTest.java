@@ -56,6 +56,12 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final String REST_URL_COST_PRICE = "/api/prices/v1/dataextract/costPrice";
 
+    private static final String REST_URL_RETAIL_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
+
+    private static final String REST_URL_WHOLESALE_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
+
+    private static final String REST_URL_MIN_PRICE_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
+
     protected static final int HTTP_CODE_INVALID_ARGUMENTS = 400;
 
     protected static final int HTTP_CODE_INTERNAL_SERVER_ERROR = 500;
@@ -103,6 +109,27 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     @Test
+    public void shouldReturnResponseBasedOnStatusForRetailDelta() throws Exception {
+        givenPriceDeltaRequestAndSuccessInput();
+
+        assertExpectedSuccessResponseForRetailDeltaRequest();
+    }
+
+    @Test
+    public void shouldReturnResponseBasedOnStatusForWholesaleDelta() throws Exception {
+        givenPriceDeltaRequestAndSuccessInput();
+
+        assertExpectedSuccessResponseForWholesaleDeltaRequest();
+    }
+
+    @Test
+    public void shouldReturnResponseBasedOnStatusForMinPriceDelta() throws Exception {
+        givenPriceDeltaRequestAndSuccessInput();
+
+        assertExpectedSuccessResponseForMinPriceDeltaRequest();
+    }
+
+    @Test
     public void shouldReturn400ForInvalidNodeIdForRetail() throws Exception {
         setPriceRequestValidity(false);
         assertInvalidArguments(REST_URL_RETAIL);
@@ -118,6 +145,24 @@ public class ParallelPriceExtractControllerTest  {
     public void shouldReturn400ForInvalidNodeIdForMinPrice() throws Exception {
         setPriceRequestValidity(false);
         assertInvalidArguments(REST_URL_MIN_PRICE);
+    }
+
+    @Test
+    public void shouldReturn400ForInvalidNodeIdForRetailDelta() throws Exception {
+        setPriceRequestDeltaValidity(false);
+        assertInvalidArguments(REST_URL_RETAIL_DELTA);
+    }
+
+    @Test
+    public void shouldReturn400ForInvalidNodeIdForWholesaleDelta() throws Exception {
+        setPriceRequestDeltaValidity(false);
+        assertInvalidArguments(REST_URL_WHOLESALE_DELTA);
+    }
+
+    @Test
+    public void shouldReturn400ForInvalidNodeIdForMinPriceDelta() throws Exception {
+        setPriceRequestDeltaValidity(false);
+        assertInvalidArguments(REST_URL_MIN_PRICE_DELTA);
     }
 
     @Test
@@ -150,9 +195,38 @@ public class ParallelPriceExtractControllerTest  {
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
     }
 
+    private void givenPriceDeltaRequestAndSuccessInput() {
+        buildPriceRequest();
+        setPriceRequestValidity(true);
+        when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
+        when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
+    }
+
     private void assertExpectedSuccessResponse() throws Exception {
         mockMvc
                 .perform(get(REST_URL_RETAIL))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
+
+    private void assertExpectedSuccessResponseForRetailDeltaRequest() throws Exception {
+        mockMvc
+                .perform(get(REST_URL_RETAIL_DELTA))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
+
+    private void assertExpectedSuccessResponseForWholesaleDeltaRequest() throws Exception {
+        mockMvc
+                .perform(get(REST_URL_WHOLESALE_DELTA))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
+
+    private void assertExpectedSuccessResponseForMinPriceDeltaRequest() throws Exception {
+        mockMvc
+                .perform(get(REST_URL_MIN_PRICE_DELTA))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
@@ -210,12 +284,18 @@ public class ParallelPriceExtractControllerTest  {
         when(priceTypeValidator.isValidPriceRequest(any(PriceRequest.class))).thenReturn(isValid);
     }
 
+    private void setPriceRequestDeltaValidity(final boolean isValid) {
+        buildPriceRequest();
+        when(priceTypeValidator.isValidPriceRequest(any(PriceRequest.class))).thenReturn(isValid);
+    }
+
     private void buildPriceRequest() {
         when(priceRequestBuilder.group(any())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.queryType(anyString())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.nodeId(anyString())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.url(anyString())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.isStorePrice(false)).thenReturn(priceRequestBuilder);
+        when(priceRequestBuilder.updatedSince(any())).thenReturn(priceRequestBuilder);
 
         when(priceRequestBuilder.build()).thenReturn(priceRequest);
     }

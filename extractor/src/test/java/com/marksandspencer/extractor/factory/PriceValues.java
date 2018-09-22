@@ -143,6 +143,10 @@ public final class PriceValues {
 
     public static final String NODE_ID_PRICE_LIST = "05";
 
+    public static final String SITE_REFERENCE_ZMSP_PRICE_LIST = "Z4A9";
+
+    public static final String NODE_ID_ZMSP_PRICE_LIST = "A9";
+
     public static final String STORE_ID = "2148";
 
     public static final String NODE_ID_STORE = "000000" + STORE_ID;

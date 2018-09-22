@@ -136,6 +136,7 @@ public class PriceEnums {
 
 		VKA0("VKA0"),
 		VKP0("VKP0"),
+		ZMSP("ZMSP"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
 

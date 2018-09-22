@@ -200,6 +200,8 @@ public abstract class AbstractPriceAcceptanceTest {
         mockM032(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, false);
 		mockM031(PriceValues.SITE_REFERENCE_PRICE_LIST_WHOLESALE_41, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE_41);
 		mockM032(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE_41, false);
+        mockM031(PriceValues.SITE_REFERENCE_ZMSP_PRICE_LIST, PriceValues.NODE_ID_ZMSP_PRICE_LIST);
+        mockM032(PriceValues.NODE_ID_ZMSP_PRICE_LIST, false);
     }
 
 }

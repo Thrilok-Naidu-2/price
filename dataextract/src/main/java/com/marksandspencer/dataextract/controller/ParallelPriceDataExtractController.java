@@ -6,6 +6,7 @@ import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.MessageResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
@@ -56,17 +57,35 @@ public class ParallelPriceDataExtractController {
     @RequestMapping(value = "dataextract/retail", method = RequestMethod.GET)
     public ResponseEntity getRetailDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
                                                        final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, request);
+        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, request);
     }
 
     @RequestMapping(value = "dataextract/wholesale", method = RequestMethod.GET)
     public ResponseEntity getWholesaleDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, request);
+        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, request);
     }
 
     @RequestMapping(value = "dataextract/minPrice", method = RequestMethod.GET)
     public ResponseEntity getMinimumSellingPriceDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, request);
+        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, request);
+    }
+
+    @RequestMapping(value = "dataextract/retail/deltas", method = RequestMethod.GET)
+    public ResponseEntity getRetailDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
+                                               @RequestParam(value = "updatedSince") final String updatedSince, final HttpServletRequest request) {
+        return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, request);
+    }
+
+    @RequestMapping(value = "dataextract/wholesale/deltas", method = RequestMethod.GET)
+    public ResponseEntity getWholeSaleDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId,
+                                                     @RequestParam(value = "updatedSince") final String updatedSince, final HttpServletRequest request) {
+        return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, request);
+    }
+
+    @RequestMapping(value = "dataextract/minPrice/deltas", method = RequestMethod.GET)
+    public ResponseEntity getMinPriceDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId,
+                                                     @RequestParam(value = "updatedSince") final String updatedSince, final HttpServletRequest request) {
+        return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, request);
     }
 
     @RequestMapping(value = "dataextract/costPrice", method = RequestMethod.GET)
@@ -82,10 +101,13 @@ public class ParallelPriceDataExtractController {
         return getDataExtract(costpriceRequest);
     }
 
-    private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final PriceEnums.Group group, final String queryType, final boolean isStorePrice, final HttpServletRequest request) {
+    private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final String updatedSince, final PriceEnums.Group group, final String queryType, final boolean isStorePrice, final HttpServletRequest request) {
         final PriceRequest priceRequest = priceRequestBuilder.group(group).queryType(queryType)
-                .nodeId(nodeId).url(getRequestUrl(request)).isStorePrice(isStorePrice)
+                .nodeId(nodeId).url(getRequestUrl(request)).updatedSince(updatedSince).isStorePrice(isStorePrice)
                 .build();
+        if ( null != updatedSince && !DataExtractTimeUtils.isValidDate(updatedSince)) {
+            return new ResponseEntity(new MessageResponse(updatedSince + " is an unsupported Date/DateTime Format. Only following ISO Format is supported [yyyy-MM-dd'T'HH:mm:ss.SSSZ]."), HttpStatus.BAD_REQUEST);
+        }
         if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
             return getDataExtract(priceRequest);
         } else {
