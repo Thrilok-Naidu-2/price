@@ -34,7 +34,7 @@ dependencies {
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     acceptanceTestCompile "org.awaitility:awaitility:2.0.0"
 
-  //  testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
 }
 
 bootRun {
