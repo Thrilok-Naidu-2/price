@@ -105,7 +105,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     }
 
     @Test
-    public void shouldSavePricesWithDifferentExistingUom() throws Exception {
+    public void shouldSavePricesWithUomDifferentThanExistingPrice() throws Exception {
 
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM);
 
@@ -120,7 +120,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     }
 
     @Test
-    public void shouldSaveOosPricesWithDifferentExistingUom() throws Exception {
+    public void shouldSaveOosPricesWithUomDifferentThanExistingPrice() throws Exception {
 
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
 
