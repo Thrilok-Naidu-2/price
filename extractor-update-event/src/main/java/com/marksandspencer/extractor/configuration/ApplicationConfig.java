@@ -1,14 +1,16 @@
 package com.marksandspencer.extractor.configuration;
 
+
 import com.marksandspencer.extractor.domain.kafka.AdminPriceLabelUpdateEventMessage;
-import com.marksandspencer.extractor.domain.kafka.KafkaEventMessage;
-import com.marksandspencer.extractor.handler.MessageHandler;
-import com.marksandspencer.extractor.parser.MessageParser;
+
+
+import com.marksandspencer.extractorevents.handler.MessageHandler;
+import com.marksandspencer.extractorevents.kafka.domain.KafkaEventMessage;
+import com.marksandspencer.extractorevents.parser.MessageParser;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
@@ -28,7 +30,7 @@ import java.util.Collection;
 public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	/**
-	 * This is used in the Live Product persistence class when setting the name of the collection in the database.
+	 * This is used in the Live Price persistence class when setting the name of the collection in the database.
 	 */
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
@@ -72,8 +74,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 
-	@Bean("UpdateEventMessageHandler")
-	MessageHandler updateeventmessageHandler(@Qualifier(value = "UpdateEventMessageParser") MessageParser parser, KafkaEventMessage kafkaEventMessage) {
+	@Bean
+	MessageHandler updateeventmessageHandler(MessageParser parser, KafkaEventMessage kafkaEventMessage) {
 		return new MessageHandler(parser, kafkaEventMessage);
 	}
 
@@ -82,5 +84,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		return new AdminPriceLabelUpdateEventMessage();
 	}
 
-
+	@Bean
+	public String getString() {
+		return new String();
+	}
 }
