@@ -199,5 +199,4 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	}
 
-
 }
