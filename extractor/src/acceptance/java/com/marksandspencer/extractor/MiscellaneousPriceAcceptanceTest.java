@@ -11,10 +11,6 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	private static final String FILENAME_PRICES_PRICELIST_DIRC = "sample-price-pricelist-dirc.xml";
 
-	private static final String FILENAME_PRICES_PRICELIST_DIRC_OOS1 = "testingoos1.xml";
-
-	private static final String FILENAME_PRICES_PRICELIST_DIRC_OOS2 = "testingoos2.xml";
-
 	private static final String FILENAME_PRICES_ORGANISATION_EMPTY = "empty-price.xml";
 
 	private static final String FILENAME_PRICES_PRICELIST_WHOLESALE = "sample-price-pricelist-wholesale.xml";
