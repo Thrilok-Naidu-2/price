@@ -32,7 +32,6 @@ public class PriceListener {
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
-            MessageHandler kafkaMessageHandler = new MessageHandler(updateEventMessageParser, adminPriceLabelUpdateEventMessage);
             Listener genericListener = new Listener(kafkaMessageHandler);
             genericListener.listen(record, acknowledgment);
         } catch (Exception e) {
