@@ -19,7 +19,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
             createdTimestamp = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
         }
 
-        final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build(createdTimestamp));
+        final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(createdTimestamp).build());
 
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, createdTimestamp, PriceEnums.Level.ORGANISATION,
                 PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
