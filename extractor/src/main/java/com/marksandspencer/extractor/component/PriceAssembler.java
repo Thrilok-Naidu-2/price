@@ -86,10 +86,6 @@ public class PriceAssembler {
 	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final PriceHierarchy existingPriceHierarchy) {
 
 		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
-	//	List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = new ArrayList<>();
-//		for (PriceByUnitOfPrice priceByUnitOfPrice : existingPriceHierarchy.getPriceByUnitOfPriceList()) {
-//			updatedPricesByUnitOfPrice =	splitAndMergeDates(priceByUnitOfPrice,newPricesByUnitOfPrice);
-//		}
 		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList().stream()
 				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice))
 				.collect(Collectors.toList());
