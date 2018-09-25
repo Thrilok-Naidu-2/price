@@ -27,7 +27,7 @@ public class DataIntegrityHandler {
 		final List<DataIntegrityResult> results = getDataIntegrityResultsFromMessage(message);
 
 		results.forEach( result -> {
-			if(null != result){
+			if (null != result) {
 				processDataIntegrityResult(result);
 			}
 		});
