@@ -42,7 +42,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, null));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
 
         assertActualIsExpected();
 
@@ -65,7 +65,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, null));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
 
         assertActualIsExpected();
 
@@ -77,7 +77,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false, null));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
 
         assertActualIsExpected();
     }
@@ -88,7 +88,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, null));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
 
         assertActualIsExpected();
     }
@@ -99,7 +99,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, false, null));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, false, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
 
         assertActualIsExpected();
     }

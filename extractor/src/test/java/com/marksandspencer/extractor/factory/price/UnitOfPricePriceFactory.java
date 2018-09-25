@@ -15,9 +15,7 @@ import java.time.Instant;
 public class UnitOfPricePriceFactory extends AbstractPriceFactory {
 
     public static Price buildPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active, Instant createdTimestamp) {
-        if (createdTimestamp == null) {
-            createdTimestamp = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
-        }
+
 
         final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(createdTimestamp).build());
 
