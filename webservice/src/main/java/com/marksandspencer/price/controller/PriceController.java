@@ -124,7 +124,7 @@ public class PriceController {
 
     // new endpoint for price listing by lastupdated date
 
-	@RequestMapping(value = "/v1/priceListByLastUpdatedDate/", method = RequestMethod.GET, produces = "application/json")
+	@RequestMapping(value = "/v1/priceListByLastUpdatedDate", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),

@@ -110,7 +110,7 @@ public class AcceptanceTest {
 
     private static final String priceListUri = "priceListByStartDate/";
 
-    private static final String priceListByLastUpdatedUri = "priceListByLastUpdatedDate/";
+    private static final String priceListByLastUpdatedUri = "priceListByLastUpdatedDate";
 
     private static final String errorMessage = "test error message that should be output in response body";
 
