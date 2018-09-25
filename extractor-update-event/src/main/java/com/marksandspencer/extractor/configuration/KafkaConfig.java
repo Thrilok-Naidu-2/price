@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
+
 import com.marksandspencer.extractor.kafka.Listener;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -62,4 +63,6 @@ public class KafkaConfig {
     public Listener listener() {
         return new Listener();
     }
+
+
 }

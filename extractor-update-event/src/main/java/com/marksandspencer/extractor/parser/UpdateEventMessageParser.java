@@ -1,14 +1,16 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.AdminPriceLabelUpdateEventMessage;
+import com.marksandspencer.extractor.domain.kafka.EventMessage;
 import com.marksandspencer.extractor.domain.persistence.AdminPrice;
+import com.marksandspencer.extractorevents.parser.MessageParser;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Component;
@@ -17,7 +19,7 @@ import java.time.Instant;
 import java.util.Date;
 
 
-@Qualifier("UpdateEventMessageParser")
+
 @Component
 public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUpdateEventMessage> {
 
@@ -30,6 +32,11 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
     @Autowired
     private MongoTemplate mongoTemplate;
 
+    public UpdateEventMessageParser(String priceCollectionName, MongoTemplate mongoTemplate) {
+        this.priceCollectionName = priceCollectionName;
+        this.mongoTemplate = mongoTemplate;
+    }
+
 
     @Override
     public void parseAndSaveEventMessage(AdminPriceLabelUpdateEventMessage adminPriceLabelUpdateEventMessage) {
@@ -39,7 +46,7 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
     }
 
 
-    public void updatePriceRepo(Instant eventTime, AdminPriceLabelUpdateEventMessage.EventMessage eventMessage) {
+    public void updatePriceRepo(Instant eventTime, EventMessage eventMessage) {
 
         DBCollection priceCollection = mongoTemplate.getCollection(priceCollectionName);
 
