@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
 
-import com.marksandspencer.extractor.kafka.PriceListener;
+import com.marksandspencer.extractor.kafka.Listener;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -60,7 +60,9 @@ public class KafkaConfig {
     }
 
     @Bean
-    public PriceListener listener() {
-        return new PriceListener();
+    public Listener listener() {
+        return new Listener();
     }
+
+
 }

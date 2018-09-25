@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.AdminPriceLabelUpdateEventMess
 
 
 import com.marksandspencer.extractorevents.handler.MessageHandler;
+import com.marksandspencer.extractorevents.kafka.GenericListener;
 import com.marksandspencer.extractorevents.kafka.domain.KafkaEventMessage;
 import com.marksandspencer.extractorevents.parser.MessageParser;
 import com.mongodb.MongoClientOptions;
@@ -87,5 +88,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	public String getString() {
 		return new String();
+	}
+
+
+	//For testing purpose
+	@Bean
+	public GenericListener genericlistener(MessageHandler updateeventmessageHandler) {
+		return new GenericListener(updateeventmessageHandler);
 	}
 }

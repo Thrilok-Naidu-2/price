@@ -4,9 +4,9 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.persistence.Price;
 
 import com.marksandspencer.extractor.factory.PriceFactory;
-import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 
+import com.marksandspencer.extractorevents.kafka.GenericListener;
 import com.marksandspencer.utils.files.FileUtils;
 import org.json.simple.parser.ParseException;
 import org.junit.After;
@@ -59,7 +59,7 @@ public class MessageProcessingAcceptanceTest {
     private PriceRepository priceRepository;
 
     @Autowired
-    private Listener updateEventExtractor;
+    private GenericListener updateEventExtractor;
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -104,7 +104,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldCreatedAdminFromKafkaMessage() throws InterruptedException, ParseException {
+    public void shouldCreateAdminFromKafkaMessage() throws InterruptedException, ParseException {
         createTestPriceDataWithoutAdmin();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
         getUpdateEventResultSet();
