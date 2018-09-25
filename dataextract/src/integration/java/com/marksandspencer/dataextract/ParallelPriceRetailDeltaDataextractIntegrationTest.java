@@ -81,12 +81,9 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
 
     protected void createTestStorePricesAndRetailPrice(final int number, final String idBase, final String nodeId, final String storeId) {
         LocalDate dateAfter = LocalDate.parse("2018-08-31");
-        Instant instantUpdated;
         for (int index = 0; index < number; index++) {
-            RetailPrice price = PriceFactory.createPriceListPriceAndStorePrice(idBase + (index + 1), nodeId, storeId);
             dateAfter = dateAfter.plusDays(index);
-            instantUpdated = dateAfter.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
-            price.getPriceHierarchies().get(0).setLastUpdated(instantUpdated);
+            RetailPrice price = PriceFactory.createPriceListPriceAndStorePrice(idBase + (index + 1), nodeId, storeId, dateAfter);
             retailPriceRepository.save(price);
         }
     }
