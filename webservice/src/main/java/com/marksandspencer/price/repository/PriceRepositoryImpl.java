@@ -20,6 +20,8 @@ public class PriceRepositoryImpl {
 
     private final MongoTemplate mongoTemplate;
 
+    private long TOTAL=0;
+
     @Autowired
     public PriceRepositoryImpl(final MongoTemplate mongoTemplate) {
         this.mongoTemplate = mongoTemplate;
@@ -34,11 +36,10 @@ public class PriceRepositoryImpl {
         } else if (updatedTo.isPresent()) {
             criteria = criteria.and(PRICE_FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo.get()));
         }
-        Query query = new Query();
-        query.addCriteria(criteria).with(pageable);
-        long total = mongoTemplate.count(query, RetailPrice.class);
+        Query query = new Query().addCriteria(criteria).with(pageable);
+       // long total = mongoTemplate.count(query, RetailPrice.class);
         List<RetailPrice> products = mongoTemplate.find(query, RetailPrice.class);
-        return new PageImpl<RetailPrice>(products, pageable, total);
+        return new PageImpl<RetailPrice>(products, pageable, TOTAL);
     }
 
 }
