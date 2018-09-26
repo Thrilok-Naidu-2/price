@@ -144,7 +144,7 @@ public class DownstreamIntegrationTest {
 
 
 	@BeforeClass
-	public static void init() {
+	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
 		Map<String, Object> props = new HashMap<>();
 		props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG,
