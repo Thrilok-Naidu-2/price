@@ -2,90 +2,80 @@ from locust import HttpLocust, TaskSet, task
 import json, random
 import common_lib as lib
 
-productIds = []
-barcodes = []
-strokeNumbers = []
-productDescriptions = []
-hierarchyLevel8Values = set()
+retailPriceListNodelds = ["05"]
+retailStoreNodelds = ["1889"]
+retailPriceListproductIds = []
+retailStoreproductIds = []
+retailOrganizationproductIds = []
+wholesaleNodelds = ["76", "77", "78", "79", "81", "82", "83", "84", "86", "87", "88", "89", "90", "91", "92", "93",
+                    "97", "A2", "A4", "A6", "A7", "A8"]
+minPriceNodelds = ["A9"]
 
-class DexTests(TaskSet):
-
-    @task(1)
-    def product_supply_chain(self):
-        lib.get_http_request(self.client, url="/api/products/v1/context/dataextract/supplyChainMethod")
-
-    @task(1)
-    def product_delivery_data(self):
-        lib.get_http_request(self.client, url="/api/products/v1/context/dataextract/deliveryData")
 
 class WebTests(TaskSet):
-
     def on_start(self):
-        self.product_listing()
+        self.pricelist_listing()
+        self.store_listing()
+        self.organization_listing()
+
+    @task(1)
+    def pricelist_listing(self):
+        response = lib.get_http_request(self.client,
+                                        url="/api/prices/v1/priceListByStartDate/PRICELIST/05?startDate=2012-11-08&endDate=2018-11-08")
+        if retailPriceListproductIds.__len__() is 0:
+            parsed_response = json.loads(response.content)
+            for i in range(len(parsed_response["content"])):
+                retailPriceListproductIds.append(parsed_response["content"][i]["productId"])
+                print("****productIds*****" + retailPriceListproductIds[i]);
+
+    @task(2)
+    def store_listing(self):
+        response = lib.get_http_request(self.client,
+                                        url="/api/prices/v1/priceListByStartDate/STORE/1889?startDate=2012-11-08&endDate=2018-11-08")
+        if retailStoreproductIds.__len__() is 0:
+            parsed_response = json.loads(response.content)
+            for i in range(len(parsed_response["content"])):
+                retailStoreproductIds.append(parsed_response["content"][i]["productId"])
+                print("****productIds*****" + retailStoreproductIds[i]);
 
     @task(3)
-    def product_listing(self):
-        response = lib.get_http_request(self.client, url="/api/products/v1/listing")
-        if productIds.__len__() is 0:
+    def organization_listing(self):
+        response = lib.get_http_request(self.client,
+                                        url="/api/prices/v1/priceListByStartDate/ORGANISATION/1000?startDate=2012-11-08&endDate=2018-11-08")
+        if retailOrganizationproductIds.__len__() is 0:
             parsed_response = json.loads(response.content)
-            for i in range(parsed_response["products"]["listing"]["size"]):
-                productIds.append(parsed_response["products"]["listing"]["content"][i]["productId"])
-                productDescriptions.append(parsed_response["products"]["listing"]["content"][i]["productDescriptions"][0]["textDesc"])
-                try:
-                    barcodes.append(parsed_response["products"]["listing"]["content"][i]["barcodes"]["UPC"])
-                except KeyError:
-                    pass
-                try:
-                    strokeNumbers.append(parsed_response["products"]["listing"]["content"][i]["strokeNumber"])
-                except KeyError:
-                    pass
+            for i in range(len(parsed_response["content"])):
+                retailOrganizationproductIds.append(parsed_response["content"][i]["productId"])
+                print("****productIds*****" + retailOrganizationproductIds[i]);
 
-    @task(12)
-    def product_details_id(self):
-        response = lib.get_http_request(self.client, url="/api/products/v1/id/" + random.choice(productIds), name="/api/products/v1/id/[id]")
+    @task(4)
+    def price_retail_priceList(self):
+        response = lib.get_http_request(self.client, url="/api/prices/v1/" + random.choice(
+            retailPriceListproductIds), name="/api/prices/v1/[productId]")
         parsed_response = json.loads(response.content)
-        try:
-            hierarchyLevel8Values.add(parsed_response["hierarchyLevel8"])
-        except KeyError:
-            pass
 
-    @task(2)
-    def bom_by_product_id(self):
-        lib.get_http_request(self.client, url="/api/products/v1/bom/id/" + random.choice(productIds), name="/api/products/v1/bom/id/[id]")
-
-    @task(2)
-    def product_by_barcode(self):
-        lib.get_http_request(self.client, url="/api/products/v1/details", params={"barcode": random.choice(barcodes)}, name="/api/products/v1/search?barcode=[barcode]")
+    @task(5)
+    def price_retail_(self):
+        response = lib.get_http_request(self.client, url="/api/prices/v1/retailPrice/" + random.choice(
+            retailPriceListproductIds) + "/PRICELIST/" + random.choice(
+            retailPriceListNodelds), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
+        parsed_response = json.loads(response.content)
 
     @task(7)
+    def price_retail_current(self):
+        response = lib.get_http_request(self.client, url="/api/prices/v1/currentRetailPrice/" + random.choice(
+            retailPriceListproductIds) + "/" + random.choice(
+            retailStoreNodelds), name="/api/prices/v1/currentRetailPrice/[productId]/[nodeId]")
+        parsed_response = json.loads(response.content)
+
+    @task(6)
     def product_details_post_ids(self):
-        lib.post_http_request(self.client, url="/api/products/v1/ids", data=json.dumps({"productId": productIds}))
-
-    @task(9)
-    def product_details_post_barcodes(self):
-        lib.post_http_request(self.client, url="/api/products/v1/details/barcodes", data=json.dumps({"barcodes": barcodes}))
-
-    @task(2)
-    def product_details_post_items(self):
-        lib.post_http_request(self.client, url="/api/products/v1/listing/items", data=json.dumps({"hierarchyLevel8": list(hierarchyLevel8Values)}))
-
-    @task(2)
-    def product_details_post_strokes(self):
-        lib.post_http_request(self.client, url="/api/products/v1/listing/strokes", data=json.dumps({"strokeNumber": strokeNumbers}))
-
-    @task(12)
-    def product_search_name(self):
-        lib.get_http_request(self.client, url="/api/products/v1/search", params={"productId": random.choice(productIds)}, name="/api/products/v1/search?productId=[productId]")
-
-class WebsiteUser(HttpLocust):
-    task_set = WebTests
-    # simulated user will wait between executing each task (in ms)
-    min_wait = 3000
-    max_wait = 5000
+        lib.post_http_request(self.client, url="/api/prices/v1/retailPrice/PRICELIST/" + random.choice(
+            retailPriceListNodelds), data=json.dumps({"productIds": retailPriceListproductIds}))
 
 
-class DataextractUser(HttpLocust):
-    task_set = DexTests
-    # simulated user will wait between executing each task (in ms)
-    min_wait = 15000
-    max_wait = 29000
+class WebsiteUser(HttpLocust):   task_set = WebTests  # simulated user will wait between executing each task (in ms)
+
+
+min_wait = 3000
+max_wait = 5000
