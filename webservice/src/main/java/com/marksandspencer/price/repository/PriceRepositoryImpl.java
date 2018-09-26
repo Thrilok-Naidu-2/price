@@ -20,7 +20,7 @@ public class PriceRepositoryImpl {
 
     private final MongoTemplate mongoTemplate;
 
-    private long TOTAL=0;
+    private long total = 0;
 
     @Autowired
     public PriceRepositoryImpl(final MongoTemplate mongoTemplate) {
@@ -39,7 +39,7 @@ public class PriceRepositoryImpl {
         Query query = new Query().addCriteria(criteria).with(pageable);
        // long total = mongoTemplate.count(query, RetailPrice.class);
         List<RetailPrice> products = mongoTemplate.find(query, RetailPrice.class);
-        return new PageImpl<RetailPrice>(products, pageable, TOTAL);
+        return new PageImpl<RetailPrice>(products, pageable, total);
     }
 
 }
