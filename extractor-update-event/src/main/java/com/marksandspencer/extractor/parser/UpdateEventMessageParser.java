@@ -41,7 +41,7 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
     @Override
     public void parseAndSaveEventMessage(AdminPriceLabelUpdateEventMessage adminPriceLabelUpdateEventMessage) {
         logger.info("Parsing message with eventId: " + adminPriceLabelUpdateEventMessage.getEventId());
-        adminPriceLabelUpdateEventMessage.getEventMessages().forEach(eventmessage -> updatePriceRepo(adminPriceLabelUpdateEventMessage.getEventTime(), eventmessage));
+        adminPriceLabelUpdateEventMessage.getEventMessages().forEach(eventMessage -> updatePriceRepo(adminPriceLabelUpdateEventMessage.getEventTime(), eventMessage));
 
     }
 
@@ -58,21 +58,17 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
         final BasicDBObject adminUpdateDbo = new BasicDBObject();
 
         if (AdminPrice.LabelType.fromValue(eventMessage.getLabelType()) == null) {
-            logger.error(eventMessage.getLabelType() + " is not a supported label type.");
+            throw new IllegalArgumentException(eventMessage.getLabelType() + " is not a supported label type.");
         }
         MDC.put("productId", eventMessage.getProductId());
         MDC.put("labelType", eventMessage.getLabelType());
 
         adminDbo.put("labelType", eventMessage.getLabelType());
-        adminDbo.put("lastUpdatedTimeStamp", convertInstantToMongoDate(eventTime));
+        adminDbo.put("lastUpdatedTimeStamp", Date.from(eventTime));
         adminRootDbo.put("adminPrice", adminDbo);
         adminUpdateDbo.append("$set", adminRootDbo);
         logger.info("Updated price admin from event message : " +   eventMessage.getProductId() );
         priceCollection.update(queryDbo, adminUpdateDbo, true, false);
-    }
-
-    private Date convertInstantToMongoDate(final Instant instant) {
-        return Date.from(instant);
     }
 
 }

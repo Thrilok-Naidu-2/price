@@ -76,7 +76,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 
 	@Bean
-	MessageHandler updateeventmessageHandler(MessageParser parser, KafkaEventMessage kafkaEventMessage) {
+	MessageHandler updateEventMessageHandler(MessageParser parser, KafkaEventMessage kafkaEventMessage) {
 		return new MessageHandler(parser, kafkaEventMessage);
 	}
 
@@ -93,7 +93,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	//For testing purpose
 	@Bean
-	public GenericListener genericlistener(MessageHandler updateeventmessageHandler) {
-		return new GenericListener(updateeventmessageHandler);
+	public GenericListener genericListener(MessageHandler updateEventMessageHandler) {
+		return new GenericListener(updateEventMessageHandler);
 	}
 }
