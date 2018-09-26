@@ -86,7 +86,6 @@ public class PriceAssembler {
 	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final PriceHierarchy existingPriceHierarchy) {
 
 		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
-
 		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList().stream()
 				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice))
 				.collect(Collectors.toList());
@@ -97,19 +96,25 @@ public class PriceAssembler {
 
 	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
 		final PriceByUnitOfPrice newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
-
-		final List<PriceByCurrency> updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency());
-
-		return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
+		List<PriceByCurrency> updatedPriceByCurrencyList;
+		if (newPriceByUnitOfPrice != null) {
+			updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency());
+			return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
+		} else {
+			logger.warn("More than one price by unit of price found for price creation");
+			PriceByUnitOfPrice priceByUnitOfPrice = newPricesByUnitOfPrice.get(0);
+			updatedPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
+			return createPriceByUnitOfPrice(priceByUnitOfPrice, updatedPriceByCurrencyList);
+		}
 	}
 
-	private PriceByUnitOfPrice createPriceByUnitOfPrice(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByCurrency> updatedPriceByCurrencyList) {
-		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
-		priceByUnitOfPrice.setUnitOfPrice(existingPriceByUnitOfPrice.getUnitOfPrice());
-		priceByUnitOfPrice.setActive(existingPriceByUnitOfPrice.isActive());
-		priceByUnitOfPrice.setPriceByCurrency(updatedPriceByCurrencyList);
+	private PriceByUnitOfPrice createPriceByUnitOfPrice(final PriceByUnitOfPrice priceByUnitOfPrice, final List<PriceByCurrency> updatedPriceByCurrencyList) {
+		final PriceByUnitOfPrice updatedPriceByUnitOfPrice = new PriceByUnitOfPrice();
+		updatedPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
+		updatedPriceByUnitOfPrice.setActive(priceByUnitOfPrice.isActive());
+		updatedPriceByUnitOfPrice.setPriceByCurrency(updatedPriceByCurrencyList);
 
-		return priceByUnitOfPrice;
+		return updatedPriceByUnitOfPrice;
 	}
 
 	public PriceByUnitOfPrice filterUnitOfPriceList(final PriceEnums.UnitOfPrice unitOfPrice, final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {

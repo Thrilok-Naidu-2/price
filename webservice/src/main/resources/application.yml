@@ -45,7 +45,6 @@ kafka:
       basePriceUrl: price-service-local.dev.platform.mnscorp.net:8080
 
 eventhub:
-  sendEvents: true
   sendAdminPriceLabelUpdateEvent: true
   sasKeyName: es
   storageAccountName: es-dev-eventhub
