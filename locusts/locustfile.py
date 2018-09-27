@@ -12,6 +12,33 @@ wholesaleNodelds = ["76", "77", "78", "79", "81", "82", "83", "84", "86", "87", 
 minPriceNodelds = ["A9"]
 
 
+class DexTests(TaskSet):
+
+    @task(1)
+    def price_retail(self):
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/retail?nodeId=21")
+
+    @task(1)
+    def price_wholesale(self):
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/wholesale?nodeId=88")
+
+    @task(1)
+    def price_minprice(self):
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/minPrice?nodeId=A9")
+
+    @task(1)
+    def price_retail_deltas(self):
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/retail/deltas?nodeId=21&updatedSince=2017-11-08T16:39:45Z")
+
+    @task(1)
+    def price_wholesale_deltas(self):
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/wholesale/deltas?nodeId=88&updatedSince=2017-11-08T16:39:45Z")
+
+    @task(1)
+    def price_minprice_deltas(self):
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/minPrice/deltas?nodeId=A9&updatedSince=2017-11-08T16:39:45Z")
+
+
 class WebTests(TaskSet):
     def on_start(self):
         self.pricelist_listing()
@@ -26,7 +53,7 @@ class WebTests(TaskSet):
             parsed_response = json.loads(response.content)
             for i in range(len(parsed_response["content"])):
                 retailPriceListproductIds.append(parsed_response["content"][i]["productId"])
-                print("****productIds*****" + retailPriceListproductIds[i]);
+                print("****PriceList productIds*****" + retailPriceListproductIds[i]);
 
     @task(2)
     def store_listing(self):
@@ -36,7 +63,7 @@ class WebTests(TaskSet):
             parsed_response = json.loads(response.content)
             for i in range(len(parsed_response["content"])):
                 retailStoreproductIds.append(parsed_response["content"][i]["productId"])
-                print("****productIds*****" + retailStoreproductIds[i]);
+                print("****Store productIds*****" + retailStoreproductIds[i]);
 
     @task(3)
     def organization_listing(self):
@@ -46,7 +73,7 @@ class WebTests(TaskSet):
             parsed_response = json.loads(response.content)
             for i in range(len(parsed_response["content"])):
                 retailOrganizationproductIds.append(parsed_response["content"][i]["productId"])
-                print("****productIds*****" + retailOrganizationproductIds[i]);
+                print("****Organization productIds*****" + retailOrganizationproductIds[i]);
 
     @task(4)
     def price_retail_priceList(self):
@@ -64,7 +91,7 @@ class WebTests(TaskSet):
     @task(7)
     def price_retail_current(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/currentRetailPrice/" + random.choice(
-            retailPriceListproductIds) + "/" + random.choice(
+            retailStoreproductIds) + "/" + random.choice(
             retailStoreNodelds), name="/api/prices/v1/currentRetailPrice/[productId]/[nodeId]")
         parsed_response = json.loads(response.content)
 
@@ -74,8 +101,15 @@ class WebTests(TaskSet):
             retailPriceListNodelds), data=json.dumps({"productIds": retailPriceListproductIds}))
 
 
-class WebsiteUser(HttpLocust):   task_set = WebTests  # simulated user will wait between executing each task (in ms)
+class WebsiteUser(HttpLocust):
+    task_set = WebTests
+    # simulated user will wait between executing each task (in ms)
+    min_wait = 3000
+    max_wait = 5000
 
 
-min_wait = 3000
-max_wait = 5000
+class DataextractUser(HttpLocust):
+    task_set = DexTests
+    # simulated user will wait between executing each task (in ms)
+    min_wait = 15000
+    max_wait = 29000
