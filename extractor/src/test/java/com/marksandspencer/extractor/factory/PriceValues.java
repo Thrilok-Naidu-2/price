@@ -149,6 +149,8 @@ public final class PriceValues {
 
     public static final String STORE_ID = "2148";
 
+    public static final String GLN = "001001001";
+
     public static final String NODE_ID_STORE = "000000" + STORE_ID;
 
     public static final String SITE_REFERENCE_PRICE_LIST_WHOLESALE = "Z531";

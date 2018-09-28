@@ -14,6 +14,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
+import net.logstash.logback.encoder.org.apache.commons.lang.StringUtils;
 import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -92,7 +93,14 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 
         final PriceEnums.Level priceLevel = getPriceLevel(nodeId);
 
+
+        if (priceLevel == PriceEnums.Level.STORE) {
+            String sapSiteCode = StringUtils.right(pricedArticle.getSiteNo(), 4);
+            priceHierarchy.setSapSiteCode(sapSiteCode);
+        }
+
         priceHierarchy.setLevel(priceLevel);
+
         final String baseUom = pricedArticle.getBaseUom();
 
         final List<? extends UnitOfPrice> uoms = pricedArticle.getUoms();

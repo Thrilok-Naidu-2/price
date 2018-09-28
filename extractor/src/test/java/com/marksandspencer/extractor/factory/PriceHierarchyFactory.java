@@ -49,6 +49,26 @@ public class PriceHierarchyFactory {
 		return priceHierarchy;
 	}
 
+	public static PriceHierarchy buildStorePriceHierarchy(final String nodeId, final String gln, final Instant lastUpdated, final PriceEnums.Level level, final PriceByUnitOfPrice... pricesByUnitOfPrice) {
+		final PriceHierarchy priceHierarchy = buildPriceHierarchy(pricesByUnitOfPrice);
+		priceHierarchy.setNodeId(gln);
+		priceHierarchy.setLastUpdated(lastUpdated);
+		priceHierarchy.setLevel(level);
+		priceHierarchy.setSapSiteCode(nodeId);
+		return priceHierarchy;
+	}
+
+	public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final String gln, final Instant lastUpdated, final PriceInfo... priceInfos) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyForVkA0(priceInfos);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		final PriceHierarchy storePriceHierarchy =  buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
+		storePriceHierarchy.setSapSiteCode(hierarchyType);
+		storePriceHierarchy.setNodeId(gln);
+		return storePriceHierarchy;
+
+	}
+
+
 	public static PriceHierarchy buildFilteredPriceWithOutletSite() {
 		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactoryBuilder.buildPriceInfo()));
 		return buildPriceHierarchy(NODE_ID_Z205, priceByUnitOfPrice);
@@ -136,17 +156,10 @@ public class PriceHierarchyFactory {
 		return buildPriceListPriceHierarchy(NODE_ID_Z531, lastUpdated, priceInfos);
 	}
 
-	public static PriceHierarchy buildStorePriceHierarchy(final String hierarchyType, final Instant lastUpdated, final PriceInfo... priceInfos) {
-		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyForVkA0(priceInfos);
-		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
-		return buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
-
-	}
-
-	public static PriceHierarchy buildStorePriceHierarchyWithoutMergedPriceInfo(final String hierarchyType, final Instant lastUpdated, final PriceInfo... priceInfos) {
+	public static PriceHierarchy buildStorePriceHierarchyWithoutMergedPriceInfo(final String nodeId, final String gln, final Instant lastUpdated, final PriceInfo... priceInfos) {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(priceInfos);
 		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
-		return buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
+		return buildStorePriceHierarchy(nodeId, gln, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
 
 	}
 
@@ -194,11 +207,11 @@ public class PriceHierarchyFactory {
 		return buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
 	}
 
-	public static PriceHierarchy buildMulticurrencyStorePriceHierarchyWithVkA0(final String hierarchyType, final Instant lastUpdated, final String extraCurrency, final PriceInfo priceInfo, final PriceInfo alternateCurrencyPriceInfo) {
+	public static PriceHierarchy buildMulticurrencyStorePriceHierarchyWithVkA0(final String hierarchyType, final String gln, final Instant lastUpdated, final String extraCurrency, final PriceInfo priceInfo, final PriceInfo alternateCurrencyPriceInfo) {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyForVkA0(priceInfo);
 		final PriceByCurrency priceBySecondCurrency = PriceByCurrencyFactory.buildPriceByCurrencyForVkA0(extraCurrency, alternateCurrencyPriceInfo);
 		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency, priceBySecondCurrency);
-		return buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
+		return buildStorePriceHierarchy(hierarchyType, gln, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
 	}
 
 	public static PriceHierarchy buildNonContiguousPriceHierarchy() {

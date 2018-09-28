@@ -2,7 +2,9 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.factory.CacheLoaderFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
@@ -49,6 +51,9 @@ public abstract class AbstractPriceParserTest {
         };
     }
 
+    protected static List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache;
+
+
     @Before
     public void setup() throws Exception {
         MockitoAnnotations.initMocks(this);
@@ -57,6 +62,8 @@ public abstract class AbstractPriceParserTest {
 
         forMessageType(messageType);
         when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
+        glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
+
     }
 
     private void setupM032Service() throws Exception {
