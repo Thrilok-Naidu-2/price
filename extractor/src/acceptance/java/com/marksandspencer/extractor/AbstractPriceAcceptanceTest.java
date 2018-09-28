@@ -193,8 +193,6 @@ public abstract class AbstractPriceAcceptanceTest {
 
     protected void assertActualIsExpected() {
         final Price actual = findByArticleNo(articleNo);
-        System.out.println(actual);
-        System.out.println(expected);
         assertObjectsHaveSameData(expected, actual);
     }
 
