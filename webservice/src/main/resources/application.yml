@@ -14,7 +14,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_test_recon
+      collectionName: Price_v14
       wholesalePriceCollectionName: Price_Wholesale_v12
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -67,7 +67,7 @@ spring:
     bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
     timeout: 10000
     topic: AdminPriceLabelUpdate_dev
-    sendAdminPriceLabelChangeEvent: true
+    sendAdminPriceLabelChangeEvent: false
     handler:
         basePriceUrl: price-service.dev.platform.mnscorp.net
 
