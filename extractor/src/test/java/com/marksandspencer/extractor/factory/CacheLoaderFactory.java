@@ -9,12 +9,12 @@ public class CacheLoaderFactory {
 
     public static List<GlnToSapSiteCodeCache> getGlnToSapSiteCode() {
         GlnToSapSiteCodeCache glnToSapSiteCodeCache = new GlnToSapSiteCodeCache();
-        glnToSapSiteCodeCache.setId("001001001");
-        glnToSapSiteCodeCache.setValue("2148");
+        glnToSapSiteCodeCache.setId(PriceValues.GLN);
+        glnToSapSiteCodeCache.setValue(PriceValues.STORE_ID);
 
         GlnToSapSiteCodeCache glnToSapSiteCodeCache1 = new GlnToSapSiteCodeCache();
-        glnToSapSiteCodeCache1.setId("002001002");
-        glnToSapSiteCodeCache1.setValue("000456");
+        glnToSapSiteCodeCache1.setId(PriceValues.GLN_1);
+        glnToSapSiteCodeCache1.setValue(PriceValues.STORE_ID_1);
 
         List<GlnToSapSiteCodeCache> glnToSapSiteCodeCacheList = new ArrayList<>();
         glnToSapSiteCodeCacheList.add(glnToSapSiteCodeCache);

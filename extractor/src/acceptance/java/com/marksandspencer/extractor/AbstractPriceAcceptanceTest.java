@@ -99,9 +99,9 @@ public abstract class AbstractPriceAcceptanceTest {
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-    private final String TEST_NODE_ID = "001001001";
+    private final String TEST_NODE_ID = PriceValues.GLN;
 
-    private final String TEST_SAP_SITE_CODE = "2148";
+    private final String TEST_SAP_SITE_CODE = PriceValues.STORE_ID;
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
