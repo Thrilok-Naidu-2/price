@@ -63,13 +63,13 @@ spring:
       authentication-database: admin
       collectionName: Price_v23
       wholesalePriceCollectionName: Price_Wholesale_v16
-  kafka:
-    bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-    timeout: 10000
-    topic: AdminPriceLabelUpdate_dev
-    sendAdminPriceLabelChangeEvent: false
-    handler:
-        basePriceUrl: price-service.dev.platform.mnscorp.net
+kafka:
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: AdminPriceLabelUpdate_dev
+  sendAdminPriceLabelChangeEvent: false
+  handler:
+      basePriceUrl: price-service.dev.platform.mnscorp.net
 
 security:
   azureConn: true
