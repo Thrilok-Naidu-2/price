@@ -80,7 +80,7 @@ spring:
       port: 27017
       username: botman
       database: dev-es-0001
-      collectionName: Price_v21
+      collectionName: Price_v24
       authentication-database: admin
 
 security:
