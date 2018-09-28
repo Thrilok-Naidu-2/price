@@ -1,0 +1,8 @@
+{
+  "eventId":"fe40f8dc-fc28-42e6-9381-252906a027c7",
+  "eventName":"AdminPriceLabelUpdate",
+  "eventType":"UPDATE",
+  "eventUrl":"localhost:8080/api/prices/v1/admin/labelType/",
+  "eventTime":"2018-09-05T08:42:21Z",
+  "eventMessages":[{"productId":"000000000000000001","labelType":"N"}]
+}
