@@ -7,6 +7,8 @@ import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
+import com.marksandspencer.price.domain.event.AdminPriceLabelUpdateEvent;
+import com.marksandspencer.price.domain.event.EventType;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
@@ -17,24 +19,33 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
+import org.apache.kafka.clients.producer.KafkaProducer;
+import org.apache.kafka.clients.producer.ProducerConfig;
+import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Ignore;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.kafka.support.serializer.JsonSerializer;
+import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static java.util.Arrays.asList;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-
 
 
 /**
@@ -68,6 +79,11 @@ public class DownstreamIntegrationTest {
 
 	@LocalServerPort
 	private int port;
+
+	@ClassRule
+	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+
+	private static KafkaProducer kafkaProducer;
 
 	private String path;
 
@@ -124,6 +140,23 @@ public class DownstreamIntegrationTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
+	private static final String EVENT_URL = "/api/prices/v1/admin/labelType";
+
+
+	@BeforeClass
+	public static void setUpBeforeClass() throws Exception {
+		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+		Map<String, Object> props = new HashMap<>();
+		props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG,
+				embeddedKafka.getBrokersAsString());
+		props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG,
+				StringSerializer.class);
+		props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG,
+				JsonSerializer.class);
+		props.put(ProducerConfig.ACKS_CONFIG, "all");
+
+		kafkaProducer = new KafkaProducer<>(props);
+	}
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
@@ -159,6 +192,16 @@ public class DownstreamIntegrationTest {
 		}
 	}
 
+	private AdminPriceLabelUpdateEvent buildAdminPriceLabelUpdateEvent() {
+		AdminPriceLabelUpdateEvent adminPriceLabelUpdateEvent = new AdminPriceLabelUpdateEvent();
+		adminPriceLabelUpdateEvent.setEventId("id1");
+		adminPriceLabelUpdateEvent.setEventTime(Instant.now());
+		adminPriceLabelUpdateEvent.setEventType(EventType.UPDATE.toString());
+		adminPriceLabelUpdateEvent.setEventMessages(asList(new AdminPriceLabelUpdateEvent.EventMessage("1234", "J")));
+		adminPriceLabelUpdateEvent.setEventUrl(EVENT_URL);
+		return adminPriceLabelUpdateEvent;
+	}
+
 	@Test
 	public void getsPriceById() {
 		given().config(relaxedValidationConfig).get(path + V1 + retailPrice.getProductId())
@@ -175,7 +218,6 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
 	}
 
-	@Ignore
 	@Test
 	public void postsLabelTypeById() {
 		given()
