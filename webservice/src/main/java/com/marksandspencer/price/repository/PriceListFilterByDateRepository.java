@@ -2,6 +2,7 @@ package com.marksandspencer.price.repository;
 
 import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.utils.datetime.DateUtils;
+import org.bson.Document;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
@@ -41,7 +42,8 @@ public class PriceListFilterByDateRepository {
                 Date.from(DateUtils.parseLocalDateToInstant(startDate)), Date.from(DateUtils.parseLocalDateToInstant(endDate)));
 
         final List<PriceListingByStartDate> priceInfoList = getPriceInfoList(unwindAndMatchOperations, pageable);
-        final long totalCount = getTotalCount(unwindAndMatchOperations);
+        //final long totalCount = getTotalCount(unwindAndMatchOperations);
+        final long totalCount = 0;
 
         return new PageImpl<>(priceInfoList, pageable, totalCount);
     }
@@ -64,14 +66,18 @@ public class PriceListFilterByDateRepository {
     private long getTotalCount(List<AggregationOperation> unwindAndMatchOperations) {
         List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
         operations.add(count().as("count"));
-       // Document document = mongoTemplate.aggregate(newAggregation(operations), collectionName, Document.class).getUniqueMappedResult();
-        //Long count = Long.parseLong(document.get("count").toString());
-       // return count;
-        return 0;
+        Document document = mongoTemplate.aggregate(newAggregation(operations), collectionName, Document.class).getUniqueMappedResult();
+        Long count = Long.parseLong(document.get("count").toString());
+        return count;
     }
 
     private List<AggregationOperation> getUnwindAndMatchOperations(String nodeId, Date startDate, Date endDate) {
+
         return Arrays.asList(
+                match(Criteria.where("priceHierarchies").elemMatch(Criteria.where("nodeId").is(nodeId).orOperator(
+                        Criteria.where("priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList.validFrom").gte(startDate).lte(endDate),
+                        Criteria.where("priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList.validFrom").gte(startDate).lte(endDate)
+                ))),
                 unwind("$priceHierarchies"),
                 match(Criteria.where("priceHierarchies.nodeId").is(nodeId)),
                 unwind("$priceHierarchies.priceByUnitOfPriceList"),
