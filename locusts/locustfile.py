@@ -2,7 +2,7 @@ from locust import HttpLocust, TaskSet, task
 import json, random
 import common_lib as lib
 
-retailPriceListNodelds = ["05"]
+retailPriceListNodelds = ["05","21","09"]
 retailStoreNodelds = ["1889"]
 retailPriceListproductIds = []
 retailStoreproductIds = []
@@ -16,27 +16,27 @@ class DexTests(TaskSet):
 
     @task(1)
     def price_retail(self):
-        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/retail?nodeId=21")
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/retail?nodeId=" + random.choice(retailPriceListNodelds))
 
     @task(1)
     def price_wholesale(self):
-        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/wholesale?nodeId=88")
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/wholesale?nodeId=" + random.choice(wholesaleNodelds))
 
     @task(1)
     def price_minprice(self):
-        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/minPrice?nodeId=A9")
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/minPrice?nodeId=" + random.choice(minPriceNodelds))
 
     @task(1)
     def price_retail_deltas(self):
-        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/retail/deltas?nodeId=21&updatedSince=2017-11-08T16:39:45Z")
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/retail/deltas?nodeId=" + random.choice(retailPriceListNodelds) + "&updatedSince=2017-11-08T16:39:45Z")
 
     @task(1)
     def price_wholesale_deltas(self):
-        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/wholesale/deltas?nodeId=88&updatedSince=2017-11-08T16:39:45Z")
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/wholesale/deltas?nodeId=" + random.choice(wholesaleNodelds) + "&updatedSince=2017-11-08T16:39:45Z")
 
     @task(1)
     def price_minprice_deltas(self):
-        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/minPrice/deltas?nodeId=A9&updatedSince=2017-11-08T16:39:45Z")
+        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/minPrice/deltas?nodeId=" + random.choice(minPriceNodelds) + "&updatedSince=2017-11-08T16:39:45Z")
 
 
 class WebTests(TaskSet):
