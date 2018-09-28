@@ -53,6 +53,7 @@ public class PriceAssembler {
 		mergedPriceHierarchy.setNodeId(priceHierarchy.getNodeId());
 		mergedPriceHierarchy.setLastUpdated(priceHierarchy.getLastUpdated());
 		mergedPriceHierarchy.setLevel(priceHierarchy.getLevel());
+		mergedPriceHierarchy.setSapSiteCode(priceHierarchy.getSapSiteCode());
 		mergedPriceHierarchy.setPriceByUnitOfPriceList(mergedPriceByUnitOfPrice);
 		return mergedPriceHierarchy;
 	}
@@ -147,6 +148,7 @@ public class PriceAssembler {
 		PriceHierarchy priceHierarchy = new PriceHierarchy();
 		priceHierarchy.setNodeId(newPriceHierarchy.getNodeId());
 		priceHierarchy.setLevel(newPriceHierarchy.getLevel());
+		priceHierarchy.setSapSiteCode(newPriceHierarchy.getSapSiteCode());
 		priceHierarchy.setLastUpdated(newPriceHierarchy.getLastUpdated());
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchies.add(priceHierarchy);

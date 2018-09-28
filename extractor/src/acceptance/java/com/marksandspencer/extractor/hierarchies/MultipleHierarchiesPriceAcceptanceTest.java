@@ -20,7 +20,6 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
     private static final String FILENAME_PRICES_STORE = "sample-price-store.xml";
 
-   
     @Test
     public void shouldSavePrice_PriceListOrganisation() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
