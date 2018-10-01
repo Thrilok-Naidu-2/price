@@ -36,8 +36,8 @@ public abstract class PriceRetriever {
     protected boolean shouldGetParentHierarchyPrices;
 
     public RetailPrice getPrice(final String productId, final String nodeId) {
-        final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? nodeId : requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
-        System.out.println(productId + "       " + nodeId);
+       // final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? nodeId : requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
+        final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? (requiresMappedGln() ? getMappedGln(nodeId) : nodeId) : nodeId;
         final RetailPrice price = repository.findByProductIdAndNodeId(productId, mappedNodeId);
         RetailPrice filteredPrice = null;
         if (isAvailablePrice(price)) {
@@ -51,7 +51,8 @@ public abstract class PriceRetriever {
     }
 
     public List<RetailPrice> getPrices(final List<String> productIds, final String nodeId) {
-        final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? nodeId : requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
+//        final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? nodeId : requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
+        final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? (requiresMappedGln() ? getMappedGln(nodeId) : nodeId) : nodeId;
         final List<RetailPrice> priceList = repository.findByProductIdInAndNodeId(productIds, mappedNodeId);
         final List<RetailPrice> filteredPriceList = priceHelper.filterPricesByNodeId(priceList, mappedNodeId);
         if (!CommonUtils.areListsWithEqualSize(productIds, filteredPriceList) && shouldGetParentHierarchyPrices) {
@@ -62,6 +63,8 @@ public abstract class PriceRetriever {
     }
 
     protected abstract boolean requiresMappedNodeId();
+
+    protected abstract boolean requiresMappedGln();
 
     protected abstract String getMappedNodeId(final String nodeId);
 

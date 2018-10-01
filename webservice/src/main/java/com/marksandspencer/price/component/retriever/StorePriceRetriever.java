@@ -12,6 +12,8 @@ public class StorePriceRetriever extends PriceRetriever {
 
     private static boolean REQUIRES_MAPPED_NODE_ID = true;
 
+    private static boolean REQUIRES_MAPPED_GLN = true;
+
     public StorePriceRetriever(final PriceRepository repository, final WholesalePriceRepository wholesalePriceRepository,
                                final PriceHelper priceHelper, final PriceRetrieverFactory priceRetrieverFactory, final boolean shouldGetParentHierarchyPrices, final PriceListFilterByDateRepository priceListFilterByDateRepo) {
         this.repository = repository;
@@ -25,6 +27,10 @@ public class StorePriceRetriever extends PriceRetriever {
 
     protected boolean requiresMappedNodeId() {
         return REQUIRES_MAPPED_NODE_ID;
+    }
+
+    protected boolean requiresMappedGln() {
+        return REQUIRES_MAPPED_GLN;
     }
 
     protected String getMappedNodeId(final String nodeId) {

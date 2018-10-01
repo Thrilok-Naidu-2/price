@@ -12,6 +12,8 @@ public class OrganisationPriceRetriever extends PriceRetriever {
 
     private static boolean REQUIRES_MAPPED_NODE_ID = false;
 
+    private static boolean REQUIRES_MAPPED_GLN = false;
+
     public OrganisationPriceRetriever(final PriceRepository repository, final  WholesalePriceRepository wholesalePriceRepository, final PriceHelper priceHelper,
                                       final PriceRetrieverFactory priceRetrieverFactory, final boolean shouldGetParentHierarchyPrices, final PriceListFilterByDateRepository priceListFilterByDateRepo) {
         this.repository = repository;
@@ -24,6 +26,10 @@ public class OrganisationPriceRetriever extends PriceRetriever {
 
     protected boolean requiresMappedNodeId() {
         return REQUIRES_MAPPED_NODE_ID;
+    }
+
+    protected boolean requiresMappedGln() {
+        return REQUIRES_MAPPED_GLN;
     }
 
     protected String getMappedNodeId(final String nodeId) {

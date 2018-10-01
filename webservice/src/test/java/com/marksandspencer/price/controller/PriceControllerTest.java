@@ -83,7 +83,7 @@ public class PriceControllerTest {
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
-    private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapStorePrice(PriceFactory.getStorePrice(), Constant.GLN, Constant.SAP_SITE_CODE);
+    private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapStorePrice(PriceFactory.getStorePrice(), Constant.SAP_SITE_CODE);
 
     private static final Price PRICE_2 = PriceMapper.mapPrice(PriceFactory.getPrice(PRODUCT_ID_2));
 
