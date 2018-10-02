@@ -44,23 +44,6 @@ documentation:
 resourceTypes: 
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
-/{productId}:
-  description: |
-    This returns the price records of a particular product.
-  uriParameters:
-    productId:
-      displayName: Product Id
-      required: true
-      example: "000000060000717004"
-  get:
-    securedBy: basic
-    is: [with-common-error-responses-json]
-    responses:
-      200:
-        body:
-          application/json:
-            type: !include responses/get-price-200.schema.json
-            example: !include responses/get-price-200.example.json
 /currentRetailPrice:
   description: |
     This returns the price records of a particular product in a store on a given date:
@@ -265,7 +248,7 @@ traits: !include common/common-traits.yaml
               example: |
                 { "message" : "No characteristics with product Id found" }
   /labelType/{productId}:
-    description: Update outlet price label type of product by productId
+    description: Update outlet price label type of product by productId. Emits the AdminPriceLabelUpdate event to the Azure event hub.Consumers interested in this event needs to create a listener for the event.
     type: general-types
     uriParameters:
       productId:
