@@ -149,7 +149,7 @@ public class AdminPriceControllerTest {
     }
 
     @Test
-    public void shouldReturn404IfAdminPriceLabelUpdateFail() {
+    public void shouldReturn500IfAdminPriceLabelUpdateFail() {
 
 
         when(adminPriceService.updateLabelType(PRODUCT_ID, LABEL_TYPE)).thenThrow(new EventMessageHandlerException(EVENT_UPDATE_ERROR_MESSAGE));
@@ -157,7 +157,7 @@ public class AdminPriceControllerTest {
         withRequest(PATH, POST_LABEL_TYPE_PATH + PRODUCT_ID);
         withRequest(BODY, POST_LABEL_TYPE_BODY_JSON);
 
-        expect(STATUS_CODE, "404");
+        expect(STATUS_CODE, "500");
         expect(SCHEMA, CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON);
 
         postAndExpectJsonResponse();
