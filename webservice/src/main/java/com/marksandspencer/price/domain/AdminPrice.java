@@ -1,5 +1,6 @@
 package com.marksandspencer.price.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
@@ -21,7 +22,8 @@ public class AdminPrice {
 	@Field(value = "labelType")
 	private String labelType;
 
-	@JsonProperty
+	@Field(value = "lastUpdatedTimeStamp")
+	@JsonIgnore
 	private Instant lastUpdatedTimeStamp;
 
 	public String getLabelType() {
