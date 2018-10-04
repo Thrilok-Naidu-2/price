@@ -9,6 +9,7 @@ minPriceNodelds = ["A9"]
 retailPriceListproductIds = []
 retailStoreproductIds = []
 minPriceproductIds = []
+wholesaleProductId = "000000000060160591"
 
 
 class DexTests(TaskSet):
@@ -116,8 +117,8 @@ class WebTests(TaskSet):
 
     @task(9)
     def price_retail_(self):
-        response = lib.get_http_request(self.client, url="/api/prices/v1/wholesalePrice/" + random.choice(
-            retailPriceListproductIds) + "/PRICELIST/" + random.choice(
+        response = lib.get_http_request(self.client, url="/api/prices/v1/wholesalePrice/" +
+            wholesaleProductId + "/PRICELIST/" + random.choice(
             wholesaleNodelds), name="/api/prices/v1/wholesalePrice/[productId]/[level]/[nodeId]")
         parsed_response = json.loads(response.content)
 
