@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.FailSafeProcessor;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.RetailPriceExtractQueries;
 import com.marksandspencer.dataextract.service.ChunkedAsyncExtractor;
@@ -71,9 +72,10 @@ public class RetailPriceExtractConfig {
 
 	@Bean
 	public ResponseBuilder retailPriceResponseBuilder(DataExtractTimeUtils retailPriceExtractDataExtractTimeUtils,
+													  ParallelDataExtractUtils parallelDataExtractUtils,
 													  @Qualifier(value = "retailPriceBlobManagerJson") BlobManager retailPriceBlobManagerJson,
 													  @Qualifier(value = "retailPriceBlobManagerZipped") BlobManager retailPriceBlobManagerZipped) {
-		return new ResponseBuilder(retailPriceExtractDataExtractTimeUtils, retailPriceBlobManagerJson, retailPriceBlobManagerZipped);
+		return new ResponseBuilder(retailPriceExtractDataExtractTimeUtils, parallelDataExtractUtils, retailPriceBlobManagerJson, retailPriceBlobManagerZipped);
 	}
 
 	@Bean

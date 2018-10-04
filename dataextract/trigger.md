@@ -9,3 +9,4 @@ trigger build for dataextract after the cluster issue fix
 trigger integration test
 trigger for collection change
 trigger a build
+trigger a build for zmsp changes

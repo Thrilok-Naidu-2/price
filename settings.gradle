@@ -4,5 +4,7 @@ include 'dataextract'
 include 'stackTest'
 include 'webservice-meta'
 include 'extractor-data-integrity'
+include 'extractor-update-event'
 rootProject.name = 'price-service'
+
 

@@ -13,4 +13,4 @@
 * new NEW api console for data extract urls
 * new API console for min price node 3
 * API console for effective from story 3
-* Trigger for refreshed dex example
+* Trigger for refreshed dex example 2

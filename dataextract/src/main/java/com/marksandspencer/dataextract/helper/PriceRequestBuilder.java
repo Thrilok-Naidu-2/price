@@ -24,6 +24,7 @@ public class PriceRequestBuilder {
 
     private PriceProcessorHelper priceProcessorHelper;
 
+    private String updatedSince = null;
 
     public PriceRequestBuilder(ParallelPriceQueryHelper parallelPriceQueryHelper, PriceProcessorHelper priceProcessorHelper) {
         this.parallelPriceQueryHelper = parallelPriceQueryHelper;
@@ -55,8 +56,13 @@ public class PriceRequestBuilder {
         return this;
     }
 
+    public PriceRequestBuilder updatedSince(final String updatedSince) {
+        this.updatedSince = updatedSince;
+        return this;
+    }
+
     public PriceRequest build() {
-        String query = buildQuery(nodeId, queryType, isStorePrice);
+        String query = buildQuery(nodeId, queryType, isStorePrice, updatedSince);
         String allowDiskUse = setAllowDiskUse(queryType);
         return buildPriceRequest(query, allowDiskUse);
     }
@@ -73,15 +79,25 @@ public class PriceRequestBuilder {
         return  priceRequest;
     }
 
-    private String buildQuery(String nodeId, String queryType, boolean isStorePrice) {
+    private String buildQuery(String nodeId, String queryType, boolean isStorePrice, String updatedSince) {
         String dbQuery = null;
-        if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID) && isStorePrice) {
-            String nodeIds = priceProcessorHelper.getStoresForPriceListAndPriceList(nodeId);
-            dbQuery =  parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(nodeIds);
-        } else if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID) && !isStorePrice) {
-            dbQuery =   parallelPriceQueryHelper.getQueryForPriceListId(nodeId);
-        } else if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.COSTPRICE)) {
-            dbQuery = parallelPriceQueryHelper.getQueryForCostPrice();
+        boolean isDeltaPrice = null != updatedSince;
+        if (isDeltaPrice) {
+            if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID) && isStorePrice) {
+                String nodeIds = priceProcessorHelper.getStoresForPriceListAndPriceList(nodeId);
+                dbQuery = parallelPriceQueryHelper.getQueryForDeltaPriceListIdAndStoreIds(nodeIds, updatedSince);
+            } else if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID) && !isStorePrice) {
+                dbQuery = parallelPriceQueryHelper.getDeltaQueryForPriceListId(nodeId, updatedSince);
+            }
+        } else {
+            if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID) && isStorePrice) {
+                String nodeIds = priceProcessorHelper.getStoresForPriceListAndPriceList(nodeId);
+                dbQuery = parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(nodeIds);
+            } else if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID) && !isStorePrice) {
+                dbQuery = parallelPriceQueryHelper.getQueryForPriceListId(nodeId);
+            } else if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.COSTPRICE)) {
+                dbQuery = parallelPriceQueryHelper.getQueryForCostPrice();
+            }
         }
         return dbQuery;
     }

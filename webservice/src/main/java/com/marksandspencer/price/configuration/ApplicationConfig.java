@@ -1,6 +1,7 @@
 package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.price.logging.LoggingFilter;
 import com.mongodb.MongoClientOptions;
 import io.prometheus.client.exporter.MetricsServlet;
@@ -51,6 +52,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.wholesalePriceCollectionName}")
 	private String wholesalePriceCollectionName;
 
+	@Value("${kafka.sendAdminPriceLabelChangeEvent}")
+	private boolean sendAdminPriceLabelChangeEvent;
+
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
@@ -61,6 +65,19 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	public String getWholesalePriceCollectionName() {
 		return wholesalePriceCollectionName;
 	}
+
+	public boolean isSendAdminPriceLabelChangeEvent() {
+		return sendAdminPriceLabelChangeEvent;
+	}
+
+	@Bean
+	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
+										   @Value("${eventhub.sasKeyName}") final String sasKeyName,
+										   @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
+										   @Value("${eventhub.eventHubName}") final String eventHubName) {
+		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName, null);
+	}
+
 
 	@Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
@@ -152,4 +169,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		DefaultExports.initialize();
 		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
 	}
+
+
+
 }

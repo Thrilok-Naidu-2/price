@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.factory.PriceByCurrencyFactory;
 import com.marksandspencer.extractor.factory.PriceByUnitOfPriceFactory;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.datetime.InstantUtils;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -236,7 +237,7 @@ public class PriceFactory {
 
 	public static Price getStorePrice() {
 		final PriceInfo priceInfo = PriceInfoFactoryBuilder.buildStorePriceInfoList();
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, PriceValues.CREATED_TIMESTAMP, priceInfo);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP, priceInfo);
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, priceHierarchy);
 	}
 
@@ -250,7 +251,7 @@ public class PriceFactory {
 
 	public static Price getStorePriceAndPriceList() {
 		final PriceInfo priceInfo = PriceInfoFactoryBuilder.buildStorePriceInfoList();
-		final PriceHierarchy storePriceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, PriceValues.CREATED_TIMESTAMP, priceInfo);
+		final PriceHierarchy storePriceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP, priceInfo);
 		final PriceHierarchy mainchainPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP, PRICE_INFO_FULL_PRICE);
 
 		return PriceFactory.buildPrice(PriceValues.CREATED_TIMESTAMP, storePriceHierarchy, mainchainPriceHierarchy);
@@ -573,6 +574,13 @@ public class PriceFactory {
 				)
 		);
 		return buildPrice(messageTimestamp, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
+	public static GlnToSapSiteCodeCache getGlnToSapSiteCodeCache(String nodeId, String value) {
+		GlnToSapSiteCodeCache glnToSapSiteCodeCache = new GlnToSapSiteCodeCache();
+		glnToSapSiteCodeCache.setId(nodeId);
+		glnToSapSiteCodeCache.setValue(value);
+		return glnToSapSiteCodeCache;
 	}
 
 

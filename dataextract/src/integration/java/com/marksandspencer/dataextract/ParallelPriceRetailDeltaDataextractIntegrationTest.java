@@ -1,0 +1,94 @@
+package com.marksandspencer.dataextract;
+
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.mapper.PriceMapper;
+import com.marksandspencer.dataextract.repository.RetailPriceRepository;
+import com.marksandspencer.dataextract.testdata.PriceFactory;
+import io.restassured.parsing.Parser;
+import io.restassured.response.ValidatableResponse;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import java.io.IOException;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.List;
+
+import static java.util.Arrays.asList;
+import static org.hamcrest.core.IsEqual.equalTo;
+import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+
+public class ParallelPriceRetailDeltaDataextractIntegrationTest extends AbstractParallelPriceRetailDataextract {
+
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail/deltas?nodeId=1000&includeStorePrice=false&updatedSince=2018-09-02T00:00:00.000Z";
+
+    private static final String DATA_EXTRACT_PATH_STORE_PRICE = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=true&updatedSince=2018-09-02T00:00:00.000Z";
+
+    @Autowired
+    private RetailPriceRepository retailPriceRepository;
+
+    @Override
+    protected String getDataExtractPath() {
+        return DATA_EXTRACT_PATH;
+    }
+
+    @Override
+    protected String getDataExtractStorePath() {
+        return DATA_EXTRACT_PATH_STORE_PRICE;
+    }
+
+
+    protected void assertContentValues(ValidatableResponse blobContent) {
+        com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
+
+        assertThat(prices.length, equalTo(1));
+
+        List<RetailPrice> retailPrices = retailPriceRepository.findAll();
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2));
+        assertTrue((asList(prices).contains(mappedPrice)));
+    }
+
+
+    protected void assertContentValues(String blobContent) throws IOException {
+        ObjectMapper mapper = new ObjectMapper();
+
+        com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
+                mapper.readValue(blobContent, com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
+
+        assertThat(prices.length, equalTo(1));
+        List<RetailPrice> retailPrices = retailPriceRepository.findAll();
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2));
+        assertTrue((asList(prices).contains(mappedPrice)));
+    }
+
+    protected void createTestPrices(final int number, final String idBase, String nodeId) {
+        LocalDate dateAfter = LocalDate.parse("2018-08-31");
+        Instant instantUpdated;
+        for (int index = 0; index < number; index++) {
+            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId);
+            dateAfter = dateAfter.plusDays(index);
+            instantUpdated = dateAfter.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
+            price.getPriceHierarchies().get(0).setLastUpdated(instantUpdated);
+            retailPriceRepository.save(price);
+        }
+    }
+
+    protected void createTestStorePricesAndRetailPrice(final int number, final String idBase, final String nodeId, final String storeId) {
+        LocalDate dateAfter = LocalDate.parse("2018-08-31");
+        Instant instantUpdated;
+        for (int index = 0; index < number; index++) {
+            RetailPrice price = PriceFactory.createPriceListPriceAndStorePrice(idBase + (index + 1), nodeId, storeId);
+            dateAfter = dateAfter.plusDays(index);
+            instantUpdated = dateAfter.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
+            price.getPriceHierarchies().get(0).setLastUpdated(instantUpdated);
+            retailPriceRepository.save(price);
+        }
+    }
+
+}

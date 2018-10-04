@@ -1,8 +1,17 @@
 package com.marksandspencer.price.utility;
 
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.exception.ValidationException;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.temporal.TemporalAccessor;
+
+import static org.apache.commons.lang3.StringUtils.isEmpty;
 
 public class DateUtility {
 
@@ -61,4 +70,25 @@ public class DateUtility {
 			throw new IllegalArgumentException("Start date of " + startDate + " should be equal to  end date of " + endDate);
 		}
 	}
+
+	public static Instant getInstantFromParsedDate(final String sinceUpdatedRegex) throws ValidationException {
+		if (!isEmpty(sinceUpdatedRegex)) {
+			try {
+				TemporalAccessor temporalAccessor = DateTimeFormatter.ISO_DATE.parse(sinceUpdatedRegex);
+				LocalDate localDate = LocalDate.from(temporalAccessor);
+				return localDate.atStartOfDay().toInstant(ZoneOffset.UTC);
+			} catch (DateTimeParseException dateException) {
+				try {
+					TemporalAccessor temporalAccessor = DateTimeFormatter.ISO_DATE_TIME.parse(sinceUpdatedRegex);
+					LocalDateTime localDateTime = LocalDateTime.from(temporalAccessor);
+					return localDateTime.toInstant(ZoneOffset.UTC);
+				} catch (DateTimeParseException dateTimeException) {
+					throw new ValidationException(sinceUpdatedRegex + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].");
+				}
+			}
+		} else {
+			return null;
+		}
+	}
+
 }

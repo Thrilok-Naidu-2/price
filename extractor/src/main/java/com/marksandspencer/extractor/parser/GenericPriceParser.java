@@ -14,6 +14,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
+import net.logstash.logback.encoder.org.apache.commons.lang.StringUtils;
 import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -92,7 +93,14 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 
         final PriceEnums.Level priceLevel = getPriceLevel(nodeId);
 
+
+        if (priceLevel == PriceEnums.Level.STORE) {
+            String sapSiteCode = StringUtils.right(pricedArticle.getSiteNo(), 4);
+            priceHierarchy.setSapSiteCode(sapSiteCode);
+        }
+
         priceHierarchy.setLevel(priceLevel);
+
         final String baseUom = pricedArticle.getBaseUom();
 
         final List<? extends UnitOfPrice> uoms = pricedArticle.getUoms();
@@ -154,10 +162,15 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, reconciliationData);
         List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
         List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
+        List<PriceInfo> zmspPriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.ZMSP)).collect(Collectors.toList());
 
-        priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
-        priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
-
+        if (!zmspPriceInfoList.isEmpty()) {
+            priceByCurrency.setVkp0PriceInfoList(zmspPriceInfoList);
+            priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+        } else {
+            priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+            priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
+        }
         return priceByCurrency;
     }
 

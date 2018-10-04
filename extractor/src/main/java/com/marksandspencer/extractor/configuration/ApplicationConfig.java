@@ -26,9 +26,6 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
-    @Value("${spring.data.mongodb.offsetCollectionName}")
-    private String offsetCollectionName;
-
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 
@@ -36,9 +33,6 @@ public class ApplicationConfig  extends WebMvcConfigurerAdapter {
         return collectionName;
     }
 
-    public String getOffsetCollectionName() {
-        return offsetCollectionName;
-    }
 
     @Bean
     public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {

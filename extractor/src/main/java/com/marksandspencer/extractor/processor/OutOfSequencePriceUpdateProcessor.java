@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
-import com.marksandspencer.extractor.repository.OutOfSequenceOffsetRepository;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,8 +17,6 @@ public class OutOfSequencePriceUpdateProcessor {
 	private PriceRepository priceRepository;
 
 
-	@Autowired
-	private OutOfSequenceOffsetRepository outOfSequenceOffsetRepository;
 
 	@Autowired
 	private OutOfSequencePriceProcessor outOfSequencePriceProcessor;
