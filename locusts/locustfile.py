@@ -1,8 +1,11 @@
+from datetime import datetime as dt, timedelta
+import datetime
 from locust import HttpLocust, TaskSet, task
 import json, random
 import common_lib as lib
 
-retailPriceListNodelds = ["05"]
+
+retailPriceListNodelds = ["09"]
 retailStoreNodelds = ["1889"]
 wholesaleNodelds = ["88"]
 minPriceNodelds = ["A9"]
@@ -10,38 +13,41 @@ retailPriceListproductIds = []
 retailStoreproductIds = []
 minPriceproductIds = []
 wholesaleProductId = "000000000060160591"
+updatedSince = datetime.datetime.now() + timedelta(days=-10)
+endDate = datetime.date.today()
+startDate = endDate.replace(endDate.year - 5)
 
 
 class DexTests(TaskSet):
-    @task(1)
+    @task(3)
     def price_retail(self):
         lib.get_http_request(self.client,
                              url="/api/prices/v1/dataextract/retail?nodeId=" + random.choice(retailPriceListNodelds))
 
-    @task(1)
+    @task(3)
     def price_wholesale(self):
         lib.get_http_request(self.client,
                              url="/api/prices/v1/dataextract/wholesale?nodeId=" + random.choice(wholesaleNodelds))
 
-    @task(1)
+    @task(3)
     def price_minprice(self):
         lib.get_http_request(self.client,
                              url="/api/prices/v1/dataextract/minPrice?nodeId=" + random.choice(minPriceNodelds))
 
-    @task(1)
+    @task(3)
     def price_retail_deltas(self):
         lib.get_http_request(self.client, url="/api/prices/v1/dataextract/retail/deltas?nodeId=" + random.choice(
-            retailPriceListNodelds) + "&updatedSince=2017-11-08T16:39:45Z")
+            retailPriceListNodelds) + "&updatedSince=" + updatedSince.strftime('%Y-%m-%dT%H:%M:%S.000Z'))
 
-    @task(1)
+    @task(3)
     def price_wholesale_deltas(self):
         lib.get_http_request(self.client, url="/api/prices/v1/dataextract/wholesale/deltas?nodeId=" + random.choice(
-            wholesaleNodelds) + "&updatedSince=2017-11-08T16:39:45Z")
+            wholesaleNodelds) + "&updatedSince=" + updatedSince.strftime('%Y-%m-%dT%H:%M:%S.000Z'))
 
-    @task(1)
+    @task(3)
     def price_minprice_deltas(self):
         lib.get_http_request(self.client, url="/api/prices/v1/dataextract/minPrice/deltas?nodeId=" + random.choice(
-            minPriceNodelds) + "&updatedSince=2017-11-08T16:39:45Z")
+            minPriceNodelds) + "&updatedSince=" + updatedSince.strftime('%Y-%m-%dT%H:%M:%S.000Z'))
 
 
 class WebTests(TaskSet):
@@ -53,70 +59,64 @@ class WebTests(TaskSet):
     @task(1)
     def pricelist_listing(self):
         response = lib.get_http_request(self.client,
-                                        url="/api/prices/v1/priceListByStartDate/PRICELIST/05?startDate=2012-11-08&endDate=2018-11-08")
-        print("*****Response****" + str(response.content))
+                                        url="/api/prices/v1/priceListByStartDate/PRICELIST/09?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'))
         if retailPriceListproductIds.__len__() is 0:
             parsed_response = json.loads(response.content)
             for i in range(len(parsed_response["content"])):
                 retailPriceListproductIds.append(parsed_response["content"][i]["productId"])
-                print("****PriceList productIds*****" + retailPriceListproductIds[i])
 
     @task(2)
     def store_listing(self):
         response = lib.get_http_request(self.client,
-                                        url="/api/prices/v1/priceListByStartDate/STORE/1889?startDate=2012-11-08&endDate=2018-11-08")
+                                        url="/api/prices/v1/priceListByStartDate/STORE/1889?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'))
         if retailStoreproductIds.__len__() is 0:
             parsed_response = json.loads(response.content)
             for i in range(len(parsed_response["content"])):
                 retailStoreproductIds.append(parsed_response["content"][i]["productId"])
-                print("****Store productIds*****" + retailStoreproductIds[i])
 
-    @task(3)
+    @task(2)
     def minprice_listing(self):
         response = lib.get_http_request(self.client,
-                                        url="/api/prices/v1/priceListByStartDate/PRICELIST/A9?startDate=2012-11-08&endDate=2018-11-08")
+                                        url="/api/prices/v1/priceListByStartDate/PRICELIST/A9?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'))
         if minPriceproductIds.__len__() is 0:
             parsed_response = json.loads(response.content)
             for i in range(len(parsed_response["content"])):
                 minPriceproductIds.append(parsed_response["content"][i]["productId"])
-                print("****minPrice productIds*****" + minPriceproductIds[i])
 
-    @task(4)
-    def price_retail_priceList(self):
+    @task(2)
+    def getprice_product_id(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/" + random.choice(
             retailPriceListproductIds), name="/api/prices/v1/[productId]")
         parsed_response = json.loads(response.content)
 
-    @task(5)
-    def price_retail_(self):
+    @task(3)
+    def getprice_product_id_and_nodeid(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/retailPrice/" + random.choice(
             retailPriceListproductIds) + "/PRICELIST/" + random.choice(
             retailPriceListNodelds), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
         parsed_response = json.loads(response.content)
 
-    # Need to fix a bug in currentRetailPrice. If the price in the current date is empty, an internal server error is occurring.
+    @task(3)
+    def get_current_retail_price(self):
+        response = lib.get_http_request(self.client, url="/api/prices/v1/currentRetailPrice/" + random.choice(
+            retailStoreproductIds) + "/" + random.choice(
+            retailStoreNodelds), name="/api/prices/v1/currentRetailPrice/[productId]/[nodeId]")
+        parsed_response = json.loads(response.content)
 
-    # @task(7)
-    # def price_retail_current(self):
-    #     response = lib.get_http_request(self.client, url="/api/prices/v1/currentRetailPrice/" + random.choice(
-    #         retailStoreproductIds) + "/" + random.choice(
-    #         retailStoreNodelds), name="/api/prices/v1/currentRetailPrice/[productId]/[nodeId]")
-    #     parsed_response = json.loads(response.content)
-
-    @task(6)
-    def product_details_post_ids(self):
+    @task(3)
+    def getprice_details_post_ids(self):
         lib.post_http_request(self.client, url="/api/prices/v1/retailPrice/PRICELIST/" + random.choice(
             retailPriceListNodelds), data=json.dumps({"productIds": retailPriceListproductIds}))
 
-    @task(8)
-    def price_minprice_(self):
+    @task(3)
+    def get_min_price(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/minPrice/" + random.choice(
             minPriceproductIds) + "/PRICELIST/" + random.choice(
             minPriceNodelds), name="/api/prices/v1/minPrice/[productId]/[level]/[nodeId]")
         parsed_response = json.loads(response.content)
 
-    @task(9)
-    def price_retail_(self):
+    @task(3)
+    def get_wholesale_price(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/wholesalePrice/" +
             wholesaleProductId + "/PRICELIST/" + random.choice(
             wholesaleNodelds), name="/api/prices/v1/wholesalePrice/[productId]/[level]/[nodeId]")
