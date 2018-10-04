@@ -73,13 +73,13 @@ public class PriceServiceNodeIdValidationTest {
 
     @Test
     public void shouldGetTrueForValidRetailPriceSapSiteCode() {
-        when(priceRetriever.getMappedGln(Constant.STORE_ID_DEFAULT)).thenReturn(Constant.GLN);
+        when(pricehelper.getGln(Constant.STORE_ID_DEFAULT)).thenReturn(Constant.GLN);
         assertTrue(priceService.isValidNodeId(Constant.STORE_ID_DEFAULT, PriceEnums.Level.STORE, Constant.RETAIL_PRICE));
     }
 
     @Test
     public void shouldGetTrueForValidRetailPriceGln() {
-        when(priceRetriever.getMappedSiteCode(Constant.GLN)).thenReturn(Constant.SAP_SITE_CODE);
+        when(pricehelper.getSapSiteCode(Constant.GLN)).thenReturn(Constant.SAP_SITE_CODE);
         assertTrue(priceService.isValidNodeId(Constant.GLN, PriceEnums.Level.STORE, Constant.RETAIL_PRICE));
     }
 

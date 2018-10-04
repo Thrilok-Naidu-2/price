@@ -64,6 +64,15 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static RetailPrice getPrice(final String priceId, final String nodeId, final String sapSiteCde) {
+		final RetailPrice price = getBasicPrice(priceId);
+
+		final AdminPrice adminPrice = getAdminPrice();
+		price.setAdminPrice(adminPrice);
+
+		return price;
+	}
+
 
 	public static RetailPrice getPriceWithMultipleCurrencies() {
 		return PriceFactory.getPriceWithMultipleCurrencies(DEFAULT_PRICE_ID);
@@ -198,7 +207,7 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static RetailPrice getStorePriceSapSiteCode(final String priceId) {
+	public static RetailPrice getStorePriceWithSapSiteCode(final String priceId) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 

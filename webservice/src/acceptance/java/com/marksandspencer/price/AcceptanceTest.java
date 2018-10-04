@@ -2,7 +2,6 @@
 
 package com.marksandspencer.price;
 
-import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
@@ -137,9 +136,9 @@ public class AcceptanceTest {
     @Autowired
 	private UserConfig userConfig;
 
+	static final String DEFAULT_PRICE_ID = "123400";
 
-
-/**
+	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
 
@@ -166,7 +165,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetCurrentPrice() {
-		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), nodeId, today, Constant.SAP_SITE_CODE));
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
