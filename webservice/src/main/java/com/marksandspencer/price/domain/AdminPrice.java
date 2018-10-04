@@ -1,11 +1,14 @@
 package com.marksandspencer.price.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
+
+import java.time.Instant;
 
 import static java.util.Arrays.stream;
 
@@ -19,6 +22,10 @@ public class AdminPrice {
 	@Field(value = "labelType")
 	private String labelType;
 
+	@Field(value = "lastUpdatedTimeStamp")
+	@JsonIgnore
+	private Instant lastUpdatedTimeStamp;
+
 	public String getLabelType() {
 		return labelType;
 	}
@@ -27,6 +34,14 @@ public class AdminPrice {
 		if (labelTypeIsValid(labelType)) {
 			this.labelType = labelType;
 		}
+	}
+
+	public Instant getLastUpdatedTimeStamp() {
+		return lastUpdatedTimeStamp;
+	}
+
+	public void setLastUpdatedTimeStamp(Instant lastUpdatedTimeStamp) {
+		this.lastUpdatedTimeStamp = lastUpdatedTimeStamp;
 	}
 
 	private boolean labelTypeIsValid(final String labelType) {
