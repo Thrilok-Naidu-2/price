@@ -7,6 +7,7 @@ bibin.mathew@marks-and-spencer.com
 blackbox-registry-ci@mainframe-services.marks-and-spencer.com
 charls.aldrin@tcs.com
 deepak.sisupalan@mnscorp.net
+deepak.y.sharma@mnscorp.net
 elizabeth.colgate@marksandspencer.com
 hail.jacob@tcs.com
 hisham.hassanpm@marks-and-spencer.com
