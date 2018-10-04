@@ -1,5 +1,6 @@
 package com.marksandspencer.price.service;
 
+import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
 import com.marksandspencer.price.exception.NoPriceFoundException;
@@ -15,6 +16,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -22,6 +24,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.fail;
 import static org.mockito.Matchers.any;
+import static org.mockito.Matchers.anyString;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -97,6 +101,8 @@ public class AdminPriceServiceTest {
         ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
         productAdminPriceLabelList.add(productAdminPriceLabel);
         verify(priceRepository, times(1)).save(defaultPrice);
+        assertEquals(defaultPrice.getAdminPrice().getLabelType(),labelType);
+        assertNotNull(defaultPrice.getAdminPrice().getLastUpdatedTimeStamp());
         verify(adminPriceLabelUpdateEventHandler, times(1)).sendEventMessage(productAdminPriceLabelList);
         verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(defaultPrice, productAdminPriceLabelList);
 
