@@ -1,4 +1,4 @@
-from datetime import datetime as dt, timedelta
+from datetime import timedelta
 import datetime
 from locust import HttpLocust, TaskSet, task
 import json, random
