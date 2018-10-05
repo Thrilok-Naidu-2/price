@@ -149,7 +149,7 @@ spring:
       host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
-      database: dev-es-0001-mock
+      database: dev-es-0001
       retailCollectionName: Price_Test
       wholesaleCollectionName: Price_Wholesale_Test
       authentication-database: admin
