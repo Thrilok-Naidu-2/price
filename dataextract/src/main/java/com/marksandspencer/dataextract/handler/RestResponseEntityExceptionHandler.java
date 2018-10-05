@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.handler;
 
 
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
-import com.marksandspencer.dataextract.exception.InvalidSalesOrgException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -26,13 +25,6 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	public ResponseEntity<ErrorResponse> handleException(final Exception ex) {
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
-	}
-
-
-	@ExceptionHandler(InvalidSalesOrgException.class)
-	public ResponseEntity<ErrorResponse> invalidSalesOrgExceptionHandler(final InvalidSalesOrgException ex) {
-		String errorRef = logError(ex);
-		return new ResponseEntity<>(new ErrorResponse(ex.getMessage()  + COLON + errorRef), HttpStatus.NOT_FOUND);
 	}
 
 	private String logError(Exception ex) {

@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -28,7 +28,7 @@ public class DataExtractTimeUtilsTest {
     private static final String VALID_DATE = "2017-11-08T15:01:45.000Z";
 
     @Mock
-    ProcessingConfig processingConfig;
+    ParallelExtractProcessingConfig processingConfig;
 
     @InjectMocks
     private DataExtractTimeUtils dataExtractTimeUtils;
