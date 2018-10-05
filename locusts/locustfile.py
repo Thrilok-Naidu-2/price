@@ -6,7 +6,7 @@ import common_lib as lib
 
 
 retailPriceListNodelds = ["09"]
-retailStoreNodelds = ["1889"]
+retailStoreNodelds = ["0437"]
 wholesaleNodelds = ["88"]
 minPriceNodelds = ["A9"]
 retailPriceListproductIds = []
@@ -68,7 +68,7 @@ class WebTests(TaskSet):
     @task(2)
     def store_listing(self):
         response = lib.get_http_request(self.client,
-                                        url="/api/prices/v1/priceListByStartDate/STORE/1889?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'))
+                                        url="/api/prices/v1/priceListByStartDate/STORE/0437?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'))
         if retailStoreproductIds.__len__() is 0:
             parsed_response = json.loads(response.content)
             for i in range(len(parsed_response["content"])):
@@ -113,14 +113,16 @@ class WebTests(TaskSet):
         response = lib.get_http_request(self.client, url="/api/prices/v1/minPrice/" + random.choice(
             minPriceproductIds) + "/PRICELIST/" + random.choice(
             minPriceNodelds), name="/api/prices/v1/minPrice/[productId]/[level]/[nodeId]")
-        parsed_response = json.loads(response.content)
+        if response.content is not None:
+            parsed_response = json.loads(response.content)
 
     @task(3)
     def get_wholesale_price(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/wholesalePrice/" +
             wholesaleProductId + "/PRICELIST/" + random.choice(
             wholesaleNodelds), name="/api/prices/v1/wholesalePrice/[productId]/[level]/[nodeId]")
-        parsed_response = json.loads(response.content)
+        if response.content is not None:
+            parsed_response = json.loads(response.content)
 
 
 class WebsiteUser(HttpLocust):
