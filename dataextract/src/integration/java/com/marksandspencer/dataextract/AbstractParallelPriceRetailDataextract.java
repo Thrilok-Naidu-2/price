@@ -186,13 +186,13 @@ public abstract class AbstractParallelPriceRetailDataextract {
         assertContentValues(blobContent);
     }
 
-  /*  @Test //need to fix the bug
+    @Test //need to fix the bug
     public void shouldProvideValidBlobUrlInCompletedMessageForStorePrice() throws UnsupportedEncodingException {
         deleteTestPrices(); //clearing up the price collection
         buildAdditionalTestFixtureForStorePrice(priceList_NodeId, storeId);
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, storePriceRequestUrl);
         assertContentValues(blobContent);
-    }*/
+    }
 
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {

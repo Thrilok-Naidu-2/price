@@ -11,6 +11,7 @@ import com.marksandspencer.dataextract.domain.WholesalePrice;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -67,16 +68,17 @@ public class PriceFactory {
 	public static RetailPrice createDefaultRetailPrice(final String productId, LocalDate validToDate) {
 
 		LocalDate startDate = LocalDate.now();
-
 		startDate = startDate.minusDays(99);
 
-        final RetailPrice price = new RetailPrice();
+		LocalDate lastUpdated = LocalDate.now();
+
+		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, "5000");
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  "20");
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  STORE_NODE_ID);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, "5000", lastUpdated);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  "20", lastUpdated);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  STORE_NODE_ID, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
@@ -95,11 +97,14 @@ public class PriceFactory {
 
 		startDate = startDate.minusDays(99);
 
+		LocalDate lastUpdated = LocalDate.now();
+
+
 		final WholesalePrice price = new WholesalePrice();
 		price.setProductId(productId);
 
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, WHOLESALE_NODEID);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, WHOLESALE_NODEID, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceListPriceHierarchy);
@@ -149,7 +154,7 @@ public class PriceFactory {
 		return priceInfoList;
 	}
 
-	public static RetailPrice createPriceListPriceAndStorePrice(final String productId, final String priceListId, final String storeId) {
+	public static RetailPrice createPriceListPriceAndStorePrice(final String productId, final String priceListId, final String storeId, final LocalDate lastUpdated) {
 
 		LocalDate startDate = LocalDate.now();
 
@@ -162,8 +167,8 @@ public class PriceFactory {
 
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
 
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, priceListId);
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, storeId);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, priceListId, lastUpdated);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, storeId, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceListPriceHierarchy);
@@ -183,12 +188,14 @@ public class PriceFactory {
 
 		LocalDate validToDate = LocalDate.now().plusDays(2);
 
+		LocalDate lastUpdated = LocalDate.now();
+
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
 
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  nodeId);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  nodeId, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
@@ -198,7 +205,7 @@ public class PriceFactory {
 		return price;
 	}
 
-	private static PriceHierarchy createPriceHierarchy(final List<PriceByUnitOfPrice> priceByUnitOfPriceList, String nodeId) {
+	private static PriceHierarchy createPriceHierarchy(final List<PriceByUnitOfPrice> priceByUnitOfPriceList, String nodeId, final LocalDate lastUpdated) {
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		if (nodeId.equalsIgnoreCase(BP_SALESORG) || nodeId.equalsIgnoreCase(MAINCHAIN_SALESORG)) {
 			priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
@@ -206,8 +213,10 @@ public class PriceFactory {
 			priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
 		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID)) {
 			priceHierarchy.setLevel(PriceEnums.Level.STORE);
+			priceHierarchy.setSapSiteCode(nodeId);
 		}
-
+		Instant instantUpdated = lastUpdated.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
+		priceHierarchy.setLastUpdated(instantUpdated);
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchy.setNodeId(nodeId);
 		return priceHierarchy;
@@ -219,14 +228,16 @@ public class PriceFactory {
 
 		startDate = startDate.minusDays(99);
 
+		LocalDate lastUpdated = LocalDate.now();
+
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
 
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  BP_SALESORG);
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_PRICELIST);
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, STORE_NODE_ID);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  BP_SALESORG, lastUpdated);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_PRICELIST, lastUpdated);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, STORE_NODE_ID, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
