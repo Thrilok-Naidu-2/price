@@ -1,0 +1,17 @@
+{
+  "event": {
+    "eventId": "46298349-4aa2-4c08-a39e-bb25ec92b696",
+    "eventType": "AdminPriceLabelUpdate",
+    "changeType": "UPDATE",
+    "eventTime": "1528120196606",
+    "version": "1.0",
+    "eventHash": "cacdc9f7",
+    "eventMetaData": {
+      "id": "000000000022497959",
+      "changedAttributes": {
+        "labelType": "J"
+      },
+      "url": "price-service-dev.platform.mnscorp.net/api/prices/v1/admin/labelType/"
+    }
+  }
+}

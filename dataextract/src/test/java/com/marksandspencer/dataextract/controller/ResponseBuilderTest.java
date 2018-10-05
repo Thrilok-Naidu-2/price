@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.blob.service.BlobManager;
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
@@ -9,6 +8,7 @@ import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.junit.Before;
 import org.junit.Ignore;
@@ -68,14 +68,14 @@ public class ResponseBuilderTest {
     private DataExtractTimeUtils dataExtractTimeUtils;
 
     @Mock
-	private ProcessingConfig processingConfig;
+	private ParallelDataExtractUtils parallelDataExtractUtils;
 
 	private ResponseBuilder responseBuilder;
 
 	// Had to set constructor here so the correct blobmanagers are initialised
 	@Before
 	public void setup() {
-		responseBuilder = new ResponseBuilder(dataExtractTimeUtils, jsonBlobManager, zipBlobManager);
+		responseBuilder = new ResponseBuilder(dataExtractTimeUtils, parallelDataExtractUtils, jsonBlobManager, zipBlobManager);
 	}
 
 	@Test

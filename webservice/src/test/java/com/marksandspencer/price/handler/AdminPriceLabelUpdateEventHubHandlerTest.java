@@ -6,6 +6,7 @@ import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
+import com.marksandspencer.price.exception.EventMessageHandlerException;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -13,14 +14,16 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.fail;
 import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyObject;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
-import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
@@ -65,20 +68,22 @@ public class AdminPriceLabelUpdateEventHubHandlerTest {
 	@Test
 	public void testHandlerIfEventIsEmitted() throws Exception {
 		setField(adminPriceLabelUpdateEventHubHandler, BASE_URL, URL);
-		setField(adminPriceLabelUpdateEventHubHandler, SEND_EVENTS_FLAG, true);
-
 		adminPriceLabelUpdateEventHubHandler.process(price, productAdminPriceLabelList);
-
 		verify(eventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EVENT_NAME), eq(ChangeTypeEnums.UPDATE));
 	}
 
 	@Test
-	public void testHandlerIfNoEventIsEmittedWhenEventFlagNotSet() throws Exception {
+	public void testHandlerWhenExceptionIsThrown() throws Exception {
 		setField(adminPriceLabelUpdateEventHubHandler, BASE_URL, URL);
-		setField(adminPriceLabelUpdateEventHubHandler, SEND_EVENTS_FLAG, false);
-		adminPriceLabelUpdateEventHubHandler.process(price, productAdminPriceLabelList);
-		verify(eventHubService, never()).sendEvent(any(EventMetaData.class), anyString(), anyObject());
-	}
+		doThrow(new IOException()).when(eventHubService).sendEvent(any(EventMetaData.class), anyString(), any(ChangeTypeEnums.class));
 
+		try {
+			adminPriceLabelUpdateEventHubHandler.process(price, productAdminPriceLabelList);
+			fail();
+		} catch (EventMessageHandlerException e) {
+			assertEquals("Error occurred while processing the admin price label update request for Product", e.getMessage());
+
+		}
+	}
 
 }

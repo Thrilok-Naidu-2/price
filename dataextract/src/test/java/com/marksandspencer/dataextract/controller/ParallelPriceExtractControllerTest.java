@@ -38,6 +38,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @RunWith(MockitoJUnitRunner.class)
 public class ParallelPriceExtractControllerTest  {
 
+    public static final String ERROR_MESSAGE_HEAD = "Internal Server Error. Reference: ";
+
     private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
 
     private static final Instant EXPECTED_AT = Instant.parse("2017-06-19T11:20:30.456Z");
@@ -254,7 +256,7 @@ public class ParallelPriceExtractControllerTest  {
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         verify(responseBuilder).createErrorResponse(argument.capture());
         String message = argument.getValue();
-        assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
+        assertThat(message, startsWith(ERROR_MESSAGE_HEAD));
     }
 
     private void assertErrorResponseForCostPrice() throws Exception {
@@ -266,7 +268,7 @@ public class ParallelPriceExtractControllerTest  {
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         verify(responseBuilder).createErrorResponse(argument.capture());
         String message = argument.getValue();
-        assertThat(message, startsWith(AbstractExtractController.ERROR_MESSAGE_HEAD));
+        assertThat(message, startsWith(ERROR_MESSAGE_HEAD));
     }
 
     private void assertInvalidArguments(final String url) throws Exception {
