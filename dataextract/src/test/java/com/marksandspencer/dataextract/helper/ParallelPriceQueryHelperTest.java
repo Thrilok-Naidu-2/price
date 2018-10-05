@@ -23,7 +23,7 @@ public class ParallelPriceQueryHelperTest {
 
     private final String priceListId = "1000";
 
-    private final String priceListIdWithComma = "'1000'";
+    private final String priceListIdWithQuotes = "'1000'";
 
     @Before
     public void setUp() {
@@ -40,7 +40,7 @@ public class ParallelPriceQueryHelperTest {
     @Test
     public void testQueryForPriceListIdAndStoreId() {
         String actualQuery = whenPriceListIdAndStoreIdQueryMethodInvoked();
-        String expectedQuery = QueryFactory.getQueryForPriceListIdAndStoreId(priceListIdWithComma);
+        String expectedQuery = QueryFactory.getQueryForPriceListIdAndStoreId(priceListIdWithQuotes);
         thenAsserDbQueryIsAsExpected(expectedQuery , actualQuery);
     }
 
@@ -60,7 +60,7 @@ public class ParallelPriceQueryHelperTest {
     }
 
     private String whenPriceListIdAndStoreIdQueryMethodInvoked() {
-        return parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(priceListIdWithComma);
+        return parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(priceListIdWithQuotes);
     }
 
     private String whenCostPriceMethodInvoked() {
