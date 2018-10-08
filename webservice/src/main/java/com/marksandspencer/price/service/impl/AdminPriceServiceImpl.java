@@ -29,6 +29,9 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 	@Value("#{applicationConfig.isSendAdminPriceLabelChangeEvent()}")
 	private boolean sendAdminPriceLabelUpdateEvent;
 
+	@Value("${eventhub.sendAdminPriceLabelUpdateEvent}")
+	private boolean sendAdminPriceLabelUpdateEventHub;
+
 	@Override
 	public AdminPrice getAdminPriceByProductId(final String productId) {
 		final Price price = getPriceByProductId(productId);
@@ -57,10 +60,13 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 			adminPriceLabelUpdateEventHandler.sendEventMessage(createProductAdminPriceLabelList(productId, labelType));
 		}
 		adminPrice.setLabelType(labelType);
+		adminPrice.setLastUpdatedTimeStamp(Instant.now());
 		price.setAdminPrice(adminPrice);
 		price.setLastUpdated(Instant.now());
 
-		adminPriceLabelUpdateEventHubHandler.process(price, createProductAdminPriceLabelList(productId, labelType));
+		if (sendAdminPriceLabelUpdateEventHub) {
+			adminPriceLabelUpdateEventHubHandler.process(price, createProductAdminPriceLabelList(productId, labelType));
+		}
 		priceRepository.save(price);
 		return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);
 	}

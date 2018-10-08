@@ -14,7 +14,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      collectionName: Price_test_recon
+      collectionName: Price_v14
       wholesalePriceCollectionName: Price_Wholesale_v12
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -45,7 +45,6 @@ kafka:
       basePriceUrl: price-service-local.dev.platform.mnscorp.net:8080
 
 eventhub:
-  sendEvents: true
   sendAdminPriceLabelUpdateEvent: true
   sasKeyName: es
   storageAccountName: es-dev-eventhub
@@ -62,15 +61,15 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v21
+      collectionName: Price_v23
       wholesalePriceCollectionName: Price_Wholesale_v16
-  kafka:
-    bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-    timeout: 10000
-    topic: AdminPriceLabelUpdate_dev
-    sendAdminPriceLabelChangeEvent: true
-    handler:
-        basePriceUrl: price-service.dev.platform.mnscorp.net
+kafka:
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: AdminPriceLabelUpdate_dev
+  sendAdminPriceLabelChangeEvent: true
+  handler:
+      basePriceUrl: price-service.dev.platform.mnscorp.net
 
 security:
   azureConn: true
@@ -85,15 +84,15 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v23
+      collectionName: Price_v27
       wholesalePriceCollectionName: Price_Wholesale_v16
-  kafka:
-    bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-    timeout: 10000
-    topic: AdminPriceLabelUpdate
-    sendAdminPriceLabelChangeEvent: true
-    handler:
-          basePriceUrl: price-service-stage.dev.platform.mnscorp.net
+kafka:
+  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: AdminPriceLabelUpdate
+  sendAdminPriceLabelChangeEvent: true
+  handler:
+      basePriceUrl: price-service-stage.dev.platform.mnscorp.net
 
 security:
   azureConn: true
@@ -110,13 +109,13 @@ spring:
       authentication-database: admin
       collectionName: Price_v12
       wholesalePriceCollectionName: Price_Wholesale_v12
-  kafka:
-    bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
-    timeout: 10000
-    topic: AdminPriceLabelUpdate
-    sendAdminPriceLabelChangeEvent: true
-    handler:
-        basePriceUrl: price-service.prod.services.mnscorp.net
+kafka:
+  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+  timeout: 10000
+  topic: AdminPriceLabelUpdate
+  sendAdminPriceLabelChangeEvent: true
+  handler:
+      basePriceUrl: price-service.prod.services.mnscorp.net
 
 security:
   azureConn: true

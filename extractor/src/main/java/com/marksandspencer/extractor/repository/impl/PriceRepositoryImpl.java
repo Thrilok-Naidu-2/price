@@ -2,10 +2,11 @@ package com.marksandspencer.extractor.repository.impl;
 
 
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
 import com.mongodb.BasicDBObject;
@@ -46,6 +47,9 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		hierarchyDbo.put("nodeId", priceHierarchyList.get(0).getNodeId());
 		hierarchyDbo.put("level", priceHierarchyList.get(0).getLevel().name());
+		if (priceHierarchyList.get(0).getLevel() == PriceEnums.Level.STORE) {
+			hierarchyDbo.put("sapSiteCode", priceHierarchyList.get(0).getSapSiteCode());
+		}
 		hierarchyDbo.put("lastUpdated", convertInstantToMongoDate(priceHierarchyList.get(0).getLastUpdated()));
 
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = priceHierarchyList.get(0).getPriceByUnitOfPriceList();

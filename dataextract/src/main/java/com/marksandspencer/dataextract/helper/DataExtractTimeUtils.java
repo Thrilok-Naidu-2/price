@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
@@ -12,9 +12,9 @@ import static org.springframework.util.Assert.notNull;
 
 public class DataExtractTimeUtils {
 
-    private final ProcessingConfig processingConfig;
+    private final ParallelExtractProcessingConfig processingConfig;
 
-    public DataExtractTimeUtils(final ProcessingConfig processingConfig) {
+    public DataExtractTimeUtils(final ParallelExtractProcessingConfig processingConfig) {
         this.processingConfig = processingConfig;
     }
 

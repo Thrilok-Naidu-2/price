@@ -4,9 +4,13 @@ import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import org.javers.core.Javers;
@@ -51,6 +55,12 @@ public abstract class AbstractPriceAcceptanceTest {
     @Autowired
     protected PriceRepository priceRepository;
 
+    @Autowired
+    private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
+
+    @Autowired
+    private CacheLoader cacheLoader;
+
     @MockBean
     private M031Service m031Service;
 
@@ -84,14 +94,19 @@ public abstract class AbstractPriceAcceptanceTest {
 
     private Price expected;
 
+    private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
+
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+
+    private final String TEST_NODE_ID = PriceValues.GLN;
+
+    private final String TEST_SAP_SITE_CODE = PriceValues.STORE_ID;
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
-
 
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
@@ -103,12 +118,16 @@ public abstract class AbstractPriceAcceptanceTest {
     @Before
     public void setUpBeforeTest() throws Exception {
         mockReferenceData();
+        glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+        cacheLoader.refreshSapSiteCodeToGlnCache();
     }
 
     @After
     public void teardown() {
         priceRepository.delete(articleNo);
         priceRepository.delete(articleNoDIRC);
+        glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache.getId());
+        cacheLoader.refreshSapSiteCodeToGlnCache();
     }
 
     private void mockM031(final String siteNo, final String nodeId) throws Exception {
@@ -202,6 +221,10 @@ public abstract class AbstractPriceAcceptanceTest {
 		mockM032(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE_41, false);
         mockM031(PriceValues.SITE_REFERENCE_ZMSP_PRICE_LIST, PriceValues.NODE_ID_ZMSP_PRICE_LIST);
         mockM032(PriceValues.NODE_ID_ZMSP_PRICE_LIST, false);
+    }
+
+    private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
+        return PriceFactory.getGlnToSapSiteCodeCache(TEST_NODE_ID, TEST_SAP_SITE_CODE);
     }
 
 }

@@ -41,6 +41,7 @@ public class ParallelMinPriceDeltaDataextractIntegrationTest extends AbstractPar
 
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2));
+
         assertTrue((asList(prices).contains(mappedPrice)));
     }
 
