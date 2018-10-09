@@ -57,10 +57,6 @@ public abstract class PriceRetriever {
 
     protected abstract String getMappedNodeId(final String nodeId);
 
-    public String getMappedSiteCode(final String nodeId) {
-        return getMappedNodeId(nodeId);
-    }
-
     protected abstract PriceEnums.Level getLevel();
 
     private PriceRetriever getParentHierarchyLevelPriceRetriever() {
@@ -100,6 +96,7 @@ public abstract class PriceRetriever {
         final WholesalePrice wholesalePrice = wholesalePriceRepository.findByProductIdAndNodeId(productId, nodeId);
         WholesalePrice filteredPrice = null;
         if (isAvailablePrice(wholesalePrice)) {
+            // wholesalePrice  is being passed as method argument and it gets updated in the method and the same object is used as return param
             filteredPrice = priceHelper.filterWholesalePriceByNodeId(wholesalePrice, nodeId);
         }
         /* There's currently no need to go up a level for wholesale.
