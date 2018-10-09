@@ -68,6 +68,7 @@ public class PriceMapper {
 
 		mappedPriceHierarchy.setLevel(priceHierarchy.getLevel());
 		mappedPriceHierarchy.setNodeId(priceHierarchy.getNodeId());
+		mappedPriceHierarchy.setSapSiteCode(priceHierarchy.getSapSiteCode());
 
 		List<com.marksandspencer.dataextract.domain.mapper.objects.PriceByCurrency> mappedPriceByCurrencyList = new ArrayList<>();
 		priceHierarchy.getPriceByUnitOfPriceList().forEach( (priceByUnitOfPrice) -> priceByUnitOfPrice.getPriceByCurrency().forEach(priceByCurrency -> mappedPriceByCurrencyList.add(mapPriceByCurrency(priceByCurrency, priceByUnitOfPrice.getUnitOfPrice()))));

@@ -3,64 +3,45 @@ package com.marksandspencer.dataextract.service;
 public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
 
     public String getQueryForPriceListIdAndStoreIds(final String nodeIds) {
+        String filterCondition = filterConditionForPriceListIdAndStoreIds(nodeIds);
         String dbQuery = matchStageForPriceListIdAndStoreIds(nodeIds)
-                + unwindStage("priceHierarchies")
-                + matchStageForPriceListIdAndStoreIds(nodeIds)
-                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
                 + matchStageForPriceByUnitOfPriceList()
-                + addFieldsStageForPriceCurrency()
-                + addFieldStageForPriceInfoList()
-                + groupStage()
-                + addFieldsStageForPriceCurrencyAndProductId()
-                + projectStage();
+                + filterPriceHierarchyUsingNodeId(filterCondition)
+                + project()
+                + exclusionProject();
 
         return dbQuery;
     }
 
     public String getQueryForDeltaPriceListIdAndStoreIds(final String nodeIds, final String updatedSince) {
+        String filterCondition = filterConditionForPriceListIdAndStoreIds(nodeIds);
         String dbQuery = matchStageForPriceListIdAndStoreIds(nodeIds)
-                + unwindStage("priceHierarchies")
-                + matchStageForPriceListIdAndStoreIds(nodeIds)
                 + deltaSinceUpdatedDate(updatedSince)
-                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
                 + matchStageForPriceByUnitOfPriceList()
-                + addFieldsStageForPriceCurrency()
-                + addFieldStageForPriceInfoList()
-                + groupStage()
-                + addFieldsStageForPriceCurrencyAndProductId()
-                + projectStage();
-
+                + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
+                + project()
+                + exclusionProject();
         return dbQuery;
     }
 
     public String getQueryForPriceListId(final String nodeId) {
+        String filterCondition = filterConditionForPriceListId(nodeId);
         String dbQuery = matchStageForNodeId(nodeId)
-                + unwindStage("priceHierarchies")
-                + matchStageForNodeId(nodeId)
-                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
                 + matchStageForPriceByUnitOfPriceList()
-                + addFieldsStageForPriceCurrency()
-                + addFieldStageForPriceInfoList()
-                + groupStage()
-                + addFieldsStageForPriceCurrencyAndProductId()
-                + projectStage();
-
+                + filterPriceHierarchyUsingNodeId(filterCondition)
+                + project()
+                + exclusionProject();
         return dbQuery;
     }
 
     public String getDeltaQueryForPriceListId(final String nodeId, final String updatedSince) {
+        String filterCondition = filterConditionForPriceListId(nodeId);
         String dbQuery = matchStageForNodeId(nodeId)
-                + unwindStage("priceHierarchies")
-                + matchStageForNodeId(nodeId)
                 + deltaSinceUpdatedDate(updatedSince)
-                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
                 + matchStageForPriceByUnitOfPriceList()
-                + addFieldsStageForPriceCurrency()
-                + addFieldStageForPriceInfoList()
-                + groupStage()
-                + addFieldsStageForPriceCurrencyAndProductId()
-                + projectStage();
-
+                + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
+                + project()
+                + exclusionProject();
         return dbQuery;
     }
 
@@ -81,6 +62,13 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
 
     private String matchStageForPriceListIdAndStoreIds(String nodeIds) {
         return "{'$match':{'priceHierarchies.nodeId': { '$in':[" + nodeIds + "]}}}#";
+    }
 
+    private String filterConditionForPriceListId(String nodeId) {
+        return "{'$in': ['$$$this.nodeId', ['" + nodeId + "']]}";
+    }
+
+    private String filterConditionForPriceListIdAndStoreIds(String nodeIds) {
+        return "{'$in': ['$$$this.nodeId', [" + nodeIds + "]]}";
     }
 }
