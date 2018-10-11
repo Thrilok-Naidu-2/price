@@ -64,7 +64,7 @@ public class BasePriceQueryHelper {
                 + "'in': {"
                 + "'level': '$$$priceHierarchies.level',"
                 + "'nodeId': '$$$priceHierarchies.nodeId',"
-                + "'sapSiteCode': {'$cond':[{'$eq':['$$$priceHierarchies.level','STORE']},'$$$priceHierarchies.nodeId','$$REMOVE']},"
+                + "'sapSiteCode': {'$cond':[{'$eq':['$$$priceHierarchies.level','STORE']},'$$$priceHierarchies.sapSiteCode','$$REMOVE']},"
                 + mapPriceByCurrency()
                 + "}}}";
     }

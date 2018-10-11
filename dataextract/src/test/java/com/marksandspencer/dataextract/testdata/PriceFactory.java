@@ -29,7 +29,7 @@ public class PriceFactory {
 
 	private static final String PRICELIST_NODEID = "21";
 
-	private static final String STORE_NODE_ID = "5526";
+	private static final String STORE_NODE_ID = "1001";
 
 	private static final String CURRENCY_GBP = "GBP";
 
@@ -154,7 +154,7 @@ public class PriceFactory {
 		return priceInfoList;
 	}
 
-	public static RetailPrice createPriceListPriceAndStorePrice(final String productId, final String priceListId, final String storeId, final LocalDate lastUpdated) {
+	public static RetailPrice createPriceListPriceAndStorePrice(final String productId, final String priceListId, final String storeNodeId, final LocalDate lastUpdated) {
 
 		LocalDate startDate = LocalDate.now();
 
@@ -168,7 +168,7 @@ public class PriceFactory {
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
 
 		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, priceListId, lastUpdated);
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, storeId, lastUpdated);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, storeNodeId, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceListPriceHierarchy);
