@@ -198,7 +198,7 @@ systemProperties = System.properties
 
 }
 
-configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
+configure(subprojects.findAll {it.name in ["webservice","dataextract","webservice-meta"]}) {
     apply plugin: "com.moowork.node"
 
     dependencies {
