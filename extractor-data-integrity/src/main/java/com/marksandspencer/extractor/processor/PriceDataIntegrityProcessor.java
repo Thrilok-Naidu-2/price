@@ -61,7 +61,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             priceQueryResultSetList = wholeSalePriceRepository.getPriceDataUpdatedBetweenDates(startTime, endTime);
         }
         if ( ! priceQueryResultSetList.isEmpty()) {
-             iDocsListFromMongo  = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).filter(value -> value != null).distinct().collect(Collectors.toList());
+            iDocsListFromMongo  = priceQueryResultSetList.stream().map(item -> item.getIdocNumber()).filter(value -> value != null).distinct().collect(Collectors.toList());
             if ( iDocsListFromMongo.size() != 0 ) {
                 iDocsListFromMongo.sort(null);
             }
