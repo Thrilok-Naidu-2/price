@@ -293,7 +293,7 @@ public class PriceRetrieverTest {
     }
 
     private void mockStore(final String productId) {
-        when(priceHelper.getSapSiteCode(any())).thenReturn(NODE_ID_STORE);
+        when(priceHelper.getGln(any())).thenReturn(NODE_ID_STORE);
         mockPrice(productId, NODE_ID_STORE, getStorePrice(productId));
     }
 
@@ -310,7 +310,7 @@ public class PriceRetrieverTest {
 
     private void mockStoreWithoutPrice(final String productId) {
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.STORE)).thenReturn(priceListPriceRetriever);
-        when(priceHelper.getSapSiteCode(any())).thenReturn(NODE_ID_STORE);
+        when(priceHelper.getGln(any())).thenReturn(NODE_ID_STORE);
         when(repository.findByProductIdAndNodeId(productId, NODE_ID_STORE)).thenReturn(null);
     }
 

@@ -83,7 +83,7 @@ public class PriceControllerTest {
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
-    private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapStorePrice(PriceFactory.getStorePrice(), Constant.GLN, Constant.SAP_SITE_CODE);
+    private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapPrice(PriceFactory.getStorePrice());
 
     private static final Price PRICE_2 = PriceMapper.mapPrice(PriceFactory.getPrice(PRODUCT_ID_2));
 
@@ -558,7 +558,7 @@ public class PriceControllerTest {
     public void shouldGetCurrentPrice() {
         LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
 
-        when(priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), ORGANISATION_NODE_ID, today, Constant.SAP_SITE_CODE));
+        when(priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), today));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
