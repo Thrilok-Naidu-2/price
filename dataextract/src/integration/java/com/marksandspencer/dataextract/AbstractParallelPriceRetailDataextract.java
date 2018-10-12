@@ -5,7 +5,6 @@ import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
-import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import io.restassured.response.Response;
@@ -42,7 +41,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     private static final String priceList_NodeId = "21";
 
-    private static final String storeId = "5526";
+    private static final String storeNodeId = "1001";
 
     private static final int HTTP_CODE_OK = 200;
 
@@ -130,8 +129,8 @@ public abstract class AbstractParallelPriceRetailDataextract {
         parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
     }
 
-    protected void buildAdditionalTestFixtureForStorePrice(String nodeId, String storeId) {
-        createTestStorePricesAndRetailPrice(NUM_OF_RETAIL_PRICES, STORE_ID_BASE, nodeId, storeId);
+    protected void buildAdditionalTestFixtureForStorePrice(String nodeId, String storeNodeId) {
+        createTestStorePricesAndRetailPrice(NUM_OF_RETAIL_PRICES, STORE_ID_BASE, nodeId, storeNodeId);
     }
 
     private void deleteTestPrices() {
@@ -189,7 +188,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
     @Test //need to fix the bug
     public void shouldProvideValidBlobUrlInCompletedMessageForStorePrice() throws UnsupportedEncodingException {
         deleteTestPrices(); //clearing up the price collection
-        buildAdditionalTestFixtureForStorePrice(priceList_NodeId, storeId);
+        buildAdditionalTestFixtureForStorePrice(priceList_NodeId, storeNodeId);
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, storePriceRequestUrl);
         assertContentValues(blobContent);
     }
@@ -221,7 +220,6 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     private void populateCacheCollection() {
         populateGlnToPriceListCache();
-        populateGlnToSapSiteCodeCache();
         cacheLoader.refresh();
     }
 
@@ -231,12 +229,4 @@ public abstract class AbstractParallelPriceRetailDataextract {
         glnToPriceListCache.setValue("21");
         glnToPriceListCacheRepository.save(glnToPriceListCache);
     }
-
-    private void populateGlnToSapSiteCodeCache() {
-        GlnToSapSiteCodeCache glnToSapSiteCodeCache = new GlnToSapSiteCodeCache();
-        glnToSapSiteCodeCache.setId("1001");
-        glnToSapSiteCodeCache.setValue("5526");
-        glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
-    }
-
 }

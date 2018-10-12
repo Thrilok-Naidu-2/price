@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
-import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -32,8 +31,7 @@ public class PriceProcessorHelper {
 
 	public List<String> getStoresForPriceList(final String priceList) {
 		List<String> glnForPriceList = getGlnForPriceList(priceList);
-		List<String> stores = getStoresForGlns(glnForPriceList);
-		return stores;
+		return glnForPriceList;
 	}
 
 	private List<String> getGlnForPriceList(final String priceList) {
@@ -42,18 +40,8 @@ public class PriceProcessorHelper {
 		return filteredGlns;
 	}
 
-	private List<String> getStoresForGlns(final List<String> glns) {
-		List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
-		List<String> filteredStoreIds = cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> isSapSiteCodeCorrespondingToGln(glnToSapSiteCode, glns)).map(glnToSapSiteCodeFiltered -> glnToSapSiteCodeFiltered.getValue()).collect(Collectors.toList());
-		return filteredStoreIds;
-	}
-
 	private boolean isGlnCorrespondingToPriceList(final GlnToPriceListCache glnToPriceList, final String priceList) {
 		return glnToPriceList != null && glnToPriceList.getValue() != null && glnToPriceList.getValue().equals(priceList);
-	}
-
-	private boolean isSapSiteCodeCorrespondingToGln(final GlnToSapSiteCodeCache glnToSapSiteCode, final List<String> glns) {
-		return glnToSapSiteCode != null && glnToSapSiteCode.getId() != null && glns.stream().anyMatch(glnToSapSiteCode.getId()::equalsIgnoreCase);
 	}
 
 }

@@ -192,11 +192,13 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 
         // not all java apps
         integrationTest {
-            systemProperties = System.properties
+
+systemProperties = System.properties
         }
+
 }
 
-configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
+configure(subprojects.findAll {it.name in ["webservice","dataextract","webservice-meta"]}) {
     apply plugin: "com.moowork.node"
 
     dependencies {
@@ -252,4 +254,5 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
     derefSchema.dependsOn npmInstall
     acceptanceTest.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
+    jar.dependsOn derefSchema
 }
