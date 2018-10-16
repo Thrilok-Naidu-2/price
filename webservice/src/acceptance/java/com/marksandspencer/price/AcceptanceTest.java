@@ -152,6 +152,26 @@ public class AcceptanceTest {
 	}
 
 	@Test
+	public void shouldThrowExceptionIfOrganisationPriceNotFound() {
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenThrow(new NoPriceFoundException(errorMessage));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(currentPricePath).then().statusCode(HttpStatus.SC_NOT_FOUND)
+				.body(message, containsString(errorMessage))
+				.and().body(message, containsString("Error Reference:"));
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
+	}
+
+	@Test
+	public void shouldGetCurrentPriceAtOrganisationLevel() {
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getOrganisationPrice(productId), nodeId, today, Constant.SAP_SITE_CODE));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
+	}
+
+	@Test
 	public void shouldGetCurrentPrice() {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), nodeId, today, Constant.SAP_SITE_CODE));
 

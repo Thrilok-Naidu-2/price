@@ -52,6 +52,8 @@ public class PriceRetrieverTest {
 
     private PriceListPriceRetriever priceListPriceRetriever;
 
+    private PriceListPriceRetriever priceListPriceRetrieverGetParentHierarchy;
+
     @Mock
     private PriceListFilterByDateRepository priceListFilterByDateRepository;
 
@@ -101,6 +103,7 @@ public class PriceRetrieverTest {
         priceListPriceRetriever = new PriceListPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
         storePriceRetriever = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
         storePriceRetrieverGetParentHierarchy = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, true, priceListFilterByDateRepository);
+        priceListPriceRetrieverGetParentHierarchy = new PriceListPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, true, priceListFilterByDateRepository);
     }
 
     @Test
@@ -170,13 +173,11 @@ public class PriceRetrieverTest {
     }
 
     @Test
-    @Ignore
-    // ignored from use with PriceRecord view, but can be reused for current price view.
     public void shouldGetOrganisationPriceWhenPriceListPriceIsNotAvailable() {
         mockOrganisation(PRODUCT_ID);
         mockPriceListWithoutPrice(PRODUCT_ID);
 
-        final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST);
+        final Price actual = priceListPriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_PRICELIST);
 
         assertThat(actual, is(PRICE_ORGANISATION));
     }
