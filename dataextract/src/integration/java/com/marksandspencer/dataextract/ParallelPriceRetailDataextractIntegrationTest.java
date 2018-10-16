@@ -45,7 +45,6 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
         assertThat(prices.length, equalTo(3));
-
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0));
         assertTrue((asList(prices).contains(mappedPrice)));
@@ -70,11 +69,11 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
         }
     }
 
-    protected void createTestStorePricesAndRetailPrice(final int number, final String idBase, final String nodeId, final String storeId) {
+    protected void createTestStorePricesAndRetailPrice(final int number, final String idBase, final String nodeId, final String storeNodeId) {
         LocalDate dateAfter = LocalDate.parse("2018-08-31");
         for (int index = 0; index < number; index++) {
             dateAfter = dateAfter.plusDays(index);
-            RetailPrice price = PriceFactory.createPriceListPriceAndStorePrice(idBase + (index + 1), nodeId, storeId, dateAfter);
+            RetailPrice price = PriceFactory.createPriceListPriceAndStorePrice(idBase + (index + 1), nodeId, storeNodeId, dateAfter);
             retailPriceRepository.save(price);
         }
     }

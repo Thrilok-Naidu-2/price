@@ -1,7 +1,6 @@
 package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
-import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
@@ -36,24 +35,19 @@ public abstract class PriceRetriever {
     protected boolean shouldGetParentHierarchyPrices;
 
     public RetailPrice getPrice(final String productId, final String nodeId) {
-        final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? nodeId : requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
-        System.out.println(productId + "       " + nodeId);
-        final RetailPrice price = repository.findByProductIdAndNodeId(productId, mappedNodeId);
+        final RetailPrice price = repository.findByProductIdAndNodeId(productId, nodeId);
         RetailPrice filteredPrice = null;
         if (isAvailablePrice(price)) {
-            filteredPrice = priceHelper.filterPriceByNodeId(price, mappedNodeId);
+            filteredPrice = priceHelper.filterPriceByNodeId(price, nodeId);
         } else if (shouldGetParentHierarchyPrices) {
-            boolean isSapSiteCode = null != nodeId && !Constant.ORGANISATION_ID_DEFAULT.equals(nodeId) && nodeId.length() == 4;
-            String gln = isSapSiteCode ? getMappedGln(nodeId) : nodeId;
-            filteredPrice = getParentHierarchyLevelPrice(productId, gln);
+            filteredPrice = getParentHierarchyLevelPrice(productId, nodeId);
         }
         return filteredPrice;
     }
 
     public List<RetailPrice> getPrices(final List<String> productIds, final String nodeId) {
-        final String mappedNodeId = CommonUtils.isSapSiteCode(nodeId) ? nodeId : requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
-        final List<RetailPrice> priceList = repository.findByProductIdInAndNodeId(productIds, mappedNodeId);
-        final List<RetailPrice> filteredPriceList = priceHelper.filterPricesByNodeId(priceList, mappedNodeId);
+        final List<RetailPrice> priceList = repository.findByProductIdInAndNodeId(productIds, nodeId);
+        final List<RetailPrice> filteredPriceList = priceHelper.filterPricesByNodeId(priceList, nodeId);
         if (!CommonUtils.areListsWithEqualSize(productIds, filteredPriceList) && shouldGetParentHierarchyPrices) {
             final List<RetailPrice> parentHierarchyPrices = getParentHierarchyPricesForProductIdsWithoutPrice(productIds, nodeId, filteredPriceList);
             filteredPriceList.addAll(parentHierarchyPrices);
@@ -61,15 +55,7 @@ public abstract class PriceRetriever {
         return filteredPriceList;
     }
 
-    protected abstract boolean requiresMappedNodeId();
-
     protected abstract String getMappedNodeId(final String nodeId);
-
-    public String getMappedSiteCode(final String nodeId) {
-        return getMappedNodeId(nodeId);
-    }
-
-    public abstract String getMappedGln(final String sapSiteCode);
 
     protected abstract PriceEnums.Level getLevel();
 
@@ -107,11 +93,11 @@ public abstract class PriceRetriever {
     // wholesale price code
 
     public WholesalePrice getWholesalePrice(final String productId, final String nodeId) {
-        final String mappedNodeId = requiresMappedNodeId() ? getMappedNodeId(nodeId) : nodeId;
-        final WholesalePrice wholesalePrice = wholesalePriceRepository.findByProductIdAndNodeId(productId, mappedNodeId);
+        final WholesalePrice wholesalePrice = wholesalePriceRepository.findByProductIdAndNodeId(productId, nodeId);
         WholesalePrice filteredPrice = null;
         if (isAvailablePrice(wholesalePrice)) {
-            filteredPrice = priceHelper.filterWholesalePriceByNodeId(wholesalePrice, mappedNodeId);
+            // wholesalePrice  is being passed as method argument and it gets updated in the method and the same object is used as return param
+            filteredPrice = priceHelper.filterWholesalePriceByNodeId(wholesalePrice, nodeId);
         }
         /* There's currently no need to go up a level for wholesale.
 		else if (shouldGetParentHierarchyPrices) {

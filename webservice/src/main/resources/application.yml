@@ -56,13 +56,13 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
       port: 27017
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v23
-      wholesalePriceCollectionName: Price_Wholesale_v16
+      collectionName: Price_v25
+      wholesalePriceCollectionName: Price_Wholesale_v20
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000

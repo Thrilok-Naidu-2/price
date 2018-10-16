@@ -131,7 +131,7 @@ public class DownstreamIntegrationTest {
 
 
     private RetailPrice buildStorePrice() {
-		return PriceFactory.getStorePrice(PRODUCT_ID, TEST_SAP_SITE_CODE);
+		return PriceFactory.getStorePrice(PRODUCT_ID, TEST_NODE_ID);
 	}
 
 	private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
