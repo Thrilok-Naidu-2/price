@@ -5,7 +5,6 @@ package com.marksandspencer.price;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
-import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.event.AdminPriceLabelUpdateEvent;
@@ -225,7 +224,7 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getMinPriceForConditionTypeZmsp() {
-		given().config(relaxedValidationConfig).get(path + V1 + "minPrice/" + retailPriceCondTypeZmsp.getProductId() + "/" + PriceEnums.Level.PRICELIST.value() + "/" + minPriceNodeId)
+		given().config(relaxedValidationConfig).get(path + V1 + "minPrice/" + retailPriceCondTypeZmsp.getProductId() + "/PRICELIST/" + minPriceNodeId)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));

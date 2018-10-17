@@ -168,7 +168,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetPriceForZmspConditionType() {
 		final String path = baseUrl + port + priceServiceUri + "minPrice/" + productId + "/" + level + "/" + minPriceNodeId;
-		when(mockPriceService.getPrice(productId,PriceEnums.Level.PRICELIST,minPriceNodeId,null,null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceWithConditionTypeZmsp(productId)));
+		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, minPriceNodeId, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceWithConditionTypeZmsp(productId)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
