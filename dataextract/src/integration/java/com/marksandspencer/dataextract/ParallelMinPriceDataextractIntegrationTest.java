@@ -35,7 +35,7 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
 
-        assertThat(prices.length, equalTo(3));
+        assertThat(prices.length, equalTo(4));
 
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0));
