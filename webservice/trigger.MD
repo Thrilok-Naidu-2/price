@@ -8,3 +8,4 @@
 * trigger for example changes 
 * trigger a build for zmsp changes
 * trigger a build for store tpr changes
+* trigger a build for store tpr changes again
