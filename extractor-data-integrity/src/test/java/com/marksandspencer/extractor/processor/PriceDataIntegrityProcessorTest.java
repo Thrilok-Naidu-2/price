@@ -49,9 +49,11 @@ public class PriceDataIntegrityProcessorTest {
         assertEquals(0, dataIntegrityResult.getAdditionalIDocsInMongo().size());
         assertEquals(2, dataIntegrityResult.getAdditionalIDocsInSap().size());
         assertEquals(2, dataIntegrityResult.getPriceModifiedCountInSap());
-        assertEquals(2, dataIntegrityResult.getSiteNumInSap().size());
+        assertEquals(1, dataIntegrityResult.getSiteNumInSap().size());
         assertEquals(2, dataIntegrityResult.getChangeIndicatorInSap().size());
-        assertEquals(2, dataIntegrityResult.getUomInSap().size());
+        assertEquals(1, dataIntegrityResult.getUomInSap().size());
+        assertEquals(2, dataIntegrityResult.getiDocNumberPerSiteInSap().size());
+        assertEquals(1, dataIntegrityResult.getiDocCountPerUomPerSiteInSap().size());
 
     }
 
