@@ -178,11 +178,12 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetCurrentPriceAtOrganisationLevel() {
-		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getOrganisationPrice(productId), nodeId, today, Constant.SAP_SITE_CODE));
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getOrganisationPrice(productId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
+	}
 
 	@Test
 	public void shouldGetPriceForZmspConditionType() {
