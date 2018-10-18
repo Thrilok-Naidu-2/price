@@ -42,9 +42,9 @@ public class PriceFactory {
 		LocalDate historicEndDate = today.minusDays(2);
 
 		LocalDate futureEndDate = today.plusDays(2);
-		RetailPrice price1 = createDefaultRetailPrice("10001", futureEndDate, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
-		RetailPrice price2 = createDefaultRetailPrice("10002", futureEndDate, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
-		RetailPrice price3 = createDefaultRetailPrice("10003", historicEndDate, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+		RetailPrice price1 = createRetailTprPrice("10001", futureEndDate);
+		RetailPrice price2 = createRetailTprPrice("10002", futureEndDate);
+		RetailPrice price3 = createRetailTprPrice("10003", historicEndDate);
 
 		return asList(price1, price2, price3);
 
@@ -63,6 +63,14 @@ public class PriceFactory {
 
 		return asList(price1, price2, price3);
 
+	}
+
+	public static RetailPrice createRetailTprPrice(final String productId, LocalDate validToDate) {
+		return createDefaultRetailPrice(productId, validToDate, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+	}
+
+	public static RetailPrice createMinPrice(final String productId, LocalDate validToDate) {
+		return createDefaultRetailPrice(productId, validToDate, PriceEnums.ConditionType.MinPrice, PriceEnums.ConditionTypeSap.ZMSP);
 	}
 
 	public static RetailPrice createDefaultRetailPrice(final String productId, LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
