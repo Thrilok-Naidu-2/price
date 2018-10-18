@@ -90,7 +90,7 @@ public class DataIntegrityResult {
 	Map<String, Map<String, String>> iDocCountPerUomPerSiteInSap;
 
 	@JsonProperty
-	Map<String, Map<String, Integer>> iDocCountPerUomPerSiteInMongo;
+	Map<String, Map<String, Integer>> iDocCountPerUomPerNodeIdInMongo;
 
 
 	@JsonProperty
@@ -286,12 +286,12 @@ public class DataIntegrityResult {
 		this.iDocCountPerUomPerSiteInSap = iDocCountPerUomPerSiteInSap;
 	}
 
-	public Map<String, Map<String, Integer>> getiDocCountPerUomPerSiteInMongo() {
-		return iDocCountPerUomPerSiteInMongo;
+	public Map<String, Map<String, Integer>> getiDocCountPerUomPerNodeIdInMongo() {
+		return iDocCountPerUomPerNodeIdInMongo;
 	}
 
-	public void setiDocCountPerUomPerSiteInMongo(Map<String, Map<String, Integer>> iDocCountPerUomPerSiteInMongo) {
-		this.iDocCountPerUomPerSiteInMongo = iDocCountPerUomPerSiteInMongo;
+	public void setiDocCountPerUomPerNodeIdInMongo(Map<String, Map<String, Integer>> iDocCountPerUomPerNodeIdInMongo) {
+		this.iDocCountPerUomPerNodeIdInMongo = iDocCountPerUomPerNodeIdInMongo;
 	}
 
 	@Override

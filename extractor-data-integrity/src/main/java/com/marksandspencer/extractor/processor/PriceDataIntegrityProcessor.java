@@ -16,11 +16,14 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Comparator;
 import java.util.stream.Collectors;
+import java.util.LinkedHashMap;
 
 @Component
 @Qualifier("PriceDataIntegrityProcessor")
@@ -91,14 +94,23 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         dataIntegrityResult.setUomInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getUom()).distinct().collect(Collectors.toList()));
         dataIntegrityResult.setAdditionalIDocsInMongo(iDocsPresentInMongoNotInSap);
         dataIntegrityResult.setAdditionalIDocsInSap(iDocsPresentInSapNotInMongo);
-        dataIntegrityResult.setiDocNumberPerSiteInSap(iDocNumberPerSiteInSapMap);
+        dataIntegrityResult.setiDocNumberPerSiteInSap(sortbyvalue(iDocNumberPerSiteInSapMap));
         priceQueryResultSetList.stream().forEach(result -> putDataIniDocNumberPerNodeIdInMongoMap(result, iDocNumberPerNodeIdInMongoMap , iDocNumberPerUomPerSiteInMongoMap));
-        dataIntegrityResult.setiDocNumberPerNodeIdInMongo(iDocNumberPerNodeIdInMongoMap);
+        dataIntegrityResult.setiDocNumberPerNodeIdInMongo(sortbyvalue(iDocNumberPerNodeIdInMongoMap));
         dataIntegrityResult.setiDocCountPerUomPerSiteInSap(iDocCountPerUomPerSiteInSapMap);
         iDocCountPerUomPerSiteInMongoMap = getIDocCountPerUomPerSiteInMongoMap(iDocNumberPerUomPerSiteInMongoMap, iDocCountPerUomPerSiteInMongoMap);
-        dataIntegrityResult.setiDocCountPerUomPerSiteInMongo(iDocCountPerUomPerSiteInMongoMap);
+        dataIntegrityResult.setiDocCountPerUomPerNodeIdInMongo(iDocCountPerUomPerSiteInMongoMap);
 
     }
+
+    private Map<String, String> sortbyvalue(Map<String, String> unsortedMap) {
+        Map<String, String> sortedMap = unsortedMap.entrySet().stream()
+                .sorted(Map.Entry.comparingByValue(Comparator.naturalOrder()))
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue,
+                        (oldValue, newValue) -> oldValue, LinkedHashMap::new));
+        return sortedMap;
+    }
+
 
     private Map<String, Map<String, Integer>> getIDocCountPerUomPerSiteInMongoMap(Map<String, Map<String, String>> iDocNumberPerUomPerSiteInMongoMap, Map<String, Map<String, Integer>> iDocCountPerUomPerSiteInMongoMap) {
         iDocNumberPerUomPerSiteInMongoMap.forEach((k, v) -> groupByUom(k, v, iDocCountPerUomPerSiteInMongoMap));
