@@ -16,7 +16,6 @@ spring:
       port: 27017
       database: regDB
       collectionName: Price_v11
-      offsetCollectionName: Out_of_sequence_offset_v1
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
   log4j.category.org.springframework.data.document.mongodb: debug

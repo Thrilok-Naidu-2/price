@@ -15,25 +15,33 @@ import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.PriceRepositoryImpl;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.CommonUtils;
 import com.marksandspencer.price.utility.DateUtility;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
+
+import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Service
 public class PriceServiceImpl implements PriceService {
 
 	private final PriceRepository priceRepository;
+
+    private PriceRepositoryImpl priceRepositoryImpl;
 
 	private final PriceHelper priceHelper;
 
@@ -43,11 +51,12 @@ public class PriceServiceImpl implements PriceService {
 
 	private PriceConfig priceConfig;
 
-	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig) {
+	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig, PriceRepositoryImpl priceRepositoryImpl) {
 		this.priceRepository = priceRepository;
 		this.priceHelper = priceHelper;
 		this.priceRetrieverFactory = priceRetrieverFactory;
 		this.priceConfig = priceConfig;
+		this.priceRepositoryImpl = priceRepositoryImpl;
 	}
 
 
@@ -71,14 +80,11 @@ public class PriceServiceImpl implements PriceService {
         final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		final RetailPrice activeUnitOfPrice = filterPriceByActiveUnitofPrice(nodePrice);
 		final RetailPrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
-		boolean isStore = PriceEnums.Level.STORE == level;
-		final String sapSiteCode = isStore ? CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId) : null;
-		final String gln = isStore ? CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId : null;
 		if (filteredPrice == null) {
 			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
 
-        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = isStore ? PriceMapper.mapStorePrice(filteredPrice, gln, sapSiteCode) : PriceMapper.mapPrice(filteredPrice);
+        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
 		return mappedPrice;
 	}
 
@@ -86,9 +92,6 @@ public class PriceServiceImpl implements PriceService {
 	public List<com.marksandspencer.price.domain.mapper.objects.Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
-		boolean isStore = PriceEnums.Level.STORE == level;
-		final String sapSiteCode = isStore ? CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId) : null;
-		final String gln = isStore ? CommonUtils.isSapSiteCode(nodeId) && PriceEnums.Level.STORE == level ? priceRetriever.getMappedGln(sapSiteCode) : nodeId : null;
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
 		List<RetailPrice> prices;
@@ -99,11 +102,8 @@ public class PriceServiceImpl implements PriceService {
 			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
 
-		if (isStore) {
-			prices.forEach((price) -> mappedPrices.add(PriceMapper.mapStorePrice(price, gln, sapSiteCode)));
-		} else {
-			prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
-		}
+		prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
+
 		return mappedPrices;
 	}
 
@@ -118,11 +118,8 @@ public class PriceServiceImpl implements PriceService {
 		}
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price price;
-        final String sapSiteCode = CommonUtils.isSapSiteCode(nodeId) ? nodeId : priceRetriever.getMappedSiteCode(nodeId);
-        final String gln = CommonUtils.isSapSiteCode(nodeId) ? priceRetriever.getMappedGln(sapSiteCode) : nodeId;
-
 		if (nodePrice != null) {
-            price = PriceMapper.mapToCurrentPrice(nodePrice, gln, today, sapSiteCode);
+            price = PriceMapper.mapToCurrentPrice(nodePrice, today);
 		} else {
 			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
@@ -210,14 +207,13 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	public boolean isValidStoreId(final String nodeId) {
-		PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(PriceEnums.Level.STORE, true);
 		boolean notStoreId = null != nodeId ? nodeId.length() != 4 && nodeId.length() != 13 : true;
 		if (notStoreId) {
 			return false;
 		} else if (CommonUtils.isSapSiteCode(nodeId)) {
-			return null != priceRetriever.getMappedGln(nodeId);
+			return null != priceHelper.getGln(nodeId);
 		} else {
-			return null != priceRetriever.getMappedSiteCode(nodeId);
+			return null != priceHelper.getSapSiteCode(nodeId);
 		}
 	}
 
@@ -236,6 +232,28 @@ public class PriceServiceImpl implements PriceService {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final Page<PriceListingByStartDate> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate, endDate, pageable);
 		return priceListResponse;
+	}
+
+
+	@Override
+	public Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdatedDate(String updatedFromDate, String updatedToDate, Pageable pageable) {
+		Page<RetailPrice> pagePrice = null;
+		if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate)) {
+
+			final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(updatedFromDate));
+			final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(updatedToDate));
+
+			pagePrice = priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageable);
+		} else {
+			pagePrice = priceRepository.findAll(pageable);
+		}
+		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
+		for (RetailPrice retailPrice : pagePrice) {
+			com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(retailPrice);
+			mappedPriceList.add(mappedPrice);
+		}
+		final Page<com.marksandspencer.price.domain.mapper.objects.Price> page = new PageImpl<>(mappedPriceList);
+		return page;
 	}
 
 }

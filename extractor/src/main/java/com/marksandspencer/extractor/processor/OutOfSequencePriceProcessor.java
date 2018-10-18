@@ -136,8 +136,12 @@ public class OutOfSequencePriceProcessor {
 
 	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice, ReconciliationData reconciliationData) {
 		final PriceByUnitOfPrice newPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
-
-		final List<PriceByCurrency> updatedPriceByCurrencyList = splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency(), reconciliationData);
+		List<PriceByCurrency> updatedPriceByCurrencyList;
+		if (newPriceByUnitOfPrice != null) {
+			updatedPriceByCurrencyList = splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency(), reconciliationData);
+		} else {
+			updatedPriceByCurrencyList = existingPriceByUnitOfPrice.getPriceByCurrency();
+		}
 
 		return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
 	}

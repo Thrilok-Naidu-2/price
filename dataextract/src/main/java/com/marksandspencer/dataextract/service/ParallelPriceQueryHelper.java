@@ -3,32 +3,45 @@ package com.marksandspencer.dataextract.service;
 public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
 
     public String getQueryForPriceListIdAndStoreIds(final String nodeIds) {
+        String filterCondition = filterConditionForPriceListIdAndStoreIds(nodeIds);
         String dbQuery = matchStageForPriceListIdAndStoreIds(nodeIds)
-                + unwindStage("priceHierarchies")
-                + matchStageForPriceListIdAndStoreIds(nodeIds)
-                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
                 + matchStageForPriceByUnitOfPriceList()
-                + addFieldsStageForPriceCurrency()
-                + addFieldStageForPriceInfoList()
-                + groupStage()
-                + addFieldsStageForPriceCurrencyAndProductId()
-                + projectStage();
+                + filterPriceHierarchyUsingNodeId(filterCondition)
+                + project()
+                + exclusionProject();
 
         return dbQuery;
     }
 
-    public String getQueryForPriceListId(final String nodeId) {
-        String dbQuery = matchStageForNodeId(nodeId)
-                + unwindStage("priceHierarchies")
-                + matchStageForNodeId(nodeId)
-                + unwindStage("priceHierarchies.priceByUnitOfPriceList")
+    public String getQueryForDeltaPriceListIdAndStoreIds(final String nodeIds, final String updatedSince) {
+        String filterCondition = filterConditionForPriceListIdAndStoreIds(nodeIds);
+        String dbQuery = matchStageForPriceListIdAndStoreIds(nodeIds)
+                + deltaSinceUpdatedDate(updatedSince)
                 + matchStageForPriceByUnitOfPriceList()
-                + addFieldsStageForPriceCurrency()
-                + addFieldStageForPriceInfoList()
-                + groupStage()
-                + addFieldsStageForPriceCurrencyAndProductId()
-                + projectStage();
+                + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
+                + project()
+                + exclusionProject();
+        return dbQuery;
+    }
 
+    public String getQueryForPriceListId(final String nodeId) {
+        String filterCondition = filterConditionForPriceListId(nodeId);
+        String dbQuery = matchStageForNodeId(nodeId)
+                + matchStageForPriceByUnitOfPriceList()
+                + filterPriceHierarchyUsingNodeId(filterCondition)
+                + project()
+                + exclusionProject();
+        return dbQuery;
+    }
+
+    public String getDeltaQueryForPriceListId(final String nodeId, final String updatedSince) {
+        String filterCondition = filterConditionForPriceListId(nodeId);
+        String dbQuery = matchStageForNodeId(nodeId)
+                + deltaSinceUpdatedDate(updatedSince)
+                + matchStageForPriceByUnitOfPriceList()
+                + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
+                + project()
+                + exclusionProject();
         return dbQuery;
     }
 
@@ -41,8 +54,21 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
         return "{'$match':{'priceHierarchies.nodeId':'" + nodeId + "'}}#";
     }
 
+    private String deltaSinceUpdatedDate(String lastUpdated) {
+        //return "{'$match':{'priceHierarchies.nodeId':'" + nodeId + "'}, {'priceHierarchies.lastUpdated': { '$gte': " + lastUpdated + " }}}#";
+        return "{'$match':{ 'priceHierarchies.lastUpdated': { $gte: new ISODate('" + lastUpdated + "')}}}#";
+    }
+
+
     private String matchStageForPriceListIdAndStoreIds(String nodeIds) {
         return "{'$match':{'priceHierarchies.nodeId': { '$in':[" + nodeIds + "]}}}#";
+    }
 
+    private String filterConditionForPriceListId(String nodeId) {
+        return "{'$in': ['$$$this.nodeId', ['" + nodeId + "']]}";
+    }
+
+    private String filterConditionForPriceListIdAndStoreIds(String nodeIds) {
+        return "{'$in': ['$$$this.nodeId', [" + nodeIds + "]]}";
     }
 }

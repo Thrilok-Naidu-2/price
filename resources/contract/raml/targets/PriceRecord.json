@@ -38,7 +38,7 @@
 								"maxLength": 4
 							},
 							"priceInfoList": {
-								"description": "Used to define price status, value in given currency for retail, wholesale and selling price",
+								"description": "Used to define price status, value in given currency for retail, wholesale and selling price. Always uses Defines the base units of the product. Mapping I0016/ArticleHeader/Article/BaseUoM",
 								"type": "array",
 								"items": {
 									"type": "object",
@@ -67,19 +67,23 @@
 											"type": "boolean"
 										},
 										"conditionType": {
-											"description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType and mapped to VKA0 is TPR and VKP0 is Retail",
+											"description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType and mapped to VKA0 is TPR, ZMSP is MinPrice and VKP0 is Retail",
 											"type": "string",
 											"enum": [
 												"Retail",
-												"TPR"
+												"TPR",
+												"MinPrice",
+												"NotDefined"
 											]
 										},
 										"conditionTypeSap": {
-											"description": "Price condition type - to support leagcy. To be removed in next major version. VKP0, VKA0. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType",
+											"description": "Price condition type - to support leagcy. To be removed in next major version. VKP0, VKA0, ZMSP. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType",
 											"type": "string",
 											"enum": [
 												"VKP0",
-												"VKA0"
+												"VKA0",
+												"ZMSP",
+												"NotDefined"
 											]
 										},
 										"priceByCurrency": {

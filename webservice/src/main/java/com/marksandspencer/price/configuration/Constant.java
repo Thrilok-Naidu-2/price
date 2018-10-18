@@ -33,4 +33,6 @@ public class Constant {
 
 	public static final String MIN_PRICE = "MinPrice";
 
+	public static final String MIN_PRICE_NODE_ID = "A9";
+
 }

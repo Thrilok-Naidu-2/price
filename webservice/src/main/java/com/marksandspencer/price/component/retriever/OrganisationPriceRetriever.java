@@ -10,8 +10,6 @@ public class OrganisationPriceRetriever extends PriceRetriever {
 
     private PriceEnums.Level level = PriceEnums.Level.ORGANISATION;
 
-    private static boolean REQUIRES_MAPPED_NODE_ID = false;
-
     public OrganisationPriceRetriever(final PriceRepository repository, final  WholesalePriceRepository wholesalePriceRepository, final PriceHelper priceHelper,
                                       final PriceRetrieverFactory priceRetrieverFactory, final boolean shouldGetParentHierarchyPrices, final PriceListFilterByDateRepository priceListFilterByDateRepo) {
         this.repository = repository;
@@ -22,16 +20,8 @@ public class OrganisationPriceRetriever extends PriceRetriever {
         this.priceListFilterByDateRepo = priceListFilterByDateRepo;
     }
 
-    protected boolean requiresMappedNodeId() {
-        return REQUIRES_MAPPED_NODE_ID;
-    }
-
     protected String getMappedNodeId(final String nodeId) {
         return priceHelper.getOrganisationId(nodeId);
-    }
-
-    public String getMappedGln(final String sapSiteCode) {
-        return priceHelper.getGln(sapSiteCode);
     }
 
     protected PriceEnums.Level getLevel() {

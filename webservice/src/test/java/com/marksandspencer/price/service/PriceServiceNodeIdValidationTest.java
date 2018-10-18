@@ -8,6 +8,7 @@ import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.price.repository.PriceRepositoryImpl;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import org.junit.Before;
 import org.junit.Test;
@@ -34,7 +35,9 @@ public class PriceServiceNodeIdValidationTest {
 
     private PriceConfig priceConfig = mock(com.marksandspencer.price.configuration.PriceConfig.class);
 
-    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig);
+    private final PriceRepositoryImpl priceRepositoryImpl = mock(PriceRepositoryImpl.class);
+
+    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig, priceRepositoryImpl);
 
     private static final String OUTLET_NODE_ID = "05";
 
@@ -70,13 +73,13 @@ public class PriceServiceNodeIdValidationTest {
 
     @Test
     public void shouldGetTrueForValidRetailPriceSapSiteCode() {
-        when(priceRetriever.getMappedGln(Constant.STORE_ID_DEFAULT)).thenReturn(Constant.GLN);
+        when(pricehelper.getGln(Constant.STORE_ID_DEFAULT)).thenReturn(Constant.GLN);
         assertTrue(priceService.isValidNodeId(Constant.STORE_ID_DEFAULT, PriceEnums.Level.STORE, Constant.RETAIL_PRICE));
     }
 
     @Test
     public void shouldGetTrueForValidRetailPriceGln() {
-        when(priceRetriever.getMappedSiteCode(Constant.GLN)).thenReturn(Constant.SAP_SITE_CODE);
+        when(pricehelper.getSapSiteCode(Constant.GLN)).thenReturn(Constant.SAP_SITE_CODE);
         assertTrue(priceService.isValidNodeId(Constant.GLN, PriceEnums.Level.STORE, Constant.RETAIL_PRICE));
     }
 

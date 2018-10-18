@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
@@ -12,8 +13,11 @@ import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.domain.M031;
 import com.marksandspencer.utils.middleware.domain.M032;
+import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import org.javers.core.Javers;
@@ -34,7 +38,6 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -65,6 +68,12 @@ public class PriceIntegrationTest {
 	@Autowired
 	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
+	@Autowired
+	private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
+
+	@Autowired
+	private CacheLoader cacheLoader;
+
 	private static String articleNo = "000000060121084006";
 
 	private final String priceListPriceMessage = "sample-price-pricelist.xml";
@@ -80,6 +89,12 @@ public class PriceIntegrationTest {
 	private final String organisationPriceMessage = "sample-price-organisation.xml";
 
 	private final String priceFileWithDirc = "sample-price-dirc.xml";
+
+	private final String TEST_NODE_ID = "001001001";
+
+	private final String TEST_SAP_SITE_CODE = "2148";
+
+	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
@@ -116,6 +131,8 @@ public class PriceIntegrationTest {
 	public void setUpBeforeTest() {
 		prepareM031Service();
 		prepareM032Service();
+		glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+		cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 
 	private void prepareM031Service() {
@@ -142,6 +159,8 @@ public class PriceIntegrationTest {
 	public void teardown() {
 		priceRepository.delete(articleNo);
         priceRepository.delete(articleNoDIRC);
+		glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache.getId());
+		cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 
 	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
@@ -231,6 +250,8 @@ public class PriceIntegrationTest {
 	private void assertResponseForStorePrice() {
 		final Price expectedPrice = StorePriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
+		System.out.println(expectedPrice);
+		System.out.println(actualPrice);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
@@ -254,4 +275,9 @@ public class PriceIntegrationTest {
 		Thread.sleep(2000);
 		template.send(topic, message);
 	}
+
+	private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
+		return PriceFactory.getGlnToSapSiteCodeCache(PriceValues.GLN, PriceValues.STORE_ID);
+	}
+
 }

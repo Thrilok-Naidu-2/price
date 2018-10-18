@@ -4,6 +4,7 @@
     {
       "level": "ORGANISATION",
       "nodeId": "1000",
+      "sapSiteCode": "0000",
       "priceByCurrency": [
         {
           "currency": "GBP",
@@ -45,6 +46,7 @@
     {
       "level": "PRICELIST",
       "nodeId": "05",
+      "sapSiteCode": "0000",
       "priceByCurrency": [
         {
           "currency": "EUR",
@@ -68,6 +70,28 @@
               "markdownIndicator": false,
               "unitQty": 1,
               "unitOfPrice": "KGM"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "STORE",
+      "nodeId": "5012068014610",
+      "sapSiteCode": "1371",
+      "priceByCurrency": [
+        {
+          "currency": "EUR",
+          "priceInfoList": [
+            {
+              "validFrom": "2018-07-07",
+              "validTo": "2018-10-01",
+              "amount": "19.00",
+              "conditionType": "TPR",
+              "conditionTypeSap": "VKA0",
+              "markdownIndicator": true,
+              "unitQty": 1,
+              "unitOfPrice": "EA"
             }
           ]
         }

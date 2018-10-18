@@ -10,6 +10,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.springframework.data.domain.PageImpl;
 import java.time.LocalDate;
@@ -56,6 +57,24 @@ public class PriceFactory {
 
 	public static RetailPrice getPrice(final String priceId) {
 		final RetailPrice price = getBasicPrice(priceId);
+
+		final AdminPrice adminPrice = getAdminPrice();
+		price.setAdminPrice(adminPrice);
+
+		return price;
+	}
+
+	public static RetailPrice getPrice(final String priceId, final String nodeId, final String sapSiteCde) {
+		final RetailPrice price = getBasicPrice(priceId);
+
+		final AdminPrice adminPrice = getAdminPrice();
+		price.setAdminPrice(adminPrice);
+
+		return price;
+	}
+
+	public static RetailPrice getPriceWithConditionTypeZmsp(final String priceId) {
+		final RetailPrice price = getBasicPriceOfConditionTypeZmsp(priceId);
 
 		final AdminPrice adminPrice = getAdminPrice();
 		price.setAdminPrice(adminPrice);
@@ -171,6 +190,23 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static RetailPrice getBasicPriceOfConditionTypeZmsp(final String priceId) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForZmspForSingleCurrency();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.MIN_PRICE_NODE_ID);
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(priceId);
+		price.setPriceHierarchies(priceHierarchies);
+
+		return price;
+	}
+
 	public static RetailPrice getBasicPriceWithMultipleCurrencies() {
 		return PriceFactory.getBasicPriceWithMultipleCurrencies(DEFAULT_PRICE_ID);
 	}
@@ -197,7 +233,7 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static RetailPrice getStorePriceSapSiteCode(final String priceId) {
+	public static RetailPrice getStorePriceWithSapSiteCode(final String priceId) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 
@@ -237,7 +273,6 @@ public class PriceFactory {
 		return price;
 	}
 
-
 	public static List<PriceByCurrency> createPriceByCurrencyList() {
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 
@@ -246,6 +281,17 @@ public class PriceFactory {
 		final PriceInfo priceInfo2 = PriceInfoFactory.createPriceInfo2();
 
 		priceByCurrency.setPriceInfoList(Arrays.asList(priceInfo, priceInfo2));
+		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
+
+		return Arrays.asList(priceByCurrency);
+	}
+
+	public static List<PriceByCurrency> createZmspPriceByCurrencyList() {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+
+		final PriceInfo priceInfo = PriceInfoFactory.createPriceInfoZmsp();
+
+		priceByCurrency.setPriceInfoList(Arrays.asList(priceInfo));
 		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
 
 		return Arrays.asList(priceByCurrency);
@@ -276,6 +322,15 @@ public class PriceFactory {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList();
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
+	public static List<PriceByUnitOfPrice> createPriceByUnitOfPriceForZmspForSingleCurrency() {
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
+		List<PriceByCurrency> priceByCurrencyList = createZmspPriceByCurrencyList();
 		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
@@ -393,4 +448,28 @@ public class PriceFactory {
 		return glnToSapSiteCodeCache;
 	}
 
+	public static PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> getMappedPriceListByLastUpdatedDate() {
+
+        PageImpl<RetailPrice> pagePriceListings = getPriceListByLastUpdatedDate();
+		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
+
+		for (RetailPrice retailPrice : pagePriceListings) {
+			com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(retailPrice);
+			mappedPriceList.add(mappedPrice);
+		}
+		final PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> pagelisting;
+		pagelisting = new PageImpl<>(mappedPriceList);
+		return pagelisting;
+	}
+
+    public static PageImpl<RetailPrice> getPriceListByLastUpdatedDate() {
+        List<RetailPrice> priceListing = new ArrayList<>();
+
+        priceListing.add(getBasicPrice(PRODUCT1));
+        priceListing.add(getBasicPrice(PRODUCT2));
+
+        final PageImpl<RetailPrice> pagePriceListings;
+        pagePriceListings = new PageImpl<>(priceListing);
+        return pagePriceListings;
+    }
 }

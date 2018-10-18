@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.time.Instant;
 import java.util.List;
-
 
 public class PriceHierarchy {
 
@@ -15,6 +15,12 @@ public class PriceHierarchy {
 
 	@JsonProperty
 	private String nodeId;
+
+	@JsonProperty
+	private Instant lastUpdated;
+
+	@JsonProperty
+	private String sapSiteCode;
 
 	@JsonProperty
 	private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
@@ -43,11 +49,28 @@ public class PriceHierarchy {
 		this.priceByUnitOfPriceList = priceByUnitOfPriceList;
 	}
 
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
+
+	public void setLastUpdated(Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
+	}
+
+	public String getSapSiteCode() {
+		return sapSiteCode;
+	}
+
+	public void setSapSiteCode(String sapSiteCode) {
+		this.sapSiteCode = sapSiteCode;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceHierarchy{"
 				+ "level='" + level + '\''
 				+ "nodeId='" + nodeId + '\''
+				+ "sapSiteCode='" + sapSiteCode + '\''
 				+ ", priceByUnitOfPriceList='" + priceByUnitOfPriceList.toString() + '\''
 				+ '}';
 	}
@@ -63,6 +86,7 @@ public class PriceHierarchy {
 		return new EqualsBuilder()
 				.append(level, price.level)
 				.append(nodeId, price.nodeId)
+				.append(sapSiteCode, price.sapSiteCode)
 				.append(priceByUnitOfPriceList, price.priceByUnitOfPriceList)
 				.isEquals();
 	}
@@ -72,6 +96,7 @@ public class PriceHierarchy {
 		return new HashCodeBuilder(17, 37)
 				.append(level)
 				.append(nodeId)
+				.append(sapSiteCode)
 				.append(priceByUnitOfPriceList)
 				.toHashCode();
 	}

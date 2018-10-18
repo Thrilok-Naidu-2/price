@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
+import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.domain.PriceConstants;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
@@ -30,13 +31,19 @@ import static org.mockito.Mockito.when;
 public class AciHelperTest {
 
     @Mock
-   private  DataExtractStatusHelper dataExtractStatusHelper;
+    private DataExtractStatusHelper dataExtractStatusHelper;
 
     @Mock
     private BlobAccountConfig blobAccountConfig;
 
     @Mock
     private DatabaseConfig databaseConfig;
+
+    @Mock
+    private EventHubConfig eventHubConfig;
+
+    @Mock
+    private ParallelDataExtractUtils parallelDataExtractUtils;
 
     @InjectMocks
     private AciHelper aciHelper;
@@ -72,6 +79,18 @@ public class AciHelperTest {
     private final String blobName = "price.json";
 
     private final String zippedBlobName = "price.json.gz";
+
+    private final String eventHubName = "es-eventhub";
+
+    private final String namespaceName = "es-eventhub";
+
+    private final String sasKeyName = "sasKeyName";
+
+    private final String sasKey = "ABx12Ne";
+
+    private final String eventConsumerGroupName = "consumer-group-es";
+
+    private final String storageAccountName = "es";
 
     private Map<String, String> aciEnvironmentVariable;
 
@@ -116,8 +135,8 @@ public class AciHelperTest {
     }
 
     private void whenPopulateAciVariables(PriceRequest priceRequest) {
-        dataExtractStatus.setBlobName("abc.json");
-        dataExtractStatus.setZippedBlobName("abc.json.gz");
+        dataExtractStatus.setBlobName(blobName);
+        dataExtractStatus.setZippedBlobName(zippedBlobName);
         when(dataExtractStatusHelper.getDataExtractStatusByRequestUrl(any())).thenReturn(dataExtractStatus);
         when(blobAccountConfig.getAccountName()).thenReturn(accountName);
         when(blobAccountConfig.getAccountKey()).thenReturn(accountKey);
@@ -127,6 +146,15 @@ public class AciHelperTest {
         when(blobAccountConfig.getStorageAccessPolicyName()).thenReturn(storageAccessPolicyName);
         when(blobAccountConfig.getEndPointSuffix()).thenReturn(endPointSuffix);
 
+        when(parallelDataExtractUtils.getSharedAccessUrl(blobName)).thenReturn("https://" + blobName);
+        when(parallelDataExtractUtils.getSharedAccessUrl(zippedBlobName)).thenReturn("https://" + blobName);
+
+        when(eventHubConfig.getEventHubName()).thenReturn(eventHubName);
+        when(eventHubConfig.getNameSpaceName()).thenReturn(namespaceName);
+        when(eventHubConfig.getSasKey()).thenReturn(sasKey);
+        when(eventHubConfig.getSasKeyName()).thenReturn(sasKeyName);
+        when(eventHubConfig.getStorageAccountName()).thenReturn(storageAccountName);
+        when(eventHubConfig.getCompletionEventConsumerGroup()).thenReturn(eventConsumerGroupName);
 
         when(databaseConfig.getDbUsername()).thenReturn(dbUsername);
         when(databaseConfig.getDbName()).thenReturn(dbName);

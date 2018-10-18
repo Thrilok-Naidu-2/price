@@ -2,10 +2,12 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
+import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.aci.AciVariables;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 
 import javax.annotation.Resource;
 import java.util.HashMap;
@@ -20,13 +22,20 @@ public class AciHelper {
 
     private DatabaseConfig databaseConfig;
 
+    private EventHubConfig eventHubConfig;
+
+    private ParallelDataExtractUtils parallelDataExtractUtils;
+
     @Resource(name = "collections")
     private Map<PriceEnums.Group, String> collections;
 
-    public AciHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig) {
+    public AciHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
+                     final ParallelDataExtractUtils parallelDataExtractUtils) {
         this.statusHelper = statusHelper ;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
+        this.eventHubConfig = eventHubConfig;
+        this.parallelDataExtractUtils = parallelDataExtractUtils;
     }
 
     /** Creates AciVariables and populates environment variable to be passed to aci.
@@ -65,6 +74,15 @@ public class AciHelper {
         aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
         aciEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
         aciEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
+        aciEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
+        aciEnvironmentVariable.put("blobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
+        aciEnvironmentVariable.put("zippedBlobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
+
+        aciEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
+        aciEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
+        aciEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
+        aciEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
+        aciEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
 
         aciEnvironmentVariable.put("statusId", statusId);
         aciEnvironmentVariable.put("query", priceRequest.getDbQuery());

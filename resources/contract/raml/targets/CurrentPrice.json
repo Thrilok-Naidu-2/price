@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM",
+	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, If I0020/AssortmentList/UnitTypeCode = 'CW' then KGM, else I0020 AssortmentList/BaseUoM. Note changing to a date range, is a breaking change",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -13,6 +13,17 @@
 			"type": "string",
 			"maxLength": 13
 		},
+		"level": {
+			"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
+			"type": "string",
+			"enum": [
+				"ORGANISATION",
+				"PRICELIST",
+				"STORE",
+				"NotDefined"
+			],
+			"default": "STORE"
+		},
 		"sapSiteCode": {
 			"description": "legacy site ID from SAP for applications not able to build GLN. Enables applications to request store prices using sapSiteCodes",
 			"type": "string",
@@ -20,7 +31,7 @@
 			"maxLength": 4
 		},
 		"date": {
-			"description": "Date for which the price applies YYYY-MM-DD",
+			"description": "start date for which the price applies YYYY-MM-DD",
 			"type": "string",
 			"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 		},
@@ -36,6 +47,11 @@
 					},
 					"amount": {
 						"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency, and where UoM refers to the values used in unitOfPrice",
+						"type": "string",
+						"maxLength": 12
+					},
+					"lastFullPrice": {
+						"description": "Only set if the markdownIndicator is true. This is the last VKP0 price previous to the markdown flag being set. Note 1) price change occur whilst in markdown, so it is not always the provious price. 2) limited to VKP0 3) gets reset if the markdown indicator is removed, as this will be required for outlets",
 						"type": "string",
 						"maxLength": 12
 					},
@@ -70,6 +86,7 @@
 	"required": [
 		"productId",
 		"nodeId",
+		"level",
 		"date",
 		"unitOfPrice",
 		"markdownIndicator"

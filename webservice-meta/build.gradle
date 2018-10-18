@@ -1,3 +1,4 @@
+
 plugins {
     id "org.sonarqube" version "2.6.2"
 }
@@ -21,7 +22,7 @@ dependencies {
     compile "io.springfox:springfox-swagger-ui:2.5.0"
     compile "org.apache.tomcat.embed:tomcat-embed-core"
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
-    compile "com.marksandspencer:common-utils:1.0.28"
+    compile "com.marksandspencer:common-utils:1.0.37"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
 
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
@@ -32,5 +33,5 @@ dependencies {
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
 
-    integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
+    integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"    
 }

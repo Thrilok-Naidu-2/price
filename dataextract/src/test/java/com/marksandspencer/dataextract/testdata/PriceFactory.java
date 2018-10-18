@@ -11,6 +11,7 @@ import com.marksandspencer.dataextract.domain.WholesalePrice;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,7 +29,7 @@ public class PriceFactory {
 
 	private static final String PRICELIST_NODEID = "21";
 
-	private static final String STORE_NODE_ID = "5526";
+	private static final String STORE_NODE_ID = "1001";
 
 	private static final String CURRENCY_GBP = "GBP";
 
@@ -41,9 +42,9 @@ public class PriceFactory {
 		LocalDate historicEndDate = today.minusDays(2);
 
 		LocalDate futureEndDate = today.plusDays(2);
-		RetailPrice price1 = createDefaultRetailPrice("10001", futureEndDate);
-		RetailPrice price2 = createDefaultRetailPrice("10002", futureEndDate);
-		RetailPrice price3 = createDefaultRetailPrice("10003", historicEndDate);
+		RetailPrice price1 = createRetailTprPrice("10001", futureEndDate);
+		RetailPrice price2 = createRetailTprPrice("10002", futureEndDate);
+		RetailPrice price3 = createRetailTprPrice("10003", historicEndDate);
 
 		return asList(price1, price2, price3);
 
@@ -56,27 +57,36 @@ public class PriceFactory {
 		LocalDate historicEndDate = today.minusDays(2);
 
 		LocalDate futureEndDate = today.plusDays(2);
-		Price price1 = createDefaultWholesalePrice("10001", futureEndDate);
-		Price price2 = createDefaultWholesalePrice("10002", futureEndDate);
-		Price price3 = createDefaultWholesalePrice("10003", historicEndDate);
+		Price price1 = createDefaultWholesalePrice("10001", futureEndDate, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+		Price price2 = createDefaultWholesalePrice("10002", futureEndDate, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+		Price price3 = createDefaultWholesalePrice("10003", historicEndDate, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
 
 		return asList(price1, price2, price3);
 
 	}
 
-	public static RetailPrice createDefaultRetailPrice(final String productId, LocalDate validToDate) {
+	public static RetailPrice createRetailTprPrice(final String productId, LocalDate validToDate) {
+		return createDefaultRetailPrice(productId, validToDate, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+	}
+
+	public static RetailPrice createMinPrice(final String productId, LocalDate validToDate) {
+		return createDefaultRetailPrice(productId, validToDate, PriceEnums.ConditionType.MinPrice, PriceEnums.ConditionTypeSap.ZMSP);
+	}
+
+	public static RetailPrice createDefaultRetailPrice(final String productId, LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
 		LocalDate startDate = LocalDate.now();
-
 		startDate = startDate.minusDays(99);
 
-        final RetailPrice price = new RetailPrice();
+		LocalDate lastUpdated = LocalDate.now();
+
+		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
-		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, "5000");
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  "20");
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  STORE_NODE_ID);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate, ConditionType, conditionTypeSap);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, "5000", lastUpdated);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  "20", lastUpdated);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  STORE_NODE_ID, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
@@ -89,17 +99,20 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static WholesalePrice createDefaultWholesalePrice(final String productId, LocalDate validToDate) {
+	public static WholesalePrice createDefaultWholesalePrice(final String productId, LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
 		LocalDate startDate = LocalDate.now();
 
 		startDate = startDate.minusDays(99);
 
+		LocalDate lastUpdated = LocalDate.now();
+
+
 		final WholesalePrice price = new WholesalePrice();
 		price.setProductId(productId);
 
-		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, WHOLESALE_NODEID);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate, ConditionType, conditionTypeSap);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, WHOLESALE_NODEID, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceListPriceHierarchy);
@@ -110,38 +123,38 @@ public class PriceFactory {
 		return price;
 	}
 
-	private static List<PriceByUnitOfPrice> createPriceByUnitOfPriceList(final LocalDate validToDate, final LocalDate startDate) {
+	private static List<PriceByUnitOfPrice> createPriceByUnitOfPriceList(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 		priceByUnitOfPrice.setActive(true);
 		priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
 
-		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(validToDate, startDate);
+		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(validToDate, startDate, ConditionType, conditionTypeSap);
 
 		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
 	}
 
-	private static List<PriceByCurrency> createPriceByCurrencyList(final LocalDate validToDate, final LocalDate startDate) {
+	private static List<PriceByCurrency> createPriceByCurrencyList(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
 		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 		priceByCurrency.setCurrency(CURRENCY_GBP);
-		priceByCurrency.setPriceInfoList(getPriceInfos(validToDate, startDate));
+		priceByCurrency.setPriceInfoList(getPriceInfos(validToDate, startDate, ConditionType, conditionTypeSap));
 
 		priceByCurrencyList.add(priceByCurrency);
 		return priceByCurrencyList;
 	}
 
-	private static ArrayList<PriceInfo> getPriceInfos(final LocalDate validToDate, final LocalDate startDate) {
+	private static ArrayList<PriceInfo> getPriceInfos(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(startDate);
 		priceInfo.setValidTo(validToDate);
 		priceInfo.setAmount("10090");
-		priceInfo.setConditionType(PriceEnums.ConditionType.TPR);
-		priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+		priceInfo.setConditionType(ConditionType);
+		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setMarkdownIndicator(false);
 		priceInfo.setUnitQty(0);
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
@@ -149,7 +162,7 @@ public class PriceFactory {
 		return priceInfoList;
 	}
 
-	public static RetailPrice createPriceListPriceAndStorePrice(final String productId, final String priceListId, final String storeId) {
+	public static RetailPrice createPriceListPriceAndStorePrice(final String productId, final String priceListId, final String storeNodeId, final LocalDate lastUpdated, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
 		LocalDate startDate = LocalDate.now();
 
@@ -160,10 +173,10 @@ public class PriceFactory {
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
-		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate, ConditionType, conditionTypeSap);
 
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, priceListId);
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, storeId);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, priceListId, lastUpdated);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, storeNodeId, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceListPriceHierarchy);
@@ -176,19 +189,21 @@ public class PriceFactory {
 	}
 
 
-	public static RetailPrice createSinglePriceListPrice(final String productId, String nodeId) {
+	public static RetailPrice createSinglePriceListPrice(final String productId, String nodeId, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
 		LocalDate startDate = LocalDate.now();
 		startDate = startDate.minusDays(99);
 
 		LocalDate validToDate = LocalDate.now().plusDays(2);
 
+		LocalDate lastUpdated = LocalDate.now();
+
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
-		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate, ConditionType, conditionTypeSap);
 
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  nodeId);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  nodeId, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);
@@ -198,7 +213,7 @@ public class PriceFactory {
 		return price;
 	}
 
-	private static PriceHierarchy createPriceHierarchy(final List<PriceByUnitOfPrice> priceByUnitOfPriceList, String nodeId) {
+	private static PriceHierarchy createPriceHierarchy(final List<PriceByUnitOfPrice> priceByUnitOfPriceList, String nodeId, final LocalDate lastUpdated) {
 		final PriceHierarchy priceHierarchy = new PriceHierarchy();
 		if (nodeId.equalsIgnoreCase(BP_SALESORG) || nodeId.equalsIgnoreCase(MAINCHAIN_SALESORG)) {
 			priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
@@ -206,27 +221,31 @@ public class PriceFactory {
 			priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
 		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID)) {
 			priceHierarchy.setLevel(PriceEnums.Level.STORE);
+			priceHierarchy.setSapSiteCode(nodeId);
 		}
-
+		Instant instantUpdated = lastUpdated.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
+		priceHierarchy.setLastUpdated(instantUpdated);
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchy.setNodeId(nodeId);
 		return priceHierarchy;
 	}
 
-	public static RetailPrice createSalesOrgPriceListPrice(final String productId, LocalDate validToDate) {
+	public static RetailPrice createSalesOrgPriceListPrice(final String productId, LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
 		LocalDate startDate = LocalDate.now();
 
 		startDate = startDate.minusDays(99);
 
+		LocalDate lastUpdated = LocalDate.now();
+
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
-		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate, ConditionType, conditionTypeSap);
 
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  BP_SALESORG);
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_PRICELIST);
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, STORE_NODE_ID);
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  BP_SALESORG, lastUpdated);
+		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_PRICELIST, lastUpdated);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, STORE_NODE_ID, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(salesOrgPriceHierarchy);

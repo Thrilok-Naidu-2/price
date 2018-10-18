@@ -7,6 +7,8 @@ import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
+import com.marksandspencer.price.domain.event.AdminPriceLabelUpdateEvent;
+import com.marksandspencer.price.domain.event.EventType;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
@@ -17,23 +19,33 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
+import org.apache.kafka.clients.producer.KafkaProducer;
+import org.apache.kafka.clients.producer.ProducerConfig;
+import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.kafka.support.serializer.JsonSerializer;
+import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.test.context.junit4.SpringRunner;
 
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static java.util.Arrays.asList;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
-
 
 
 /**
@@ -68,6 +80,11 @@ public class DownstreamIntegrationTest {
 	@LocalServerPort
 	private int port;
 
+	@ClassRule
+	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+
+	private static KafkaProducer kafkaProducer;
+
 	private String path;
 
 	private static final String PATH_POST_LABEL_TYPE = "admin/labelType/";
@@ -92,6 +109,8 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice retailPrice = buildRetailPrice();
 
+	private RetailPrice retailPriceCondTypeZmsp = buildRetailPriceWithConditionTypeZmsp();
+
     private WholesalePrice wholeSalePrice = buildWholeSalePrice();
 
 	private RetailPrice storePrice = buildStorePrice();
@@ -102,10 +121,18 @@ public class DownstreamIntegrationTest {
 
     private final String TEST_NODE_ID = "7777777777777";
 
+    private final String PRODUCT_ID_ZMSP = "987456321";
+
 	private final String TEST_SAP_SITE_CODE = "7777";
+
+	private final String minPriceNodeId = "A9";
 
 	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
+	}
+
+	private RetailPrice buildRetailPriceWithConditionTypeZmsp() {
+		return PriceFactory.getPriceWithConditionTypeZmsp(PRODUCT_ID_ZMSP);
 	}
 
     private WholesalePrice buildWholeSalePrice() {
@@ -114,7 +141,7 @@ public class DownstreamIntegrationTest {
 
 
     private RetailPrice buildStorePrice() {
-		return PriceFactory.getStorePrice(PRODUCT_ID, TEST_SAP_SITE_CODE);
+		return PriceFactory.getStorePrice(PRODUCT_ID, TEST_NODE_ID);
 	}
 
 	private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
@@ -123,6 +150,23 @@ public class DownstreamIntegrationTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
+	private static final String EVENT_URL = "/api/prices/v1/admin/labelType";
+
+
+	@BeforeClass
+	public static void setUpBeforeClass() throws Exception {
+		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+		Map<String, Object> props = new HashMap<>();
+		props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG,
+				embeddedKafka.getBrokersAsString());
+		props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG,
+				StringSerializer.class);
+		props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG,
+				JsonSerializer.class);
+		props.put(ProducerConfig.ACKS_CONFIG, "all");
+
+		kafkaProducer = new KafkaProducer<>(props);
+	}
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
@@ -140,6 +184,8 @@ public class DownstreamIntegrationTest {
         newlyCreatedPrices.add(retailPrice);
 		priceRepository.save(storePrice);
 		newlyCreatedPrices.add(storePrice);
+		priceRepository.save(retailPriceCondTypeZmsp);
+		newlyCreatedPrices.add(retailPriceCondTypeZmsp);
 
         wholesalePriceRepository.save(wholeSalePrice);
         newlyCreatedWholesalePrices.add(wholeSalePrice);
@@ -158,9 +204,27 @@ public class DownstreamIntegrationTest {
 		}
 	}
 
+	private AdminPriceLabelUpdateEvent buildAdminPriceLabelUpdateEvent() {
+		AdminPriceLabelUpdateEvent adminPriceLabelUpdateEvent = new AdminPriceLabelUpdateEvent();
+		adminPriceLabelUpdateEvent.setEventId("id1");
+		adminPriceLabelUpdateEvent.setEventTime(Instant.now());
+		adminPriceLabelUpdateEvent.setEventType(EventType.UPDATE.toString());
+		adminPriceLabelUpdateEvent.setEventMessages(asList(new AdminPriceLabelUpdateEvent.EventMessage("1234", "J")));
+		adminPriceLabelUpdateEvent.setEventUrl(EVENT_URL);
+		return adminPriceLabelUpdateEvent;
+	}
+
 	@Test
 	public void getsPriceById() {
 		given().config(relaxedValidationConfig).get(path + V1 + retailPrice.getProductId())
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+	}
+
+	@Test
+	public void getMinPriceForConditionTypeZmsp() {
+		given().config(relaxedValidationConfig).get(path + V1 + "minPrice/" + retailPriceCondTypeZmsp.getProductId() + "/PRICELIST/" + minPriceNodeId)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));

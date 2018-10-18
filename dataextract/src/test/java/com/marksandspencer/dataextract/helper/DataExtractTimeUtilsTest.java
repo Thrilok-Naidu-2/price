@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -23,8 +23,12 @@ public class DataExtractTimeUtilsTest {
 
     public static final int TIME_TO_CREATE_SEC = 75;
 
+    private static final String INVALID_DATE = "2017-10-23T00:00";
+
+    private static final String VALID_DATE = "2017-11-08T15:01:45.000Z";
+
     @Mock
-    ProcessingConfig processingConfig;
+    ParallelExtractProcessingConfig processingConfig;
 
     @InjectMocks
     private DataExtractTimeUtils dataExtractTimeUtils;
@@ -82,6 +86,16 @@ public class DataExtractTimeUtilsTest {
         boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
 
         assertFalse(hasExpired);
+    }
+
+    @Test
+    public void isInvalidDate() throws Exception {
+        assertFalse(DataExtractTimeUtils.isValidDate(INVALID_DATE));
+    }
+
+    @Test
+    public void isValidDate() throws Exception {
+        assertTrue(DataExtractTimeUtils.isValidDate(VALID_DATE));
     }
 
 }

@@ -20,6 +20,9 @@ public class PriceHierarchy {
 	private Instant lastUpdated;
 
 	@JsonProperty
+	private String sapSiteCode;
+
+	@JsonProperty
 	private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
 
 	public PriceEnums.Level getLevel() {
@@ -55,11 +58,20 @@ public class PriceHierarchy {
 		this.priceByUnitOfPriceList = priceByUnitOfPriceList;
 	}
 
+	public String getSapSiteCode() {
+		return sapSiteCode;
+	}
+
+	public void setSapSiteCode(String sapSiteCode) {
+		this.sapSiteCode = sapSiteCode;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceHierarchy{"
 				+ "level='" + level + '\''
 				+ "nodeId='" + nodeId + '\''
+				+ "sapSiteCode='" + sapSiteCode + '\''
 				+ ", priceByUnitOfPriceList='" + priceByUnitOfPriceList.toString() + '\''
 				+ '}';
 	}
@@ -75,6 +87,7 @@ public class PriceHierarchy {
 		return new EqualsBuilder()
 				.append(level, price.level)
 				.append(nodeId, price.nodeId)
+				.append(sapSiteCode, price.sapSiteCode)
 				.append(priceByUnitOfPriceList, price.priceByUnitOfPriceList)
 				.isEquals();
 	}
@@ -84,6 +97,7 @@ public class PriceHierarchy {
 		return new HashCodeBuilder(17, 37)
 				.append(level)
 				.append(nodeId)
+				.append(sapSiteCode)
 				.append(priceByUnitOfPriceList)
 				.toHashCode();
 	}

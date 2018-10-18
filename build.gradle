@@ -79,7 +79,7 @@ subprojects {
 def springBootVersion = '1.5.12.RELEASE'
 
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor"]}){
 
 
     // all java
@@ -137,7 +137,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 }
 
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor"]}){
 
         // not stack
         apply plugin: "com.bmuschko.docker-remote-api"
@@ -192,11 +192,13 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 
         // not all java apps
         integrationTest {
-            systemProperties = System.properties
+
+systemProperties = System.properties
         }
+
 }
 
-configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
+configure(subprojects.findAll {it.name in ["webservice","dataextract","webservice-meta"]}) {
     apply plugin: "com.moowork.node"
 
     dependencies {
@@ -252,4 +254,5 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
     derefSchema.dependsOn npmInstall
     acceptanceTest.dependsOn derefSchema
     acceptanceTest.finalizedBy(cleanDerefFiles)
+    jar.dependsOn derefSchema
 }
