@@ -12,6 +12,8 @@ public class PriceByCurrency {
 
     private String unitQty;
 
+    private String lastFullPrice;
+
     public String getCurrency() {
         return currency;
     }
@@ -36,6 +38,14 @@ public class PriceByCurrency {
         this.unitQty = unitQty;
     }
 
+    public String getLastFullPrice() {
+        return lastFullPrice;
+    }
+
+    public void setLastFullPrice(final String lastFullPrice) {
+        this.lastFullPrice = lastFullPrice;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -48,6 +58,7 @@ public class PriceByCurrency {
                 .append(currency, that.currency)
                 .append(amount, that.amount)
                 .append(unitQty, that.unitQty)
+                .append(lastFullPrice, that.lastFullPrice)
                 .isEquals();
     }
 
@@ -57,6 +68,7 @@ public class PriceByCurrency {
                 .append(currency)
                 .append(amount)
                 .append(unitQty)
+                .append(lastFullPrice)
                 .toHashCode();
     }
 
@@ -66,6 +78,7 @@ public class PriceByCurrency {
                 .append("currency", currency)
                 .append("amount", amount)
                 .append("unitQty", unitQty)
+                .append("lastFullPrice", lastFullPrice)
                 .toString();
     }
 }

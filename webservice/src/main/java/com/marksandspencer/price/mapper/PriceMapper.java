@@ -109,4 +109,48 @@ public class PriceMapper {
 		return mappedPriceInfo;
 	}
 
+	public static com.marksandspencer.price.domain.mapper.objects.current.Price mapToLastRetailPrice(Price price, LocalDate today) {
+
+		com.marksandspencer.price.domain.mapper.objects.current.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.current.Price();
+		mappedPrice.setProductId(price.getProductId());
+
+		if (price.getPriceHierarchies() != null && price.getPriceHierarchies().get(0) != null) {
+
+			String sapSiteCode = price.getPriceHierarchies().get(0).getSapSiteCode();
+			String nodeId = price.getPriceHierarchies().get(0).getNodeId();
+			if (null != sapSiteCode) {
+				mappedPrice.setSapSiteCode(sapSiteCode);
+			}
+			mappedPrice.setNodeId(nodeId);
+			mappedPrice.setDate(today);
+
+			if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
+
+				PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
+				mappedPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
+
+				if (priceByUnitOfPrice.getPriceByCurrency() != null && priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList() != null) {
+
+					String currency = priceByUnitOfPrice.getPriceByCurrency().get(0).getCurrency();
+					List<com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+					com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency priceByCurrency = null;
+
+					for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
+						priceByCurrency = new com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency();
+						priceByCurrency.setCurrency(currency);
+						priceByCurrency.setAmount(priceInfo.getAmount());
+						priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
+						if (priceInfo.getConditionTypeSap().equals("VKP0") && ! priceInfo.isMarkdownIndicator()) {
+							priceByCurrency.setLastFullPrice(priceInfo.getAmount());
+						}
+						priceByCurrencyList.add(priceByCurrency);
+					}
+					mappedPrice.setPriceByCurrency(priceByCurrencyList);
+					mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
+				}
+			}
+		}
+		return mappedPrice;
+	}
+
 }

@@ -12,6 +12,7 @@ import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.domain.mapper.objects.current.Price;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.repository.PriceRepository;
@@ -254,6 +255,26 @@ public class PriceServiceImpl implements PriceService {
 		}
 		final Page<com.marksandspencer.price.domain.mapper.objects.Price> page = new PageImpl<>(mappedPriceList);
 		return page;
+	}
+
+	@Override
+	public Price getLastRetailPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
+		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
+		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
+		filterPriceByActiveUnitofPrice(nodePrice);
+
+		if (!CommonUtils.isEmptyObject(today)) {
+			nodePrice = filterPriceListByDate(nodePrice, today, today);
+		}
+
+		com.marksandspencer.price.domain.mapper.objects.current.Price price;
+		if (nodePrice != null) {
+			price = PriceMapper.mapToLastRetailPrice(nodePrice, today);
+		} else {
+			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
+		}
+
+		return price;
 	}
 
 }

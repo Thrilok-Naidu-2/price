@@ -26,4 +26,6 @@ public interface PriceService {
 
 	Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdatedDate(String updatedFromDate, String updatedToDate, Pageable pageable);
 
+	com.marksandspencer.price.domain.mapper.objects.current.Price getLastRetailPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today);
+
 }
