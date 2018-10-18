@@ -2,6 +2,7 @@ package com.marksandspencer.price.factory;
 
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.middleware.domain.PriceListToOrganisationCache;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,22 @@ public class CacheLoaderFactory {
 		glnToPriceListCacheList.add(glnToPriceListCache1);
 
 		return glnToPriceListCacheList;
+	}
+
+	public static List<PriceListToOrganisationCache> getPricelistToOrganisation() {
+		PriceListToOrganisationCache priceListToOrganisationCache = new PriceListToOrganisationCache();
+		priceListToOrganisationCache.setId("30");
+		priceListToOrganisationCache.setValue("1000");
+
+		PriceListToOrganisationCache priceListToOrganisationCache1 = new PriceListToOrganisationCache();
+		priceListToOrganisationCache1.setId("31");
+		priceListToOrganisationCache1.setValue("6000");
+
+		List<PriceListToOrganisationCache> priceListToOrganisationCacheList = new ArrayList<>();
+		priceListToOrganisationCacheList.add(priceListToOrganisationCache);
+		priceListToOrganisationCacheList.add(priceListToOrganisationCache1);
+
+		return priceListToOrganisationCacheList;
 	}
 
 	public static List<GlnToSapSiteCodeCache> getGlnToSapSiteCode() {

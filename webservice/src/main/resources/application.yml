@@ -34,6 +34,7 @@ cache:
   collectionName:
     glntopricelist: Cache_GLN_PriceList
     glntosapsitecode: Cache_GLN_SAPSiteCode
+    pricelisttoorganisation: Cache_PriceList_Organisation
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
