@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract;
 
+import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
@@ -33,7 +34,7 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
 
     protected void createTestPrices(final int number, final String idBase, final Collection<WholesalePrice> wholesalePrices) {
         for (int index = 0; index < number; index++) {
-            wholesalePrice = PriceFactory.createDefaultWholesalePrice(idBase + (index + 1), LocalDate.now().plusDays(2));
+            wholesalePrice = PriceFactory.createDefaultWholesalePrice(idBase + (index + 1), LocalDate.now().plusDays(2), PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             wholesalePriceRepository.save(wholesalePrice);
             wholesalePrices.add(wholesalePrice);
         }

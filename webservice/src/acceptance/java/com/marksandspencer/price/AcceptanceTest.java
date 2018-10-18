@@ -95,6 +95,8 @@ public class AcceptanceTest {
 
     private final String NODEID_21 = "/21";
 
+    private final String minPriceNodeId = "A9";
+
     private final LocalDate today = LocalDate.now();
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
@@ -161,6 +163,16 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
 		verify(mockPriceService, times(1)).getPrice(anyString());
+	}
+
+	@Test
+	public void shouldGetPriceForZmspConditionType() {
+		final String path = baseUrl + port + priceServiceUri + "minPrice/" + productId + "/" + level + "/" + minPriceNodeId;
+		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, minPriceNodeId, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceWithConditionTypeZmsp(productId)));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+		verify(mockPriceService, times(1)).getPrice(anyString(), anyObject(), anyString(), anyObject(), anyObject());
 	}
 
 	@Test

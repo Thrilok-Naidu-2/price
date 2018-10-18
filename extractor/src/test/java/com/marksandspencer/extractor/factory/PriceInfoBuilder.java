@@ -159,7 +159,7 @@ public class PriceInfoBuilder {
 
 	public PriceInfoBuilder isZmspPrice() {
 		return amount(new BigDecimal(PriceValues.AMOUNT))
-				.priceTypeCondition(PriceEnums.ConditionType.NOT_DEFINED)
+				.priceTypeCondition(PriceEnums.ConditionType.MinPrice)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.ZMSP);
 	}
 }

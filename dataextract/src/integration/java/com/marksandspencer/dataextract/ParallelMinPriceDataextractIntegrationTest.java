@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract;
 
 
+import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
@@ -34,7 +35,7 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
 
-        assertThat(prices.length, equalTo(3));
+        assertThat(prices.length, equalTo(4));
 
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0));
@@ -43,9 +44,11 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
 
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
         for (int index = 0; index < number; index++) {
-            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId);
+            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             retailPriceRepository.save(price);
         }
+        RetailPrice minPrice = PriceFactory.createSinglePriceListPrice(idBase + 4, nodeId, PriceEnums.ConditionType.MinPrice, PriceEnums.ConditionTypeSap.ZMSP);
+        retailPriceRepository.save(minPrice);
     }
 
 }

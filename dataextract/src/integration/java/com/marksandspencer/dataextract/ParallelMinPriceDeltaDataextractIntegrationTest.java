@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract;
 
 
+import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
@@ -49,7 +50,7 @@ public class ParallelMinPriceDeltaDataextractIntegrationTest extends AbstractPar
         LocalDate dateAfter = LocalDate.parse("2018-08-31");
         Instant instantUpdated;
         for (int index = 0; index < number; index++) {
-            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId);
+            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             dateAfter = dateAfter.plusDays(index);
             instantUpdated = dateAfter.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
             price.getPriceHierarchies().get(0).setLastUpdated(instantUpdated);
