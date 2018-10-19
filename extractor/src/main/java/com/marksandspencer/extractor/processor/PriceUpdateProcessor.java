@@ -99,7 +99,7 @@ public class PriceUpdateProcessor {
 				}
 			} else {
 				logger.warn("ProductId out of sequence*****");
-				outOfSequencePriceUpdateProcessor.processOutOfSequencePrices(newPrice, reconciliationData);
+				//outOfSequencePriceUpdateProcessor.processOutOfSequencePrices(newPrice, reconciliationData);
 
 			}
 		} catch (Exception exception) {

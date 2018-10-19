@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Test;
 
 /* This class includes test scenarios which involve receiving messages with price history and one without history interchangeably.
@@ -12,6 +13,7 @@ import org.junit.Test;
   these kind of messages
   */
 
+@Ignore
 public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private static final String BASE_DIRECTORY = "outOfSequence";
