@@ -97,7 +97,7 @@ security:
 
 processing:
   parallelPriceExtract:
-    estimatedTimeToCreateInSec: 10800
+    estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
@@ -178,7 +178,7 @@ security:
 
 processing:
   parallelPriceExtract:
-    estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
