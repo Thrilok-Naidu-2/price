@@ -113,7 +113,7 @@ spring:
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: AdminPriceLabelUpdate
+  topic: AdminPriceLabelUpdate_V1
   sendAdminPriceLabelChangeEvent: true
   handler:
       basePriceUrl: price-service.prod.services.mnscorp.net
