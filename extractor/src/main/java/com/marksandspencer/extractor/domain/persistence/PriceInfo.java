@@ -4,7 +4,6 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.index.Indexed;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -12,7 +11,6 @@ import java.time.LocalDate;
 public class PriceInfo {
 
 	@JsonProperty
-	@Indexed(name = "nodeIdByVkp0")
 	private LocalDate validFrom;
 
 	@JsonProperty

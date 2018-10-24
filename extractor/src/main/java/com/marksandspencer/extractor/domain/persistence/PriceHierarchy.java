@@ -19,6 +19,7 @@ public class PriceHierarchy {
 	private String nodeId;
 
 	@JsonProperty
+    @Indexed(name = "lastUpdated_1")
 	private Instant lastUpdated;
 
 	@JsonProperty
