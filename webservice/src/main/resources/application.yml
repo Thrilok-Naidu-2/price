@@ -40,6 +40,8 @@ kafka:
   timeout: 10000
   topic: AdminPriceLabelUpdate
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   acks: all
   maxrequest-size: "25000000"
   handler:
@@ -69,6 +71,8 @@ kafka:
   timeout: 10000
   topic: AdminPriceLabelUpdate_dev
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   handler:
       basePriceUrl: price-service.dev.platform.mnscorp.net
 
@@ -92,6 +96,8 @@ kafka:
   timeout: 10000
   topic: AdminPriceLabelUpdate
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   handler:
       basePriceUrl: price-service-stage.dev.platform.mnscorp.net
 
@@ -115,6 +121,8 @@ kafka:
   timeout: 10000
   topic: AdminPriceLabelUpdate_V1
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   handler:
       basePriceUrl: price-service.prod.services.mnscorp.net
 
