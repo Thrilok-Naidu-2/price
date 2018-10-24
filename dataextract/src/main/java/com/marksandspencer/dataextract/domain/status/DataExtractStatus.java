@@ -16,6 +16,14 @@ public class DataExtractStatus {
         this.extractStatus = extractStatus;
         this.extractUrl = extractUrl;
         this.heartbeat = heartbeat;
+
+        String nodeName = System.getenv("MY_NODE_NAME");
+        if (nodeName != null ) {
+            String[] nodeToken = nodeName.split("-");
+            if (nodeToken.length > 0) {
+                this.transactionId = nodeToken[nodeToken.length - 1];
+            }
+        }
     }
 
     @Id
@@ -34,6 +42,8 @@ public class DataExtractStatus {
     private String blobName;
 
     private String zippedBlobName;
+
+    private String transactionId;
 
     public String getId() {
         return id;
@@ -99,6 +109,14 @@ public class DataExtractStatus {
         this.zippedBlobName = zippedBlobName;
     }
 
+    public String getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(String transactionId) {
+        this.transactionId = transactionId;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -113,6 +131,7 @@ public class DataExtractStatus {
                 .append(extractTime, that.extractTime)
                 .append(extractStatus, that.extractStatus)
                 .append(extractUrl, that.extractUrl)
+                .append(transactionId, that.transactionId)
                 .isEquals();
     }
 
@@ -124,6 +143,7 @@ public class DataExtractStatus {
                 .append(extractTime)
                 .append(extractStatus)
                 .append(extractUrl)
+                .append(transactionId)
                 .toHashCode();
     }
 
@@ -137,6 +157,7 @@ public class DataExtractStatus {
                 + ", extractUrl='" + extractUrl + '\''
                 + ", heartbeat=" + heartbeat + '\''
                 + ", blobName='" + blobName + '\''
+                + ", transactionId='" + transactionId + '\''
                 + ", zippedBlobName='" + zippedBlobName + '\''
                 + '}';
     }

@@ -14,6 +14,7 @@ import org.springframework.scheduling.annotation.Async;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.UUID;
 
 public class AciService {
 
@@ -25,15 +26,16 @@ public class AciService {
         final Azure azure = getAzureInstance(azureParameters);
         logger.info("Starting aci container");
         final String currentTime = getCurrentTimestampAsString();
+        final String transactionId = UUID.randomUUID().toString();
 
         try {
-            final ContainerGroup containerGroup = azure.containerGroups().define(azureParameters.getAciName() + currentTime)
+            final ContainerGroup containerGroup = azure.containerGroups().define(azureParameters.getAciName() + currentTime + "-" + transactionId)
                     .withRegion(Region.EUROPE_NORTH)
                     .withNewResourceGroup(azureParameters.getResourceGroupName())
                     .withLinux()
                     .withPrivateImageRegistry(azureParameters.getImageRegistryUrl() , azureParameters.getImageRegistryUserId() , azureParameters.getImageRegistryPassword())
                     .withoutVolume()
-                    .defineContainerInstance(azureParameters.getAciName() + currentTime)
+                    .defineContainerInstance(azureParameters.getAciName() + currentTime + "-" + transactionId)
                     .withImage(azureParameters.getImageName())
                     .withExternalTcpPort(80).withEnvironmentVariables(aciVariables.getEnvironmentVariables())
                     .attach().withRestartPolicy(ContainerGroupRestartPolicy.NEVER)
