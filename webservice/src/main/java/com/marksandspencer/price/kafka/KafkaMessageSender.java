@@ -56,8 +56,10 @@ public class KafkaMessageSender {
                 Thread.sleep(Long.parseLong(waitTime));
                 noOfRetries.set((int) noOfRetries.get() + 1);
                 sendMessage(event);
+            } else {
+                throw exception;
             }
-            throw exception;
+            return null;
         }
     }
 }
