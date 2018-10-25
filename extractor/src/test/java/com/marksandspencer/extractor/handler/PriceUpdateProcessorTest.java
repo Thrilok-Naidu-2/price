@@ -11,6 +11,7 @@ import com.marksandspencer.extractor.processor.OutOfSequencePriceUpdateProcessor
 import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -159,6 +160,7 @@ public class PriceUpdateProcessorTest {
 
 
 	@Test
+	@Ignore
 	public void shouldInvokeOosProcessorForOutOfSequenceMessage() {
 		final Price existingPrice = PriceListPriceFactory.buildPrice();
 		final Price newPrice = PriceListPriceFactory.buildPriceWithMarkdownWithoutMergedPriceInfo();
