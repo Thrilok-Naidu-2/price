@@ -5,10 +5,10 @@ import com.marksandspencer.dataextract.domain.aci.AciVariables;
 import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 
-import com.marksandspencer.dataextract.service.AciHelper;
-import com.marksandspencer.dataextract.service.AciService;
-import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import com.marksandspencer.dataextract.service.*;
+import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
+import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -26,13 +26,23 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private final AciHelper aciHelper;
 
+    private final KubernetesPodService kubernetesPodService;
+
+    private final DataExtractHelper dataExtractHelper;
+
+    private final KubernetesParameters kubernetesParameters;
+
     Logger logger = LoggerFactory.getLogger(ParallelDataextractServiceImpl.class);
 
-    public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper, final AciService aciService, final AzureParameters azureParameters , final AciHelper aciHelper) {
+    public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper, final AciService aciService, final AzureParameters azureParameters ,
+                                          final AciHelper aciHelper, final KubernetesPodService kubernetesPodService, final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters) {
         this.statusHelper = statusHelper;
         this.aciService = aciService;
         this.azureParameters = azureParameters;
         this.aciHelper = aciHelper;
+        this.kubernetesPodService = kubernetesPodService;
+        this.dataExtractHelper = dataExtractHelper;
+        this.kubernetesParameters = kubernetesParameters;
     }
 
     @Override
@@ -68,8 +78,10 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
         logger.info("Starting azure client");
-        final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId());
-        aciService.startAciContainer(aciVariables, azureParameters);
+       /* final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId());
+        aciService.startAciContainer(aciVariables, azureParameters);*/
+       DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId());
+       kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
     }
 
 }

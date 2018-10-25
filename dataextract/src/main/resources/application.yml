@@ -64,6 +64,12 @@ azure:
     imageRegistryUserId:  enterprise-services-botman
     resourceGroupName:  localaciresourcegroup
 
+dataextract:
+  kubernetes:
+    podName: price-dataextract
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
+    service:  price-service
+
 ---
 spring:
   profiles: test
@@ -109,6 +115,11 @@ azure:
   containerinstance:
     resourceGroupName:  stageaciresourcegroup
 
+dataextract:
+  kubernetes:
+    namespace:  centralservices-staging
+    configFileName: stage-kubeconfig.yaml
+
 ---
 spring:
   profiles: dev
@@ -140,6 +151,12 @@ storage:
 azure:
   containerinstance:
     resourceGroupName:  devaciresourcegroup
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
+
 
 ---
 spring:
@@ -189,5 +206,10 @@ storage:
 azure:
   containerinstance:
     resourceGroupName:  prodaciresourcegroup
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: prod-kubeconfig.yaml
 
 ---
