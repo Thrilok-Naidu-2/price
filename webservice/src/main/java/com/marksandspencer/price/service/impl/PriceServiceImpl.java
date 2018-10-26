@@ -124,6 +124,10 @@ public class PriceServiceImpl implements PriceService {
 			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
 
+		if (price == null) {
+			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
+		}
+
 		return price;
 	}
 
