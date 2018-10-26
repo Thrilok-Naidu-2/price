@@ -33,4 +33,6 @@ public class Constant {
 
 	public static final String MIN_PRICE = "MinPrice";
 
+	public static final String LAST_RETAIL_PRICE_NOT_FOUND = "Last retail price not found";
+
 }

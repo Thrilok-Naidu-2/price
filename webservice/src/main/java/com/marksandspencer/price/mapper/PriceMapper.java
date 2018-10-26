@@ -109,7 +109,7 @@ public class PriceMapper {
 		return mappedPriceInfo;
 	}
 
-	public static com.marksandspencer.price.domain.mapper.objects.current.Price mapToLastRetailPrice(Price price, LocalDate today) {
+	public static com.marksandspencer.price.domain.mapper.objects.current.Price mapToLastRetailPrice(Price price, String lastRetailPrice, LocalDate today) {
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		mappedPrice.setProductId(price.getProductId());
@@ -140,9 +140,7 @@ public class PriceMapper {
 						priceByCurrency.setCurrency(currency);
 						priceByCurrency.setAmount(priceInfo.getAmount());
 						priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
-						if (priceInfo.getConditionTypeSap().equals("VKP0") && ! priceInfo.isMarkdownIndicator()) {
-							priceByCurrency.setLastFullPrice(priceInfo.getAmount());
-						}
+						priceByCurrency.setLastFullPrice(lastRetailPrice);
 						priceByCurrencyList.add(priceByCurrency);
 					}
 					mappedPrice.setPriceByCurrency(priceByCurrencyList);
@@ -152,5 +150,6 @@ public class PriceMapper {
 		}
 		return mappedPrice;
 	}
+
 
 }

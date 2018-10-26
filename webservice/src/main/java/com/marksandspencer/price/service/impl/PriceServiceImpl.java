@@ -35,6 +35,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
+import static com.marksandspencer.price.domain.PriceEnums.ConditionTypeSap.VKP0;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Service
@@ -261,6 +263,7 @@ public class PriceServiceImpl implements PriceService {
 	public Price getLastRetailPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
 		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
+		RetailPrice nodePriceComplete = priceRetriever.getPrice(productId, nodeId);
 		filterPriceByActiveUnitofPrice(nodePrice);
 
 		if (!CommonUtils.isEmptyObject(today)) {
@@ -269,12 +272,68 @@ public class PriceServiceImpl implements PriceService {
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price price;
 		if (nodePrice != null) {
-			price = PriceMapper.mapToLastRetailPrice(nodePrice, today);
+			price = PriceMapper.mapToLastRetailPrice(nodePrice, validateAndExtractLastRetailPrice(nodePrice, nodePriceComplete), today);
 		} else {
 			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
 
 		return price;
+	}
+
+	public String validateAndExtractLastRetailPrice(final RetailPrice filteredPrice, final RetailPrice fullPrice) {
+		RetailPrice tempNodePrice;
+		String lastRetailPrice = "";
+		final RetailPrice masterPrice = fullPrice;
+		tempNodePrice = filterPriceListByDate(masterPrice, findLastPriceValidToDate(filteredPrice), findLastPriceValidToDate(filteredPrice));
+		if (null != tempNodePrice) {
+			if (doesLastRetailPriceExist(tempNodePrice)) { lastRetailPrice = findLastRetailPrice(tempNodePrice); }
+			else {
+				validateAndExtractLastRetailPrice(tempNodePrice, masterPrice);
+			}
+		}
+		else {
+			lastRetailPrice = LAST_RETAIL_PRICE_NOT_FOUND ;
+		}
+		return  lastRetailPrice;
+	}
+
+	public LocalDate findLastPriceValidToDate(final RetailPrice price) {
+		LocalDate lastRetailPriceDate = LocalDate.now();
+		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
+			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
+			if (priceByUnitOfPrice.getPriceByCurrency() != null && priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList() != null) {
+				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
+					lastRetailPriceDate = priceInfo.getValidFrom().minusDays(2);
+			}
+		}
+	}
+		return  lastRetailPriceDate;
+	}
+
+	public Boolean doesLastRetailPriceExist(final RetailPrice price) {
+		Boolean lastRetailPriceCondition = false;
+		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
+			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
+			if (priceByUnitOfPrice.getPriceByCurrency() != null && priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList() != null) {
+				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
+					lastRetailPriceCondition = priceInfo.getConditionTypeSap().toString().equals(VKP0) && ! priceInfo.isMarkdownIndicator() ? true : false;
+				}
+			}
+		}
+		return lastRetailPriceCondition;
+	}
+
+	public String findLastRetailPrice(final RetailPrice price) {
+		String lastRetailPrice = "";
+		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
+			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
+			if (priceByUnitOfPrice.getPriceByCurrency() != null && priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList() != null) {
+				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
+					lastRetailPrice = priceInfo.getAmount();
+				}
+			}
+		}
+		return  lastRetailPrice;
 	}
 
 }
