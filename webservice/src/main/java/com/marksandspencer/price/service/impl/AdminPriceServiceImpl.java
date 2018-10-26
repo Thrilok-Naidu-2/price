@@ -56,11 +56,12 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		final RetailPrice price = getPriceByProductId(productId);
 		initializeAdminPriceToPrice(price);
 		AdminPrice adminPrice = price.getAdminPrice();
+		List<ProductAdminPriceLabel> productAdminPriceLabelList = createProductAdminPriceLabelList(productId, labelType);
 		if (AdminPrice.LabelType.fromValue(labelType) == null) {
 			throw new IllegalArgumentException(labelType + " is not a supported label type.");
 		}
 		if (sendAdminPriceLabelUpdateEvent) {
-			KafkaCaller kafkaCaller = new KafkaCaller(createProductAdminPriceLabelList(productId, labelType), adminPriceLabelUpdateEventHandler);
+			KafkaCaller kafkaCaller = new KafkaCaller(productAdminPriceLabelList, adminPriceLabelUpdateEventHandler);
 			ExecutorService executor = Executors.newSingleThreadExecutor();
 			executor.submit(kafkaCaller);
 		}
@@ -70,7 +71,7 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		price.setLastUpdated(Instant.now());
 
 		if (sendAdminPriceLabelUpdateEventHub) {
-			adminPriceLabelUpdateEventHubHandler.process(price, createProductAdminPriceLabelList(productId, labelType));
+			adminPriceLabelUpdateEventHubHandler.process(price, productAdminPriceLabelList);
 		}
 		priceRepository.save(price);
 		return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);
