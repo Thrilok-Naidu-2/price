@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 @Component
 public class KafkaMessageSender {
@@ -20,7 +21,19 @@ public class KafkaMessageSender {
     @Value("${kafka.topic}")
     private String topic;
 
+    @Value("${kafka.retries}")
+    private String retries;
+
+    @Value("${kafka.waitTime}")
+    private String waitTime;
+
     private final KafkaProducer kafkaProducer;
+
+    private ThreadLocal<Integer> noOfRetries = new ThreadLocal<Integer>() {
+        protected Integer initialValue() {
+            return new Integer(0);
+        }
+    };
 
     @Autowired
     public KafkaMessageSender(final KafkaProducer kafkaProducer) {
@@ -29,16 +42,24 @@ public class KafkaMessageSender {
 
     public Event sendMessage(final Event event) throws Exception {
         try {
-
             logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", event, topic);
             Future<RecordMetadata> record = kafkaProducer.send(new ProducerRecord(topic, event));
-            RecordMetadata messageMetaData = record.get();
+            RecordMetadata messageMetaData = record.get(10L, TimeUnit.SECONDS);
             logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
             kafkaProducer.flush();
+            noOfRetries.set(0);
+            logger.info("Kafka processing successfull");
             return event;
         } catch (Exception exception) {
-            logger.error("Kafka processing failed: " + exception.getMessage());
-            throw exception;
+            if ((int) noOfRetries.get() <= Integer.parseInt(retries)) {
+                logger.info("Kafka retrying to push event, Retry attempt : " + (int) noOfRetries.get() );
+                Thread.sleep(Long.parseLong(waitTime));
+                noOfRetries.set((int) noOfRetries.get() + 1);
+                sendMessage(event);
+            } else {
+                throw exception;
+            }
+            return null;
         }
     }
 }
