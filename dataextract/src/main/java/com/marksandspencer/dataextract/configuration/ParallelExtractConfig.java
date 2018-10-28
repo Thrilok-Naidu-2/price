@@ -6,7 +6,13 @@ import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.service.*;
+import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.AciService;
+import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
+import com.marksandspencer.dataextract.service.AciHelper;
+import com.marksandspencer.dataextract.service.PriceProcessorHelper;
+import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
@@ -83,7 +89,7 @@ public class ParallelExtractConfig {
     }
 
     @Bean
-    public KubernetesParameters kubernetesParameters (@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
+    public KubernetesParameters kubernetesParameters(@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
                                                       @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
                                                       @Value("${dataextract.kubernetes.image}") final String image) {
         return new KubernetesParameters(configFileName, podName, namespace, service, image);

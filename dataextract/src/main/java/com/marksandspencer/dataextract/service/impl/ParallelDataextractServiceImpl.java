@@ -1,11 +1,14 @@
 package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.PriceRequest;
-import com.marksandspencer.dataextract.domain.aci.AciVariables;
 import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 
-import com.marksandspencer.dataextract.service.*;
+import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.AciService;
+import com.marksandspencer.dataextract.service.AciHelper;
+import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
@@ -80,8 +83,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         logger.info("Starting azure client");
        /* final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId());
         aciService.startAciContainer(aciVariables, azureParameters);*/
-       DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId());
-       kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
+        DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId());
+        kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
     }
 
 }

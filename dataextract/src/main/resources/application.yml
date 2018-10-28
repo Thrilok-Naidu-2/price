@@ -69,6 +69,8 @@ dataextract:
     podName: price-dataextract
     image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
     service:  price-service
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
 
 ---
 spring:
