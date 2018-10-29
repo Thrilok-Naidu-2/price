@@ -4,7 +4,7 @@
 | Unit and Acceptance Test  | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/price-service-webservice/jobs/unit-and-acceptance-test/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)|
 | Integration Test  | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/price-service-webservice/jobs/Integration-test/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)  |
 | Docker Push  | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/price-service-webservice/jobs/build-and-push-docker-image/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)  |
-| Kubernetes Deploy  | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/price-service-webservice/jobs/deploy-to-kube-test/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)  |
+| Kubernetes Deploy  | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/price-service-webservice/jobs/deploy-to-kube-dev/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)  |
 
 
 ###### Pull Request Status
@@ -18,7 +18,7 @@
 | webservice-meta | [![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/price-service-webservice-meta/jobs/test-prs/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices) |
 
 ###### Merge Status
-[![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/price-service-webservice/jobs/test-pr-merge/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)
+[![concourse-mainframeservices.platform.mnscorp.net](https://concourse-mainframeservices.platform.mnscorp.net/api/v1/teams/mainframeservices/pipelines/price-service-webservice/jobs/test-prs/badge)](https://concourse-mainframeservices.platform.mnscorp.net/?groups=mainframeservices)
 
 
 
