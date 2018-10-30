@@ -4,6 +4,6 @@
 # Previous tag:
 # 1.0.344
 # Date		  Name		Reason
-# 30-Oct      Nithin	    Moving MFS-2028, MFS-1417 to prod
+# 30-Oct      Nithin	    Moving MFS-2028, MFS-1417, MFS-1971 to prod
 # Deploy tag:
 1.0.352
