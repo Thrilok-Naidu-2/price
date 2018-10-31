@@ -24,6 +24,7 @@ import org.springframework.data.domain.PageRequest;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -65,6 +66,8 @@ public class PriceServiceTest {
     private static RetailPrice PRICE_1;
 
     private static RetailPrice PRICE_2;
+
+    private static RetailPrice PRICE_3;
 
 	private static RetailPrice PRICE_MULTIPLE_CURRENCIES;
 
@@ -115,6 +118,7 @@ public class PriceServiceTest {
     public void setup() {
         PRICE_1 = PriceFactory.getPrice();
         PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
+        PRICE_3 = PriceFactory.getPrice();
         ORGANISATION_PRICE = PriceFactory.getOrganisationPrice(PRODUCT_ID_3);
         PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMultipleCurrencies();
         PRICE_MULTIPLE_UNIT_OF_PRICES = PriceFactory.getPriceWithMultipleUnitOfPrices();
@@ -386,6 +390,15 @@ public class PriceServiceTest {
 
         assertThat(priceListing.getTotalElements(), is(2L));
 
+    }
+
+    @Test (expected = NoPriceFoundException.class)
+    public void shouldNotGetCurrentPriceIfNoPriceInfo() {
+        LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+        PriceInfo[] priceInfo = {};
+        PRICE_3.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).setPriceInfoList(Arrays.asList(priceInfo));
+        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_3);
+        priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today);
     }
 
 

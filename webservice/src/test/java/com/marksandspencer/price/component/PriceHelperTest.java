@@ -11,6 +11,7 @@ import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.price.factory.CacheLoaderFactory;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.utils.middleware.domain.PriceListToOrganisationCache;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -46,12 +47,15 @@ public class PriceHelperTest {
 
 	private static List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache;
 
+	private static List<PriceListToOrganisationCache> priceListToOrganisationCache;
+
 	@Before
 	public void setup() {
 		PRICE_1 = PriceFactory.getPrice();
 		PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
 		glnToPriceListCache = CacheLoaderFactory.getGlnToPricelist();
 		glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
+		priceListToOrganisationCache = CacheLoaderFactory.getPricelistToOrganisation();
 	}
 
 	@Test
@@ -73,6 +77,13 @@ public class PriceHelperTest {
 		when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
 		String priceListId = priceHelper.getPriceListId("001001001");
 		assertThat(priceListId, is(MAINCHAIN_NODE_ID));
+	}
+
+	@Test
+	public void shouldGetOrganisationIdFromCache() {
+		when(cacheLoader.getPriceListToOrganisationCacheList()).thenReturn(priceListToOrganisationCache);
+		String organisationId = priceHelper.getOrganisationId("30");
+		assertThat(organisationId, is(MAINCHAIN_NODE_ID));
 	}
 
 	@Test

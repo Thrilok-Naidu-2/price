@@ -8,7 +8,6 @@ import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
 
-
 public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private static final String BASE_DIRECTORY = "outOfSequence";

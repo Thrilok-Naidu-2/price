@@ -55,6 +55,7 @@ public class PriceEnums {
 
 		RETAIL("RETAIL"),
 		TPR("TPR"),
+		MinPrice("MinPrice"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
 		private String value;

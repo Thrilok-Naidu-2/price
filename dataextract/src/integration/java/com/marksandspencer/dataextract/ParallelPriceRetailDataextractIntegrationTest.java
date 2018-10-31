@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract;
 
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
@@ -64,7 +65,7 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
 
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
         for (int index = 0; index < number; index++) {
-            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId);
+            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             retailPriceRepository.save(price);
         }
     }
@@ -73,7 +74,7 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
         LocalDate dateAfter = LocalDate.parse("2018-08-31");
         for (int index = 0; index < number; index++) {
             dateAfter = dateAfter.plusDays(index);
-            RetailPrice price = PriceFactory.createPriceListPriceAndStorePrice(idBase + (index + 1), nodeId, storeNodeId, dateAfter);
+            RetailPrice price = PriceFactory.createPriceListPriceAndStorePrice(idBase + (index + 1), nodeId, storeNodeId, dateAfter, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             retailPriceRepository.save(price);
         }
     }
