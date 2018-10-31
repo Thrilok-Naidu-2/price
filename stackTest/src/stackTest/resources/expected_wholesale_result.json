@@ -1,0 +1,26 @@
+{
+  "productId": "000000000060119729",
+  "priceHierarchies": [
+    {
+      "level": "PRICELIST",
+      "nodeId": "88",
+      "priceByCurrency": [
+        {
+          "currency": "GBP",
+          "priceInfoList": [
+            {
+              "validFrom": "2018-01-01",
+              "validTo": "2018-12-31",
+              "unitOfPrice": "EA",
+              "markdownIndicator": false,
+              "conditionType": "Retail",
+              "conditionTypeSap": "VKP0",
+              "amount": "14.15",
+              "unitQty": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
