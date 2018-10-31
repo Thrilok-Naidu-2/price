@@ -140,8 +140,8 @@ public class PriceMapper {
 						priceByCurrency.setCurrency(currency);
 						priceByCurrency.setAmount(priceInfo.getAmount());
 						priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
-						priceByCurrency.setLastFullPrice(lastRetailPrice);
 						priceByCurrencyList.add(priceByCurrency);
+						priceByCurrency.setLastFullPrice(lastRetailPrice);
 					}
 					mappedPrice.setPriceByCurrency(priceByCurrencyList);
 					mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());

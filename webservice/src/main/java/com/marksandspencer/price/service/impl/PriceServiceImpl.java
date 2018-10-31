@@ -54,6 +54,10 @@ public class PriceServiceImpl implements PriceService {
 
 	private PriceConfig priceConfig;
 
+	Boolean lastRetailPriceCondition = false;
+
+	String lastRetailPrice = LAST_RETAIL_PRICE_NOT_FOUND;
+
 	public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig, PriceRepositoryImpl priceRepositoryImpl) {
 		this.priceRepository = priceRepository;
 		this.priceHelper = priceHelper;
@@ -263,7 +267,7 @@ public class PriceServiceImpl implements PriceService {
 	public Price getLastRetailPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
 		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
-		RetailPrice nodePriceComplete = priceRetriever.getPrice(productId, nodeId);
+		List<PriceInfo> referencePriceInfoList = formReferencePriceInfoList(nodePrice);
 		filterPriceByActiveUnitofPrice(nodePrice);
 
 		if (!CommonUtils.isEmptyObject(today)) {
@@ -272,7 +276,7 @@ public class PriceServiceImpl implements PriceService {
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price price;
 		if (nodePrice != null) {
-			price = PriceMapper.mapToLastRetailPrice(nodePrice, validateAndExtractLastRetailPrice(nodePrice, nodePriceComplete), today);
+			price = PriceMapper.mapToLastRetailPrice(nodePrice, findValidLastRetailPrice(nodePrice, referencePriceInfoList), today);
 		} else {
 			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
@@ -280,60 +284,40 @@ public class PriceServiceImpl implements PriceService {
 		return price;
 	}
 
-	public String validateAndExtractLastRetailPrice(final RetailPrice filteredPrice, final RetailPrice fullPrice) {
-		RetailPrice tempNodePrice;
-		String lastRetailPrice = "";
-		final RetailPrice masterPrice = fullPrice;
-		tempNodePrice = filterPriceListByDate(masterPrice, findLastPriceValidToDate(filteredPrice), findLastPriceValidToDate(filteredPrice));
-		if (null != tempNodePrice) {
-			if (doesLastRetailPriceExist(tempNodePrice)) { lastRetailPrice = findLastRetailPrice(tempNodePrice); }
-			else {
-				validateAndExtractLastRetailPrice(tempNodePrice, masterPrice);
-			}
-		}
-		else {
-			lastRetailPrice = LAST_RETAIL_PRICE_NOT_FOUND ;
-		}
-		return  lastRetailPrice;
-	}
-
-	public LocalDate findLastPriceValidToDate(final RetailPrice price) {
-		LocalDate lastRetailPriceDate = LocalDate.now();
-		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
+	public String findValidLastRetailPrice(final RetailPrice price, final List<PriceInfo> priceInfoList) {
+		LocalDate lastRetailPriceDate;
+		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null && ! lastRetailPriceCondition) {
 			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
-			if (priceByUnitOfPrice.getPriceByCurrency() != null && priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList() != null) {
-				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
-					lastRetailPriceDate = priceInfo.getValidFrom().minusDays(2);
-			}
-		}
-	}
-		return  lastRetailPriceDate;
-	}
+			if (priceByUnitOfPrice.getPriceByCurrency() != null && ! priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().isEmpty()) {
+				for (PriceInfo filteredPriceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
+					for (PriceInfo referencePriceInfo : priceInfoList) {
+						lastRetailPriceDate = filteredPriceInfo.getValidFrom().minusDays(1);
+						if (lastRetailPriceDate.compareTo(referencePriceInfo.getValidTo()) == 0) {
+							if (referencePriceInfo.getConditionTypeSap() == VKP0 && ! referencePriceInfo.isMarkdownIndicator() ? true : false) {
+								lastRetailPrice = referencePriceInfo.getAmount();
+								lastRetailPriceCondition = true;
 
-	public Boolean doesLastRetailPriceExist(final RetailPrice price) {
-		Boolean lastRetailPriceCondition = false;
-		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
-			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
-			if (priceByUnitOfPrice.getPriceByCurrency() != null && priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList() != null) {
-				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
-					lastRetailPriceCondition = priceInfo.getConditionTypeSap().toString().equals(VKP0) && ! priceInfo.isMarkdownIndicator() ? true : false;
+							} else {
+								filteredPriceInfo.setValidFrom(referencePriceInfo.getValidFrom());
+								findValidLastRetailPrice(price, priceInfoList);
+							}
+						}
+					}
 				}
 			}
 		}
-		return lastRetailPriceCondition;
+		return lastRetailPrice;
 	}
 
-	public String findLastRetailPrice(final RetailPrice price) {
-		String lastRetailPrice = "";
+	public List<PriceInfo> formReferencePriceInfoList(final RetailPrice price) {
+		List<PriceInfo> priceInfoList = new ArrayList<>() ;
 		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
 			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
-			if (priceByUnitOfPrice.getPriceByCurrency() != null && priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList() != null) {
-				for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
-					lastRetailPrice = priceInfo.getAmount();
-				}
+			if (priceByUnitOfPrice.getPriceByCurrency() != null && ! priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().isEmpty()) {
+				priceInfoList.addAll(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList());
 			}
 		}
-		return  lastRetailPrice;
+		return priceInfoList;
 	}
 
 }

@@ -47,7 +47,8 @@ public class PriceController {
 																					   @PathVariable final String nodeId,
 																					   @RequestBody final ProductIds productIds,
 																					   @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-																					   @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
+																					   @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate,
+																					   @RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
