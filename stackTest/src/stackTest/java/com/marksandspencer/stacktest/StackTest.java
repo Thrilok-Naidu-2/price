@@ -71,6 +71,9 @@ public class StackTest {
     @Value("${mq.wholesalequeue}")
     private String wholesaleMqQueue;
 
+    @Value("${mq.queue}")
+    private String mqQueue;
+
     @Autowired
     private ApplicationConfig applicationConfig;
 
@@ -107,7 +110,6 @@ public class StackTest {
         wholesaleRepository.delete(expectedId);
     }
 
-    @Ignore
     @Test
     public void shouldGetPriceWhenMessageIsPushedToMq() throws Exception {
         useXmlFromFile(MESSAGE_XML_FILENAME);
@@ -146,6 +148,7 @@ public class StackTest {
 
     private void sendToMq() throws TransformerException {
         final String message = serialize(document);
+        jmsTemplate.setDefaultDestinationName(mqQueue);
         jmsTemplate.send(session -> session.createTextMessage(message));
     }
 
