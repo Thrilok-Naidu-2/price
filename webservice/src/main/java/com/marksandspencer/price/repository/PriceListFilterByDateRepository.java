@@ -54,7 +54,8 @@ public class PriceListFilterByDateRepository {
             System.out.println(validFromDate);
 
         }
-        final List<PriceListingByStartDate> ret = priceInfoList.subList(requestedStartDocumentIndex, (pageable.getPageSize() * (pageable.getPageNumber() + 1)) - 1);
+        final int size = Math.min((pageable.getPageSize() * (pageable.getPageNumber() + 1)), documentsFound);
+        final List<PriceListingByStartDate> ret = requestedStartDocumentIndex > documentsFound ? new ArrayList<>() : priceInfoList.subList(requestedStartDocumentIndex, size - 1);
         return new PageImpl<>(ret, pageable, 0);
     }
 
