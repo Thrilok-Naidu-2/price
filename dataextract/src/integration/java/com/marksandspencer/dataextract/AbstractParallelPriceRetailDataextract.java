@@ -39,6 +39,8 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     private static final String nodeId = "1000";
 
+    private static final String TRANSACTION_ID = "ao3289853nd43kol";
+
     private static final String priceList_NodeId = "21";
 
     private static final String storeNodeId = "1001";
@@ -159,14 +161,14 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     @Test
     public void shouldStartExtractionWhenExtractExpired() {
-        parallelPriceIntegrationTestHelper.givenExtractExpired(extractName, retailRequestUrl);
+        parallelPriceIntegrationTestHelper.givenExtractExpired(extractName, retailRequestUrl, TRANSACTION_ID);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
         parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
     }
 
     @Test
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
-        parallelPriceIntegrationTestHelper.givenExtractStarted(extractName, retailRequestUrl);
+        parallelPriceIntegrationTestHelper.givenExtractStarted(extractName, retailRequestUrl, TRANSACTION_ID);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
     }
 

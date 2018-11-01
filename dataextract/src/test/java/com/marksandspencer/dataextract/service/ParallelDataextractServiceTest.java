@@ -38,7 +38,7 @@ public class ParallelDataextractServiceTest {
     private  AzureParameters azureParameters;
 
     @Mock
-    private  AciHelper aciHelper;
+    private AciHelperImpl aciHelper;
 
     @InjectMocks
     private ParallelDataextractServiceImpl parallelDataextractService;
@@ -55,10 +55,12 @@ public class ParallelDataextractServiceTest {
 
     DataExtractStatus dataExtractStatus;
 
+    private String transactionId = "aee92398485323e43o";
+
     @Before
     public void setUp() {
         priceRequest = new PriceRequest();
-        dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , START_TIMESTAMP, null , null, START_TIMESTAMP);
+        dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , START_TIMESTAMP, null , null, START_TIMESTAMP, transactionId);
     }
 
     @Test

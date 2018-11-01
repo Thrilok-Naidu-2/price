@@ -99,7 +99,7 @@ public class ParallelPriceExtractControllerTest  {
     @Before
     public void setup() {
         mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
-        dataExtractStatus = new DataExtractStatus( null , null , null , null, null);
+        dataExtractStatus = new DataExtractStatus( null , null , null , null, null, null);
         priceRequest = new PriceRequest();
     }
 

@@ -6,17 +6,14 @@ import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.AciService;
-import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
-import com.marksandspencer.dataextract.service.PriceProcessorHelper;
-import com.marksandspencer.dataextract.service.AciHelper;
-import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import com.marksandspencer.dataextract.service.*;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Scope;
+import org.springframework.context.annotation.ScopedProxyMode;
 
 @Configuration
 public class ParallelExtractConfig {
@@ -39,7 +36,7 @@ public class ParallelExtractConfig {
     public DataExtractStatusHelper parallelExtractDataExtractStatusHelper(
             final DataExtractStatusRepository dataExtractStatusRepository,
             @Qualifier ("parallelExtractDataExtractTimeUtils") final DataExtractTimeUtils parallelExtractDataExtractUtils,
-            final ParallelExtractProcessingConfig parallelExtractProcessingConfig) {
+            final ParallelExtractProcessingConfig parallelExtractProcessingConfig, final AciHelper aciHelper) {
         return new DataExtractStatusHelper(dataExtractStatusRepository, parallelExtractDataExtractUtils , EXTRACT_STATUS_RECORD_NAME, parallelExtractProcessingConfig);
     }
 
@@ -58,12 +55,13 @@ public class ParallelExtractConfig {
         return new PriceRequestBuilder(parallelPriceQueryHelper, priceProcessorHelper);
     }
 
+    @Scope(value = "prototype", proxyMode = ScopedProxyMode.INTERFACES)
     @Bean
     public AciHelper aciHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                                final EventHubConfig eventHubConfig,
                                final ParallelDataExtractUtils parallelDataExtractUtils) {
-        return new AciHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, parallelDataExtractUtils);
+        return new AciHelperImpl(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, parallelDataExtractUtils);
     }
 
     @Bean

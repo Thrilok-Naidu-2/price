@@ -10,20 +10,13 @@ import java.time.Instant;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl, Instant heartbeat) {
+    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl, Instant heartbeat, String transactionId) {
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
         this.extractUrl = extractUrl;
         this.heartbeat = heartbeat;
-
-        String nodeName = System.getenv("MY_NODE_NAME");
-        if (nodeName != null ) {
-            String[] nodeToken = nodeName.split("-");
-            if (nodeToken.length > 0) {
-                this.transactionId = nodeToken[nodeToken.length - 1];
-            }
-        }
+        this.transactionId = transactionId;
     }
 
     @Id

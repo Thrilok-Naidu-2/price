@@ -26,7 +26,7 @@ public class AciService {
         final Azure azure = getAzureInstance(azureParameters);
         logger.info("Starting aci container");
         final String currentTime = getCurrentTimestampAsString();
-        final String transactionId = UUID.randomUUID().toString();
+        final String transactionId = aciVariables.getEnvironmentVariables().get("transactionId");
 
         try {
             final ContainerGroup containerGroup = azure.containerGroups().define(azureParameters.getAciName() + currentTime + "-" + transactionId)

@@ -5,6 +5,7 @@ security:
   ignored: /metrics
   azureConn: false
 spring.profiles.include: 'credentials'
+spring.profiles.active: 'dev'
 spring:
   data:
     mongodb:
@@ -59,7 +60,7 @@ eventhub:
 azure:
   containerinstance:
     aciName:  price
-    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
+    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:8.0.12
     imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
     imageRegistryUserId:  enterprise-services-botman
     resourceGroupName:  localaciresourcegroup
