@@ -84,7 +84,7 @@ public class MessageProcessingAcceptanceTest {
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
 		for (String id : ids) {
-			dataIntegrityRepository.delete(id);
+			dataIntegrityRepository.deleteById(id);
 		}
 	}
 

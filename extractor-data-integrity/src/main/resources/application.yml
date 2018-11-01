@@ -12,7 +12,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      priceCollectionName: Price_v21
+      priceCollectionName: Price_v2
       wholeSalePriceCollectionName: Price_Wholesale_v2
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
