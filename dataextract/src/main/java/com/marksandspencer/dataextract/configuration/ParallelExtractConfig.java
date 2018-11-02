@@ -91,8 +91,8 @@ public class ParallelExtractConfig {
     @Bean
     public KubernetesParameters kubernetesParameters(@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
                                                       @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
-                                                      @Value("${dataextract.kubernetes.image}") final String image) {
-        return new KubernetesParameters(configFileName, podName, namespace, service, image);
+                                                      @Value("${dataextract.kubernetes.image}") final String image,  @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation) {
+        return new KubernetesParameters(configFileName, podName, namespace, service, image, configFileLocation);
     }
 
     @Bean

@@ -25,6 +25,8 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+  profiles:
+    active: 'dev'
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
@@ -70,7 +72,8 @@ dataextract:
     image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
     service:  price-service
     namespace:  centralservices
-    configFileName: dev-kubeconfig.yaml
+    configFileName: dev-kubeconfig1.yaml
+    configFileLocation: ./
 
 ---
 spring:
@@ -121,6 +124,8 @@ dataextract:
   kubernetes:
     namespace:  centralservices-staging
     configFileName: stage-kubeconfig.yaml
+    configFileLocation: /etc/kubeconfig/
+
 
 ---
 spring:
@@ -157,7 +162,8 @@ azure:
 dataextract:
   kubernetes:
     namespace:  centralservices
-    configFileName: dev-kubeconfig.yaml
+    configFileName: dev-kubeconfig1.yaml
+    configFileLocation: ./
 
 
 ---
@@ -213,5 +219,6 @@ dataextract:
   kubernetes:
     namespace:  centralservices
     configFileName: prod-kubeconfig.yaml
+    configFileLocation: /etc/kubeconfig/
 
 ---
