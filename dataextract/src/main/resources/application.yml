@@ -72,8 +72,8 @@ dataextract:
     image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
     service:  price-service
     namespace:  centralservices
-    configFileName: dev-kubeconfig1.yaml
-    configFileLocation: ./
+    configFileName: dev-kubeconfig.yaml
+    configFileLocation: /etc/kubeconfig/
 
 ---
 spring:
@@ -162,9 +162,7 @@ azure:
 dataextract:
   kubernetes:
     namespace:  centralservices
-    configFileName: dev-kubeconfig1.yaml
-    configFileLocation: ./
-
+    configFileName: dev-kubeconfig.yaml
 
 ---
 spring:
@@ -219,6 +217,4 @@ dataextract:
   kubernetes:
     namespace:  centralservices
     configFileName: prod-kubeconfig.yaml
-    configFileLocation: /etc/kubeconfig/
-
 ---
