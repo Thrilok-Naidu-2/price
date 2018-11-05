@@ -35,6 +35,8 @@ public class ResponseBuilderTest {
 
 	private static final String EXTRACT_URL = "/api/prices/v1/dataextract/price";
 
+	private static final String TRANSACTION_ID = "a435345m4564p4234";
+
 	private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
 
 	private static final Instant EXPECTED_AT = Instant.parse("2017-06-19T11:20:30.456Z");
@@ -99,7 +101,7 @@ public class ResponseBuilderTest {
 
 		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
-		OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT);
+		OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT, TRANSACTION_ID);
 		assertEquals(expectedResponse, result);
 	}
 
@@ -113,7 +115,7 @@ public class ResponseBuilderTest {
 
 		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
-		CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CREATED_AT, EXPIRES_AT);
+		CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CREATED_AT, EXPIRES_AT, TRANSACTION_ID);
 		assertEquals(expectedResponse, result);
 	}
 

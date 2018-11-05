@@ -61,7 +61,7 @@ public class DataExtractStatusHelperTest {
 
     @Before
     public void setup() {
-        dataExtractStatusHelper = new DataExtractStatusHelper(dataExtractStatusRepository, extractTimeUtils, EXTRACT_NAME, parallelExtractProcessingConfig, aciVariables);
+        dataExtractStatusHelper = new DataExtractStatusHelper(dataExtractStatusRepository, extractTimeUtils, EXTRACT_NAME, parallelExtractProcessingConfig);
         ACI_VARIABLES.put("transactionId", transactionId);
     }
 
