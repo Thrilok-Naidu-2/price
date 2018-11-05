@@ -53,7 +53,7 @@ public class AciHelperImpl implements AciHelper {
         return aciVariables;
     }
 
-    private Map<String, String> prePopulateAciEnvironmentVariables() {
+    public Map<String, String> prePopulateAciEnvironmentVariables() {
         final Map<String, String> aciEnvironmentVariable = new HashMap<>();
         aciEnvironmentVariable.put("username", databaseConfig.getDbUsername());
         aciEnvironmentVariable.put("password", databaseConfig.getDbPassword());

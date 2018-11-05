@@ -130,6 +130,10 @@ public class DataExtractStatusHelper {
         return extractName;
     }
 
+    public void setAciHelper(AciHelper aciHelper) {
+        this.aciHelper = aciHelper;
+    }
+
     private String getCurrentTimestampAsString() {
         final LocalDateTime localDateTime =  LocalDateTime.now();
         return localDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
