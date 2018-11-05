@@ -35,8 +35,6 @@ public class ResponseBuilderTest {
 
 	private static final String EXTRACT_URL = "/api/prices/v1/dataextract/price";
 
-	private static final String TRANSACTION_ID = "a435345m4564p4234";
-
 	private static final Instant CURRENT_TIME = Instant.parse("2017-06-19T10:20:30.456Z");
 
 	private static final Instant EXPECTED_AT = Instant.parse("2017-06-19T11:20:30.456Z");
