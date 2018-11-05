@@ -54,6 +54,11 @@ public class PriceController {
 		}
 
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
+
+		if (lastRetailPrice) {
+			return new ResponseEntity<>(priceService.getPricesByLastRetailPrice(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
+		}
+
 		return new ResponseEntity<>(priceService.getPrices(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
 	}
 

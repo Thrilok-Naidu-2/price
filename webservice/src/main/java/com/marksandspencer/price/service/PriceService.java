@@ -13,6 +13,8 @@ public interface PriceService {
 
 	List<Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate);
 
+	List<Price> getPricesByLastRetailPrice(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate);
+
 	com.marksandspencer.price.domain.mapper.objects.current.Price getCurrentPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today);
 
 	Price getPrice(final String productId);

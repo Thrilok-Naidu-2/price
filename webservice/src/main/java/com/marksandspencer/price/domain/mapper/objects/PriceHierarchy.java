@@ -15,7 +15,8 @@ import java.util.List;
 		"level",
 		"nodeId",
 		"sapSiteCode",
-		"priceByCurrency",
+		"lastRetailPrice",
+		"priceByCurrency"
         })
 public class PriceHierarchy {
 
@@ -27,6 +28,9 @@ public class PriceHierarchy {
 
 	@JsonProperty
 	private String sapSiteCode;
+
+	@JsonProperty
+	private String lastRetailPrice;
 
 	@JsonProperty
 	private List<PriceByCurrency> priceByCurrency;
@@ -63,6 +67,14 @@ public class PriceHierarchy {
 		this.priceByCurrency = priceByCurrency;
 	}
 
+	public String getLastRetailPrice() {
+		return lastRetailPrice;
+	}
+
+	public void setLastRetailPrice(final String lastRetailPrice) {
+		this.lastRetailPrice = lastRetailPrice;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceHierarchy{"
@@ -70,6 +82,7 @@ public class PriceHierarchy {
 				+ "nodeId='" + nodeId + '\''
 				+ "sapSiteCode='" + sapSiteCode + '\''
 				+ ", priceByCurrency='" + priceByCurrency.toString() + '\''
+				+ ", lastRetailPrice='" + lastRetailPrice.toString() + '\''
 				+ '}';
 	}
 
@@ -86,6 +99,7 @@ public class PriceHierarchy {
 				.append(nodeId, price.nodeId)
 				.append(sapSiteCode, price.sapSiteCode)
 				.append(priceByCurrency, price.priceByCurrency)
+				.append(lastRetailPrice, price.lastRetailPrice)
 				.isEquals();
 	}
 
@@ -96,6 +110,7 @@ public class PriceHierarchy {
 				.append(nodeId)
 				.append(sapSiteCode)
 				.append(priceByCurrency)
+				.append(lastRetailPrice)
 				.toHashCode();
 	}
 
