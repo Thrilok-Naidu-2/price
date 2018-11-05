@@ -157,7 +157,7 @@ public class DataExtractStatusHelper {
         return ageInSeconds > parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec();
     }
 
-    private String getTransactionId(){
+    private String getTransactionId() {
         return aciHelper.getAciVariables().getEnvironmentVariables().get("transactionId");
     }
 }

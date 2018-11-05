@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.UUID;
 
 
-public class AciHelperImpl implements AciHelper{
+public class AciHelperImpl implements AciHelper {
 
     private  DataExtractStatusHelper statusHelper;
 
