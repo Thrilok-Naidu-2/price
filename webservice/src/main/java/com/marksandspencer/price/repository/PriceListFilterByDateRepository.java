@@ -51,7 +51,6 @@ public class PriceListFilterByDateRepository {
             documentsFound += priceListingByStartDate.size();
             priceInfoList.addAll(priceListingByStartDate);
             validFromDate = validFromDate.plus(1, ChronoUnit.DAYS);
-            System.out.println(validFromDate);
 
         }
         final int size = Math.min((pageable.getPageSize() * (pageable.getPageNumber() + 1)), documentsFound);
