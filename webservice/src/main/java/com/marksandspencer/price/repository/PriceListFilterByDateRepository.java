@@ -43,7 +43,7 @@ public class PriceListFilterByDateRepository {
         int documentsFound = 0;
         final List<PriceListingByStartDate> priceInfoList = new ArrayList<PriceListingByStartDate>();
         final int requestedStartDocumentIndex = pageable.getPageSize() * pageable.getPageNumber();
-        while (!validFromDate.isAfter(end) && documentsFound < requestedStartDocumentIndex) {
+        while (!validFromDate.isAfter(end) && documentsFound <= requestedStartDocumentIndex) {
             final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperations(nodeId,
                     Date.from(validFromDate));
 
@@ -55,7 +55,7 @@ public class PriceListFilterByDateRepository {
 
         }
         final int size = Math.min((pageable.getPageSize() * (pageable.getPageNumber() + 1)), documentsFound);
-        final List<PriceListingByStartDate> ret = requestedStartDocumentIndex > documentsFound ? new ArrayList<>() : priceInfoList.subList(requestedStartDocumentIndex, size - 1);
+        final List<PriceListingByStartDate> ret = requestedStartDocumentIndex > documentsFound ? new ArrayList<>() : priceInfoList.subList(requestedStartDocumentIndex, size );
         return new PageImpl<>(ret, pageable, 0);
     }
 
