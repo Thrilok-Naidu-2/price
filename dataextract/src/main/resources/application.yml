@@ -25,8 +25,7 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
-  profiles:
-    active: 'dev'
+
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
@@ -124,9 +123,6 @@ dataextract:
   kubernetes:
     namespace:  centralservices-staging
     configFileName: stage-kubeconfig.yaml
-    configFileLocation: /etc/kubeconfig/
-
-
 ---
 spring:
   profiles: dev

@@ -37,6 +37,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     Logger logger = LoggerFactory.getLogger(ParallelDataextractServiceImpl.class);
 
+    // will need to remove AciHelper,AciService,AzureParameters once kubepod is smoothly working
     public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper, final AciService aciService, final AzureParameters azureParameters ,
                                           final AciHelper aciHelper, final KubernetesPodService kubernetesPodService, final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters) {
         this.statusHelper = statusHelper;

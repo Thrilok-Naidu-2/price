@@ -62,6 +62,7 @@ public class ParallelExtractConfig {
         return new PriceRequestBuilder(parallelPriceQueryHelper, priceProcessorHelper);
     }
 
+    // need to decomission this class after kube pod deployment works smoothly
     @Bean
     public AciHelper aciHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
@@ -79,6 +80,7 @@ public class ParallelExtractConfig {
                 kubernetesParameters);
     }
 
+    // need to decomission this class after kube pod deployment works smoothly
     @Bean
     public AzureParameters azureParameters(@Value("${azure.containerinstance.client}") final String clientId, @Value("${azure.containerinstance.tenantId}") final String tenantId,
                                            @Value("${azure.containerinstance.secret}") final String secret,  @Value("${azure.containerinstance.subscriptionId}") final String subscriptionId,
