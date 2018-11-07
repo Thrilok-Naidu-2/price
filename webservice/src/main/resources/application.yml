@@ -54,6 +54,9 @@ eventhub:
   nameSpaceName: es-eventhub
   eventHubName: es-eventhub
 
+endpoints:
+  effectiveFrom:
+    maximumDays: 14
 ---
 spring:
   profiles: dev

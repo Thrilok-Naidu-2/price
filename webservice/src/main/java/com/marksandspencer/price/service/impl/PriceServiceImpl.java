@@ -28,6 +28,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -227,6 +228,13 @@ public class PriceServiceImpl implements PriceService {
 		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId) && !priceConfig.getMinpricenodeid().contains(nodeId);
 		boolean isMinPricePriceListId = isPriceListId && Constant.MIN_PRICE.equals(priceType) && priceConfig.getMinpricenodeid().contains(nodeId);
 		return isWholeSalePriceListId || isRetailPriceListId || isMinPricePriceListId;
+	}
+
+	@Override
+	public boolean isValidStartDateRange(final LocalDate startDate, final LocalDate endDate) {
+		final boolean isStartDateBeforeEndDate = !startDate.isAfter(endDate);
+		final long daysBetweenDates = ChronoUnit.DAYS.between(startDate, endDate);
+		return isStartDateBeforeEndDate && daysBetweenDates <= priceConfig.getMaximumDaysForEffectiveFrom();
 	}
 
 	// new endpoint
