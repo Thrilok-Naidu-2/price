@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.domain.aci;
 
+// need to decomission this class after kube pod deployment works smoothly
 public class AzureParameters {
 
     public AzureParameters(final String clientId, final String tenantId, final String secret, final String subscriptionId, final String resourceGroupName,
