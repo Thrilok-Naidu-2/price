@@ -298,11 +298,11 @@ public class PriceServiceImpl implements PriceService {
 						if (lastRetailPriceDate.compareTo(referencePriceInfo.getValidTo()) == 0) {
 							if (referencePriceInfo.getConditionTypeSap() == VKP0 && ! referencePriceInfo.isMarkdownIndicator() ? true : false) {
 								lastRetailPrice = referencePriceInfo.getAmount();
-								findValidLastRetailPrice(price,priceInfoList,true,lastRetailPrice);
+								findValidLastRetailPrice(price, priceInfoList, true, lastRetailPrice);
 
 							} else {
 								filteredPriceInfo.setValidFrom(referencePriceInfo.getValidFrom());
-								findValidLastRetailPrice(price, priceInfoList,false,LAST_RETAIL_PRICE_NOT_FOUND);
+								findValidLastRetailPrice(price, priceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
 							}
 						}
 					}
@@ -334,7 +334,7 @@ public class PriceServiceImpl implements PriceService {
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
 			nodePrices.stream().map(price -> formReferencePriceInfoList(price)).collect(Collectors.toList());
 			retailPrice = nodePrices.stream().map(price ->
-					PriceMapper.mapLastRetailPrice(price, findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(),false, LAST_RETAIL_PRICE_NOT_FOUND)))
+					PriceMapper.mapLastRetailPrice(price, findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND)))
 					.collect(Collectors.toList());
 
 		} else {
@@ -342,7 +342,7 @@ public class PriceServiceImpl implements PriceService {
 			for (RetailPrice filteredPrice: prices ) {
 				for (RetailPrice refPrice: nodePrices) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
-						retailPrice.add(PriceMapper.mapLastRetailPrice(filteredPrice, findValidLastRetailPrice(filteredPrice,refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList() , false, LAST_RETAIL_PRICE_NOT_FOUND)));
+						retailPrice.add(PriceMapper.mapLastRetailPrice(filteredPrice, findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList() , false, LAST_RETAIL_PRICE_NOT_FOUND)));
 					}
 				}
 			}
