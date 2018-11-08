@@ -146,7 +146,7 @@ public class PriceMapper {
 		mappedPriceInfo.setUnitOfPrice(unitOfPrice);
 		mappedPriceInfo.setAmount(priceInfo.getAmount());
 		mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
-		mappedPriceInfo.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : "");
+		//mappedPriceInfo.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : "");
 
 		return mappedPriceInfo;
 	}

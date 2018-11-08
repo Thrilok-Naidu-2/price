@@ -55,7 +55,7 @@ public class PriceController {
 
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 
-		if (lastRetailPrice) {
+		if (null != lastRetailPrice && lastRetailPrice) {
 			return new ResponseEntity<>(priceService.getPricesByLastRetailPrice(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
 		}
 
@@ -161,7 +161,7 @@ public class PriceController {
 		}
 
 		DateUtility.validateDateRangeForPriceLevel(dateForPrice, dateForPrice, PriceEnums.Level.STORE);
-		if (lastRetailPrice) {
+		if (null != lastRetailPrice && lastRetailPrice) {
 			return new ResponseEntity<>(priceService.getLastRetailPrice(productId, PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
 		}
 		return new ResponseEntity<>(priceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
