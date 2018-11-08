@@ -152,9 +152,9 @@ public class PriceControllerTest {
 
     private static final String MINPRICE_NODE_ID = "01";
 
-    private static final LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
+    private static final LocalDate VALIDFROMDATE = LocalDate.parse("2018-08-07");
 
-    private static final LocalDate VALIDTODATE = LocalDate.parse("2018-08-07");
+    private static final LocalDate VALIDTODATE = LocalDate.parse("2018-08-15");
 
     private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
 
@@ -801,6 +801,7 @@ public class PriceControllerTest {
 
         PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
 
+        when(priceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
         when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -809,6 +810,21 @@ public class PriceControllerTest {
                 .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON));
+    }
+
+    @Test
+    public void shouldGet400ForInvalidDateRangeForPriceListingByValidFromDate() {
+        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+
+        when(priceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(false);
+        when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(PRICE_LIST_PATH)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
     // junit for endpoint - price listing by lastupdated date
