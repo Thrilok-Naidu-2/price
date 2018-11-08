@@ -38,7 +38,7 @@ public class ParallelDataextractServiceTest {
     private  AzureParameters azureParameters;
 
     @Mock
-    private AciHelperImpl aciHelper;
+    private AciHelper aciHelper;
 
     @InjectMocks
     private ParallelDataextractServiceImpl parallelDataextractService;

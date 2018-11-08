@@ -8,7 +8,7 @@ import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.aci.AciVariables;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.service.AciHelperImpl;
+import com.marksandspencer.dataextract.service.AciHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import org.hamcrest.collection.IsMapContaining;
 import org.junit.Before;
@@ -47,7 +47,7 @@ public class AciHelperTest {
     private ParallelDataExtractUtils parallelDataExtractUtils;
 
     @InjectMocks
-    private AciHelperImpl aciHelper;
+    private AciHelper aciHelper;
 
     PriceRequest priceRequest;
 

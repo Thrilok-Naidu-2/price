@@ -56,12 +56,14 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     }
 
     private DataExtractStatus startDataExtract(final PriceRequest priceRequest) {
+        aciHelper.createNewAciVariableObjectWithNewTransactionId();
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl());
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }
 
     private DataExtractStatus restartDataExtract(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
+        aciHelper.createNewAciVariableObjectWithNewTransactionId();
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus);
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;

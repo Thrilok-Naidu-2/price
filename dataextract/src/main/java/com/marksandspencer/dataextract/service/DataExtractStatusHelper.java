@@ -31,7 +31,6 @@ public class DataExtractStatusHelper {
 
     private final String parallelExtractName = "extract";
 
-    @Autowired
     private AciHelper aciHelper;
 
     public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final DataExtractTimeUtils dataExtractTimeUtils, final String extractName, final ParallelExtractProcessingConfig parallelExtractProcessingConfig) {
