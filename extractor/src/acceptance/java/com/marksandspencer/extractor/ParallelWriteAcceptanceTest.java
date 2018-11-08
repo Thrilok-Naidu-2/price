@@ -19,6 +19,7 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 
 import static java.util.concurrent.Executors.newFixedThreadPool;
@@ -69,14 +70,17 @@ public class ParallelWriteAcceptanceTest {
     }
 
     private void savePriceListsInParallel(final int recordsPerPriceList) throws InterruptedException {
-        final ExecutorService executor = newFixedThreadPool(PRICE_LISTS);
-
+        final ExecutorService executor =  newFixedThreadPool(PRICE_LISTS);
+        CountDownLatch latch = new CountDownLatch(PRICE_LISTS);
         for (int i = 0; i < PRICE_LISTS; i++) {
             final String priceList = (PRICE_LIST_DEFAULT + i) + "";
-            executor.execute(() -> processRecordsForPriceList(priceList, recordsPerPriceList));
-        }
+            executor.execute(() -> {
+                processRecordsForPriceList(priceList, recordsPerPriceList);
+                latch.countDown();
+            });
 
-        Thread.sleep(Math.max(recordsPerPriceList * 5000, 10000));
+        }
+        latch.await();
     }
 
     private void processRecordsForPriceList(final String priceList, final int numberOfRecords) {

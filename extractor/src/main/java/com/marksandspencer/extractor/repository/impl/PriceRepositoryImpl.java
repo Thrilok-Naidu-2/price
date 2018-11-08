@@ -55,14 +55,14 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	public void updateHierarchy(final Price price) {
 
-		final BasicDBObject queryDbo = mapPojoToGSon(getBasicPriceQueryPojo(price.getProductId()));
-		final BasicDBObject hierarchyDbo1 = mapPojoToPriceHierarchyGSon(getHierarchyPriceQueryPojo(price));
-		final BasicDBObject createdTimestampDbo = mapPojoToGSon(getCreatedTimeStampPriceQueryPojo(price.getCreatedTimeStamp()));
+		final BasicDBObject queryDbo = mapPriceToDbobject(getBasicPriceQueryPojo(price.getProductId()));
+		final BasicDBObject hierarchyDbo = mapPriceHierarchyToDbobject(getHierarchyPriceQueryPojo(price));
+		final BasicDBObject createdTimestampDbo = mapPriceToDbobject(getCreatedTimeStampPriceQueryPojo(price.getCreatedTimeStamp()));
 
 		final BasicDBObject updateDbo = new BasicDBObject()
 				 .append("$set", queryDbo)
 				 .append("$set", createdTimestampDbo);
-		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo1));
+		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
 
 
 		try {
@@ -152,9 +152,9 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	public Price getHierarchyPriceQueryPojo(Price price) {
 
 		Price newPrice = new Price();
-		List<PriceHierarchy> newPriceHierarchyList = new ArrayList<>();
+		final List<PriceHierarchy> newPriceHierarchyList = new ArrayList<>();
 		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
-		PriceHierarchy newPriceHierarchy = new PriceHierarchy();
+		final PriceHierarchy newPriceHierarchy = new PriceHierarchy();
 		newPriceHierarchy.setNodeId( priceHierarchyList.get(0).getNodeId());
 		newPriceHierarchy.setLevel(priceHierarchyList.get(0).getLevel());
 
@@ -204,30 +204,24 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	}
 
-	public BasicDBObject mapPojoToGSon( Price price)  {
+	public BasicDBObject mapPriceToDbobject(Price price)  {
 		GsonBuilder builder = new GsonBuilder();
 		builder.registerTypeAdapter(Instant.class, new InstantAdapter());
-		builder.registerTypeAdapter(LocalDate.class, new LocalDateAdapter());
-		builder.registerTypeAdapter(BigDecimal.class, new BigDecimalAdapter());
 		Gson gson = builder.create();
 		String json = gson.toJson(price);
-		Object o = com.mongodb.util.JSON.parse(json.toString());
-		BasicDBObject basicDbObject = (BasicDBObject) o;
+		BasicDBObject basicDbObject = (BasicDBObject) JSON.parse(json);
 		return  basicDbObject ;
 	}
 
-	public BasicDBObject mapPojoToPriceHierarchyGSon( Price priceHierarchy)  {
+	public BasicDBObject mapPriceHierarchyToDbobject( Price priceHierarchy)  {
 		GsonBuilder builder = new GsonBuilder();
 		builder.registerTypeAdapter(Instant.class, new InstantAdapter());
 		builder.registerTypeAdapter(LocalDate.class, new LocalDateAdapter());
 		builder.registerTypeAdapter(BigDecimal.class, new BigDecimalAdapter());
 		Gson gson = builder.serializeNulls().create();
 		String json = gson.toJson(priceHierarchy);
-		BasicDBObject dbObject = (BasicDBObject) JSON.parse(json);
-		Object o = com.mongodb.util.JSON.parse(json);
-		BasicDBObject basicDbObject = (BasicDBObject) o;
+		BasicDBObject basicDbObject = (BasicDBObject) JSON.parse(json);
 		BasicDBList priceHierarchyList = (BasicDBList) basicDbObject.get("priceHierarchies");
-
 		return (BasicDBObject) priceHierarchyList.get(0);
 	}
 
