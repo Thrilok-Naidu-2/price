@@ -106,12 +106,14 @@ traits: !include common/common-traits.yaml
       queryParameters:
         startDate:
           displayName: Start Date of prices' validFrom values to check
-          required: false
+          required: true
           example: "2017-08-20"
+          description: Must be before and within 14 days of endDate
         endDate:
           displayName: End Date of prices' validFrom values to check
-          required: false
+          required: true
           example: "2017-08-31"
+          description: Must be after and within 14 days of startDate
       securedBy: basic
       is: [with-common-error-responses-json, with-paging]
       responses:
