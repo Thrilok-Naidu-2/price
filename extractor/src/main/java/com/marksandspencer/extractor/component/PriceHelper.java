@@ -348,40 +348,35 @@ public class PriceHelper {
 			if (tempNewPriceByCurrency != null) {
 				isDifferentCurrencyType = false;
 			}
-			if(existingPriceByCurrencyList.size() == 1) {
+			if (existingPriceByCurrencyList.size() == 1) {
 				for (final PriceByCurrency newPriceByCurrency : newPriceByCurrencyList) {
-					final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
-					final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
-
-					newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-					newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-
-					updatedPriceByCurrencyList.add(newPriceByCurrency);
+					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
 				}
 			}
-			else{
-				if(tempNewPriceByCurrency != null) {
-					final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), tempNewPriceByCurrency.getVkp0PriceInfoList());
-					final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), tempNewPriceByCurrency.getVka0PriceInfoList());
-
-					tempNewPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-					tempNewPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-
-					updatedPriceByCurrencyList.add(tempNewPriceByCurrency);
+			else {
+				if (tempNewPriceByCurrency != null) {
+					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency);
 				}
-				else{
+				else {
 					updatedPriceByCurrencyList.add(existingPriceByCurrency);
 				}
 			}
 
-//			} else {
-//				updatedPriceByCurrencyList.add(existingPriceByCurrency);
-//			}
 		}
-		if(isDifferentCurrencyType) {
-			logger.warn("Prices with different currency than the existing currency found");
+		if (isDifferentCurrencyType) {
+			logger.warn("Prices with currency type different from the existing currency type found");
 		}
 		return updatedPriceByCurrencyList;
+	}
+
+	private void createPriceByCurrencyList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency, final PriceByCurrency newPriceByCurrency) {
+		final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
+		final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
+
+		newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
+		newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
+
+		updatedPriceByCurrencyList.add(newPriceByCurrency);
 	}
 
 	public List<PriceHierarchy> filterByNodeId(final Price price, final String nodeId) {
