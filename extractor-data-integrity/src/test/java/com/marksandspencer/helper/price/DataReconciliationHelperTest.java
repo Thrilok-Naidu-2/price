@@ -1,12 +1,11 @@
 package com.marksandspencer.helper.price;
 
 import org.junit.Test;
+
 import java.io.IOException;
 import java.text.ParseException;
-import java.time.Instant;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -25,29 +24,12 @@ public class DataReconciliationHelperTest {
 
 	public static final String IDOC_NUMBER6 = "0000001643171631";
 
+
 	public static final String DATE_TIME_STRING_1 = "11.11.2011 00:00:00";
 
 	public static final String TIMESTAMP = "2011-11-11T00:00:00Z";
 
 	public static final String DATETIME_PATTERN = "dd.MM.yyyy HH:mm:ss";
-
-	public static final List<String> IDOCS_LIST_FROM_SAP = Arrays.asList(IDOC_NUMBER1, IDOC_NUMBER3, IDOC_NUMBER4, IDOC_NUMBER5, IDOC_NUMBER6);
-
-	public static final Instant DATE_FROM = Instant.now();
-
-	public static final Instant DATE_TO = DATE_FROM.plusSeconds(60);
-
-	public static final String EXP_AGG_RESULT = "{ \"aggregate\" : \"__collection__\", \"pipeline\" : [ "
-			+ "{ \"$match\" : { \"priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.idocNumber\" : "
-			+ "{ \"$in\" : [ \"" + IDOC_NUMBER1 + "\" , \"" + IDOC_NUMBER3 + "\" , \"" + IDOC_NUMBER4 + "\" , \"" + IDOC_NUMBER5 + "\" , \"" + IDOC_NUMBER6 + "\"]}}}, "
-			+ "{ \"$unwind\" : \"$priceHierarchies\"}, { \"$unwind\" : \"$priceHierarchies.priceByUnitOfPriceList\"}, "
-			+ "{ \"$unwind\" : \"$priceHierarchies.priceByUnitOfPriceList.priceByCurrency\"}, "
-			+ "{ \"$unwind\" : \"$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList\"}, "
-			+ "{ \"$match\" : { \"priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.lastUpdated\" : "
-			+ "{ \"$gte\" : { $java : " + DATE_FROM + " }, \"$lt\" : { $java : " + DATE_TO + " } } } }, "
-			+ "{ \"$project\" : { \"productId\" : 1 , \"idocNumber\" : \"$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.idocNumber\" , "
-			+ "\"lastUpdated\" : \"$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.lastUpdated\" , \"nodeId\" : \"$priceHierarchies.nodeId\" , "
-			+ "\"conditionTypeSap\" : \"$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.conditionTypeSap\" , \"unitOfPrice\" : \"$priceHierarchies.priceByUnitOfPriceList.unitOfPrice\"}} ] }";
 
 
 	@Test
@@ -125,10 +107,5 @@ public class DataReconciliationHelperTest {
 	@Test
 	public void testGetLongForString() {
 		assertEquals(0L, DataReconciliationHelper.getLongForString(null));
-	}
-
-	@Test
-	public void testGetPriceDataUpdatedBetweenDatesQuery() {
-		assertEquals(DataReconciliationHelper.getPriceDataUpdatedBetweenDatesQuery(DATE_FROM, DATE_TO, IDOCS_LIST_FROM_SAP).toString(), EXP_AGG_RESULT);
 	}
 }
