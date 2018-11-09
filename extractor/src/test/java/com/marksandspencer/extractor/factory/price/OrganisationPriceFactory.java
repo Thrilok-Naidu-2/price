@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.util.Arrays;
 
@@ -63,6 +64,57 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
                             .isMulticurrencyPrice()
                             .validFrom(PriceValues.START_OF_2019)
                             .build()
+                )
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
+    }
+
+    public static Price buildPriceWithMultipleCurrencyAndSingleExistingCurrency() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceWithMultipleCurrencyAndSingleExistingCurrencyHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+              Arrays.asList(
+                        new PriceInfoBuilder()
+                                .isMulticurrencyPrice()
+                                .validFrom(PriceValues.START_OF_2019)
+                                .build()
+                ),
+                Arrays.asList(
+                        new PriceInfoBuilder()
+                                .validFrom(PriceValues.START_OF_2020)
+                                .build()
+                )
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
+    }
+
+    public static Price buildPriceWithSingleCurrencyAndMultipleExistingCurrencies() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceWithSingleCurrencyAndMultipleExistingCurrenciesHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+                Arrays.asList(
+                        new PriceInfoBuilder()
+                                .validFrom(PriceValues.START_OF_2017)
+                                .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+                                .build()
+                ),
+                Arrays.asList(
+                        new PriceInfoBuilder()
+                                .isMulticurrencyPrice()
+                                .validFrom(PriceValues.START_OF_2018)
+                                .build()
+                )
+
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
+    }
+    public static Price buildPriceWithDifferentCurrencyTypeThanExisting() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildSingleCurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
+               Arrays.asList(
+                        new PriceInfoBuilder()
+                                .isMulticurrencyPrice()
+                                .validFrom(PriceValues.START_OF_2018)
+
+                                .build()
                 )
         );
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
