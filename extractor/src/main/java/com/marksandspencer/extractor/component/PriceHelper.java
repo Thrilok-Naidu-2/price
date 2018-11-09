@@ -352,12 +352,10 @@ public class PriceHelper {
 				for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
 					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency);
 				}
-			}
-			else {
+			} else {
 				if (newPriceByCurrency != null) {
 					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
-				}
-				else {
+				} else {
 					updatedPriceByCurrencyList.add(existingPriceByCurrency);
 				}
 			}
