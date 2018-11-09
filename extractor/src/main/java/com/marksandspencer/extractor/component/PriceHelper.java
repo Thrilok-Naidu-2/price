@@ -344,18 +344,18 @@ public class PriceHelper {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = new ArrayList<>();
 		boolean isDifferentCurrencyType = true;
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
-			final PriceByCurrency tempNewPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
-			if (tempNewPriceByCurrency != null) {
+			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
+			if (newPriceByCurrency != null) {
 				isDifferentCurrencyType = false;
 			}
 			if (existingPriceByCurrencyList.size() == 1) {
-				for (final PriceByCurrency newPriceByCurrency : newPriceByCurrencyList) {
-					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
+				for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
+					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency);
 				}
 			}
 			else {
-				if (tempNewPriceByCurrency != null) {
-					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency);
+				if (newPriceByCurrency != null) {
+					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
 				}
 				else {
 					updatedPriceByCurrencyList.add(existingPriceByCurrency);
