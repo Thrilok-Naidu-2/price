@@ -8,16 +8,6 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_MULTIPLE_PRICES = "sample-price-mainchain-multiple-currencies.xml";
 
-    private static final String FILENAME_PRICES_MULTIPLE_PRICES1 = "currencyissue_msg1.xml";
-    private static final String FILENAME_PRICES_MULTIPLE_PRICES2 = "currencyissue_msg2.xml";
-
-
-    private static final String FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE = "sample-price-pricelist-multiple-currencies_samedaterange.xml";
-
-    private static final String FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE1 = "sample-price-pricelist-multiple-currencies_samedaterange1.xml";
-
-    private static final String FILENAME_PRICES_MULTIPLE_PRICES_SAME_DATE_RANGE2 = "sample-price-pricelist-multiple-currencies_samedaterange2.xml";
-
     private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE = "sample-price-pricelist-multiple-currencies-different-date-range.xml";
 
     private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE_UPDATED = "sample-price-pricelist-multiple-currencies-different-date-range-updated.xml";
@@ -33,18 +23,6 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
     @Test
     public void testMessagesWithMainchainAndMultipleCurrencies() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTIPLE_PRICES);
-        processMessages();
-
-        expect(OrganisationPriceFactory.buildMulticurrencyPrice());
-
-        assertActualIsExpected();
-    }
-
-    @Test
-    public void testMessagesWithMainchainAndMultipleCurrencies1() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTIPLE_PRICES1);
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTIPLE_PRICES2);
-
         processMessages();
 
         expect(OrganisationPriceFactory.buildMulticurrencyPrice());
