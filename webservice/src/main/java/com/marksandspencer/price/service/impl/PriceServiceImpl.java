@@ -320,7 +320,7 @@ public class PriceServiceImpl implements PriceService {
 		return lastRetailPrice;
 	}
 
-	public List<PriceInfo> formReferencePriceInfoList(final RetailPrice price) {
+	private List<PriceInfo> formReferencePriceInfoList(final RetailPrice price) {
 		List<PriceInfo> priceInfoList = new ArrayList<>() ;
 		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
 			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
