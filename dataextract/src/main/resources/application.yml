@@ -61,7 +61,7 @@ eventhub:
 azure:
   containerinstance:
     aciName:  price
-    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:8.0.13
+    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
     imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
     imageRegistryUserId:  enterprise-services-botman
     resourceGroupName:  localaciresourcegroup

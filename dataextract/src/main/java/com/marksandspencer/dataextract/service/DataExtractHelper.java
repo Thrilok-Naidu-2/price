@@ -43,9 +43,9 @@ public class DataExtractHelper {
      * @param statusId MongoId of parallel price dataextractstatus.
      * @return AciVariables
      */
-    public DataExtractVariables populateDataExtractVariables(final PriceRequest priceRequest, final String statusId) {
+    public DataExtractVariables populateDataExtractVariables(final PriceRequest priceRequest, final String statusId, final String transactionId) {
         final DataExtractVariables dxVariables = new DataExtractVariables();
-        dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(priceRequest, statusId));
+        dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(priceRequest, statusId, transactionId));
         return dxVariables;
     }
 
@@ -54,7 +54,7 @@ public class DataExtractHelper {
      * @param statusId MongoId of parallel price dataextractstatus.
      * @return Map of Aci Enviroment variable.
      */
-    public Map<String, String> populateDataExtractEnvironmentVariables(final PriceRequest priceRequest , final String statusId) {
+    public Map<String, String> populateDataExtractEnvironmentVariables(final PriceRequest priceRequest , final String statusId, final String transactionId) {
         final Map<String, String> aciEnvironmentVariable = new HashMap<>();
         final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
         final String collectionName = getCollection(priceRequest.getGroup());
@@ -84,7 +84,7 @@ public class DataExtractHelper {
         aciEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
 
         aciEnvironmentVariable.put("statusId", statusId);
-        aciEnvironmentVariable.put("transactionId", UUID.randomUUID().toString());
+        aciEnvironmentVariable.put("transactionId", transactionId);
         aciEnvironmentVariable.put("query", priceRequest.getDbQuery());
         aciEnvironmentVariable.put("allowDiskUse", priceRequest.getAllowDiskUse());
         return aciEnvironmentVariable;

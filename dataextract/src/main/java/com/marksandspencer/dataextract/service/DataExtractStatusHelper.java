@@ -48,10 +48,10 @@ public class DataExtractStatusHelper {
         return dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName , extractUrl );
     }
 
-    public DataExtractStatus setExtractionStatus(final ExtractStatus status) {
+    public DataExtractStatus setExtractionStatus(final ExtractStatus status, final String transactionId) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractName, null, null, null, null, getTransactionId());
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, null, null, transactionId);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
@@ -61,25 +61,26 @@ public class DataExtractStatusHelper {
         return dataExtractStatus;
     }
 
-    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck) {
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String transactionId) {
         final String blobName = getBlobName(getCurrentTimestampAsString(), dataextractExtension);
         final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), zippedDataextractExtension);
-        return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName);
+        return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName, transactionId);
     }
 
-    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus) {
-        return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName());
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final DataExtractStatus previousDataExtractStatus, final String transactionId) {
+        return setExtractionStatusByUrl(status, urlCheck, previousDataExtractStatus.getBlobName(), previousDataExtractStatus.getZippedBlobName(), transactionId);
     }
 
-    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName) {
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName, final String transactionId) {
         DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null, getTransactionId());
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null, transactionId);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
         dataExtractStatus.setBlobName(blobName);
         dataExtractStatus.setZippedBlobName(zippedBlobName);
+        dataExtractStatus.setTransactionId(transactionId);
         dataExtractStatusRepository.save(dataExtractStatus);
 
         return dataExtractStatus;
@@ -158,9 +159,5 @@ public class DataExtractStatusHelper {
         final Instant currentTime = dataExtractTimeUtils.getCurrentTime();
         final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
         return ageInSeconds > parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec();
-    }
-
-    private String getTransactionId() {
-        return aciHelper.getAciVariables().getEnvironmentVariables().get("transactionId");
     }
 }

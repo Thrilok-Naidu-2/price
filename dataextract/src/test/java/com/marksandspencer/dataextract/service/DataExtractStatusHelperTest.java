@@ -74,7 +74,7 @@ public class DataExtractStatusHelperTest {
         when(dataExtractStatusRepository.findByExtractName(EXTRACT_NAME)).thenReturn(dataExtractStatus);
         when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
 
-        dataExtractStatusHelper.setExtractionStatus(COMPLETED);
+        dataExtractStatusHelper.setExtractionStatus(COMPLETED, transactionId);
 
         verify(dataExtractStatus).setExtractStatus(COMPLETED);
         verify(dataExtractStatus).setExtractTime(EXTRACT_TIME);
@@ -91,7 +91,7 @@ public class DataExtractStatusHelperTest {
         when(aciVariables.getEnvironmentVariables()).thenReturn(ACI_VARIABLES);
 
 
-        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatus(IN_PROGRESS);
+        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatus(IN_PROGRESS, transactionId);
 
         assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
         assertEquals(EXTRACT_NAME, dataExtractStatus.getExtractName());
@@ -106,7 +106,7 @@ public class DataExtractStatusHelperTest {
         when(aciHelper.getAciVariables()).thenReturn(aciVariables);
         when(aciVariables.getEnvironmentVariables()).thenReturn(ACI_VARIABLES);
 
-        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatusByUrl(IN_PROGRESS, EXTRACT_URL);
+        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatusByUrl(IN_PROGRESS, EXTRACT_URL, transactionId);
 
         assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
         assertEquals(EXTRACT_NAME, dataExtractStatus.getExtractName());
@@ -119,7 +119,7 @@ public class DataExtractStatusHelperTest {
         when(dataExtractStatusRepository.findByExtractNameAndExtractUrl(EXTRACT_NAME , EXTRACT_URL)).thenReturn(dataExtractStatus);
         when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
 
-        dataExtractStatusHelper.setExtractionStatusByUrl(COMPLETED , EXTRACT_URL);
+        dataExtractStatusHelper.setExtractionStatusByUrl(COMPLETED , EXTRACT_URL, transactionId);
 
         verify(dataExtractStatus).setExtractStatus(COMPLETED);
         verify(dataExtractStatus).setExtractTime(EXTRACT_TIME);
