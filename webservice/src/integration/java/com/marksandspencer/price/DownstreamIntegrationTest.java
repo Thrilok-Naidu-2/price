@@ -19,10 +19,13 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
+import io.restassured.path.json.JsonPath;
+import io.restassured.response.Response;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.After;
+import org.junit.Assert;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -263,6 +266,18 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+	}
+
+
+	@Test
+	public void validateNodeIdForStorePrice() {
+		Response response = given()
+				.config(relaxedValidationConfig)
+				.get(path + V1 + PRODUCT_ID);
+		JsonPath jsonPathEvaluator = response.jsonPath();
+		String nodeId = jsonPathEvaluator.get("priceHierarchies[0].nodeId");
+		Assert.assertTrue(nodeId.length() == 13);
+
 	}
 
 }

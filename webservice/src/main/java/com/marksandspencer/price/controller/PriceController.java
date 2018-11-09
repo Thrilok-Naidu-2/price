@@ -118,8 +118,11 @@ public class PriceController {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPrice);
 		}
-		return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
-
+		if (priceService.isValidStartDateRange(startDate, endDate)) {
+            return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
+        } else {
+		    throw new ValidationException("Invalid date range inputted.");
+        }
 	}
 
     // new endpoint for price listing by lastupdated date

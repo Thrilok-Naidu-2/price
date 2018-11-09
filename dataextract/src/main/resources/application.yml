@@ -26,6 +26,7 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
@@ -64,6 +65,15 @@ azure:
     imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
     imageRegistryUserId:  enterprise-services-botman
     resourceGroupName:  localaciresourcegroup
+
+dataextract:
+  kubernetes:
+    podName: price-dataextract
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
+    service:  price-service
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
+    configFileLocation: /etc/kubeconfig/
 
 ---
 spring:
@@ -110,6 +120,10 @@ azure:
   containerinstance:
     resourceGroupName:  stageaciresourcegroup
 
+dataextract:
+  kubernetes:
+    namespace:  centralservices-staging
+    configFileName: stage-kubeconfig.yaml
 ---
 spring:
   profiles: dev
@@ -141,6 +155,11 @@ storage:
 azure:
   containerinstance:
     resourceGroupName:  devaciresourcegroup
+
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
 
 ---
 spring:
@@ -191,4 +210,8 @@ azure:
   containerinstance:
     resourceGroupName:  prodaciresourcegroup
 
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: prod-kubeconfig.yaml
 ---

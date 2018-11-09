@@ -40,7 +40,21 @@ types:
   common-error-response-json: !include common/common-error-response.schema.json
 documentation:
   - title: Overview
-    content: This is the **price service Frontend RESTful web service API**.
+    content: |
+      The Price Service Domain contains the definition of all endpoints that are part of the Price Service Domain.
+      Each Resource described here provides:
+      - a list of the request URL,
+      - what data is required in the request,
+      - what additional queries are present.
+      Enterprise Services validate incoming data from the source systems and filter out anything that doesn't match certain criteria. The criteria are as follows:
+      - Price Unit of Measure is the same as the associated Product Unit of Measure
+      DataExtract:
+        Provides a complete extract of the database view.
+        For more details about Product Service dataextract endpoints refer to documentation:
+        https://confluence.platform.mnscorp.net/display/EE/Data+Extract
+      Prices are periodically deleted from the database when their associated products are no longer in use; details on this are available at the Product Service.
+      The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
+
 resourceTypes: 
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
@@ -92,12 +106,14 @@ traits: !include common/common-traits.yaml
       queryParameters:
         startDate:
           displayName: Start Date of prices' validFrom values to check
-          required: false
+          required: true
           example: "2017-08-20"
+          description: Must be before and within 14 days of endDate
         endDate:
           displayName: End Date of prices' validFrom values to check
-          required: false
+          required: true
           example: "2017-08-31"
+          description: Must be after and within 14 days of startDate
       securedBy: basic
       is: [with-common-error-responses-json, with-paging]
       responses:

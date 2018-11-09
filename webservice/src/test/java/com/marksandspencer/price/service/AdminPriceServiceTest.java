@@ -99,7 +99,6 @@ public class AdminPriceServiceTest {
         verify(priceRepository, times(1)).save(defaultPrice);
         assertEquals(defaultPrice.getAdminPrice().getLabelType(), labelType);
         assertNotNull(defaultPrice.getAdminPrice().getLastUpdatedTimeStamp());
-        verify(adminPriceLabelUpdateEventHandler, times(1)).sendEventMessage(productAdminPriceLabelList);
         verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(defaultPrice, productAdminPriceLabelList);
 
     }
@@ -131,7 +130,6 @@ public class AdminPriceServiceTest {
         ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
         productAdminPriceLabelList.add(productAdminPriceLabel);
         verify(priceRepository, times(1)).save(defaultPrice);
-        verify(adminPriceLabelUpdateEventHandler, times(1)).sendEventMessage(productAdminPriceLabelList);
         verify(adminPriceLabelUpdateEventHubHandler, times(0)).process(defaultPrice, productAdminPriceLabelList);
 
     }

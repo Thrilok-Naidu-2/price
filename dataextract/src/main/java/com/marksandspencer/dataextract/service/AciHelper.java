@@ -14,7 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-
+// need to decomission this class after kube pod deployment works smoothly
 public class AciHelper {
 
     private  DataExtractStatusHelper statusHelper;

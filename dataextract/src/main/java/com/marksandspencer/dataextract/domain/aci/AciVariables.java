@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.domain.aci;
 
 import java.util.Map;
 
+// need to decomission this class after kube pod deployment works smoothly
 public class AciVariables {
 
 

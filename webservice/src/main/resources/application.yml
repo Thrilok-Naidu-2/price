@@ -40,6 +40,8 @@ kafka:
   timeout: 10000
   topic: AdminPriceLabelUpdate
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   acks: all
   maxrequest-size: "25000000"
   handler:
@@ -52,6 +54,9 @@ eventhub:
   nameSpaceName: es-eventhub
   eventHubName: es-eventhub
 
+endpoints:
+  effectiveFrom:
+    maximumDays: 14
 ---
 spring:
   profiles: dev
@@ -62,13 +67,15 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v25
+      collectionName: Price_Valid
       wholesalePriceCollectionName: Price_Wholesale_v20
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: AdminPriceLabelUpdate_dev
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   handler:
       basePriceUrl: price-service.dev.platform.mnscorp.net
 
@@ -92,6 +99,8 @@ kafka:
   timeout: 10000
   topic: AdminPriceLabelUpdate
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   handler:
       basePriceUrl: price-service-stage.dev.platform.mnscorp.net
 
@@ -113,8 +122,10 @@ spring:
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: AdminPriceLabelUpdate
+  topic: AdminPriceLabelUpdate_V1
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   handler:
       basePriceUrl: price-service.prod.services.mnscorp.net
 

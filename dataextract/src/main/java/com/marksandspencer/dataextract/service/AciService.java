@@ -15,6 +15,7 @@ import org.springframework.scheduling.annotation.Async;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+// need to decomission this class after kube pod deployment works smoothly
 public class AciService {
 
     private final Log logger = LogFactory.getLog(getClass());

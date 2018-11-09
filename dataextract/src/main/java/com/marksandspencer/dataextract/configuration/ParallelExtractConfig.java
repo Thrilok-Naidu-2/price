@@ -12,7 +12,14 @@ import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import com.marksandspencer.dataextract.service.AciService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
+import com.marksandspencer.dataextract.service.AciHelper;
+import com.marksandspencer.dataextract.service.PriceProcessorHelper;
+import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
+import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
+import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
+import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -58,6 +65,7 @@ public class ParallelExtractConfig {
         return new PriceRequestBuilder(parallelPriceQueryHelper, priceProcessorHelper);
     }
 
+    // need to decomission this class after kube pod deployment works smoothly
     @Bean
     public AciHelper aciHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
@@ -69,13 +77,13 @@ public class ParallelExtractConfig {
     @Bean
     public ParallelDataextractService parallelDataextractService(
             @Qualifier("parallelExtractDataExtractStatusHelper") final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
-            final AciService aciService, final AzureParameters azureParameters,
-            final AciHelper aciHelper) {
-        return new ParallelDataextractServiceImpl(parallelExtractDataExtractStatusHelper, aciService, azureParameters , aciHelper);
+            final AciService aciService, final AzureParameters azureParameters, final AciHelper aciHelper, final KubernetesPodService kubernetesPodService,
+            final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters) {
+        return new ParallelDataextractServiceImpl(parallelExtractDataExtractStatusHelper, aciService, azureParameters , aciHelper, kubernetesPodService, dataExtractHelper,
+                kubernetesParameters);
     }
 
-
-
+    // need to decomission this class after kube pod deployment works smoothly
     @Bean
     public AzureParameters azureParameters(@Value("${azure.containerinstance.client}") final String clientId, @Value("${azure.containerinstance.tenantId}") final String tenantId,
                                            @Value("${azure.containerinstance.secret}") final String secret,  @Value("${azure.containerinstance.subscriptionId}") final String subscriptionId,
@@ -83,5 +91,30 @@ public class ParallelExtractConfig {
                                            @Value("${azure.containerinstance.imageName}") final String imageName, @Value("${azure.containerinstance.imageRegistryUrl}") final String imageRegistryUrl,
                                            @Value("${azure.containerinstance.imageRegistryUserId}") final String imageRegistryUserId, @Value("${azure.containerinstance.imageRegistryPassword}") final String imageRegistryPassword) {
         return new AzureParameters(clientId, tenantId, secret, subscriptionId, resourceGroupName, aciName, imageName , imageRegistryUrl , imageRegistryUserId , imageRegistryPassword );
+    }
+
+    @Bean
+    public KubernetesParameters kubernetesParameters(@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
+                                                      @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
+                                                      @Value("${dataextract.kubernetes.image}") final String image,  @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation) {
+        return new KubernetesParameters(configFileName, podName, namespace, service, image, configFileLocation);
+    }
+
+    @Bean
+    public KubernetesPodService kubernetesPodService(final KubernetesHelper kubernetesHelper) {
+        return new KubernetesPodService(kubernetesHelper);
+    }
+
+    @Bean
+    public KubernetesHelper kubernetesHelper() {
+        return new KubernetesHelper();
+    }
+
+    @Bean
+    public DataExtractHelper dataExtractHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
+                                       final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
+                                       final EventHubConfig eventHubConfig,
+                                       final ParallelDataExtractUtils parallelDataExtractUtils) {
+        return new DataExtractHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, parallelDataExtractUtils);
     }
 }
