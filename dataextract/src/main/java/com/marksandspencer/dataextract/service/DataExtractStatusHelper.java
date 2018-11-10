@@ -5,7 +5,7 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+
 
 import java.time.Duration;
 import java.time.Instant;

@@ -12,7 +12,6 @@ import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
 import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 
 public class DataExtractHelper {
 
