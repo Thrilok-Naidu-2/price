@@ -4,16 +4,19 @@ import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 
-import com.marksandspencer.dataextract.service.ParallelDataextractService;
-import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.AciService;
+
 import com.marksandspencer.dataextract.service.AciHelper;
+import com.marksandspencer.dataextract.service.AciService;
+import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.UUID;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
@@ -69,22 +72,28 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     }
 
     private DataExtractStatus startDataExtract(final PriceRequest priceRequest) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl());
-        triggerDataExtract(priceRequest, dataExtractStatus);
+        final String transactionId = generateTransactionId();
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), transactionId);
+        triggerDataExtract(priceRequest, dataExtractStatus, transactionId);
         return dataExtractStatus;
     }
 
     private DataExtractStatus restartDataExtract(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus);
-        triggerDataExtract(priceRequest, dataExtractStatus);
+        final String transactionId = generateTransactionId();
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus, transactionId);
+        triggerDataExtract(priceRequest, dataExtractStatus, transactionId);
         return dataExtractStatus;
     }
 
-    private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
+    private String generateTransactionId() {
+        return UUID.randomUUID().toString();
+    }
+
+    private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus, final String transactionId) {
         logger.info("Starting azure client");
        /* final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId());
         aciService.startAciContainer(aciVariables, azureParameters);*/
-        DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId());
+        DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), transactionId);
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
     }
 

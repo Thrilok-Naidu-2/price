@@ -10,12 +10,13 @@ import java.time.Instant;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl, Instant heartbeat) {
+    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl, Instant heartbeat, String transactionId) {
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
         this.extractUrl = extractUrl;
         this.heartbeat = heartbeat;
+        this.transactionId = transactionId;
     }
 
     @Id
@@ -34,6 +35,8 @@ public class DataExtractStatus {
     private String blobName;
 
     private String zippedBlobName;
+
+    private String transactionId;
 
     public String getId() {
         return id;
@@ -99,6 +102,14 @@ public class DataExtractStatus {
         this.zippedBlobName = zippedBlobName;
     }
 
+    public String getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(String transactionId) {
+        this.transactionId = transactionId;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -113,6 +124,7 @@ public class DataExtractStatus {
                 .append(extractTime, that.extractTime)
                 .append(extractStatus, that.extractStatus)
                 .append(extractUrl, that.extractUrl)
+                .append(transactionId, that.transactionId)
                 .isEquals();
     }
 
@@ -124,6 +136,7 @@ public class DataExtractStatus {
                 .append(extractTime)
                 .append(extractStatus)
                 .append(extractUrl)
+                .append(transactionId)
                 .toHashCode();
     }
 
@@ -137,6 +150,7 @@ public class DataExtractStatus {
                 + ", extractUrl='" + extractUrl + '\''
                 + ", heartbeat=" + heartbeat + '\''
                 + ", blobName='" + blobName + '\''
+                + ", transactionId='" + transactionId + '\''
                 + ", zippedBlobName='" + zippedBlobName + '\''
                 + '}';
     }

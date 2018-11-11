@@ -130,15 +130,15 @@ public class ParallelPriceIntegrationTestHelper {
         fail("Extraction has not completed within the expected time frame.");
     }
 
-    protected void givenExtractExpired(String extractName, String requestUrl) {
+    protected void givenExtractExpired(String extractName, String requestUrl, String transactionId) {
         ensureStatusEmpty(extractName);
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getTimeOutsideInterval(), COMPLETED, requestUrl, Instant.now());
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getTimeOutsideInterval(), COMPLETED, requestUrl, Instant.now(), transactionId);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
-    protected void givenExtractStarted(String extractName, String requestUrl) {
+    protected void givenExtractStarted(String extractName, String requestUrl, String transactionId) {
         ensureStatusEmpty(extractName);
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getCurrentTime(), STARTED, requestUrl, Instant.now());
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getCurrentTime(), STARTED, requestUrl, Instant.now(), transactionId);
         dataExtractStatus.setBlobName(blobName);
         dataExtractStatus.setZippedBlobName(zippedBlobName);
         dataExtractStatusRepository.save(dataExtractStatus);

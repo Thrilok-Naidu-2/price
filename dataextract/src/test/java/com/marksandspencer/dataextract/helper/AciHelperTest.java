@@ -6,6 +6,7 @@ import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.domain.PriceConstants;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
+import com.marksandspencer.dataextract.domain.aci.AciVariables;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.AciHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
@@ -96,11 +97,13 @@ public class AciHelperTest {
 
     private DataExtractStatus dataExtractStatus;
 
+    private final String transactionId = "1a32f58930o";
+
     @Before
     public void setUp() {
         priceRequest = new PriceRequest();
         aciEnvironmentVariable = new HashMap<String , String>();
-        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null);
+        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null, transactionId);
         setUpCollections();
     }
 
@@ -131,6 +134,9 @@ public class AciHelperTest {
     }
 
     private void givenEnvironmentVariables() {
+        AciVariables aciVariables = new AciVariables();
+        aciVariables.setEnvironmentVariables(prePopulationEnv());
+        ReflectionTestUtils.setField(aciHelper , "aciVariables" , aciVariables );
         ReflectionTestUtils.setField(aciHelper , "collections" , collections );
     }
 
@@ -161,6 +167,7 @@ public class AciHelperTest {
         when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
         when(databaseConfig.getDbPassword()).thenReturn(dbPassword);
         when(databaseConfig.getHost()).thenReturn(host);
+
         aciEnvironmentVariable = aciHelper.populateAciEnvironmentVariables(priceRequest , "1001");
     }
 
@@ -177,6 +184,31 @@ public class AciHelperTest {
         assertThat(map, IsMapContaining.hasEntry("endPointSuffix", endPointSuffix));
         assertThat(map, IsMapContaining.hasEntry("blobName", dataExtractStatus.getBlobName()));
         assertThat(map, IsMapContaining.hasEntry("containerName", containerName));
+    }
+
+    private Map<String, String> prePopulationEnv() {
+        final Map<String, String> aciEnvironmentVariable = new HashMap<>();
+        aciEnvironmentVariable.put("username", dbUsername);
+        aciEnvironmentVariable.put("password", dbPassword);
+        aciEnvironmentVariable.put("database", dbName);
+        aciEnvironmentVariable.put("host", clusterUrl);
+
+        aciEnvironmentVariable.put("accountName", accountName);
+        aciEnvironmentVariable.put("accountKey", accountKey);
+
+        aciEnvironmentVariable.put("containerName", containerName);
+        aciEnvironmentVariable.put("storageAccessPolicyName", storageAccessPolicyName);
+
+        aciEnvironmentVariable.put("defaultEndPoint", defaultEndPoint);
+        aciEnvironmentVariable.put("endPointSuffix", endPointSuffix);
+
+        aciEnvironmentVariable.put("eventHubSasKeyName", sasKeyName);
+        aciEnvironmentVariable.put("eventHubSasKey", sasKeyName);
+        aciEnvironmentVariable.put("eventHubName", eventHubName);
+        aciEnvironmentVariable.put("eventHubNameSpaceName", namespaceName);
+        aciEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventConsumerGroupName);
+
+        return aciEnvironmentVariable;
     }
 
 }
