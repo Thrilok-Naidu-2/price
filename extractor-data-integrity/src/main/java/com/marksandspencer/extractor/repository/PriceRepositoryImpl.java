@@ -22,10 +22,10 @@ public class PriceRepositoryImpl implements PriceRepositoryDistinct {
     }
 
     @Override
-    public List<PriceQueryResultSet> getPriceDataUpdatedBetweenDates(Instant dateFrom, Instant dateTo) {
+    public List<PriceQueryResultSet> getPriceDataUpdatedBetweenDates(Instant dateFrom, Instant dateTo, List<String> idocsListFromSap) {
         //Convert the aggregation result into a List
         AggregationResults<PriceQueryResultSet> groupResults
-                = mongoTemplate.aggregate(DataReconciliationHelper.getPriceDataUpdatedBetweenDatesQuery(dateFrom, dateTo), Price.class, PriceQueryResultSet.class);
+                = mongoTemplate.aggregate(DataReconciliationHelper.getPriceDataUpdatedBetweenDatesQuery(dateFrom, dateTo, idocsListFromSap), Price.class, PriceQueryResultSet.class);
         List<PriceQueryResultSet> result = groupResults.getMappedResults();
         return result;
     }
