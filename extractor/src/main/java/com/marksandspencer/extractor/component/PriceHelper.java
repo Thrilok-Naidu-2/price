@@ -342,21 +342,39 @@ public class PriceHelper {
 
 	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = new ArrayList<>();
+		boolean isDifferentCurrencyType = true;
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
-				final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
-				final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
-
-				newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-				newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-
-				updatedPriceByCurrencyList.add(newPriceByCurrency);
-			} else {
-				updatedPriceByCurrencyList.add(existingPriceByCurrency);
+				isDifferentCurrencyType = false;
 			}
+			if (existingPriceByCurrencyList.size() == 1) {
+				for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
+					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency);
+				}
+			} else {
+				if (newPriceByCurrency != null) {
+					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
+				} else {
+					updatedPriceByCurrencyList.add(existingPriceByCurrency);
+				}
+			}
+
+		}
+		if (isDifferentCurrencyType) {
+			logger.warn("Prices with currency type different from the existing currency type found");
 		}
 		return updatedPriceByCurrencyList;
+	}
+
+	private void createPriceByCurrencyList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency, final PriceByCurrency newPriceByCurrency) {
+		final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
+		final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
+
+		newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
+		newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
+
+		updatedPriceByCurrencyList.add(newPriceByCurrency);
 	}
 
 	public List<PriceHierarchy> filterByNodeId(final Price price, final String nodeId) {
