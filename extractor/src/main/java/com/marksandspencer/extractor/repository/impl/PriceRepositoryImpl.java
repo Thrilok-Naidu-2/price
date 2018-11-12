@@ -16,6 +16,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.exception.DataAccessException;
+import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
 import com.mongodb.BasicDBList;
@@ -110,30 +111,15 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 
 
-	private List<PriceInfo> createPriceInfo(final PriceByCurrency priceByCurrency, List<PriceInfo> priceInfoList) {
+	private List<PriceInfo> createPriceInfo(List<PriceInfo> priceInfoList) {
 		final List<PriceInfo> priceInfoListNew = new ArrayList<>();
 		for (final PriceInfo priceInfo : priceInfoList) {
-			final PriceInfo priceInfoNew = new PriceInfo();
-			priceInfoNew.setAmount(priceInfo.getAmount());
-			priceInfoNew.setConditionType(priceInfo.getConditionType());
-			priceInfoNew.setConditionTypeSap(priceInfo.getConditionTypeSap());
-			priceInfoNew.setValidFrom(priceInfo.getValidFrom());
-			priceInfoNew.setValidTo(priceInfo.getValidTo());
-			priceInfoNew.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
-			priceInfoNew.setReconciliationData(createReconcilationData(priceInfo));
-			priceInfoNew.setUnitQty( priceInfo.getUnitQty());
-			priceInfoListNew.add(priceInfoNew);
+			priceInfoListNew.add(PriceInfoFactory.createPriceInfo(priceInfo, priceInfo.getValidFrom(), priceInfo.getValidTo()));
+
 		}
 		return priceInfoListNew;
 	}
 
-	private ReconciliationData createReconcilationData(final PriceInfo priceInfo) {
-		final ReconciliationData reconciliationData = new ReconciliationData();
-		reconciliationData.setLastUpdated(priceInfo.getReconciliationData().getLastUpdated());
-		reconciliationData.setMessageId( priceInfo.getReconciliationData().getMessageId());
-		reconciliationData.setIdocNumber( priceInfo.getReconciliationData().getIdocNumber());
-		return reconciliationData;
-	}
 
 	public Price getBasicPriceQueryPojo(String productId) {
 		Price priceQueryPojo = new Price();
@@ -175,10 +161,10 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			for (final PriceByCurrency priceByCurrency : priceByCurrencyList) {
 
 				final PriceByCurrency priceByCurrencyNew = new PriceByCurrency();
-				final List<PriceInfo> vkp0PriceInfoList = createPriceInfo(priceByCurrency, priceByCurrency.getVkp0PriceInfoList());
-				final List<PriceInfo> vka0PriceInfoList = createPriceInfo(priceByCurrency, priceByCurrency.getVka0PriceInfoList());
+				final List<PriceInfo> vkp0PriceInfoList = createPriceInfo(priceByCurrency.getVkp0PriceInfoList());
+				final List<PriceInfo> vka0PriceInfoList = createPriceInfo(priceByCurrency.getVka0PriceInfoList());
 
-				List<PriceInfo> mergedPriceInfoList = createPriceInfo(priceByCurrency, priceByCurrency.getMergedPriceInfoList());
+				List<PriceInfo> mergedPriceInfoList = createPriceInfo(priceByCurrency.getMergedPriceInfoList());
 
 				priceByCurrencyNew.setCurrency(priceByCurrency.getCurrency());
 
@@ -224,7 +210,6 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		BasicDBList priceHierarchyList = (BasicDBList) basicDbObject.get("priceHierarchies");
 		return (BasicDBObject) priceHierarchyList.get(0);
 	}
-
 
 
 }
