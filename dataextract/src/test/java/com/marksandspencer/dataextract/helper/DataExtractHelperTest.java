@@ -90,6 +90,8 @@ public class DataExtractHelperTest {
 
     private final String storageAccountName = "es";
 
+    private final String transactionId = "1232ii234opo9eu";
+
     private Map<String, String> dataextractEnvironmentVariables;
 
     private DataExtractStatus dataExtractStatus;
@@ -98,7 +100,7 @@ public class DataExtractHelperTest {
     public void setUp() {
         priceRequest = new PriceRequest();
         dataextractEnvironmentVariables = new HashMap<String , String>();
-        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null);
+        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null, transactionId);
         setUpCollections();
     }
 
@@ -159,7 +161,7 @@ public class DataExtractHelperTest {
         when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
         when(databaseConfig.getDbPassword()).thenReturn(dbPassword);
         when(databaseConfig.getHost()).thenReturn(host);
-        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(priceRequest , "1001");
+        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(priceRequest , "1001", transactionId);
     }
 
 

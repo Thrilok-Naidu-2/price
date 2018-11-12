@@ -37,12 +37,16 @@ public class CompletedResponse implements DataExtractResponse {
     @JsonProperty
     private final Instant expires;
 
-    public CompletedResponse(final ExtractStatus status, final String resourceUrl, final String zippedSasUrl, final Instant created, final Instant expires) {
+    @JsonProperty
+    private final String transactionId;
+
+    public CompletedResponse(final ExtractStatus status, final String resourceUrl, final String zippedSasUrl, final Instant created, final Instant expires, final String transactionId) {
         this.status = status;
         this.resourceUrl = resourceUrl;
         this.zippedResourceUrl = zippedSasUrl;
         this.created = created;
         this.expires = expires;
+        this.transactionId = transactionId;
     }
 
     public ExtractStatus getStatus() {
@@ -65,6 +69,10 @@ public class CompletedResponse implements DataExtractResponse {
         return expires;
     }
 
+    public String getTransactionId() {
+        return transactionId;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -79,6 +87,7 @@ public class CompletedResponse implements DataExtractResponse {
                 .append(zippedResourceUrl, that.zippedResourceUrl)
                 .append(created, that.created)
                 .append(expires, that.expires)
+                .append(transactionId, that.transactionId)
                 .isEquals();
     }
 
@@ -90,6 +99,7 @@ public class CompletedResponse implements DataExtractResponse {
                 .append(zippedResourceUrl)
                 .append(created)
                 .append(expires)
+                .append(transactionId)
                 .toHashCode();
     }
 
@@ -101,6 +111,7 @@ public class CompletedResponse implements DataExtractResponse {
                 + ", zippedResourceUrl='" + zippedResourceUrl + '\''
                 + ", created=" + created
                 + ", expires=" + expires
+                + ", transactionId=" + transactionId
                 + '}';
     }
 }

@@ -29,6 +29,7 @@ public class AciHelper {
     @Resource(name = "collections")
     private Map<PriceEnums.Group, String> collections;
 
+
     public AciHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
                      final ParallelDataExtractUtils parallelDataExtractUtils) {
         this.statusHelper = statusHelper ;
@@ -43,9 +44,10 @@ public class AciHelper {
      * @param statusId MongoId of parallel price dataextractstatus.
      * @return AciVariables
      */
-    public AciVariables populateAciVariables(final PriceRequest priceRequest, final String statusId) {
+    public AciVariables populateAciVariables(final PriceRequest priceRequest, final String statusId, final String transactionId) {
+
         final AciVariables aciVariables = new AciVariables();
-        aciVariables.setEnvironmentVariables(populateAciEnvironmentVariables(priceRequest, statusId));
+        aciVariables.setEnvironmentVariables(populateAciEnvironmentVariables(priceRequest, statusId, transactionId));
         return aciVariables;
     }
 
@@ -55,7 +57,7 @@ public class AciHelper {
      * @param statusId MongoId of parallel price dataextractstatus.
      * @return Map of Aci Enviroment variable.
      */
-    public Map<String, String> populateAciEnvironmentVariables(final PriceRequest priceRequest , final String statusId) {
+    public Map<String, String> populateAciEnvironmentVariables(final PriceRequest priceRequest , final String statusId, final String transactionId) {
         final Map<String, String> aciEnvironmentVariable = new HashMap<>();
         final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
         final String collectionName = getCollection(priceRequest.getGroup());
@@ -87,6 +89,8 @@ public class AciHelper {
         aciEnvironmentVariable.put("statusId", statusId);
         aciEnvironmentVariable.put("query", priceRequest.getDbQuery());
         aciEnvironmentVariable.put("allowDiskUse", priceRequest.getAllowDiskUse());
+        aciEnvironmentVariable.put("transactionId", transactionId);
+
         return aciEnvironmentVariable;
     }
 
