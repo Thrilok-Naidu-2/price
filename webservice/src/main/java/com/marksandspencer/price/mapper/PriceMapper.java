@@ -146,12 +146,19 @@ public class PriceMapper {
 		mappedPriceInfo.setUnitOfPrice(unitOfPrice);
 		mappedPriceInfo.setAmount(priceInfo.getAmount());
 		mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
-		//mappedPriceInfo.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : "");
 
 		return mappedPriceInfo;
 	}
 
 	private static com.marksandspencer.price.domain.mapper.objects.PriceInfo mapLastRetailPriceInfo(PriceInfo priceInfo, PriceEnums.UnitOfPrice unitOfPrice, String lastRetailPrice) {
+		return setPriceInfoWithLastRetailPrice(priceInfo, unitOfPrice, lastRetailPrice);
+	}
+
+	public static com.marksandspencer.price.domain.mapper.objects.current.Price mapToLastRetailPrice(Price price, String lastRetailPrice, LocalDate today) {
+		return setCurrentPriceInfoWithLastRetailPrice(price, lastRetailPrice, today);
+	}
+
+	private static com.marksandspencer.price.domain.mapper.objects.PriceInfo setPriceInfoWithLastRetailPrice(PriceInfo priceInfo, PriceEnums.UnitOfPrice unitOfPrice, String lastRetailPrice) {
 
 		com.marksandspencer.price.domain.mapper.objects.PriceInfo mappedPriceInfo = new com.marksandspencer.price.domain.mapper.objects.PriceInfo();
 
@@ -164,12 +171,10 @@ public class PriceMapper {
 		mappedPriceInfo.setAmount(priceInfo.getAmount());
 		mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
 		mappedPriceInfo.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : lastRetailPrice);
-
 		return mappedPriceInfo;
 	}
 
-	public static com.marksandspencer.price.domain.mapper.objects.current.Price mapToLastRetailPrice(Price price, String lastRetailPrice, LocalDate today) {
-
+	private static com.marksandspencer.price.domain.mapper.objects.current.Price setCurrentPriceInfoWithLastRetailPrice(Price price, String lastRetailPrice, LocalDate today) {
 		com.marksandspencer.price.domain.mapper.objects.current.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		mappedPrice.setProductId(price.getProductId());
 
