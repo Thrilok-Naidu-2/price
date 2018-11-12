@@ -54,6 +54,7 @@ assortmentListIndicator:
   - DIRC
   - INIT
   - MODI
+shouldProcessOutOfSequencePrices: false
 messageFilters:
   filteredTopics: I0020_V1,I0036
   allowedPriceLists: Z200,Z205,Z209,Z210,Z211,Z221,Z531,Z202,Z203

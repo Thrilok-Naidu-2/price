@@ -9,3 +9,5 @@
 * trigger a build for zmsp changes
 * trigger a build for store tpr changes
 * trigger a build for store tpr changes again
+* trigger a build for MFS-2028
+* trigger a build for MFS-1726 - stackTest

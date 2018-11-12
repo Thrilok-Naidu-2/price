@@ -24,6 +24,7 @@ import org.springframework.data.domain.PageRequest;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -66,6 +67,8 @@ public class PriceServiceTest {
 
     private static RetailPrice PRICE_2;
 
+    private static RetailPrice PRICE_3;
+
 	private static RetailPrice PRICE_MULTIPLE_CURRENCIES;
 
 	private static RetailPrice PRICE_MULTIPLE_UNIT_OF_PRICES;
@@ -77,6 +80,8 @@ public class PriceServiceTest {
     private static LocalDate START_DATE;
 
     private static LocalDate END_DATE;
+
+    private static int MAXIMUM_DAYS_FOR_EFFECTIVE_FROM = 14;
 
     private PriceRetriever priceRetriever = mock(PriceRetriever.class);
 
@@ -110,11 +115,18 @@ public class PriceServiceTest {
 
     private static final String LAST_UPDATED_TO_DATE = "2017-11-10";
 
+    private static final LocalDate DATE_JAN_1 = LocalDate.parse("2018-01-01");
+
+    private static final LocalDate DATE_JAN_15 = LocalDate.parse("2018-01-15");
+
+    private static final LocalDate DATE_JAN_16 = LocalDate.parse("2018-01-16");
+
 
     @Before
     public void setup() {
         PRICE_1 = PriceFactory.getPrice();
         PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
+        PRICE_3 = PriceFactory.getPrice();
         ORGANISATION_PRICE = PriceFactory.getOrganisationPrice(PRODUCT_ID_3);
         PRICE_MULTIPLE_CURRENCIES = PriceFactory.getPriceWithMultipleCurrencies();
         PRICE_MULTIPLE_UNIT_OF_PRICES = PriceFactory.getPriceWithMultipleUnitOfPrices();
@@ -370,6 +382,30 @@ public class PriceServiceTest {
         assertThat(listingResponse.getTotalElements(), is(2L));
     }
 
+    @Test
+    public void shouldReturnSmallDateRangeAsValid() {
+        when(priceConfig.getMaximumDaysForEffectiveFrom()).thenReturn(MAXIMUM_DAYS_FOR_EFFECTIVE_FROM);
+        assertThat(priceService.isValidStartDateRange(DATE_JAN_1, DATE_JAN_15), is(true));
+    }
+
+    @Test
+    public void shouldReturnSingleDayDateRangeAsValid() {
+        when(priceConfig.getMaximumDaysForEffectiveFrom()).thenReturn(MAXIMUM_DAYS_FOR_EFFECTIVE_FROM);
+        assertThat(priceService.isValidStartDateRange(DATE_JAN_1, DATE_JAN_1), is(true));
+    }
+
+    @Test
+    public void shouldReturnStartDateAfterEndDateDateRangeAsInvalid() {
+        when(priceConfig.getMaximumDaysForEffectiveFrom()).thenReturn(MAXIMUM_DAYS_FOR_EFFECTIVE_FROM);
+        assertThat(priceService.isValidStartDateRange(DATE_JAN_16, DATE_JAN_15), is(false));
+    }
+
+    @Test
+    public void shouldReturnLargeDateRangeAsInvalid() {
+        when(priceConfig.getMaximumDaysForEffectiveFrom()).thenReturn(MAXIMUM_DAYS_FOR_EFFECTIVE_FROM);
+        assertThat(priceService.isValidStartDateRange(DATE_JAN_1, DATE_JAN_16), is(false));
+    }
+
     // junit for new end point - price listing by lastupdated date
 
     @Test
@@ -386,6 +422,15 @@ public class PriceServiceTest {
 
         assertThat(priceListing.getTotalElements(), is(2L));
 
+    }
+
+    @Test (expected = NoPriceFoundException.class)
+    public void shouldNotGetCurrentPriceIfNoPriceInfo() {
+        LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+        PriceInfo[] priceInfo = {};
+        PRICE_3.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).setPriceInfoList(Arrays.asList(priceInfo));
+        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_3);
+        priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today);
     }
 
 

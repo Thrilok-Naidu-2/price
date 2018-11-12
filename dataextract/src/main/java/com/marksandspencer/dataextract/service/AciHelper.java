@@ -13,7 +13,7 @@ import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.Map;
 
-
+// need to decomission this class after kube pod deployment works smoothly
 public class AciHelper {
 
     private  DataExtractStatusHelper statusHelper;

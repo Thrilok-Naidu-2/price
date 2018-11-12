@@ -266,6 +266,7 @@ public class AcceptanceTest {
 
         PageRequest pageRequest = new PageRequest(1, 2, null);
 
+        when(mockPriceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
         when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
 
         int exp = (int) priceList.getTotalElements();
