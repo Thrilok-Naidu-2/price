@@ -31,8 +31,6 @@ public class DataExtractStatusHelper {
 
     private final String parallelExtractName = "extract";
 
-    private AciHelper aciHelper;
-
     public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final DataExtractTimeUtils dataExtractTimeUtils, final String extractName, final ParallelExtractProcessingConfig parallelExtractProcessingConfig) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
         this.dataExtractTimeUtils = dataExtractTimeUtils;
@@ -128,10 +126,6 @@ public class DataExtractStatusHelper {
 
     public String getExtractName() {
         return extractName;
-    }
-
-    public void setAciHelper(AciHelper aciHelper) {
-        this.aciHelper = aciHelper;
     }
 
     private String getCurrentTimestampAsString() {

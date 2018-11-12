@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
-import com.marksandspencer.dataextract.domain.aci.AciVariables;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
@@ -13,8 +12,6 @@ import org.mockito.runners.MockitoJUnitRunner;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.HashMap;
-import java.util.Map;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
@@ -38,8 +35,6 @@ public class DataExtractStatusHelperTest {
 
     private static final String EXTRACT_URL = "/api/prices/v1/dataextract/price";
 
-    private static final Map ACI_VARIABLES = new HashMap<String, String>();
-
     @Mock
     private DataExtractStatusRepository dataExtractStatusRepository;
 
@@ -50,13 +45,7 @@ public class DataExtractStatusHelperTest {
     private DataExtractStatus dataExtractStatus;
 
     @Mock
-    private AciHelper aciHelper;
-
-    @Mock
     private ParallelExtractProcessingConfig parallelExtractProcessingConfig;
-
-    @Mock
-    private AciVariables aciVariables;
 
     private DataExtractStatusHelper dataExtractStatusHelper;
 
@@ -65,8 +54,6 @@ public class DataExtractStatusHelperTest {
     @Before
     public void setup() {
         dataExtractStatusHelper = new DataExtractStatusHelper(dataExtractStatusRepository, extractTimeUtils, EXTRACT_NAME, parallelExtractProcessingConfig);
-        dataExtractStatusHelper.setAciHelper(aciHelper);
-        ACI_VARIABLES.put("transactionId", transactionId);
     }
 
     @Test
@@ -87,8 +74,6 @@ public class DataExtractStatusHelperTest {
     public void shouldCreateNewStatusIfDoesNotExistWhenSettingStatus() throws InterruptedException {
         when(dataExtractStatusRepository.findByExtractName(EXTRACT_NAME)).thenReturn(null);
         when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
-        when(aciHelper.getAciVariables()).thenReturn(aciVariables);
-        when(aciVariables.getEnvironmentVariables()).thenReturn(ACI_VARIABLES);
 
 
         DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatus(IN_PROGRESS, transactionId);
@@ -103,8 +88,6 @@ public class DataExtractStatusHelperTest {
     public void shouldCreateNewStatusIfDoesNotExistWhenSettingStatusByUrl() throws InterruptedException {
         when(dataExtractStatusRepository.findByExtractNameAndExtractUrl(EXTRACT_NAME , EXTRACT_URL)).thenReturn(null);
         when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
-        when(aciHelper.getAciVariables()).thenReturn(aciVariables);
-        when(aciVariables.getEnvironmentVariables()).thenReturn(ACI_VARIABLES);
 
         DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatusByUrl(IN_PROGRESS, EXTRACT_URL, transactionId);
 

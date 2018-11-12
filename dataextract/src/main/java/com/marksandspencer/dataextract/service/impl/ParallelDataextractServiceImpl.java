@@ -74,14 +74,14 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private DataExtractStatus startDataExtract(final PriceRequest priceRequest) {
         final String transactionId = generateTransactionId();
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), transactionId);
-        triggerDataExtract(priceRequest, dataExtractStatus, transactionId);
+        triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }
 
     private DataExtractStatus restartDataExtract(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
         final String transactionId = generateTransactionId();
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus, transactionId);
-        triggerDataExtract(priceRequest, dataExtractStatus, transactionId);
+        triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }
 
@@ -89,11 +89,11 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         return UUID.randomUUID().toString();
     }
 
-    private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus, final String transactionId) {
+    private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
         logger.info("Starting azure client");
-       /* final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId());
+        /*final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
         aciService.startAciContainer(aciVariables, azureParameters);*/
-        DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), transactionId);
+        DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
     }
 
