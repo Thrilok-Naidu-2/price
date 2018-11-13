@@ -12,14 +12,14 @@ RUN apk add --update nodejs nodejs-npm git \
 
 
 # Install
-RUN npm install -g api-console-cli@0.2.12
+RUN npm install -g api-console-cli@1.0.7
 
 # Define working directory.
 WORKDIR /data
 
 COPY /resources/contract/raml/ /data/raml
 
-RUN api-console build /data/raml/api.raml
+RUN api-console build -a /data/raml/api.raml -t "RAML 1.0" 
 
 EXPOSE 8000
 
