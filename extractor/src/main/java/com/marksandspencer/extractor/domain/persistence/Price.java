@@ -19,8 +19,8 @@ import java.util.List;
 
 @Document(collection = "#{applicationConfig.getCollectionName()}")
 @CompoundIndexes( {
-		@CompoundIndex(def = "{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList':-1, 'priceHierarchies.nodeId':1}", name = "vkp0PriceInfoList_1.nodeId_1"),
-		@CompoundIndex(def = "{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList':-1, 'priceHierarchies.nodeId':1}", name = "vka0PriceInfoList_1.nodeId_1")
+		@CompoundIndex(def = "{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList':-1, 'priceHierarchies.nodeId':1}", name = "vkp0PriceInfoList_1.nodeId_1", background = true),
+		@CompoundIndex(def = "{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList':-1, 'priceHierarchies.nodeId':1}", name = "vka0PriceInfoList_1.nodeId_1", background = true)
         })
 
 public class Price {
