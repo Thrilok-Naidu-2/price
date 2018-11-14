@@ -15,11 +15,11 @@ public class PriceHierarchy {
 	private PriceEnums.Level level;
 
 	@JsonProperty
-	@Indexed(name = "nodeId_1")
+	@Indexed(name = "nodeId_1", background = true)
 	private String nodeId;
 
 	@JsonProperty
-    @Indexed(name = "lastUpdated_1")
+        @Indexed(name = "lastUpdated_1", background = true)
 	private Instant lastUpdated;
 
 	@JsonProperty
