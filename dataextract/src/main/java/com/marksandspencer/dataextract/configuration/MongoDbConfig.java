@@ -13,7 +13,7 @@ import javax.validation.constraints.NotNull;
 @EnableSpringDataWebSupport
 @EnableWebMvc
 @ComponentScan
-@Configuration("DatabaseConfig")
+@Configuration("MongoDbConfig")
 public class MongoDbConfig {
 
     @Value("${spring.data.mongodb.host}")

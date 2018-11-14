@@ -12,8 +12,7 @@ spring.profiles.include: 'credentials'
 spring:
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       collectionName: Price_v11
       maxConnectionIdleTimeInMs: 1740000
@@ -63,8 +62,8 @@ spring:
   profiles: dev
   data:
     mongodb:
-      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      #replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       #database: dev-es-0001
       authentication-database: admin
@@ -87,24 +86,22 @@ mocked:
 ---
 spring:
   profiles: test
+  data:
+    mongodb:
+      host: localhost
+      port: 27027
   mongodb:
-    host: localhost
-    database: regDB
     embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
-
-mocked:
-  data: false
-
+      #features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      #version: 3.6.4
 ---
 
 spring:
   profiles: stage
   data:
     mongodb:
-      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      #host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      #replicaset: dev-es-azure-eun-0002-shard-0
       username: botman
       #database: stage-es-0001
       authentication-database: admin
@@ -132,8 +129,8 @@ spring:
   profiles: prod
   data:
     mongodb:
-      #host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      #host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
+      #replicaset: prod-es-azure-eun-0001-shard-0
       username: botman
       #database: prod-es-0001
       authentication-database: admin
