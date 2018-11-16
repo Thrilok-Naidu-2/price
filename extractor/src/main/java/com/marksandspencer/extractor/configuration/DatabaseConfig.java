@@ -1,31 +1,61 @@
 package com.marksandspencer.extractor.configuration;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.web.config.EnableSpringDataWebSupport;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
+import javax.annotation.PostConstruct;
+import javax.validation.constraints.NotNull;
+
+
+@EnableSpringDataWebSupport
+@EnableWebMvc
+@ComponentScan
 @Configuration("DatabaseConfig")
-@ConfigurationProperties(prefix = "spring.data.mongodb")
 public class DatabaseConfig {
 
-	private  String host;
+	@Value("${spring.data.mongodb.host}")
+	private String host;
 
+	@NotNull
+	@Value("${spring.data.mongodb.database}")
 	private String database;
 
-	private  String port;
+	@Value("${spring.data.mongodb.username:}")
+	private String username;
 
-	private  String username;
+	@Value("${spring.data.mongodb.password:}")
+	private String password;
 
-	private  String password;
+	@Value("${spring.data.mongodb.replicaset:}")
+	private String replicaSet;
 
-	private String collectionName;
+	private String uri;
 
-	private Boolean nativeMongo;
+	@PostConstruct
+	public void setMongoUri() throws Exception {
+		if (host.startsWith("localhost")) {
+			this.uri = "mongodb://" + getHost();
+		} else {
+			this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
+		}
+	}
 
-	public  String getDatabase() {
+	public String getHost() {
+		return host;
+	}
+
+	public void setHost(final String host) {
+		this.host = host;
+	}
+
+	public String getDatabase() {
 		return database;
 	}
 
-	public  void setDatabase(final String database) {
+	public void setDatabase(final String database) {
 		this.database = database;
 	}
 
@@ -45,35 +75,19 @@ public class DatabaseConfig {
 		this.password = password;
 	}
 
-	public String getHost() {
-		return host;
+	public String getUri() {
+		return this.uri;
 	}
 
-	public void setHost(final String host) {
-		this.host = host;
+	public void setUri(final String uri) {
+		this.uri = uri;
 	}
 
-	public String getPort() {
-		return port;
+	public String getReplicaSet() {
+		return replicaSet;
 	}
 
-	public void setPort(final String port) {
-		this.port = port;
-	}
-
-	public String getCollectionName() {
-		return collectionName;
-	}
-
-	public void setCollectionName(final String collectionName) {
-		this.collectionName = collectionName;
-	}
-
-	public Boolean getNativeMongo() {
-		return nativeMongo;
-	}
-
-	public void setNativeMongo(final Boolean nativeMongo) {
-		this.nativeMongo = nativeMongo;
+	public void setReplicaSet(final String replicaSet) {
+		this.replicaSet = replicaSet;
 	}
 }

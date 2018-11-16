@@ -5,8 +5,10 @@ import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.price.repository.PriceMetaRepository;
 import com.marksandspencer.price.service.PriceMetaService;
 import com.marksandspencer.price.service.impl.PriceServiceMetaImpl;
+import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.marksandspencer.utils.logging.LoggingFilter;
+import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
@@ -19,6 +21,7 @@ import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -49,6 +52,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 
+
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
 //        registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
@@ -72,8 +76,21 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     }
 
     @Bean
+    @Profile("!test")
+    public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
+        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+    }
+
+    @Bean
+    @Profile("!test")
+    public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
+        return new MongoClient(mongoClientUri(databaseConfig, securityConfig));
+    }
+
+    @Bean
+    @Profile("test")
     public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-        return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+        return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
     }
 
     @Bean(name = "templateResolver")
