@@ -31,7 +31,7 @@ public class PriceController {
 
 	private final PriceService priceService;
 
-	private Integer maximumPageSizeForPrice = 1000;
+	private Integer maximumPageSizeForPrice = 100;
 
 	public PriceController(PriceService priceService) {
 		this.priceService = priceService;
