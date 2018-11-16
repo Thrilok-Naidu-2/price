@@ -41,7 +41,6 @@ spring:
   profiles: acceptanceTest
   data:
     mongodb:
-      port: 27077
   artemis:
     mode: embedded
   mongodb:

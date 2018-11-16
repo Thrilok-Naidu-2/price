@@ -65,7 +65,6 @@ spring:
   profiles: test
   data:
     mongodb:
-      port: 27027
   mongodb:
     embedded:
       #features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg

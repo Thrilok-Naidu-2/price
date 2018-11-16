@@ -44,7 +44,6 @@ spring:
   profiles: test
   mongodb:
     host: localhost
-    port: 27027
     database: regDB
     embedded:
       #features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
