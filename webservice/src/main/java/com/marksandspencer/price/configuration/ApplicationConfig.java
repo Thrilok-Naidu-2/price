@@ -60,9 +60,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
-	@Value("${security.azureConn:false}")
-	private boolean azureConn;
-
 	public String getCollectionName() {
 		return collectionName;
 	}
@@ -101,13 +98,13 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig) {
-		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+	public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
+		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 	}
 
 	@Bean
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-		return new MongoClient(mongoClientUri(databaseConfig));
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
+		return new MongoClient(mongoClientUri(databaseConfig, securityConfig));
 	}
 
 	@Bean(name = "templateResolver")

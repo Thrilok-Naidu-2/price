@@ -13,17 +13,14 @@ public class MongoConfig {
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 
-    @Value("${security.azureConn:false}")
-    private boolean azureConn;
-
     @Bean
-    public MongoClientURI mongoClientUri(final MongoDbConfig mongoDbConfig) {
-        return new MongoClientURI(mongoDbConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+    public MongoClientURI mongoClientUri(final MongoDbConfig mongoDbConfig, final SecurityConfig securityConfig) {
+        return new MongoClientURI(mongoDbConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
     }
 
     @Bean
-    public MongoClient mongoClient(final MongoDbConfig mongoDbConfig) {
-        return new MongoClient(mongoClientUri(mongoDbConfig));
+    public MongoClient mongoClient(final MongoDbConfig mongoDbConfig, final SecurityConfig securityConfig) {
+        return new MongoClient(mongoClientUri(mongoDbConfig, securityConfig));
     }
 
 
