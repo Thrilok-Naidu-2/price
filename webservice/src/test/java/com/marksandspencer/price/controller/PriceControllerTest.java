@@ -30,6 +30,7 @@ import java.util.List;
 import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -84,15 +85,15 @@ public class PriceControllerTest {
 
     private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(), LAST_RETAIL_PRICE_NOT_FOUND);
+    private static final Price PRICE_LAST_RETAIL_PRICE_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(), "10.00");
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
+    private static final Price PRICE_LAST_RETAIL_PRICE_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(PRODUCT_ID_2), "20.00");
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleCurrencies(), LAST_RETAIL_PRICE_NOT_FOUND);
+    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleCurrencies(), "10.00");
 
     private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleCurrencies(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleUnitOfPrices(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
+    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleUnitOfPrices(PRODUCT_ID_2), "10.00");
 
     private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleUnitOfPrices(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
 
@@ -171,6 +172,8 @@ public class PriceControllerTest {
     private static final String LASTUPDATEDTODATE = "2017-11-10";
 
     private static final String PRICE_LIST_PATH_BY_LASTUPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
+
+    private static final String LAST_RETAIL_PRICE = "10.00";
 
     PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
@@ -390,7 +393,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetLastRetailPricesByProductIdsAndStartDateAndEndDatePriceHierarchy() {
-        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_1, PRICE_LAST_RETAIL_PRICE_2));
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_1));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -403,12 +406,12 @@ public class PriceControllerTest {
                 .post(RETAIL_PRICES_PATH)
                 .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE, LAST_RETAIL_PRICE)));
     }
 
     @Test
     public void shouldGetLastRetailPricesForMultipleCurrencies() {
-        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1, PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_2));
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -421,12 +424,12 @@ public class PriceControllerTest {
                 .post(RETAIL_PRICES_PATH)
                 .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE)));
     }
 
     @Test
     public void shouldGetLastRetailPricesForMultipleUomS() {
-        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1, PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_2));
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1));
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
@@ -438,8 +441,8 @@ public class PriceControllerTest {
                 .when()
                 .post(RETAIL_PRICES_PATH)
                 .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE, LAST_RETAIL_PRICE)));
+
     }
 
 

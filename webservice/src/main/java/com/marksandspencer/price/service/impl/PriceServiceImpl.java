@@ -310,14 +310,14 @@ public class PriceServiceImpl implements PriceService {
 
 							} else {
 								filteredPriceInfo.setValidFrom(referencePriceInfo.getValidFrom());
-								findValidLastRetailPrice(price, priceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
+								findValidLastRetailPrice(price, priceInfoList, false, "");
 							}
 						}
 					}
 				}
 			}
 		}
-		return lastRetailPrice;
+		return lastRetailPrice.isEmpty() ? LAST_RETAIL_PRICE_NOT_FOUND : lastRetailPrice;
 	}
 
 	private List<PriceInfo> formReferencePriceInfoList(final RetailPrice price) {

@@ -5,7 +5,7 @@ import com.marksandspencer.price.domain.PriceInfo;
 
 import java.time.LocalDate;
 
-import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
+
 
 public class PriceInfoFactory {
 
@@ -18,7 +18,6 @@ public class PriceInfoFactory {
         priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo.setMarkdownIndicator(false);
-        priceInfo.setLastRetailPrice(LAST_RETAIL_PRICE_NOT_FOUND);
         return priceInfo;
     }
 
@@ -31,7 +30,6 @@ public class PriceInfoFactory {
         priceInfo2.setConditionType(PriceEnums.ConditionType.RETAIL);
         priceInfo2.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo2.setMarkdownIndicator(false);
-        priceInfo2.setLastRetailPrice(LAST_RETAIL_PRICE_NOT_FOUND);
         return priceInfo2;
     }
 
@@ -44,7 +42,6 @@ public class PriceInfoFactory {
         priceInfo.setConditionType(PriceEnums.ConditionType.MinPrice);
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.ZMSP);
         priceInfo.setMarkdownIndicator(false);
-        priceInfo.setLastRetailPrice(LAST_RETAIL_PRICE_NOT_FOUND);
         return priceInfo;
     }
 
