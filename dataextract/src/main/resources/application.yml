@@ -73,7 +73,7 @@ dataextract:
     configFileName: dev-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
 
-
+---
 spring:
   profiles: stage
   data:
@@ -110,6 +110,7 @@ dataextract:
   kubernetes:
     namespace:  centralservices-staging
     configFileName: stage-kubeconfig.yaml
+
 ---
 spring:
   profiles: dev

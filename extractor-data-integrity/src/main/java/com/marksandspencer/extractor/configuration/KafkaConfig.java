@@ -35,7 +35,7 @@ public class KafkaConfig {
         factory.setConsumerFactory(consumerFactory());
         factory.setConcurrency(concurrency);
         //setting to max poll timeout to avoid exception
-        factory.getContainerProperties().setPollTimeout(600000);
+        factory.getContainerProperties().setPollTimeout(300000);
         factory.getContainerProperties().setAckMode(AbstractMessageListenerContainer.AckMode.MANUAL_IMMEDIATE);
         factory.getContainerProperties().setSyncCommits(true);
         return factory;
