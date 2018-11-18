@@ -27,8 +27,10 @@ import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.List;
 
+import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.Matchers.any;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -65,6 +67,8 @@ public class PriceControllerTest {
 
     private static final String PARAMETER_DATE = "date";
 
+    private static final String PARAMETER_LAST_RETAIL_PRICE = "lastRetailPrice";
+
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON = "contract/raml/responses/get-price-listing-paging-200.schema.json";
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
@@ -80,6 +84,18 @@ public class PriceControllerTest {
     private static final String CONTRACT_RAML_TARGET_PRICERECORD_JSON = "contract/raml/responses/get-price-listing-by-lastupdated-date.schema.json";
 
     private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
+
+    private static final Price PRICE_LAST_RETAIL_PRICE_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(), "10.00");
+
+    private static final Price PRICE_LAST_RETAIL_PRICE_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(PRODUCT_ID_2), "20.00");
+
+    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleCurrencies(), "10.00");
+
+    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleCurrencies(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
+
+    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleUnitOfPrices(PRODUCT_ID_2), "10.00");
+
+    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleUnitOfPrices(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
@@ -156,6 +172,8 @@ public class PriceControllerTest {
     private static final String LASTUPDATEDTODATE = "2017-11-10";
 
     private static final String PRICE_LIST_PATH_BY_LASTUPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
+
+    private static final String LAST_RETAIL_PRICE = "10.00";
 
     PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
@@ -280,6 +298,8 @@ public class PriceControllerTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
+
+
     @Test
     public void shouldGetRetailPriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
         when(priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(PRICE);
@@ -339,6 +359,22 @@ public class PriceControllerTest {
     }
 
     @Test
+    public void shouldGetLastRetailPricesByProductIdsAndPriceHierarchy() {
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_1, PRICE_LAST_RETAIL_PRICE_2));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
     public void shouldGetRetailPricesByProductIdsAndStartdateAndEnddatePriceHierarchy() {
         when(priceService.getPrices(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE, PRICE_2));
 
@@ -354,6 +390,61 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }
+
+    @Test
+    public void shouldGetLastRetailPricesByProductIdsAndStartDateAndEndDatePriceHierarchy() {
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_1));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
+                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE, LAST_RETAIL_PRICE)));
+    }
+
+    @Test
+    public void shouldGetLastRetailPricesForMultipleCurrencies() {
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
+                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE)));
+    }
+
+    @Test
+    public void shouldGetLastRetailPricesForMultipleUomS() {
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
+                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH)
+                .then()
+                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE, LAST_RETAIL_PRICE)));
+
+    }
+
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndStartDateAndPriceHierarchy() {
@@ -566,6 +657,24 @@ public class PriceControllerTest {
                 .contentType(ContentType.JSON)
                 .when()
                 .get(CURRENT_PRICE_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON));
+    }
+
+    @Test
+    public void shouldGetLastRetailPrice() {
+        LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+
+        when(priceService.getLastRetailPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToLastRetailPrice(PriceFactory.getPrice(), LAST_RETAIL_PRICE_NOT_FOUND, today));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_DATE, today.toString())
+                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
+                .contentType(ContentType.JSON)
+                .when()
+                .post(CURRENT_PRICE_PATH)
                 .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON));
