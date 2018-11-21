@@ -2,6 +2,7 @@ package com.marksandspencer.stacktest;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.stacktest.configuration.ApplicationConfig;
+import com.marksandspencer.stacktest.configuration.DatabaseConfig;
 import com.marksandspencer.stacktest.configuration.MongoConfig;
 import com.marksandspencer.stacktest.configuration.SecurityConfig;
 import com.marksandspencer.stacktest.domain.PricePlaceholder;
@@ -43,7 +44,7 @@ import static org.junit.Assert.assertTrue;
  * Tests for the MQ -> Webservice API connection.
  */
 @RunWith(SpringRunner.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";

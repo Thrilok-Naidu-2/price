@@ -15,7 +15,7 @@ import javax.validation.constraints.NotNull;
 @EnableSpringDataWebSupport
 @EnableWebMvc
 @ComponentScan
-@Configuration("DatabaseConfig")
+@Configuration
 public class DatabaseConfig {
 
     @Value("${spring.data.mongodb.host}")
