@@ -13,6 +13,8 @@ public interface PriceService {
 
 	List<Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate);
 
+	List<Price> getPricesByLastRetailPrice(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate);
+
 	com.marksandspencer.price.domain.mapper.objects.current.Price getCurrentPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today);
 
 	Price getPrice(final String productId);
@@ -24,6 +26,10 @@ public interface PriceService {
 
 	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType);
 
+	boolean isValidStartDateRange(final LocalDate startDate, final LocalDate endDate);
+
 	Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdatedDate(String updatedFromDate, String updatedToDate, Pageable pageable);
+
+	com.marksandspencer.price.domain.mapper.objects.current.Price getLastRetailPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today);
 
 }

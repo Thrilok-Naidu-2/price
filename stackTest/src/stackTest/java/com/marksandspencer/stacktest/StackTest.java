@@ -5,8 +5,10 @@ import com.marksandspencer.stacktest.configuration.ApplicationConfig;
 import com.marksandspencer.stacktest.configuration.MongoConfig;
 import com.marksandspencer.stacktest.configuration.SecurityConfig;
 import com.marksandspencer.stacktest.domain.PricePlaceholder;
+import com.marksandspencer.stacktest.domain.WholesalePricePlaceholder;
 import com.marksandspencer.stacktest.helper.HttpUtils;
 import com.marksandspencer.stacktest.repository.PriceRepository;
+import com.marksandspencer.stacktest.repository.WholesalePriceRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.junit.After;
@@ -46,11 +48,17 @@ public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
 
+    private static final String EXPECTED_WHOLESALE_RESULT_JSON_FILENAME = "expected_wholesale_result.json";
+
     private static final String MESSAGE_XML_FILENAME = "sample-price.xml";
+
+    private static final String WHOLESALE_MESSAGE_XML_FILENAME = "sample-wholesale-price.xml";
 
     private static final String FIELD_ID = "productId";
 
     private static final String PATH_BASE = "/api/prices/v1/";
+
+    private static final String PATH_BASE_WHOLESALE = "/api/prices/v1/wholesalePrice/";
 
     private static final String PATH_ID = "";
 
@@ -58,6 +66,12 @@ public class StackTest {
 
     @Value("${wait.time}")
     private int waitTime;
+
+    @Value("${mq.wholesalequeue}")
+    private String wholesaleMqQueue;
+
+    @Value("${mq.queue}")
+    private String mqQueue;
 
     @Autowired
     private ApplicationConfig applicationConfig;
@@ -67,6 +81,9 @@ public class StackTest {
 
     @Autowired
     private PriceRepository priceRepository;
+
+    @Autowired
+    private WholesalePriceRepository wholesaleRepository;
 
     @Autowired
     private HttpUtils httpUtils;
@@ -89,6 +106,7 @@ public class StackTest {
     @After
     public void tearDown() {
         priceRepository.delete(expectedId);
+        wholesaleRepository.delete(expectedId);
     }
 
     @Test
@@ -104,6 +122,20 @@ public class StackTest {
         assertResponseAsExpected();
     }
 
+    @Test
+    public void shouldGetWholeSalePriceWhenMessageIsPushedToMq() throws Exception {
+        baseApiPath = applicationConfig.getEndpoint() + PATH_BASE_WHOLESALE;
+        useXmlFromFile(WHOLESALE_MESSAGE_XML_FILENAME);
+        expectFromFile(EXPECTED_WHOLESALE_RESULT_JSON_FILENAME);
+
+        assertExpectedNotInWholesaleDatabase();
+
+        sendToWholeSaleMq();
+        pollRequests(PATH_ID + expectedId + "/PRICELIST/88");
+
+        assertResponseAsExpected();
+    }
+
     private void expectFromFile(final String fileName) {
         expected = getJsonFromFile(fileName);
         expectedId = getProductId();
@@ -115,6 +147,13 @@ public class StackTest {
 
     private void sendToMq() throws TransformerException {
         final String message = serialize(document);
+        jmsTemplate.setDefaultDestinationName(mqQueue);
+        jmsTemplate.send(session -> session.createTextMessage(message));
+    }
+
+    private void sendToWholeSaleMq() throws TransformerException {
+        final String message = serialize(document);
+        jmsTemplate.setDefaultDestinationName(wholesaleMqQueue);
         jmsTemplate.send(session -> session.createTextMessage(message));
     }
 
@@ -148,6 +187,11 @@ public class StackTest {
 
     private void assertExpectedNotInDatabase() {
         final PricePlaceholder price = priceRepository.findOne(expectedId);
+        assertNull(price);
+    }
+
+    private void assertExpectedNotInWholesaleDatabase() {
+        final WholesalePricePlaceholder price = wholesaleRepository.findOne(expectedId);
         assertNull(price);
     }
 

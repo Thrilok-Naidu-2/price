@@ -21,6 +21,9 @@ public class PriceConfig {
     @Value("#{'${minpricenodeid}'.split(',')}")
     private List<String> minpricenodeid;
 
+    @Value("${endpoints.effectiveFrom.maximumDays}")
+    private int maximumDaysForEffectiveFrom;
+
     public void setEndpoint(final String endpoint) {
         this.endpoint = endpoint;
     }
@@ -45,4 +48,12 @@ public class PriceConfig {
         this.minpricenodeid = minpricenodeid;
     }
 
+
+    public int getMaximumDaysForEffectiveFrom() {
+        return maximumDaysForEffectiveFrom;
+    }
+
+    public void setMaximumDaysForEffectiveFrom(int maximumDaysForEffectiveFrom) {
+        this.maximumDaysForEffectiveFrom = maximumDaysForEffectiveFrom;
+    }
 }

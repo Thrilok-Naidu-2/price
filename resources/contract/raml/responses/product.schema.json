@@ -92,6 +92,11 @@
                             "type": "string",
                             "maxLength": 12
                           },
+                          "lastRetailPrice": {
+                            "description": "Only set if the markdownIndicator is true. This is the last VKP0 price previous to the markdown flag being set. Note 1) price change occur whilst in markdown, so it is not always the provious price. 2) limited to VKP0 3) gets reset if the markdown indicator is removed, as this will be required for outlets",
+                            "type": "string",
+                            "maxLength": 12
+                          },
                           "unitQty": {
                             "description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency",
                             "type": "integer"

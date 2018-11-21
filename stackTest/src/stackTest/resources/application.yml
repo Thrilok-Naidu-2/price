@@ -19,28 +19,32 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v21
+      collectionName: Price_v25
+      wholesalePriceCollectionName: Price_Wholesale_v20
 price:
-  endpoint: http://price-service.dev.platform.mnscorp.net
+  endpoint: https://price-service.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.PRODPRC_CDF_I020.ERQ
+  wholesalequeue: MS_AZ.WHLSL_PRC_CDF_I0036.ERQ
 ---
 spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0002-shard-0
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: Price_v23
+      collectionName: Price_v36
+      wholesalePriceCollectionName: Price_Wholesale_v36
 price:
-  endpoint: http://price-service-stage.dev.platform.mnscorp.net
+  endpoint: https://price-service-stage.dev.platform.mnscorp.net
 mq:
   queue: MS_AZ.PRODPRC_CDF_I020.STAGE.ERQ
+  wholesalequeue: MS_AZ.WHLSL_PRC_CDF_I0036.STAGE.ERQ

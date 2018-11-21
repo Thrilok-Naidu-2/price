@@ -10,3 +10,5 @@ trigger integration test
 trigger for collection change
 trigger a build
 trigger a build for zmsp changes
+trigger a build for kubepod again
+trigger a build for kubepod again

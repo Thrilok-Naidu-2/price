@@ -3,6 +3,7 @@ plugins {
 //    id "org.sonarqube" version "2.6.2"
 }
 
+
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
@@ -24,6 +25,7 @@ dependencies {
     compile "commons-collections:commons-collections:3.2.1"
     compile "ch.qos.logback:logback-access:1.2.3"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"
+    compile "com.google.code.gson:gson:2.6.2"
 
     testCompile "org.javers:javers-core:3.9.0"
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"

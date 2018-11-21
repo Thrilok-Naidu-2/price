@@ -66,6 +66,9 @@ public class PriceInfo {
     @Field(value = "conditionTypeSap")
     private PriceEnums.ConditionTypeSap conditionTypeSap;
 
+    @JsonProperty
+    private String lastRetailPrice;
+
     public LocalDate getValidFrom() {
         return validFrom;
     }
@@ -130,6 +133,14 @@ public class PriceInfo {
         return unitQty;
     }
 
+    public String getLastRetailPrice() {
+        return lastRetailPrice;
+    }
+
+    public void setLastRetailPrice(final String lastRetailPrice) {
+        this.lastRetailPrice = lastRetailPrice;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -146,6 +157,7 @@ public class PriceInfo {
                 .append(conditionTypeSap, priceInfo.conditionTypeSap)
                 .append(amount, priceInfo.amount)
                 .append(unitQty, priceInfo.unitQty)
+                .append(lastRetailPrice, priceInfo.lastRetailPrice)
                 .isEquals();
     }
 
@@ -159,6 +171,7 @@ public class PriceInfo {
                 .append(conditionTypeSap)
                 .append(amount)
                 .append(unitQty)
+                .append(lastRetailPrice)
                 .toHashCode();
     }
 
@@ -172,6 +185,7 @@ public class PriceInfo {
                 + ", conditionTypeSap='" + conditionTypeSap + '\''
                 + ", amount='" + amount + '\''
                 + ", unitQty='" + unitQty + '\''
+                + ", lastRetailPrice='" + lastRetailPrice + '\''
                 + '}';
     }
 }

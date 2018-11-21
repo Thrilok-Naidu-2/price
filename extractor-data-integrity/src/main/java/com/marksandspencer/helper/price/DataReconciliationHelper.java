@@ -12,6 +12,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAccessor;
 import java.util.Collection;
+import java.util.List;
 
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.newAggregation;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.project;
@@ -63,9 +64,9 @@ public class DataReconciliationHelper {
 		return 0L;
 	}
 
-	public static Aggregation getPriceDataUpdatedBetweenDatesQuery(Instant dateFrom, Instant dateTo) {
-
+	public static Aggregation getPriceDataUpdatedBetweenDatesQuery(Instant dateFrom, Instant dateTo, List<String> idocsListFromSap) {
 		Aggregation agg = newAggregation(
+				match(Criteria.where("priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.idocNumber").in(idocsListFromSap)),
 				unwind("$priceHierarchies"),
 				unwind("$priceHierarchies.priceByUnitOfPriceList"),
 				unwind("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency"),
