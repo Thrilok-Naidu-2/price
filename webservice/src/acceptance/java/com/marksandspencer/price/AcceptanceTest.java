@@ -23,9 +23,9 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.annotation.DirtiesContext;
@@ -264,7 +264,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetPricelistByValidFromDate() throws JSONException, IOException {
 
-        PageRequest pageRequest = new PageRequest(1, 2, null);
+        PageRequest pageRequest = PageRequest.of(1, 2);
 
         when(mockPriceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
         when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
@@ -289,7 +289,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetPricelistByLastUpdatedDate() throws JSONException, IOException {
 
-		PageRequest pageRequest = new PageRequest(0, 2, null);
+		PageRequest pageRequest = PageRequest.of(0, 2);
 
 		when(mockPriceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
 

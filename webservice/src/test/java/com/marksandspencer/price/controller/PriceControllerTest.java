@@ -845,8 +845,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceListingByValidFromDate() {
-
-        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
         when(priceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
         when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
@@ -879,7 +878,8 @@ public class PriceControllerTest {
     @Test
     public void shouldGetPriceListingByLastUpdatedDate() {
 
-        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        //PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
         when(priceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)

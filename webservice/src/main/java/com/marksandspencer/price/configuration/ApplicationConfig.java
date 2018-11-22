@@ -8,11 +8,8 @@ import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.actuate.endpoint.PublicMetrics;
-import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
-import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
+import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
@@ -28,12 +25,11 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
-import org.thymeleaf.spring4.SpringTemplateEngine;
-import org.thymeleaf.spring4.view.ThymeleafViewResolver;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.thymeleaf.spring5.SpringTemplateEngine;
+import org.thymeleaf.spring5.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
-import java.util.Collection;
 import java.util.List;
 
 @Configuration
@@ -43,7 +39,7 @@ import java.util.List;
 @PropertySource(value = "classpath:/price.properties", ignoreResourceNotFound = true)
 @Order(0)
 @ComponentScan("com.marksandspencer.utils.middleware")
-public class ApplicationConfig extends WebMvcConfigurerAdapter {
+public class ApplicationConfig implements WebMvcConfigurer {
 
 	/**
 	 * This is used in the Product persistence class when setting the name of the collection in the database.
@@ -141,8 +137,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	}
 
 	@Bean
-	public EmbeddedServletContainerFactory servletContainer() {
-		final TomcatEmbeddedServletContainerFactory tomcat = new TomcatEmbeddedServletContainerFactory();
+	public TomcatServletWebServerFactory servletContainer() {
+		final TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
 		final LogbackValve logbackValve = new LogbackValve();
 		logbackValve.setFilename("logback-access.xml");
 		tomcat.addContextValves(logbackValve);
@@ -154,12 +150,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		return new RestTemplate();
 	}
 
-	@Bean
+	/*@Bean
 	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
 		final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
 		springBootMetricsCollector.register();
 		return springBootMetricsCollector;
-	}
+	}*/
 
 
 	/**
