@@ -154,12 +154,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		return new RestTemplate();
 	}
 
-	@Bean
+	/*@Bean
 	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
 		final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
 		springBootMetricsCollector.register();
 		return springBootMetricsCollector;
-	}
+	}*/
 
 
 	/**
