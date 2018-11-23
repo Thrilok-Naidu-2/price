@@ -395,7 +395,7 @@ public class PriceHelper {
 
 		final PriceHierarchy existingNode = existingPrice.getPriceHierarchies().stream().filter(node -> node.getNodeId().equals(newNode.getNodeId())).findFirst().orElse(null);
 
-		return existingNode == null || newNode.getLastUpdated().isAfter(existingNode.getLastUpdated());
+		return existingNode == null || existingNode.getLastUpdated() == null || newNode.getLastUpdated().isAfter(existingNode.getLastUpdated());
 	}
 
 	public void logErrorMessage(final String message, final PriceInfo pastPriceInfo, final PriceInfo priceInfo) {
