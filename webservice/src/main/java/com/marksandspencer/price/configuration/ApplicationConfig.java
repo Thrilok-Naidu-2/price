@@ -65,7 +65,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	public boolean isSendAdminPriceLabelChangeEvent() {
-		return sendAdminPriceLabelChangeEvent.equals("true")?true:false;
+		return sendAdminPriceLabelChangeEvent.equals("true") ? true : false;
 	}
 
 	@Bean
