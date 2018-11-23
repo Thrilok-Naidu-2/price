@@ -8,9 +8,7 @@ import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.actuate.endpoint.PublicMetrics;
 import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
 import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -33,7 +31,6 @@ import org.thymeleaf.spring4.SpringTemplateEngine;
 import org.thymeleaf.spring4.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
-import java.util.Collection;
 import java.util.List;
 
 @Configuration
@@ -154,12 +151,6 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 		return new RestTemplate();
 	}
 
-	/*@Bean
-	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
-		final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
-		springBootMetricsCollector.register();
-		return springBootMetricsCollector;
-	}*/
 
 
 	/**
