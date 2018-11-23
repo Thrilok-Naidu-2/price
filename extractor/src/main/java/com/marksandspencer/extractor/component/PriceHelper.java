@@ -366,7 +366,9 @@ public class PriceHelper {
 		}
 		if (isDifferentCurrencyType) {
 			MDC.put("currency", currency);
-			MDC.put("createdTime", "" + newPriceByCurrencyList.get(0).getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
+			if ( null ==  newPriceByCurrencyList && newPriceByCurrencyList.size() > 0 && null != newPriceByCurrencyList.get(0).getMergedPriceInfoList() && newPriceByCurrencyList.get(0).getMergedPriceInfoList().size() > 0) {
+				MDC.put("createdTime", "" + newPriceByCurrencyList.get(0).getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
+			}
 			logger.warn("Prices with currency type different from the existing currency type found");
 			MDC.remove("currency");
 			MDC.remove("createdTime");

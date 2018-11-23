@@ -41,8 +41,9 @@ public class PriceValidationHandler {
 			priceByUnitOfPrice.getPriceByCurrency().stream().forEach(priceByCurrency ->
 			{
 				MDC.put("currency", priceByCurrency.getCurrency());
-				if ( null == priceByCurrency.getMergedPriceInfoList())
-				MDC.put("createdTime", "" + priceByCurrency.getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
+				if ( null == priceByCurrency.getMergedPriceInfoList() && priceByCurrency.getMergedPriceInfoList().size() > 0) {
+					MDC.put("createdTime", "" + priceByCurrency.getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
+				}
 				logger.warn("Multiple currencies found");
 			});
 
