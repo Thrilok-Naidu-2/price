@@ -51,7 +51,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	private String wholesalePriceCollectionName;
 
 	@Value("${kafka.sendAdminPriceLabelChangeEvent}")
-	private String sendAdminPriceLabelChangeEvent;
+	private int sendAdminPriceLabelChangeEvent;
 
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
@@ -65,7 +65,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	public boolean isSendAdminPriceLabelChangeEvent() {
-		return sendAdminPriceLabelChangeEvent.equals("true") ? true : false;
+		return sendAdminPriceLabelChangeEvent == 1 ? true : false;
 	}
 
 	@Bean
