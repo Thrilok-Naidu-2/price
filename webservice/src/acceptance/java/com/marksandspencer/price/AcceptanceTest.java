@@ -57,8 +57,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  * REST calls. This wil be for checking the data itself is as expected.
  */
 
-
-//@RunWith(SpringRunner.class)
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
