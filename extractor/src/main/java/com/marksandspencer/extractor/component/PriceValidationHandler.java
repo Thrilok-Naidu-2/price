@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -34,6 +35,20 @@ public class PriceValidationHandler {
 	}
 
 	private void validateUnitOfPrice(PriceByUnitOfPrice priceByUnitOfPrice) {
+
+		if (priceByUnitOfPrice.getPriceByCurrency().size() >=2) {
+
+			priceByUnitOfPrice.getPriceByCurrency().stream().forEach(priceByCurrency ->
+			{
+				MDC.put("currency", priceByCurrency.getCurrency());
+				if ( null == priceByCurrency.getMergedPriceInfoList())
+				MDC.put("createdTime", "" + priceByCurrency.getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
+				logger.warn("Multiple currencies found");
+			});
+
+			MDC.remove("currency");
+			MDC.remove("createdTime");
+		}
 
 		priceByUnitOfPrice.getPriceByCurrency().stream().forEach(priceByCurrency ->
 		{
