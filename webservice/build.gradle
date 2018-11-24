@@ -1,6 +1,6 @@
 //Price-Service-gradle
 plugins {
-//    id "org.sonarqube" version "2.6.2"
+    id "org.sonarqube" version "2.6.2"
 }
 
 mainClassName = "com.marksandspencer.price.Application"
@@ -40,3 +40,26 @@ dependencies {
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
 
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+springBoot {
+    mainClassName = 'com.marksandspencer.price.Application'
+}
+
+bootJar {
+    enabled = false
+}
+test {
+    useJUnitPlatform()
+}
+
+acceptanceTest {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
+}
