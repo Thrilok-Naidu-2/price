@@ -174,6 +174,20 @@ public class ParallelPriceIntegrationTestHelper {
         return blobContent;
     }
 
+    public ValidatableResponse getBlobContentForCompletedPriceListByStartDateMessage(String extractName, String requestUrl) throws UnsupportedEncodingException {
+        givenFirstExtract(extractName);
+        startExtraction(requestUrl);
+        waitForCompletion(extractName);
+        final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse(requestUrl);
+        final String sasUri = getSasUri(completedMessage);
+        final ValidatableResponse blobContent =
+                when()
+                        .get(sasUri)
+                        .then()
+                        .statusCode(HTTP_CODE_OK);
+        return blobContent;
+    }
+
     protected String extractUnZipValidateAndReturnContent(Response response) throws IOException {
         byte[] contentAsByte = response.asByteArray();
 

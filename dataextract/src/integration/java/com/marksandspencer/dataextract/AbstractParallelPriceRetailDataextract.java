@@ -1,12 +1,17 @@
 package com.marksandspencer.dataextract;
 
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.domain.mapper.objects.PriceListByStartDate;
+import com.marksandspencer.dataextract.helper.FileUtils;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
+import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
@@ -27,6 +32,7 @@ import java.util.List;
 
 import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -73,6 +79,12 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     protected abstract String getDataExtractStorePath();
 
+    private JsonNode expected;
+
+    private String expectedId;
+
+    private static final String FIELD_ID = "productId";
+
     @LocalServerPort
     private int port;
 
@@ -90,6 +102,8 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     @Autowired
     private CacheLoader cacheLoader;
+
+
 
     protected String getPath() {
         return baseUrl + port + getDataExtractPath();
@@ -114,6 +128,15 @@ public abstract class AbstractParallelPriceRetailDataextract {
     private void assertEmptyCollection() {
         long numOfRetailPricesBeforeTest = retailPriceRepository.count();
         assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
+    }
+
+    private void expectFromFile(final String fileName) {
+        expected = FileUtils.getJsonFromFile("expected-result.json");
+       // expectedId = getProductId();
+    }
+
+    private String getProductId() {
+        return expected.get(FIELD_ID).asText();
     }
 
     protected String getStorePricePath() {
@@ -185,6 +208,20 @@ public abstract class AbstractParallelPriceRetailDataextract {
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, retailRequestUrl);
         assertContentValues(blobContent);
+    }
+
+    @Test
+    public void shouldProvideValidBlobUrlPriceListByStartDateInCompletedMessage() throws UnsupportedEncodingException {
+        ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedPriceListByStartDateMessage(extractName, baseUrl + port + "/api/prices/v1/dataextract/priceListByStartDate?nodeId=1000&startDate=2010-06-04&endDate=2030-06-05");
+        expectFromFile("");
+
+
+        PriceListByStartDate[] priceListByStartDate = blobContent
+                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(PriceListByStartDate[].class);
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode node = mapper.convertValue(priceListByStartDate, JsonNode.class);
+        assertEquals(expected, node);
     }
 
     @Test //need to fix the bug
