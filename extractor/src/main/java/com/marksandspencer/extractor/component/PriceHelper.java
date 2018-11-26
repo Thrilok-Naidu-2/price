@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -399,9 +400,33 @@ public class PriceHelper {
 	}
 
 	public void logErrorMessage(final String message, final PriceInfo pastPriceInfo, final PriceInfo priceInfo) {
+		logMessageInMdc(pastPriceInfo, priceInfo);
 		logger.warn(message + pastPriceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + pastPriceInfo.getValidFrom()
 				+ EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap()
 				+ PRICE_INFO_MESSAGE + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
+		removeMessageFromMdc();
+	}
+
+	private void removeMessageFromMdc() {
+		MDC.remove("PastPriceValidFrom");
+		MDC.remove("PastPriceValidTo");
+		MDC.remove("CurrentPriceValidFrom");
+		MDC.remove("CurrentPriceValidTo");
+		MDC.remove("PastPrice");
+		MDC.remove("PastPriceCreatedTimeStamp");
+		MDC.remove("CurrentPrice");
+		MDC.remove("CurrentPriceCreatedTimeStamp");
+	}
+
+	private void logMessageInMdc(PriceInfo pastPriceInfo, PriceInfo priceInfo) {
+		MDC.put("PastPriceValidFrom", "" + pastPriceInfo.getValidFrom());
+		MDC.put("PastPriceValidTo", "" + pastPriceInfo.getValidTo());
+		MDC.put("CurrentPriceValidFrom", "" + priceInfo.getValidFrom());
+		MDC.put("CurrentPriceValidTo", "" + priceInfo.getValidTo());
+		MDC.put("PastPrice", "" + pastPriceInfo.getAmount());
+		MDC.put("PastPriceCreatedTimeStamp", "" + pastPriceInfo.getReconciliationData().getLastUpdated());
+		MDC.put("CurrentPrice", "" + priceInfo.getAmount());
+		MDC.put("CurrentPriceCreatedTimeStamp", "" + priceInfo.getReconciliationData().getLastUpdated());
 	}
 
 }
