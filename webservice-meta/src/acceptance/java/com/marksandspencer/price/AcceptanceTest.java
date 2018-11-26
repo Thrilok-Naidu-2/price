@@ -35,6 +35,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
  * REST calls. This wil be for checking the data itself is as expected.
  */
+
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
