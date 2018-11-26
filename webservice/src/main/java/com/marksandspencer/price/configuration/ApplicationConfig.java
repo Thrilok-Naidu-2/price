@@ -25,7 +25,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
 import org.thymeleaf.spring5.SpringTemplateEngine;
 import org.thymeleaf.spring5.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
@@ -39,7 +39,7 @@ import java.util.List;
 @PropertySource(value = "classpath:/price.properties", ignoreResourceNotFound = true)
 @Order(0)
 @ComponentScan("com.marksandspencer.utils.middleware")
-public class ApplicationConfig implements WebMvcConfigurer {
+public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
 	/**
 	 * This is used in the Product persistence class when setting the name of the collection in the database.
