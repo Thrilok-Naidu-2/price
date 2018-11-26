@@ -6,15 +6,15 @@ import com.marksandspencer.price.service.PriceMetaService;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.setup.StandaloneMockMvcBuilder;
 
 import static io.restassured.RestAssured.basic;
@@ -23,7 +23,7 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class ExceptionControllerTest {
 
@@ -51,7 +51,7 @@ public class ExceptionControllerTest {
     /**
      * Pre-test method to prepare the database for the tests.
      */
-    @Before
+    @BeforeEach
     public void setup() {
         path = priceConfig.getEndpoint() + ":" + port + "/api";
         final UserConfig.User user = userConfig.getUser();
@@ -61,7 +61,7 @@ public class ExceptionControllerTest {
 
 
 
-    @Test()
+    @Test
     public void testNoResourceFoundJson() {
         given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/wrong")
                 .then()

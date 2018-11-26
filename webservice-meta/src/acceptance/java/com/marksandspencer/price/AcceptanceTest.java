@@ -11,16 +11,16 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
 import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +35,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
  * REST calls. This wil be for checking the data itself is as expected.
  */
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
@@ -77,7 +77,7 @@ public class AcceptanceTest {
     /**
      * Pre-test method to prepare the database for the tests.
      */
-    @Before
+    @BeforeEach
     public void setup() {
 
         path = priceConfig.getEndpoint() + ":" + port + PRICE_META_URI + COUNT_URI;
@@ -96,7 +96,7 @@ public class AcceptanceTest {
 
         if (dataIntegrityResults != null && dataIntegrityResults.size() > 0) {
 
-            priceMetaRepository.delete(dataIntegrityResults);
+            priceMetaRepository.deleteAll(dataIntegrityResults);
         }
 
     }

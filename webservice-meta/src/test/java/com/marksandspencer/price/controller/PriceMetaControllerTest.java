@@ -6,8 +6,8 @@ import com.marksandspencer.price.handler.exception.RestResponseEntityExceptionHa
 import com.marksandspencer.price.service.PriceMetaService;
 import com.marksandspencer.price.service.impl.PriceServiceMetaImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.test.web.servlet.setup.StandaloneMockMvcBuilder;
@@ -33,7 +33,7 @@ public class PriceMetaControllerTest {
 
     private StandaloneMockMvcBuilder mockMvcBuilder;
 
-    @Before
+    @BeforeEach
     public void setup() {
         priceMetaService = mock(PriceServiceMetaImpl.class);
         mockMvcBuilder = MockMvcBuilders.standaloneSetup(new PriceMetaController(priceMetaService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
