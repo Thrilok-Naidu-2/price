@@ -42,7 +42,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 public class AcceptanceTest {
 
-
     private static final String PRICE_META_URI = "/api/meta/v1/";
 
     private static final String COUNT_URI = "iDoc/count";
