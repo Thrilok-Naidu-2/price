@@ -44,9 +44,8 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyObject;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -172,7 +171,7 @@ public class AcceptanceTest {
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_NOT_FOUND)
 				.body(message, containsString(errorMessage))
 				.and().body(message, containsString("Error Reference:"));
-		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
@@ -181,7 +180,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
-		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
@@ -191,7 +190,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
-		verify(mockPriceService, times(1)).getPrice(anyString(), anyObject(), anyString(), anyObject(), anyObject());
+		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 	@Test
@@ -200,7 +199,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
-		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test

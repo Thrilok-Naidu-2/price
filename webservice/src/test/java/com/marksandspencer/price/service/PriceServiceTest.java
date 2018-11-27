@@ -37,8 +37,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThat;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -61,7 +61,7 @@ public class PriceServiceTest {
 
     private static final int PAGE_SIZE = 2;
 
-    private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+    private final PageRequest defaultPageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
     private static RetailPrice PRICE_1;
 
@@ -373,7 +373,7 @@ public class PriceServiceTest {
 
     @Test
     public void validateGetPricesByStartDateTest() {
-        PageRequest pageRequest = new PageRequest(1, 7, null);
+        PageRequest pageRequest = PageRequest.of(1, 7, null);
 
         LocalDate startDate = LocalDate.now();
         when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
@@ -411,7 +411,7 @@ public class PriceServiceTest {
     @Test
     public void shouldGetPricesByLastUpdatedDate() {
 
-        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE, null);
 
         final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_START_DATE));
         final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_TO_DATE));
