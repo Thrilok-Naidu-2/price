@@ -6,7 +6,7 @@ import common_lib as lib
 
 
 retailPriceListNodelds = ["09"]
-retailStoreNodelds = ["0437"]
+retailStoreNodelds = ["5012068054616"]
 wholesaleNodelds = ["88"]
 minPriceNodelds = ["A9"]
 retailPriceListproductIds = []
@@ -14,9 +14,13 @@ retailStoreproductIds = []
 minPriceproductIds = []
 wholesaleProductId = "000000000060160591"
 updatedSince = datetime.datetime.now() + timedelta(days=-10)
-endDate = datetime.date.today()
-startDate = endDate.replace(endDate.year - 5)
+startDate = datetime.date.today()
+endDate = startDate + datetime.timedelta(days=14)
 
+startDate = datetime.date.today()
+startDate = startDate.replace(year=startDate.year-1,month=startDate.month-10)
+startDate = startDate + datetime.timedelta(days=-10)
+endDate = startDate + datetime.timedelta(days=14)
 
 class DexTests(TaskSet):
     @task(3)
@@ -57,6 +61,13 @@ class WebTests(TaskSet):
         self.minprice_listing()
 
     @task(1)
+    def get_last_updated_price(self):
+        response = lib.get_http_request(self.client, url="/api/prices/v1/priceListByLastUpdatedDate",
+                                        name="/api/prices/v1/priceListByLastUpdatedDate")
+        if response.content is not None:
+            parsed_response = json.loads(response.content)
+
+    @task(1)
     def pricelist_listing(self):
         response = lib.get_http_request(self.client,
                                         url="/api/prices/v1/priceListByStartDate/PRICELIST/09?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'))
@@ -68,7 +79,7 @@ class WebTests(TaskSet):
     @task(2)
     def store_listing(self):
         response = lib.get_http_request(self.client,
-                                        url="/api/prices/v1/priceListByStartDate/STORE/0437?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'))
+                                        url="/api/prices/v1/priceListByStartDate/STORE/5012068054616?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'))
         if retailStoreproductIds.__len__() is 0:
             parsed_response = json.loads(response.content)
             for i in range(len(parsed_response["content"])):
@@ -100,7 +111,7 @@ class WebTests(TaskSet):
     def get_current_retail_price(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/currentRetailPrice/" + random.choice(
             retailStoreproductIds) + "/" + random.choice(
-            retailStoreNodelds), name="/api/prices/v1/currentRetailPrice/[productId]/[nodeId]")
+            retailStoreNodelds) + "?date=" + startDate.strftime('%Y-%m-%d'), name="/api/prices/v1/currentRetailPrice/[productId]/[nodeId]")
         parsed_response = json.loads(response.content)
 
     @task(3)
@@ -119,10 +130,12 @@ class WebTests(TaskSet):
     @task(3)
     def get_wholesale_price(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/wholesalePrice/" +
-            wholesaleProductId + "/PRICELIST/" + random.choice(
+                                                         wholesaleProductId + "/PRICELIST/" + random.choice(
             wholesaleNodelds), name="/api/prices/v1/wholesalePrice/[productId]/[level]/[nodeId]")
         if response.content is not None:
             parsed_response = json.loads(response.content)
+
+
 
 
 class WebsiteUser(HttpLocust):
