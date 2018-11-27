@@ -55,6 +55,9 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     @Override
     public DataExtractStatus extractData(final PriceRequest priceRequest) {
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
+        if (null != priceRequest && priceRequest.isPriceListByStartDate() && null != dataExtractStatus) {
+            dataExtractStatus.setPriceListByStartDate(true);
+        }
         if (statusHelper.needNewExtract(dataExtractStatus)) {
             dataExtractStatus = startDataExtract(priceRequest);
         } else {
@@ -74,6 +77,9 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private DataExtractStatus startDataExtract(final PriceRequest priceRequest) {
         final String transactionId = generateTransactionId();
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), transactionId);
+        if (null != priceRequest && priceRequest.isPriceListByStartDate() && null != dataExtractStatus) {
+            dataExtractStatus.setPriceListByStartDate(true);
+        }
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }
@@ -81,6 +87,9 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private DataExtractStatus restartDataExtract(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
         final String transactionId = generateTransactionId();
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus, transactionId);
+        if (null != priceRequest && priceRequest.isPriceListByStartDate() && null != dataExtractStatus) {
+            dataExtractStatus.setPriceListByStartDate(true);
+        }
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }

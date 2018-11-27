@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.controller;
 import com.marksandspencer.dataextract.domain.PriceConstants;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.PriceEnums;
+import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.MessageResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
@@ -12,6 +13,7 @@ import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,12 +25,17 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 
 import javax.servlet.http.HttpServletRequest;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 
 @RestController
 @RequestMapping(value = "/api/prices/v1")
 public class ParallelPriceDataExtractController {
+
+    @Value("${processing.parallelPriceExtract.priceListByStartDateExtractInterval}")
+    private int priceListByStartDateExtractInterval;
 
     private final ParallelDataextractService parallelDataextractService;
 
@@ -133,10 +140,27 @@ public class ParallelPriceDataExtractController {
         final PriceRequest priceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).queryType("NODEID")
                 .nodeId(nodeId).url(getRequestUrl(request)).startDate(startDate).endDate(endDate)
                 .priceListByStartDateBuild();
-       /* if ( null != updatedSince && !DataExtractTimeUtils.isValidDate(updatedSince)) {
-            return new ResponseEntity(new MessageResponse(updatedSince + " is an unsupported Date/DateTime Format. Only following ISO Format is supported [yyyy-MM-dd'T'HH:mm:ss.SSSZ]."), HttpStatus.BAD_REQUEST);
+        priceRequest.setPriceListByStartDate(true);
+        /*if ( null != startDate && !DataExtractTimeUtils.isValidDate(startDate)) {
+            return new ResponseEntity(new MessageResponse(startDate + " is an unsupported Date/DateTime Format. Only following ISO Format is supported [yyyy-MM-dd'T'HH:mm:ss.SSSZ]."), HttpStatus.BAD_REQUEST);
         }*/
-        return getDataExtract(priceRequest);
+        ResponseEntity<DataExtractResponse> responseEntitiy = getDataExtract(priceRequest);
+        DataExtractResponse response = responseEntitiy.getBody();
+        if (response instanceof CompletedResponse) {
+
+            CompletedResponse completedResponse = (CompletedResponse) response;
+
+            Instant expires = null;
+
+            if ( null != completedResponse.getCreated()) {
+                expires =  completedResponse.getCreated().plus(priceListByStartDateExtractInterval, ChronoUnit.HOURS);
+            }
+            CompletedResponse newCompletedResponse =  new CompletedResponse(completedResponse.getStatus(), completedResponse.getResourceUrl(), completedResponse.getZippedResourceUrl(), completedResponse.getCreated(), expires, completedResponse.getTransactionId());
+
+            return new ResponseEntity<>(newCompletedResponse, responseEntitiy.getStatusCode());
+        }
+
+        return responseEntitiy;
        /* if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
             return getDataExtract(priceRequest);
         } else {

@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -26,6 +27,8 @@ public class DataExtractTimeUtilsTest {
     private static final String INVALID_DATE = "2017-10-23T00:00";
 
     private static final String VALID_DATE = "2017-11-08T15:01:45.000Z";
+
+    DataExtractStatus dataExtractStatus = new DataExtractStatus(null, null, null, null, null, null);
 
     @Mock
     ParallelExtractProcessingConfig processingConfig;
@@ -61,7 +64,7 @@ public class DataExtractTimeUtilsTest {
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).minus(1, ChronoUnit.SECONDS);
 
-        boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
+        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus);
 
         assertTrue(hasExpired);
     }
@@ -72,7 +75,7 @@ public class DataExtractTimeUtilsTest {
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS);
 
-        boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
+        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus);
 
         assertTrue(hasExpired);
     }
@@ -83,7 +86,7 @@ public class DataExtractTimeUtilsTest {
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).plus(1, ChronoUnit.SECONDS);
 
-        boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
+        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus);
 
         assertFalse(hasExpired);
     }

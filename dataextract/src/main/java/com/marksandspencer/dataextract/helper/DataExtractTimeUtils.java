@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 
 import java.time.Instant;
 import java.time.format.DateTimeFormatter;
@@ -38,12 +39,14 @@ public class DataExtractTimeUtils {
         return createdAt.plus(processingConfig.getExtractInterval(), ChronoUnit.HOURS);
     }
 
-    public boolean hasExpired(Instant extractTime) {
-        notNull(extractTime);
+    public boolean hasExpired(DataExtractStatus dataExtractStatus) {
+        notNull(dataExtractStatus.getExtractTime());
 
         Instant currentTime = getCurrentTime();
 
-        return ChronoUnit.HOURS.between(extractTime, currentTime) >= processingConfig.getExtractInterval();
+        int expiryTime = dataExtractStatus.isPriceListByStartDate() ? processingConfig.getPriceListByStartDateExtractInterval() : processingConfig.getExtractInterval();
+
+        return ChronoUnit.HOURS.between(dataExtractStatus.getExtractTime(), currentTime) >=  expiryTime;
     }
 
     public static boolean isValidDate(final String sinceUpdatedRegex) {

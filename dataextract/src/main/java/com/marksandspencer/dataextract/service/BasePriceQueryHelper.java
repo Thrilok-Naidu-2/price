@@ -41,6 +41,19 @@ public class BasePriceQueryHelper {
                 + "}}}";
     }
 
+
+    public String mapPriceListByStartDateProjection(String nodeId) {
+
+        return  "{'$project': {"
+                + "'priceHierarchies': {"
+                + "'$filter': {"
+                + "'input': '$priceHierarchies',"
+                + "as: 'item',"
+                + "cond: { $eq: [ '$$item.nodeId', '1000' ] }"
+                + "}}}}#";
+    }
+
+
     //query for priceListbyStartDate End point
     public String mapPriceListByStartdate(String nodeId, String startDate, String endDate) {
         return  "{'$match' : {'priceHierarchies.nodeId' : {$eq :'" + nodeId + "'} } }#"

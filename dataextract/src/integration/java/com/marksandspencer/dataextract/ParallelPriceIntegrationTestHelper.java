@@ -106,6 +106,16 @@ public class ParallelPriceIntegrationTestHelper {
         return completedMessage;
     }
 
+    protected ValidatableResponse sendPriceListByStartDateRequestAssertCompletedResponse(String requestUrl) {
+        final ValidatableResponse completedMessage =
+                when()
+                        .get(requestUrl)
+                        .then()
+                        .statusCode(HTTP_CODE_CREATED)
+                        .body(STATUS_FIELD, is(COMPLETED.name()));
+        return completedMessage;
+    }
+
     protected void waitForCompletion(String extractName) {
         final Instant start = getCurrentTime();
         final int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;

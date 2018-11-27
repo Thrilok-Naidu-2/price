@@ -27,6 +27,13 @@ public class BlobAccountConfig {
     @Value("${processing.parallelPriceExtract.extractInterval}")
     private String accessExpiryInHours;
 
+    @Value("${processing.parallelPriceExtract.priceListByStartDateExtractInterval}")
+    private String priceListByStartDateExtractInterval;
+
+    public String getPriceListByStartDateExtractInterval() {
+        return priceListByStartDateExtractInterval;
+    }
+
     public String getDefaultEndPoint() {
         return defaultEndPoint;
     }
