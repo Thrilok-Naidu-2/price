@@ -42,6 +42,10 @@ public class PriceListByStartDateDataextractIntegrationTest {
 
     private static final String nodeId = "1000";
 
+    private static final String nodeId1 = "21";
+
+    private static final String nodeId2 = "05";
+
     private static final int HTTP_CODE_OK = 200;
 
     private String baseUrl = "http://localhost:";
@@ -157,9 +161,22 @@ public class PriceListByStartDateDataextractIntegrationTest {
 
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
         LocalDate validFrom = LocalDate.parse("2018-08-31");
+        LocalDate validFrom1 = LocalDate.parse("2018-08-31");
         for (int index = 0; index < number; index++) {
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             validFrom = validFrom.plusDays(index);
+            price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).setValidFrom(validFrom);
+            retailPriceRepository.save(price);
+        }
+        for (int index = number; index < number + 3; index++) {
+            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId1, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+            validFrom = validFrom.plusDays(index);
+            price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).setValidFrom(validFrom);
+            retailPriceRepository.save(price);
+        }
+        for (int index = number + 3; index < number + 3; index++) {
+            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId2, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+            validFrom1 = validFrom.plusDays(index);
             price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).setValidFrom(validFrom);
             retailPriceRepository.save(price);
         }

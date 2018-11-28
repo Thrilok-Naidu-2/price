@@ -60,6 +60,8 @@ public class ParallelPriceIntegrationTestHelper {
 
     protected static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-price.schema.json";
 
+    protected static final String EXTRACT_PRICELISTBYSTARTDATE_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-pricelistbystartdate.schema.json";
+
     @Autowired
     private DataExtractStatusRepository dataExtractStatusRepository;
 
@@ -194,7 +196,7 @@ public class ParallelPriceIntegrationTestHelper {
                 when()
                         .get(sasUri)
                         .then()
-                        .statusCode(HTTP_CODE_OK);
+                        .statusCode(HTTP_CODE_OK).body(JsonSchemaValidator.matchesJsonSchemaInClasspath(ParallelPriceIntegrationTestHelper.EXTRACT_PRICELISTBYSTARTDATE_CONTENT_SCHEMA_JSON));;
         return blobContent;
     }
 
@@ -236,6 +238,11 @@ public class ParallelPriceIntegrationTestHelper {
                 content = content + read;
             }
         }
+
+        JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_PRICELISTBYSTARTDATE_CONTENT_SCHEMA_JSON);
+
+        assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+
         return content;
     }
 
