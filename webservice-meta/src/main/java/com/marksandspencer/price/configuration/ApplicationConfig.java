@@ -9,6 +9,7 @@ import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClientURI;
+import io.prometheus.client.CollectorRegistry;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
 import org.springframework.beans.factory.annotation.Value;
@@ -135,12 +136,10 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return new PriceServiceMetaImpl(priceMetaRepository);
     }
 
-    /*@Bean
-    SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
-        final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
-        springBootMetricsCollector.register();
-        return springBootMetricsCollector;
-    }*/
+    @Bean
+    public CollectorRegistry collectorRegistry() {
+        return CollectorRegistry.defaultRegistry;
+    }
 
     @Bean
     ServletRegistrationBean servletRegistrationBean() {
