@@ -74,7 +74,7 @@ public class PriceHelper {
 			}
 			List<PriceInfo> mergedPriceInfoList = processVkp0(vkp0priceInfo, tempVka0List, updatedMergedPriceInfoList);
 
-			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+		    updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
 
 			updatedMergedPriceInfoList.addAll(pastDatesList);
 			updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
