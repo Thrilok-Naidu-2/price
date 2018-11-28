@@ -221,6 +221,24 @@ public class ParallelPriceIntegrationTestHelper {
         return content;
     }
 
+    protected String extractUnZipPriceListByStartDateAndReturnContent(Response response) throws IOException {
+        byte[] contentAsByte = response.asByteArray();
+
+        String content = "";
+        try (
+                GZIPInputStream gzis = new GZIPInputStream(new ByteArrayInputStream(contentAsByte));
+                InputStreamReader reader = new InputStreamReader(gzis);
+                BufferedReader in = new BufferedReader(reader)
+        ) {
+
+            String read;
+            while ((read = in.readLine()) != null) {
+                content = content + read;
+            }
+        }
+        return content;
+    }
+
     private Instant getCurrentTime() {
         return Instant.now();
     }

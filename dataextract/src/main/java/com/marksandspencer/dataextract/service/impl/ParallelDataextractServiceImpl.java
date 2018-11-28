@@ -70,6 +70,9 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
                     dataExtractStatus.setExtractStatus(IN_PROGRESS);
                 }
             }
+            if (null != priceRequest && priceRequest.isPriceListByStartDate() && null != dataExtractStatus) {
+                dataExtractStatus.setPriceListByStartDate(true);
+            }
         }
         return dataExtractStatus;
     }

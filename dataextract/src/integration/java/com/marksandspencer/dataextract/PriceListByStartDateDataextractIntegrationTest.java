@@ -25,7 +25,6 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
-import java.time.Instant;
 import java.time.LocalDate;
 
 import static io.restassured.RestAssured.when;
@@ -57,7 +56,7 @@ public class PriceListByStartDateDataextractIntegrationTest {
 
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/priceListByStartDate?nodeId=1000&startDate=2018-08-31&endDate=2018-09-04";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/priceListByStartDate/ORGANISATION?nodeId=1000&startDate=2018-08-31&endDate=2018-09-04";
 
     private String extractName;
 
@@ -111,7 +110,7 @@ public class PriceListByStartDateDataextractIntegrationTest {
                         .get(zippedSasUri)
                         .then()
                         .statusCode(HTTP_CODE_OK).extract().response();
-        String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
+        String blobContent = parallelPriceIntegrationTestHelper.extractUnZipPriceListByStartDateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);
     }
 
@@ -158,7 +157,6 @@ public class PriceListByStartDateDataextractIntegrationTest {
 
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
         LocalDate validFrom = LocalDate.parse("2018-08-31");
-        Instant instantUpdated;
         for (int index = 0; index < number; index++) {
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             validFrom = validFrom.plusDays(index);

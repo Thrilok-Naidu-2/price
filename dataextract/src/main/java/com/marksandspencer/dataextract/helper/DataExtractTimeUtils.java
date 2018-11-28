@@ -2,8 +2,11 @@ package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import org.springframework.beans.factory.annotation.Value;
 
+import javax.annotation.PostConstruct;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
@@ -12,6 +15,16 @@ import static org.apache.commons.lang3.StringUtils.isEmpty;
 import static org.springframework.util.Assert.notNull;
 
 public class DataExtractTimeUtils {
+
+    @Value("${processing.parallelPriceExtract.maximumDays}")
+    private long maximumDays;
+
+    private static long maximumDaysForEffectiveFrom;
+
+    @PostConstruct
+    public void init() {
+        maximumDaysForEffectiveFrom = maximumDays;
+    }
 
     private final ParallelExtractProcessingConfig processingConfig;
 
@@ -31,12 +44,14 @@ public class DataExtractTimeUtils {
         return startedAt.plus(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS);
     }
 
-    public Instant getExpiryTime(Instant createdAt) {
-        if (createdAt == null) {
+    public Instant getExpiryTime(DataExtractStatus dataExtractStatus) {
+        if (dataExtractStatus.getExtractTime() == null) {
             return null;
         }
 
-        return createdAt.plus(processingConfig.getExtractInterval(), ChronoUnit.HOURS);
+        int expiryTime = dataExtractStatus.isPriceListByStartDate() ? processingConfig.getPriceListByStartDateExtractInterval() : processingConfig.getExtractInterval();
+
+        return dataExtractStatus.getExtractTime().plus(expiryTime, ChronoUnit.HOURS);
     }
 
     public boolean hasExpired(DataExtractStatus dataExtractStatus) {
@@ -59,5 +74,25 @@ public class DataExtractTimeUtils {
             return false;
         }
         return true;
+    }
+
+    public static boolean isValidDateValue(final String sinceUpdatedRegex) {
+        if (isEmpty(sinceUpdatedRegex)) {
+            return false;
+        }
+        try {
+            DateTimeFormatter.ISO_DATE.parse(sinceUpdatedRegex);
+        } catch (DateTimeParseException dateTimeException) {
+            return false;
+        }
+        return true;
+    }
+
+    public static boolean isValidStartDateRange(final String startDate, final String endDate) {
+        LocalDate localStartDate = LocalDate.parse(startDate);
+        LocalDate localEndDate = LocalDate.parse(endDate);
+        final boolean isStartDateBeforeEndDate = !localStartDate.isAfter(localEndDate);
+        final long daysBetweenDates = ChronoUnit.DAYS.between(localStartDate, localEndDate);
+        return isStartDateBeforeEndDate && daysBetweenDates <= maximumDaysForEffectiveFrom;
     }
 }
