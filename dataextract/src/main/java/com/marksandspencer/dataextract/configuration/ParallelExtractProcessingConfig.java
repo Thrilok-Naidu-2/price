@@ -17,6 +17,9 @@ public class ParallelExtractProcessingConfig  {
     @NotNull
     private int extractInterval;
 
+    @NotNull
+    private int priceListByStartDateExtractInterval;
+
     /**
      * The estimated time of creation of a new extract. Not an exact value just a best guess. It is set based on previous runs per environment. Depends on the used dataset and the machine/environment specification.
      */
@@ -47,6 +50,11 @@ public class ParallelExtractProcessingConfig  {
         this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
     }
 
+    public int getPriceListByStartDateExtractInterval() {
+        return priceListByStartDateExtractInterval;
+    }
 
-
+    public void setPriceListByStartDateExtractInterval(int priceListByStartDateExtractInterval) {
+        this.priceListByStartDateExtractInterval = priceListByStartDateExtractInterval;
+    }
 }

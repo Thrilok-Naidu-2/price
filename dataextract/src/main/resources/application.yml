@@ -34,6 +34,8 @@ processing:
     estimatedTimeToCreateInSec: 300
     extractInterval:  4
     maxHeartbeatAgeInSec: 120
+    priceListByStartDateExtractInterval: 1
+    maximumDays: 14
 
 storage:
   blob:
