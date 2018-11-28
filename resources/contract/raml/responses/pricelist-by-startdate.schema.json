@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "description": "A listing of prices based on query parameters - start date, end date, currency and price hierarchy",
+  "description": "A listing of prices based on query parameters - start date, end date, and nodeId",
   "type": "object",
   "properties": {
     "price": {
@@ -26,11 +26,10 @@
           "type": "string",
           "maxLength": 13
         },
-        "sapSiteCode": {
-          "description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I0020 AssortmentList/SiteNo, populated only when the string does NOT start with 'Z'",
+        "currency": {
+          "description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
           "type": "string",
-          "minLength": 4,
-          "maxLength": 4
+          "maxLength": 3
         },
         "validFrom": {
           "description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate",
@@ -55,11 +54,6 @@
           "description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency",
           "type": "string",
           "maxLength": 12
-        },
-        "currency": {
-          "description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
-          "type": "string",
-          "maxLength": 3
         }
       },
       "required": [
