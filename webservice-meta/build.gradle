@@ -3,14 +3,14 @@ plugins {
     id "org.sonarqube" version "2.6.2"
 }
 
-mainClassName = "com.marksandspencer.price.Application"
+mainClassName = "com.marksandspencer.price.WebserviceApplicationMeta"
 
 jar {
     enabled = true
     baseName = 'price-service-webservice'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Price-Service-Webservice',
+        attributes 'Implementation-Title': 'Price-Service-Webservice-Meta',
                 'Implementation-Version': version
     }
 }
