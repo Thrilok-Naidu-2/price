@@ -32,6 +32,9 @@ mocked:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: DEBUG
+#To disable set to OFF
+logging.level.price-service-extractor-aop: TRACE
+
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000

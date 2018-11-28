@@ -26,6 +26,9 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
+#To disable set to OFF
+logging.level.extractor-update-event-service-aop: TRACE
+
 kafka:
   bootstrap-server: localhost:9092
   topic: AdminPriceLabelUpdate_dev_test

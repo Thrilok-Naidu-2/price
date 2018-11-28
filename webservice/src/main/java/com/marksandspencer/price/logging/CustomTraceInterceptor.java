@@ -27,7 +27,7 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
 		final CustomizableTraceInterceptor cti = new CustomTraceInterceptor();
 		cti.setLoggerName("price-service-webservice-aop");
 		cti.setEnterMessage("Entering method: '" + PLACEHOLDER_METHOD_NAME + "(" + PLACEHOLDER_ARGUMENTS + ")' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "]");
-		cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + " = " + PLACEHOLDER_RETURN_VALUE + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");
+		cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + "  Success Result" + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");
 		cti.setExceptionMessage("Exception thrown in method: '" + PLACEHOLDER_METHOD_NAME + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] gave: " + PLACEHOLDER_EXCEPTION);
 		return cti;
 	}
@@ -51,9 +51,9 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
 	@Override
 	protected void writeToLog(final Log logger, final String message, final Throwable ex) {
 		if (ex != null) {
-			super.defaultLogger.debug(message, ex);
+			super.defaultLogger.trace(message, ex);
 		} else {
-			super.defaultLogger.debug(message);
+			super.defaultLogger.trace(message);
 		}
 	}
 }

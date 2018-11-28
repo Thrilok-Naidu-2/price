@@ -28,6 +28,8 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+#To disable set to OFF
+logging.level.price-dataextract-service-aop: TRACE
 
 processing:
   parallelPriceExtract:
