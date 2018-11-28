@@ -41,20 +41,6 @@ public class BasePriceQueryHelper {
                 + "}}}";
     }
 
-
-    public String mapPriceListByStartDateProjection(String nodeId) {
-
-        return  "{'$project': {"
-                + "'priceHierarchies': {"
-                + "'$filter': {"
-                + "'input': '$priceHierarchies',"
-                + "as: 'item',"
-                + "cond: { $eq: [ '$$item.nodeId', '1000' ] }"
-                + "}}}}#";
-    }
-
-
-    //query for priceListbyStartDate End point
     public String mapPriceListByStartdate(String nodeId, String startDate, String endDate) {
         return  "{'$match' : {'priceHierarchies.nodeId' : {$eq :'" + nodeId + "'} } }#"
                 + "{'$unwind' : '$priceHierarchies'}#"
@@ -80,35 +66,6 @@ public class BasePriceQueryHelper {
                 + "}";
     }
 
-    /*public String matchValidFromDate(String startDate, String endDate) {
-        return  "{'$unwind' : '$priceHierarchies'}#"
-                + "{'$unwind' : '$priceHierarchies.priceByUnitOfPriceList'}#"
-                + "{'$unwind' : '$priceHierarchies.priceByUnitOfPriceList.priceByCurrency'}#"
-                + "{'$unwind' : '$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList'}#"
-                +"{'$match' :  {'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.validFrom': {"
-                + "$gte: new ISODate('" + startDate + "'),"
-                + "$lte: new ISODate('" + endDate + "')"
-                + "    } } }#";
-    }
-
-    public String matchnodeId(String nodeId) {
-        return "{'$match':{'priceHierarchies.nodeId':'" + nodeId + "'}}#";
-    }
-
-    public String projectPriceListByStartDate() {
-        return  "{'$project' : {"
-                + "'_id':0,"
-                + "'productId':'$_id',"
-                + "'level':'$priceHierarchies.level',"
-                + "'nodeId':'$priceHierarchies.nodeId',"
-                + "'currency':'$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.currency',"
-                + "'validFrom':{ '$dateToString': { 'format': '%Y-%m-%d', 'date': '$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.validFrom' } },"
-                + "'validTo':{ '$dateToString': { 'format': '%Y-%m-%d', 'date': '$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.validTo' } },"
-                + "'conditionType':'$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.conditionType',"
-                + "'amount':'$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.amount',"
-                + "}"
-                + "}";
-    }*/
 
     public String mapPriceByCurrency() {
         return  "'priceByCurrency': {"
