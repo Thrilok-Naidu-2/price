@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -36,21 +35,6 @@ public class PriceValidationHandler {
 
 	private void validateUnitOfPrice(PriceByUnitOfPrice priceByUnitOfPrice) {
 
-		if (priceByUnitOfPrice.getPriceByCurrency().size() >=2) {
-
-			priceByUnitOfPrice.getPriceByCurrency().stream().forEach(priceByCurrency ->
-			{
-				MDC.put("currency", priceByCurrency.getCurrency());
-				if ( null == priceByCurrency.getMergedPriceInfoList() && priceByCurrency.getMergedPriceInfoList().size() > 0) {
-					MDC.put("createdTime", "" + priceByCurrency.getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
-				}
-				logger.warn("Multiple currencies found");
-			});
-
-			MDC.remove("currency");
-			MDC.remove("createdTime");
-		}
-
 		priceByUnitOfPrice.getPriceByCurrency().stream().forEach(priceByCurrency ->
 		{
 			priceHelper.sortList(priceByCurrency.getVkp0PriceInfoList());
@@ -67,8 +51,8 @@ public class PriceValidationHandler {
 			PriceInfo pastPriceInfo = priceInfoList.get(i);
 			PriceInfo priceInfo = priceInfoList.get(i + 1);
 			if (!pastPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS).equals(priceInfo.getValidFrom())) {
-                logger.info("Non Contiguous prices found");
-			    priceHelper.logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, pastPriceInfo, priceInfo);
+				logger.info("Non Contiguous prices found");
+				priceHelper.logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, pastPriceInfo, priceInfo);
 			}
 		}
 	}
@@ -79,8 +63,8 @@ public class PriceValidationHandler {
 			for (int j = i + 1; j <= priceInfoList.size() - 1; j++) {
 				PriceInfo priceInfo = priceInfoList.get(j);
 				if (!isNotOverlapping(pastPriceInfo, priceInfo)) {
-                    logger.info("Overlapping prices found");
-                    priceHelper.logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, pastPriceInfo, priceInfo);
+					logger.info("Overlapping prices found");
+					priceHelper.logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, pastPriceInfo, priceInfo);
 				}
 			}
 		}
