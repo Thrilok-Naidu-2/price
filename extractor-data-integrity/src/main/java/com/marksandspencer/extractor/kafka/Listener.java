@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.handler.KafkaMessageHandler;
+
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -21,21 +23,30 @@ public class Listener {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @KafkaListener(topics = "${kafka.topic}")
-    public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment,Consumer<?, ?> consumer) {
-        ExecutorService executor = Executors.newSingleThreadExecutor();
+    public CountDownLatch getLatch() {
+        return latch;
+    }
 
+    public void resetLatch() {
+        latch = new CountDownLatch(1);
+    }
+
+    private CountDownLatch latch = new CountDownLatch(1);
+
+    @KafkaListener(topics = "${kafka.topic}")
+    public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment, Consumer<?, ?> consumer) {
+        ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
             //Creating new thread to process the message
             Future future = executor.submit(() -> {
                 consumer.pause(consumer.assignment()); // pause the consumer before processing
                 kafkaMessageHandler.process(record);
-                consumer.resume(consumer.assignment());// resume consumer
-              //  consumer.commitSync();
+                consumer.resume(consumer.assignment()); // resume consumer
+                //consumer.commitSync();
                 acknowledgment.acknowledge();
             });
             // until the message is not processed keep the connection alive by calling poll
-            while(!future.isDone()) {
+            while (!future.isDone()) {
                 consumer.poll(1000);
                 Thread.sleep(1000);
             }
@@ -45,6 +56,7 @@ public class Listener {
         } finally {
             MDC.clear();
             executor.shutdown();
+            latch.countDown();
         }
     }
 
