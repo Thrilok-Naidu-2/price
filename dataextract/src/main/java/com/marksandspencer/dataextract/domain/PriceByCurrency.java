@@ -14,6 +14,14 @@ public class PriceByCurrency {
 	private String currency;
 
 	@JsonProperty
+	@Field("vkp0PriceInfoList")
+	private List<PriceInfo> vkp0PriceInfoList;
+
+	@JsonProperty
+	@Field("vka0PriceInfoList")
+	private List<PriceInfo> vka0PriceInfoList;
+
+	@JsonProperty
 	@Field("mergedPriceInfoList")
 	private List<PriceInfo> priceInfoList;
 
@@ -33,6 +41,21 @@ public class PriceByCurrency {
 		this.priceInfoList = priceInfoList;
 	}
 
+	public List<PriceInfo> getVkp0PriceInfoList() {
+		return vkp0PriceInfoList;
+	}
+
+	public void setVkp0PriceInfoList(List<PriceInfo> vkp0PriceInfoList) {
+		this.vkp0PriceInfoList = vkp0PriceInfoList;
+	}
+
+	public List<PriceInfo> getVka0PriceInfoList() {
+		return vka0PriceInfoList;
+	}
+
+	public void setVka0PriceInfoList(List<PriceInfo> vka0PriceInfoList) {
+		this.vka0PriceInfoList = vka0PriceInfoList;
+	}
 
 	@Override
 	public String toString() {

@@ -165,19 +165,20 @@ public class PriceListByStartDateDataextractIntegrationTest {
         for (int index = 0; index < number; index++) {
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             validFrom = validFrom.plusDays(index);
-            price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).setValidFrom(validFrom);
+            price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().get(0).setValidFrom(validFrom);
+            price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().get(0).setValidTo(validFrom);
             retailPriceRepository.save(price);
         }
         for (int index = number; index < number + 3; index++) {
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId1, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             validFrom = validFrom.plusDays(index);
-            price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).setValidFrom(validFrom);
+            price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().get(0).setValidFrom(validFrom);
             retailPriceRepository.save(price);
         }
         for (int index = number + 3; index < number + 3; index++) {
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId2, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             validFrom1 = validFrom.plusDays(index);
-            price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).setValidFrom(validFrom);
+            price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().get(0).setValidFrom(validFrom);
             retailPriceRepository.save(price);
         }
     }
