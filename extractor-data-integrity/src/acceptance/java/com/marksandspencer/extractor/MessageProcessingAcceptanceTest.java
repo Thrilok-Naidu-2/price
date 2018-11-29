@@ -11,7 +11,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -98,17 +97,17 @@ public class MessageProcessingAcceptanceTest {
 		}
 	}
 
-	@Test
+	/*@Test
 	public void shouldAddOneDataIntegrityResultsForPriceFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_PRICE);
 		assertThat(priceExtractor.getLatch().getCount()).isEqualTo(0);
-		/*getDataIntegrityResultsList();
+		*//*getDataIntegrityResultsList();
 		assertNumberOfRepositoryEntries(1);
-		assertPriceData();*/
-	}
+		assertPriceData();*//*
+	}*/
 
 
-	/*@Test
+	@Test
 	public void shouldNotAddDataIntegrityResultsForLocationFromKafkaMessage() throws InterruptedException {
 		addMessageToKafkaFromFile(FILE_NAME_LOCATION);
 		getDataIntegrityResultsList();
@@ -136,7 +135,7 @@ public class MessageProcessingAcceptanceTest {
 		addMessageToKafkaFromFile(FILE_NAME_PRICE_INVALID_FRANCHISE_NAME);
 		getDataIntegrityResultsList();
 		assertNumberOfRepositoryEntries(0);
-	}*/
+	}
 
 	private void getDataIntegrityResultsList() {
 		dataIntegrityResults = dataIntegrityRepository.findAll();
@@ -165,9 +164,9 @@ public class MessageProcessingAcceptanceTest {
 	private void putMessageOnKafka(final String message) throws InterruptedException {
 		priceExtractor.resetLatch();
 		template.send(topic, message);
-		while(priceExtractor.getLatch().getCount() > 0)
-			priceExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-	};
+	//	while(priceExtractor.getLatch().getCount() > 0)
+		priceExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+	}
 
 
 	private Set<String> getUniqueSourceTransactionIdsFromMessages() {
