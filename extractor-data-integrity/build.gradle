@@ -11,7 +11,7 @@ mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
     enabled = true
-    baseName = 'purchase-order-service-extractor'
+    baseName = 'extractor-data-integrity'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
         attributes 'Implementation-Title': 'Extractor-data-integrity',
