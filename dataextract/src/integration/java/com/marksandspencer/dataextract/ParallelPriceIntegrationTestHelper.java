@@ -60,6 +60,8 @@ public class ParallelPriceIntegrationTestHelper {
 
     protected static final String EXTRACT_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-price.schema.json";
 
+    protected static final String EXTRACT_PRICELISTBYSTARTDATE_CONTENT_SCHEMA_JSON = "contract/raml/responses/dataextract-pricelistbystartdate.schema.json";
+
     @Autowired
     private DataExtractStatusRepository dataExtractStatusRepository;
 
@@ -106,6 +108,16 @@ public class ParallelPriceIntegrationTestHelper {
         return completedMessage;
     }
 
+    protected ValidatableResponse sendPriceListByStartDateRequestAssertCompletedResponse(String requestUrl) {
+        final ValidatableResponse completedMessage =
+                when()
+                        .get(requestUrl)
+                        .then()
+                        .statusCode(HTTP_CODE_CREATED)
+                        .body(STATUS_FIELD, is(COMPLETED.name()));
+        return completedMessage;
+    }
+
     protected void waitForCompletion(String extractName) {
         final Instant start = getCurrentTime();
         final int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;
@@ -130,15 +142,15 @@ public class ParallelPriceIntegrationTestHelper {
         fail("Extraction has not completed within the expected time frame.");
     }
 
-    protected void givenExtractExpired(String extractName, String requestUrl) {
+    protected void givenExtractExpired(String extractName, String requestUrl, String transactionId) {
         ensureStatusEmpty(extractName);
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getTimeOutsideInterval(), COMPLETED, requestUrl, Instant.now());
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getTimeOutsideInterval(), COMPLETED, requestUrl, Instant.now(), transactionId);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
-    protected void givenExtractStarted(String extractName, String requestUrl) {
+    protected void givenExtractStarted(String extractName, String requestUrl, String transactionId) {
         ensureStatusEmpty(extractName);
-        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getCurrentTime(), STARTED, requestUrl, Instant.now());
+        final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getCurrentTime(), STARTED, requestUrl, Instant.now(), transactionId);
         dataExtractStatus.setBlobName(blobName);
         dataExtractStatus.setZippedBlobName(zippedBlobName);
         dataExtractStatusRepository.save(dataExtractStatus);
@@ -174,6 +186,20 @@ public class ParallelPriceIntegrationTestHelper {
         return blobContent;
     }
 
+    public ValidatableResponse getBlobContentForCompletedPriceListByStartDateMessage(String extractName, String requestUrl) throws UnsupportedEncodingException {
+        givenFirstExtract(extractName);
+        startExtraction(requestUrl);
+        waitForCompletion(extractName);
+        final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse(requestUrl);
+        final String sasUri = getSasUri(completedMessage);
+        final ValidatableResponse blobContent =
+                when()
+                        .get(sasUri)
+                        .then()
+                        .statusCode(HTTP_CODE_OK).body(JsonSchemaValidator.matchesJsonSchemaInClasspath(ParallelPriceIntegrationTestHelper.EXTRACT_PRICELISTBYSTARTDATE_CONTENT_SCHEMA_JSON));;
+        return blobContent;
+    }
+
     protected String extractUnZipValidateAndReturnContent(Response response) throws IOException {
         byte[] contentAsByte = response.asByteArray();
 
@@ -191,6 +217,29 @@ public class ParallelPriceIntegrationTestHelper {
         }
 
         JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
+
+        assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+
+        return content;
+    }
+
+    protected String extractUnZipPriceListByStartDateAndReturnContent(Response response) throws IOException {
+        byte[] contentAsByte = response.asByteArray();
+
+        String content = "";
+        try (
+                GZIPInputStream gzis = new GZIPInputStream(new ByteArrayInputStream(contentAsByte));
+                InputStreamReader reader = new InputStreamReader(gzis);
+                BufferedReader in = new BufferedReader(reader)
+        ) {
+
+            String read;
+            while ((read = in.readLine()) != null) {
+                content = content + read;
+            }
+        }
+
+        JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_PRICELISTBYSTARTDATE_CONTENT_SCHEMA_JSON);
 
         assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
 

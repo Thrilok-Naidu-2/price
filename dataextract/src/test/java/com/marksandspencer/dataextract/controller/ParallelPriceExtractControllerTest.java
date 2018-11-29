@@ -46,6 +46,8 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final String SAS_TEST_URL = "https://sastesturl";
 
+    private static final String TRANSACTION_ID = "a435345m9304op4234";
+
     private static final String SAS_TEST_ZIPPED_URL = "https://sastestzippedurl";
 
     private static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
@@ -70,7 +72,7 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-    private static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT);
+    private static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT, TRANSACTION_ID);
 
     private static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
 
@@ -99,7 +101,7 @@ public class ParallelPriceExtractControllerTest  {
     @Before
     public void setup() {
         mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
-        dataExtractStatus = new DataExtractStatus( null , null , null , null, null);
+        dataExtractStatus = new DataExtractStatus( null , null , null , null, null, null);
         priceRequest = new PriceRequest();
     }
 

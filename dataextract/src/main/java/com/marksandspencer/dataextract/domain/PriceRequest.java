@@ -17,6 +17,16 @@ public class PriceRequest {
 
     private boolean isStorePrice;
 
+    private boolean priceListByStartDate;
+
+    public boolean isPriceListByStartDate() {
+        return priceListByStartDate;
+    }
+
+    public void setPriceListByStartDate(boolean priceListByStartDate) {
+        this.priceListByStartDate = priceListByStartDate;
+    }
+
     public String getNodeId() {
         return nodeId;
     }

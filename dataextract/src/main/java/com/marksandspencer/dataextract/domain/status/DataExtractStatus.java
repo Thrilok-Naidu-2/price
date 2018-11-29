@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.domain.status;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.annotation.Transient;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
@@ -10,12 +11,13 @@ import java.time.Instant;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl, Instant heartbeat) {
+    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl, Instant heartbeat, String transactionId) {
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
         this.extractUrl = extractUrl;
         this.heartbeat = heartbeat;
+        this.transactionId = transactionId;
     }
 
     @Id
@@ -34,6 +36,11 @@ public class DataExtractStatus {
     private String blobName;
 
     private String zippedBlobName;
+
+    private String transactionId;
+
+    @Transient
+    private boolean PriceListByStartDate;
 
     public String getId() {
         return id;
@@ -99,6 +106,22 @@ public class DataExtractStatus {
         this.zippedBlobName = zippedBlobName;
     }
 
+    public String getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(String transactionId) {
+        this.transactionId = transactionId;
+    }
+
+    public boolean isPriceListByStartDate() {
+        return PriceListByStartDate;
+    }
+
+    public void setPriceListByStartDate(boolean priceListByStartDate) {
+        PriceListByStartDate = priceListByStartDate;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -113,6 +136,7 @@ public class DataExtractStatus {
                 .append(extractTime, that.extractTime)
                 .append(extractStatus, that.extractStatus)
                 .append(extractUrl, that.extractUrl)
+                .append(transactionId, that.transactionId)
                 .isEquals();
     }
 
@@ -124,6 +148,7 @@ public class DataExtractStatus {
                 .append(extractTime)
                 .append(extractStatus)
                 .append(extractUrl)
+                .append(transactionId)
                 .toHashCode();
     }
 
@@ -137,6 +162,7 @@ public class DataExtractStatus {
                 + ", extractUrl='" + extractUrl + '\''
                 + ", heartbeat=" + heartbeat + '\''
                 + ", blobName='" + blobName + '\''
+                + ", transactionId='" + transactionId + '\''
                 + ", zippedBlobName='" + zippedBlobName + '\''
                 + '}';
     }

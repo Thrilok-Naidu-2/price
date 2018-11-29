@@ -96,11 +96,13 @@ public class AciHelperTest {
 
     private DataExtractStatus dataExtractStatus;
 
+    private final String transactionId = "1a32f58930o";
+
     @Before
     public void setUp() {
         priceRequest = new PriceRequest();
         aciEnvironmentVariable = new HashMap<String , String>();
-        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null);
+        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null, transactionId);
         setUpCollections();
     }
 
@@ -161,7 +163,8 @@ public class AciHelperTest {
         when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
         when(databaseConfig.getDbPassword()).thenReturn(dbPassword);
         when(databaseConfig.getHost()).thenReturn(host);
-        aciEnvironmentVariable = aciHelper.populateAciEnvironmentVariables(priceRequest , "1001");
+
+        aciEnvironmentVariable = aciHelper.populateAciEnvironmentVariables(priceRequest , "1001", "010101");
     }
 
 
@@ -178,6 +181,7 @@ public class AciHelperTest {
         assertThat(map, IsMapContaining.hasEntry("blobName", dataExtractStatus.getBlobName()));
         assertThat(map, IsMapContaining.hasEntry("containerName", containerName));
     }
+
 
 }
 

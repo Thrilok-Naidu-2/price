@@ -38,6 +38,9 @@ public class ApplicationConfig {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
+    @Value("${spring.data.mongodb.wholesalePriceCollectionName}")
+    private String wholesaleCollectionName;
+
     @Value("${mq.broker}")
     private String defaultBrokerUrl;
 
@@ -74,6 +77,14 @@ public class ApplicationConfig {
 
     public String getCollectionName() {
         return collectionName;
+    }
+
+    public String getWholesaleCollectionName() {
+        return wholesaleCollectionName;
+    }
+
+    public void setWholesaleCollectionName(final String wholesaleCollectionName) {
+        this.wholesaleCollectionName = wholesaleCollectionName;
     }
 
     public void setCollectionName(final String collectionName) {

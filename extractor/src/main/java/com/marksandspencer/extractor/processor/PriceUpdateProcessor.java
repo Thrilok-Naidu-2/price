@@ -12,6 +12,7 @@ import org.jboss.logging.MDC;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -20,6 +21,9 @@ import java.util.List;
 public class PriceUpdateProcessor {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	@Value("${shouldProcessOutOfSequencePrices}")
+	private boolean shouldProcessOutOfSequencePrices;
 
 	@Autowired
 	private PriceValidationHandler priceValidationHandler;
@@ -99,7 +103,9 @@ public class PriceUpdateProcessor {
 				}
 			} else {
 				logger.warn("ProductId out of sequence*****");
-				outOfSequencePriceUpdateProcessor.processOutOfSequencePrices(newPrice, reconciliationData);
+				if (shouldProcessOutOfSequencePrices) {
+					outOfSequencePriceUpdateProcessor.processOutOfSequencePrices(newPrice, reconciliationData);
+				}
 
 			}
 		} catch (Exception exception) {

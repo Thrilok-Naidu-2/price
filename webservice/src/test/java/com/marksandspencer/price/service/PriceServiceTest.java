@@ -81,6 +81,8 @@ public class PriceServiceTest {
 
     private static LocalDate END_DATE;
 
+    private static int MAXIMUM_DAYS_FOR_EFFECTIVE_FROM = 14;
+
     private PriceRetriever priceRetriever = mock(PriceRetriever.class);
 
     private PriceRepository priceRepository = mock(PriceRepository.class);
@@ -112,6 +114,12 @@ public class PriceServiceTest {
     private static final String LAST_UPDATED_START_DATE = "2017-08-07";
 
     private static final String LAST_UPDATED_TO_DATE = "2017-11-10";
+
+    private static final LocalDate DATE_JAN_1 = LocalDate.parse("2018-01-01");
+
+    private static final LocalDate DATE_JAN_15 = LocalDate.parse("2018-01-15");
+
+    private static final LocalDate DATE_JAN_16 = LocalDate.parse("2018-01-16");
 
 
     @Before
@@ -372,6 +380,30 @@ public class PriceServiceTest {
         when(priceRetriever.getPricesByStartDate("21", VALID_FROM_DATE, VALID_TO_DATE, pageRequest)).thenReturn(priceList);
         final Page<PriceListingByStartDate> listingResponse = priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, "21", VALID_FROM_DATE, VALID_TO_DATE, pageRequest);
         assertThat(listingResponse.getTotalElements(), is(2L));
+    }
+
+    @Test
+    public void shouldReturnSmallDateRangeAsValid() {
+        when(priceConfig.getMaximumDaysForEffectiveFrom()).thenReturn(MAXIMUM_DAYS_FOR_EFFECTIVE_FROM);
+        assertThat(priceService.isValidStartDateRange(DATE_JAN_1, DATE_JAN_15), is(true));
+    }
+
+    @Test
+    public void shouldReturnSingleDayDateRangeAsValid() {
+        when(priceConfig.getMaximumDaysForEffectiveFrom()).thenReturn(MAXIMUM_DAYS_FOR_EFFECTIVE_FROM);
+        assertThat(priceService.isValidStartDateRange(DATE_JAN_1, DATE_JAN_1), is(true));
+    }
+
+    @Test
+    public void shouldReturnStartDateAfterEndDateDateRangeAsInvalid() {
+        when(priceConfig.getMaximumDaysForEffectiveFrom()).thenReturn(MAXIMUM_DAYS_FOR_EFFECTIVE_FROM);
+        assertThat(priceService.isValidStartDateRange(DATE_JAN_16, DATE_JAN_15), is(false));
+    }
+
+    @Test
+    public void shouldReturnLargeDateRangeAsInvalid() {
+        when(priceConfig.getMaximumDaysForEffectiveFrom()).thenReturn(MAXIMUM_DAYS_FOR_EFFECTIVE_FROM);
+        assertThat(priceService.isValidStartDateRange(DATE_JAN_1, DATE_JAN_16), is(false));
     }
 
     // junit for new end point - price listing by lastupdated date

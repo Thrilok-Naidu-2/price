@@ -47,12 +47,18 @@ public class PriceController {
 																					   @PathVariable final String nodeId,
 																					   @RequestBody final ProductIds productIds,
 																					   @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-																					   @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
+																					   @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate,
+																					   @RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
+
+		if (null != lastRetailPrice && lastRetailPrice) {
+			return new ResponseEntity<>(priceService.getPricesByLastRetailPrice(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
+		}
+
 		return new ResponseEntity<>(priceService.getPrices(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
 	}
 
@@ -118,8 +124,11 @@ public class PriceController {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPrice);
 		}
-		return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
-
+		if (priceService.isValidStartDateRange(startDate, endDate)) {
+            return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
+        } else {
+		    throw new ValidationException("Invalid date range inputted.");
+        }
 	}
 
     // new endpoint for price listing by lastupdated date
@@ -134,6 +143,31 @@ public class PriceController {
 	public ResponseEntity getPriceListByLastUpdatedDate(@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
 																	 @RequestParam(value = "updatedToDate", required = false) final String updatedToDate, final Pageable pageable ) {
 		return new ResponseEntity<>((PageImpl<com.marksandspencer.price.domain.mapper.objects.Price>) priceService.getPriceListingByLastUpdatedDate(updatedFromDate, updatedToDate, pageable), HttpStatus.OK);
+	}
+
+	// new endpoint for price listing by lastRetailPrice
+
+	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.POST)
+	public ResponseEntity getLastRetailPriceByProductId(@PathVariable final String productId,
+													 	@PathVariable final String nodeId,
+														@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate date,
+														@RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
+
+		if (!priceService.isValidNodeId(nodeId, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)) {
+			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a store ID"), HttpStatus.BAD_REQUEST);
+		}
+
+		LocalDate dateForPrice = date;
+
+		if (dateForPrice == null) {
+			dateForPrice = LocalDate.now();
+		}
+
+		DateUtility.validateDateRangeForPriceLevel(dateForPrice, dateForPrice, PriceEnums.Level.STORE);
+		if (null != lastRetailPrice && lastRetailPrice) {
+			return new ResponseEntity<>(priceService.getLastRetailPrice(productId, PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
+		}
+		return new ResponseEntity<>(priceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
 	}
 
 }

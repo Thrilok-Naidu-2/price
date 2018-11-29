@@ -4,6 +4,7 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.springframework.data.mongodb.core.index.Indexed;
 
 import java.time.Instant;
 import java.util.List;
@@ -14,9 +15,11 @@ public class PriceHierarchy {
 	private PriceEnums.Level level;
 
 	@JsonProperty
+	@Indexed(name = "nodeId_1", background = true)
 	private String nodeId;
 
 	@JsonProperty
+        @Indexed(name = "lastUpdated_1", background = true)
 	private Instant lastUpdated;
 
 	@JsonProperty

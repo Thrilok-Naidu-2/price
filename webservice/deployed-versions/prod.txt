@@ -2,8 +2,8 @@
 ## Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 #
 # Previous tag:
-# 1.0.338
-# Date		  Name		Reason
-# 17-july      Nithin	    Moving MFS-1576 to prod
+# 1.0.354
+# Date		     Name		Reason
+# 02-November    Moses	    Moving MFS-1865 to prod
 # Deploy tag:
-1.0.344
+1.0.359
