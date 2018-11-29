@@ -22,8 +22,8 @@ public class I0020MessageCreation {
 																  final String siteNo,
 																  final PriceEnums.UnitOfPrice baseUom,
 																  final PriceEnums.UnitTypeCode unitTypeCode,
-																  final List<I0020Message.Uom> uomList,
-																  final PriceEnums.AssortmentListIndicator assortmentListChangeIndicator) {
+																  final List<I0020Message.Uom> uomList
+																  ) {
 		final List<I0020Message.AssortmentList> assortmentLists = new ArrayList<>();
 		final I0020Message.AssortmentList assortmentList = new I0020Message.AssortmentList();
 		assortmentList.setArticleNo(articleNo);
@@ -31,7 +31,6 @@ public class I0020MessageCreation {
 		assortmentList.setBaseUom(baseUom.toString());
 		assortmentList.setUnitTypeCode(unitTypeCode.toString());
 		assortmentList.setUoms(uomList);
-		assortmentList.setAssortmentListChangeIndicator(assortmentListChangeIndicator.toString());
 		assortmentLists.add(assortmentList);
 		return assortmentLists;
 	}

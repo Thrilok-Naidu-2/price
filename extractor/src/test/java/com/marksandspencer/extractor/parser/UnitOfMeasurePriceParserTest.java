@@ -11,7 +11,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 
     @Test
     public void shouldReturnPriceWithKgmUom() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPrices(messageTypes));
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPrices());
 
         expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
 
@@ -22,7 +22,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 
     @Test
     public void shouldReturnPriceWithInactiveEaUomWhereUnitTypeCodeIsCwAndBaseUomIsEa() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithInactiveEaPrices(messageTypes));
+        usingMessage(i0020MessageAssembly.assembleDataWithInactiveEaPrices());
 
         expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, false));
 
@@ -33,7 +33,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 
     @Test
     public void shouldReturnPriceWithActiveKgmUomWhereUnitTypeCodeIsCwAndBaseUomIsEa() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceEnums.UnitTypeCode.CW));
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(PriceEnums.UnitTypeCode.CW));
 
         expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true));
 
@@ -44,7 +44,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 
     @Test
     public void shouldReturnPriceWithInactiveKgmUomWhereUnitTypeCodeIsSlAndBaseUomIsEa() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceEnums.UnitTypeCode.SL));
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(PriceEnums.UnitTypeCode.SL));
 
         expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, false));
 
@@ -55,7 +55,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 
     @Test
     public void shouldReturnPriceWithInactiveKgmUomWhereUnitTypeCodeIsNotDefinedAndBaseUomIsEa() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(messageTypes, PriceEnums.UnitTypeCode.NOT_DEFINED));
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithUnitTypeCode(PriceEnums.UnitTypeCode.NOT_DEFINED));
 
         expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, false));
 
@@ -66,7 +66,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 
     @Test
     public void shouldReturnPriceWithEaUom() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithEaPrices(messageTypes));
+        usingMessage(i0020MessageAssembly.assembleDataWithEaPrices());
 
         expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true));
 
@@ -77,7 +77,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 
     @Test
     public void shouldReturnPriceWithEaAndKgmUom() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(messageTypes));
+        usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices());
 
         expect(PriceFactory.getPriceWithEaAndKgmUoms());
 
