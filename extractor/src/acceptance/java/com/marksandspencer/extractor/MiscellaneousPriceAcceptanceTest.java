@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
@@ -39,7 +38,6 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	@Test
 	public void shouldSaveDircMessage() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_DIRC);
 		processMessages();
 
@@ -62,7 +60,6 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	@Test
 	public void shouldSaveModiAndDircPrice() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
-		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST2);
 		processMessages();
 		expect(PriceFactory.getPriceWithModiAndDirc());
@@ -74,7 +71,6 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
-		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST2);
 		processMessages();
 		expect(PriceFactory.getPriceWithDircModiAndDirc());
