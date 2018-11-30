@@ -28,6 +28,8 @@ spring:
 logging:
   level: debug
 logging.level.org.springframework: INFO
+#To disable set to OFF
+logging.level.price-service-webservice-aop: TRACE
 
 cache:
   collectionName:
