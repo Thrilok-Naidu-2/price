@@ -41,7 +41,6 @@ public class PriceValidationHandler {
 			priceByUnitOfPrice.getPriceByCurrency().stream().forEach(priceByCurrency ->
 			{
 				MDC.put("currency", priceByCurrency.getCurrency());
-				MDC.put("currency", priceByCurrency.getCurrency());
 				if ( null != priceByCurrency.getVkp0PriceInfoList() && priceByCurrency.getVkp0PriceInfoList().size() > 0) {
 					MDC.put("createdTime", "" + priceByCurrency.getVkp0PriceInfoList().get(0).getReconciliationData().getLastUpdated());
 				} else if (null != priceByCurrency.getVka0PriceInfoList() && priceByCurrency.getVka0PriceInfoList().size() > 0) {
