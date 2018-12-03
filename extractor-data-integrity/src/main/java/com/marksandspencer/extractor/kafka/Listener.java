@@ -38,26 +38,48 @@ public class Listener {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
             //Creating new thread to process the message
+            System.out.println("...........................try");
             Future future = executor.submit(() -> {
+                System.out.println(".......................Future....1");
+                System.out.println("...................consumer.assignment()  "+consumer.assignment());
                 consumer.pause(consumer.assignment()); // pause the consumer before processing
+                System.out.println(".......................Future....2");
                 kafkaMessageHandler.process(record);
+                System.out.println(".......................Future....3");
+                try {
+                    Thread.sleep(1000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
                 consumer.resume(consumer.assignment()); // resume consumer
-                //consumer.commitSync();
+                System.out.println(".......................Future....4");
+                consumer.commitSync();
                 acknowledgment.acknowledge();
+                System.out.println(".......................Future....5");
+
+
             });
             // until the message is not processed keep the connection alive by calling poll
             while (!future.isDone()) {
+                System.out.println(".......................while....loop");
                 consumer.poll(1000);
                 Thread.sleep(1000);
             }
+            latch.countDown();
+        }  catch (InterruptedException e) {
 
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             logger.error("Listener could not process message.", e);
-        } finally {
+            System.out.println(".......................exception....1");
+
+        }
+        finally {
             MDC.clear();
             executor.shutdown();
-            latch.countDown();
+
+            System.out.println(".......................final....1");
         }
     }
-
 }
+

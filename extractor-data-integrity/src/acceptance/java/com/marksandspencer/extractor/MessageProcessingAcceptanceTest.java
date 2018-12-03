@@ -7,23 +7,20 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.api.Test;
-
+import org.junit.*;
+import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.context.EmbeddedKafka;
+
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+
+import org.springframework.test.context.junit4.SpringRunner;
 
 
 import java.util.ArrayList;
@@ -37,11 +34,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@ExtendWith(SpringExtension.class)
+
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
-@EmbeddedKafka(topics = {"I0882"})
-@TestPropertySource(properties = {"kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 @DirtiesContext
 public class MessageProcessingAcceptanceTest {
 
@@ -71,25 +67,29 @@ public class MessageProcessingAcceptanceTest {
 	private DataIntegrityRepository dataIntegrityRepository;
 
 
-	//@ClassRule
-	//public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+	@ClassRule
+	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-	@Autowired
-	private KafkaEmbedded embeddedKafka;
+	/*@Autowired
+	private KafkaEmbedded embeddedKafka;*/
 
 	private static KafkaTemplate<DataIntegrityResult, String> template;
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
-	@BeforeEach
-	public void setUpBeforeClass() throws Exception {
+
+
+	@BeforeClass
+	public static void setUpBeforeClass() throws Exception {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
 		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
 		final DefaultKafkaProducerFactory<DataIntegrityResult, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		template = new KafkaTemplate<>(pf);
 	}
 
-	@AfterEach
+	@After
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
 		for (String id : ids) {
@@ -97,14 +97,18 @@ public class MessageProcessingAcceptanceTest {
 		}
 	}
 
-	/*@Test
+	@Test
 	public void shouldAddOneDataIntegrityResultsForPriceFromKafkaMessage() throws InterruptedException {
+		System.out.println(".......................test....1");
 		addMessageToKafkaFromFile(FILE_NAME_PRICE);
-		assertThat(priceExtractor.getLatch().getCount()).isEqualTo(0);
-		*//*getDataIntegrityResultsList();
+		System.out.println(".......................test....2");
+		getDataIntegrityResultsList();
+		System.out.println(".......................test....3");
 		assertNumberOfRepositoryEntries(1);
-		assertPriceData();*//*
-	}*/
+		System.out.println(".......................test....4");
+		assertPriceData();
+		System.out.println(".......................test....5");
+	}
 
 
 	@Test
@@ -156,16 +160,21 @@ public class MessageProcessingAcceptanceTest {
 	}
 
 	private void addMessageToKafkaFromFile(final String fileName) throws InterruptedException {
+		System.out.println(".......................addMessageToKafkaFromFile....1");
 		final String fileContents = FileUtils.readFile(fileName);
 		putMessageOnKafka(fileContents);
 	}
 
 
 	private void putMessageOnKafka(final String message) throws InterruptedException {
-		priceExtractor.resetLatch();
+		System.out.println(".......................putMessageOnKafka....1");
 		template.send(topic, message);
+		System.out.println(".......................putMessageOnKafka....2");
 	//	while(priceExtractor.getLatch().getCount() > 0)
-		priceExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		priceExtractor.getLatch().await();
+		Thread.sleep(20000);
+		priceExtractor.resetLatch();
+		System.out.println(".......................putMessageOnKafka....3");
 	}
 
 
