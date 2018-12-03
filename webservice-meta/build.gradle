@@ -7,7 +7,7 @@ mainClassName = "com.marksandspencer.price.WebserviceApplicationMeta"
 
 jar {
     enabled = true
-    baseName = 'price-service-webservice'
+    baseName = 'price-service-webservice-meta'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
         attributes 'Implementation-Title': 'Price-Service-Webservice-Meta',
