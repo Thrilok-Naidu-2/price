@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.processor.OutOfSequencePriceProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import com.mongodb.DBCollection;
+import com.mongodb.client.MongoCollection;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -58,6 +59,9 @@ public class OutOfSequencePriceProcessorTest {
     @Mock
     private DBCollection dbCollection;
 
+    @Mock
+    private MongoCollection mongoCollection;
+
     private String collectionName = "Price_v14";
 
     private Price existingPrice;
@@ -98,7 +102,7 @@ public class OutOfSequencePriceProcessorTest {
 
         when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
         when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
-        when(mongoTemplate.getCollection(any())).thenReturn(dbCollection);
+        when(mongoTemplate.getCollection(any())).thenReturn(mongoCollection);
 
         ReflectionTestUtils.setField(priceRepositoryImpl, "collectionName", collectionName);
         ReflectionTestUtils.setField(outOfSequencePriceProcessor, "priceRepositoryImpl", priceRepositoryImpl);

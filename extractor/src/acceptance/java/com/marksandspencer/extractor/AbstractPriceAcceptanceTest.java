@@ -124,9 +124,9 @@ public abstract class AbstractPriceAcceptanceTest {
 
     @After
     public void teardown() {
-        priceRepository.delete(articleNo);
-        priceRepository.delete(articleNoDIRC);
-        glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache.getId());
+        priceRepository.deleteById(articleNo);
+        priceRepository.deleteById(articleNoDIRC);
+        glnToSapSiteCodeCacheRepository.deleteById(glnToSapSiteCodeCache.getId());
         cacheLoader.refreshSapSiteCodeToGlnCache();
     }
 
@@ -191,7 +191,7 @@ public abstract class AbstractPriceAcceptanceTest {
         expected = price;
     }
 
-    protected void assertActualIsExpected() {
+    protected void  assertActualIsExpected() {
         final Price actual = findByArticleNo(articleNo);
         assertObjectsHaveSameData(expected, actual);
     }

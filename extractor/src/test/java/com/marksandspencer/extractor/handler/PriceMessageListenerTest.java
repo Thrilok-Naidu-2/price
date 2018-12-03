@@ -17,10 +17,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 
-/**
- * Created by 897728 on 6/18/2018.
- */
-
 
 @RunWith(MockitoJUnitRunner.class)
 public class PriceMessageListenerTest {

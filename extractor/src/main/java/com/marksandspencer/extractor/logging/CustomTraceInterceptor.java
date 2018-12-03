@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 /**
  * This class uses the AspectJ style to create logs of each entry/exit of a method.
  */
-@Component
+@Component("extractorTraceInterceptor")
 public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
 
 	/**

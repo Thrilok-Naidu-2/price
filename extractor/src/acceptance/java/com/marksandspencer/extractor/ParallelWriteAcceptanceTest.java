@@ -50,7 +50,7 @@ public class ParallelWriteAcceptanceTest {
 
     @After
     public void tearDown() {
-        priceRepository.delete(PRODUCT_ID);
+        priceRepository.deleteById(PRODUCT_ID);
     }
 
     @Test

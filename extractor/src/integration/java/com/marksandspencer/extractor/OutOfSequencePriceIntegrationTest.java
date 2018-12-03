@@ -133,7 +133,7 @@ public class OutOfSequencePriceIntegrationTest {
 
     @After
     public void teardown() {
-        priceRepository.delete(articleNo);
+        priceRepository.deleteById(articleNo);
     }
 
     private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
