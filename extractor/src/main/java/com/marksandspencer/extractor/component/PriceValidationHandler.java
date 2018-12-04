@@ -36,7 +36,7 @@ public class PriceValidationHandler {
 
 	private void validateUnitOfPrice(PriceByUnitOfPrice priceByUnitOfPrice) {
 
-		if (priceByUnitOfPrice.getPriceByCurrency().size() >=2) {
+		if (priceByUnitOfPrice.getPriceByCurrency().size() >= 2) {
 
 			priceByUnitOfPrice.getPriceByCurrency().stream().forEach(priceByCurrency ->
 			{
