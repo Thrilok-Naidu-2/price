@@ -1,8 +1,6 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
@@ -60,9 +58,6 @@ public class OutOfSequencePriceIntegrationTest {
     @Autowired
     private M032Service m032Service;
 
-    @Autowired
-    private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
-
     private static String articleNo = "000000060121084006";
 
     private static final String BASE_DIRECTORY = "outOfSequence";
@@ -84,8 +79,6 @@ public class OutOfSequencePriceIntegrationTest {
     private static KafkaTemplate<Price, String> template;
 
     final List<String> priceMessage = new ArrayList<>();
-
-    final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -127,23 +120,13 @@ public class OutOfSequencePriceIntegrationTest {
         priceRepository.save(price);
     }
 
-    private void setAssortmentListIndicatorProperty() {
-        assortmentListIndicatorConfig.setAssortmentListIndicator(messageTypes);
-    }
-
     @After
     public void teardown() {
         priceRepository.delete(articleNo);
     }
 
-    private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
-        messageTypes.add(messageType);
-    }
-
     @Test
     public void shouldSaveOutOfSequencePrice() throws Exception {
-        forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-        setAssortmentListIndicatorProperty();
         addMessageFromFile(priceListPriceMessage);
         processMessage(i0020Topics.get(0));
         assertResponseForPriceListPrice();

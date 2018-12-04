@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.outofsequence;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import org.junit.Before;
 import org.junit.Test;
@@ -52,7 +51,6 @@ public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPrice
 	*/
 	@Test
 	public void shouldSaveOutOfSequenceDircPrice() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getDircPrice());

@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.outofsequence;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import org.junit.Before;
 import org.junit.Ignore;
@@ -122,7 +121,6 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	*/
 	@Test
 	public void shouldSaveVkaAndVkp00OutOfSequencePrice() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_VKA0_AND_VKP0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getVKa0AndVkp0PriceListPrice());
