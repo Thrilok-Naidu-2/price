@@ -15,3 +15,4 @@
 * API console for effective from story 3
 * Trigger for refreshed dex example 2
 * Trigger for updated date ranges on validFrom
+* Trigger for priceListByStartDate endpoint
