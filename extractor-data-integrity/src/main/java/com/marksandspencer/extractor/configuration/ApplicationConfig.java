@@ -44,7 +44,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Bean
 	@Profile("!test")
 	public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 	}
 
 	@Bean

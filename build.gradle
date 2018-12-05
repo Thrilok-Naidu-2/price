@@ -185,6 +185,10 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"
         testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
         testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
+        testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
+        testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+        testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
+        testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
     }
 
         // not stack

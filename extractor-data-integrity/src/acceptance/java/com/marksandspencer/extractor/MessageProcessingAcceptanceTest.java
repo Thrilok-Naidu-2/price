@@ -2,7 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
-import com.marksandspencer.extractor.kafka.Listener;
+
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
@@ -60,8 +60,8 @@ public class MessageProcessingAcceptanceTest {
 	@Autowired
 	private KafkaMessageParser kafkaMessageParser;
 
-	@Autowired
-	private Listener priceExtractor;
+	//@Autowired
+	//private Listener priceExtractor;
 
 	@Autowired
 	private DataIntegrityRepository dataIntegrityRepository;
@@ -170,10 +170,14 @@ public class MessageProcessingAcceptanceTest {
 		System.out.println(".......................putMessageOnKafka....1");
 		template.send(topic, message);
 		System.out.println(".......................putMessageOnKafka....2");
-	//	while(priceExtractor.getLatch().getCount() > 0)
-		priceExtractor.getLatch().await();
-		Thread.sleep(20000);
-		priceExtractor.resetLatch();
+/*		while(priceExtractor.getLatch().getCount() > 0) {
+			Thread.sleep(20000);
+			System.out.println(".......................waiting for listener to finish....");
+			priceExtractor.getLatch().await();
+		}
+		priceExtractor.getLatch().await();*/
+
+
 		System.out.println(".......................putMessageOnKafka....3");
 	}
 

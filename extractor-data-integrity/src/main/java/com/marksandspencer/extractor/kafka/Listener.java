@@ -13,13 +13,29 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.config.KafkaListenerEndpointRegistry;
+
+import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.support.Acknowledgment;
 
 public class Listener {
 
     @Autowired
     private KafkaMessageHandler kafkaMessageHandler;
+
+    @Autowired
+    private KafkaListenerEndpointRegistry kafkaListenerEndpointRegistry;
+
+    @Value("${kafka.topic}")
+    private String[] allTopics;
+
+    @Autowired
+    private KafkaListenerEndpointRegistry listener;
+
+    @Autowired
+    private DefaultKafkaConsumerFactory consumerFactory;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -35,27 +51,21 @@ public class Listener {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment, Consumer<?, ?> consumer) {
+        resetLatch();
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
             //Creating new thread to process the message
             System.out.println("...........................try");
             Future future = executor.submit(() -> {
                 System.out.println(".......................Future....1");
-                System.out.println("...................consumer.assignment()  "+consumer.assignment());
+                System.out.println("...................consumer.assignment()  " + consumer.assignment());
                 consumer.pause(consumer.assignment()); // pause the consumer before processing
-                System.out.println(".......................Future....2");
+                System.out.println(".......................paused..processing..2");
                 kafkaMessageHandler.process(record);
-                System.out.println(".......................Future....3");
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-                consumer.resume(consumer.assignment()); // resume consumer
-                System.out.println(".......................Future....4");
-                consumer.commitSync();
-                acknowledgment.acknowledge();
-                System.out.println(".......................Future....5");
+                System.out.println(".......................processed....3");
+                System.out.println(".......................consumer.paused()...." + consumer.paused());
+
+
 
 
             });
@@ -63,21 +73,22 @@ public class Listener {
             while (!future.isDone()) {
                 System.out.println(".......................while....loop");
                 consumer.poll(1000);
-                Thread.sleep(1000);
-            }
-            latch.countDown();
-        }  catch (InterruptedException e) {
 
-        }
-        catch (Exception e) {
+            }
+            System.out.println(".......................consumer.assignment()...." + consumer.assignment());
+            consumer.resume(consumer.paused()); // resume consumer
+            System.out.println(".......................resumed");
+            consumer.commitSync();
+            acknowledgment.acknowledge();
+            System.out.println(".......................commitSync....5");
+            latch.countDown();
+        } catch (Exception e) {
             logger.error("Listener could not process message.", e);
             System.out.println(".......................exception....1");
 
-        }
-        finally {
+        } finally {
             MDC.clear();
             executor.shutdown();
-
             System.out.println(".......................final....1");
         }
     }

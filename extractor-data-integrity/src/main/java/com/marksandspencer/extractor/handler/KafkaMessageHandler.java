@@ -23,6 +23,7 @@ public class KafkaMessageHandler {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public void process(final ConsumerRecord<?, ?> record) {
+		System.out.println("......................process message..");
 		try {
 			I0882Message i0882Message = kafkaMessageParser.unmarshal(record);
 			logger.info("Message Parsed successfully.");
