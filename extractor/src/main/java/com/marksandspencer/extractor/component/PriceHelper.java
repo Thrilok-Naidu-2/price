@@ -417,23 +417,23 @@ public class PriceHelper {
 	}
 
 	private void removeMessageFromMdc() {
-		MDC.remove("PastPriceValidFrom");
-		MDC.remove("PastPriceValidTo");
+		MDC.remove("PreviousPriceValidFrom");
+		MDC.remove("PreviousPriceValidTo");
 		MDC.remove("CurrentPriceValidFrom");
 		MDC.remove("CurrentPriceValidTo");
-		MDC.remove("PastPrice");
-		MDC.remove("PastPriceCreatedTimeStamp");
+		MDC.remove("PreviousPrice");
+		MDC.remove("PreviousPriceCreatedTimeStamp");
 		MDC.remove("CurrentPrice");
 		MDC.remove("CurrentPriceCreatedTimeStamp");
 	}
 
 	private void logMessageInMdc(PriceInfo pastPriceInfo, PriceInfo priceInfo) {
-		MDC.put("PastPriceValidFrom", "" + pastPriceInfo.getValidFrom());
-		MDC.put("PastPriceValidTo", "" + pastPriceInfo.getValidTo());
+		MDC.put("PreviousPriceValidFrom", "" + pastPriceInfo.getValidFrom());
+		MDC.put("PreviousPriceValidTo", "" + pastPriceInfo.getValidTo());
 		MDC.put("CurrentPriceValidFrom", "" + priceInfo.getValidFrom());
 		MDC.put("CurrentPriceValidTo", "" + priceInfo.getValidTo());
-		MDC.put("PastPrice", "" + pastPriceInfo.getAmount());
-		MDC.put("PastPriceCreatedTimeStamp", "" + pastPriceInfo.getReconciliationData().getLastUpdated());
+		MDC.put("PreviousPrice", "" + pastPriceInfo.getAmount());
+		MDC.put("PreviousPriceCreatedTimeStamp", "" + pastPriceInfo.getReconciliationData().getLastUpdated());
 		MDC.put("CurrentPrice", "" + priceInfo.getAmount());
 		MDC.put("CurrentPriceCreatedTimeStamp", "" + priceInfo.getReconciliationData().getLastUpdated());
 	}
