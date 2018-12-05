@@ -1,8 +1,6 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
@@ -66,9 +64,6 @@ public class PriceIntegrationTest {
 	private M032Service m032Service;
 
 	@Autowired
-	private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
-
-	@Autowired
 	private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
 
 	@Autowired
@@ -80,15 +75,9 @@ public class PriceIntegrationTest {
 
 	private final String storePriceMessage = "sample-price-store.xml";
 
-	private final String storePriceMessageDirc = "sample-price-store-dirc.xml";
-
-	private final String storePriceMessageInit = "sample-price-store-init.xml";
-
     private static String articleNoDIRC = "000000000022335090";
 
 	private final String organisationPriceMessage = "sample-price-organisation.xml";
-
-	private final String priceFileWithDirc = "sample-price-dirc.xml";
 
 	private final String TEST_NODE_ID = "001001001";
 
@@ -111,8 +100,6 @@ public class PriceIntegrationTest {
 	private static KafkaTemplate<Price, String> template;
 
 	final List<String> priceMessage = new ArrayList<>();
-
-	final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
@@ -151,10 +138,6 @@ public class PriceIntegrationTest {
 		m032Service.save(new ArrayList<M032.M032Record>(recordList));
 	}
 
-	private void setAssortmentListIndicatorProperty() {
-		assortmentListIndicatorConfig.setAssortmentListIndicator(messageTypes);
-	}
-
 	@After
 	public void teardown() {
 		priceRepository.delete(articleNo);
@@ -163,14 +146,9 @@ public class PriceIntegrationTest {
 		cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 
-	private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
-		messageTypes.add(messageType);
-	}
 
 	@Test
 	public void shouldSavePriceListPrice() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-		setAssortmentListIndicatorProperty();
 		addMessageFromFile(priceListPriceMessage);
 		processMessage(i0020Topics.get(0));
 		assertResponseForPriceListPrice();
@@ -178,48 +156,17 @@ public class PriceIntegrationTest {
 
 	@Test
 	public void shouldSaveOrganisationPrice() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-		setAssortmentListIndicatorProperty();
 		addMessageFromFile(organisationPriceMessage);
 		processMessage(i0020Topics.get(0));
 		assertResponseForOrganisationPrice();
 	}
 
 	@Test
-	public void shouldSaveStorePriceMessageModi() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-		setAssortmentListIndicatorProperty();
+	public void shouldSaveStorePriceMessage() throws Exception {
 		addMessageFromFile(storePriceMessage);
 		processMessage(i0165Topics.get(0));
 		assertResponseForStorePrice();
 	}
-
-	@Test
-	public void shouldSaveStorePriceMessageDirc() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
-		setAssortmentListIndicatorProperty();
-		addMessageFromFile(storePriceMessageDirc);
-		processMessage(i0165Topics.get(0));
-		assertResponseForStorePrice();
-	}
-
-	@Test
-	public void shouldSaveStorePriceMessageInit() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.INIT);
-		setAssortmentListIndicatorProperty();
-		addMessageFromFile(storePriceMessageInit);
-		processMessage(i0165Topics.get(0));
-		assertResponseForStorePrice();
-	}
-
-	@Test
-	public void shouldSaveMessageWithDirc() throws Exception {
-		forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
-		setAssortmentListIndicatorProperty();
-		addMessageFromFile(priceFileWithDirc);
-	    processMessage(i0020Topics.get(0));
-	    assertResponseForDirc();
-    }
 
     private void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);

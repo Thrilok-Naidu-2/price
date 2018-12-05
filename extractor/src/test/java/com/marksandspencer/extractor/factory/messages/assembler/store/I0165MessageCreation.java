@@ -72,14 +72,13 @@ public class I0165MessageCreation {
 		return uomList;
 	}
 
-	public List<I0165Message.Article> createArticleList(final String articleNo, final String siteNo, final PriceEnums.UnitOfPrice baseUom, final List<I0165Message.Uom> uomList, final PriceEnums.AssortmentListIndicator assortmentListChangeIndicator) {
+	public List<I0165Message.Article> createArticleList(final String articleNo, final String siteNo, final PriceEnums.UnitOfPrice baseUom, final List<I0165Message.Uom> uomList) {
 		final List<I0165Message.Article> assortmentLists = new ArrayList<>();
 		final I0165Message.Article articleList = new I0165Message.Article();
 		articleList.setArticleNo(articleNo);
 		articleList.setSiteNo(siteNo);
 		articleList.setBaseUom(baseUom.toString());
 		articleList.setUom(uomList);
-		articleList.setAssortmentListChangeIndicator(assortmentListChangeIndicator.toString());
 		assortmentLists.add(articleList);
 		return assortmentLists;
 	}

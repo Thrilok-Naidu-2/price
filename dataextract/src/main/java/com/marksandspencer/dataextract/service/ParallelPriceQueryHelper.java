@@ -45,6 +45,11 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
         return dbQuery;
     }
 
+    public String getQueryForPriceListByStartDate(final String nodeId, final String startDate, final String endDate) {
+        String dbQuery = mapPriceListByStartdate(nodeId, startDate, endDate);
+        return dbQuery;
+    }
+
     public String getQueryForCostPrice() {
         String dbQuery = "{'$project':{'_id':0,'productId':'$_id','UPC':1,'costPrices':1}}";
         return dbQuery;

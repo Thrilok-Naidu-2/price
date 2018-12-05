@@ -145,7 +145,7 @@ public class ResponseBuilder {
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
         CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
-        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {

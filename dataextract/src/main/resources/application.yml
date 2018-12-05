@@ -28,12 +28,16 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+#To disable set to OFF
+logging.level.price-dataextract-service-aop: TRACE
 
 processing:
   parallelPriceExtract:
     estimatedTimeToCreateInSec: 300
     extractInterval:  4
     maxHeartbeatAgeInSec: 120
+    priceListByStartDateExtractInterval: 1
+    maximumDays: 14
 
 storage:
   blob:

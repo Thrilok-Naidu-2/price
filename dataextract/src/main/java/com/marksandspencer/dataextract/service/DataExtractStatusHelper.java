@@ -121,7 +121,7 @@ public class DataExtractStatusHelper {
     }
 
     private boolean hasExpired(final DataExtractStatus dataExtractStatus) {
-        return dataExtractTimeUtils.hasExpired(dataExtractStatus.getExtractTime());
+        return dataExtractTimeUtils.hasExpired(dataExtractStatus);
     }
 
     public String getExtractName() {

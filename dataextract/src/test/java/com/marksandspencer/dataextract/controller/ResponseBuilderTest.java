@@ -107,7 +107,7 @@ public class ResponseBuilderTest {
 	public void createCompletedResponse() {
 		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 
-		when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
+		when(dataExtractTimeUtils.getExpiryTime(dataExtractStatus)).thenReturn(EXPIRES_AT);
 		when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 		when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIPPED_URL);
 
