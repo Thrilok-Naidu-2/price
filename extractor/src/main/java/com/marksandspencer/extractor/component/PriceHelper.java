@@ -344,10 +344,13 @@ public class PriceHelper {
 	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = new ArrayList<>();
 		boolean isDifferentCurrencyType = true;
+		String currency = "";
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
 				isDifferentCurrencyType = false;
+			} else {
+				currency = newPriceByCurrencyList.stream().filter(priceByCurrency -> !priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().toString();
 			}
 			if (existingPriceByCurrencyList.size() == 1) {
 				for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
@@ -363,7 +366,13 @@ public class PriceHelper {
 
 		}
 		if (isDifferentCurrencyType) {
+			MDC.put("currency", currency);
+			if ( null !=  newPriceByCurrencyList && newPriceByCurrencyList.size() > 0 && null != newPriceByCurrencyList.get(0).getMergedPriceInfoList() && newPriceByCurrencyList.get(0).getMergedPriceInfoList().size() > 0) {
+				MDC.put("createdTime", "" + newPriceByCurrencyList.get(0).getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
+			}
 			logger.warn("Prices with currency type different from the existing currency type found");
+			MDC.remove("currency");
+			MDC.remove("createdTime");
 		}
 		return updatedPriceByCurrencyList;
 	}

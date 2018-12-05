@@ -7,7 +7,7 @@ RUN apk add --update bash && rm -rf /var/cache/apk/*
 #
 # install Node & Git
 #
-RUN apk add --update nodejs=10.13.0-r0 npm=10.13.0-r0 git --repository http://dl-3.alpinelinux.org/alpine/edge/main/ --allow-untrusted \
+RUN apk add --update nodejs=10.14.0-r0 npm=10.14.0-r0 git --repository http://dl-3.alpinelinux.org/alpine/edge/main/ --allow-untrusted \
         && rm -rf /var/cache/apk/*
 
 # Install
@@ -20,7 +20,7 @@ COPY /resources/contract/raml/ /data/raml
 
 # increase node heap memory and run api-console build
 RUN export NODE_OPTIONS=--max_old_space_size=8192 \
-        && api-console build -a /data/raml/api.raml -t "RAML 1.0"
+        && api-console build -a /data/raml/api.raml -t "RAML 1.0"  -n "5.0.0-preview-1"
 
 EXPOSE 8000
 
