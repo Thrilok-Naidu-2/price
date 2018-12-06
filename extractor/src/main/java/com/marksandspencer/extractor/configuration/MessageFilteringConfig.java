@@ -8,26 +8,14 @@ import java.util.List;
 @Configuration
 public class MessageFilteringConfig {
 
-    @Value("#{'${messageFilters.filteredTopics}'.split(',')}")
-    private List<String> filteredTopics;
+    @Value("#{'${kafka.topics}'.split(',')}")
+    private List<String> topics;
 
-    @Value("#{'${messageFilters.allowedPriceLists}'.split(',')}")
-    private List<String> allowedPriceLists;
-
-    public List<String> getFilteredTopics() {
-        return filteredTopics;
+    public List<String> getTopics() {
+        return topics;
     }
 
-    public void setFilteredTopics(List<String> filteredTopics) {
-        this.filteredTopics = filteredTopics;
+    public void setTopics(List<String> topics) {
+        this.topics = topics;
     }
-
-    public List<String> getAllowedPriceLists() {
-        return allowedPriceLists;
-    }
-
-    public void setAllowedPriceLists(List<String> allowedPriceLists) {
-        this.allowedPriceLists = allowedPriceLists;
-    }
-
 }
