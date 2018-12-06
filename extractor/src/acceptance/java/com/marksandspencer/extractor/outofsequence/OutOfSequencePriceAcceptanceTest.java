@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;
 
@@ -417,12 +416,12 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	*/
 
 	@Test
-	@Ignore
 	public void shouldSaveOutOfSequenceDifferentHierarchy() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST1);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_DIFFERENT_HIERARCHY);
+		addMessageFromFile(i0020Topics.get(0), FILENAME_MULTIPLE_VKA0_AND_VKP0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		processMessages();
-		expect(OutOfSequencePriceFactory.getPriceListPriceForDifferentNode());
+		expect(OutOfSequencePriceFactory.getPriceListForMultipleHierarchies());
 		assertActualIsExpected();
 	}
 
