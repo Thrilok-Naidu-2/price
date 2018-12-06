@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.kafka;
 
+
 import com.marksandspencer.extractor.handler.KafkaMessageHandler;
 
 import java.util.concurrent.CountDownLatch;
@@ -56,18 +57,13 @@ public class Listener {
         try {
             //Creating new thread to process the message
             System.out.println("...........................try");
+            System.out.println(".......................Future....1");
+            System.out.println("...................consumer.assignment()  " + consumer.assignment());
+            consumer.pause(consumer.assignment()); // pause the consumer before processing
             Future future = executor.submit(() -> {
-                System.out.println(".......................Future....1");
-                System.out.println("...................consumer.assignment()  " + consumer.assignment());
-                consumer.pause(consumer.assignment()); // pause the consumer before processing
                 System.out.println(".......................paused..processing..2");
                 kafkaMessageHandler.process(record);
                 System.out.println(".......................processed....3");
-                System.out.println(".......................consumer.paused()...." + consumer.paused());
-
-
-
-
             });
             // until the message is not processed keep the connection alive by calling poll
             while (!future.isDone()) {
@@ -75,6 +71,7 @@ public class Listener {
                 consumer.poll(1000);
 
             }
+            System.out.println(".......................consumer.paused()...." + consumer.paused());
             System.out.println(".......................consumer.assignment()...." + consumer.assignment());
             consumer.resume(consumer.paused()); // resume consumer
             System.out.println(".......................resumed");
