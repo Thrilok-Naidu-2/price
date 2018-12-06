@@ -3,11 +3,22 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
 
+import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
 
-import org.junit.*;
+
+import org.junit.After;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
+/*
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+*/
+import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -15,11 +26,15 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.context.junit4.SpringRunner;
 
 
@@ -35,9 +50,16 @@ import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
+/*@ExtendWith(SpringExtension.class)
+@SpringBootTest(webEnvironment = RANDOM_PORT)
+@DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@ActiveProfiles("test")
+@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})*/
+
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@ActiveProfiles("acceptanceTest")
 @DirtiesContext
 public class MessageProcessingAcceptanceTest {
 
@@ -60,8 +82,8 @@ public class MessageProcessingAcceptanceTest {
 	@Autowired
 	private KafkaMessageParser kafkaMessageParser;
 
-	//@Autowired
-	//private Listener priceExtractor;
+	@Autowired
+	private Listener priceExtractor;
 
 	@Autowired
 	private DataIntegrityRepository dataIntegrityRepository;
@@ -70,15 +92,27 @@ public class MessageProcessingAcceptanceTest {
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-	/*@Autowired
-	private KafkaEmbedded embeddedKafka;*/
+	//@Autowired
+	//private KafkaEmbedded embeddedKafka;
 
 	private static KafkaTemplate<DataIntegrityResult, String> template;
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
+/*
+    private KafkaTemplate<DataIntegrityResult, String> buildKafkaTemplate() {
+        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+        ProducerFactory<DataIntegrityResult, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        return new KafkaTemplate<>(pf);
+    }
 
+    @BeforeEach
+    public void setUp() throws Exception {
+        this.template = buildKafkaTemplate();
+        this.template.setDefaultTopic(topic);
 
+    }*/
 
+    //@BeforeEach
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("appender", "logstashConsoleAppender");
@@ -89,7 +123,7 @@ public class MessageProcessingAcceptanceTest {
 		template = new KafkaTemplate<>(pf);
 	}
 
-	@After
+    @After
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
 		for (String id : ids) {
@@ -168,14 +202,11 @@ public class MessageProcessingAcceptanceTest {
 
 	private void putMessageOnKafka(final String message) throws InterruptedException {
 		System.out.println(".......................putMessageOnKafka....1");
+		priceExtractor.resetLatch();
 		template.send(topic, message);
 		System.out.println(".......................putMessageOnKafka....2");
-/*		while(priceExtractor.getLatch().getCount() > 0) {
-			Thread.sleep(20000);
-			System.out.println(".......................waiting for listener to finish....");
-			priceExtractor.getLatch().await();
-		}
-		priceExtractor.getLatch().await();*/
+		priceExtractor.getLatch().await();
+
 
 
 		System.out.println(".......................putMessageOnKafka....3");

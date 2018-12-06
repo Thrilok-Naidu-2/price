@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
+
 import com.marksandspencer.extractor.kafka.Listener;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -16,6 +17,7 @@ import org.springframework.kafka.listener.ConcurrentMessageListenerContainer;
 
 import java.util.HashMap;
 import java.util.Map;
+
 
 @Configuration
 @EnableKafka
@@ -58,8 +60,8 @@ public class KafkaConfig {
         return propsMap;
     }
 
-    @Bean
+    /*@Bean
     public Listener listener() {
         return new Listener();
-    }
+    }*/
 }

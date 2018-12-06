@@ -13,16 +13,21 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class KafkaMessageHandler {
-	@Autowired
+
 	private KafkaMessageParser kafkaMessageParser;
 
-	@Autowired
+
 	private DataIntegrityHandler dataIntegrityHandler;
 
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    @Autowired
+    public KafkaMessageHandler(KafkaMessageParser kafkaMessageParser, DataIntegrityHandler dataIntegrityHandler) {
+        this.kafkaMessageParser = kafkaMessageParser;
+        this.dataIntegrityHandler = dataIntegrityHandler;
+    }
 
-	public void process(final ConsumerRecord<?, ?> record) {
+    public void process(final ConsumerRecord<?, ?> record) {
 		System.out.println("......................process message..");
 		try {
 			I0882Message i0882Message = kafkaMessageParser.unmarshal(record);

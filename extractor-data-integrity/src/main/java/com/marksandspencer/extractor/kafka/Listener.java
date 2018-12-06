@@ -20,11 +20,19 @@ import org.springframework.kafka.config.KafkaListenerEndpointRegistry;
 
 import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.stereotype.Service;
 
+@Service
 public class Listener {
 
-    @Autowired
+   /* @Autowired
+    private KafkaMessageHandler kafkaMessageHandler;*/
+
     private KafkaMessageHandler kafkaMessageHandler;
+    @Autowired
+    public Listener(final KafkaMessageHandler kafkaMessageHandler) {
+        this.kafkaMessageHandler = kafkaMessageHandler;
+    }
 
     @Autowired
     private KafkaListenerEndpointRegistry kafkaListenerEndpointRegistry;
@@ -35,8 +43,6 @@ public class Listener {
     @Autowired
     private KafkaListenerEndpointRegistry listener;
 
-    @Autowired
-    private DefaultKafkaConsumerFactory consumerFactory;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -52,7 +58,6 @@ public class Listener {
 
     @KafkaListener(topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment, Consumer<?, ?> consumer) {
-        resetLatch();
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
             //Creating new thread to process the message
