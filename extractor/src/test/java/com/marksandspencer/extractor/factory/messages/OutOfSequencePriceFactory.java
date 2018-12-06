@@ -1136,8 +1136,6 @@ public class OutOfSequencePriceFactory {
 		);
 
 		return  PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP4, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
-		//return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
-
 	}
 
 	public static Price getPriceListPrice() {
