@@ -19,8 +19,8 @@ public class KafkaMessageHandler {
 
 	private DataIntegrityHandler dataIntegrityHandler;
 
-
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     @Autowired
     public KafkaMessageHandler(KafkaMessageParser kafkaMessageParser, DataIntegrityHandler dataIntegrityHandler) {
         this.kafkaMessageParser = kafkaMessageParser;
@@ -28,7 +28,6 @@ public class KafkaMessageHandler {
     }
 
     public void process(final ConsumerRecord<?, ?> record) {
-		System.out.println("......................process message..");
 		try {
 			I0882Message i0882Message = kafkaMessageParser.unmarshal(record);
 			logger.info("Message Parsed successfully.");

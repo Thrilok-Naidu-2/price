@@ -112,9 +112,9 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+       // compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
 
-        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+      //  testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
     }
 
     // all java apps
