@@ -10,9 +10,8 @@ public class ProcessorUtils {
     @Autowired
     private MessageFilteringConfig configuration;
 
-    public boolean isTopicToProcess(final String topic){
+    public boolean isTopicToProcess(final String topic) {
         return configuration.getTopics().contains(topic);
     }
-
 
 }

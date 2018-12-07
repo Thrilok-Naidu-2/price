@@ -46,39 +46,39 @@ public class ProcessorUtilsTest {
     @Test
     public void shouldProcessMessageWithFilteredPriceListOnNonFilteredTopic() {
         final PriceMessage message = i0020MessageAssembly.assembleDataForPriceList(PRICE_LIST_FILTERED);
-        final boolean shouldProcessMessage = processorUtils.isMessageOnTopicToProcess(message, TOPIC_UNFILTERED);
+        final boolean shouldProcessMessage = processorUtils.isTopicToProcess(TOPIC_UNFILTERED);
         assertTrue(shouldProcessMessage);
     }
 
     @Test
     public void shouldProcessMessageWithNonFilteredPriceListOnNonFilteredTopic() {
         final PriceMessage message = i0020MessageAssembly.assembleDataForPriceList(PRICE_LIST_UNFILTERED);
-        final boolean shouldProcessMessage = processorUtils.isMessageOnTopicToProcess(message, TOPIC_UNFILTERED);
+        final boolean shouldProcessMessage = processorUtils.isTopicToProcess(TOPIC_UNFILTERED);
         assertTrue(shouldProcessMessage);
     }
 
     @Test
     public void shouldProcessMessageWithUnfilteredPriceListOnFilteredTopic() {
         final PriceMessage message = i0020MessageAssembly.assembleDataForPriceList(PRICE_LIST_UNFILTERED);
-        final boolean shouldProcessMessage = processorUtils.isMessageOnTopicToProcess(message, TOPIC_FILTERED);
+        final boolean shouldProcessMessage = processorUtils.isTopicToProcess(TOPIC_FILTERED);
         assertTrue(shouldProcessMessage);
     }
 
     @Test
     public void shouldNotProcessMessageWithFilteredPriceListOnFilteredTopic() {
         final PriceMessage message = i0020MessageAssembly.assembleDataForPriceList(PRICE_LIST_FILTERED);
-        final boolean shouldProcessMessage = processorUtils.isMessageOnTopicToProcess(message, TOPIC_FILTERED);
+        final boolean shouldProcessMessage = processorUtils.isTopicToProcess(TOPIC_FILTERED);
         assertFalse(shouldProcessMessage);
     }
 
     private void mockTopicToFilter(final String topic) {
         final List<String> topicsToFilter = Arrays.asList(topic);
-        when(configuration.getFilteredTopics()).thenReturn(topicsToFilter);
+        when(configuration.getTopics()).thenReturn(topicsToFilter);
     }
 
     private void mockPriceListToProcess(final String priceList) {
         final List<String> priceListsToProcess = Arrays.asList(priceList);
-        when(configuration.getAllowedPriceLists()).thenReturn(priceListsToProcess);
+        when(configuration.getTopics()).thenReturn(priceListsToProcess);
     }
 
 }
