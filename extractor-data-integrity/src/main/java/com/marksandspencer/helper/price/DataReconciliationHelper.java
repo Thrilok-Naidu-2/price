@@ -23,12 +23,13 @@ import static org.springframework.data.mongodb.core.aggregation.Aggregation.matc
 
 public class DataReconciliationHelper {
 
+	public static final long TOTAL_SECONDS_A_DAY = 86400;
 
 	/*
-	* This method accepts four lists as inputs.
-	* list1 and list2 will be compared for each values.
-	* results of comparison will be stored in onlyInList1 and onlyInList2
-	* */
+	 * This method accepts four lists as inputs.
+	 * list1 and list2 will be compared for each values.
+	 * results of comparison will be stored in onlyInList1 and onlyInList2
+	 * */
 	public static <T extends Comparable<? super T>> void compareSortedLists(
 			Iterable<T> list1, Iterable<T> list2,
 			Collection<T> onlyInList1, Collection<T> onlyInList2) {
@@ -64,14 +65,17 @@ public class DataReconciliationHelper {
 		return 0L;
 	}
 
-	public static Aggregation getPriceDataUpdatedBetweenDatesQuery(Instant dateFrom, Instant dateTo, List<String> idocsListFromSap) {
+	public static Aggregation getPriceDataUpdatedBetweenDatesQuery(Instant dateFrom, List<String> idocsListFromSap) {
+		Instant startDate = resetFromDateTimeToZero(dateFrom);
+		Instant endDate = resetToDateTimeToMax(dateFrom);
 		Aggregation agg = newAggregation(
 				match(Criteria.where("priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.idocNumber").in(idocsListFromSap)),
 				unwind("$priceHierarchies"),
 				unwind("$priceHierarchies.priceByUnitOfPriceList"),
 				unwind("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency"),
 				unwind("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList"),
-				match(Criteria.where("priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.lastUpdated").gte(dateFrom).lt(dateTo)),
+				match(Criteria.where("priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.lastUpdated").gte(startDate).lt(endDate)),
+				match(Criteria.where("priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.idocNumber").in(idocsListFromSap)),
 				project().and("$productId").as("productId")
 						.and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.idocNumber").as("idocNumber")
 						.and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.lastUpdated").as("lastUpdated")
@@ -81,4 +85,19 @@ public class DataReconciliationHelper {
 		);
 		return agg;
 	}
+
+	public static Instant resetFromDateTimeToZero(Instant dateFrom) {
+		long secToDeduct =  dateFrom.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
+		long newStartSec = dateFrom.getEpochSecond() - secToDeduct ;
+		Instant newDateFrom = Instant.ofEpochSecond(newStartSec);
+		return newDateFrom;
+	}
+
+	public static Instant resetToDateTimeToMax(Instant dateFrom) {
+		long secToDeduct =  dateFrom.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
+		long newStartSec = dateFrom.getEpochSecond() - secToDeduct ;
+		Instant newToDate = Instant.ofEpochSecond(newStartSec + (TOTAL_SECONDS_A_DAY - 1));
+		return newToDate;
+	}
+
 }

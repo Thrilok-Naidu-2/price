@@ -4,6 +4,7 @@ import org.junit.Test;
 
 import java.io.IOException;
 import java.text.ParseException;
+import java.time.Instant;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
@@ -30,6 +31,12 @@ public class DataReconciliationHelperTest {
 	public static final String TIMESTAMP = "2011-11-11T00:00:00Z";
 
 	public static final String DATETIME_PATTERN = "dd.MM.yyyy HH:mm:ss";
+
+	public static final Instant START_TIME = DataReconciliationHelper.getInstantForDateTime("12.10.2018 05:10:47", "dd.MM.yyyy HH:mm:ss");
+
+	public static final Instant EXPECTED_START_TIME = DataReconciliationHelper.getInstantForDateTime("12.10.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
+
+	public static final Instant EXPECTED_END_TIME = DataReconciliationHelper.getInstantForDateTime("12.10.2018 23:59:59", "dd.MM.yyyy HH:mm:ss");
 
 
 	@Test
@@ -107,5 +114,15 @@ public class DataReconciliationHelperTest {
 	@Test
 	public void testGetLongForString() {
 		assertEquals(0L, DataReconciliationHelper.getLongForString(null));
+	}
+
+	@Test
+	public void testResetFromDateTimeToZero() {
+		assertEquals(EXPECTED_START_TIME, DataReconciliationHelper.resetFromDateTimeToZero(START_TIME));
+	}
+
+	@Test
+	public void testResetToDateTimeToMax() {
+		assertEquals(EXPECTED_END_TIME, DataReconciliationHelper.resetToDateTimeToMax(START_TIME));
 	}
 }
