@@ -26,7 +26,7 @@ public class MultipleHierarchyPriceFactory extends AbstractPriceFactory {
         final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
         final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2017, new PriceInfoBuilder().lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017).build());
 
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER, priceListPriceHierarchy, organisationPriceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceListPriceHierarchy, organisationPriceHierarchy);
     }
 
     public static Price getPriceListAndMultipleOrganisationPrices() {

@@ -1,11 +1,21 @@
 [
   {
-    "productId": "000012",
+    "productId": "000011",
     "level": "ORGANISATION",
     "nodeId": "1000",
     "currency": "GBP",
     "validFrom": "2018-08-31",
-    "validTo": "2018-11-29",
+    "validTo": "2018-08-31",
+    "conditionType": "TPR",
+    "amount": "10090"
+  },
+  {
+    "productId": "000012",
+    "level": "ORGANISATION",
+    "nodeId": "1000",
+    "currency": "GBP",
+    "validFrom": "2018-09-01",
+    "validTo": "2018-09-01",
     "conditionType": "TPR",
     "amount": "10090"
   },
@@ -14,8 +24,8 @@
     "level": "ORGANISATION",
     "nodeId": "1000",
     "currency": "GBP",
-    "validFrom": "2018-09-02",
-    "validTo": "2018-11-29",
+    "validFrom": "2018-09-03",
+    "validTo": "2018-09-03",
     "conditionType": "TPR",
     "amount": "10090"
   }

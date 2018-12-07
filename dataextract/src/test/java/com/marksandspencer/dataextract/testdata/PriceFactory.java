@@ -142,6 +142,8 @@ public class PriceFactory {
 
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 		priceByCurrency.setCurrency(CURRENCY_GBP);
+		priceByCurrency.setVka0PriceInfoList(getPriceInfos(validToDate, startDate, ConditionType, conditionTypeSap));
+		priceByCurrency.setVkp0PriceInfoList(getPriceInfos(validToDate, startDate, ConditionType, conditionTypeSap));
 		priceByCurrency.setPriceInfoList(getPriceInfos(validToDate, startDate, ConditionType, conditionTypeSap));
 
 		priceByCurrencyList.add(priceByCurrency);
