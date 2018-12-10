@@ -37,8 +37,8 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
 
     private void mockMessageFilteringConfiguration() {
         String filteredTopic = i0020Topics.get(0);
-        when(messageFilteringConfiguration.getAllowedPriceLists()).thenReturn(Arrays.asList(UNFILTERED_PRICE_LIST));
-        when(messageFilteringConfiguration.getFilteredTopics()).thenReturn(Arrays.asList(filteredTopic));
+        //when(messageFilteringConfiguration.getAllowedPriceLists()).thenReturn(Arrays.asList(UNFILTERED_PRICE_LIST));
+        //when(messageFilteringConfiguration.getFilteredTopics()).thenReturn(Arrays.asList(filteredTopic));
     }
 
 }
