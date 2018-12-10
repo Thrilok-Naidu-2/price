@@ -44,27 +44,6 @@ public class ProcessorUtilsTest {
     }
 
     @Test
-    public void shouldProcessMessageWithFilteredPriceListOnNonFilteredTopic() {
-        final PriceMessage message = i0020MessageAssembly.assembleDataForPriceList(PRICE_LIST_FILTERED);
-        final boolean shouldProcessMessage = processorUtils.isTopicToProcess(TOPIC_UNFILTERED);
-        assertTrue(shouldProcessMessage);
-    }
-
-    @Test
-    public void shouldProcessMessageWithNonFilteredPriceListOnNonFilteredTopic() {
-        final PriceMessage message = i0020MessageAssembly.assembleDataForPriceList(PRICE_LIST_UNFILTERED);
-        final boolean shouldProcessMessage = processorUtils.isTopicToProcess(TOPIC_UNFILTERED);
-        assertTrue(shouldProcessMessage);
-    }
-
-    @Test
-    public void shouldProcessMessageWithUnfilteredPriceListOnFilteredTopic() {
-        final PriceMessage message = i0020MessageAssembly.assembleDataForPriceList(PRICE_LIST_UNFILTERED);
-        final boolean shouldProcessMessage = processorUtils.isTopicToProcess(TOPIC_FILTERED);
-        assertTrue(shouldProcessMessage);
-    }
-
-    @Test
     public void shouldNotProcessMessageWithFilteredPriceListOnFilteredTopic() {
         final PriceMessage message = i0020MessageAssembly.assembleDataForPriceList(PRICE_LIST_FILTERED);
         final boolean shouldProcessMessage = processorUtils.isTopicToProcess(TOPIC_FILTERED);
