@@ -344,10 +344,13 @@ public class PriceHelper {
 	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = new ArrayList<>();
 		boolean isDifferentCurrencyType = true;
+		String currency = "";
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
 				isDifferentCurrencyType = false;
+			} else {
+				currency = newPriceByCurrencyList.stream().filter(priceByCurrency -> !priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().toString();
 			}
 			if (existingPriceByCurrencyList.size() == 1) {
 				for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
@@ -363,7 +366,13 @@ public class PriceHelper {
 
 		}
 		if (isDifferentCurrencyType) {
+			MDC.put("currency", currency);
+			if ( null !=  newPriceByCurrencyList && newPriceByCurrencyList.size() > 0 && null != newPriceByCurrencyList.get(0).getMergedPriceInfoList() && newPriceByCurrencyList.get(0).getMergedPriceInfoList().size() > 0) {
+				MDC.put("createdTime", "" + newPriceByCurrencyList.get(0).getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
+			}
 			logger.warn("Prices with currency type different from the existing currency type found");
+			MDC.remove("currency");
+			MDC.remove("createdTime");
 		}
 		return updatedPriceByCurrencyList;
 	}
@@ -408,23 +417,23 @@ public class PriceHelper {
 	}
 
 	private void removeMessageFromMdc() {
-		MDC.remove("PastPriceValidFrom");
-		MDC.remove("PastPriceValidTo");
+		MDC.remove("PreviousPriceValidFrom");
+		MDC.remove("PreviousPriceValidTo");
 		MDC.remove("CurrentPriceValidFrom");
 		MDC.remove("CurrentPriceValidTo");
-		MDC.remove("PastPrice");
-		MDC.remove("PastPriceCreatedTimeStamp");
+		MDC.remove("PreviousPrice");
+		MDC.remove("PreviousPriceCreatedTimeStamp");
 		MDC.remove("CurrentPrice");
 		MDC.remove("CurrentPriceCreatedTimeStamp");
 	}
 
 	private void logMessageInMdc(PriceInfo pastPriceInfo, PriceInfo priceInfo) {
-		MDC.put("PastPriceValidFrom", "" + pastPriceInfo.getValidFrom());
-		MDC.put("PastPriceValidTo", "" + pastPriceInfo.getValidTo());
+		MDC.put("PreviousPriceValidFrom", "" + pastPriceInfo.getValidFrom());
+		MDC.put("PreviousPriceValidTo", "" + pastPriceInfo.getValidTo());
 		MDC.put("CurrentPriceValidFrom", "" + priceInfo.getValidFrom());
 		MDC.put("CurrentPriceValidTo", "" + priceInfo.getValidTo());
-		MDC.put("PastPrice", "" + pastPriceInfo.getAmount());
-		MDC.put("PastPriceCreatedTimeStamp", "" + pastPriceInfo.getReconciliationData().getLastUpdated());
+		MDC.put("PreviousPrice", "" + pastPriceInfo.getAmount());
+		MDC.put("PreviousPriceCreatedTimeStamp", "" + pastPriceInfo.getReconciliationData().getLastUpdated());
 		MDC.put("CurrentPrice", "" + priceInfo.getAmount());
 		MDC.put("CurrentPriceCreatedTimeStamp", "" + priceInfo.getReconciliationData().getLastUpdated());
 	}

@@ -1,8 +1,6 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -67,9 +65,6 @@ public abstract class AbstractPriceAcceptanceTest {
     @MockBean
     private M032Service m032Service;
 
-    @MockBean
-    private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
-
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
@@ -87,8 +82,6 @@ public abstract class AbstractPriceAcceptanceTest {
     private static String articleNoDIRC = "000000000022335090";
 
     protected static KafkaTemplate<Price, String> template;
-
-    final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
     private final Map<String, List<String>> messages = new HashMap<>();
 
@@ -138,9 +131,6 @@ public abstract class AbstractPriceAcceptanceTest {
         when(m032Service.contains(nodeId)).thenReturn(isInM032);
     }
 
-    private void mockAssortmentListIndicator(final List<PriceEnums.AssortmentListIndicator> assortmentListIndicator) {
-        when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(assortmentListIndicator);
-    }
 
     protected void addMessageFromFile(final String topic, final String message) throws Exception {
         final String messageFromFile = FileUtils.readFile(message);
@@ -174,13 +164,6 @@ public abstract class AbstractPriceAcceptanceTest {
     private void mockReferenceData() throws Exception {
         mockOrganisationReferenceData();
         mockPriceListReferenceData();
-        forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-        forMessageType(PriceEnums.AssortmentListIndicator.DIRC);
-    }
-
-    protected void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
-        messageTypes.add(messageType);
-        when(assortmentListIndicatorConfig.getAssortmentListIndicator()).thenReturn(messageTypes);
     }
 
     protected Price findByArticleNo(final String productId) {

@@ -54,9 +54,9 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
 	@Override
 	protected void writeToLog(final Log logger, final String message, final Throwable ex) {
 		if (ex != null) {
-			super.defaultLogger.debug(message, ex);
+			super.defaultLogger.trace(message, ex);
 		} else {
-			super.defaultLogger.debug(message);
+			super.defaultLogger.trace(message);
 		}
 	}
 }
