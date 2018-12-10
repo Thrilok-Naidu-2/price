@@ -22,5 +22,4 @@ public class CacheLoaderFactory {
 
         return glnToSapSiteCodeCacheList;
     }
-
 }
