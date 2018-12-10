@@ -11,7 +11,6 @@ plugins {
     id "com.bmuschko.docker-remote-api"         version "3.6.0"
     id "com.bmuschko.docker-java-application"   version "3.6.0"
     id "com.moowork.node"                       version "1.2.0"
-    id "org.sonarqube"                          version "2.6.2"
 }
 
 ext {
@@ -112,9 +111,9 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
-       // compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
 
-      //  testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
     }
 
     // all java apps
@@ -187,6 +186,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
         testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
         testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+        testCompile 'org.junit.jupiter:junit-jupiter-api:5.2.0'
         testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
         testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
     }
