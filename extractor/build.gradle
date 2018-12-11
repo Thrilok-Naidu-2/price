@@ -29,16 +29,6 @@ dependencies {
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     compile "org.springframework.kafka:spring-kafka:2.1.10.RELEASE"
     compile "org.springframework.kafka:spring-kafka-test:2.1.10.RELEASE"
-    compile "com.marksandspencer:eventhub-framework:1.0"
-
-
-
-    testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
-    testCompile "io.rest-assured:json-schema-validator:3.1.0"
-    testCompile "junit:junit:4.12"
-
-    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
-    integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
 
 bootRun {
