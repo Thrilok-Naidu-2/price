@@ -10,7 +10,7 @@ jar {
     baseName = 'price-service-extractor'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Price-Service-Webservice',
+        attributes 'Implementation-Title': 'Price-Service-Extractor',
                 'Implementation-Version': version
     }
 }
