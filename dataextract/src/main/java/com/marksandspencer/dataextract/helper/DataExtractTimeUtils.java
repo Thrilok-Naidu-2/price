@@ -16,7 +16,7 @@ import static org.springframework.util.Assert.notNull;
 
 public class DataExtractTimeUtils {
 
-    @Value("${processing.parallelPriceExtract.maximumDays}")
+    @Value("${processing.parallelpriceextract.maximumDays}")
     private long maximumDays;
 
     private static long maximumDaysForEffectiveFrom;

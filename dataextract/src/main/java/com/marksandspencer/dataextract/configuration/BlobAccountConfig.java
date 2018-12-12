@@ -24,10 +24,10 @@ public class BlobAccountConfig {
     @Value("${storage.blob.resourceContext.parallelExtract.storageAccessPolicyName}")
     private String storageAccessPolicyName;
 
-    @Value("${processing.parallelPriceExtract.extractInterval}")
+    @Value("${processing.parallelpriceextract.extractInterval}")
     private String accessExpiryInHours;
 
-    @Value("${processing.parallelPriceExtract.priceListByStartDateExtractInterval}")
+    @Value("${processing.parallelpriceextract.priceListByStartDateExtractInterval}")
     private String priceListByStartDateExtractInterval;
 
     public String getPriceListByStartDateExtractInterval() {

@@ -8,6 +8,8 @@ import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.domain.mapper.objects.PriceListByStartDate;
 import com.marksandspencer.dataextract.helper.FileUtils;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
+
+
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
@@ -17,7 +19,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
