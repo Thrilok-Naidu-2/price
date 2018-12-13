@@ -12,7 +12,7 @@ import java.util.Map;
 @Component
 public class KafkaTopics {
 
-    @Value("#{'${kafka.listeningInterface}'}")
+    @Value("${kafka.listeningInterface}")
     private String listeningInterface;
 
     @Value("#{'${kafka.topic.i0020}'.split(',')}")
