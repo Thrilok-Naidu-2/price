@@ -152,8 +152,7 @@ public class PriceController {
 	// new endpoint for price listing by lastRetailPrice
 
 	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.POST)
-	public ResponseEntity getLastRetailPriceByProductId(@PathVariable final String productId,
-													 	@PathVariable final String nodeId,
+	public ResponseEntity getLastRetailPriceByProductId(@PathVariable final String nodeId,
 														@RequestBody final ProductIds productIds,
 														@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate date,
 														@RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
@@ -170,9 +169,9 @@ public class PriceController {
 
 		DateUtility.validateDateRangeForPriceLevel(dateForPrice, dateForPrice, PriceEnums.Level.STORE);
 		if (null != lastRetailPrice && lastRetailPrice) {
-			return new ResponseEntity<>(priceService.getLastRetailPrices(productIds.getProductIds(), PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
+			return new ResponseEntity<>(priceService.getCurrentPricesByLastRetailPrice(productIds.getProductIds(), PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
 		}
-		return new ResponseEntity<>(priceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
+		return new ResponseEntity<>(priceService.getCurrentPrice(productIds.getProductIds().get(0), PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
 	}
 
 }

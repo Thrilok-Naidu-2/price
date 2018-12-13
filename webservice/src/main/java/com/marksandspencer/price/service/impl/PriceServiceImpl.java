@@ -290,6 +290,10 @@ public class PriceServiceImpl implements PriceService {
 			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
 
+		if (price == null) {
+			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
+		}
+
 		return price;
 	}
 
@@ -310,8 +314,8 @@ public class PriceServiceImpl implements PriceService {
 								if (lastRetailPriceDate.compareTo(referencePriceInfo.getValidTo()) == 0) {
 									if (referencePriceInfo.getConditionTypeSap() == VKP0) {
 										filteredPriceInfo.setValidFrom(referencePriceInfo.getValidFrom());
-										if (! filteredPriceInfo. isMarkdownIndicator()) {
-											lastRetailPrice = filteredPriceInfo.getAmount();
+										if (! referencePriceInfo. isMarkdownIndicator()) {
+											lastRetailPrice = referencePriceInfo.getAmount();
 											findValidLastRetailPrice(price, priceInfoList, true, lastRetailPrice);
 										}
 									}
@@ -365,7 +369,7 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public List<com.marksandspencer.price.domain.mapper.objects.current.Price> getLastRetailPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
+	public List<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPricesByLastRetailPrice(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
 		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
