@@ -63,7 +63,7 @@ public class Listener {
             }
             consumer.resume(consumer.paused()); // resume consumer
             consumer.commitSync();
-            acknowledgment.acknowledge();
+
 
             latch.countDown();
         } catch (Exception e) {
