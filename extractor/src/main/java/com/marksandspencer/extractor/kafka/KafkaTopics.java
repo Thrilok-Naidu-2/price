@@ -34,7 +34,7 @@ public class KafkaTopics {
         topicMap.put("i0020", i0020);
         topicMap.put("i0165", i0165);
         topicMap.put("i0036", i0036);
-        if (!test_listeningInterfaces.isEmpty()) {
+        if (test_listeningInterfaces != null && !test_listeningInterfaces.isEmpty()) {
             test_listeningInterfaces.stream().forEach(k -> topics.addAll(topicMap.get(k)));
         } else {
             topics.addAll(topicMap.get(listeningInterface));
