@@ -24,8 +24,8 @@ public class KafkaTopics {
     @Value("#{'${kafka.topic.i0036}'.split(',')}")
     private List<String> i0036;
 
-    @Value("#{'${kafka.listeningInterfaces}'.split(',')}")
-    private List<String> listeningInterfaces;
+    @Value("#{'${kafka.test_listeningInterfaces}'.split(',')}")
+    private List<String> test_listeningInterfaces;
 
 
     public  List<String> getTopics() {
@@ -34,8 +34,8 @@ public class KafkaTopics {
         topicMap.put("i0020", i0020);
         topicMap.put("i0165", i0165);
         topicMap.put("i0036", i0036);
-        if (!listeningInterfaces.isEmpty()) {
-            listeningInterfaces.stream().forEach(k -> topics.addAll(topicMap.get(k)));
+        if (!test_listeningInterfaces.isEmpty()) {
+            test_listeningInterfaces.stream().forEach(k -> topics.addAll(topicMap.get(k)));
         } else {
             topics.addAll(topicMap.get(listeningInterface));
         }
