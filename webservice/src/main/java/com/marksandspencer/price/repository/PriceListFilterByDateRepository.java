@@ -15,7 +15,6 @@ import org.springframework.stereotype.Repository;
 
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -43,16 +42,13 @@ public class PriceListFilterByDateRepository {
         int documentsFound = 0;
         final List<PriceListingByStartDate> priceInfoList = new ArrayList<PriceListingByStartDate>();
         final int requestedStartDocumentIndex = pageable.getPageSize() * pageable.getPageNumber();
-        while (!validFromDate.isAfter(end) && documentsFound <= (requestedStartDocumentIndex + pageable.getPageSize())) {
-            final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperations(nodeId,
-                    Date.from(validFromDate));
+        final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperations(nodeId,
+                    Date.from(validFromDate), Date.from(end));
 
-            final List<PriceListingByStartDate> priceListingByStartDate = getPriceInfoList(unwindAndMatchOperations);
-            documentsFound += priceListingByStartDate.size();
-            priceInfoList.addAll(priceListingByStartDate);
-            validFromDate = validFromDate.plus(1, ChronoUnit.DAYS);
+        final List<PriceListingByStartDate> priceListingByStartDate = getPriceInfoList(unwindAndMatchOperations);
+        documentsFound += priceListingByStartDate.size();
+        priceInfoList.addAll(priceListingByStartDate);
 
-        }
         final int size = Math.min((pageable.getPageSize() * (pageable.getPageNumber() + 1)), documentsFound);
         final List<PriceListingByStartDate> ret = requestedStartDocumentIndex > documentsFound ? new ArrayList<>() : priceInfoList.subList(requestedStartDocumentIndex, size );
 
@@ -82,12 +78,12 @@ public class PriceListFilterByDateRepository {
         return count;
     }
 
-    private List<AggregationOperation> getUnwindAndMatchOperations(String nodeId, Date date) {
+    private List<AggregationOperation> getUnwindAndMatchOperations(String nodeId, Date startDate, Date endDate) {
 
         return Arrays.asList(
                 match(Criteria.where("priceHierarchies").elemMatch(Criteria.where("nodeId").is(nodeId).orOperator(
-                        Criteria.where("priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList.validFrom").is(date),
-                        Criteria.where("priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList.validFrom").is(date)
+                        Criteria.where("priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList.validFrom").gte(startDate).lte(endDate),
+                        Criteria.where("priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList.validFrom").gte(startDate).lte(endDate)
                 ))),
                 unwind("$priceHierarchies"),
                 match(Criteria.where("priceHierarchies.nodeId").is(nodeId)),
@@ -100,7 +96,7 @@ public class PriceListFilterByDateRepository {
                         .concatArrays("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList")
                         .as("vkp0AndVka0PriceInfoList"),
                 unwind("vkp0AndVka0PriceInfoList"),
-                match(Criteria.where("vkp0AndVka0PriceInfoList.validFrom").is(date))
+                match(Criteria.where("vkp0AndVka0PriceInfoList.validFrom").gte(startDate).lte(endDate))
         );
     }
 }
