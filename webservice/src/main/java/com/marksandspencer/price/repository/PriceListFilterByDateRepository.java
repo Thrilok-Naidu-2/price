@@ -45,7 +45,7 @@ public class PriceListFilterByDateRepository {
         final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperations(nodeId,
                     Date.from(validFromDate), Date.from(end));
 
-        final List<PriceListingByStartDate> priceListingByStartDate = getPriceInfoList(unwindAndMatchOperations,pageable);
+        final List<PriceListingByStartDate> priceListingByStartDate = getPriceInfoList(unwindAndMatchOperations, pageable);
         return new PageImpl<>(priceListingByStartDate, pageable, 0);
     }
 
