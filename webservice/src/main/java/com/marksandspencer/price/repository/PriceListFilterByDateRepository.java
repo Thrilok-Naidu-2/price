@@ -25,6 +25,9 @@ import static org.springframework.data.mongodb.core.aggregation.Aggregation.matc
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.newAggregation;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.unwind;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.count;
+import static org.springframework.data.mongodb.core.aggregation.Aggregation.limit;
+import static org.springframework.data.mongodb.core.aggregation.Aggregation.skip;
+
 
 @Repository
 public class PriceListFilterByDateRepository {
@@ -39,23 +42,14 @@ public class PriceListFilterByDateRepository {
     public Page<PriceListingByStartDate> findBynodeIdInAndStartDate(final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
         Instant validFromDate = DateUtils.parseLocalDateToInstant(startDate);
         final Instant end = DateUtils.parseLocalDateToInstant(endDate);
-        int documentsFound = 0;
-        final List<PriceListingByStartDate> priceInfoList = new ArrayList<PriceListingByStartDate>();
-        final int requestedStartDocumentIndex = pageable.getPageSize() * pageable.getPageNumber();
         final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperations(nodeId,
                     Date.from(validFromDate), Date.from(end));
 
-        final List<PriceListingByStartDate> priceListingByStartDate = getPriceInfoList(unwindAndMatchOperations);
-        documentsFound += priceListingByStartDate.size();
-        priceInfoList.addAll(priceListingByStartDate);
-
-        final int size = Math.min((pageable.getPageSize() * (pageable.getPageNumber() + 1)), documentsFound);
-        final List<PriceListingByStartDate> ret = requestedStartDocumentIndex > documentsFound ? new ArrayList<>() : priceInfoList.subList(requestedStartDocumentIndex, size );
-
-        return new PageImpl<>(ret, pageable, 0);
+        final List<PriceListingByStartDate> priceListingByStartDate = getPriceInfoList(unwindAndMatchOperations,pageable);
+        return new PageImpl<>(priceListingByStartDate, pageable, 0);
     }
 
-    private List<PriceListingByStartDate> getPriceInfoList(List<AggregationOperation> unwindAndMatchOperations) {
+    private List<PriceListingByStartDate> getPriceInfoList(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
         List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
         operations.add(project().and("$nodeId").as("nodeId")
                 .and("$level").as("level")
@@ -65,8 +59,8 @@ public class PriceListFilterByDateRepository {
                 .and("$vkp0AndVka0PriceInfoList.conditionType").as("conditionType")
                 .and("$vkp0AndVka0PriceInfoList.markdownIndicator").as("markdownIndicator")
                 .and("$vkp0AndVka0PriceInfoList.amount").as("amount"));
-        //operations.add(skip(Long.valueOf(pageable.getPageNumber() * pageable.getPageSize())));
-        //operations.add(limit(size));
+        operations.add(skip(Long.valueOf(pageable.getPageNumber() * pageable.getPageSize())));
+        operations.add(limit(pageable.getPageSize()));
         return mongoTemplate.aggregate(newAggregation(operations), collectionName, PriceListingByStartDate.class).getMappedResults();
     }
 
