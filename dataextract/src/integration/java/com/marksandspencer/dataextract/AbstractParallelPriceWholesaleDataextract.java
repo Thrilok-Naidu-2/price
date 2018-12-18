@@ -66,6 +66,7 @@ public abstract class AbstractParallelPriceWholesaleDataextract {
     @Before
     public void setup() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
+        clearUpTestFixure();
         requestUrl = getPath();
         parallelPriceIntegrationTestHelper.setAuthentication();
         assertEmptyCollection();
