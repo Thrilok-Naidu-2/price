@@ -15,7 +15,7 @@
               "amount": "13.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": true,
+              "markdownIndicator": false,
               "unitQty": 1,
               "unitOfPrice": "EA",
               "lastRetailPrice": "23.00"
@@ -37,7 +37,7 @@
               "amount": "13.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": true,
+              "markdownIndicator": false,
               "unitQty": 1,
               "unitOfPrice": "EA",
               "lastRetailPrice": "23.00"
@@ -60,7 +60,7 @@
               "amount": "23.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": true,
+              "markdownIndicator": false,
               "unitQty": 1,
               "unitOfPrice": "KGM",
               "lastRetailPrice": "23.00"
@@ -94,7 +94,7 @@
               "amount": "19.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": true,
+              "markdownIndicator": false,
               "unitQty": 1,
               "unitOfPrice": "EA",
               "lastRetailPrice": "23.00"

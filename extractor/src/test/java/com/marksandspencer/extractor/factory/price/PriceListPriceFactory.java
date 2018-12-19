@@ -29,10 +29,10 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
-	public static Price buildPriceWithMarkdown() {
+	public static Price buildPriceWithTpr() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyForVka0(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
 				new PriceInfoBuilder()
-						.isMarkdownPrice()
+						.isTprPrice()
 						.validTo(PriceValues.END_OF_2018)
 						.build(),
 				new PriceInfoBuilder()
@@ -42,10 +42,10 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
-	public static Price buildPriceWithMarkdownWithoutMergedPriceInfo() {
+	public static Price buildPriceWithTprWithoutMergedPriceInfo() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyWithoutMergedPriceInfo(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
 				new PriceInfoBuilder()
-						.isMarkdownPrice()
+						.isTprPrice()
 						.validTo(PriceValues.END_OF_2018)
 						.build(),
 				new PriceInfoBuilder()
@@ -198,7 +198,7 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
 				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
 				.idocNumber(PriceValues.IDOC_NUMBER_0000001688445940)
-				.isMarkdownPrice()
+				.isTprPrice()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2018).build();
 

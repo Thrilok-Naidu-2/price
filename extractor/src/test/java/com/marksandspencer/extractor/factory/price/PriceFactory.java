@@ -139,7 +139,7 @@ public class PriceFactory {
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE_2 = new PriceInfoBuilder().amount(AMOUNT_13_BIG_DECIMAL).build();
 
-	private static PriceInfo PRICE_INFO_MARKDOWN_PRICE = new PriceInfoBuilder().isMarkdownPrice().build();
+	private static PriceInfo PRICE_INFO_MARKDOWN_PRICE = new PriceInfoBuilder().isTprPrice().build();
 
 	private static PriceInfo PRICE_INFO_FULL_PRICE_WITH_MULTIPLE_CURRENCIES_IN_SAME_DATE_RANGE1 = new PriceInfoBuilder().validFrom(VALID_FROM_DATE_DEFAULT).validTo(VALID_TO_DATE_8).amount(AMOUNT_30).lastUpdated(PriceValues.CREATED_TIMESTAMP_FUTURE_DAY).buildWithMultipleCurrencies();
 

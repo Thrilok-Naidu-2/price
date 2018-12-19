@@ -125,7 +125,7 @@ public final class PriceValues {
 
     public static final String AMOUNT = "30.00";
 
-    public static final String AMOUNT_MARKDOWN = "13.00";
+    public static final String AMOUNT_TPR = "13.00";
 
     public static final String AMOUNT_MULTICURRENCY = "20.00";
     

@@ -12,12 +12,12 @@ public class StorePriceFactory extends AbstractPriceFactory {
     private static final PriceInfo STORE_PRICE_INFO = new PriceInfoBuilder().isStorePrice().build();
 
     public static Price buildPrice() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isMarkdownPrice().idocNumber(null).build());
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTprPrice().idocNumber(null).build());
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
     public static Price buildPriceWithoutMergedPriceInfo() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isMarkdownPrice().build());
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTprPrice().build());
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 

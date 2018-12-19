@@ -258,7 +258,7 @@ public class PriceHierarchyFactory {
 
 	public static PriceInfo buildVka0PriceInfo(final LocalDate startDate, final LocalDate endDate) {
 		return new PriceInfoBuilder()
-				.isMarkdownPrice()
+				.isTprPrice()
 				.validFrom(startDate)
 				.validTo(endDate)
 				.build();
@@ -297,13 +297,13 @@ public class PriceHierarchyFactory {
 		PriceInfo vka0PriceInfo1 = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2017)
 				.validTo(PriceValues.END_OF_2017)
-				.isMarkdownPrice()
+				.isTprPrice()
 				.build();
 
 		PriceInfo vka0PriceInfo2 = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2017)
 				.validTo(PriceValues.END_OF_2018)
-				.isMarkdownPrice()
+				.isTprPrice()
 				.build();
 
 		return Arrays.asList(vka0PriceInfo1, vka0PriceInfo2);
