@@ -674,7 +674,7 @@ public class PriceControllerTest {
                 .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
                 .contentType(ContentType.JSON)
                 .when()
-                .post(CURRENT_PRICE_PATH)
+                .get(CURRENT_PRICE_PATH)
                 .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON));
