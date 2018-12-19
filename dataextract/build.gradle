@@ -52,10 +52,6 @@ bootRun {
     systemProperties = System.properties
 }
 
-springBoot {
-    mainClassName = "com.marksandspencer.dataextract.Application"
-}
-
 bootJar {
     enabled = false
 }
