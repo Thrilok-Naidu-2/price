@@ -284,8 +284,15 @@ public class PriceServiceImpl implements PriceService {
 		}
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price price;
+		com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice lastRetailPrice;
 		if (nodePrice != null) {
-			price = PriceMapper.mapToLastRetailPrice(nodePrice, findValidLastRetailPrice(nodePrice, referencePriceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND), today);
+			String lastRetailPriceValue = findValidLastRetailPrice(nodePrice, referencePriceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
+			if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
+				lastRetailPrice = PriceMapper.mapToLastRetailPrice(nodePrice, lastRetailPriceValue, today);
+				price = lastRetailPrice;
+			} else {
+				price = PriceMapper.mapToCurrentPrice(nodePrice, today);
+			}
 		} else {
 			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
@@ -349,7 +356,7 @@ public class PriceServiceImpl implements PriceService {
 
 		List<com.marksandspencer.price.domain.mapper.objects.Price> retailPrice = new ArrayList<>();
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
-			nodePrices.stream().map(price -> formReferencePriceInfoList(price)).collect(Collectors.toList());
+
 			retailPrice = nodePrices.stream().map(price ->
 					PriceMapper.mapLastRetailPrice(price, findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND)))
 					.collect(Collectors.toList());
@@ -366,6 +373,8 @@ public class PriceServiceImpl implements PriceService {
 
 		}
 		return retailPrice;
+
+
 	}
 
 	@Override
@@ -378,8 +387,16 @@ public class PriceServiceImpl implements PriceService {
 		List<com.marksandspencer.price.domain.mapper.objects.current.Price> retailPrice = new ArrayList<>();
 		if (CommonUtils.hasEmptyObjects(today, today)) {
 			nodePrices.stream().map(price -> formReferencePriceInfoList(price)).collect(Collectors.toList());
-			retailPrice = nodePrices.stream().map(price ->
-					PriceMapper.mapToLastRetailPrice(price, findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND), today))
+			retailPrice = nodePrices.stream()
+					.map(price -> {
+						String lastRetailPriceValue = findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
+						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
+							return PriceMapper.mapToLastRetailPrice(price, lastRetailPriceValue , today);
+						} else {
+							return PriceMapper.mapToCurrentPrice(price, today);
+						}
+
+					})
 					.collect(Collectors.toList());
 
 		} else {
@@ -394,5 +411,8 @@ public class PriceServiceImpl implements PriceService {
 
 		}
 		return retailPrice;
+
+		
 	}
+
 }
