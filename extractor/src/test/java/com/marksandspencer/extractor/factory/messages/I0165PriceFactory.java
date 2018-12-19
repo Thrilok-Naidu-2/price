@@ -1,6 +1,12 @@
 package com.marksandspencer.extractor.factory.messages;
 
-import com.marksandspencer.extractor.domain.persistence.*;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.utils.datetime.InstantUtils;
 
@@ -10,7 +16,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class i0165PriceFactory {
+public class I0165PriceFactory {
     private static final String PRODUCT_ID_DEFAULT = "000000060121084006";
 
     private static final String NODE_ID = "0010010010010";
@@ -37,14 +43,15 @@ public class i0165PriceFactory {
 
         return price;
     }
+
     private static List<PriceHierarchy> buildPriceFromPriceInfo() {
         List<PriceHierarchy> priceHierarchyList = new ArrayList<>();
-        PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(SAP_SITE_CODE,NODE_ID,CREATED_TIMESTAMP_DEFAULT,BuildPriceByUnitOfPrice());
+        PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(SAP_SITE_CODE, NODE_ID, CREATED_TIMESTAMP_DEFAULT, buildPriceByUnitOfPrice());
         priceHierarchyList.add(priceHierarchy);
         return priceHierarchyList;
     }
 
-    private static List<PriceInfo> BuildMergedPriceInfoList() {
+    private static List<PriceInfo> buildMergedPriceInfoList() {
         List<PriceInfo> priceInfoList = new ArrayList<>();
         PriceInfo priceInfo = new PriceInfo();
 
@@ -73,7 +80,7 @@ public class i0165PriceFactory {
         return reconciliationData;
     }
 
-    private static List<PriceInfo> BuildVka0PriceInfoList() {
+    private static List<PriceInfo> buildVka0PriceInfoList() {
         List<PriceInfo> priceInfoList = new ArrayList<>();
         PriceInfo priceInfo = new PriceInfo();
 
@@ -90,26 +97,26 @@ public class i0165PriceFactory {
         return priceInfoList;
     }
 
-    private static List<PriceByCurrency> BuildPriceByCurrency() {
+    private static List<PriceByCurrency> buildPriceByCurrency() {
         List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
         PriceByCurrency priceByCurrency = new PriceByCurrency();
 
         priceByCurrency.setCurrency(CURRENCY);
-        priceByCurrency.setVka0PriceInfoList(BuildVka0PriceInfoList());
-        priceByCurrency.setMergedPriceInfoList(BuildMergedPriceInfoList());
+        priceByCurrency.setVka0PriceInfoList(buildVka0PriceInfoList());
+        priceByCurrency.setMergedPriceInfoList(buildMergedPriceInfoList());
 
         priceByCurrencyList.add(priceByCurrency);
 
         return priceByCurrencyList;
     }
 
-    private static PriceByUnitOfPrice BuildPriceByUnitOfPrice() {
+    private static PriceByUnitOfPrice buildPriceByUnitOfPrice() {
 
         PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 
         priceByUnitOfPrice.setActive(true);
         priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
-        priceByUnitOfPrice.setPriceByCurrency(BuildPriceByCurrency());
+        priceByUnitOfPrice.setPriceByCurrency(buildPriceByCurrency());
 
         return  priceByUnitOfPrice;
     }
