@@ -17,7 +17,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildSingleVka0Price() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validTo(PriceValues.END_OF_2018)
 				.build();
 
@@ -37,7 +37,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 	public static Price buildShortenedVka0Price(final int shortenedDays) {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
                 .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)
-				.isTprPrice()
+				.isTpr()
 				.validTo(PriceValues.END_OF_2018.minusDays(shortenedDays))
 				.build();
 
@@ -96,7 +96,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildVka0AndVkp0Price() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validTo(PriceValues.END_OF_2018)
 				.build();
 
@@ -121,7 +121,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildVka0AndVkp0PriceWithSameDateRange() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validTo(PriceValues.END_OF_2018)
 				.build();
 
@@ -144,7 +144,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildVka0BeforeVkp0AndValidToAfterVkp0ValidFrom() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2017)
 				.validTo(PriceValues.END_OF_2018)
 				.build();
@@ -175,7 +175,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildVka0WithDateRangeAcrossMultipleVkp0s() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2019)
 				.build();
@@ -216,7 +216,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildVka0WithFromDateEqualToVkp0AndToDateBeforeVkP0() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2018)
 				.build();
@@ -247,7 +247,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildVka0WithToDateBeforeVkp0AndFromDateAfterVkP0() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2018)
 				.build();
@@ -263,7 +263,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				.build();
 
 		final PriceInfo mergedVkp0PriceInfo2 = new PriceInfoBuilder()
-				// .isTprPrice()
+				// .isTpr()
 				.validFrom(PriceValues.END_OF_2018.plus(1, ChronoUnit.DAYS))
 				.validTo(PriceValues.END_OF_2020)
 				.build();
@@ -284,12 +284,12 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildMultipleVka0PricesOnVkp0Price() {
 		final PriceInfo vka0PriceInfo1 = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validTo(PriceValues.END_OF_2018)
 				.build();
 
 		final PriceInfo vka0PriceInfo2 = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2019)
 				.validTo(PriceValues.END_OF_2019)
 				.build();
@@ -322,14 +322,14 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildNewVkp0OverEntireDateRangeOfOldVka0AndVkp0() {
 		final PriceInfo vka0PriceInfo1 = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2019)
 				.validTo(PriceValues.END_OF_2019)
 				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
 				.build();
 
 		final PriceInfo vka0PriceInfo2 = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2020)
 				.validTo(PriceValues.END_OF_2020)
 				.isMulticurrencyPrice()
@@ -350,14 +350,14 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 //		final PriceInfo mergedVkp0PriceInfo2 = new PriceInfoBuilder()
 //				.validFrom(PriceValues.START_OF_2019)
 //				.validTo(PriceValues.END_OF_2019)
-//				.isTprPrice()
+//				.isTpr()
 //				.build();
 //
 //
 //		final PriceInfo mergedVkp0PriceInfo3 = new PriceInfoBuilder()
 //				.validFrom(PriceValues.START_OF_2020)
 //				.validTo(PriceValues.END_OF_2020)
-//				.isTprPrice()
+//				.isTpr()
 //				.build();
 
 		final PriceInfo mergedVkp0PriceInfo2 = new PriceInfoBuilder()
@@ -381,13 +381,13 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildOverLappingVkA0() {
 		final PriceInfo vka0PriceInfo1 = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.START_OF_2018)
 				.build();
 
 		final PriceInfo vka0PriceInfo2 = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2018)
 				.build();
@@ -418,7 +418,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildVkp0OverLappingVka0() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
-				.isTprPrice()
+				.isTpr()
 				.validFrom(PriceValues.START_OF_2017)
 				.validTo(PriceValues.END_OF_2018)
 				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)

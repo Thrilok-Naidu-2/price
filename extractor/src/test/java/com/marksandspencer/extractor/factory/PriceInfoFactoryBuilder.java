@@ -56,7 +56,7 @@ public class PriceInfoFactoryBuilder {
 		return new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2018)
-				.isTprPrice()
+				.isTpr()
 				.build();
 	}
 
