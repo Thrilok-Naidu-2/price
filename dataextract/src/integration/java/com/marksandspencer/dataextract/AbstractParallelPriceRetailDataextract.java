@@ -9,16 +9,19 @@ import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheReposi
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -30,10 +33,12 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties =
-        {"security.basic.enabled = false"})
+        { "security.basic.enabled = false"})
+@DirtiesContext
 @ActiveProfiles("integration")
 public abstract class AbstractParallelPriceRetailDataextract {
 
@@ -95,7 +100,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         return baseUrl + port + getDataExtractPath();
     }
 
-    @Before
+    @BeforeEach
     public void setup() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
@@ -106,7 +111,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         populateCacheCollection();
     }
 
-    @After
+    @AfterEach
     public void teardown() {
         clearUpTestFixure();
     }
