@@ -97,7 +97,7 @@ public class ResponseBuilderTest {
         when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 		when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIPPED_URL);
 
-		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, "");
 
 		OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT, TRANSACTION_ID);
 		assertEquals(expectedResponse, result);
@@ -107,11 +107,11 @@ public class ResponseBuilderTest {
 	public void createCompletedResponse() {
 		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 
-		when(dataExtractTimeUtils.getExpiryTime(dataExtractStatus)).thenReturn(EXPIRES_AT);
+		when(dataExtractTimeUtils.getExpiryTime(dataExtractStatus, "")).thenReturn(EXPIRES_AT);
 		when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 		when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIPPED_URL);
 
-		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, "");
 
 		CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CREATED_AT, EXPIRES_AT, TRANSACTION_ID);
 		assertEquals(expectedResponse, result);
@@ -122,7 +122,7 @@ public class ResponseBuilderTest {
 	public void createResponseNotImplementedForFailedStatus() {
 		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 
-		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, "");
 	}
 
 	@Test

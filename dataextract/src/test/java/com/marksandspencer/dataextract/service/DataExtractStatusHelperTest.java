@@ -158,7 +158,7 @@ public class DataExtractStatusHelperTest {
     @Test
     public void shouldNeedNewExtractAtFirstTime() {
 
-        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(null);
+        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(null, "");
 
         assertTrue(needNewExtract);
     }
@@ -167,7 +167,7 @@ public class DataExtractStatusHelperTest {
     public void shouldNeedNewExtractWhenLastGeneratedExtractFailed() {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, FAILED, EXTRACT_URL, EXTRACT_TIME, transactionId);
 
-        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
+        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus, "");
 
         assertTrue(needNewExtract);
     }
@@ -176,9 +176,9 @@ public class DataExtractStatusHelperTest {
     public void shouldNeedNewExtractWhenLastGeneratedExtractHasExpired() {
         when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, EXTRACT_URL, EXTRACT_TIME, transactionId);
-        when(extractTimeUtils.hasExpired(dataExtractStatus)).thenReturn(true);
+        when(extractTimeUtils.hasExpired(dataExtractStatus, "")).thenReturn(true);
 
-        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
+        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus, "");
 
         assertTrue(needNewExtract);
     }
@@ -187,9 +187,9 @@ public class DataExtractStatusHelperTest {
     public void shouldNotNeedNewExtractWhenLastGeneratedExtractHasNotExpired() {
         when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, EXTRACT_URL, EXTRACT_TIME, transactionId);
-        when(extractTimeUtils.hasExpired(dataExtractStatus)).thenReturn(false);
+        when(extractTimeUtils.hasExpired(dataExtractStatus, "")).thenReturn(false);
 
-        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
+        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus, "");
 
         assertFalse(needNewExtract);
     }
@@ -198,7 +198,7 @@ public class DataExtractStatusHelperTest {
     public void shouldNotNeedNewExtractIfJustStarted() {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, STARTED, EXTRACT_URL, EXTRACT_TIME, transactionId);
 
-        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
+        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus, "");
 
         assertFalse(needNewExtract);
     }
@@ -207,7 +207,7 @@ public class DataExtractStatusHelperTest {
     public void shouldNotNeedNewExtractIfInProgress() {
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, IN_PROGRESS, EXTRACT_URL, EXTRACT_TIME, transactionId);
 
-        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus);
+        final boolean needNewExtract = dataExtractStatusHelper.needNewExtract(dataExtractStatus, "");
 
         assertFalse(needNewExtract);
     }

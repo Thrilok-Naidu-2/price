@@ -195,7 +195,7 @@ public class ParallelPriceExtractControllerTest  {
         buildPriceRequest();
         setPriceRequestValidity(true);
         when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
-        when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.createResponse(dataExtractStatus, "")).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
     }
 
@@ -203,7 +203,7 @@ public class ParallelPriceExtractControllerTest  {
         buildPriceRequest();
         setPriceRequestValidity(true);
         when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
-        when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.createResponse(dataExtractStatus, "")).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
     }
 

@@ -148,11 +148,11 @@ public class ParallelDataextractServiceTest {
     }
 
     private void mockNeedNewExtractTrue() {
-        when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
+        when(statusHelper.needNewExtract(dataExtractStatus, "")).thenReturn(true);
     }
 
     private void mockNeedNewExtractFalse() {
-        when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(false);
+        when(statusHelper.needNewExtract(dataExtractStatus, "")).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(dataExtractStatus)).thenReturn(true);
     }
 

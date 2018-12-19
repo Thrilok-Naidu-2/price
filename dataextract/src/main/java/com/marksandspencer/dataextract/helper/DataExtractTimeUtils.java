@@ -44,22 +44,26 @@ public class DataExtractTimeUtils {
         return startedAt.plus(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS);
     }
 
-    public Instant getExpiryTime(DataExtractStatus dataExtractStatus) {
+    public Instant getExpiryTime(DataExtractStatus dataExtractStatus, String nameExtract) {
         if (dataExtractStatus.getExtractTime() == null) {
             return null;
         }
 
-        int expiryTime = dataExtractStatus.isPriceListByStartDate() ? processingConfig.getPriceListByStartDateExtractInterval() : processingConfig.getExtractInterval();
+        int expiryTime = processingConfig.getExtractIntervalMap().containsKey(nameExtract) ? processingConfig.getExtractIntervalMap().get(nameExtract) : processingConfig.getExtractInterval();
+
+        System.out.println("**********Expiry Time *********** : " + expiryTime);
 
         return dataExtractStatus.getExtractTime().plus(expiryTime, ChronoUnit.HOURS);
     }
 
-    public boolean hasExpired(DataExtractStatus dataExtractStatus) {
+    public boolean hasExpired(DataExtractStatus dataExtractStatus, String nameExtract) {
         notNull(dataExtractStatus.getExtractTime());
 
         Instant currentTime = getCurrentTime();
 
-        int expiryTime = dataExtractStatus.isPriceListByStartDate() ? processingConfig.getPriceListByStartDateExtractInterval() : processingConfig.getExtractInterval();
+        int expiryTime = processingConfig.getExtractIntervalMap().containsKey(nameExtract) ? processingConfig.getExtractIntervalMap().get(nameExtract) : processingConfig.getExtractInterval();
+
+        System.out.println("**********Expiry Time *********** : " + expiryTime);
 
         return ChronoUnit.HOURS.between(dataExtractStatus.getExtractTime(), currentTime) >=  expiryTime;
     }

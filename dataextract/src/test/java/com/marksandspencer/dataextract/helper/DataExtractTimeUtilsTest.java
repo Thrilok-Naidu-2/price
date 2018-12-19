@@ -56,7 +56,7 @@ public class DataExtractTimeUtilsTest {
     public void getExpiryTime() {
         Instant createdAt = Instant.now();
         dataExtractStatus.setExtractTime(createdAt);
-        Instant expiryTime = dataExtractTimeUtils.getExpiryTime(dataExtractStatus);
+        Instant expiryTime = dataExtractTimeUtils.getExpiryTime(dataExtractStatus, "");
 
         assertEquals(EXTRACT_INTERVAL, ChronoUnit.HOURS.between(createdAt, expiryTime));
     }
@@ -67,7 +67,7 @@ public class DataExtractTimeUtilsTest {
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).minus(1, ChronoUnit.SECONDS);
         dataExtractStatus.setExtractTime(extractTime);
-        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus);
+        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus, "");
 
         assertTrue(hasExpired);
     }
@@ -78,7 +78,7 @@ public class DataExtractTimeUtilsTest {
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS);
         dataExtractStatus.setExtractTime(extractTime);
-        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus);
+        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus, "");
 
         assertTrue(hasExpired);
     }
@@ -89,7 +89,7 @@ public class DataExtractTimeUtilsTest {
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).plus(1, ChronoUnit.SECONDS);
         dataExtractStatus.setExtractTime(extractTime);
-        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus);
+        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus, "");
 
         assertFalse(hasExpired);
     }
