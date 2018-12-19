@@ -98,7 +98,6 @@ public abstract class AbstractParallelPriceRetailDataextract {
     @Before
     public void setup() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
-        clearUpTestFixure();
         retailRequestUrl = getPath();
         storePriceRequestUrl = getStorePricePath();
         parallelPriceIntegrationTestHelper.setAuthentication();
