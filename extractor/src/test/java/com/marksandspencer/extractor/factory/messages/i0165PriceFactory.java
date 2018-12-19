@@ -44,7 +44,7 @@ public class i0165PriceFactory {
         return priceHierarchyList;
     }
 
-    private static List<PriceInfo> BuildMergedPriceInfoList(){
+    private static List<PriceInfo> BuildMergedPriceInfoList() {
         List<PriceInfo> priceInfoList = new ArrayList<>();
         PriceInfo priceInfo = new PriceInfo();
 
@@ -63,7 +63,7 @@ public class i0165PriceFactory {
     }
 
 
-    private static ReconciliationData reconciliationDataVka0(){
+    private static ReconciliationData reconciliationDataVka0() {
         ReconciliationData reconciliationData = new ReconciliationData();
 
         reconciliationData.setMessageId(MESSAGE_ID);
@@ -73,7 +73,7 @@ public class i0165PriceFactory {
         return reconciliationData;
     }
 
-    private static List<PriceInfo> BuildVka0PriceInfoList(){
+    private static List<PriceInfo> BuildVka0PriceInfoList() {
         List<PriceInfo> priceInfoList = new ArrayList<>();
         PriceInfo priceInfo = new PriceInfo();
 
@@ -90,7 +90,7 @@ public class i0165PriceFactory {
         return priceInfoList;
     }
 
-    private static List<PriceByCurrency> BuildPriceByCurrency(){
+    private static List<PriceByCurrency> BuildPriceByCurrency() {
         List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
         PriceByCurrency priceByCurrency = new PriceByCurrency();
 
@@ -103,7 +103,7 @@ public class i0165PriceFactory {
         return priceByCurrencyList;
     }
 
-    private static PriceByUnitOfPrice BuildPriceByUnitOfPrice(){
+    private static PriceByUnitOfPrice BuildPriceByUnitOfPrice() {
 
         PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 
