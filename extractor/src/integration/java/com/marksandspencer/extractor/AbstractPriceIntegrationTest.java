@@ -25,7 +25,6 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -50,7 +49,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
-public class PriceIntegrationTest {
+public abstract class AbstractPriceIntegrationTest {
 	@Autowired
 	private Listener listener;
 
@@ -71,13 +70,7 @@ public class PriceIntegrationTest {
 
 	private static String articleNo = "000000060121084006";
 
-	private final String priceListPriceMessage = "sample-price-pricelist.xml";
-
-	private final String storePriceMessage = "sample-price-store.xml";
-
     private static String articleNoDIRC = "000000000022335090";
-
-	private final String organisationPriceMessage = "sample-price-organisation.xml";
 
 	private final String TEST_NODE_ID = "001001001";
 
@@ -89,10 +82,10 @@ public class PriceIntegrationTest {
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
 	@Value("#{'${kafka.topic.i0020}'.split(',')}")
-	private List<String> i0020Topics;
+	protected List<String> i0020Topics;
 
 	@Value("#{'${kafka.topic.i0165}'.split(',')}")
-	private List<String> i0165Topics;
+	protected List<String> i0165Topics;
 
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
@@ -146,34 +139,12 @@ public class PriceIntegrationTest {
 		cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 
-
-	@Test
-	public void shouldSavePriceListPrice() throws Exception {
-		addMessageFromFile(priceListPriceMessage);
-		processMessage(i0020Topics.get(0));
-		assertResponseForPriceListPrice();
-	}
-
-	@Test
-	public void shouldSaveOrganisationPrice() throws Exception {
-		addMessageFromFile(organisationPriceMessage);
-		processMessage(i0020Topics.get(0));
-		assertResponseForOrganisationPrice();
-	}
-
-	@Test
-	public void shouldSaveStorePriceMessage() throws Exception {
-		addMessageFromFile(storePriceMessage);
-		processMessage(i0165Topics.get(0));
-		assertResponseForStorePrice();
-	}
-
-    private void addMessageFromFile(final String message) throws Exception {
+    protected void addMessageFromFile(final String message) throws Exception {
 		final String messageFromFile = FileUtils.readFile(message);
 		priceMessage.add(messageFromFile);
 	}
 
-	private void processMessage(String topic) throws Exception {
+	protected void processMessage(String topic) throws Exception {
 		for (String messageFromFile:priceMessage) {
 			putMessageOnKafka(topic, messageFromFile);
 			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -182,19 +153,19 @@ public class PriceIntegrationTest {
 		}
 	}
 
-	private void assertResponseForPriceListPrice() {
+	protected void assertResponseForPriceListPrice() {
 		final Price expectedPrice = PriceListPriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertResponseForOrganisationPrice() {
+	protected void assertResponseForOrganisationPrice() {
 		final Price expectedPrice = OrganisationPriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
-	private void assertResponseForStorePrice() {
+	protected void assertResponseForStorePrice() {
 		final Price expectedPrice = StorePriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
 		System.out.println(expectedPrice);
