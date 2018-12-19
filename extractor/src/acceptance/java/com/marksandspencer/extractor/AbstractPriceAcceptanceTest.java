@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.extractor.factory.messages.i0165PriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -183,6 +184,11 @@ public abstract class AbstractPriceAcceptanceTest {
 		final Price actual = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expected, actual);
 	}
+
+	protected void addI0165ToCollection() {
+        Price price = i0165PriceFactory.buildPrice();
+        priceRepository.save(price);
+    }
 
     private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
         final Javers javers = JaversBuilder.javers().build();

@@ -43,7 +43,6 @@ kafka:
     i0165: I0165
     i0036: I0036
   topics: I0020,I0165,I0036
-  test_listeningInterfaces: i0020,i0165,i0036
   listeningInterface: i0020
   group: local_priceextractor_01
   handler:
@@ -92,7 +91,7 @@ spring:
   mongodb:
     embedded:
     #  features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-    #  version: 3.6.4kafka:
+    #  version: 3.6.4
 ---
 
 spring:
