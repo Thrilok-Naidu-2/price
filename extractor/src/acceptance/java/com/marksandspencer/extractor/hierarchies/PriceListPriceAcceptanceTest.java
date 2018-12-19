@@ -40,7 +40,7 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_TPR);
         processMessages();
 
-        expect(PriceListPriceFactory.buildPriceWithMarkdown());
+        expect(PriceListPriceFactory.buildPriceWithTpr());
 
         assertActualIsExpected();
     }
