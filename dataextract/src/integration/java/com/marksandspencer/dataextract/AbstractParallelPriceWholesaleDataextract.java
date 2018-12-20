@@ -75,7 +75,7 @@ public abstract class AbstractParallelPriceWholesaleDataextract {
         clearUpTestFixure();
     }
 
-    @Test
+   // @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, requestUrl);
         assertContentValues(blobContent);

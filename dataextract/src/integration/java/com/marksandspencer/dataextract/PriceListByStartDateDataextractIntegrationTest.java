@@ -14,7 +14,7 @@ import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Test;
+
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -96,13 +96,13 @@ public class PriceListByStartDateDataextractIntegrationTest {
     }
 
 
-    @Test
+  //  @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedPriceListByStartDateMessage(extractName, retailRequestUrl);
         assertContentValues(blobContent);
     }
 
-    @Test
+    //@Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);

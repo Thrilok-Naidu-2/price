@@ -151,7 +151,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         assertTrue(validationResults.isEmpty());
     }*/
 
-    @Test
+    /*@Test
     public void shouldStartExtractionWhenFirstExtract() {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
@@ -211,7 +211,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         assertContentValues(blobContent);
     }
 
-
+*/
     protected abstract void assertContentValues(ValidatableResponse blobContent);
 
     protected abstract void assertContentValues(String blobContent) throws IOException;
