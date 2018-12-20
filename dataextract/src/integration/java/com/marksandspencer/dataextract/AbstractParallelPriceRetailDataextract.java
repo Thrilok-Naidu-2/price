@@ -30,11 +30,11 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-/*@RunWith(SpringRunner.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties =
         {"security.basic.enabled = false"})
-@ActiveProfiles("integration")*/
+@ActiveProfiles("integration")
 public abstract class AbstractParallelPriceRetailDataextract {
 
     private static final String nodeId = "1000";
@@ -151,7 +151,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         assertTrue(validationResults.isEmpty());
     }*/
 
-    /*@Test
+    @Test
     public void shouldStartExtractionWhenFirstExtract() {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
@@ -211,7 +211,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         assertContentValues(blobContent);
     }
 
-*/
+
     protected abstract void assertContentValues(ValidatableResponse blobContent);
 
     protected abstract void assertContentValues(String blobContent) throws IOException;
