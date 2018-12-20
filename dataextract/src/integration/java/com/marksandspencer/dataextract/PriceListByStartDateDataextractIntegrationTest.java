@@ -33,11 +33,11 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+/*@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties =
         {"security.basic.enabled = false"})
-@ActiveProfiles("integration")
+@ActiveProfiles("integration")*/
 public class PriceListByStartDateDataextractIntegrationTest {
 
     private static final String nodeId = "1000";
