@@ -51,8 +51,6 @@ public class DataExtractTimeUtils {
 
         int expiryTime = processingConfig.getExtractIntervalMap().containsKey(nameExtract) ? processingConfig.getExtractIntervalMap().get(nameExtract) : processingConfig.getExtractInterval();
 
-        System.out.println("**********Expiry Time *********** : " + expiryTime);
-
         return dataExtractStatus.getExtractTime().plus(expiryTime, ChronoUnit.HOURS);
     }
 
@@ -62,8 +60,6 @@ public class DataExtractTimeUtils {
         Instant currentTime = getCurrentTime();
 
         int expiryTime = processingConfig.getExtractIntervalMap().containsKey(nameExtract) ? processingConfig.getExtractIntervalMap().get(nameExtract) : processingConfig.getExtractInterval();
-
-        System.out.println("**********Expiry Time *********** : " + expiryTime);
 
         return ChronoUnit.HOURS.between(dataExtractStatus.getExtractTime(), currentTime) >=  expiryTime;
     }
