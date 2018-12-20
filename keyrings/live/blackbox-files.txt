@@ -1,1 +1,0 @@
-stackTest/src/stackTest/resources/priceservice_keystore.jks
