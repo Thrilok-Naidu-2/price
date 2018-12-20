@@ -104,9 +104,9 @@ public class PriceListByStartDateDataextractIntegrationTest {
 
     //@Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
-        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
+        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName, retailRequestUrl);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
-        parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
+        parallelPriceIntegrationTestHelper.waitForCompletion(extractName, retailRequestUrl);
         final ValidatableResponse completedMessage = parallelPriceIntegrationTestHelper.sendPriceListByStartDateRequestAssertCompletedResponse(retailRequestUrl);
         final String zippedSasUri = parallelPriceIntegrationTestHelper.getZippedSasUri(completedMessage);
         final Response blobContentZipped =
@@ -129,12 +129,12 @@ public class PriceListByStartDateDataextractIntegrationTest {
 
     protected void clearUpTestFixure() {
         deleteTestPrices();
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, retailRequestUrl);
     }
 
     protected void buildTestFixture(String nodeId) {
         createTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, nodeId);
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, retailRequestUrl);
     }
 
     private void deleteTestPrices() {

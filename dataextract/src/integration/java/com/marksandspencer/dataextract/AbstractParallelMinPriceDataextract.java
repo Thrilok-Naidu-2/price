@@ -80,12 +80,12 @@ public abstract class AbstractParallelMinPriceDataextract {
 
     protected void clearUpTestFixure() {
         deleteTestPrices();
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, minPriceRequestUrl);
     }
 
     protected void buildTestFixture(String nodeId) {
         createTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, nodeId);
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, minPriceRequestUrl);
     }
 
     private void deleteTestPrices() {

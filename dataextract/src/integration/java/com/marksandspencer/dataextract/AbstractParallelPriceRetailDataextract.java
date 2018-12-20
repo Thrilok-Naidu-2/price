@@ -123,12 +123,12 @@ public abstract class AbstractParallelPriceRetailDataextract {
     protected void clearUpTestFixure() {
         deleteTestPrices();
         clearCacheCollections();
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, retailRequestUrl);
     }
 
     protected void buildTestFixture(String nodeId) {
         createTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, nodeId);
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, retailRequestUrl);
     }
 
     protected void buildAdditionalTestFixtureForStorePrice(String nodeId, String storeNodeId) {
@@ -153,9 +153,9 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     @Test
     public void shouldStartExtractionWhenFirstExtract() {
-        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
+        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName, retailRequestUrl);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
-        parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
+        parallelPriceIntegrationTestHelper.waitForCompletion(extractName, retailRequestUrl);
 
     }
 
@@ -163,7 +163,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
     public void shouldStartExtractionWhenExtractExpired() {
         parallelPriceIntegrationTestHelper.givenExtractExpired(extractName, retailRequestUrl, TRANSACTION_ID);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
-        parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
+        parallelPriceIntegrationTestHelper.waitForCompletion(extractName, retailRequestUrl);
     }
 
     @Test
@@ -175,9 +175,9 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     @Test
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
-        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
+        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName, retailRequestUrl);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
-        parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
+        parallelPriceIntegrationTestHelper.waitForCompletion(extractName, retailRequestUrl);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertCompletedResponse(retailRequestUrl);
     }
 
@@ -197,9 +197,9 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
-        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
+        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName, retailRequestUrl);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
-        parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
+        parallelPriceIntegrationTestHelper.waitForCompletion(extractName, retailRequestUrl);
         final ValidatableResponse completedMessage = parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertCompletedResponse(retailRequestUrl);
         final String zippedSasUri = parallelPriceIntegrationTestHelper.getZippedSasUri(completedMessage);
         final Response blobContentZipped =

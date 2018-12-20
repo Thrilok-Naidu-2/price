@@ -88,12 +88,12 @@ public abstract class AbstractParallelPriceWholesaleDataextract {
 
     protected void clearUpTestFixure() {
         deleteTestPrices();
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, requestUrl);
     }
 
     protected void buildTestFixture() {
         createTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, wholesalePrices);
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, requestUrl);
     }
 
     private void deleteTestPrices() {
