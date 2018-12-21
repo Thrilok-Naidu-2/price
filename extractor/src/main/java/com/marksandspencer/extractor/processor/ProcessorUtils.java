@@ -16,7 +16,7 @@ public class ProcessorUtils {
     }
 
     private boolean isPriceListToExclude(final PriceMessage message) {
-        return configuration.getExcludedPriceLists().contains(message);
+        return configuration.getExcludedPriceLists().contains(message.getPriceList());
     }
 
 

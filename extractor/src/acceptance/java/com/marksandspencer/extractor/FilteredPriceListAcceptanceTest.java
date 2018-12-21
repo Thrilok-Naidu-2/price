@@ -19,7 +19,7 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
 
     private static final String FILENAME_PRICES_UNFILTERED_PRICE_LIST = "filters/unfiltered-price-list.xml";
 
-    private static final String FILTERED_PRICE_LIST = PriceValues.SITE_REFERENCE_ORGANISATION;
+    private static final String EXCLUDED_PRICE_LIST = PriceValues.EXCLUDED_PRICE_LIST;
 
     @Test
     public void shouldNotProcessFilteredPriceListMessage() throws Exception {
@@ -34,8 +34,7 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
     }
 
     private void mockMessageFilteringConfiguration() {
-        String filteredTopic = i0020Topics.get(0);
-        when(messageFilteringConfiguration.getExcludedPriceLists()).thenReturn(Arrays.asList(FILTERED_PRICE_LIST));
+        when(messageFilteringConfiguration.getExcludedPriceLists()).thenReturn(Arrays.asList(EXCLUDED_PRICE_LIST));
     }
 
 }
