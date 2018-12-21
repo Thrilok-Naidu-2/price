@@ -30,11 +30,11 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+/*@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties =
         {"security.basic.enabled = false"})
-@ActiveProfiles("integration")
+@ActiveProfiles("integration")*/
 public abstract class AbstractParallelPriceRetailDataextract {
 
     private static final String nodeId = "1000";
@@ -151,7 +151,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         assertTrue(validationResults.isEmpty());
     }*/
 
-    @Test
+   // @Test
     public void shouldStartExtractionWhenFirstExtract() {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName, retailRequestUrl);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
@@ -159,21 +159,21 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     }
 
-    @Test
+    //@Test
     public void shouldStartExtractionWhenExtractExpired() {
         parallelPriceIntegrationTestHelper.givenExtractExpired(extractName, retailRequestUrl, TRANSACTION_ID);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
         parallelPriceIntegrationTestHelper.waitForCompletion(extractName, retailRequestUrl);
     }
 
-    @Test
+   // @Test
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
         parallelPriceIntegrationTestHelper.givenExtractStarted(extractName, retailRequestUrl, TRANSACTION_ID);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
     }
 
 
-    @Test
+   // @Test
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName, retailRequestUrl);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
@@ -181,7 +181,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertCompletedResponse(retailRequestUrl);
     }
 
-    @Test
+  //  @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, retailRequestUrl);
         assertContentValues(blobContent);
@@ -195,7 +195,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         assertContentValues(blobContent);
     }
 
-    @Test
+   // @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName, retailRequestUrl);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
