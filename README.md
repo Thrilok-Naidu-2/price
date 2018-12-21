@@ -59,7 +59,16 @@ git config --add checkstyle.checkfile config/checkstyle/checkstyle.xml
 The project specific checkstyle/code style config can be found in the config folder.  For help on how to apply this in your IDE use [this](https://confluence.devops.mnscorp.net/display/EE/Checkstyle+with+IDEA) page. 
 
 ## Build & Deploy
-Run the build.sh script from a terminal. This will create a jar file in the build folder. Then use the run.sh script to run the jar using Java. 
+Run the build.sh script from a terminal. This will create a jar file in the build folder. Then use the run.sh script to run the jar using Java.
+
+#### Inject Nexus Password
+
+Add the nexus password from [vault](https://vault.platform.mnscorp.net/ui/vault/secrets/projects/show/mainframeservices/nexusPassword) in gradle.properties.
+```
+nexusPassword=<secret from vault>
+```
+
+It can also be injected as a command-line argument to gradle.
 
 ## Run
 To run via the command line navigate to the root folder and type `gradlew bootRun`. This script will use gradle if it is already on your machine, otherwise it will download it. The gradle task bootRun will compile, run unit tests, and start the server. You can then navigate to [http://localhost:8080/price/services](http://localhost:8080/price/services).
