@@ -35,7 +35,7 @@ dependencies {
     compile "commons-io:commons-io:2.5"
     compile "joda-time:joda-time:2.9.4"
     compile "com.marksandspencer:blob-framework:0.6"
-    compile "com.marksandspencer:common-utils:1.0.43"
+    compile "com.marksandspencer:common-utils:1.0.51"
     compile "ch.qos.logback:logback-core:1.1.11"
     compile "ch.qos.logback:logback-access:1.2.3"
     compile "net.logstash.logback:logstash-logback-encoder:4.8"

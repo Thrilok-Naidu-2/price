@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.helper;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import junit.framework.TestCase;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpResponse;
 
@@ -60,7 +59,6 @@ public class JsonUtil {
             nodeTree = objectMapper.readTree(url);
         } catch (IOException e) {
             e.printStackTrace();
-            TestCase.fail();
         }
         return nodeTree;
     }
