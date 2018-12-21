@@ -21,14 +21,14 @@ import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 
-public class ParallelMinPriceDeltaDataextractIntegrationTest extends AbstractParallelMinPriceDataextract {
+public class ParallelMinPriceDeltaDataextractIntegrationTest {//extends AbstractParallelMinPriceDataextract {
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice/deltas?nodeId=A9&updatedSince=2018-09-02T00:00:00.000Z";
 
     @Autowired
     private RetailPriceRepository retailPriceRepository;
 
-    @Override
+   // @Override
     protected String getDataExtractPath() {
         return DATA_EXTRACT_PATH;
     }

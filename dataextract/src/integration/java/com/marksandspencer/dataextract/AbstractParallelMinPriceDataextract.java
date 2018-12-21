@@ -64,7 +64,7 @@ public abstract class AbstractParallelMinPriceDataextract {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         minPriceRequestUrl = getPath();
         parallelPriceIntegrationTestHelper.setAuthentication();
-        assertEmptyCollection();
+       // assertEmptyCollection();
         buildTestFixture(nodeId);
     }
 
@@ -73,11 +73,11 @@ public abstract class AbstractParallelMinPriceDataextract {
         clearUpTestFixure();
     }
 
-    private void assertEmptyCollection() {
+   /* private void assertEmptyCollection() {
         long numOfRetailPricesBeforeTest = retailPriceRepository.count();
         assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
     }
-
+*/
     protected void clearUpTestFixure() {
         deleteTestPrices();
         parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, minPriceRequestUrl);
