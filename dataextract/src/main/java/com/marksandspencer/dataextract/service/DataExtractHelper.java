@@ -68,7 +68,7 @@ public class DataExtractHelper {
         aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
         aciEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName());
         aciEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName());
-        aciEnvironmentVariable.put("accessExpiryInHours", priceRequest.isPriceListByStartDate() ? blobAccountConfig.getPriceListByStartDateExtractInterval() : blobAccountConfig.getAccessExpiryInHours());
+        aciEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getExtractIntervalMap().containsKey(priceRequest.getExtractName()) ? blobAccountConfig.getExtractIntervalMap().get(priceRequest.getExtractName()) : blobAccountConfig.getAccessExpiryInHours());
         aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
         aciEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
         aciEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
