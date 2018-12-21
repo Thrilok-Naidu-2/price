@@ -132,9 +132,9 @@ public class ParallelPriceIntegrationTestHelper {
             }
 
             final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(extractName);
-            if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
+            if (null !=  dataExtractStatus && dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
-            } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
+            } else if (null !=  dataExtractStatus && dataExtractStatus.getExtractStatus().equals(FAILED)) {
                 fail("Extract failed");
             }
         }

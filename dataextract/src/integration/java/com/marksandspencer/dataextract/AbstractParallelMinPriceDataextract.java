@@ -63,7 +63,7 @@ public abstract class AbstractParallelMinPriceDataextract {
 
     @Before
     public void setup() {
-        extractName = parallelPriceIntegrationTestHelper.getExtractName();
+        extractName = getExtractName();
         minPriceRequestUrl = getPath();
         parallelPriceIntegrationTestHelper.setAuthentication();
        // assertEmptyCollection();
