@@ -29,6 +29,11 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
         return DATA_EXTRACT_PATH;
     }
 
+    @Override
+    protected String getExtractName() {
+        return "parallelMinPriceDataextract";
+    }
+
     protected void assertContentValues(ValidatableResponse blobContent) {
         com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
                 blobContent

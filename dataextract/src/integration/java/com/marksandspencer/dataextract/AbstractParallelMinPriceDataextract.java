@@ -35,6 +35,8 @@ public abstract class AbstractParallelMinPriceDataextract {
 
     protected abstract String getDataExtractPath();
 
+    protected abstract String getExtractName();
+
     protected String getPath() {
         return baseUrl + port + getDataExtractPath();
     }
@@ -61,7 +63,7 @@ public abstract class AbstractParallelMinPriceDataextract {
 
     @Before
     public void setup() {
-        extractName = parallelPriceIntegrationTestHelper.getExtractName();
+        extractName = getExtractName();
         minPriceRequestUrl = getPath();
         parallelPriceIntegrationTestHelper.setAuthentication();
        // assertEmptyCollection();
@@ -80,12 +82,12 @@ public abstract class AbstractParallelMinPriceDataextract {
 */
     protected void clearUpTestFixure() {
         deleteTestPrices();
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, minPriceRequestUrl);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
     }
 
     protected void buildTestFixture(String nodeId) {
         createTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, nodeId);
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName, minPriceRequestUrl);
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
     }
 
     private void deleteTestPrices() {

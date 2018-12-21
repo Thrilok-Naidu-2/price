@@ -76,12 +76,12 @@ public class ParallelPriceIntegrationTestHelper {
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
-    protected void givenFirstExtract(String extractName, String requestUrl) {
-        ensureStatusEmpty(extractName, requestUrl);
+    protected void givenFirstExtract(String extractName) {
+        ensureStatusEmpty(extractName);
     }
 
-    protected void ensureStatusEmpty(String extractName, String requestUrl) {
-        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName, requestUrl);
+    protected void ensureStatusEmpty(String extractName) {
+        final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(extractName);
         if (dataExtractStatus != null) {
             dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
         }
@@ -118,7 +118,7 @@ public class ParallelPriceIntegrationTestHelper {
         return completedMessage;
     }
 
-    protected void waitForCompletion(String extractName, String requestUrl) {
+    protected void waitForCompletion(String extractName) {
         final Instant start = getCurrentTime();
         final int waitingTimeInsSec =  processingConfig.getEstimatedTimeToCreateInSec() * 3;
         final Instant expired = start.plus(waitingTimeInsSec, ChronoUnit.SECONDS);
@@ -131,10 +131,10 @@ public class ParallelPriceIntegrationTestHelper {
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
 
-            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractNameAndExtractUrl(extractName, requestUrl);
-            if (null != dataExtractStatus && dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
+            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(extractName);
+            if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
-            } else if (null != dataExtractStatus && dataExtractStatus.getExtractStatus().equals(FAILED)) {
+            } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
                 fail("Extract failed");
             }
         }
@@ -143,13 +143,13 @@ public class ParallelPriceIntegrationTestHelper {
     }
 
     protected void givenExtractExpired(String extractName, String requestUrl, String transactionId) {
-        ensureStatusEmpty(extractName, requestUrl);
+        ensureStatusEmpty(extractName);
         final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getTimeOutsideInterval(), COMPLETED, requestUrl, Instant.now(), transactionId);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     protected void givenExtractStarted(String extractName, String requestUrl, String transactionId) {
-        ensureStatusEmpty(extractName, requestUrl);
+        ensureStatusEmpty(extractName);
         final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getCurrentTime(), STARTED, requestUrl, Instant.now(), transactionId);
         dataExtractStatus.setBlobName(blobName);
         dataExtractStatus.setZippedBlobName(zippedBlobName);
@@ -173,9 +173,9 @@ public class ParallelPriceIntegrationTestHelper {
     }
 
     public ValidatableResponse getBlobContentForCompletedMessage(String extractName, String requestUrl) throws UnsupportedEncodingException {
-        givenFirstExtract(extractName, requestUrl);
+        givenFirstExtract(extractName);
         startExtraction(requestUrl);
-        waitForCompletion(extractName, requestUrl);
+        waitForCompletion(extractName);
         final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse(requestUrl);
         final String sasUri = getSasUri(completedMessage);
         final ValidatableResponse blobContent =
@@ -187,9 +187,9 @@ public class ParallelPriceIntegrationTestHelper {
     }
 
     public ValidatableResponse getBlobContentForCompletedPriceListByStartDateMessage(String extractName, String requestUrl) throws UnsupportedEncodingException {
-        givenFirstExtract(extractName, requestUrl);
+        givenFirstExtract(extractName);
         startExtraction(requestUrl);
-        waitForCompletion(extractName, requestUrl);
+        waitForCompletion(extractName);
         final ValidatableResponse completedMessage = sendExtractRequestAndAssertCompletedResponse(requestUrl);
         final String sasUri = getSasUri(completedMessage);
         final ValidatableResponse blobContent =
