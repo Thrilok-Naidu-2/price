@@ -37,6 +37,10 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
     public List<Price> parse(final T message) {
         final List<Price> priceList = new ArrayList<>();
         final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
+        final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
+        int priceMissingArticlesCount = 0;
+        logger.info(articleSize + " Article(s) found.");
+
         Instant createdTimeStamp = message.getCreatedAt();
         String messageId = message.getMessageId();
         String iDocNumber = message.getIdocNumber();
@@ -56,7 +60,10 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
                     Price price = createPrice(pricedArticle, nodeId, reconciliationData);
                     if (isPriceWithPriceInfos(price)) {
                         priceList.add(price);
+                    } else{
+                        logger.warn("Article missing price info [" + (++priceMissingArticlesCount) + "] : productId= "+ price.getProductId());
                     }
+
                 } catch (Exception exception) {
                     logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
                 }
