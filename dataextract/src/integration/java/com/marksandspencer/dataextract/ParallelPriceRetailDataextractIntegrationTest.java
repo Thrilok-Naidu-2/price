@@ -21,7 +21,7 @@ import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 
 
-public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParallelPriceRetailDataextract {
+public class ParallelPriceRetailDataextractIntegrationTest {//extends AbstractParallelPriceRetailDataextract {
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail?nodeId=1000";
 
@@ -30,12 +30,12 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
     @Autowired
     private RetailPriceRepository retailPriceRepository;
 
-    @Override
+    //@Override
     protected String getDataExtractPath() {
         return DATA_EXTRACT_PATH;
     }
 
-    @Override
+   // @Override
     protected String getDataExtractStorePath() {
         return DATA_EXTRACT_PATH_STORE_PRICE;
     }
