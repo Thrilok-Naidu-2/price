@@ -357,8 +357,15 @@ public class PriceServiceImpl implements PriceService {
 		List<com.marksandspencer.price.domain.mapper.objects.Price> retailPrice = new ArrayList<>();
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
 
-			retailPrice = nodePrices.stream().map(price ->
-					PriceMapper.mapLastRetailPrice(price, findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND)))
+			retailPrice = nodePrices.stream()
+					.map(price -> {
+						String lastRetailPriceValue = findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
+						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
+							return PriceMapper.mapLastRetailPrice(price, lastRetailPriceValue);
+						} else {
+							return PriceMapper.mapPrice(price);
+						}
+					})
 					.collect(Collectors.toList());
 
 		} else {
@@ -366,15 +373,19 @@ public class PriceServiceImpl implements PriceService {
 			for (RetailPrice filteredPrice: prices ) {
 				for (RetailPrice refPrice: nodePrices) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
-						retailPrice.add(PriceMapper.mapLastRetailPrice(filteredPrice, findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList() , false, LAST_RETAIL_PRICE_NOT_FOUND)));
+
+						String lastRetailPriceValue = findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
+						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
+							retailPrice.add(PriceMapper.mapLastRetailPrice(filteredPrice, lastRetailPriceValue));
+						} else {
+							retailPrice.add(PriceMapper.mapPrice(filteredPrice));
+						}
 					}
 				}
 			}
 
 		}
 		return retailPrice;
-
-
 	}
 
 	@Override
@@ -402,17 +413,46 @@ public class PriceServiceImpl implements PriceService {
 		} else {
 			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, today, today)).collect(Collectors.toList());
 			for (RetailPrice filteredPrice: prices ) {
-				for (RetailPrice refPrice: nodePrices) {
+				for (RetailPrice refPrice: priceRetriever.getPrices(productIds, nodeId)) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
-						retailPrice.add(PriceMapper.mapToLastRetailPrice(filteredPrice, findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList() , false, LAST_RETAIL_PRICE_NOT_FOUND), today));
+						String lastRetailPriceValue = findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
+						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
+							retailPrice.add(PriceMapper.mapToLastRetailPrice(filteredPrice, lastRetailPriceValue , today));
+						} else {
+							retailPrice.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
+						}
 					}
 				}
 			}
 
 		}
 		return retailPrice;
-
-		
 	}
 
+	@Override
+	public List<Price> getCurrentPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
+		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
+		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
+		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
+		List<RetailPrice> prices;
+
+		List<com.marksandspencer.price.domain.mapper.objects.current.Price> retailPrice = new ArrayList<>();
+		if (CommonUtils.hasEmptyObjects(today, today)) {
+			retailPrice = nodePrices.stream()
+					.map(price -> PriceMapper.mapToCurrentPrice(price, today))
+					.collect(Collectors.toList());
+
+		} else {
+			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, today, today)).collect(Collectors.toList());
+			for (RetailPrice filteredPrice: prices ) {
+				for (RetailPrice refPrice: nodePrices) {
+					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
+						retailPrice.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
+					}
+				}
+			}
+
+		}
+		return retailPrice;
+	}
 }

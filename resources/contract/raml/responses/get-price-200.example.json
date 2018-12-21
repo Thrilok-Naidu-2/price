@@ -26,7 +26,7 @@
               "amount": "23.00",
               "conditionType": "Retail",
               "conditionTypeSap": "VKP0",
-              "markdownIndicator": false,
+              "markdownIndicator": true,
               "unitQty": 1,
               "unitOfPrice": "EA",
               "lastRetailPrice": "23.00"

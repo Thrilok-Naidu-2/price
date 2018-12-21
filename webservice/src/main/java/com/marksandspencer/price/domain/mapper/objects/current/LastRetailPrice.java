@@ -42,7 +42,7 @@ public class LastRetailPrice extends Price {
 	@Field(value = "date")
 	private LocalDate date;
 
-	@JsonProperty
+	@JsonProperty("priceByCurrency")
 	private List<LastRetailPriceByCurrency> lastRetailPriceByCurrency;
 
 	@JsonProperty
