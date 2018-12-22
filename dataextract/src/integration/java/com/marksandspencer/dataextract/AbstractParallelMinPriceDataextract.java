@@ -6,8 +6,10 @@ import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.junit.runners.MethodSorters;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
@@ -26,6 +28,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties =
         { "security.basic.enabled = false"})
 @ActiveProfiles("integration")
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public abstract class AbstractParallelMinPriceDataextract {
 
     private String baseUrl = "http://localhost:";

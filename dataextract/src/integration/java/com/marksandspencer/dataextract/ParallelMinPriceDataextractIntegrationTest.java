@@ -17,23 +17,19 @@ import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 
-public class ParallelMinPriceDataextractIntegrationTest{//} extends AbstractParallelMinPriceDataextract {
+public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallelMinPriceDataextract {
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice?nodeId=A9";
 
     @Autowired
     private RetailPriceRepository retailPriceRepository;
 
-   // @Override
+    @Override
     protected String getDataExtractPath() {
         return DATA_EXTRACT_PATH;
     }
 
-  //  @Override
-    protected String getExtractName() {
-        return "parallelMinPriceDataextract";
-    }
-
+  
     protected void assertContentValues(ValidatableResponse blobContent) {
         com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
                 blobContent
