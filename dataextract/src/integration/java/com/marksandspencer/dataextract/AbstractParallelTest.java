@@ -17,4 +17,5 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("integration")
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public abstract class AbstractParallelTest {
+    String currentTest = "minPrice";
 }

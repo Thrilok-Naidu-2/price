@@ -69,6 +69,7 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
     @After
     public void teardown() {
         clearUpTestFixure();
+        currentTest = "retailPrice";
     }
 
    /* private void assertEmptyCollection() {
