@@ -23,13 +23,8 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties =
-        { "security.basic.enabled = false"})
-@ActiveProfiles("integration")
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public abstract class AbstractParallelMinPriceDataextract {
+
+public abstract class AbstractParallelMinPriceDataextract extends AbstractParallelTest{
 
     private String baseUrl = "http://localhost:";
 
