@@ -35,8 +35,6 @@ public abstract class AbstractParallelMinPriceDataextract {
 
     protected abstract String getDataExtractPath();
 
-    protected abstract String getExtractName();
-
     protected String getPath() {
         return baseUrl + port + getDataExtractPath();
     }
