@@ -11,8 +11,10 @@ import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.Before;
+import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.junit.runners.MethodSorters;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -30,11 +32,12 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-/*@RunWith(SpringRunner.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties =
         {"security.basic.enabled = false"})
-@ActiveProfiles("integration")*/
+@ActiveProfiles("integration")
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public abstract class AbstractParallelPriceRetailDataextract {
 
     private static final String nodeId = "1000";
@@ -151,7 +154,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         assertTrue(validationResults.isEmpty());
     }*/
 
-   // @Test
+    @Test
     public void shouldStartExtractionWhenFirstExtract() {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
@@ -159,21 +162,21 @@ public abstract class AbstractParallelPriceRetailDataextract {
 
     }
 
-    //@Test
+    @Test
     public void shouldStartExtractionWhenExtractExpired() {
         parallelPriceIntegrationTestHelper.givenExtractExpired(extractName, retailRequestUrl, TRANSACTION_ID);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
         parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
     }
 
-   // @Test
+    @Test
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
         parallelPriceIntegrationTestHelper.givenExtractStarted(extractName, retailRequestUrl, TRANSACTION_ID);
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
     }
 
 
-   // @Test
+    @Test
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
@@ -181,7 +184,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertCompletedResponse(retailRequestUrl);
     }
 
-  //  @Test
+    @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, retailRequestUrl);
         assertContentValues(blobContent);
@@ -195,7 +198,7 @@ public abstract class AbstractParallelPriceRetailDataextract {
         assertContentValues(blobContent);
     }
 
-   // @Test
+    @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
