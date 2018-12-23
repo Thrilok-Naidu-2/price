@@ -22,37 +22,6 @@ startDate = startDate.replace(year=startDate.year-1,month=startDate.month-10)
 startDate = startDate + datetime.timedelta(days=-10)
 endDate = startDate + datetime.timedelta(days=14)
 
-class DexTests(TaskSet):
-    @task(3)
-    def price_retail(self):
-        lib.get_http_request(self.client,
-                             url="/api/prices/v1/dataextract/retail?nodeId=" + random.choice(retailPriceListNodelds))
-
-    @task(3)
-    def price_wholesale(self):
-        lib.get_http_request(self.client,
-                             url="/api/prices/v1/dataextract/wholesale?nodeId=" + random.choice(wholesaleNodelds))
-
-    @task(3)
-    def price_minprice(self):
-        lib.get_http_request(self.client,
-                             url="/api/prices/v1/dataextract/minPrice?nodeId=" + random.choice(minPriceNodelds))
-
-    @task(3)
-    def price_retail_deltas(self):
-        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/retail/deltas?nodeId=" + random.choice(
-            retailPriceListNodelds) + "&updatedSince=" + updatedSince.strftime('%Y-%m-%dT%H:%M:%S.000Z'))
-
-    @task(3)
-    def price_wholesale_deltas(self):
-        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/wholesale/deltas?nodeId=" + random.choice(
-            wholesaleNodelds) + "&updatedSince=" + updatedSince.strftime('%Y-%m-%dT%H:%M:%S.000Z'))
-
-    @task(3)
-    def price_minprice_deltas(self):
-        lib.get_http_request(self.client, url="/api/prices/v1/dataextract/minPrice/deltas?nodeId=" + random.choice(
-            minPriceNodelds) + "&updatedSince=" + updatedSince.strftime('%Y-%m-%dT%H:%M:%S.000Z'))
-
 
 class WebTests(TaskSet):
     def on_start(self):
@@ -136,17 +105,8 @@ class WebTests(TaskSet):
             parsed_response = json.loads(response.content)
 
 
-
-
 class WebsiteUser(HttpLocust):
     task_set = WebTests
     # simulated user will wait between executing each task (in ms)
     min_wait = 3000
     max_wait = 5000
-
-
-class DataextractUser(HttpLocust):
-    task_set = DexTests
-    # simulated user will wait between executing each task (in ms)
-    min_wait = 15000
-    max_wait = 29000

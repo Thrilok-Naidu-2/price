@@ -5,8 +5,8 @@
 /extractor/build
 /extractor/out
 .idea/
-webservice/build
-webservice/out
+*/build
+*/out
 webservice-meta/build
 webservice-meta/out
 stackTest/build
