@@ -60,8 +60,8 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
                     Price price = createPrice(pricedArticle, nodeId, reconciliationData);
                     if (isPriceWithPriceInfos(price)) {
                         priceList.add(price);
-                    } else{
-                        logger.warn("Product missing price info [" + (++priceMissingProductsCount) + "] : productId= "+ price.getProductId());
+                    } else {
+                        logger.warn("Product missing price info [" + (++priceMissingProductsCount) + "] : productId= " + price.getProductId());
                     }
 
                 } catch (Exception exception) {
