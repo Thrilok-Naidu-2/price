@@ -230,4 +230,11 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         glnToPriceListCache.setValue("21");
         glnToPriceListCacheRepository.save(glnToPriceListCache);
     }
+
+    @Test
+    private void TestEmptyCollection() {
+        clearUpTestFixure();
+        long numOfRetailPricesBeforeTest = retailPriceRepository.count();
+        assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
+    }
 }
