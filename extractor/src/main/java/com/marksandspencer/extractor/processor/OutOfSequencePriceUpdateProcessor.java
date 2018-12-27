@@ -31,7 +31,7 @@ public class OutOfSequencePriceUpdateProcessor {
 					outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
 					logger.info("Successfully updated out of sequence price *****");
 				} else {
-					logger.warn("Skipped out of sequence processing due to identical CreatedTimeStamp!!!!!");
+					logger.warn("Skipped out of sequence processing due to unique CreatedTimeStamp!!!!!");
 				}
 
 			} else {

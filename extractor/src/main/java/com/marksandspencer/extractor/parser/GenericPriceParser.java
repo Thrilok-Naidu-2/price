@@ -38,8 +38,8 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         final List<Price> priceList = new ArrayList<>();
         final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
         final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
-        int priceMissingArticlesCount = 0;
-        logger.info(articleSize + " Article(s) found.");
+        int priceMissingProductsCount = 0;
+        logger.info(articleSize + " Product(s) found.");
 
         Instant createdTimeStamp = message.getCreatedAt();
         String messageId = message.getMessageId();
@@ -61,7 +61,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
                     if (isPriceWithPriceInfos(price)) {
                         priceList.add(price);
                     } else{
-                        logger.warn("Article missing price info [" + (++priceMissingArticlesCount) + "] : productId= "+ price.getProductId());
+                        logger.warn("Product missing price info [" + (++priceMissingProductsCount) + "] : productId= "+ price.getProductId());
                     }
 
                 } catch (Exception exception) {
