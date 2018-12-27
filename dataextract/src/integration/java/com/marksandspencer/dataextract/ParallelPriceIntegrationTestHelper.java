@@ -9,6 +9,7 @@ import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.stereotype.Component;
 
 import java.io.UnsupportedEncodingException;
@@ -131,8 +132,15 @@ public class ParallelPriceIntegrationTestHelper {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
+            //should be removed if other tests are failing and add new query with status
+            DataExtractStatus dataExtractStatus = null;
+            try {
+                dataExtractStatus = dataExtractStatusRepository.findByExtractName(extractName);
+            }catch (IncorrectResultSizeDataAccessException e) {
+                dataExtractStatusRepository.deleteAll();
 
-            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(extractName);
+            }
+
             if (null !=  dataExtractStatus && dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
             } else if (null !=  dataExtractStatus && dataExtractStatus.getExtractStatus().equals(FAILED)) {
