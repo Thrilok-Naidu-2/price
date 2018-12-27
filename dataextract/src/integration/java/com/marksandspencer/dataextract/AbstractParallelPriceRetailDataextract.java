@@ -93,15 +93,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         return baseUrl + port + getDataExtractPath();
     }
 
-    @Before
-    public void setup() {
-        while(currentTest != "retailPrice"){
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
-        }
+    @Override
+    public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
         storePriceRequestUrl = getStorePricePath();
@@ -111,10 +104,10 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         populateCacheCollection();
     }
 
-    @After
+    /*@After
     public void teardown() {
         clearUpTestFixure();
-    }
+    }*/
 
    /* private void assertEmptyCollection() {
         long numOfRetailPricesBeforeTest = retailPriceRepository.count();
@@ -125,6 +118,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         return baseUrl + port + getDataExtractStorePath();
     }
 
+    @Override
     protected void clearUpTestFixure() {
         deleteTestPrices();
         clearCacheCollections();

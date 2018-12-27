@@ -57,8 +57,8 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
     @Autowired
     private ParallelPriceIntegrationTestHelper parallelPriceIntegrationTestHelper;
 
-    @Before
-    public void setup() {
+    @Override
+    public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         minPriceRequestUrl = getPath();
         parallelPriceIntegrationTestHelper.setAuthentication();
@@ -66,17 +66,17 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
         buildTestFixture(nodeId);
     }
 
-    @After
-    public void teardown() {
+   // @After
+   /* public void teardown() {
         clearUpTestFixure();
-        currentTest = "retailPrice";
-    }
+    }*/
 
    /* private void assertEmptyCollection() {
         long numOfRetailPricesBeforeTest = retailPriceRepository.count();
         assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
     }
 */
+   @Override
     protected void clearUpTestFixure() {
         deleteTestPrices();
         parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
