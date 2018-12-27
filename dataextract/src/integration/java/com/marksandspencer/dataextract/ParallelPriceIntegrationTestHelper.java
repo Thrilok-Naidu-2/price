@@ -81,6 +81,7 @@ public class ParallelPriceIntegrationTestHelper {
     }
 
     protected void ensureStatusEmpty(String extractName) {
+        dataExtractStatusRepository.deleteAll();
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(extractName);
         if (dataExtractStatus != null) {
             dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
