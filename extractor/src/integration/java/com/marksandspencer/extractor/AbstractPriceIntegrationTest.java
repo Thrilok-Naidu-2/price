@@ -87,6 +87,9 @@ public abstract class AbstractPriceIntegrationTest {
 	@Value("#{'${kafka.topic.i0165}'.split(',')}")
 	protected List<String> i0165Topics;
 
+	@Value("#{'${kafka.topic.i0036}'.split(',')}")
+	protected List<String> i0036Topics;
+
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
 

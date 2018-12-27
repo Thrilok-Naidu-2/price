@@ -11,13 +11,8 @@ public class ProcessorUtils {
     @Autowired
     private MessageFilteringConfig configuration;
 
-    public boolean isMessageOnTopicToProcess(final PriceMessage message) {
-        return !isPriceListToExclude(message);
+    public boolean isPriceListToExclude(final PriceMessage message) {
+        return !configuration.getExcludedPriceLists().contains(message.getPriceList());
     }
-
-    private boolean isPriceListToExclude(final PriceMessage message) {
-        return configuration.getExcludedPriceLists().contains(message.getPriceList());
-    }
-
 
 }

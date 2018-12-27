@@ -47,7 +47,7 @@ public class PriceMessageProcessor {
 
             logMessageIdAndIDocNumber(message);
 
-            if (processorUtils.isMessageOnTopicToProcess(message)) {
+            if (processorUtils.isPriceListToExclude(message)) {
                 List<Price> priceList = generatePriceListFromMessage(message, record.topic());
 
                 priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber());
