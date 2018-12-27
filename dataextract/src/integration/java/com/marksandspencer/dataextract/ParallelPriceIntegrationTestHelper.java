@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -132,14 +133,8 @@ public class ParallelPriceIntegrationTestHelper {
                 e.printStackTrace();
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
-            //should be removed if other tests are failing and add new query with status
-            DataExtractStatus dataExtractStatus = null;
-            try {
-                dataExtractStatus = dataExtractStatusRepository.findByExtractName(extractName);
-            }catch (IncorrectResultSizeDataAccessException e) {
-                dataExtractStatusRepository.deleteAll();
 
-            }
+            DataExtractStatus dataExtractStatus = dataExtractStatusRepository.findByExtractNameAndStatus(extractName, COMPLETED.name());
 
             if (null !=  dataExtractStatus && dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
