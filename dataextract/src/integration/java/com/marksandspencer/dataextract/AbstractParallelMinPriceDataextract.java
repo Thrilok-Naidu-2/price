@@ -72,7 +72,7 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
     }*/
 
     @Test
-    private void TestEmptyCollection() {
+    public void TestEmptyCollection() {
         clearUpTestFixure();
         long numOfRetailPricesBeforeTest = retailPriceRepository.count();
         assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
