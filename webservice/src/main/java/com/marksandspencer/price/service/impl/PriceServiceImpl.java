@@ -278,17 +278,12 @@ public class PriceServiceImpl implements PriceService {
 		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		List<PriceInfo> referencePriceInfoList = formReferencePriceInfoList(nodePrice);
 		filterPriceByActiveUnitofPrice(nodePrice);
-
-		if (!CommonUtils.isEmptyObject(today)) {
-			nodePrice = filterPriceListByDate(nodePrice, today, today);
-		}
-
 		com.marksandspencer.price.domain.mapper.objects.current.Price price;
 		com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice lastRetailPrice;
 		if (nodePrice != null) {
 			String lastRetailPriceValue = findValidLastRetailPrice(nodePrice, referencePriceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
 			if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
-				lastRetailPrice = PriceMapper.mapToLastRetailPrice(nodePrice, lastRetailPriceValue, today);
+				lastRetailPrice = PriceMapper.mapToLastRetailPrice(filterPriceListByDate(nodePrice, today, today), lastRetailPriceValue, today);
 				price = lastRetailPrice;
 			} else {
 				price = PriceMapper.mapToCurrentPrice(nodePrice, today);
@@ -411,13 +406,12 @@ public class PriceServiceImpl implements PriceService {
 					.collect(Collectors.toList());
 
 		} else {
-			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, today, today)).collect(Collectors.toList());
-			for (RetailPrice filteredPrice: prices ) {
+			for (RetailPrice filteredPrice: nodePrices ) {
 				for (RetailPrice refPrice: priceRetriever.getPrices(productIds, nodeId)) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
 						String lastRetailPriceValue = findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
 						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
-							retailPrice.add(PriceMapper.mapToLastRetailPrice(filteredPrice, lastRetailPriceValue , today));
+							retailPrice.add(PriceMapper.mapToLastRetailPrice(filterPriceListByDate(filteredPrice, today, today), lastRetailPriceValue , today));
 						} else {
 							retailPrice.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
 						}
