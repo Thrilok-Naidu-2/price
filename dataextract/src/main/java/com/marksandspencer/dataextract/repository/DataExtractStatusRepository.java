@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.repository;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
@@ -9,7 +10,7 @@ public interface DataExtractStatusRepository extends MongoRepository<DataExtract
 
     DataExtractStatus findByExtractName(String extractName);
 
-    DataExtractStatus findByExtractNameAndStatus(String extractName, String extractStatus);
+    DataExtractStatus findByExtractNameAndStatus(String extractName, ExtractStatus extractStatus);
 
     DataExtractStatus findByExtractNameAndExtractUrl(String extractName , String extractUrl);
 }
