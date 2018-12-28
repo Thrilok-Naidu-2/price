@@ -62,7 +62,6 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         requestUrl = getPath();
         parallelPriceIntegrationTestHelper.setAuthentication();
-        assertEmptyCollection();
         buildTestFixture();
     }
 
@@ -79,7 +78,9 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
         assertContentValues(blobContent);
     }
 
-    protected void assertEmptyCollection() {
+    @Test
+    public void TestEmptyCollection() {
+        clearUpTestFixure();
         long numOfRetailPricesBeforeTest = wholesalePriceRepository.count();
         assertThat(parallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
     }
