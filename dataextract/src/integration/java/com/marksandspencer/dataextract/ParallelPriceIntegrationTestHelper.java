@@ -134,7 +134,7 @@ public class ParallelPriceIntegrationTestHelper {
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
 
-            DataExtractStatus dataExtractStatus = dataExtractStatusRepository.findByExtractNameAndStatus(extractName, COMPLETED);
+            DataExtractStatus dataExtractStatus = dataExtractStatusRepository.findByExtractNameAndStatus(extractName, ExtractStatus.COMPLETED);
 
             if (null !=  dataExtractStatus && dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
