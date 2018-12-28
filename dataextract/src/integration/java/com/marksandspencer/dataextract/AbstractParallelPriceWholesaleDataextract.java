@@ -23,12 +23,8 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-/*@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties =
-        { "security.basic.enabled = false"})
-@ActiveProfiles("integration")*/
-public abstract class AbstractParallelPriceWholesaleDataextract {
+
+public abstract class AbstractParallelPriceWholesaleDataextract extends AbstractParallelTest{
 
     private String baseUrl = "http://localhost:";
 
@@ -61,8 +57,8 @@ public abstract class AbstractParallelPriceWholesaleDataextract {
 
     private String requestUrl;
 
-    @Before
-    public void setup() {
+    @Override
+    public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         requestUrl = getPath();
         parallelPriceIntegrationTestHelper.setAuthentication();
@@ -70,12 +66,14 @@ public abstract class AbstractParallelPriceWholesaleDataextract {
         buildTestFixture();
     }
 
-    @After
-    public void teardown() {
-        clearUpTestFixure();
+    @Override
+    protected void clearUpTestFixure() {
+        deleteTestPrices();
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
     }
 
-   // @Test
+
+    @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, requestUrl);
         assertContentValues(blobContent);
@@ -86,10 +84,6 @@ public abstract class AbstractParallelPriceWholesaleDataextract {
         assertThat(parallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
     }
 
-    protected void clearUpTestFixure() {
-        deleteTestPrices();
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
-    }
 
     protected void buildTestFixture() {
         createTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, wholesalePrices);
