@@ -58,6 +58,8 @@ public class ParallelDataextractServiceTest {
 
     private static final Instant START_TIMESTAMP = Instant.now().minus(1, ChronoUnit.DAYS);
 
+    private static final String NAME_DUMMY = "";
+
     PriceRequest priceRequest;
 
     DataExtractStatus dataExtractStatus;
@@ -148,11 +150,11 @@ public class ParallelDataextractServiceTest {
     }
 
     private void mockNeedNewExtractTrue() {
-        when(statusHelper.needNewExtract(dataExtractStatus, "")).thenReturn(true);
+        when(statusHelper.needNewExtract(dataExtractStatus, NAME_DUMMY)).thenReturn(true);
     }
 
     private void mockNeedNewExtractFalse() {
-        when(statusHelper.needNewExtract(dataExtractStatus, "")).thenReturn(false);
+        when(statusHelper.needNewExtract(dataExtractStatus, NAME_DUMMY)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(dataExtractStatus)).thenReturn(true);
     }
 

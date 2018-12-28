@@ -72,6 +72,8 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
+    private static final String NAME_DUMMY = "";
+
     private static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT, TRANSACTION_ID);
 
     private static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
@@ -195,7 +197,7 @@ public class ParallelPriceExtractControllerTest  {
         buildPriceRequest();
         setPriceRequestValidity(true);
         when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
-        when(responseBuilder.createResponse(dataExtractStatus, "")).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.createResponse(dataExtractStatus, NAME_DUMMY)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
     }
 
@@ -203,7 +205,7 @@ public class ParallelPriceExtractControllerTest  {
         buildPriceRequest();
         setPriceRequestValidity(true);
         when(dataExtractService.extractData(any(PriceRequest.class))).thenReturn(dataExtractStatus);
-        when(responseBuilder.createResponse(dataExtractStatus, "")).thenReturn(DUMMY_RESPONSE);
+        when(responseBuilder.createResponse(dataExtractStatus, NAME_DUMMY)).thenReturn(DUMMY_RESPONSE);
         when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
     }
 
