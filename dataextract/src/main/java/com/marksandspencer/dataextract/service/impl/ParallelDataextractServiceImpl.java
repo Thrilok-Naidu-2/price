@@ -55,10 +55,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     @Override
     public DataExtractStatus extractData(final PriceRequest priceRequest) {
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
-        if (null != priceRequest && priceRequest.isPriceListByStartDate() && null != dataExtractStatus) {
-            dataExtractStatus.setPriceListByStartDate(true);
-        }
-        if (statusHelper.needNewExtract(dataExtractStatus)) {
+        if (statusHelper.needNewExtract(dataExtractStatus, priceRequest.getExtractName())) {
             dataExtractStatus = startDataExtract(priceRequest);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
@@ -70,9 +67,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
                     dataExtractStatus.setExtractStatus(IN_PROGRESS);
                 }
             }
-            if (null != priceRequest && priceRequest.isPriceListByStartDate() && null != dataExtractStatus) {
-                dataExtractStatus.setPriceListByStartDate(true);
-            }
         }
         return dataExtractStatus;
     }
@@ -80,9 +74,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private DataExtractStatus startDataExtract(final PriceRequest priceRequest) {
         final String transactionId = generateTransactionId();
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), transactionId);
-        if (null != priceRequest && priceRequest.isPriceListByStartDate() && null != dataExtractStatus) {
-            dataExtractStatus.setPriceListByStartDate(true);
-        }
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }
@@ -90,9 +81,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private DataExtractStatus restartDataExtract(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
         final String transactionId = generateTransactionId();
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus, transactionId);
-        if (null != priceRequest && priceRequest.isPriceListByStartDate() && null != dataExtractStatus) {
-            dataExtractStatus.setPriceListByStartDate(true);
-        }
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }

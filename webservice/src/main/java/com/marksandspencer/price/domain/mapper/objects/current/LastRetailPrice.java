@@ -1,0 +1,156 @@
+package com.marksandspencer.price.domain.mapper.objects.current;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Field;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder( {
+		"productId",
+		"nodeId",
+		"sapSiteCode",
+		"date",
+		"priceByCurrency",
+		"unitOfPrice",
+		"markdownIndicator"
+        })
+public class LastRetailPrice extends Price {
+
+	@JsonProperty
+	@Id
+	private String productId;
+
+	@JsonProperty
+	private String nodeId;
+
+	@JsonProperty
+	private String sapSiteCode;
+
+	@JsonProperty
+	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+	@Field(value = "date")
+	private LocalDate date;
+
+	@JsonProperty("priceByCurrency")
+	private List<LastRetailPriceByCurrency> lastRetailPriceByCurrency;
+
+	@JsonProperty
+	@Field(value = "unitOfPrice")
+	private PriceEnums.UnitOfPrice unitOfPrice;
+
+	@JsonProperty
+	private Boolean markdownIndicator;
+
+	public String getProductId() {
+		return productId;
+	}
+
+	public void setProductId(String productId) {
+		this.productId = productId;
+	}
+
+	public String getNodeId() {
+		return nodeId;
+	}
+
+	public String getSapSiteCode() {
+		return sapSiteCode;
+	}
+
+	public void setSapSiteCode(String sapSiteCode) {
+		this.sapSiteCode = sapSiteCode;
+	}
+
+	public void setNodeId(String nodeId) {
+		this.nodeId = nodeId;
+	}
+
+	public LocalDate getDate() {
+		return date;
+	}
+
+	public void setDate(LocalDate date) {
+		this.date = date;
+	}
+
+	public List<LastRetailPriceByCurrency> getLastRetailPriceByCurrency() {
+		return lastRetailPriceByCurrency;
+	}
+
+	public void setLastRetailPriceByCurrency(final List<LastRetailPriceByCurrency> lastRetailPriceByCurrency) {
+		this.lastRetailPriceByCurrency = lastRetailPriceByCurrency;
+	}
+
+	public PriceEnums.UnitOfPrice getUnitOfPrice() {
+		return unitOfPrice;
+	}
+
+	public void setUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
+		this.unitOfPrice = unitOfPrice;
+	}
+
+	public Boolean isMarkdownIndicator() {
+		return markdownIndicator;
+	}
+
+	public void setMarkdownIndicator(Boolean markdownIndicator) {
+		this.markdownIndicator = markdownIndicator;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+
+		if (this == o) return true;
+
+		if (o == null || getClass() != o.getClass()) return false;
+
+		LastRetailPrice price = (LastRetailPrice) o;
+
+		return new EqualsBuilder()
+				.append(markdownIndicator, price.markdownIndicator)
+				.append(productId, price.productId)
+				.append(nodeId, price.nodeId)
+				.append(sapSiteCode, price.sapSiteCode)
+				.append(date, price.date)
+				.append(lastRetailPriceByCurrency, price.lastRetailPriceByCurrency)
+				.append(unitOfPrice, price.unitOfPrice)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(productId)
+				.append(nodeId)
+				.append(sapSiteCode)
+				.append(date)
+				.append(lastRetailPriceByCurrency)
+				.append(unitOfPrice)
+				.append(markdownIndicator)
+				.toHashCode();
+	}
+
+	@Override
+	public String toString() {
+		return new ToStringBuilder(this)
+				.append("productId", productId)
+				.append("nodeId", nodeId)
+				.append("sapSiteCode", sapSiteCode)
+				.append("date", date)
+				.append("lastRetailPriceByCurrency", lastRetailPriceByCurrency)
+				.append("unitOfPrice", unitOfPrice)
+				.append("markdownIndicator", markdownIndicator)
+				.toString();
+	}
+}

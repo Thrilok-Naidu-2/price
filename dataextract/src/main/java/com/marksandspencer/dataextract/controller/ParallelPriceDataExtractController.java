@@ -49,6 +49,8 @@ public class ParallelPriceDataExtractController {
 
     public static final String BAD_REQUEST_ERROR_MESSAGE = "Bad Request. Reference: ";
 
+    public static final String PRICELIST_BY_START_DATE = "PriceListByStartDate";
+
     public ParallelPriceDataExtractController(
             @Qualifier("parallelDataextractService") final ParallelDataextractService parallelDataextractService,
             @Qualifier("parallelExtractResponseBuilder") final ResponseBuilder responseBuilder,
@@ -141,17 +143,17 @@ public class ParallelPriceDataExtractController {
                 .nodeId(nodeId).url(getRequestUrl(request)).startDate(startDate).endDate(endDate)
                 .priceListByStartDateBuild();
         priceRequest.setPriceListByStartDate(true);
+        priceRequest.setExtractName(PRICELIST_BY_START_DATE);
         if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
             return getDataExtract(priceRequest);
         } else {
             return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a valid " + PriceEnums.Group.RETAIL.value() + " node ID"), HttpStatus.BAD_REQUEST);
         }
-
     }
 
     private ResponseEntity<DataExtractResponse> getDataExtract(final PriceRequest priceRequest) {
         final DataExtractStatus dataExtractStatus = parallelDataextractService.extractData(priceRequest);
-        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
+        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus, priceRequest.getExtractName());
         final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
         return new ResponseEntity<>(response, statusCode);
     }
