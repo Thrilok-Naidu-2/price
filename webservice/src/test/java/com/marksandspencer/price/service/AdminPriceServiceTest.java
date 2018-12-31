@@ -153,7 +153,7 @@ public class AdminPriceServiceTest {
     public void shouldUpdateLastUpdatedAttribute() {
         when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
         adminPriceService.updateLabelType(productId, labelType);
-        assertNotNull(priceRepository.findByProductId(productId).getLastUpdated());
+        assertNotNull(priceRepository.findByProductId(productId).getAdminPrice().getLastUpdatedTimeStamp());
     }
 
 }
