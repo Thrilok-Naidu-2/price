@@ -165,6 +165,8 @@ public final class PriceValues {
 
     public static final String NODE_ID_PRICE_LIST_WHOLESALE_41 = "41";
 
+    public static final String EXCLUDED_PRICE_LIST = "Z250";
+
     private PriceValues() {}
 
 }
