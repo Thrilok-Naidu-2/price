@@ -3,16 +3,9 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
 
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
@@ -21,10 +14,9 @@ import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
-public abstract class AbstractParallelPriceWholesaleDataextract extends AbstractParallelTest{
+public abstract class AbstractParallelPriceWholesaleDataextract extends AbstractParallelTest {
 
     private String baseUrl = "http://localhost:";
 
@@ -79,7 +71,7 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
     }
 
     @Test
-    public void TestEmptyCollection() {
+    public void testEmptyCollection() {
         clearUpTestFixure();
         long numOfRetailPricesBeforeTest = wholesalePriceRepository.count();
         assertThat(parallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
