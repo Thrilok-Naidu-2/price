@@ -171,7 +171,7 @@ public class PriceController {
 		if (null != lastRetailPrice && lastRetailPrice) {
 			return new ResponseEntity<>(priceService.getCurrentPricesByLastRetailPrice(productIds.getProductIds(), PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
 		}
-		return new ResponseEntity<>(priceService.getCurrentPrice(productIds.getProductIds().get(0), PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
+		return new ResponseEntity<>(priceService.getCurrentPrices(productIds.getProductIds(), PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
 	}
 
 }

@@ -34,4 +34,6 @@ public interface PriceService {
 
 	List<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPricesByLastRetailPrice(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today);
 
+	List<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today);
+
 }

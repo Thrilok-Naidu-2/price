@@ -56,7 +56,7 @@ public class PriceInfoFactoryBuilder {
 		return new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2018)
-				.isMarkdownPrice()
+				.isTpr()
 				.build();
 	}
 
@@ -243,7 +243,7 @@ public class PriceInfoFactoryBuilder {
 	}
 
 	public static PriceInfo buildStorePriceInfoList() {
-		return buildStorePriceInfoList(PriceValues.AMOUNT_MARKDOWN);
+		return buildStorePriceInfoList(PriceValues.AMOUNT_TPR);
 	}
 
 	public static PriceInfo buildStorePriceInfoForMultipleCurrenciesList() {

@@ -24,7 +24,7 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 	public void shouldReturnPricesForPriceListMessageWithFullPriceAndMarkdownPrice() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithFullPriceAndMarkdown());
 
-		expect(PriceListPriceFactory.buildPriceWithMarkdownWithoutMergedPriceInfo());
+		expect(PriceListPriceFactory.buildPriceWithTprWithoutMergedPriceInfo());
 
 		parseMessage();
 		assertActualIsAsExpected();

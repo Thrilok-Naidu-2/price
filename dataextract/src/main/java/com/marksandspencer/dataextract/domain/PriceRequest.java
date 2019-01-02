@@ -19,12 +19,22 @@ public class PriceRequest {
 
     private boolean priceListByStartDate;
 
+    private String extractName = "";
+
     public boolean isPriceListByStartDate() {
         return priceListByStartDate;
     }
 
     public void setPriceListByStartDate(boolean priceListByStartDate) {
         this.priceListByStartDate = priceListByStartDate;
+    }
+
+    public String getExtractName() {
+        return extractName;
+    }
+
+    public void setExtractName(String extractName) {
+        this.extractName = extractName;
     }
 
     public String getNodeId() {

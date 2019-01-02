@@ -96,7 +96,7 @@ public class DataExtractStatusHelper {
         return isOldDataExtractHeartbeat(dataExtractStatus) && isOldDataExtractTime(dataExtractStatus);
     }
 
-    public boolean needNewExtract(final DataExtractStatus dataExtractStatus) {
+    public boolean needNewExtract(final DataExtractStatus dataExtractStatus, final String nameExtract) {
         if (dataExtractStatus == null) {
             return true;
         }
@@ -109,7 +109,7 @@ public class DataExtractStatusHelper {
                 return false;
             }
             case COMPLETED: {
-                return hasExpired(dataExtractStatus);
+                return hasExpired(dataExtractStatus, nameExtract);
             }
             case FAILED: {
                 return true;
@@ -120,8 +120,8 @@ public class DataExtractStatusHelper {
         }
     }
 
-    private boolean hasExpired(final DataExtractStatus dataExtractStatus) {
-        return dataExtractTimeUtils.hasExpired(dataExtractStatus);
+    private boolean hasExpired(final DataExtractStatus dataExtractStatus, final String nameExtract) {
+        return dataExtractTimeUtils.hasExpired(dataExtractStatus, nameExtract);
     }
 
     public String getExtractName() {

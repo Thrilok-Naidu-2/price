@@ -84,6 +84,7 @@ public abstract class AbstractParallelPriceWholesaleDataextract {
     protected void assertEmptyCollection() {
         long numOfRetailPricesBeforeTest = wholesalePriceRepository.count();
         assertThat(parallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
     }
 
     protected void clearUpTestFixure() {

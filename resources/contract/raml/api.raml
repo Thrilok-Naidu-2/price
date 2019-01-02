@@ -80,8 +80,34 @@ traits: !include common/common-traits.yaml
           displayName: date
           required: false
           example: "2017-08-20"
+        lastRetailPrice:
+          displayName: lastRetailPrice
+          required: false
+          example: "true"
       securedBy: basic
       is: [with-common-error-responses-json]
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include responses/get-current-price-200.schema.json
+              example: !include responses/get-current-price-200.example.json
+    post:
+      queryParameters:
+        date:
+          displayName: date
+          required: false
+          example: "2017-08-20"
+        lastRetailPrice:
+          displayName: lastRetailPrice
+          required: false
+          example: "true"
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      body:
+        application/json:
+          type: !include requests/request-productIds.schema.json
+          example: !include requests/request-productIds.example.json
       responses:
         200:
           body:

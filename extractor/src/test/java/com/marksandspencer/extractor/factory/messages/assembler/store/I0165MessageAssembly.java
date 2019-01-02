@@ -63,7 +63,7 @@ public class I0165MessageAssembly {
 		conditionData.put("conditionType", PriceEnums.ConditionTypeSap.VKA0.toString());
 		conditionData.put("fromDate", PriceValues.START_OF_2018_ISO_DATE_STRING);
 		conditionData.put("toDate", PriceValues.END_OF_TIME_ISO_DATE_STRING);
-		conditionData.put("amount", PriceValues.AMOUNT_MARKDOWN);
+		conditionData.put("amount", PriceValues.AMOUNT_TPR);
 		conditionData.put("currencyKey", PriceValues.CURRENCY);
 		conditionData.put("quantity", PriceValues.QUANTITY);
 

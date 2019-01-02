@@ -51,7 +51,10 @@ public class PriceMessageProcessor {
                 List<Price> priceList = generatePriceListFromMessage(message, record.topic());
 
                 priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber());
+            } else {
+                logger.warn(record.topic() + " : is a filtered topic and the message doesn't contain allowed price list");
             }
+
         } finally {
             MDC.clear();
         }

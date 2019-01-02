@@ -11,7 +11,7 @@ public abstract class AbstractPriceFactory {
 
     protected static PriceInfoBuilder PRICE_INFO_FULL_PRICE = new PriceInfoBuilder();
 
-    protected static PriceInfoBuilder PRICE_INFO_MARKDOWN = new PriceInfoBuilder().isMarkdownPrice();
+    protected static PriceInfoBuilder PRICE_INFO_TPR = new PriceInfoBuilder().isTpr();
 
     protected static Price buildPrice(final Instant createdTimestamp, final String productId, final PriceHierarchy... priceHierarchies) {
         final Price price = new Price();

@@ -4,6 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 import javax.validation.constraints.NotNull;
+import java.util.HashMap;
 
 @ConfigurationProperties(prefix = "processing.parallelPriceExtract")
 @Configuration
@@ -19,6 +20,9 @@ public class ParallelExtractProcessingConfig  {
 
     @NotNull
     private int priceListByStartDateExtractInterval;
+
+    @NotNull
+    private HashMap<String, Integer> extractIntervalMap;
 
     /**
      * The estimated time of creation of a new extract. Not an exact value just a best guess. It is set based on previous runs per environment. Depends on the used dataset and the machine/environment specification.
@@ -56,5 +60,13 @@ public class ParallelExtractProcessingConfig  {
 
     public void setPriceListByStartDateExtractInterval(int priceListByStartDateExtractInterval) {
         this.priceListByStartDateExtractInterval = priceListByStartDateExtractInterval;
+    }
+
+    public HashMap<String, Integer> getExtractIntervalMap() {
+        return extractIntervalMap;
+    }
+
+    public void setExtractIntervalMap(HashMap<String, Integer> extractIntervalMap) {
+        this.extractIntervalMap = extractIntervalMap;
     }
 }

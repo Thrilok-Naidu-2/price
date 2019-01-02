@@ -68,7 +68,6 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		adminPrice.setLabelType(labelType);
 		adminPrice.setLastUpdatedTimeStamp(Instant.now());
 		price.setAdminPrice(adminPrice);
-		price.setLastUpdated(Instant.now());
 
 		if (sendAdminPriceLabelUpdateEventHub) {
 			adminPriceLabelUpdateEventHubHandler.process(price, productAdminPriceLabelList);
