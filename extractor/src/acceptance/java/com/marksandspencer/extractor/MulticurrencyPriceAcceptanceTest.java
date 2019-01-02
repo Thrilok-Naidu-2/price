@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
-import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import org.junit.Test;
 
 public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
@@ -11,8 +10,6 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
     private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE = "sample-price-pricelist-multiple-currencies-different-date-range.xml";
 
     private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE_UPDATED = "sample-price-pricelist-multiple-currencies-different-date-range-updated.xml";
-
-    private static final String FILENAME_PRICES_MULTIPLE_PRICES_STORE = "store-price-multiple-currencies.xml";
 
     private static final String FILENAME_PRICES_SINGLE_CURRENCY_GBP = "sample-price-mainchain-single-currency_gbp.xml";
 
@@ -84,16 +81,6 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
         processMessages();
 
         expect(OrganisationPriceFactory.buildUpdatedMulticurrencyPriceWithDifferentDateRanges());
-
-        assertActualIsExpected();
-    }
-
-    @Test
-    public void shouldSaveStorePriceMessageWithMultipleCurrencies() throws Exception {
-        addMessageFromFile(i0165Topics.get(0), FILENAME_PRICES_MULTIPLE_PRICES_STORE);
-        processMessages();
-
-        expect(StorePriceFactory.buildMulticurrencyPrice());
 
         assertActualIsExpected();
     }

@@ -4,11 +4,9 @@ import com.marksandspencer.extractor.configuration.MessageFilteringConfig;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import org.junit.Test;
-//import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.mock.mockito.MockBean;
 
 import java.util.Arrays;
-//import java.util.List;
 
 import static org.mockito.Mockito.when;
 
@@ -21,7 +19,7 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
 
     private static final String FILENAME_PRICES_UNFILTERED_PRICE_LIST = "filters/unfiltered-price-list.xml";
 
-    private static final String UNFILTERED_PRICE_LIST = PriceValues.SITE_REFERENCE_ORGANISATION;
+    private static final String EXCLUDED_PRICE_LIST = PriceValues.EXCLUDED_PRICE_LIST;
 
     @Test
     public void shouldNotProcessFilteredPriceListMessage() throws Exception {
@@ -36,9 +34,7 @@ public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest
     }
 
     private void mockMessageFilteringConfiguration() {
-        String filteredTopic = i0020Topics.get(0);
-        when(messageFilteringConfiguration.getAllowedPriceLists()).thenReturn(Arrays.asList(UNFILTERED_PRICE_LIST));
-        when(messageFilteringConfiguration.getFilteredTopics()).thenReturn(Arrays.asList(filteredTopic));
+        when(messageFilteringConfiguration.getExcludedPriceLists()).thenReturn(Arrays.asList(EXCLUDED_PRICE_LIST));
     }
 
 }

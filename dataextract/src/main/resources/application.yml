@@ -38,6 +38,9 @@ processing:
     maxHeartbeatAgeInSec: 120
     priceListByStartDateExtractInterval: 1
     maximumDays: 14
+    extractIntervalMap:
+      PriceListByStartDate: 1
+
 
 storage:
   blob:

@@ -61,7 +61,7 @@ public class ResponseBuilder {
         this.blobManagerZipped = blobManagerZipped;
     }
 
-    public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
+    public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus, final String extractName) {
 
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
@@ -75,7 +75,7 @@ public class ResponseBuilder {
             }
 
             case COMPLETED: {
-                return createCompletedResponse(dataExtractStatus);
+                return createCompletedResponse(dataExtractStatus, extractName);
             }
 
             case FAILED: {
@@ -142,10 +142,10 @@ public class ResponseBuilder {
         return response;
     }
 
-    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
+    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus, final String extractName) {
         CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
-        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus);
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus, extractName);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {

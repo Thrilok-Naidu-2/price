@@ -8,26 +8,14 @@ import java.util.List;
 @Configuration
 public class MessageFilteringConfig {
 
-    @Value("#{'${messageFilters.filteredTopics}'.split(',')}")
-    private List<String> filteredTopics;
+    @Value("#{'${messageFilters.excludedPriceLists}'.split(',')}")
+    private List<String> excludedPriceLists;
 
-    @Value("#{'${messageFilters.allowedPriceLists}'.split(',')}")
-    private List<String> allowedPriceLists;
-
-    public List<String> getFilteredTopics() {
-        return filteredTopics;
+    public List<String> getExcludedPriceLists() {
+        return excludedPriceLists;
     }
 
-    public void setFilteredTopics(List<String> filteredTopics) {
-        this.filteredTopics = filteredTopics;
+    public void setExcludedPriceLists(List<String> excludedPriceLists) {
+        this.excludedPriceLists = excludedPriceLists;
     }
-
-    public List<String> getAllowedPriceLists() {
-        return allowedPriceLists;
-    }
-
-    public void setAllowedPriceLists(List<String> allowedPriceLists) {
-        this.allowedPriceLists = allowedPriceLists;
-    }
-
 }

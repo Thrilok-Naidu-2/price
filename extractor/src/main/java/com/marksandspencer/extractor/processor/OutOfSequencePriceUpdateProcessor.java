@@ -29,7 +29,11 @@ public class OutOfSequencePriceUpdateProcessor {
 			if (existingPrice != null) {
 				if (!existingPrice.getCreatedTimeStamp().equals(newPrice.getCreatedTimeStamp())) {
 					outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
+					logger.info("Successfully updated out of sequence price *****");
+				} else {
+					logger.warn("Skipped out of sequence processing due to unique CreatedTimeStamp!!!!!");
 				}
+
 			} else {
 				logger.warn("Error getting existing price");
 			}
