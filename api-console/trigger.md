@@ -17,3 +17,4 @@
 * Trigger for updated date ranges on validFrom
 * Trigger for priceListByStartDate endpoint
 * Trigger for priceListByStartDate endpoint 2
+* Trigger for npm version change fix

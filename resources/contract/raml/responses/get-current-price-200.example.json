@@ -9,13 +9,8 @@
 			"amount": "10000",
 			"unitQty": "1",
 			"lastRetailPrice": "10.00"
-		},
-		{
-			"currency": "GBP",
-			"amount": "10030",
-			"unitQty": "1",
-			"lastRetailPrice": "10.00"
 		}
+
 	],
 	"unitOfPrice": "EA",
 	"markdownIndicator": false

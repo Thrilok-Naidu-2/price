@@ -54,14 +54,12 @@ documentation:
         https://confluence.platform.mnscorp.net/display/EE/Data+Extract
       Prices are periodically deleted from the database when their associated products are no longer in use; details on this are available at the Product Service.
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
-
-resourceTypes: 
+resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
 /currentRetailPrice:
   description: |
     This returns the price records of a particular product in a store on a given date:
-
     The mandatory inputs are productId, nodeId. If no date is entered default to current date.
   /{productId}/{nodeId}:
     uriParameters:
@@ -80,8 +78,34 @@ traits: !include common/common-traits.yaml
           displayName: date
           required: false
           example: "2017-08-20"
+        lastRetailPrice:
+          displayName: lastRetailPrice
+          required: false
+          example: "true"
       securedBy: basic
       is: [with-common-error-responses-json]
+      responses:
+        200:
+          body:
+            application/json:
+              type: !include responses/get-current-price-200.schema.json
+              example: !include responses/get-current-price-200.example.json
+    post:
+      queryParameters:
+        date:
+          displayName: date
+          required: false
+          example: "2017-08-20"
+        lastRetailPrice:
+          displayName: lastRetailPrice
+          required: false
+          example: "true"
+      securedBy: basic
+      is: [with-common-error-responses-json]
+      body:
+        application/json:
+          type: !include requests/request-productIds.schema.json
+          example: !include requests/request-productIds.example.json
       responses:
         200:
           body:
@@ -128,10 +152,8 @@ traits: !include common/common-traits.yaml
     -   organisation
     -   price list
     -   store
-
     The mandatory inputs are ProductID and the NodeID of the price hierarchy level (i.e. OrganisationID, PriceListID or StoreID).
     The optional inputs are start and end data if the history of the product price is not required
-
     By default the price shown here is not the actual retail price, but a price at a hierarchy level
   /{level}/{nodeId}:
     uriParameters:
@@ -379,9 +401,9 @@ traits: !include common/common-traits.yaml
             body:
               application/json:
                 type: !include responses/get-dataextract-ongoing-response.schema.json
-                example: !include responses/get-dataextract-ongoing-response.example.json    
+                example: !include responses/get-dataextract-ongoing-response.example.json
   /costPrice:
-    description: Extracting all costPrice prices 
+    description: Extracting all costPrice prices
     type: general-types
     get:
         displayName: GET_Cost_prices_extract
@@ -536,10 +558,8 @@ traits: !include common/common-traits.yaml
 /minPrice:
   description: |
     This returns the price records as set up by the user against the pricelist for Scottish minimum alcohol pricing
-
     The mandatory inputs are ProductID and the NodeID of the price hierarchy level (i.e. OrganisationID, PriceListID or StoreID).
     The optional inputs are start and end data if the history of the product price is not required
-
     By default the price shown here is not the actual retail price, but a price at a hierarchy level
   /{productId}/{level}/{nodeId}:
     uriParameters:
