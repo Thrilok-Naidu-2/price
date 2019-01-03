@@ -29,8 +29,7 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
         return DATA_EXTRACT_PATH;
     }
 
-  
-    protected void assertContentValues(ValidatableResponse blobContent) {
+      protected void assertContentValues(ValidatableResponse blobContent) {
         com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream

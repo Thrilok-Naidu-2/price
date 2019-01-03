@@ -13,6 +13,3 @@ trigger a build for zmsp changes
 trigger a build for kubepod again
 trigger a build for kubepod again
 trigger a build for kubepod again
-trigger a build for test pr
-triggering build
-
