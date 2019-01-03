@@ -12,7 +12,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.MockitoJUnitRunner;
 
 import java.util.List;
 
@@ -22,7 +22,7 @@ import static org.junit.Assert.assertThat;
 import static org.hamcrest.core.Is.is;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-import static org.mockito.Matchers.anyObject;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static java.util.Arrays.asList;
@@ -79,14 +79,14 @@ public class AdminPriceLabelUpdateEventHandlerTest {
 
 		List<ProductAdminPriceLabel> productAdminPriceLabelList = buildAdminPriceLabelAndSetHandlerValues();
 		adminPriceLabelUpdateEventHandler.sendEventMessage(productAdminPriceLabelList);
-		verify(kafkaMessageSender, times(1)).sendMessage(anyObject());
+		verify(kafkaMessageSender, times(1)).sendMessage(any());
 
 	}
 
 	@Test
 	public void testEventHandlerWhenExceptionIsThrown() throws Exception {
 		List<ProductAdminPriceLabel> productAdminPriceLabelList = buildAdminPriceLabelAndSetHandlerValues();
-		when(kafkaMessageSender.sendMessage(anyObject())).thenThrow(new Exception());
+		when(kafkaMessageSender.sendMessage(any())).thenThrow(new Exception());
 
 		try {
 			adminPriceLabelUpdateEventHandler.sendEventMessage(productAdminPriceLabelList);
