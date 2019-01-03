@@ -45,7 +45,6 @@ public class PriceMapper {
 						priceByCurrency.setCurrency(currency);
 						priceByCurrency.setAmount(priceInfo.getAmount());
 						priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
-						priceByCurrency.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : "");
 						priceByCurrencyList.add(priceByCurrency);
 					}
 					mappedPrice.setPriceByCurrency(priceByCurrencyList);
@@ -154,7 +153,7 @@ public class PriceMapper {
 		return setPriceInfoWithLastRetailPrice(priceInfo, unitOfPrice, lastRetailPrice);
 	}
 
-	public static com.marksandspencer.price.domain.mapper.objects.current.Price mapToLastRetailPrice(Price price, String lastRetailPrice, LocalDate today) {
+	public static com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice mapToLastRetailPrice(Price price, String lastRetailPrice, LocalDate today) {
 		return setCurrentPriceInfoWithLastRetailPrice(price, lastRetailPrice, today);
 	}
 
@@ -174,8 +173,8 @@ public class PriceMapper {
 		return mappedPriceInfo;
 	}
 
-	private static com.marksandspencer.price.domain.mapper.objects.current.Price setCurrentPriceInfoWithLastRetailPrice(Price price, String lastRetailPrice, LocalDate today) {
-		com.marksandspencer.price.domain.mapper.objects.current.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.current.Price();
+	private static com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice setCurrentPriceInfoWithLastRetailPrice(Price price, String lastRetailPrice, LocalDate today) {
+		com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice mappedPrice = new com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice();
 		mappedPrice.setProductId(price.getProductId());
 
 		if (price.getPriceHierarchies() != null && price.getPriceHierarchies().get(0) != null) {
@@ -196,18 +195,18 @@ public class PriceMapper {
 				if (priceByUnitOfPrice.getPriceByCurrency() != null && priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList() != null) {
 
 					String currency = priceByUnitOfPrice.getPriceByCurrency().get(0).getCurrency();
-					List<com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency> priceByCurrencyList = new ArrayList<>();
-					com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency priceByCurrency = null;
+					List<com.marksandspencer.price.domain.mapper.objects.current.LastRetailPriceByCurrency> lastRetailPriceByCurrencyList = new ArrayList<>();
+					com.marksandspencer.price.domain.mapper.objects.current.LastRetailPriceByCurrency lastRetailPriceByCurrency = null;
 
 					for (PriceInfo priceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
-						priceByCurrency = new com.marksandspencer.price.domain.mapper.objects.current.PriceByCurrency();
-						priceByCurrency.setCurrency(currency);
-						priceByCurrency.setAmount(priceInfo.getAmount());
-						priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
-						priceByCurrencyList.add(priceByCurrency);
-						priceByCurrency.setLastRetailPrice(lastRetailPrice);
+						lastRetailPriceByCurrency = new com.marksandspencer.price.domain.mapper.objects.current.LastRetailPriceByCurrency();
+						lastRetailPriceByCurrency.setCurrency(currency);
+						lastRetailPriceByCurrency.setAmount(priceInfo.getAmount());
+						lastRetailPriceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
+						lastRetailPriceByCurrency.setLastRetailPrice(lastRetailPrice);
+						lastRetailPriceByCurrencyList.add(lastRetailPriceByCurrency);
 					}
-					mappedPrice.setPriceByCurrency(priceByCurrencyList);
+					mappedPrice.setLastRetailPriceByCurrency(lastRetailPriceByCurrencyList);
 					mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
 				}
 			}

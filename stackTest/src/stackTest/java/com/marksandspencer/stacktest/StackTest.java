@@ -106,8 +106,8 @@ public class StackTest {
 
     @After
     public void tearDown() {
-        priceRepository.delete(expectedId);
-        wholesaleRepository.delete(expectedId);
+        priceRepository.deleteById(expectedId);
+        wholesaleRepository.deleteById(expectedId);
     }
 
     @Test
@@ -187,12 +187,12 @@ public class StackTest {
     }
 
     private void assertExpectedNotInDatabase() {
-        final PricePlaceholder price = priceRepository.findOne(expectedId);
+        final PricePlaceholder price = priceRepository.findById(expectedId).orElse(null);
         assertNull(price);
     }
 
     private void assertExpectedNotInWholesaleDatabase() {
-        final WholesalePricePlaceholder price = wholesaleRepository.findOne(expectedId);
+        final WholesalePricePlaceholder price = wholesaleRepository.findById(expectedId).orElse(null);
         assertNull(price);
     }
 

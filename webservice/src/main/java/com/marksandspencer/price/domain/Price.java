@@ -1,6 +1,5 @@
 package com.marksandspencer.price.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -10,7 +9,6 @@ import org.springframework.data.annotation.Id;
 
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -35,10 +33,6 @@ public abstract class Price {
     @Field(value = "adminPrice")
     private AdminPrice adminPrice;
 
-    @Field(value = "lastUpdated")
-    @JsonIgnore
-    private Instant lastUpdated;
-
     public String getProductId() {
         return productId;
     }
@@ -61,14 +55,6 @@ public abstract class Price {
 
     public void setAdminPrice(AdminPrice testprice) {
         this.adminPrice = testprice;
-    }
-
-    public Instant getLastUpdated() {
-        return lastUpdated;
-    }
-
-    public void setLastUpdated(Instant lastUpdated) {
-        this.lastUpdated = lastUpdated;
     }
 
     @Override
