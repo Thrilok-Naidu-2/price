@@ -1,9 +1,16 @@
 package com.marksandspencer.dataextract.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+//import javax.validation.constraints.NotNull;
+import java.util.HashMap;
+
 @Configuration
+@EnableConfigurationProperties
+@ConfigurationProperties(prefix = "processing.parallelpriceextract")
 public class BlobAccountConfig {
 
     @Value("${storage.blob.account.defaultEndPointProtocol}")
@@ -30,8 +37,15 @@ public class BlobAccountConfig {
     @Value("${processing.parallelpriceextract.priceListByStartDateExtractInterval}")
     private String priceListByStartDateExtractInterval;
 
-    public String getPriceListByStartDateExtractInterval() {
-        return priceListByStartDateExtractInterval;
+    //@NotNull
+    private HashMap<String, String> extractIntervalMap;
+
+    public HashMap<String, String> getExtractIntervalMap() {
+        return extractIntervalMap;
+    }
+
+    public void setExtractIntervalMap(HashMap<String, String> extractIntervalMap) {
+        this.extractIntervalMap = extractIntervalMap;
     }
 
     public String getDefaultEndPoint() {
