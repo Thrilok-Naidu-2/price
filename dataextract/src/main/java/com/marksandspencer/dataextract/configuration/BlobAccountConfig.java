@@ -5,7 +5,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-//import javax.validation.constraints.NotNull;
+import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 
 @Configuration
@@ -34,10 +34,7 @@ public class BlobAccountConfig {
     @Value("${processing.parallelpriceextract.extractInterval}")
     private String accessExpiryInHours;
 
-    @Value("${processing.parallelpriceextract.priceListByStartDateExtractInterval}")
-    private String priceListByStartDateExtractInterval;
-
-    //@NotNull
+    @NotNull
     private HashMap<String, String> extractIntervalMap;
 
     public HashMap<String, String> getExtractIntervalMap() {
