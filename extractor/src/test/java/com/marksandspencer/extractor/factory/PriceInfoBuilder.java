@@ -96,8 +96,8 @@ public class PriceInfoBuilder {
 				.messageId(PriceValues.MESSAGE_ID_STORE);
 	}
 
-	public PriceInfoBuilder isMarkdownPrice() {
-		return amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
+	public PriceInfoBuilder isTpr() {
+		return amount(new BigDecimal(PriceValues.AMOUNT_TPR))
 				.priceTypeCondition(PriceEnums.ConditionType.TPR)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
 	}

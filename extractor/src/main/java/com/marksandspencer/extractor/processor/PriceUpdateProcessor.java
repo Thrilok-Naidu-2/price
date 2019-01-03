@@ -104,6 +104,8 @@ public class PriceUpdateProcessor {
 				logger.warn("ProductId out of sequence*****");
 				if (shouldProcessOutOfSequencePrices) {
 					outOfSequencePriceUpdateProcessor.processOutOfSequencePrices(newPrice, reconciliationData);
+				} else {
+					logger.warn("ProductId out of sequence processing is switched off!!!");
 				}
 
 			}
