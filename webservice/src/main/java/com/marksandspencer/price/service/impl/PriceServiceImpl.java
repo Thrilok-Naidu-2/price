@@ -358,35 +358,20 @@ public class PriceServiceImpl implements PriceService {
 		List<RetailPrice> prices;
 
 		List<com.marksandspencer.price.domain.mapper.objects.Price> retailPrice = new ArrayList<>();
-		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
-
-			retailPrice = nodePrices.stream()
-					.map(price -> {
-						String lastRetailPriceValue = findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
-						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
-							return PriceMapper.mapLastRetailPrice(price, lastRetailPriceValue);
-						} else {
-							return PriceMapper.mapPrice(price);
-						}
-					})
-					.collect(Collectors.toList());
-
-		} else {
-			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
-			for (RetailPrice filteredPrice: prices ) {
-				for (RetailPrice refPrice: nodePrices) {
-					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
-						String lastRetailPriceValue = findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
-						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
-							retailPrice.add(PriceMapper.mapLastRetailPrice(refPrice, lastRetailPriceValue));
-						} else {
-							retailPrice.add(PriceMapper.mapPrice(refPrice));
-						}
+		prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+		for (RetailPrice filteredPrice: prices ) {
+			for (RetailPrice refPrice:  priceRetriever.getPrices(productIds, nodeId)) {
+				if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
+					String lastRetailPriceValue = findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
+					if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
+						retailPrice.add(PriceMapper.mapLastRetailPrice(refPrice, lastRetailPriceValue));
+					} else {
+						retailPrice.add(PriceMapper.mapPrice(refPrice));
 					}
 				}
 			}
-
 		}
+
 		return retailPrice;
 	}
 
