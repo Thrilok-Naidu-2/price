@@ -68,7 +68,7 @@ public class AdminPriceLabelUpdateEventHubHandlerTest {
 	@Test
 	public void testHandlerIfEventIsEmitted() throws Exception {
 		setField(adminPriceLabelUpdateEventHubHandler, BASE_URL, URL);
-		adminPriceLabelUpdateEventHubHandler.process(price, productAdminPriceLabelList);
+		adminPriceLabelUpdateEventHubHandler.process(PRODUCT_ID, productAdminPriceLabelList);
 		verify(eventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EVENT_NAME), eq(ChangeTypeEnums.UPDATE));
 	}
 
@@ -78,7 +78,7 @@ public class AdminPriceLabelUpdateEventHubHandlerTest {
 		doThrow(new IOException()).when(eventHubService).sendEvent(any(EventMetaData.class), anyString(), any(ChangeTypeEnums.class));
 
 		try {
-			adminPriceLabelUpdateEventHubHandler.process(price, productAdminPriceLabelList);
+			adminPriceLabelUpdateEventHubHandler.process(PRODUCT_ID, productAdminPriceLabelList);
 			fail();
 		} catch (EventMessageHandlerException e) {
 			assertEquals("Error occurred while processing the admin price label update request for Product", e.getMessage());

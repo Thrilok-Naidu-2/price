@@ -1,23 +1,14 @@
 package com.marksandspencer.price.repository;
 
-import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.exception.DataAccessException;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DBCollection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
 import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.query.Criteria;
-import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Component;
 
-import java.sql.Date;
 import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
 
 @Component
 public class AdminPriceRepositoryImpl implements AdminPriceRepository {

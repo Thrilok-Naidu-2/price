@@ -12,15 +12,10 @@ import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHubHandler;
 import com.marksandspencer.price.repository.AdminPriceRepositoryImpl;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.AdminPriceService;
-import com.mongodb.BasicDBObject;
-import com.mongodb.DBCollection;
-import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -61,9 +56,9 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 
 	@Override
 	public MessageResponse updateLabelType(final String productId, final String labelType) {
-		//final RetailPrice price = getPriceByProductId(productId);
-		//initializeAdminPriceToPrice(price);
-		//AdminPrice adminPrice = price.getAdminPrice();
+		if (priceRepository.findByProductId(productId) == null) {
+			throw new NoPriceFoundException("Product with id " + productId + " could not be found.");
+		}
 		List<ProductAdminPriceLabel> productAdminPriceLabelList = createProductAdminPriceLabelList(productId, labelType);
 		if (AdminPrice.LabelType.fromValue(labelType) == null) {
 			throw new IllegalArgumentException(labelType + " is not a supported label type.");
@@ -73,15 +68,11 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 			ExecutorService executor = Executors.newSingleThreadExecutor();
 			executor.submit(kafkaCaller);
 		}
-//		adminPrice.setLabelType(labelType);
-//		adminPrice.setLastUpdatedTimeStamp(Instant.now());
-//		price.setAdminPrice(adminPrice);
 
 		if (sendAdminPriceLabelUpdateEventHub) {
 			adminPriceLabelUpdateEventHubHandler.process(productId, productAdminPriceLabelList);
 		}
 		adminPriceRepositoryImpl.updateAdminPrice(productId, labelType);
-		//priceRepository.save(price);
 		return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);
 	}
 
@@ -92,8 +83,6 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		productAdminPriceLabelList.add(productAdminPriceLabel);
 		return productAdminPriceLabelList;
 	}
-
-
 
 
 	private RetailPrice getPriceByProductId(final String productId) {
