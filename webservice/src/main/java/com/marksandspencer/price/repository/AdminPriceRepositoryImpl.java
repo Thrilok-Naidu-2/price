@@ -1,0 +1,59 @@
+package com.marksandspencer.price.repository;
+
+import com.marksandspencer.price.domain.RetailPrice;
+import com.marksandspencer.price.exception.DataAccessException;
+import com.mongodb.BasicDBObject;
+import com.mongodb.DBCollection;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.stereotype.Component;
+
+import java.sql.Date;
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+
+@Component
+public class AdminPriceRepositoryImpl implements AdminPriceRepository {
+
+	private final MongoTemplate mongoTemplate;
+
+	@Value("${spring.data.mongodb.collectionName}")
+	private String collectionName;
+
+	@Autowired
+	public AdminPriceRepositoryImpl(final MongoTemplate mongoTemplate) {
+		this.mongoTemplate = mongoTemplate;
+	}
+
+	public void updateAdminPrice(String productId, String labelType) {
+		try {
+
+			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
+
+			final BasicDBObject queryDbo = new BasicDBObject();
+			queryDbo.append("_id", productId);
+
+			final BasicDBObject adminDbo = new BasicDBObject();
+			final BasicDBObject adminRootDbo = new BasicDBObject();
+			final BasicDBObject adminUpdateDbo = new BasicDBObject();
+
+			adminDbo.put("labelType", labelType);
+			adminDbo.put("lastUpdatedTimeStamp", java.util.Date.from(Instant.now()));
+			adminRootDbo.put("adminPrice", adminDbo);
+			adminUpdateDbo.append("$set", adminRootDbo);
+			priceCollection.update(queryDbo, adminUpdateDbo);
+
+
+		} catch (Exception exception) {
+			throw new DataAccessException("Exception while updating price", exception);
+		}
+
+	}
+}
