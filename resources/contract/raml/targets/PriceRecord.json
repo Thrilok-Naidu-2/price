@@ -59,7 +59,8 @@
 											"enum": [
 												"KGM",
 												"EA",
-												"UNKNOWN"
+												"UNKNOWN",
+												"LITRE"
 											]
 										},
 										"markdownIndicator": {
