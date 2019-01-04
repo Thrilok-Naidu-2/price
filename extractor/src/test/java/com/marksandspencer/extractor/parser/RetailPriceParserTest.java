@@ -11,7 +11,7 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 
 	@Test
 	public void shouldReturnPriceForOrganisationMessage() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleOrganisationData(messageTypes));
+		usingMessage(i0020MessageAssembly.assembleOrganisationData());
 
 		expect(OrganisationPriceFactory.buildPriceWithoutMergedPriceInfo());
 
@@ -22,9 +22,9 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 
 	@Test
 	public void shouldReturnPricesForPriceListMessageWithFullPriceAndMarkdownPrice() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleDataWithFullPriceAndMarkdown(messageTypes));
+		usingMessage(i0020MessageAssembly.assembleDataWithFullPriceAndMarkdown());
 
-		expect(PriceListPriceFactory.buildPriceWithMarkdownWithoutMergedPriceInfo());
+		expect(PriceListPriceFactory.buildPriceWithTprWithoutMergedPriceInfo());
 
 		parseMessage();
 		assertActualIsAsExpected();
@@ -32,7 +32,7 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 
 	@Test
 	public void shouldReturnPriceForPriceListMessageWithFullPrice() throws Exception {
-		usingMessage(i0020MessageAssembly.assemblePriceListData(messageTypes));
+		usingMessage(i0020MessageAssembly.assemblePriceListData());
 
 		expect(PriceListPriceFactory.buildPriceWithoutMergedPriceInfo());
 
@@ -42,7 +42,7 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 
 	@Test
 	public void shouldReturnPriceForOrganisationMessageWithMultipleCurrencies() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleOrganisationDataWithMultipleCurrencies(messageTypes));
+		usingMessage(i0020MessageAssembly.assembleOrganisationDataWithMultipleCurrencies());
 
 		expect(OrganisationPriceFactory.buildMulticurrencyPriceWithoutMergedPriceInfo());
 

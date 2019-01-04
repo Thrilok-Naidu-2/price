@@ -61,7 +61,7 @@ public class ResponseBuilder {
         this.blobManagerZipped = blobManagerZipped;
     }
 
-    public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
+    public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus, final String extractName) {
 
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
@@ -75,7 +75,7 @@ public class ResponseBuilder {
             }
 
             case COMPLETED: {
-                return createCompletedResponse(dataExtractStatus);
+                return createCompletedResponse(dataExtractStatus, extractName);
             }
 
             case FAILED: {
@@ -132,24 +132,26 @@ public class ResponseBuilder {
         final Instant startedAt = dataExtractStatus.getExtractTime();
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
+        final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
             response = (OngoingResponse) getParallelPriceResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , heartbeat , expectedAt, null);
         } else {
-            response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
+            response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt, transactionId);
         }
 
         return response;
     }
 
-    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
+    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus, final String extractName) {
         CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
-        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus, extractName);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
+        final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
             response = (CompletedResponse) getParallelPriceResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
         } else {
-            response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
+            response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt, transactionId);
         }
         return response;
     }
@@ -157,11 +159,12 @@ public class ResponseBuilder {
     private DataExtractResponse getParallelPriceResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
         final String uncompressedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName());
         final String zippedSharedAccessUrl = parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName());
+        final String transactionId = dataExtractStatus.getTransactionId();
         DataExtractResponse response = null;
         if (StringUtils.equals(responseType , ONGOING_STATUS)) {
-            response = new OngoingResponse(extractStatus, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expectedAt);
+            response = new OngoingResponse(extractStatus, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expectedAt, transactionId);
         } else if (StringUtils.equals(responseType , COMPLETED_STATUS)) {
-            response = new CompletedResponse(ExtractStatus.COMPLETED, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expiresAt);
+            response = new CompletedResponse(ExtractStatus.COMPLETED, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expiresAt, transactionId);
         }
         return response;
 

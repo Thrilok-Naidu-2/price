@@ -32,6 +32,7 @@ import java.util.concurrent.TimeUnit;
 
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -104,6 +105,14 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
+    public void shouldNotUpdateAdminPriceWhenNoProductExists() throws InterruptedException, ParseException {
+        addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
+        getUpdateEventResultSet();
+		assertNull(price);
+
+    }
+
+    @Test
     public void shouldCreateAdminFromKafkaMessage() throws InterruptedException, ParseException {
         createTestPriceDataWithoutAdmin();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
@@ -133,5 +142,7 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(price.getAdminPrice().getLabelType(), "N");
         assertEquals(price.getAdminPrice().getLastUpdatedTimeStamp(), Instant.parse(EVENT_TIME));
     }
+
+
 
 }

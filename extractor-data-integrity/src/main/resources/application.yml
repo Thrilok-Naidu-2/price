@@ -10,7 +10,6 @@ spring:
   data:
     mongodb:
       host: localhost
-      port: 27017
       database: regDB
       priceCollectionName: Price_v21
       wholeSalePriceCollectionName: Price_Wholesale_v2
@@ -27,6 +26,8 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
+#To disable set to OFF
+logging.level.extractor-dataintegrity-service-aop: TRACE
 
 kafka:
   bootstrap-server: localhost:9092
@@ -42,23 +43,26 @@ server:
 
 ---
 spring:
-  profiles: acceptanceTest
-  data:
-    mongodb:
-      port: 27017
-      database: stage-es-0001
-      authentication-database: admin
-      priceCollectionName: Price_v11
-      wholeSalePriceCollectionName: Price_Wholesale_v2
+  profiles: test
+  mongodb:
+    host: localhost
+    database: regDB
+    embedded:
+      #features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      #version: 3.6.4
 
+mocked:
+  data: false
 
 ---
+
+
 spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0002-shard-0
       username: botman
       database: stage-es-0001
       authentication-database: admin
@@ -82,8 +86,8 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001
       authentication-database: admin
@@ -97,7 +101,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0882_dev
-  group: dev_pricedataintegrityextractor_1
+  group: dev_pricedataintegrityextractor_3
   concurrency: 2
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
@@ -107,8 +111,8 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
+      replicaset: prod-es-azure-eun-0001-shard-0
       username: botman
       database: prod-es-0001
       authentication-database: admin
@@ -122,7 +126,7 @@ kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0882
-  group: prod_pricedataintegrityextractor
+  group: prod_pricedataintegrityextractor_1
   concurrency: 2
   handler:
     baseProductUrl: dataintegrity-service.prod.services.mnscorp.net

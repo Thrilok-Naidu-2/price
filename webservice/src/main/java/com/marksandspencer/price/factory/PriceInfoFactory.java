@@ -5,6 +5,8 @@ import com.marksandspencer.price.domain.PriceInfo;
 
 import java.time.LocalDate;
 
+
+
 public class PriceInfoFactory {
 
     public static PriceInfo createPriceInfo() {
@@ -29,6 +31,18 @@ public class PriceInfoFactory {
         priceInfo2.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo2.setMarkdownIndicator(false);
         return priceInfo2;
+    }
+
+    public static PriceInfo createPriceInfoZmsp() {
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount("10000");
+        priceInfo.setUnitQty(1);
+        priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
+        priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
+        priceInfo.setConditionType(PriceEnums.ConditionType.MinPrice);
+        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.ZMSP);
+        priceInfo.setMarkdownIndicator(false);
+        return priceInfo;
     }
 
 }

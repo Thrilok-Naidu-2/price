@@ -96,8 +96,8 @@ public class PriceInfoBuilder {
 				.messageId(PriceValues.MESSAGE_ID_STORE);
 	}
 
-	public PriceInfoBuilder isMarkdownPrice() {
-		return amount(new BigDecimal(PriceValues.AMOUNT_MARKDOWN))
+	public PriceInfoBuilder isTpr() {
+		return amount(new BigDecimal(PriceValues.AMOUNT_TPR))
 				.priceTypeCondition(PriceEnums.ConditionType.TPR)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
 	}
@@ -159,7 +159,7 @@ public class PriceInfoBuilder {
 
 	public PriceInfoBuilder isZmspPrice() {
 		return amount(new BigDecimal(PriceValues.AMOUNT))
-				.priceTypeCondition(PriceEnums.ConditionType.NOT_DEFINED)
+				.priceTypeCondition(PriceEnums.ConditionType.MinPrice)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.ZMSP);
 	}
 }

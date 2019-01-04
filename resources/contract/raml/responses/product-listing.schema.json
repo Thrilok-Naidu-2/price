@@ -47,7 +47,8 @@
           "type": "string",
           "enum": [
             "Retail",
-            "TPR"
+            "TPR",
+            "MinPrice"
           ]
         },
         "amount": {

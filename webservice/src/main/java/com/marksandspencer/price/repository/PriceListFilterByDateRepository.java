@@ -13,6 +13,7 @@ import org.springframework.data.mongodb.core.aggregation.AggregationOperation;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,11 +22,12 @@ import java.util.List;
 
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.project;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
-import static org.springframework.data.mongodb.core.aggregation.Aggregation.limit;
-import static org.springframework.data.mongodb.core.aggregation.Aggregation.skip;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.newAggregation;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.unwind;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.count;
+import static org.springframework.data.mongodb.core.aggregation.Aggregation.limit;
+import static org.springframework.data.mongodb.core.aggregation.Aggregation.skip;
+
 
 @Repository
 public class PriceListFilterByDateRepository {
@@ -38,14 +40,13 @@ public class PriceListFilterByDateRepository {
     private String collectionName;
 
     public Page<PriceListingByStartDate> findBynodeIdInAndStartDate(final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+        Instant validFromDate = DateUtils.parseLocalDateToInstant(startDate);
+        final Instant end = DateUtils.parseLocalDateToInstant(endDate);
         final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperations(nodeId,
-                Date.from(DateUtils.parseLocalDateToInstant(startDate)), Date.from(DateUtils.parseLocalDateToInstant(endDate)));
+                    Date.from(validFromDate), Date.from(end));
 
-        final List<PriceListingByStartDate> priceInfoList = getPriceInfoList(unwindAndMatchOperations, pageable);
-        //final long totalCount = getTotalCount(unwindAndMatchOperations);
-        final long totalCount = 0;
-
-        return new PageImpl<>(priceInfoList, pageable, totalCount);
+        final List<PriceListingByStartDate> priceListingByStartDate = getPriceInfoList(unwindAndMatchOperations, pageable);
+        return new PageImpl<>(priceListingByStartDate, pageable, 0);
     }
 
     private List<PriceListingByStartDate> getPriceInfoList(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {

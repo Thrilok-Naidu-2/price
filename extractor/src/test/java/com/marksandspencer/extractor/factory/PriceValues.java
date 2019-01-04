@@ -125,7 +125,7 @@ public final class PriceValues {
 
     public static final String AMOUNT = "30.00";
 
-    public static final String AMOUNT_MARKDOWN = "13.00";
+    public static final String AMOUNT_TPR = "13.00";
 
     public static final String AMOUNT_MULTICURRENCY = "20.00";
     
@@ -164,6 +164,8 @@ public final class PriceValues {
     public static final String NODE_ID_PRICE_LIST_WHOLESALE = "31";
 
     public static final String NODE_ID_PRICE_LIST_WHOLESALE_41 = "41";
+
+    public static final String EXCLUDED_PRICE_LIST = "Z250";
 
     private PriceValues() {}
 

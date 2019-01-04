@@ -55,6 +55,7 @@ public class PriceEnums {
 
 		RETAIL("RETAIL"),
 		TPR("TPR"),
+		MinPrice("MinPrice"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
 		private String value;
@@ -222,45 +223,4 @@ public class PriceEnums {
 
 	}
 
-	public enum AssortmentListIndicator {
-
-		MODI("MODI"),
-		DIRC("DIRC"),
-		INIT("INIT"),
-		NOT_DEFINED(PriceEnums.NOT_DEFINED);
-
-		private String value;
-
-		private static final Map<String, AssortmentListIndicator> CONSTANTS = new HashMap<>();
-
-		static {
-			for (AssortmentListIndicator assortmentListIndicator : values()) {
-				CONSTANTS.put(assortmentListIndicator.value, assortmentListIndicator);
-			}
-		}
-
-		AssortmentListIndicator(final String value) {
-			this.value = value;
-		}
-
-		@JsonCreator
-		public static AssortmentListIndicator fromValue(final String value) {
-			final AssortmentListIndicator constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
-
-		@JsonValue
-		public String value() {
-			return value;
-		}
-
-		@Override
-		public String toString() {
-			return value;
-		}
-	}
 }

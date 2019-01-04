@@ -57,9 +57,8 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
     @Test
     public void shouldSavePrice_PriceListStore() throws Exception {
+        addI0165ToCollection();
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
-        addMessageFromFile(i0165Topics.get(0), FILENAME_PRICES_STORE);
-
         processMessages();
 
         expect(MultipleHierarchyPriceFactory.getPriceListAndStorePrice());

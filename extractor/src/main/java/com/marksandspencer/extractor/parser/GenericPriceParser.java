@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.component.PriceEnumUtil;
-import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.kafka.PriceCondition;
 import com.marksandspencer.extractor.domain.kafka.PriceConditionValue;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
@@ -19,7 +18,6 @@ import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.stereotype.Component;
 
@@ -34,40 +32,40 @@ import java.util.stream.Collectors;
 @ComponentScan(value = {"com.marksandspencer.utils"})
 public abstract class GenericPriceParser<T extends PriceMessage> {
 
-    @Autowired
-    private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
-
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public List<Price> parse(final T message) {
         final List<Price> priceList = new ArrayList<>();
-        if (hasAssortmentListIndicatorsToParse()) {
-            final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
-            Instant createdTimeStamp = message.getCreatedAt();
-            String messageId = message.getMessageId();
-            String iDocNumber = message.getIdocNumber();
-            for (final PricedArticle pricedArticle : pricedArticleList) {
-                if (isAssortmentListIndicatorToParse(pricedArticle.getAssortmentListChangeIndicator())) {
-                    String nodeId = null;
-                    try {
-                        nodeId = getNodeId(pricedArticle);
-                    } catch (Exception exception) {
-                        throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+        final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
+        final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
+        int priceMissingProductsCount = 0;
+        logger.info(articleSize + " Product(s) found.");
+
+        Instant createdTimeStamp = message.getCreatedAt();
+        String messageId = message.getMessageId();
+        String iDocNumber = message.getIdocNumber();
+        for (final PricedArticle pricedArticle : pricedArticleList) {
+            String nodeId = null;
+            try {
+                nodeId = getNodeId(pricedArticle);
+            } catch (Exception exception) {
+                throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+            }
+            if (nodeId != null) {
+                try {
+                    ReconciliationData reconciliationData = new ReconciliationData();
+                    reconciliationData.setLastUpdated(createdTimeStamp);
+                    reconciliationData.setMessageId(messageId);
+                    reconciliationData.setIdocNumber(iDocNumber);
+                    Price price = createPrice(pricedArticle, nodeId, reconciliationData);
+                    if (isPriceWithPriceInfos(price)) {
+                        priceList.add(price);
+                    } else {
+                        logger.warn("Product missing price info [" + (++priceMissingProductsCount) + "] : productId= " + price.getProductId());
                     }
-                    if (nodeId != null) {
-                        try {
-                            ReconciliationData reconciliationData = new ReconciliationData();
-                            reconciliationData.setLastUpdated(createdTimeStamp);
-                            reconciliationData.setMessageId(messageId);
-                            reconciliationData.setIdocNumber(iDocNumber);
-                            Price price = createPrice(pricedArticle, nodeId, reconciliationData);
-                            if (isPriceWithPriceInfos(price)) {
-                                priceList.add(price);
-                            }
-                        } catch (Exception exception) {
-                            logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
-                        }
-                    }
+
+                } catch (Exception exception) {
+                    logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
                 }
             }
         }
@@ -210,17 +208,6 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
         }
 
         return priceInfoList;
-    }
-
-    private boolean hasAssortmentListIndicatorsToParse() {
-        final List<PriceEnums.AssortmentListIndicator> assortmentListIndicatorsToParse = assortmentListIndicatorConfig.getAssortmentListIndicator();
-        return CollectionUtils.isNotEmpty(assortmentListIndicatorsToParse);
-    }
-
-    private boolean isAssortmentListIndicatorToParse(final String assortmentListIndicator) {
-        final List<PriceEnums.AssortmentListIndicator> assortmentListIndicatorsToParse = assortmentListIndicatorConfig.getAssortmentListIndicator();
-        final PriceEnums.AssortmentListIndicator assortmentListIndicatorEnum = PriceEnumUtil.parseAssortmentListChangeIndicator(assortmentListIndicator);
-        return assortmentListIndicatorEnum.equals(PriceEnums.AssortmentListIndicator.NOT_DEFINED) || assortmentListIndicatorsToParse.contains(assortmentListIndicatorEnum);
     }
 
     private boolean isPriceWithPriceInfos(final Price price) {

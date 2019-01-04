@@ -1,8 +1,6 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.configuration.AssortmentListIndicatorConfig;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
@@ -31,6 +29,7 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
@@ -45,6 +44,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @ActiveProfiles("test")
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true"})
 public class OutOfSequencePriceIntegrationTest {
     @Autowired
     private Listener listener;
@@ -57,9 +57,6 @@ public class OutOfSequencePriceIntegrationTest {
 
     @Autowired
     private M032Service m032Service;
-
-    @Autowired
-    private AssortmentListIndicatorConfig assortmentListIndicatorConfig;
 
     private static String articleNo = "000000060121084006";
 
@@ -82,8 +79,6 @@ public class OutOfSequencePriceIntegrationTest {
     private static KafkaTemplate<Price, String> template;
 
     final List<String> priceMessage = new ArrayList<>();
-
-    final List<PriceEnums.AssortmentListIndicator> messageTypes = new ArrayList<>();
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
@@ -125,23 +120,13 @@ public class OutOfSequencePriceIntegrationTest {
         priceRepository.save(price);
     }
 
-    private void setAssortmentListIndicatorProperty() {
-        assortmentListIndicatorConfig.setAssortmentListIndicator(messageTypes);
-    }
-
     @After
     public void teardown() {
         priceRepository.delete(articleNo);
     }
 
-    private void forMessageType(final PriceEnums.AssortmentListIndicator messageType) {
-        messageTypes.add(messageType);
-    }
-
     @Test
     public void shouldSaveOutOfSequencePrice() throws Exception {
-        forMessageType(PriceEnums.AssortmentListIndicator.MODI);
-        setAssortmentListIndicatorProperty();
         addMessageFromFile(priceListPriceMessage);
         processMessage(i0020Topics.get(0));
         assertResponseForPriceListPrice();

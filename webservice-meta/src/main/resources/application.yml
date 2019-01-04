@@ -9,7 +9,6 @@ spring:
   data:
     mongodb:
       host: localhost
-      port: 27017
       database: regDB
       collectionName: reconciliation-admin
       maxConnectionIdleTimeInMs: 1740000
@@ -27,6 +26,9 @@ mocked:
 logging:
   level: debug
 logging.level.org.springframework: INFO
+#To disable set to OFF
+logging.level.price-service-webservice-meta-aop: TRACE
+
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
@@ -47,7 +49,8 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001
       authentication-database: admin
@@ -65,11 +68,10 @@ spring:
   profiles: test
   data:
     mongodb:
-      port: 27027
   mongodb:
     embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
+      #features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      #version: 3.6.4
 
 
 
@@ -80,7 +82,8 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0002-shard-0
       username: botman
       database: stage-es-0001
       authentication-database: admin
@@ -97,8 +100,8 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
+      replicaset: prod-es-azure-eun-0001-shard-0
       username: botman
       database: prod-es-0001
       authentication-database: admin

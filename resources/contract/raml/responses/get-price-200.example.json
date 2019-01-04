@@ -15,9 +15,10 @@
               "amount": "13.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": true,
+              "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "EA"
+              "unitOfPrice": "EA",
+              "lastRetailPrice": "23.00"
             },
             {
               "validFrom": "2017-05-28",
@@ -25,9 +26,10 @@
               "amount": "23.00",
               "conditionType": "Retail",
               "conditionTypeSap": "VKP0",
-              "markdownIndicator": false,
+              "markdownIndicator": true,
               "unitQty": 1,
-              "unitOfPrice": "EA"
+              "unitOfPrice": "EA",
+              "lastRetailPrice": "23.00"
             },
             {
               "validFrom": "2017-06-28",
@@ -35,9 +37,10 @@
               "amount": "13.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": true,
+              "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "EA"
+              "unitOfPrice": "EA",
+              "lastRetailPrice": "23.00"
             }
           ]
         }
@@ -57,9 +60,10 @@
               "amount": "23.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": true,
+              "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "KGM"
+              "unitOfPrice": "KGM",
+              "lastRetailPrice": "23.00"
             },
             {
               "validFrom": "2017-05-28",
@@ -69,7 +73,8 @@
               "conditionTypeSap": "VKP0",
               "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "KGM"
+              "unitOfPrice": "KGM",
+              "lastRetailPrice": "23.00"
             }
           ]
         }
@@ -89,9 +94,10 @@
               "amount": "19.00",
               "conditionType": "TPR",
               "conditionTypeSap": "VKA0",
-              "markdownIndicator": true,
+              "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "EA"
+              "unitOfPrice": "EA",
+              "lastRetailPrice": "23.00"
             }
           ]
         }

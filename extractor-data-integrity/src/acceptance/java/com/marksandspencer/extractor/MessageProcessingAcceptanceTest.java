@@ -35,7 +35,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("acceptanceTest")
+@ActiveProfiles("test")
 @DirtiesContext
 public class MessageProcessingAcceptanceTest {
 
@@ -136,6 +136,8 @@ public class MessageProcessingAcceptanceTest {
 		assertEquals(InterfaceType.I0020, dataIntegrityResults.get(0).getInterfaceType());
 		assertEquals("WBBDLD05_0000001261206889", dataIntegrityResults.get(0).getSourceTransactionId());
 		assertEquals(2, dataIntegrityResults.get(0).getAdditionalIDocsInSap().size());
+		assertEquals(2, dataIntegrityResults.get(0).getiDocNumberPerSiteInSap().size());
+		assertEquals(1, dataIntegrityResults.get(0).getiDocCountPerUomPerSiteInSap().values().size());
 	}
 
 

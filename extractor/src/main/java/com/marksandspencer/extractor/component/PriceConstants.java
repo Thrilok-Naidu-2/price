@@ -16,6 +16,7 @@ public class PriceConstants {
 		final Map<String, PriceEnums.ConditionType> conditionType = new HashMap<String, PriceEnums.ConditionType>();
 		conditionType.put("VKP0", PriceEnums.ConditionType.RETAIL);
 		conditionType.put("VKA0", PriceEnums.ConditionType.TPR);
+		conditionType.put("ZMSP", PriceEnums.ConditionType.MinPrice);
 
 		conditionTypeMap = Collections.unmodifiableMap(conditionType);
 	}

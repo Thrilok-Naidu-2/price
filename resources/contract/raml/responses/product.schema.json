@@ -73,6 +73,7 @@
                             "enum": [
                               "Retail",
                               "TPR",
+                              "MinPrice",
                               "NotDefined"
                             ]
                           },
@@ -82,11 +83,17 @@
                             "enum": [
                               "VKA0",
                               "VKP0",
+                              "ZMSP",
                               "NotDefined"
                             ]
                           },
                           "amount": {
                             "description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency",
+                            "type": "string",
+                            "maxLength": 12
+                          },
+                          "lastRetailPrice": {
+                            "description": "Only set if the markdownIndicator is true. This is the last VKP0 price previous to the markdown flag being set. Note 1) price change occur whilst in markdown, so it is not always the provious price. 2) limited to VKP0 3) gets reset if the markdown indicator is removed, as this will be required for outlets",
                             "type": "string",
                             "maxLength": 12
                           },

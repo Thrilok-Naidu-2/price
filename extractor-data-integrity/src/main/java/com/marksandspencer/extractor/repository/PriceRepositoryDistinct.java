@@ -9,5 +9,5 @@ import java.util.List;
 
 public interface PriceRepositoryDistinct {
 
-    List<PriceQueryResultSet> getPriceDataUpdatedBetweenDates(Instant dateFrom, Instant dateTo);
+    List<PriceQueryResultSet> getPriceDataUpdatedBetweenDates(Instant dateFrom, Instant dateTo, List<String> idocsListFromSap);
 }

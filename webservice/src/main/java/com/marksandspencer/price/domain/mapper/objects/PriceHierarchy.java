@@ -15,7 +15,7 @@ import java.util.List;
 		"level",
 		"nodeId",
 		"sapSiteCode",
-		"priceByCurrency",
+		"priceByCurrency"
         })
 public class PriceHierarchy {
 

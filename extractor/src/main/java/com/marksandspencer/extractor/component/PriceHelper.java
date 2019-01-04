@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -342,21 +343,48 @@ public class PriceHelper {
 
 	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = new ArrayList<>();
+		boolean isDifferentCurrencyType = true;
+		String currency = "";
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
-				final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
-				final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
-
-				newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-				newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-
-				updatedPriceByCurrencyList.add(newPriceByCurrency);
+				isDifferentCurrencyType = false;
 			} else {
-				updatedPriceByCurrencyList.add(existingPriceByCurrency);
+				currency = newPriceByCurrencyList.stream().filter(priceByCurrency -> !priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().toString();
 			}
+			if (existingPriceByCurrencyList.size() == 1) {
+				for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
+					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency);
+				}
+			} else {
+				if (newPriceByCurrency != null) {
+					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
+				} else {
+					updatedPriceByCurrencyList.add(existingPriceByCurrency);
+				}
+			}
+
+		}
+		if (isDifferentCurrencyType) {
+			MDC.put("currency", currency);
+			if ( null !=  newPriceByCurrencyList && newPriceByCurrencyList.size() > 0 && null != newPriceByCurrencyList.get(0).getMergedPriceInfoList() && newPriceByCurrencyList.get(0).getMergedPriceInfoList().size() > 0) {
+				MDC.put("createdTime", "" + newPriceByCurrencyList.get(0).getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
+			}
+			logger.warn("Prices with currency type different from the existing currency type found");
+			MDC.remove("currency");
+			MDC.remove("createdTime");
 		}
 		return updatedPriceByCurrencyList;
+	}
+
+	private void createPriceByCurrencyList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency, final PriceByCurrency newPriceByCurrency) {
+		final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
+		final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
+
+		newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
+		newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
+
+		updatedPriceByCurrencyList.add(newPriceByCurrency);
 	}
 
 	public List<PriceHierarchy> filterByNodeId(final Price price, final String nodeId) {
@@ -377,13 +405,37 @@ public class PriceHelper {
 
 		final PriceHierarchy existingNode = existingPrice.getPriceHierarchies().stream().filter(node -> node.getNodeId().equals(newNode.getNodeId())).findFirst().orElse(null);
 
-		return existingNode == null || newNode.getLastUpdated().isAfter(existingNode.getLastUpdated());
+		return existingNode == null || existingNode.getLastUpdated() == null || newNode.getLastUpdated().isAfter(existingNode.getLastUpdated());
 	}
 
 	public void logErrorMessage(final String message, final PriceInfo pastPriceInfo, final PriceInfo priceInfo) {
+		logMessageInMdc(pastPriceInfo, priceInfo);
 		logger.warn(message + pastPriceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + pastPriceInfo.getValidFrom()
 				+ EMPTY_STRING + pastPriceInfo.getValidTo() + EMPTY_STRING + priceInfo.getConditionTypeSap()
 				+ PRICE_INFO_MESSAGE + priceInfo.getValidFrom() + EMPTY_STRING + priceInfo.getValidTo());
+		removeMessageFromMdc();
+	}
+
+	private void removeMessageFromMdc() {
+		MDC.remove("PreviousPriceValidFrom");
+		MDC.remove("PreviousPriceValidTo");
+		MDC.remove("CurrentPriceValidFrom");
+		MDC.remove("CurrentPriceValidTo");
+		MDC.remove("PreviousPrice");
+		MDC.remove("PreviousPriceCreatedTimeStamp");
+		MDC.remove("CurrentPrice");
+		MDC.remove("CurrentPriceCreatedTimeStamp");
+	}
+
+	private void logMessageInMdc(PriceInfo pastPriceInfo, PriceInfo priceInfo) {
+		MDC.put("PreviousPriceValidFrom", "" + pastPriceInfo.getValidFrom());
+		MDC.put("PreviousPriceValidTo", "" + pastPriceInfo.getValidTo());
+		MDC.put("CurrentPriceValidFrom", "" + priceInfo.getValidFrom());
+		MDC.put("CurrentPriceValidTo", "" + priceInfo.getValidTo());
+		MDC.put("PreviousPrice", "" + pastPriceInfo.getAmount());
+		MDC.put("PreviousPriceCreatedTimeStamp", "" + pastPriceInfo.getReconciliationData().getLastUpdated());
+		MDC.put("CurrentPrice", "" + priceInfo.getAmount());
+		MDC.put("CurrentPriceCreatedTimeStamp", "" + priceInfo.getReconciliationData().getLastUpdated());
 	}
 
 }

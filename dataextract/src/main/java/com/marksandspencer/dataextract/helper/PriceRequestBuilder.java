@@ -26,6 +26,10 @@ public class PriceRequestBuilder {
 
     private String updatedSince = null;
 
+    private String startDate = null;
+
+    private String endDate = null;
+
     public PriceRequestBuilder(ParallelPriceQueryHelper parallelPriceQueryHelper, PriceProcessorHelper priceProcessorHelper) {
         this.parallelPriceQueryHelper = parallelPriceQueryHelper;
         this.priceProcessorHelper = priceProcessorHelper;
@@ -61,6 +65,22 @@ public class PriceRequestBuilder {
         return this;
     }
 
+    public PriceRequestBuilder startDate(final String startDate) {
+        this.startDate = startDate;
+        return this;
+    }
+
+    public PriceRequestBuilder endDate(final String endDate) {
+        this.endDate = endDate;
+        return this;
+    }
+
+    public PriceRequest priceListByStartDateBuild() {
+        String query = buildPriceListByStartDateQuery(nodeId, startDate, endDate);
+        String allowDiskUse = setAllowDiskUse(queryType);
+        return buildPriceRequest(query, allowDiskUse);
+    }
+
     public PriceRequest build() {
         String query = buildQuery(nodeId, queryType, isStorePrice, updatedSince);
         String allowDiskUse = setAllowDiskUse(queryType);
@@ -77,6 +97,11 @@ public class PriceRequestBuilder {
         priceRequest.setStorePrice(isStorePrice);
         priceRequest.setAllowDiskUse(allowDiskUse);
         return  priceRequest;
+    }
+
+    private String buildPriceListByStartDateQuery(String nodeId, String startDate, String endDate) {
+        String dbQuery = parallelPriceQueryHelper.getQueryForPriceListByStartDate(nodeId, startDate, endDate);
+        return dbQuery;
     }
 
     private String buildQuery(String nodeId, String queryType, boolean isStorePrice, String updatedSince) {

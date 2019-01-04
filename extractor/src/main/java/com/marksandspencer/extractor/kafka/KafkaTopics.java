@@ -12,8 +12,8 @@ import java.util.Map;
 @Component
 public class KafkaTopics {
 
-    @Value("#{'${kafka.listeningInterfaces}'.split(',')}")
-    private List<String> listeningInterfaces;
+    @Value("${kafka.listeningInterface}")
+    private String listeningInterface;
 
     @Value("#{'${kafka.topic.i0020}'.split(',')}")
     private List<String> i0020;
@@ -24,14 +24,13 @@ public class KafkaTopics {
     @Value("#{'${kafka.topic.i0036}'.split(',')}")
     private List<String> i0036;
 
-
     public  List<String> getTopics() {
         List<String> topics = new ArrayList<>();
         Map<String, List<String>> topicMap = new HashMap<>();
         topicMap.put("i0020", i0020);
         topicMap.put("i0165", i0165);
         topicMap.put("i0036", i0036);
-        listeningInterfaces.stream().forEach(k -> topics.addAll(topicMap.get(k)));
+        topics.addAll(topicMap.get(listeningInterface));
         return topics;
     }
 

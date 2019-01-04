@@ -36,6 +36,7 @@ public class PriceByCurrency {
         this.unitQty = unitQty;
     }
 
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

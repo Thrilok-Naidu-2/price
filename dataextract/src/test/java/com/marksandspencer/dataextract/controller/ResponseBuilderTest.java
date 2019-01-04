@@ -55,6 +55,10 @@ public class ResponseBuilderTest {
 
 	private static final String ERROR_MESSAGE = "error message";
 
+	private static final String TRANSACTION_ID = "1a32f58930o";
+
+	private static final String NAME_DUMMY = "";
+
 	@Mock
 	DataExtractStatus dataExtractStatus;
 
@@ -89,38 +93,38 @@ public class ResponseBuilderTest {
 	}
 
     private void testOngoingResponseCreation(ExtractStatus extractStatus) {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, EXTRACT_URL, CURRENT_TIME);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 
         when(dataExtractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
         when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 		when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIPPED_URL);
 
-		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, NAME_DUMMY);
 
-		OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT);
+		OngoingResponse expectedResponse = new OngoingResponse(extractStatus, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CURRENT_TIME, EXPECTED_AT, TRANSACTION_ID);
 		assertEquals(expectedResponse, result);
 	}
 
 	@Test
 	public void createCompletedResponse() {
-		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME);
+		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 
-		when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
+		when(dataExtractTimeUtils.getExpiryTime(dataExtractStatus, NAME_DUMMY)).thenReturn(EXPIRES_AT);
 		when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
 		when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIPPED_URL);
 
-		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, NAME_DUMMY);
 
-		CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CREATED_AT, EXPIRES_AT);
+		CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_TEST_ZIPPED_URL, CREATED_AT, EXPIRES_AT, TRANSACTION_ID);
 		assertEquals(expectedResponse, result);
 	}
 
 	@Test(expected = NotImplementedException.class)
 	@Ignore("Response Builder Tests to be updated as part of a larger refactor.")
 	public void createResponseNotImplementedForFailedStatus() {
-		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME);
+		DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 
-		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
+		DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus, NAME_DUMMY);
 	}
 
 	@Test

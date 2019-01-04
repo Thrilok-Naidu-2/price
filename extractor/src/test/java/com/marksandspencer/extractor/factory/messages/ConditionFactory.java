@@ -68,7 +68,7 @@ public class ConditionFactory {
 
     private static I0020Message.ConditionValue createConditionValueForMarkdownPrice(final String currency) {
         final I0020Message.ConditionValue conditionValue = new I0020Message.ConditionValue();
-        conditionValue.setAmount(PriceValues.AMOUNT_MARKDOWN);
+        conditionValue.setAmount(PriceValues.AMOUNT_TPR);
         conditionValue.setCurrencyKey(currency);
         conditionValue.setQuantity(PriceValues.QUANTITY);
 

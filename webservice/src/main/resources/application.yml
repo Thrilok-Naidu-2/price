@@ -11,8 +11,7 @@ spring.profiles.include: 'credentials'
 spring:
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       collectionName: Price_v14
       wholesalePriceCollectionName: Price_Wholesale_v12
@@ -29,16 +28,21 @@ spring:
 logging:
   level: debug
 logging.level.org.springframework: INFO
+#To disable set to OFF
+logging.level.price-service-webservice-aop: TRACE
 
 cache:
   collectionName:
     glntopricelist: Cache_GLN_PriceList
     glntosapsitecode: Cache_GLN_SAPSiteCode
+    pricelisttoorganisation: Cache_PriceList_Organisation
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
   topic: AdminPriceLabelUpdate
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   acks: all
   maxrequest-size: "25000000"
   handler:
@@ -51,23 +55,28 @@ eventhub:
   nameSpaceName: es-eventhub
   eventHubName: es-eventhub
 
+endpoints:
+  effectiveFrom:
+    maximumDays: 14
 ---
 spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v25
+      collectionName: Price_Valid
       wholesalePriceCollectionName: Price_Wholesale_v20
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: AdminPriceLabelUpdate_dev
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   handler:
       basePriceUrl: price-service.dev.platform.mnscorp.net
 
@@ -79,8 +88,8 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0002-shard-0
       username: botman
       database: stage-es-0001
       authentication-database: admin
@@ -91,6 +100,8 @@ kafka:
   timeout: 10000
   topic: AdminPriceLabelUpdate
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   handler:
       basePriceUrl: price-service-stage.dev.platform.mnscorp.net
 
@@ -102,8 +113,8 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
+      replicaset: prod-es-azure-eun-0001-shard-0
       username: botman
       database: prod-es-0001
       authentication-database: admin
@@ -112,8 +123,10 @@ spring:
 kafka:
   bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: AdminPriceLabelUpdate
+  topic: AdminPriceLabelUpdate_V1
   sendAdminPriceLabelChangeEvent: true
+  retries: 3
+  waitTime: 20000
   handler:
       basePriceUrl: price-service.prod.services.mnscorp.net
 

@@ -19,10 +19,13 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
+import io.restassured.path.json.JsonPath;
+import io.restassured.response.Response;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.After;
+import org.junit.Assert;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
@@ -109,6 +112,8 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice retailPrice = buildRetailPrice();
 
+	private RetailPrice retailPriceCondTypeZmsp = buildRetailPriceWithConditionTypeZmsp();
+
     private WholesalePrice wholeSalePrice = buildWholeSalePrice();
 
 	private RetailPrice storePrice = buildStorePrice();
@@ -119,10 +124,18 @@ public class DownstreamIntegrationTest {
 
     private final String TEST_NODE_ID = "7777777777777";
 
+    private final String PRODUCT_ID_ZMSP = "987456321";
+
 	private final String TEST_SAP_SITE_CODE = "7777";
+
+	private final String minPriceNodeId = "A9";
 
 	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
+	}
+
+	private RetailPrice buildRetailPriceWithConditionTypeZmsp() {
+		return PriceFactory.getPriceWithConditionTypeZmsp(PRODUCT_ID_ZMSP);
 	}
 
     private WholesalePrice buildWholeSalePrice() {
@@ -174,6 +187,8 @@ public class DownstreamIntegrationTest {
         newlyCreatedPrices.add(retailPrice);
 		priceRepository.save(storePrice);
 		newlyCreatedPrices.add(storePrice);
+		priceRepository.save(retailPriceCondTypeZmsp);
+		newlyCreatedPrices.add(retailPriceCondTypeZmsp);
 
         wholesalePriceRepository.save(wholeSalePrice);
         newlyCreatedWholesalePrices.add(wholeSalePrice);
@@ -205,6 +220,14 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getsPriceById() {
 		given().config(relaxedValidationConfig).get(path + V1 + retailPrice.getProductId())
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+	}
+
+	@Test
+	public void getMinPriceForConditionTypeZmsp() {
+		given().config(relaxedValidationConfig).get(path + V1 + "minPrice/" + retailPriceCondTypeZmsp.getProductId() + "/PRICELIST/" + minPriceNodeId)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
@@ -243,6 +266,18 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+	}
+
+
+	@Test
+	public void validateNodeIdForStorePrice() {
+		Response response = given()
+				.config(relaxedValidationConfig)
+				.get(path + V1 + PRODUCT_ID);
+		JsonPath jsonPathEvaluator = response.jsonPath();
+		String nodeId = jsonPathEvaluator.get("priceHierarchies[0].nodeId");
+		Assert.assertTrue(nodeId.length() == 13);
+
 	}
 
 }

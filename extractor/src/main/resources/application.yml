@@ -12,8 +12,7 @@ spring.profiles.include: 'credentials'
 spring:
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       collectionName: Price_v11
       maxConnectionIdleTimeInMs: 1740000
@@ -33,6 +32,9 @@ mocked:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: DEBUG
+#To disable set to OFF
+logging.level.price-service-extractor-aop: TRACE
+
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
@@ -41,7 +43,7 @@ kafka:
     i0165: I0165
     i0036: I0036
   topics: I0020,I0165,I0036
-  listeningInterfaces: i0020,i0165,i0036
+  listeningInterface: i0020
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
@@ -50,20 +52,16 @@ eventhub:
   storageAccountName: centralservices
   nameSpaceName: pot-eventhub
   eventHubName: central-pot-eventhub
-assortmentListIndicator:
-  - DIRC
-  - INIT
-  - MODI
+shouldProcessOutOfSequencePrices: false
 messageFilters:
-  filteredTopics: I0020_V1,I0036
-  allowedPriceLists: Z200,Z205,Z209,Z210,Z211,Z221,Z531,Z202,Z203
+  excludedPriceLists: NONE
 ---
 spring:
   profiles: dev
   data:
     mongodb:
-      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      #replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       #database: dev-es-0001
       authentication-database: admin
@@ -86,24 +84,21 @@ mocked:
 ---
 spring:
   profiles: test
+  data:
+    mongodb:
+      host: localhost
   mongodb:
-    host: localhost
-    database: regDB
     embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
-
-mocked:
-  data: false
-
+    #  features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+    #  version: 3.6.4
 ---
 
 spring:
   profiles: stage
   data:
     mongodb:
-      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      #host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      #replicaset: dev-es-azure-eun-0002-shard-0
       username: botman
       #database: stage-es-0001
       authentication-database: admin
@@ -131,8 +126,8 @@ spring:
   profiles: prod
   data:
     mongodb:
-      #host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      #host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
+      #replicaset: prod-es-azure-eun-0001-shard-0
       username: botman
       #database: prod-es-0001
       authentication-database: admin

@@ -8,8 +8,7 @@ spring.profiles.include: 'credentials'
 spring:
   data:
     mongodb:
-      host: localhost
-      port: 27017
+      host: localhost:27017
       database: regDB
       retailCollectionName: Price_v6
       wholesaleCollectionName: Price_wholesale_v2
@@ -25,15 +24,23 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+#To disable set to OFF
+logging.level.price-dataextract-service-aop: TRACE
 
 processing:
   parallelPriceExtract:
     estimatedTimeToCreateInSec: 300
     extractInterval:  4
     maxHeartbeatAgeInSec: 120
+    priceListByStartDateExtractInterval: 1
+    maximumDays: 14
+    extractIntervalMap:
+      PriceListByStartDate: 1
+
 
 storage:
   blob:
@@ -59,30 +66,27 @@ eventhub:
 azure:
   containerinstance:
     aciName:  price
-    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.11
+    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.13
     imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
     imageRegistryUserId:  enterprise-services-botman
     resourceGroupName:  localaciresourcegroup
 
----
-spring:
-  profiles: test
-  data:
-    mongodb:
-      port: 12345
-  artemis:
-      mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
+dataextract:
+  kubernetes:
+    podName: price-dataextract
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.13
+    service:  price-service
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
+    configFileLocation: /etc/kubeconfig/
+
 ---
 spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0002-shard-0
       username: botman
       database: stage-es-0001
       retailCollectionName: Price_v24
@@ -97,7 +101,7 @@ security:
 
 processing:
   parallelPriceExtract:
-    estimatedTimeToCreateInSec: 10800
+    estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
@@ -109,13 +113,18 @@ azure:
   containerinstance:
     resourceGroupName:  stageaciresourcegroup
 
+dataextract:
+  kubernetes:
+    namespace:  centralservices-staging
+    configFileName: stage-kubeconfig.yaml
+
 ---
 spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001
       retailCollectionName: Price_v25
@@ -141,13 +150,18 @@ azure:
   containerinstance:
     resourceGroupName:  devaciresourcegroup
 
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: dev-kubeconfig.yaml
+
 ---
 spring:
   profiles: integration
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
-      port: 27017
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001-mock
       retailCollectionName: Price_Test
@@ -163,8 +177,8 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
-      port: 27017
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
+      replicaset: prod-es-azure-eun-0001-shard-0
       username: botman
       database: prod-es-0001
       authentication-database: admin
@@ -178,7 +192,7 @@ security:
 
 processing:
   parallelPriceExtract:
-    estimatedTimeToCreateInSec: 21600
+    estimatedTimeToCreateInSec: 3600
 
 storage:
   blob:
@@ -190,4 +204,8 @@ azure:
   containerinstance:
     resourceGroupName:  prodaciresourcegroup
 
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: prod-kubeconfig.yaml
 ---

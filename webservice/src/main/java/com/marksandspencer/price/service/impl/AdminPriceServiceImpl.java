@@ -1,5 +1,6 @@
 package com.marksandspencer.price.service.impl;
 
+import com.marksandspencer.price.component.KafkaCaller;
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
@@ -16,6 +17,8 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 @Service
 public class AdminPriceServiceImpl implements AdminPriceService {
@@ -53,25 +56,27 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		final RetailPrice price = getPriceByProductId(productId);
 		initializeAdminPriceToPrice(price);
 		AdminPrice adminPrice = price.getAdminPrice();
+		List<ProductAdminPriceLabel> productAdminPriceLabelList = createProductAdminPriceLabelList(productId, labelType);
 		if (AdminPrice.LabelType.fromValue(labelType) == null) {
 			throw new IllegalArgumentException(labelType + " is not a supported label type.");
 		}
 		if (sendAdminPriceLabelUpdateEvent) {
-			adminPriceLabelUpdateEventHandler.sendEventMessage(createProductAdminPriceLabelList(productId, labelType));
+			KafkaCaller kafkaCaller = new KafkaCaller(productAdminPriceLabelList, adminPriceLabelUpdateEventHandler);
+			ExecutorService executor = Executors.newSingleThreadExecutor();
+			executor.submit(kafkaCaller);
 		}
 		adminPrice.setLabelType(labelType);
 		adminPrice.setLastUpdatedTimeStamp(Instant.now());
 		price.setAdminPrice(adminPrice);
-		price.setLastUpdated(Instant.now());
 
 		if (sendAdminPriceLabelUpdateEventHub) {
-			adminPriceLabelUpdateEventHubHandler.process(price, createProductAdminPriceLabelList(productId, labelType));
+			adminPriceLabelUpdateEventHubHandler.process(price, productAdminPriceLabelList);
 		}
 		priceRepository.save(price);
 		return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);
 	}
 
-	private List<ProductAdminPriceLabel> createProductAdminPriceLabelList(final String productId, final String labelType) {
+	public List<ProductAdminPriceLabel> createProductAdminPriceLabelList(final String productId, final String labelType) {
 		ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
 
 		List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();

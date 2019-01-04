@@ -1,11 +1,12 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.PriceRequest;
-import com.marksandspencer.dataextract.domain.aci.AciVariables;
 import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
+import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -38,7 +39,13 @@ public class ParallelDataextractServiceTest {
     private  AzureParameters azureParameters;
 
     @Mock
-    private  AciHelper aciHelper;
+    private AciHelper aciHelper;
+
+    @Mock
+    private  DataExtractHelper dataExtractHelper;
+
+    @Mock
+    private KubernetesPodService kubernetesPodService;
 
     @InjectMocks
     private ParallelDataextractServiceImpl parallelDataextractService;
@@ -51,14 +58,18 @@ public class ParallelDataextractServiceTest {
 
     private static final Instant START_TIMESTAMP = Instant.now().minus(1, ChronoUnit.DAYS);
 
+    private static final String NAME_DUMMY = "";
+
     PriceRequest priceRequest;
 
     DataExtractStatus dataExtractStatus;
 
+    private String transactionId = "aee92398485323e43o";
+
     @Before
     public void setUp() {
         priceRequest = new PriceRequest();
-        dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , START_TIMESTAMP, null , null, START_TIMESTAMP);
+        dataExtractStatus = new DataExtractStatus(EXTRACT_NAME , START_TIMESTAMP, null , null, START_TIMESTAMP, transactionId);
     }
 
     @Test
@@ -131,18 +142,19 @@ public class ParallelDataextractServiceTest {
 
     private void mockCommonBehaviour() {
         when(statusHelper.getDataExtractStatusByRequestUrl(URL)).thenReturn(dataExtractStatus);
-        when(statusHelper.setExtractionStatusByUrl(any() , any())).thenReturn(dataExtractStatus);
         when(statusHelper.setExtractionStatusByUrl(any() , any(), any())).thenReturn(dataExtractStatus);
+        when(statusHelper.setExtractionStatusByUrl(any() , any(), any(), any())).thenReturn(dataExtractStatus);
         dataExtractStatus.setId(statusId);
-        when(aciHelper.populateAciVariables(priceRequest , dataExtractStatus.getId())).thenReturn(new AciVariables());
+        //when(aciHelper.populateAciVariables(priceRequest , dataExtractStatus.getId())).thenReturn(new AciVariables());
+        when(dataExtractHelper.populateDataExtractVariables(priceRequest , dataExtractStatus.getId(), transactionId)).thenReturn(new DataExtractVariables());
     }
 
     private void mockNeedNewExtractTrue() {
-        when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
+        when(statusHelper.needNewExtract(dataExtractStatus, NAME_DUMMY)).thenReturn(true);
     }
 
     private void mockNeedNewExtractFalse() {
-        when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(false);
+        when(statusHelper.needNewExtract(dataExtractStatus, NAME_DUMMY)).thenReturn(false);
         when(statusHelper.isDataExtractionRunning(dataExtractStatus)).thenReturn(true);
     }
 
@@ -156,25 +168,25 @@ public class ParallelDataextractServiceTest {
     }
 
     private void thenAssertNewExtractIsStartedAndAciContainerIsInvoked() {
-        verify(statusHelper , times(1) ).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl());
-        verify(aciService , times(1)).startAciContainer( any() , any());
+        verify(statusHelper , times(1) ).setExtractionStatusByUrl(any() , any(), any());
+        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any());
     }
 
     private void thenAssertAciContainerIsNotInvoked() {
-        verify(statusHelper , never()).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl());
-        verify(aciService , never() ).startAciContainer( any() , any());
+        verify(statusHelper , never()).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl(), transactionId);
+        verify(kubernetesPodService , never() ).createKubernetesPod( any() , any());
         assertEquals(dataExtractStatus.getExtractStatus() , IN_PROGRESS);
     }
 
     private void thenAssertExtractIsInProgress() {
-        verify(statusHelper , never()).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl());
-        verify(aciService , never() ).startAciContainer( any() , any());
+        verify(statusHelper , never()).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl(), transactionId);
+        verify(kubernetesPodService , never() ).createKubernetesPod( any() , any());
         assertEquals(dataExtractStatus.getExtractStatus() , IN_PROGRESS);
     }
 
     private void thenAssertExtractIsRestarted() {
-        verify(statusHelper , times(1) ).setExtractionStatusByUrl(ExtractStatus.STARTED , priceRequest.getUrl(), dataExtractStatus);
-        verify(aciService , times(1)).startAciContainer( any() , any());
+        verify(statusHelper , times(1) ).setExtractionStatusByUrl(any() , any() , any() , any() );
+        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any());
         assertEquals(dataExtractStatus.getExtractStatus() , RESTARTED);
     }
 
