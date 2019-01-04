@@ -120,46 +120,7 @@ public class OutOfSequencePriceFactory {
 	}
 
 	public static Price buildExistingPrice() {
-		//final List<PriceInfo> priceInfoList = getExistingVkp0PriceInfoList();
-		//PriceInfo[] priceInfos1 = priceInfoList.toArray(new PriceInfo[priceInfoList.size()]);
 		PriceInfo[] priceInfos = getExistingVkp0PriceInfoList().stream().toArray(PriceInfo[]::new);
-//		PriceInfo[] priceInfos = new PriceInfo[] {
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_FROM_DATE_FEB_22)
-//						.validTo(VALID_TO_DATE_FEB_23)
-//						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-//						.amount(new BigDecimal(AMOUNT_10))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_FEB_24)
-//						.validTo(VALID_TO_DATE_FEB_28)
-//						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-//						.amount(new BigDecimal(AMOUNT_30))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_01)
-//						.validTo(VALID_TO_DATE_MAR_05)
-//						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-//						.amount(new BigDecimal(AMOUNT_32))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_06)
-//						.validTo(VALID_TO_DATE_MAR_07)
-//						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-//						.amount(new BigDecimal(AMOUNT_33))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_08)
-//						.validTo(VALID_TO_DATE_MAR_09)
-//						.lastUpdated(CREATED_TIMESTAMP1)
-//						.amount(new BigDecimal(AMOUNT_28))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_10)
-//						.validTo(VALID_TO_DATE_DEFAULT)
-//						.lastUpdated(CREATED_TIMESTAMP1)
-//						.amount(new BigDecimal(AMOUNT_38))
-//						.build()};
 		return buildPriceFromPriceInfos(priceInfos, CREATED_TIMESTAMP1);
 
 	}
@@ -226,42 +187,42 @@ public class OutOfSequencePriceFactory {
 
 	private static List<PriceInfo> getExistingVkp0PriceInfoList() {
 		return Arrays.asList(
-					new PriceInfoBuilder()
-							.validFrom(VALID_FROM_DATE_FEB_22)
-							.validTo(VALID_TO_DATE_FEB_23)
-							.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-							.amount(new BigDecimal(AMOUNT_10))
-							.build(),
-					new PriceInfoBuilder()
-							.validFrom(VALID_TO_DATE_FEB_24)
-							.validTo(VALID_TO_DATE_FEB_28)
-							.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-							.amount(new BigDecimal(AMOUNT_30))
-							.build(),
-					new PriceInfoBuilder()
-							.validFrom(VALID_TO_DATE_MAR_01)
-							.validTo(VALID_TO_DATE_MAR_05)
-							.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-							.amount(new BigDecimal(AMOUNT_32))
-							.build(),
-					new PriceInfoBuilder()
-							.validFrom(VALID_TO_DATE_MAR_06)
-							.validTo(VALID_TO_DATE_MAR_07)
-							.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-							.amount(new BigDecimal(AMOUNT_33))
-							.build(),
-					new PriceInfoBuilder()
-							.validFrom(VALID_TO_DATE_MAR_08)
-							.validTo(VALID_TO_DATE_MAR_09)
-							.lastUpdated(CREATED_TIMESTAMP1)
-							.amount(new BigDecimal(AMOUNT_28))
-							.build(),
-					new PriceInfoBuilder()
-							.validFrom(VALID_TO_DATE_MAR_10)
-							.validTo(VALID_TO_DATE_DEFAULT)
-							.lastUpdated(CREATED_TIMESTAMP1)
-							.amount(new BigDecimal(AMOUNT_38))
-							.build());
+				new PriceInfoBuilder()
+						.validFrom(VALID_FROM_DATE_FEB_22)
+						.validTo(VALID_TO_DATE_FEB_23)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_10))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_FEB_24)
+						.validTo(VALID_TO_DATE_FEB_28)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_30))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_01)
+						.validTo(VALID_TO_DATE_MAR_05)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_32))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_06)
+						.validTo(VALID_TO_DATE_MAR_07)
+						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
+						.amount(new BigDecimal(AMOUNT_33))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_08)
+						.validTo(VALID_TO_DATE_MAR_09)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_28))
+						.build(),
+				new PriceInfoBuilder()
+						.validFrom(VALID_TO_DATE_MAR_10)
+						.validTo(VALID_TO_DATE_DEFAULT)
+						.lastUpdated(CREATED_TIMESTAMP1)
+						.amount(new BigDecimal(AMOUNT_38))
+						.build());
 	}
 
 	public static Price buildSlottedPrices() {
