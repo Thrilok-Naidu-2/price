@@ -159,10 +159,10 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         apply plugin: "com.marksandspencer.acceptance-test"
 
     dependencies {
-        compile "org.springframework.boot:spring-boot-starter-actuator:2.0.4.RELEASE"
+        compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+        
         compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
-        compile "io.micrometer:micrometer-core:1.0.6"
-
         compile "io.prometheus:simpleclient:$prometheusVersion"
         compile "io.prometheus:simpleclient_hotspot:$prometheusVersion"
         compile "io.prometheus:simpleclient_servlet:$prometheusVersion"
@@ -170,8 +170,6 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "io.prometheus:simpleclient_spring_boot:$prometheusVersion"
 
         compile "org.codehaus.janino:janino:3.0.8"
-        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-
         compile "commons-lang:commons-lang:2.6"
         compile "commons-collections:commons-collections:3.2"
         compile "org.apache.commons:commons-lang3:3.7"
@@ -181,10 +179,6 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "net.logstash.logback:logstash-logback-encoder:4.8"
 
         testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-        testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"
-        testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
-        testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
-        testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
         testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
         testCompile 'org.junit.jupiter:junit-jupiter-api:5.2.0'
         testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
