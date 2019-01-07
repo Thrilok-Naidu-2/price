@@ -2,3 +2,4 @@
 trigger deployment
 trigger deployment mfs-2548 - test pr
 trigger deployment mfs-2548 - test pr
+trigger extractor build
