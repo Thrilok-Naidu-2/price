@@ -107,6 +107,7 @@
                             "enum": [
                               "KGM",
                               "EA",
+                              "LTR",
                               "UNKNOWN",
                               "NotDefined"
                             ]
