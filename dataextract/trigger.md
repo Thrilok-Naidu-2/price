@@ -15,5 +15,4 @@ trigger a build for kubepod again
 trigger a build for kubepod again
 trigger a build for test pr
 triggering build
-triggering build
 
