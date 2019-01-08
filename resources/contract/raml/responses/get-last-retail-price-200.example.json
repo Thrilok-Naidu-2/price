@@ -1,0 +1,17 @@
+{
+	"productId": "000000022207023012",
+	"nodeId": "5012068014610",
+	"sapSiteCode": "1371",
+	"date": "2018-04-03",
+	"priceByCurrency": [
+		{
+			"currency": "EUR",
+			"amount": "10000",
+			"unitQty": "1",
+			"lastRetailPrice": "10.00"
+		}
+
+	],
+	"unitOfPrice": "EA",
+	"markdownIndicator": false
+}

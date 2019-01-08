@@ -75,6 +75,8 @@ public class PriceControllerTest {
 
     private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON = "contract/raml/responses/get-prices-productIds-200.schema.json";
 
+    private static final String CONTRACT_RAML_RESPONSES_GET_LAST_RETAIL_PRICE_JSON = "contract/raml/responses/get-last-retail-price-200.schema.json";
+
     private static final String CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON = "contract/raml/responses/get-current-price-200.schema.json";
 
     private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
@@ -677,7 +679,7 @@ public class PriceControllerTest {
                 .get(CURRENT_PRICE_PATH)
                 .then()
                 .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON));
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_LAST_RETAIL_PRICE_JSON));
     }
 
     @Test
