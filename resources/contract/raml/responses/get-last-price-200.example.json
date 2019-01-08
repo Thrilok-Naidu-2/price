@@ -1,0 +1,107 @@
+{
+  "productId": "000000060121084016",
+  "priceHierarchies": [
+    {
+      "level": "ORGANISATION",
+      "nodeId": "1000",
+      "sapSiteCode": "0000",
+      "priceByCurrency": [
+        {
+          "currency": "GBP",
+          "priceInfoList": [
+            {
+              "validFrom": "2017-05-08",
+              "validTo": "2017-05-27",
+              "amount": "13.00",
+              "conditionType": "TPR",
+              "conditionTypeSap": "VKA0",
+              "markdownIndicator": false,
+              "unitQty": 1,
+              "unitOfPrice": "EA",
+              "lastRetailPrice": "23.00"
+            },
+            {
+              "validFrom": "2017-05-28",
+              "validTo": "2017-06-27",
+              "amount": "23.00",
+              "conditionType": "Retail",
+              "conditionTypeSap": "VKP0",
+              "markdownIndicator": true,
+              "unitQty": 1,
+              "unitOfPrice": "EA",
+              "lastRetailPrice": "23.00"
+            },
+            {
+              "validFrom": "2017-06-28",
+              "validTo": "2017-07-28",
+              "amount": "13.00",
+              "conditionType": "TPR",
+              "conditionTypeSap": "VKA0",
+              "markdownIndicator": false,
+              "unitQty": 1,
+              "unitOfPrice": "EA",
+              "lastRetailPrice": "23.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "PRICELIST",
+      "nodeId": "05",
+      "sapSiteCode": "0000",
+      "priceByCurrency": [
+        {
+          "currency": "EUR",
+          "priceInfoList": [
+            {
+              "validFrom": "2017-05-08",
+              "validTo": "2017-05-27",
+              "amount": "23.00",
+              "conditionType": "TPR",
+              "conditionTypeSap": "VKA0",
+              "markdownIndicator": false,
+              "unitQty": 1,
+              "unitOfPrice": "KGM",
+              "lastRetailPrice": "23.00"
+            },
+            {
+              "validFrom": "2017-05-28",
+              "validTo": "2017-06-27",
+              "amount": "25.00",
+              "conditionType": "Retail",
+              "conditionTypeSap": "VKP0",
+              "markdownIndicator": false,
+              "unitQty": 1,
+              "unitOfPrice": "KGM",
+              "lastRetailPrice": "23.00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": "STORE",
+      "nodeId": "5012068014610",
+      "sapSiteCode": "1371",
+      "priceByCurrency": [
+        {
+          "currency": "EUR",
+          "priceInfoList": [
+            {
+              "validFrom": "2018-07-07",
+              "validTo": "2018-10-01",
+              "amount": "19.00",
+              "conditionType": "TPR",
+              "conditionTypeSap": "VKA0",
+              "markdownIndicator": false,
+              "unitQty": 1,
+              "unitOfPrice": "EA",
+              "lastRetailPrice": "23.00"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
