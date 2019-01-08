@@ -10,7 +10,7 @@ import java.util.HashMap;
 
 @Configuration
 @EnableConfigurationProperties
-@ConfigurationProperties(prefix = "processing.parallelpriceextract")
+@ConfigurationProperties("processing.parallelpriceextract")
 public class BlobAccountConfig {
 
     @Value("${storage.blob.account.defaultEndPointProtocol}")
