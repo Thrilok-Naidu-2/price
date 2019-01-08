@@ -90,30 +90,46 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              type: !include responses/get-current-price-200.schema.json
-              example: !include responses/get-current-price-200.example.json
-    post:
-      queryParameters:
-        date:
-          displayName: date
-          required: false
-          example: "2017-08-20"
-        lastRetailPrice:
-          displayName: lastRetailPrice
-          required: false
-          example: "true"
-      securedBy: basic
-      is: [with-common-error-responses-json]
-      body:
-        application/json:
-          type: !include requests/request-productIds.schema.json
-          example: !include requests/request-productIds.example.json
-      responses:
-        200:
-          body:
-            application/json:
-              type: !include responses/get-current-price-200.schema.json
-              example: !include responses/get-current-price-200.example.json
+              type: !include responses/get-last-retail-price-200.schema.json
+              example: !include responses/get-last-retail-price-200.example.json
+  /{productId}/{level}/{nodeId}:
+      uriParameters:
+        productId:
+          displayName: Product Id
+          required: true
+          example: "000000060000717004"
+        level:
+          enum: ["ORGANISATION", "PRICELIST", "STORE"]
+          displayName: level
+          required: true
+          description: The price hierarchy level
+        nodeId:
+          displayName: nodeId
+          required: true
+          description: The unique ID of the orgainsation, PriceList or Store
+          example: "05"
+      post:
+        queryParameters:
+          date:
+            displayName: date
+            required: false
+            example: "2017-08-20"
+          lastRetailPrice:
+            displayName: lastRetailPrice
+            required: false
+            example: "true"
+        securedBy: basic
+        is: [with-common-error-responses-json]
+        body:
+          application/json:
+            type: !include requests/request-productIds.schema.json
+            example: !include requests/request-productIds.example.json
+        responses:
+          200:
+            body:
+              application/json:
+                type: !include responses/get-last-retail-price-200.schema.json
+                example: !include responses/get-last-retail-price-200.example.json
 /priceListByStartDate:
   description: |
     This returns the price records with a validFrom date between the provided dates.
@@ -194,8 +210,8 @@ traits: !include common/common-traits.yaml
         200:
           body:
             application/json:
-              type: !include responses/get-price-200.schema.json
-              example: !include responses/get-price-200.example.json
+              type: !include responses/get-last-price-200.schema.json
+              example: !include responses/get-last-price-200.example.json
   /{productId}/{level}/{nodeId}:
     uriParameters:
       productId:
