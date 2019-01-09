@@ -37,13 +37,13 @@ public class StorePriceRetriever extends PriceRetriever {
         return level;
     }
 
-    public RetailPrice getPrice(final String productId, final String nodeId) {
+    public RetailPrice getPrice(final String productId, final String nodeId, final String glnumber) {
         final String gln = CommonUtils.isSapSiteCode(nodeId) ? getMappedGln(nodeId) : nodeId;
-        return super.getPrice(productId, gln);
+        return super.getPrice(productId, gln, glnumber);
     }
 
-    public List<RetailPrice> getPrices(final List<String> productIds, final String nodeId) {
+    public List<RetailPrice> getPrices(final List<String> productIds, final String nodeId, final String glnumber) {
         final String gln = CommonUtils.isSapSiteCode(nodeId) ? getMappedGln(nodeId) : nodeId;
-        return super.getPrices(productIds, gln);
+        return super.getPrices(productIds, gln, gln);
     }
 }
