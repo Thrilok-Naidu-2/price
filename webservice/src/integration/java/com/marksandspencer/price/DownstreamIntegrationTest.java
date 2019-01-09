@@ -5,7 +5,6 @@ package com.marksandspencer.price;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
-import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.event.AdminPriceLabelUpdateEvent;
@@ -182,7 +181,6 @@ public class DownstreamIntegrationTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedPrices = new ArrayList<>();
         newlyCreatedWholesalePrices = new ArrayList<>();
-		retailPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).setUnitOfPrice(PriceEnums.UnitOfPrice.LTR);
 		initialData = (int) priceRepository.count();
 		priceRepository.save(retailPrice);
         newlyCreatedPrices.add(retailPrice);
