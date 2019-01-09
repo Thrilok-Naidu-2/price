@@ -31,8 +31,8 @@ import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.hamcrest.core.IsEqual.equalTo;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -847,8 +847,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceListingByValidFromDate() {
-
-        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
         when(priceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
         when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
@@ -863,7 +862,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGet400ForInvalidDateRangeForPriceListingByValidFromDate() {
-        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE, null);
 
         when(priceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(false);
         when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
@@ -881,7 +880,8 @@ public class PriceControllerTest {
     @Test
     public void shouldGetPriceListingByLastUpdatedDate() {
 
-        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        //PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
         when(priceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)

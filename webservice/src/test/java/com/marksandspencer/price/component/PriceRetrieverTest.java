@@ -30,7 +30,7 @@ import java.util.List;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThat;
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 public class PriceRetrieverTest {
@@ -357,7 +357,7 @@ public class PriceRetrieverTest {
 
     @Test
     public void getPricesByStartDateTest() {
-        PageRequest pageRequest = new PageRequest(1, 2, null);
+        PageRequest pageRequest = PageRequest.of(1, 2, null);
 
         when(priceListFilterByDateRepository.findBynodeIdInAndStartDate(NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
         final Page<PriceListingByStartDate> listingResponse = priceListPriceRetriever.getPricesByStartDate("21", VALIDFROMDATE, VALIDTODATE, pageRequest);

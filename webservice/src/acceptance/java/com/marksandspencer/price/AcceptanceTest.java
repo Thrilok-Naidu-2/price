@@ -19,18 +19,18 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
 import org.json.JSONException;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 
 import java.io.IOException;
@@ -44,9 +44,8 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyObject;
-import static org.mockito.Matchers.anyString;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -57,8 +56,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  * REST calls. This wil be for checking the data itself is as expected.
  */
 
-
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @DirtiesContext
@@ -145,7 +143,7 @@ public class AcceptanceTest {
 	 */
 
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
@@ -173,7 +171,7 @@ public class AcceptanceTest {
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_NOT_FOUND)
 				.body(message, containsString(errorMessage))
 				.and().body(message, containsString("Error Reference:"));
-		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
@@ -182,7 +180,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
-		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
@@ -192,7 +190,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
-		verify(mockPriceService, times(1)).getPrice(anyString(), anyObject(), anyString(), anyObject(), anyObject());
+		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 	@Test
@@ -201,7 +199,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
-		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), anyObject(), anyString(), anyObject());
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
 	@Test
@@ -264,7 +262,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetPricelistByValidFromDate() throws JSONException, IOException {
 
-        PageRequest pageRequest = new PageRequest(1, 2, null);
+        PageRequest pageRequest = PageRequest.of(1, 2);
 
         when(mockPriceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
         when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
@@ -289,7 +287,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetPricelistByLastUpdatedDate() throws JSONException, IOException {
 
-		PageRequest pageRequest = new PageRequest(0, 2, null);
+		PageRequest pageRequest = PageRequest.of(0, 2);
 
 		when(mockPriceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
 

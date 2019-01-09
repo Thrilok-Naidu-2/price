@@ -2,13 +2,17 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
+
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
+
+
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
+
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,22 +20,25 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
+
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+
 import org.springframework.test.context.junit4.SpringRunner;
+
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
@@ -68,23 +75,26 @@ public class MessageProcessingAcceptanceTest {
 	@ClassRule
 	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
+
 	private static KafkaTemplate<DataIntegrityResult, String> template;
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
 		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
 		final DefaultKafkaProducerFactory<DataIntegrityResult, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		template = new KafkaTemplate<>(pf);
 	}
 
-	@After
+    @After
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
 		for (String id : ids) {
-			dataIntegrityRepository.delete(id);
+			dataIntegrityRepository.deleteById(id);
 		}
 	}
 
@@ -95,7 +105,6 @@ public class MessageProcessingAcceptanceTest {
 		assertNumberOfRepositoryEntries(1);
 		assertPriceData();
 	}
-
 
 	@Test
 	public void shouldNotAddDataIntegrityResultsForLocationFromKafkaMessage() throws InterruptedException {
@@ -111,7 +120,6 @@ public class MessageProcessingAcceptanceTest {
 		getDataIntegrityResultsList();
 		assertNumberOfRepositoryEntries(0);
 	}
-
 
 	@Test
 	public void shouldNotAddDataIntegrityResultsForMessageWithDateRangeExceedsMaximumFromKafkaMessage() throws InterruptedException {
@@ -152,9 +160,10 @@ public class MessageProcessingAcceptanceTest {
 
 
 	private void putMessageOnKafka(final String message) throws InterruptedException {
-		template.send(topic, message);
-		priceExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 		priceExtractor.resetLatch();
+		template.send(topic, message);
+		priceExtractor.getLatch().await();
+
 	}
 
 

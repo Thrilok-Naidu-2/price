@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 
-@ConfigurationProperties(prefix = "processing.parallelPriceExtract")
+@ConfigurationProperties("processing.parallelpriceextract")
 @Configuration
 public class ParallelExtractProcessingConfig  {
 

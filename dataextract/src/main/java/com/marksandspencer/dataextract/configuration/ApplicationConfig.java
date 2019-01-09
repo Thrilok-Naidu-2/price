@@ -2,20 +2,19 @@ package com.marksandspencer.dataextract.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.dataextract.logging.LoggingFilter;
+import io.prometheus.client.CollectorRegistry;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.actuate.endpoint.PublicMetrics;
-import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
-import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
+import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
+import org.springframework.boot.web.server.WebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestTemplate;
 
-import java.util.Collection;
 
 @Configuration
 @ComponentScan("com.marksandspencer.utils.middleware")
@@ -41,8 +40,8 @@ public class ApplicationConfig {
 	}
 
 	@Bean
-	public EmbeddedServletContainerFactory servletContainer() {
-		final TomcatEmbeddedServletContainerFactory tomcat = new TomcatEmbeddedServletContainerFactory();
+	public WebServerFactory servletContainer() {
+		final TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
 		final LogbackValve logbackValve = new LogbackValve();
 		logbackValve.setFilename("logback-access.xml");
 		tomcat.addContextValves(logbackValve);
@@ -50,11 +49,15 @@ public class ApplicationConfig {
 	}
 
 	@Bean
-	SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
-		final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
-		springBootMetricsCollector.register();
-		return springBootMetricsCollector;
+	public RestTemplate restTemplate() {
+		return new RestTemplate();
 	}
+
+	@Bean
+	public CollectorRegistry collectorRegistry() {
+		return CollectorRegistry.defaultRegistry;
+	}
+
 
 	/**
 	 * Servlet registration bean.

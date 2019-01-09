@@ -1,5 +1,27 @@
 import java.nio.file.Files
 
+
+// When these plugins are used we have set them as consistent versions
+plugins {
+    id "java"
+    id "org.springframework.boot"               version "2.0.4.RELEASE"
+    id "io.spring.dependency-management"        version "1.0.6.RELEASE"
+    id "com.marksandspencer.acceptance-test"    version "1.0.2"
+    id "com.marksandspencer.integration-test"   version "1.0.1"
+    id "com.bmuschko.docker-remote-api"         version "3.6.0"
+    id "com.bmuschko.docker-java-application"   version "3.6.0"
+    id "com.moowork.node"                       version "1.2.0"
+}
+
+ext {
+    lookupDockerHost = this.&lookupDockerHost
+    lookupESRegistryHost = this.&lookupESRegistryHost
+    lookupDockerRegistryUser = this.&lookupDockerRegistryUser
+    lookupDockerRegistryPassword = this.&lookupDockerRegistryPassword
+    lookupSslKeysDirectory = this.&lookupSslKeysDirectory
+    getApplicationCredentials = this.&getApplicationCredentials
+}
+
 def lookupDockerHost() {
     System.getenv("DOCKER_HOST") ?: "unix:///var/run/docker.sock"
 }
@@ -44,22 +66,15 @@ private String lookupEnvVar(String envVarKey) {
     return envVar
 }
 
-// When these plugins are used we have set them as consistent versions
-plugins {
-    id "org.springframework.boot" version "1.5.12.RELEASE"
-    id "com.marksandspencer.acceptance-test" version "1.0.2"
-    id "com.marksandspencer.integration-test" version "1.0.1"
-    id "java"
-    id "com.bmuschko.docker-remote-api" version "3.0.5"
-    id "com.bmuschko.docker-java-application" version "3.0.11"
-    id "com.moowork.node" version "1.2.0"
-}
-
+def springBootVersion = '2.0.4.RELEASE'
+def prometheusVersion = '0.5.0'
+def restAssuredVersion = '3.1.1'
 sourceCompatibility = 1.8
 
 subprojects {
 
     repositories {
+        jcenter()
         mavenCentral()
         flatDir {
             dirs "$rootDir/gradle/dependencies"
@@ -74,10 +89,9 @@ subprojects {
             url  "${nexusUrl}/repository/maven-releases/"
         }
     }
+
+
 }
-
-def springBootVersion = '1.5.12.RELEASE'
-
 
 configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor"]}){
 
@@ -126,9 +140,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
             }
         }
 
-        springBoot {
-            mainClass = mainClassName
-        }
+
 
         bootRun {
             // This line loads all command line arguments into gradle
@@ -146,16 +158,32 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         apply plugin: "com.marksandspencer.integration-test"
         apply plugin: "com.marksandspencer.acceptance-test"
 
-        // not stack
-        dependencies {
-            compile "io.prometheus:simpleclient:0.0.23"
-            compile "io.prometheus:simpleclient_hotspot:0.0.23"
-            compile "io.prometheus:simpleclient_servlet:0.0.23"
-            compile "io.prometheus:simpleclient_pushgateway:0.0.23"
-            compile "io.prometheus:simpleclient_spring_boot:0.0.23"
-            compile "org.codehaus.janino:janino:3.0.7"
-            compile "ch.qos.logback:logback-access:1.2.1"
-        }
+    dependencies {
+        compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+        
+        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
+        compile "io.prometheus:simpleclient:$prometheusVersion"
+        compile "io.prometheus:simpleclient_hotspot:$prometheusVersion"
+        compile "io.prometheus:simpleclient_servlet:$prometheusVersion"
+        compile "io.prometheus:simpleclient_pushgateway:$prometheusVersion"
+        compile "io.prometheus:simpleclient_spring_boot:$prometheusVersion"
+
+        compile "org.codehaus.janino:janino:3.0.8"
+        compile "commons-lang:commons-lang:2.6"
+        compile "commons-collections:commons-collections:3.2"
+        compile "org.apache.commons:commons-lang3:3.7"
+
+        compile "ch.qos.logback:logback-core:1.1.11"
+        compile "ch.qos.logback:logback-access:1.2.3"
+        compile "net.logstash.logback:logstash-logback-encoder:4.8"
+
+        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+        testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+        testCompile 'org.junit.jupiter:junit-jupiter-api:5.2.0'
+        testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
+        testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
+    }
 
         // not stack
         group = "services"
@@ -193,7 +221,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         // not all java apps
         integrationTest {
 
-systemProperties = System.properties
+        systemProperties = System.properties
         }
 
 }

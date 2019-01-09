@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.configuration;
 
-import org.hibernate.validator.constraints.NotBlank;
+import javax.validation.constraints.NotEmpty;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
@@ -8,12 +8,12 @@ import javax.validation.constraints.NotNull;
 import java.net.URI;
 
 @Configuration("PriceConfig")
-@ConfigurationProperties(prefix = "price")
+@ConfigurationProperties("price")
 public class PriceConfig {
     @NotNull
     private String endpoint;
 
-    @NotBlank
+    @NotEmpty
     private String apiKey;
 
     public void setEndpoint(final String endpoint) {

@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import javax.validation.constraints.NotNull;
 
 @Configuration("UserConfig")
-@ConfigurationProperties(prefix = "test")
+@ConfigurationProperties("test")
 public class UserConfig {
 
 	private User user = new User();

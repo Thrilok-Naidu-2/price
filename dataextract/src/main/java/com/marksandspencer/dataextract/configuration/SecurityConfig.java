@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import javax.validation.constraints.NotNull;
 
 @Configuration("SecurityConfig")
-@ConfigurationProperties(prefix = "security")
+@ConfigurationProperties("security")
 public class SecurityConfig {
 
 	// If the connection is to the Azure Database we need to add SSL security
