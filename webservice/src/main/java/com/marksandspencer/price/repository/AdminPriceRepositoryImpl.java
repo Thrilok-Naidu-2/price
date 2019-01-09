@@ -2,7 +2,7 @@ package com.marksandspencer.price.repository;
 
 import com.marksandspencer.price.exception.DataAccessException;
 import com.mongodb.BasicDBObject;
-import com.mongodb.DBCollection;
+import com.mongodb.client.MongoCollection;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -26,7 +26,7 @@ public class AdminPriceRepositoryImpl implements AdminPriceRepository {
 	public void updateAdminPrice(String productId, String labelType) {
 		try {
 
-			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
+			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
 
 			final BasicDBObject queryDbo = new BasicDBObject();
 			queryDbo.append("_id", productId);
@@ -39,7 +39,7 @@ public class AdminPriceRepositoryImpl implements AdminPriceRepository {
 			adminDbo.put("lastUpdatedTimeStamp", java.util.Date.from(Instant.now()));
 			adminRootDbo.put("adminPrice", adminDbo);
 			adminUpdateDbo.append("$set", adminRootDbo);
-			priceCollection.update(queryDbo, adminUpdateDbo);
+			priceCollection.updateOne(queryDbo, adminUpdateDbo);
 
 
 		} catch (Exception exception) {
