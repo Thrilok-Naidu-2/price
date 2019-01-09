@@ -23,6 +23,8 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_EMPTY_ACTIVE_UOM_AND_PRICED_INACTIVE_UOM = "sample-price-empty-active-uom-priced-inactive-uom.xml";
 
+    private static final String FILENAME_PRICES_LTR_UOM = "sample-price-ltr-uom.xml";
+
    
     @Test
     public void shouldSavePriceWithKgmUom() throws Exception {
@@ -129,6 +131,18 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         processMessages();
 
         expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS)));
+
+        assertActualIsExpected();
+
+    }
+
+    @Test
+    public void shouldSavePriceWithLtrUom() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_LTR_UOM);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.LTR, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
 
         assertActualIsExpected();
 

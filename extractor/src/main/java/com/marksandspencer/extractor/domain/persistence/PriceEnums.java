@@ -140,6 +140,7 @@ public class PriceEnums {
 
 		KGM("KGM"),
 		EA("EA"),
+		LTR("LTR"),
 		UNKNOWN("UNKNOWN"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
 

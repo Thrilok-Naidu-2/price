@@ -181,7 +181,6 @@ public class DownstreamIntegrationTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedPrices = new ArrayList<>();
         newlyCreatedWholesalePrices = new ArrayList<>();
-
 		initialData = (int) priceRepository.count();
 		priceRepository.save(retailPrice);
         newlyCreatedPrices.add(retailPrice);

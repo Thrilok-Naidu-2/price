@@ -86,4 +86,15 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
         assertActualIsAsExpected();
     }
 
+    @Test
+    public void shouldReturnPriceWithLtrUom() throws Exception {
+        usingMessage(i0020MessageAssembly.assembleDataWithLtrPrices());
+
+        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.LTR, true));
+
+        parseMessage();
+
+        assertActualIsAsExpected();
+    }
+
 }

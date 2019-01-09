@@ -246,7 +246,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 
     private boolean isPricedUom(final UnitOfPrice uom) {
         final String uomName = uom.getUom();
-        return uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.KGM.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.EA.toString());
+        return uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.KGM.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.EA.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.LTR.toString());
     }
 
     abstract String getNodeId(final PricedArticle pricedArticle) throws Exception;
