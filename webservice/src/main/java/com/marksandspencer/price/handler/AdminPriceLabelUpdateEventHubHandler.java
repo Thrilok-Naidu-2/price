@@ -1,9 +1,8 @@
 package com.marksandspencer.price.handler;
 
 import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.price.domain.event.EventEnums;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
 import com.marksandspencer.price.exception.EventMessageHandlerException;
@@ -39,7 +38,7 @@ public class AdminPriceLabelUpdateEventHubHandler {
 
 	}
 
-	public void process(final Price price, final List<ProductAdminPriceLabel> productAdminPriceLabelList) {
+	public void process(final String productId, final List<ProductAdminPriceLabel> productAdminPriceLabelList) {
 		logger.info("Sending event to event hub");
 		Map<String, String> changedAttributesMap = new HashMap<>();
 		for (ProductAdminPriceLabel productAdminPriceLabel : productAdminPriceLabelList) {
@@ -47,18 +46,18 @@ public class AdminPriceLabelUpdateEventHubHandler {
 		}
 
 		if (changedAttributesMap.size() > 0) {
-			emitUpdateEvent(buildUpdateEvent(price, changedAttributesMap));
+			emitUpdateEvent(buildUpdateEvent(productId, changedAttributesMap));
 		}
 
 	}
 
 
-	private EventMetaData buildUpdateEvent(Price price, Map changedAttributes) {
+	private EventMetaData buildUpdateEvent(String productId, Map changedAttributes) {
 
 		EventMetaData eventMetaData = new EventMetaData();
 		eventMetaData.setChangedAttributes(changedAttributes);
-		eventMetaData.setId(price.getProductId());
-		eventMetaData.setUrl(generateUri(price));
+		eventMetaData.setId(productId);
+		eventMetaData.setUrl(generateUri());
 
 		return eventMetaData;
 
@@ -80,7 +79,7 @@ public class AdminPriceLabelUpdateEventHubHandler {
 
 	}
 
-	private String generateUri(final Price price) {
+	private String generateUri() {
 		final String apiKey = baseUrl + PATH_TO_RESOURCE;
 		return apiKey;
 	}
