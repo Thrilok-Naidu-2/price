@@ -40,7 +40,7 @@ public abstract class PriceRetriever {
         if (isAvailablePrice(price)) {
             filteredPrice = priceHelper.filterPriceByNodeId(price, nodeId);
         } else if (shouldGetParentHierarchyPrices) {
-            filteredPrice = getParentHierarchyLevelPrice(productId, nodeId, gln);
+            filteredPrice = getParentHierarchyLevelPrice(productId, gln);
         }
         return filteredPrice;
     }
@@ -64,7 +64,7 @@ public abstract class PriceRetriever {
         return priceRetrieverFactory.getParentLevelPriceRetriever(level);
     }
 
-    private RetailPrice getParentHierarchyLevelPrice(final String productId, final String nodeId, final String gln) {
+    private RetailPrice getParentHierarchyLevelPrice(final String productId, final String gln) {
         RetailPrice price = null;
         final PriceRetriever parentHierarchyPriceRetriever = getParentHierarchyLevelPriceRetriever();
         if (parentHierarchyPriceRetriever != null) {

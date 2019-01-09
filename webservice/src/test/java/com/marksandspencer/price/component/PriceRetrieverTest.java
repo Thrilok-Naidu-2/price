@@ -186,7 +186,7 @@ public class PriceRetrieverTest {
         mockOrganisation(PRODUCT_ID);
         mockPriceListWithoutPrice(PRODUCT_ID);
 
-        final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST, NODE_ID_PRICELIST);
+        final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST, GLN);
 
         assertNull(actual);
     }
