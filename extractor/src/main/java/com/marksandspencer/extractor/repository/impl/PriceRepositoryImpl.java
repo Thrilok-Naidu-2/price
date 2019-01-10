@@ -20,8 +20,9 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
 import com.mongodb.BasicDBList;
 import com.mongodb.BasicDBObject;
-import com.mongodb.DBCollection;
 import com.mongodb.DuplicateKeyException;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.UpdateOptions;
 import com.mongodb.util.JSON;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,6 +54,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	@Autowired
 	private PriceRepository priceRepository;
 
+	final UpdateOptions upsertUpdateOptions = new UpdateOptions().upsert(true);
+
 	public void updateHierarchy(final Price price) {
 
 		final BasicDBObject queryDbo = mapPriceToDbobject(getBasicPriceQueryPojo(price.getProductId()));
@@ -66,14 +69,16 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 
 		try {
-			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
-			priceCollection.update(queryDbo, updateDbo, true, false);
+			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
+		//	priceCollection.update(queryDbo, updateDbo, true, false);
 
 		} catch (DuplicateKeyException exception) {
 			// seems there is an occasional issue when first trying to insert to the collection,
 			// so catching and manually inserting just in case.
-			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
-			priceCollection.update(queryDbo, updateDbo, false, false);
+			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			priceCollection.updateOne(queryDbo, updateDbo);
+			//priceCollection.update(queryDbo, updateDbo, false, false);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
 		}
@@ -91,8 +96,9 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		final BasicDBObject removeDbo = new BasicDBObject();
 		removeDbo.put("$pull", new BasicDBObject("priceHierarchies", hierarchyDbo));
 		try {
-			DBCollection priceCollection = mongoTemplate.getCollection(collectionName);
-			priceCollection.update(queryDbo, removeDbo, true, true);
+			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			priceCollection.updateMany(queryDbo, removeDbo, upsertUpdateOptions);
+			//priceCollection.update(queryDbo, removeDbo, true, true);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while removing price", exception);
 		}

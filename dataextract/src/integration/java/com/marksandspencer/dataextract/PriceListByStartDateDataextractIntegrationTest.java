@@ -12,17 +12,10 @@ import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
 
+import org.springframework.boot.web.server.LocalServerPort;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.time.LocalDate;
@@ -31,14 +24,8 @@ import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThat;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties =
-        {"security.basic.enabled = false"})
-@ActiveProfiles("integration")
-public class PriceListByStartDateDataextractIntegrationTest {
+public class PriceListByStartDateDataextractIntegrationTest extends AbstractParallelTest {
 
     private static final String nodeId = "1000";
 
@@ -81,19 +68,20 @@ public class PriceListByStartDateDataextractIntegrationTest {
         return baseUrl + port + DATA_EXTRACT_PATH;
     }
 
-    @Before
-    public void setup() {
+    @Override
+    public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
         parallelPriceIntegrationTestHelper.setAuthentication();
-        assertEmptyCollection();
         buildTestFixture(nodeId);
     }
 
-    @After
-    public void teardown() {
-        clearUpTestFixure();
+    @Override
+    public void clearUpTestFixure() {
+        deleteTestPrices();
+        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
     }
+
 
 
     @Test
@@ -118,19 +106,17 @@ public class PriceListByStartDateDataextractIntegrationTest {
         assertContentValues(blobContent);
     }
 
-    private void assertEmptyCollection() {
+    @Test
+    public void testEmptyCollection() {
+        clearUpTestFixure();
         long numOfRetailPricesBeforeTest = retailPriceRepository.count();
-        assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
+        assertThat(parallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
     }
 
     private void expectFromFile(final String fileName) {
         expected = FileUtils.getJsonFromFile(fileName);
     }
 
-    protected void clearUpTestFixure() {
-        deleteTestPrices();
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
-    }
 
     protected void buildTestFixture(String nodeId) {
         createTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, nodeId);

@@ -9,16 +9,9 @@ import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheReposi
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
-import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.boot.web.server.LocalServerPort;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -28,14 +21,9 @@ import java.util.List;
 import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties =
-        {"security.basic.enabled = false"})
-@ActiveProfiles("integration")
-public abstract class AbstractParallelPriceRetailDataextract {
+
+public abstract class AbstractParallelPriceRetailDataextract extends AbstractParallelTest {
 
     private static final String nodeId = "1000";
 
@@ -95,32 +83,23 @@ public abstract class AbstractParallelPriceRetailDataextract {
         return baseUrl + port + getDataExtractPath();
     }
 
-    @Before
-    public void setup() {
+    @Override
+    public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
         storePriceRequestUrl = getStorePricePath();
         parallelPriceIntegrationTestHelper.setAuthentication();
-        assertEmptyCollection();
         buildTestFixture(nodeId);
         populateCacheCollection();
     }
 
-    @After
-    public void teardown() {
-        clearUpTestFixure();
-    }
 
-    private void assertEmptyCollection() {
-        long numOfRetailPricesBeforeTest = retailPriceRepository.count();
-        assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
-        parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
-    }
 
     protected String getStorePricePath() {
         return baseUrl + port + getDataExtractStorePath();
     }
 
+    @Override
     protected void clearUpTestFixure() {
         deleteTestPrices();
         clearCacheCollections();
@@ -231,5 +210,12 @@ public abstract class AbstractParallelPriceRetailDataextract {
         glnToPriceListCache.setId("1001");
         glnToPriceListCache.setValue("21");
         glnToPriceListCacheRepository.save(glnToPriceListCache);
+    }
+
+    @Test
+    public void testEmptyCollection() {
+        clearUpTestFixure();
+        long numOfRetailPricesBeforeTest = retailPriceRepository.count();
+        assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
     }
 }

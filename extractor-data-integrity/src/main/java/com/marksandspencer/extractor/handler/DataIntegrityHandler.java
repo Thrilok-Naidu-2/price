@@ -17,11 +17,17 @@ public class DataIntegrityHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Autowired
+
 	private DataIntegrityRepository dataIntegrityRepository;
 
-	@Autowired
+
 	private I0882Parser i0882Parser;
+
+	@Autowired
+	public DataIntegrityHandler(final DataIntegrityRepository dataIntegrityRepository, final I0882Parser i0882Parser) {
+		this.dataIntegrityRepository = dataIntegrityRepository;
+		this.i0882Parser = i0882Parser;
+	}
 
 	public void processMessage(final I0882Message message) {
 		final List<DataIntegrityResult> results = getDataIntegrityResultsFromMessage(message);
@@ -54,9 +60,5 @@ public class DataIntegrityHandler {
 		}
 	}
 
-	public DataIntegrityHandler(final DataIntegrityRepository dataIntegrityRepository, final I0882Parser i0882Parser) {
-		this.dataIntegrityRepository = dataIntegrityRepository;
-		this.i0882Parser = i0882Parser;
-	}
 }
 

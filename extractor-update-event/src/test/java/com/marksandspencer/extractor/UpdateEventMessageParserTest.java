@@ -7,7 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.AdminPrice;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.parser.UpdateEventMessageParser;
 import com.marksandspencer.extractor.repository.PriceRepository;
-import com.mongodb.DBCollection;
+import com.mongodb.client.MongoCollection;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -32,7 +32,7 @@ public class UpdateEventMessageParserTest {
 
     private MongoTemplate mongoTemplate  = mock(MongoTemplate.class);
 
-    private DBCollection dbCollection = mock(DBCollection.class);
+    private MongoCollection dbCollection = mock(MongoCollection.class);
 
     UpdateEventMessageParser updateEventMessageParser = new UpdateEventMessageParser(priceCollectionName, mongoTemplate);
 

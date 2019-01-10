@@ -17,8 +17,7 @@
               "conditionTypeSap": "VKA0",
               "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "KGM",
-              "lastRetailPrice": "25.00"
+              "unitOfPrice": "KGM"
             },
             {
               "validFrom": "2017-05-28",
@@ -28,8 +27,7 @@
               "conditionTypeSap": "VKP0",
               "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "KGM",
-              "lastRetailPrice": "25.00"
+              "unitOfPrice": "KGM"
             }
           ]
         }

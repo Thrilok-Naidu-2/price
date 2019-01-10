@@ -32,7 +32,7 @@ logging.level.com.marksandspencer: INFO
 logging.level.price-dataextract-service-aop: TRACE
 
 processing:
-  parallelPriceExtract:
+  parallelpriceextract:
     estimatedTimeToCreateInSec: 300
     extractInterval:  4
     maxHeartbeatAgeInSec: 120

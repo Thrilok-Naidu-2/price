@@ -32,7 +32,7 @@ import java.util.UUID;
 @RequestMapping(value = "/api/prices/v1")
 public class ParallelPriceDataExtractController {
 
-    @Value("${processing.parallelPriceExtract.priceListByStartDateExtractInterval}")
+    @Value("${processing.parallelpriceextract.priceListByStartDateExtractInterval}")
     private int priceListByStartDateExtractInterval;
 
     private final ParallelDataextractService parallelDataextractService;

@@ -122,7 +122,7 @@ public class OutOfSequencePriceIntegrationTest {
 
     @After
     public void teardown() {
-        priceRepository.delete(articleNo);
+        priceRepository.deleteById(articleNo);
     }
 
     @Test

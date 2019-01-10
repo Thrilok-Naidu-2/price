@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
@@ -81,9 +82,10 @@ public class ParallelPriceIntegrationTestHelper {
     }
 
     protected void ensureStatusEmpty(String extractName) {
+        dataExtractStatusRepository.deleteAll();
         final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(extractName);
         if (dataExtractStatus != null) {
-            dataExtractStatusRepository.delete(dataExtractStatus.getId());
+            dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
         }
     }
 
@@ -131,10 +133,11 @@ public class ParallelPriceIntegrationTestHelper {
                 fail("Waiting for extraction completion has been interrupted unexpectedly.");
             }
 
-            final DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(extractName);
-            if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
+            DataExtractStatus dataExtractStatus = dataExtractStatusRepository.findByExtractNameAndExtractStatus(extractName, ExtractStatus.COMPLETED);
+
+            if (null !=  dataExtractStatus && dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
-            } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
+            } else if (null !=  dataExtractStatus && dataExtractStatus.getExtractStatus().equals(FAILED)) {
                 fail("Extract failed");
             }
         }

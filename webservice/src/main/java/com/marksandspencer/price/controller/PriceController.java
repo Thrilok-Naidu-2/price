@@ -151,14 +151,15 @@ public class PriceController {
 
 	// new endpoint for price listing by lastRetailPrice
 
-	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.POST)
-	public ResponseEntity getLastRetailPriceByProductId(@PathVariable final String nodeId,
+	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{level}/{nodeId}", method = RequestMethod.POST)
+	public ResponseEntity getLastRetailPriceByProductId(@PathVariable final PriceEnums.Level level,
+														@PathVariable final String nodeId,
 														@RequestBody final ProductIds productIds,
 														@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate date,
 														@RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
 
-		if (!priceService.isValidNodeId(nodeId, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)) {
-			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a store ID"), HttpStatus.BAD_REQUEST);
+		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
+			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 
 		LocalDate dateForPrice = date;
@@ -167,11 +168,12 @@ public class PriceController {
 			dateForPrice = LocalDate.now();
 		}
 
-		DateUtility.validateDateRangeForPriceLevel(dateForPrice, dateForPrice, PriceEnums.Level.STORE);
+		DateUtility.validateDateRangeForPriceLevel(dateForPrice, dateForPrice, level);
 		if (null != lastRetailPrice && lastRetailPrice) {
-			return new ResponseEntity<>(priceService.getCurrentPricesByLastRetailPrice(productIds.getProductIds(), PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
+			return new ResponseEntity<>(priceService.getCurrentPricesByLastRetailPrice(productIds.getProductIds(), level, nodeId, dateForPrice), HttpStatus.OK);
 		}
-		return new ResponseEntity<>(priceService.getCurrentPrices(productIds.getProductIds(), PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
+		return new ResponseEntity<>(priceService.getCurrentPrices(productIds.getProductIds(), level, nodeId, dateForPrice), HttpStatus.OK);
 	}
+
 
 }
