@@ -362,8 +362,9 @@ public class PriceServiceImpl implements PriceService {
 		for (RetailPrice filteredPrice: prices ) {
 			for (RetailPrice refPrice:  priceRetriever.getPrices(productIds, nodeId)) {
 				if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
-					String lastRetailPriceValue = findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
-					if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
+					Boolean result =  isMarkdownPrice(filterPriceListByDate(filteredPrice, startDate, endDate));
+					if (result) {
+						String lastRetailPriceValue = findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
 						retailPrice.add(PriceMapper.mapLastRetailPrice(refPrice, lastRetailPriceValue));
 					} else {
 						retailPrice.add(PriceMapper.mapPrice(refPrice));

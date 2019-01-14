@@ -160,16 +160,26 @@ public class PriceMapper {
 	private static com.marksandspencer.price.domain.mapper.objects.PriceInfo setPriceInfoWithLastRetailPrice(PriceInfo priceInfo, PriceEnums.UnitOfPrice unitOfPrice, String lastRetailPrice) {
 
 		com.marksandspencer.price.domain.mapper.objects.PriceInfo mappedPriceInfo = new com.marksandspencer.price.domain.mapper.objects.PriceInfo();
-
-		mappedPriceInfo.setConditionType(priceInfo.getConditionType());
-		mappedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
-		mappedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
-		mappedPriceInfo.setValidFrom(priceInfo.getValidFrom());
-		mappedPriceInfo.setValidTo(priceInfo.getValidTo());
-		mappedPriceInfo.setUnitOfPrice(unitOfPrice);
-		mappedPriceInfo.setAmount(priceInfo.getAmount());
-		mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
-		mappedPriceInfo.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : lastRetailPrice);
+		if (priceInfo.isMarkdownIndicator()) {
+			mappedPriceInfo.setConditionType(priceInfo.getConditionType());
+			mappedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
+			mappedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
+			mappedPriceInfo.setValidFrom(priceInfo.getValidFrom());
+			mappedPriceInfo.setValidTo(priceInfo.getValidTo());
+			mappedPriceInfo.setUnitOfPrice(unitOfPrice);
+			mappedPriceInfo.setAmount(priceInfo.getAmount());
+			mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+			mappedPriceInfo.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : lastRetailPrice);
+		} else {
+			mappedPriceInfo.setConditionType(priceInfo.getConditionType());
+			mappedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
+			mappedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
+			mappedPriceInfo.setValidFrom(priceInfo.getValidFrom());
+			mappedPriceInfo.setValidTo(priceInfo.getValidTo());
+			mappedPriceInfo.setUnitOfPrice(unitOfPrice);
+			mappedPriceInfo.setAmount(priceInfo.getAmount());
+			mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+		}
 		return mappedPriceInfo;
 	}
 
