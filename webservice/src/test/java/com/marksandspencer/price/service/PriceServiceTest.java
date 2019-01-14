@@ -351,29 +351,29 @@ public class PriceServiceTest {
 
     private void mockPriceRetrieverResponseForPrice() {
         mockPriceRetrieverFactory();
-        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID, OUTLET_NODE_ID)).thenReturn(PRICE_1);
+        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_1);
     }
 
     private void mockPriceRetrieverResponseForPrices() {
         mockPriceRetrieverFactory();
-        when(priceRetriever.getPrices(productsIds, OUTLET_NODE_ID, OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRetriever.getPrices(productsIds, OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
     }
 
     private void mockCurrentPriceRetrieverResponseForPrices() {
         mockPriceRetrieverFactory();
-        when(priceRetriever.getPrices(Arrays.asList(PRODUCT_ID), OUTLET_NODE_ID, OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
+        when(priceRetriever.getPrices(Arrays.asList(PRODUCT_ID), OUTLET_NODE_ID)).thenReturn(Arrays.asList(PRICE_1, PRICE_2));
     }
 
     private void mockPriceRetrieverResponseForNoPrice() {
         mockPriceRetrieverFactory();
-        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID, OUTLET_NODE_ID)).thenReturn(null);
+        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(null);
     }
 
     // junit for new end point - price listing by validfrom date
 
     @Test
     public void validateGetPricesByStartDateTest() {
-        PageRequest pageRequest = PageRequest.of(1, 7, null);
+        PageRequest pageRequest = new PageRequest(1, 7, null);
 
         LocalDate startDate = LocalDate.now();
         when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
@@ -429,7 +429,7 @@ public class PriceServiceTest {
         LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
         PriceInfo[] priceInfo = {};
         PRICE_3.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).setPriceInfoList(Arrays.asList(priceInfo));
-        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID, OUTLET_NODE_ID)).thenReturn(PRICE_3);
+        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_3);
         priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today);
     }
 

@@ -109,7 +109,7 @@ public class PriceRetrieverTest {
     public void shouldGetCurrentPriceForStoreAtPriceListLevelWhenNotAtStoreLevel() {
         mockHierarchyTraversingToPriceList(PRODUCT_ID);
 
-        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE, NODE_ID_STORE);
+        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertThat(actual, is(PRICE_PRICELIST));
     }
@@ -118,7 +118,7 @@ public class PriceRetrieverTest {
     public void shouldGetCurrentPriceForStoreAtOrganisationLevelWhenNotAtStoreLevel() {
         mockHierarchyTraversingToOrganisation(PRODUCT_ID);
 
-        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE, NODE_ID_STORE);
+        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertThat(actual, is(PRICE_ORGANISATION));
     }
@@ -128,7 +128,7 @@ public class PriceRetrieverTest {
         mockHierarchyTraversingToOrganisation(PRODUCT_ID);
         when(priceHelper.getGln(NODE_ID_STORE)).thenReturn(GLN);
 
-        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE, NODE_ID_STORE);
+        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertThat(actual, is(PRICE_ORGANISATION));
     }
@@ -138,7 +138,7 @@ public class PriceRetrieverTest {
         mockHierarchyTraversingToPriceList(PRODUCT_ID);
         when(priceHelper.getGln(NODE_ID_STORE)).thenReturn(GLN);
 
-        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE, NODE_ID_STORE);
+        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertThat(actual, is(PRICE_PRICELIST));
     }
@@ -147,7 +147,7 @@ public class PriceRetrieverTest {
     public void shouldNotGetCurrentPriceForStoreAtAnyLevelDueToMissingPrice() {
         mockHierarchyTraversingToOrganisationWithNoData(PRODUCT_ID);
 
-        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE, NODE_ID_STORE);
+        final Price actual = storePriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertNull(actual);
     }
@@ -156,7 +156,7 @@ public class PriceRetrieverTest {
     public void shouldGetOrganisationPrice() {
         mockOrganisation(PRODUCT_ID);
 
-        final Price actual = organisationPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_ORGANISATION, NODE_ID_ORGANISATION);
+        final Price actual = organisationPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_ORGANISATION);
 
         assertThat(actual, is(PRICE_ORGANISATION));
     }
@@ -165,7 +165,7 @@ public class PriceRetrieverTest {
     public void shouldGetPriceListPrice() {
         mockPriceList(PRODUCT_ID);
 
-        final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST, NODE_ID_PRICELIST);
+        final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST);
 
         assertThat(actual, is(PRICE_PRICELIST));
 
@@ -176,7 +176,7 @@ public class PriceRetrieverTest {
         mockOrganisation(PRODUCT_ID);
         mockPriceListWithoutPrice(PRODUCT_ID);
 
-        final Price actual = priceListPriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_PRICELIST, NODE_ID_PRICELIST);
+        final Price actual = priceListPriceRetrieverGetParentHierarchy.getPrice(PRODUCT_ID, NODE_ID_PRICELIST);
 
         assertThat(actual, is(PRICE_ORGANISATION));
     }
@@ -186,7 +186,7 @@ public class PriceRetrieverTest {
         mockOrganisation(PRODUCT_ID);
         mockPriceListWithoutPrice(PRODUCT_ID);
 
-        final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST, GLN);
+        final Price actual = priceListPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_PRICELIST);
 
         assertNull(actual);
     }
@@ -195,7 +195,7 @@ public class PriceRetrieverTest {
     public void shouldGetStorePrice() {
         mockStore(PRODUCT_ID);
 
-        final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE, NODE_ID_STORE);
+        final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertThat(actual, is(PRICE_STORE));
     }
@@ -206,7 +206,7 @@ public class PriceRetrieverTest {
         mockPriceListWithoutPrice(PRODUCT_ID);
         mockStoreWithoutPrice(PRODUCT_ID);
 
-        final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE, NODE_ID_STORE);
+        final Price actual = storePriceRetriever.getPrice(PRODUCT_ID, NODE_ID_STORE);
 
         assertNull(actual);
     }
@@ -215,7 +215,7 @@ public class PriceRetrieverTest {
     public void shouldGetNoPriceForOrganisationWithoutPrice() {
         mockOrganisationWithoutPrice(PRODUCT_ID);
 
-        final Price actual = organisationPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_ORGANISATION, NODE_ID_ORGANISATION);
+        final Price actual = organisationPriceRetriever.getPrice(PRODUCT_ID, NODE_ID_ORGANISATION);
 
         assertNull(actual);
     }
@@ -226,18 +226,20 @@ public class PriceRetrieverTest {
 
         final List<String> productIdList = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2, PRODUCT_ID_3, PRODUCT_ID_4);
 
-        final List<RetailPrice> actual = storePriceRetriever.getPrices(productIdList, NODE_ID_STORE, NODE_ID_STORE);
+        final List<RetailPrice> actual = storePriceRetriever.getPrices(productIdList, NODE_ID_STORE);
 
         assertThat(actual.size(), is(1));
     }
 
     private void mockPrice(final String productId, final String nodeId, final RetailPrice result) {
+        when(priceHelper.getSapSiteCode(nodeId)).thenReturn(nodeId);
         when(repository.findByProductIdAndNodeId(productId, nodeId)).thenReturn(result);
         when(priceHelper.filterPriceByNodeId(result, nodeId)).thenReturn(result);
     }
 
     private void mockOrganisation(final String productId) {
         when(priceHelper.getOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
+        when(priceHelper.getPriceListOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
         mockPrice(productId, NODE_ID_ORGANISATION, getOrganisationPrice(productId));
     }
 
@@ -294,6 +296,7 @@ public class PriceRetrieverTest {
 
     private void mockStore(final String productId) {
         when(priceHelper.getGln(any())).thenReturn(NODE_ID_STORE);
+        when(priceHelper.getSapSiteCode(any())).thenReturn(NODE_ID_STORE);
         mockPrice(productId, NODE_ID_STORE, getStorePrice(productId));
     }
 
@@ -311,6 +314,7 @@ public class PriceRetrieverTest {
     private void mockStoreWithoutPrice(final String productId) {
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.STORE)).thenReturn(priceListPriceRetriever);
         when(priceHelper.getGln(any())).thenReturn(NODE_ID_STORE);
+        when(priceHelper.getSapSiteCode(any())).thenReturn(NODE_ID_STORE);
         when(repository.findByProductIdAndNodeId(productId, NODE_ID_STORE)).thenReturn(null);
     }
 

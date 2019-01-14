@@ -82,7 +82,7 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public com.marksandspencer.price.domain.mapper.objects.Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-        final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId, nodeId);
+        final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		final RetailPrice activeUnitOfPrice = filterPriceByActiveUnitofPrice(nodePrice);
 		final RetailPrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
 		if (filteredPrice == null) {
@@ -96,7 +96,7 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public List<com.marksandspencer.price.domain.mapper.objects.Price> getPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId, nodeId);
+		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
 		List<RetailPrice> prices;
@@ -115,7 +115,7 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public com.marksandspencer.price.domain.mapper.objects.current.Price getCurrentPrice(String productId, PriceEnums.Level level, String nodeId, LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
-        RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId, nodeId);
+        RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		filterPriceByActiveUnitofPrice(nodePrice);
 
 		if (!CommonUtils.isEmptyObject(today)) {
@@ -275,7 +275,7 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public Price getLastRetailPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
-		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId, nodeId);
+		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		List<PriceInfo> referencePriceInfoList = formReferencePriceInfoList(nodePrice);
 		filterPriceByActiveUnitofPrice(nodePrice);
 		com.marksandspencer.price.domain.mapper.objects.current.Price price;
@@ -283,7 +283,7 @@ public class PriceServiceImpl implements PriceService {
 		if (nodePrice != null) {
 			Boolean result =  isMarkdownPrice(filterPriceListByDate(nodePrice, today, today));
 			if (result) {
-				String lastRetailPriceValue = findValidLastRetailPrice(priceRetriever.getPrice(productId, nodeId, nodeId), referencePriceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
+				String lastRetailPriceValue = findValidLastRetailPrice(priceRetriever.getPrice(productId, nodeId), referencePriceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
 				lastRetailPrice = PriceMapper.mapToLastRetailPrice(filterPriceListByDate(nodePrice, today, today), lastRetailPriceValue, today);
 				price = lastRetailPrice;
 			} else {
@@ -353,14 +353,14 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public List<com.marksandspencer.price.domain.mapper.objects.Price> getPricesByLastRetailPrice(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId, nodeId);
+		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 		List<RetailPrice> prices;
 
 		List<com.marksandspencer.price.domain.mapper.objects.Price> retailPrice = new ArrayList<>();
 		prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		for (RetailPrice filteredPrice: prices ) {
-			for (RetailPrice refPrice:  priceRetriever.getPrices(productIds, nodeId, nodeId)) {
+			for (RetailPrice refPrice:  priceRetriever.getPrices(productIds, nodeId)) {
 				if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
 					Boolean result =  isMarkdownPrice(filterPriceListByDate(filteredPrice, startDate, endDate));
 					if (result) {
@@ -379,7 +379,7 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public List<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPricesByLastRetailPrice(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
-		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId, nodeId);
+		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 		List<RetailPrice> prices;
 
@@ -400,7 +400,7 @@ public class PriceServiceImpl implements PriceService {
 
 		} else {
 			for (RetailPrice filteredPrice: nodePrices ) {
-				for (RetailPrice refPrice: priceRetriever.getPrices(productIds, nodeId, nodeId)) {
+				for (RetailPrice refPrice: priceRetriever.getPrices(productIds, nodeId)) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
 						Boolean result =  isMarkdownPrice(filterPriceListByDate(filteredPrice, today, today));
 						if (result) {
@@ -420,7 +420,7 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public List<Price> getCurrentPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
-		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId, nodeId);
+		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
 		List<RetailPrice> prices;
 
