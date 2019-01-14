@@ -373,7 +373,7 @@ public class PriceServiceTest {
 
     @Test
     public void validateGetPricesByStartDateTest() {
-        PageRequest pageRequest = new PageRequest(1, 7, null);
+        PageRequest pageRequest = PageRequest.of(1, 7, null);
 
         LocalDate startDate = LocalDate.now();
         when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
