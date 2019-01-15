@@ -7,8 +7,6 @@ import common_lib as lib
 
 retailPriceListNodelds = ["09"]
 retailPriceListproductIds = []
-startDate = datetime.date.today()
-endDate = startDate + datetime.timedelta(days=14)
 
 startDate = datetime.date.today()
 startDate = startDate.replace(year=startDate.year-1)
@@ -32,13 +30,13 @@ class WebTests(TaskSet):
             for i in range(len(parsed_response["content"])):
                 retailPriceListproductIds.append(parsed_response["content"][i]["productId"])
 
-    @task(2)
+    @task(5)
     def getprice_product_id(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/" + random.choice(
             retailPriceListproductIds), name="/api/prices/v1/[productId]")
         parsed_response = json.loads(response.content)
 
-    @task(3)
+    @task(4)
     def getprice_product_id_and_nodeid(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/retailPrice/" + random.choice(
             retailPriceListproductIds) + "/PRICELIST/" + random.choice(
@@ -50,7 +48,7 @@ class WebTests(TaskSet):
         lib.post_http_request(self.client, url="/api/prices/v1/retailPrice/PRICELIST/" + random.choice(
             retailPriceListNodelds), data=json.dumps({"productIds": retailPriceListproductIds}), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
 
-    @task(3)
+    @task(5)
     def admin_label_get_ids(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/admin/" + random.choice(
             retailPriceListproductIds) , name="/api/prices/v1/admin/[productId]")
@@ -62,12 +60,12 @@ class WebTests(TaskSet):
             retailPriceListproductIds), data=json.dumps({"labelType": "N"}) , name="/api/prices/v1/admin/labelType/[productId]")
     
 		
-    @task(3)
+    @task(1)
     def price_retail(self):
         lib.get_http_request(self.client,
                              url="/api/prices/v1/dataextract/retail?nodeId=" + random.choice(retailPriceListNodelds), name="/api/prices/v1/dataextract/retail")
 
-    @task(3)
+    @task(1)
     def price_retail_deltas(self):
         lib.get_http_request(self.client, url="/api/prices/v1/dataextract/retail/deltas?nodeId=" + random.choice(
             retailPriceListNodelds) + "&updatedSince=" + updatedSince.strftime('%Y-%m-%dT%H:%M:%S.000Z'), name="/api/prices/v1/dataextract/retail/deltas")
