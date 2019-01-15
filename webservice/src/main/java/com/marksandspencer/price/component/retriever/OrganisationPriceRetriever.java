@@ -25,7 +25,7 @@ public class OrganisationPriceRetriever extends PriceRetriever {
         if (CommonUtils.isOrganisation(nodeId)) {
             return nodeId;
         }
-        return CommonUtils.isPriceList(nodeId) ? priceHelper.getPriceListOrganisationId(nodeId) : priceHelper.getOrganisationId(nodeId);
+        return CommonUtils.isPriceList(nodeId) ? priceHelper.getOrganisationIdFromPriceList(nodeId) : priceHelper.getOrganisationIdFromGln(nodeId);
     }
 
     protected String getGlnFromLocationId(final String locationId) {

@@ -60,7 +60,7 @@ public class PriceHelper {
 		return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
 	}
 
-	public String getOrganisationId(final String nodeId) {
+	public String getOrganisationIdFromGln(final String nodeId) {
 		List<GlnToOrganisationCache> cacheLoaderPriceListToOrganisationCacheList = cacheLoader.getGlnToOrganisationCacheList();
 		List<GlnToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(PriceListToOrganisation -> PriceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
 		if (filteredPriceListToOrganisationCache.isEmpty()) {
@@ -78,7 +78,7 @@ public class PriceHelper {
 		return filteredGlnToPriceListCache.stream().findAny().get().getValue();
 	}
 
-	public String getPriceListOrganisationId(final String nodeId) {
+	public String getOrganisationIdFromPriceList(final String nodeId) {
 		List<PriceListToOrganisationCache> cacheLoaderPriceListToOrganisationCacheList = cacheLoader.getPriceListToOrganisationCacheList();
 		List<PriceListToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(PriceListToOrganisation -> PriceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
 		if (filteredPriceListToOrganisationCache.isEmpty()) {

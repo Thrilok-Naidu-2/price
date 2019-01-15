@@ -82,7 +82,7 @@ public class PriceHelperTest {
 	@Test
 	public void shouldGetOrganisationIdFromCache() {
 		when(cacheLoader.getGlnToOrganisationCacheList()).thenReturn(glnToOrganisationCache);
-		String organisationId = priceHelper.getOrganisationId("30");
+		String organisationId = priceHelper.getOrganisationIdFromGln("30");
 		assertThat(organisationId, is(MAINCHAIN_NODE_ID));
 	}
 

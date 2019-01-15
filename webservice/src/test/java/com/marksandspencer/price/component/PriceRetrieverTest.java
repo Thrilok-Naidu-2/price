@@ -238,8 +238,8 @@ public class PriceRetrieverTest {
     }
 
     private void mockOrganisation(final String productId) {
-        when(priceHelper.getOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
-        when(priceHelper.getPriceListOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
+        when(priceHelper.getOrganisationIdFromGln(any())).thenReturn(NODE_ID_ORGANISATION);
+        when(priceHelper.getOrganisationIdFromPriceList(any())).thenReturn(NODE_ID_ORGANISATION);
         mockPrice(productId, NODE_ID_ORGANISATION, getOrganisationPrice(productId));
     }
 
@@ -301,7 +301,7 @@ public class PriceRetrieverTest {
     }
 
     private void mockOrganisationWithoutPrice(final String productId) {
-        when(priceHelper.getOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
+        when(priceHelper.getOrganisationIdFromGln(any())).thenReturn(NODE_ID_ORGANISATION);
         when(repository.findByProductIdAndNodeId(productId, NODE_ID_ORGANISATION)).thenReturn(null);
     }
 
