@@ -136,9 +136,9 @@ public abstract class AbstractPriceIntegrationTest {
 
 	@After
 	public void teardown() {
-		priceRepository.delete(articleNo);
-        priceRepository.delete(articleNoDIRC);
-		glnToSapSiteCodeCacheRepository.delete(glnToSapSiteCodeCache.getId());
+		priceRepository.deleteById(articleNo);
+        priceRepository.deleteById(articleNoDIRC);
+		glnToSapSiteCodeCacheRepository.deleteById(glnToSapSiteCodeCache.getId());
 		cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 

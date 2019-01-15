@@ -1,0 +1,50 @@
+package com.marksandspencer.price.repository;
+
+import com.marksandspencer.price.exception.DataAccessException;
+import com.mongodb.BasicDBObject;
+import com.mongodb.client.MongoCollection;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.stereotype.Component;
+
+import java.time.Instant;
+
+@Component
+public class AdminPriceRepositoryImpl implements AdminPriceRepository {
+
+	private final MongoTemplate mongoTemplate;
+
+	@Value("${spring.data.mongodb.collectionName}")
+	private String collectionName;
+
+	@Autowired
+	public AdminPriceRepositoryImpl(final MongoTemplate mongoTemplate) {
+		this.mongoTemplate = mongoTemplate;
+	}
+
+	public void updateAdminPrice(String productId, String labelType) {
+		try {
+
+			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+
+			final BasicDBObject queryDbo = new BasicDBObject();
+			queryDbo.append("_id", productId);
+
+			final BasicDBObject adminDbo = new BasicDBObject();
+			final BasicDBObject adminRootDbo = new BasicDBObject();
+			final BasicDBObject adminUpdateDbo = new BasicDBObject();
+
+			adminDbo.put("labelType", labelType);
+			adminDbo.put("lastUpdatedTimeStamp", java.util.Date.from(Instant.now()));
+			adminRootDbo.put("adminPrice", adminDbo);
+			adminUpdateDbo.append("$set", adminRootDbo);
+			priceCollection.updateOne(queryDbo, adminUpdateDbo);
+
+
+		} catch (Exception exception) {
+			throw new DataAccessException("Exception while updating price", exception);
+		}
+
+	}
+}

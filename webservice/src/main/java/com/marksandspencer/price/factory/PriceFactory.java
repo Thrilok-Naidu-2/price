@@ -13,6 +13,8 @@ import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.springframework.data.domain.PageImpl;
+
+import java.time.Instant;
 import java.time.LocalDate;
 
 
@@ -369,6 +371,7 @@ public class PriceFactory {
 	public static AdminPrice getAdminPrice() {
 		final AdminPrice adminPrice = new AdminPrice();
 		adminPrice.setLabelType("J");
+		adminPrice.setLastUpdatedTimeStamp(Instant.now());
 		return adminPrice;
 	}
 

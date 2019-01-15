@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.mockito.Matchers.anyObject;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
@@ -43,21 +43,21 @@ public class NotOutOfSequenceScenariosTest extends AbstractPriceAcceptanceTest {
 	public void shouldNotProcessBrandNewProductAsOos() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_NEW_PRODUCT);
 		processMessages();
-		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(anyObject(), anyObject());
+		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
 	}
 
 	@Test
 	public void shouldNotProcessProductWithNewNodeIdAsOos() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_DIFFERENT_HIERARCHY);
 		processMessages();
-		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(anyObject(), anyObject());
+		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
 	}
 
 	@Test
 	public void shouldNotProcessProductWithNodeIdWithFutureTimestampAsOos() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST1);
 		processMessages();
-		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(anyObject(), anyObject());
+		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
 	}
 
 	private void mockPriceData() {

@@ -2,13 +2,15 @@ package com.marksandspencer.dataextract.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 
-@ConfigurationProperties(prefix = "processing.parallelPriceExtract")
 @Configuration
+@EnableConfigurationProperties
+@ConfigurationProperties("processing.parallelpriceextract")
 public class BlobAccountConfig {
 
     @Value("${storage.blob.account.defaultEndPointProtocol}")
@@ -29,7 +31,7 @@ public class BlobAccountConfig {
     @Value("${storage.blob.resourceContext.parallelExtract.storageAccessPolicyName}")
     private String storageAccessPolicyName;
 
-    @Value("${processing.parallelPriceExtract.extractInterval}")
+    @Value("${processing.parallelpriceextract.extractInterval}")
     private String accessExpiryInHours;
 
     @NotNull

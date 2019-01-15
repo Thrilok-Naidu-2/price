@@ -2,6 +2,7 @@ package com.marksandspencer.price.component;
 
 import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHandler;
 import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHubHandler;
+import com.marksandspencer.price.repository.AdminPriceRepositoryImpl;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
 import org.junit.Before;
@@ -27,13 +28,15 @@ public class KafkaCallerTest {
 
 	PriceRepository priceRepository = mock(PriceRepository.class);
 
+	AdminPriceRepositoryImpl adminPriceRepositoryImpl = mock(AdminPriceRepositoryImpl.class);
+
 	AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler = mock(AdminPriceLabelUpdateEventHandler.class);
 
 	AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler = mock(AdminPriceLabelUpdateEventHubHandler.class);
 
 	@Before
 	public void setup() {
-		adminPriceService = new AdminPriceServiceImpl(priceRepository, adminPriceLabelUpdateEventHandler, adminPriceLabelUpdateEventHubHandler);
+		adminPriceService = new AdminPriceServiceImpl(priceRepository, adminPriceRepositoryImpl, adminPriceLabelUpdateEventHandler, adminPriceLabelUpdateEventHubHandler);
 	}
 
 	@Test

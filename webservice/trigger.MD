@@ -12,3 +12,6 @@
 * trigger a build for MFS-2028
 * trigger a build for MFS-1726 - stackTest
 * trigger a build for MFS-2548 - test pr
+* trigger a build for MFS-2604
+* trigger deployment mfs-2235
+* trigger deployment for MFS-2589

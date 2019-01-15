@@ -6,6 +6,7 @@ import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHandler;
 import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHubHandler;
+import com.marksandspencer.price.repository.AdminPriceRepositoryImpl;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
 import org.junit.Before;
@@ -13,7 +14,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.MockitoJUnitRunner;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,7 +22,7 @@ import java.util.List;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.fail;
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -43,6 +44,8 @@ public class AdminPriceServiceTest {
 
     final PriceRepository priceRepository = mock(PriceRepository.class);
 
+    final AdminPriceRepositoryImpl adminPriceRepositoryImpl = mock(AdminPriceRepositoryImpl.class);
+
     @Mock
     private AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler;
 
@@ -60,7 +63,7 @@ public class AdminPriceServiceTest {
     @Before
     public void setup() {
 
-        adminPriceService = new AdminPriceServiceImpl(priceRepository, adminPriceLabelUpdateEventHandler, adminPriceLabelUpdateEventHubHandler);
+        adminPriceService = new AdminPriceServiceImpl(priceRepository, adminPriceRepositoryImpl, adminPriceLabelUpdateEventHandler, adminPriceLabelUpdateEventHubHandler);
     }
 
 
@@ -96,10 +99,10 @@ public class AdminPriceServiceTest {
         List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
         ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
         productAdminPriceLabelList.add(productAdminPriceLabel);
-        verify(priceRepository, times(1)).save(defaultPrice);
+        verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
         assertEquals(defaultPrice.getAdminPrice().getLabelType(), labelType);
         assertNotNull(defaultPrice.getAdminPrice().getLastUpdatedTimeStamp());
-        verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(defaultPrice, productAdminPriceLabelList);
+        verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(productId, productAdminPriceLabelList);
 
     }
 
@@ -113,9 +116,9 @@ public class AdminPriceServiceTest {
         List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
         ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
         productAdminPriceLabelList.add(productAdminPriceLabel);
-        verify(priceRepository, times(1)).save(defaultPrice);
+        verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
         verify(adminPriceLabelUpdateEventHandler, times(0)).sendEventMessage(productAdminPriceLabelList);
-        verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(defaultPrice, productAdminPriceLabelList);
+        verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(productId, productAdminPriceLabelList);
 
     }
 
@@ -129,8 +132,8 @@ public class AdminPriceServiceTest {
         List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
         ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
         productAdminPriceLabelList.add(productAdminPriceLabel);
-        verify(priceRepository, times(1)).save(defaultPrice);
-        verify(adminPriceLabelUpdateEventHubHandler, times(0)).process(defaultPrice, productAdminPriceLabelList);
+        verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
+        verify(adminPriceLabelUpdateEventHubHandler, times(0)).process(productId, productAdminPriceLabelList);
 
     }
 

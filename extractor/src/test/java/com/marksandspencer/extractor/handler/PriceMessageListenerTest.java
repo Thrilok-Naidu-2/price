@@ -8,7 +8,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.test.util.ReflectionTestUtils;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -16,10 +16,6 @@ import com.marksandspencer.extractor.kafka.Listener;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-
-/**
- * Created by 897728 on 6/18/2018.
- */
 
 
 @RunWith(MockitoJUnitRunner.class)

@@ -30,8 +30,9 @@ import java.util.List;
 import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.anyString;
+import static org.hamcrest.core.IsEqual.equalTo;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -390,6 +391,60 @@ public class PriceControllerTest {
         .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
+    }
+
+    @Test
+    public void shouldGetLastRetailPricesByProductIdsAndStartDateAndEndDatePriceHierarchy() {
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_1));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
+                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE, LAST_RETAIL_PRICE)));
+    }
+
+    @Test
+    public void shouldGetLastRetailPricesForMultipleCurrencies() {
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
+                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH)
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE)));
+    }
+
+    @Test
+    public void shouldGetLastRetailPricesForMultipleUomS() {
+        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
+                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
+                .contentType(ContentType.JSON)
+                .body(POST_PRODUCT_IDS)
+                .when()
+                .post(RETAIL_PRICES_PATH)
+                .then()
+                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE, LAST_RETAIL_PRICE)));
+
     }
 
 
@@ -792,8 +847,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGetPriceListingByValidFromDate() {
-
-        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
         when(priceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
         when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
@@ -808,7 +862,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGet400ForInvalidDateRangeForPriceListingByValidFromDate() {
-        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE, null);
 
         when(priceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(false);
         when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
@@ -826,7 +880,8 @@ public class PriceControllerTest {
     @Test
     public void shouldGetPriceListingByLastUpdatedDate() {
 
-        PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        //PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
         when(priceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)

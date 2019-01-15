@@ -146,4 +146,13 @@ public class I0020MessageAssembly {
 		return integrationExtension;
 	}
 
+	public I0020Message assembleDataWithLtrPrices() {
+		I0020Message.Condition condition = ConditionFactory.createConditionForFullPrice(PriceValues.START_OF_2018_STRING, PriceValues.END_OF_TIME_STRING);
+		final List<I0020Message.Condition> conditionList = Arrays.asList(condition);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(PriceEnums.UnitOfPrice.LTR, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, PriceValues.SITE_REFERENCE_ORGANISATION, PriceEnums.UnitOfPrice.LTR, PriceEnums.UnitTypeCode.NOT_DEFINED, uomList);
+
+		return buildI0020Message(PriceValues.SITE_REFERENCE_ORGANISATION, assortmentList);
+
+	}
 }

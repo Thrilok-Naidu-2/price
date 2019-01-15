@@ -13,11 +13,12 @@ import com.marksandspencer.extractor.processor.OutOfSequencePriceProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import com.mongodb.DBCollection;
+import com.mongodb.client.MongoCollection;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -25,7 +26,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
@@ -35,7 +36,7 @@ import static org.mockito.Mockito.times;
 /**
  * Created by 897728 on 6/14/2018.
  */
-@RunWith(MockitoJUnitRunner.class)
+@RunWith(MockitoJUnitRunner.Silent.class)
 public class OutOfSequencePriceProcessorTest {
     @Mock
     private PriceRepository priceRepository;
@@ -57,6 +58,9 @@ public class OutOfSequencePriceProcessorTest {
 
     @Mock
     private DBCollection dbCollection;
+
+    @Mock
+    private MongoCollection mongoCollection;
 
     private String collectionName = "Price_v14";
 
@@ -98,7 +102,7 @@ public class OutOfSequencePriceProcessorTest {
 
         when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
         when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
-        when(mongoTemplate.getCollection(any())).thenReturn(dbCollection);
+        when(mongoTemplate.getCollection(any())).thenReturn(mongoCollection);
 
         ReflectionTestUtils.setField(priceRepositoryImpl, "collectionName", collectionName);
         ReflectionTestUtils.setField(outOfSequencePriceProcessor, "priceRepositoryImpl", priceRepositoryImpl);

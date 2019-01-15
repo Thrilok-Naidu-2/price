@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.EventMessage;
 import com.marksandspencer.extractor.domain.persistence.AdminPrice;
 import com.marksandspencer.extractorevents.parser.MessageParser;
 import com.mongodb.BasicDBObject;
-import com.mongodb.DBCollection;
+import com.mongodb.client.MongoCollection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -48,7 +48,7 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
 
     public void updatePriceRepo(Instant eventTime, EventMessage eventMessage) {
 
-        DBCollection priceCollection = mongoTemplate.getCollection(priceCollectionName);
+        MongoCollection priceCollection = mongoTemplate.getCollection(priceCollectionName);
 
         final BasicDBObject queryDbo = new BasicDBObject();
         queryDbo.append("_id", eventMessage.getProductId());
@@ -68,7 +68,8 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
         adminRootDbo.put("adminPrice", adminDbo);
         adminUpdateDbo.append("$set", adminRootDbo);
         logger.info("Updated price admin from event message : " +   eventMessage.getProductId() );
-        priceCollection.update(queryDbo, adminUpdateDbo);
+        priceCollection.updateOne(queryDbo, adminUpdateDbo);
+        //priceCollection.update(queryDbo, adminUpdateDbo);
 
     }
 

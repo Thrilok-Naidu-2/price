@@ -35,7 +35,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("acceptanceTest")
@@ -70,6 +69,8 @@ public class MessageProcessingAcceptanceTest {
 
     @BeforeClass
     public static void setUpBeforeClass() throws Exception {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<String, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
@@ -80,7 +81,7 @@ public class MessageProcessingAcceptanceTest {
 
     @After
     public void tearDown() {
-        priceRepository.delete(PRODUCT_ID);
+        priceRepository.deleteById(PRODUCT_ID);
     }
 
 
