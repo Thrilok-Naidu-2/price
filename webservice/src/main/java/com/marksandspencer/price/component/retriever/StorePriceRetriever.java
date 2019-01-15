@@ -2,13 +2,9 @@ package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.PriceEnums;
-import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
-import com.marksandspencer.price.utility.CommonUtils;
-
-import java.util.List;
 
 public class StorePriceRetriever extends PriceRetriever {
 
@@ -28,22 +24,7 @@ public class StorePriceRetriever extends PriceRetriever {
         return priceHelper.getSapSiteCode(nodeId);
     }
 
-    public String getMappedGln(final String sapSiteCode) {
-        return priceHelper.getGln(sapSiteCode);
-    }
-
-
     protected PriceEnums.Level getLevel() {
         return level;
-    }
-
-    public RetailPrice getPrice(final String productId, final String nodeId) {
-        final String gln = CommonUtils.isSapSiteCode(nodeId) ? getMappedGln(nodeId) : nodeId;
-        return super.getPrice(productId, gln);
-    }
-
-    public List<RetailPrice> getPrices(final List<String> productIds, final String nodeId) {
-        final String gln = CommonUtils.isSapSiteCode(nodeId) ? getMappedGln(nodeId) : nodeId;
-        return super.getPrices(productIds, gln);
     }
 }

@@ -14,6 +14,14 @@ public class CommonUtils {
         return null != nodeId ? nodeId.length() <= 4 : false;
     }
 
+    public static boolean isPriceList(final String nodeId) {
+        return null != nodeId ? nodeId.length() == 2 : false;
+    }
+
+    public static boolean isOrganisation(final String nodeId) {
+        return null != nodeId ? nodeId.length() == 4 : false;
+    }
+
     public static boolean isEmptyString(final String string) {
         return string == null || string.isEmpty();
     }

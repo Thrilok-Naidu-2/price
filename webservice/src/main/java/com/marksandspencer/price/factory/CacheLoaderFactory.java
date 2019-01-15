@@ -2,7 +2,7 @@ package com.marksandspencer.price.factory;
 
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
-import com.marksandspencer.utils.middleware.domain.PriceListToOrganisationCache;
+import com.marksandspencer.utils.middleware.domain.GlnToOrganisationCache;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,20 +25,20 @@ public class CacheLoaderFactory {
 		return glnToPriceListCacheList;
 	}
 
-	public static List<PriceListToOrganisationCache> getPricelistToOrganisation() {
-		PriceListToOrganisationCache priceListToOrganisationCache = new PriceListToOrganisationCache();
-		priceListToOrganisationCache.setId("30");
-		priceListToOrganisationCache.setValue("1000");
+	public static List<GlnToOrganisationCache> getGlnToOrganisation() {
+		GlnToOrganisationCache glnToOrganisationCache = new GlnToOrganisationCache();
+		glnToOrganisationCache.setId("30");
+		glnToOrganisationCache.setValue("1000");
 
-		PriceListToOrganisationCache priceListToOrganisationCache1 = new PriceListToOrganisationCache();
-		priceListToOrganisationCache1.setId("31");
-		priceListToOrganisationCache1.setValue("6000");
+		GlnToOrganisationCache glnToOrganisationCache1 = new GlnToOrganisationCache();
+		glnToOrganisationCache1.setId("31");
+		glnToOrganisationCache1.setValue("6000");
 
-		List<PriceListToOrganisationCache> priceListToOrganisationCacheList = new ArrayList<>();
-		priceListToOrganisationCacheList.add(priceListToOrganisationCache);
-		priceListToOrganisationCacheList.add(priceListToOrganisationCache1);
+		List<GlnToOrganisationCache> glnToOrganisationCacheList = new ArrayList<>();
+		glnToOrganisationCacheList.add(glnToOrganisationCache);
+		glnToOrganisationCacheList.add(glnToOrganisationCache1);
 
-		return priceListToOrganisationCacheList;
+		return glnToOrganisationCacheList;
 	}
 
 	public static List<GlnToSapSiteCodeCache> getGlnToSapSiteCode() {

@@ -34,28 +34,33 @@ public abstract class PriceRetriever {
 
     protected boolean shouldGetParentHierarchyPrices;
 
-    public RetailPrice getPrice(final String productId, final String nodeId) {
+    public RetailPrice getPrice(final String productId, final String locationId) {
+        final String gln = getGlnFromLocationId(locationId);
+        final String nodeId = getMappedNodeId(gln);
         final RetailPrice price = repository.findByProductIdAndNodeId(productId, nodeId);
         RetailPrice filteredPrice = null;
         if (isAvailablePrice(price)) {
             filteredPrice = priceHelper.filterPriceByNodeId(price, nodeId);
         } else if (shouldGetParentHierarchyPrices) {
-            filteredPrice = getParentHierarchyLevelPrice(productId, nodeId);
+            filteredPrice = getParentHierarchyLevelPrice(productId, gln);
         }
         return filteredPrice;
     }
 
-    public List<RetailPrice> getPrices(final List<String> productIds, final String nodeId) {
+    public List<RetailPrice> getPrices(final List<String> productIds, final String locationId) {
+
+        final String gln = getGlnFromLocationId(locationId);
+        final String nodeId = getMappedNodeId(gln);
         final List<RetailPrice> priceList = repository.findByProductIdInAndNodeId(productIds, nodeId);
         final List<RetailPrice> filteredPriceList = priceHelper.filterPricesByNodeId(priceList, nodeId);
         if (!CommonUtils.areListsWithEqualSize(productIds, filteredPriceList) && shouldGetParentHierarchyPrices) {
-            final List<RetailPrice> parentHierarchyPrices = getParentHierarchyPricesForProductIdsWithoutPrice(productIds, nodeId, filteredPriceList);
+            final List<RetailPrice> parentHierarchyPrices = getParentHierarchyPricesForProductIdsWithoutPrice(productIds, filteredPriceList, gln);
             filteredPriceList.addAll(parentHierarchyPrices);
         }
         return filteredPriceList;
     }
 
-    protected abstract String getMappedNodeId(final String nodeId);
+    protected abstract String getMappedNodeId(final String gln);
 
     protected abstract PriceEnums.Level getLevel();
 
@@ -64,26 +69,29 @@ public abstract class PriceRetriever {
         return priceRetrieverFactory.getParentLevelPriceRetriever(level);
     }
 
-    private RetailPrice getParentHierarchyLevelPrice(final String productId, final String nodeId) {
+    private RetailPrice getParentHierarchyLevelPrice(final String productId, final String locationId) {
         RetailPrice price = null;
         final PriceRetriever parentHierarchyPriceRetriever = getParentHierarchyLevelPriceRetriever();
+        final String gln = getGlnFromLocationId(locationId);
         if (parentHierarchyPriceRetriever != null) {
-            final String mappedNodeId = parentHierarchyPriceRetriever.getMappedNodeId(nodeId);
-            price = parentHierarchyPriceRetriever.getPrice(productId, mappedNodeId);
+            price = parentHierarchyPriceRetriever.getPrice(productId, gln);
         }
         return price;
     }
 
-    private List<RetailPrice> getParentHierarchyPricesForProductIdsWithoutPrice(final List productIds, final String nodeId, final List<RetailPrice> priceList) {
+    private List<RetailPrice> getParentHierarchyPricesForProductIdsWithoutPrice(final List productIds, final List<RetailPrice> priceList, final String gln) {
         final List<String> productIdsWithPrices = priceList.stream().map(price -> price.getProductId()).collect(Collectors.toList());
         final List<String> productIdsWithoutPrices = CommonUtils.filterElementsFromList(productIds, productIdsWithPrices);
         final PriceRetriever parentHierarchyPriceRetriever = getParentHierarchyLevelPriceRetriever();
         List<RetailPrice> parentHierarchyPriceList = new ArrayList<>();
         if (parentHierarchyPriceRetriever != null) {
-            final String mappedNodeId = parentHierarchyPriceRetriever.getMappedNodeId(nodeId);
-            parentHierarchyPriceList = parentHierarchyPriceRetriever.getPrices(productIdsWithoutPrices, mappedNodeId);
+            parentHierarchyPriceList = parentHierarchyPriceRetriever.getPrices(productIdsWithoutPrices, gln);
         }
         return parentHierarchyPriceList;
+    }
+
+    protected String getGlnFromLocationId(final String locationId) {
+        return CommonUtils.isSapSiteCode(locationId) ? priceHelper.getGln(locationId) : locationId;
     }
 
     private boolean isAvailablePrice(final Price price) {
