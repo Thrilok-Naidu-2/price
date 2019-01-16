@@ -72,9 +72,8 @@ public abstract class PriceRetriever {
     private RetailPrice getParentHierarchyLevelPrice(final String productId, final String locationId) {
         RetailPrice price = null;
         final PriceRetriever parentHierarchyPriceRetriever = getParentHierarchyLevelPriceRetriever();
-        final String gln = getGlnFromLocationId(locationId);
         if (parentHierarchyPriceRetriever != null) {
-            price = parentHierarchyPriceRetriever.getPrice(productId, gln);
+            price = parentHierarchyPriceRetriever.getPrice(productId, locationId);
         }
         return price;
     }
