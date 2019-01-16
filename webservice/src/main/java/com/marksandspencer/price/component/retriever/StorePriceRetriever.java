@@ -21,7 +21,7 @@ public class StorePriceRetriever extends PriceRetriever {
     }
 
     protected String getMappedNodeId(final String nodeId) {
-        return priceHelper.getSapSiteCode(nodeId);
+        return nodeId;
     }
 
     protected PriceEnums.Level getLevel() {
