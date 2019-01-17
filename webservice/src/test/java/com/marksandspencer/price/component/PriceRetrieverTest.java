@@ -363,7 +363,7 @@ public class PriceRetrieverTest {
     public void getPricesByStartDateTest() {
         PageRequest pageRequest = PageRequest.of(1, 2, null);
 
-        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate(NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
+        when(priceListFilterByDateRepository.findByNodeIdInAndStartDate(NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
         final Page<PriceListingByStartDate> listingResponse = priceListPriceRetriever.getPricesByStartDate("21", VALIDFROMDATE, VALIDTODATE, pageRequest);
         assertThat(listingResponse.getTotalElements(), is(2L));
     }
