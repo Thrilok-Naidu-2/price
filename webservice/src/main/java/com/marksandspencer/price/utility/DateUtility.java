@@ -6,10 +6,12 @@ import com.marksandspencer.price.exception.ValidationException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.TemporalAccessor;
+import java.util.Date;
 
 import static org.apache.commons.lang3.StringUtils.isEmpty;
 
@@ -91,4 +93,10 @@ public class DateUtility {
 		}
 	}
 
+	public static Date getUtilDateFromLocalDate(LocalDate localDate) {
+		if (null != localDate) {
+			return Date.from(localDate.atStartOfDay().atZone(ZoneId.systemDefault()).toInstant());
+		}
+		return null;
+	}
 }
