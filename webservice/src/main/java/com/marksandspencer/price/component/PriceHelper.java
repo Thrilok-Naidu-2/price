@@ -6,9 +6,10 @@ import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
-import com.marksandspencer.utils.middleware.domain.PriceListToOrganisationCache;
+import com.marksandspencer.utils.middleware.domain.GlnToOrganisationCache;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.PriceRepository;
+import com.marksandspencer.utils.middleware.domain.PriceListToOrganisationCache;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -59,9 +60,9 @@ public class PriceHelper {
 		return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
 	}
 
-	public String getOrganisationId(final String nodeId) {
-		List<PriceListToOrganisationCache> cacheLoaderPriceListToOrganisationCacheList = cacheLoader.getPriceListToOrganisationCacheList();
-		List<PriceListToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(PriceListToOrganisation -> PriceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
+	public String getOrganisationIdFromGln(final String nodeId) {
+		List<GlnToOrganisationCache> cacheLoaderPriceListToOrganisationCacheList = cacheLoader.getGlnToOrganisationCacheList();
+		List<GlnToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(PriceListToOrganisation -> PriceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
 		if (filteredPriceListToOrganisationCache.isEmpty()) {
 			throw new NoPriceFoundException("No Organisation Found for GLN" + nodeId);
 		}
@@ -75,6 +76,15 @@ public class PriceHelper {
 			throw new NoPriceFoundException("No PriceList Found for GLN" + gln);
 		}
 		return filteredGlnToPriceListCache.stream().findAny().get().getValue();
+	}
+
+	public String getOrganisationIdFromPriceList(final String nodeId) {
+		List<PriceListToOrganisationCache> cacheLoaderPriceListToOrganisationCacheList = cacheLoader.getPriceListToOrganisationCacheList();
+		List<PriceListToOrganisationCache> filteredPriceListToOrganisationCache = cacheLoaderPriceListToOrganisationCacheList.stream().filter(PriceListToOrganisation -> PriceListToOrganisation.getId().equals(nodeId)).collect(Collectors.toList());
+		if (filteredPriceListToOrganisationCache.isEmpty()) {
+			throw new NoPriceFoundException("No Organisation Found for PriceList" + nodeId);
+		}
+		return filteredPriceListToOrganisationCache.stream().findAny().get().getValue();
 	}
 
 	public String getSapSiteCode(String gln) {
