@@ -1,0 +1,25 @@
+dev:
+  kafka:
+    brokers: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+    group: dev-price-topic-splitter-2
+    retailReadTopic: I0020_V3_Deltas
+    wholesaleReadTopic: I0036_V3_Deltas
+    retailWriteTopicPrefix: I0020_V3
+    wholesaleWriteTopicPrefix: I0036_V3
+    retailUnknownPLTopic: I0020_V3_UNKNOWN
+    wholesaleUnknownPLTopic: I0036_V3_UNKNOWN
+
+prod:
+  kafka:
+    brokers: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+    group: prod-price-topic-splitter
+    retailReadTopic: I0020_V3_Deltas
+    wholesaleReadTopic: I0036_V3_Deltas
+    retailWriteTopicPrefix: I0020_V3
+    wholesaleWriteTopicPrefix: I0036_V3
+    retailUnknownPLTopic: I0020_V3_UNKNOWN
+    wholesaleUnknownPLTopic: I0036_V3_UNKNOWN
+
+pricelists:
+  retail: Z200,Z201,Z202,Z203,Z205,Z206,Z209,Z210,Z211,Z212,Z213,Z214,Z215,Z216,Z217,Z218,Z219,Z220,Z221,Z222,Z223,Z224,Z225,Z226,Z227,Z228,Z229,Z230,Z262,Z265,Z2A1,Z2A3,Z2A5,Z4A9
+  wholesale: Z531,Z532,Z533,Z534,Z535,Z536,Z537,Z538,Z539,Z540,Z541,Z542,Z543,Z544,Z545,Z546,Z547,Z548,Z549,Z550,Z551,Z552,Z553,Z554,Z555,Z556,Z557,Z558,Z559,Z560,Z561,Z562,Z576,Z577,Z579,Z580,Z581,Z584,Z585,Z586,Z587,Z588,Z589,Z591,Z592,Z593,Z595,Z596,Z597,Z598,Z599,Z5A2,Z5A4,Z5A6,Z5A7,Z5A8
