@@ -5,7 +5,7 @@ This application automates the manual process (as described [here](https://confl
 
 ### Congfiugrations required to run the application
 
-All the configurations required to run the application needs to be done in the file [application.yaml](https://github.com/DigitalInnovation/service-whisks/blob/master/kafka-topic-splitter/application.yaml)
+All the configurations required to run the application needs to be done in the file [application.yaml](https://github.com/DigitalInnovation/price-service/blob/master/price-topic-splitter/application.yaml)
 
 The structure of **application.yaml** file is as follows
 ```sh
@@ -53,7 +53,7 @@ eg: I0036_V3_Z531 In this I0036_V3 is the common prefix and Z531 is the name of 
 
 ### Prerequisite to run the application
 - Python3 should be availalbe, wherever the application is run.
-- The python dependencies mentioned in the [requirements.txt](https://github.com/DigitalInnovation/service-whisks/blob/MFS-2326/kafka-topic-splitter/requirements.txt) should be installed.
+- The python dependencies mentioned in the [requirements.txt](https://github.com/DigitalInnovation/price-service/blob/MFS-2326/price-topic-splitter/requirements.txt) should be installed.
 - The confiugred Kafka brokers should be up and running in the cluster for the environment in which the application is going to be executed.
 - The confiugured topics under the properties **retailReadTopic, wholesaleReadTopic, retailUnknownPLTopic, wholesaleUnknownPLTopic** should be available in Kafka brokers.
 - Ths jmsbridge application for the respective interface (I0020 or I0036) should be up and running and should be writting/producing messages to the topics confugred for the corresponding interfaces. Ie **retailReadTopic** or **wholesaleReadTopic**.
