@@ -25,6 +25,7 @@ import java.util.zip.GZIPInputStream;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
@@ -96,7 +97,7 @@ public class ParallelPriceIntegrationTestHelper {
                         .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(STARTED.name()));
+                        .body(STATUS_FIELD, is(IN_PROGRESS.name()));
     }
 
     protected ValidatableResponse sendExtractRequestAndAssertCompletedResponse(String requestUrl) {
