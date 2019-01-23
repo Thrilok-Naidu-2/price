@@ -97,6 +97,16 @@ public class ParallelPriceIntegrationTestHelper {
                         .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
+                        .body(STATUS_FIELD, is(STARTED.name()));
+    }
+
+    protected void sendExtractRequestAndAssertInProgressResponse(String requestUrl) {
+        final ValidatableResponse body =
+                when()
+                        .get(requestUrl)
+                        .then()
+                        .statusCode(HTTP_CODE_ACCEPTED)
+                        .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(IN_PROGRESS.name()));
     }
 
