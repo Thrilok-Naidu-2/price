@@ -149,7 +149,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     @Test
     public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
         parallelPriceIntegrationTestHelper.givenExtractStarted(extractName, getDataExtractPath(), TRANSACTION_ID);
-        parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertStartedResponse(retailRequestUrl);
+        parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertInProgressResponse(retailRequestUrl);
     }
 
 
