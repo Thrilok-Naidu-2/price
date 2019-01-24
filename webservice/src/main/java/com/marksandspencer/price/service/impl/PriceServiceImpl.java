@@ -107,6 +107,10 @@ public class PriceServiceImpl implements PriceService {
 			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
 
+		if (null == prices || prices.size() == 0) {
+			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
+		}
+
 		prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
 
 		return mappedPrices;
@@ -126,10 +130,6 @@ public class PriceServiceImpl implements PriceService {
 		if (nodePrice != null) {
             price = PriceMapper.mapToCurrentPrice(nodePrice, today);
 		} else {
-			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
-		}
-
-		if (price == null) {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
 		}
 
@@ -290,10 +290,6 @@ public class PriceServiceImpl implements PriceService {
 				price = PriceMapper.mapToCurrentPrice(nodePrice, today);
 			}
 		} else {
-			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
-		}
-
-		if (price == null) {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
 		}
 
@@ -367,7 +363,9 @@ public class PriceServiceImpl implements PriceService {
 				}
 			}
 		}
-
+		if (null == retailPrice || retailPrice.size() == 0) {
+			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
+		}
 		return retailPrice;
 	}
 
@@ -409,6 +407,9 @@ public class PriceServiceImpl implements PriceService {
 			}
 
 		}
+		if (null == retailPrice || retailPrice.size() == 0) {
+			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
+		}
 		return retailPrice;
 	}
 
@@ -435,6 +436,9 @@ public class PriceServiceImpl implements PriceService {
 				}
 			}
 
+		}
+		if (null == retailPrice || retailPrice.size() == 0) {
+			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
 		}
 		return retailPrice;
 	}
