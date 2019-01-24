@@ -27,6 +27,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static io.restassured.RestAssured.basic;
+import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
@@ -102,6 +103,7 @@ public class ParallelPriceIntegrationTestHelper {
 
     protected void sendExtractRequestAndAssertInProgressResponse(String requestUrl) {
         final ValidatableResponse body =
+                given().urlEncodingEnabled(false).
                 when()
                         .get(requestUrl)
                         .then()
