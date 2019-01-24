@@ -26,6 +26,8 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_DATE_RANGE_AS_EXISTING = BASE_DIRECTORY + "/out-of-sequence-with-same-date-range-as-existing-pricelist.xml";
 
+	private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_VKA0_SAME_DATE_RANGE_AS_EXISTING = BASE_DIRECTORY + "/out-of-sequence-with-vka0-same-date-range-as-existing-pricelist.xml";
+
 	private static final String FILENAME_OUT_OF_SEQUENCE_PRICES_EARLIER_DATES_WITH_DIFF_DATE_RANGE = BASE_DIRECTORY + "/out-of-sequence-earlier-dates-with-different-date-range-pricelist.xml";
 
 	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_DIFFERENT_HIERARCHY = BASE_DIRECTORY + "/sample-price-out-of-sequence-message-different-hierarchy.xml";
@@ -185,6 +187,18 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		addMessageFromFile(i0020Topics.get(0), FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_SAME_DATE_RANGE_AS_EXISTING);
 		processMessages();
 		expect(OutOfSequencePriceFactory.buildExistingPrice());
+		assertActualIsExpected();
+	}
+
+	/*
+	Out of sequence price :
+    validFrom: 2018-03-01 validTo: 2018-03-01 lastUpdated=2018-02021T07:01:13Z VKA0
+    */
+	@Test
+	public void shouldSaveOutOfSequencePriceWithVka0InTheSameDateRangeAsExisting() throws Exception {
+		addMessageFromFile(i0020Topics.get(0), FILENAME_OUT_OF_SEQUENCE_PRICES_WITH_VKA0_SAME_DATE_RANGE_AS_EXISTING);
+		processMessages();
+		expect(OutOfSequencePriceFactory.buildVka0SlottedBetweenExistingPrice());
 		assertActualIsExpected();
 	}
 
