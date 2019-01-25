@@ -126,10 +126,11 @@ public class PriceServiceImpl implements PriceService {
 			nodePrice = filterPriceListByDate(nodePrice, today, today);
 		}
 
-		com.marksandspencer.price.domain.mapper.objects.current.Price price;
+		com.marksandspencer.price.domain.mapper.objects.current.Price price = null;
 		if (nodePrice != null) {
             price = PriceMapper.mapToCurrentPrice(nodePrice, today);
-		} else {
+		}
+		if (price == null) {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
 		}
 

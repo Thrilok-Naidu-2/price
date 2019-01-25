@@ -275,7 +275,7 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetCurrentPrice() {
-        mockCurrentPriceRetrieverResponseForPrices();
+        mockPriceRetrieverResponseForPrice();
 
         final com.marksandspencer.price.domain.mapper.objects.current.Price price = priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, START_DATE);
 
