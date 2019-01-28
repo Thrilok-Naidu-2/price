@@ -282,11 +282,11 @@ public class PriceServiceImpl implements PriceService {
 	public Price getLastRetailPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
 		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
-		List<PriceInfo> referencePriceInfoList = formReferencePriceInfoList(nodePrice);
-		filterPriceByActiveUnitofPrice(nodePrice);
 		com.marksandspencer.price.domain.mapper.objects.current.Price price;
 		com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice lastRetailPrice;
 		if (nodePrice != null) {
+			List<PriceInfo> referencePriceInfoList = formReferencePriceInfoList(nodePrice);
+			filterPriceByActiveUnitofPrice(nodePrice);
 			Boolean result =  isMarkdownPrice(filterPriceListByDate(nodePrice, today, today));
 			if (result) {
 				String lastRetailPriceValue = findValidLastRetailPrice(priceRetriever.getPrice(productId, nodeId), referencePriceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
