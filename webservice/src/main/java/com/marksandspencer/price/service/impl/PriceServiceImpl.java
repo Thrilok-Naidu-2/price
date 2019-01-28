@@ -153,6 +153,13 @@ public class PriceServiceImpl implements PriceService {
 		return price;
 	}
 
+	private void noPricesFoundException(List retailPrice, String nodeId) {
+
+		if (null == retailPrice || retailPrice.size() == 0) {
+			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
+		}
+	}
+
 
 	public PriceHierarchy processPriceByUnitOfPriceList(PriceHierarchy priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
 		priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> filterPriceByUnitOfPriceByDates(priceByUnitOfPrice, startDate, endDate));
@@ -364,9 +371,7 @@ public class PriceServiceImpl implements PriceService {
 				}
 			}
 		}
-		if (null == retailPrice || retailPrice.size() == 0) {
-			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
-		}
+		noPricesFoundException(retailPrice, nodeId);
 		return retailPrice;
 	}
 
@@ -408,9 +413,7 @@ public class PriceServiceImpl implements PriceService {
 			}
 
 		}
-		if (null == retailPrice || retailPrice.size() == 0) {
-			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
-		}
+		noPricesFoundException(retailPrice, nodeId);
 		return retailPrice;
 	}
 
@@ -438,9 +441,7 @@ public class PriceServiceImpl implements PriceService {
 			}
 
 		}
-		if (null == retailPrice || retailPrice.size() == 0) {
-			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
-		}
+		noPricesFoundException(retailPrice, nodeId);
 		return retailPrice;
 	}
 }

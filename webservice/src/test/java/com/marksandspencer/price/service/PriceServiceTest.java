@@ -433,5 +433,11 @@ public class PriceServiceTest {
         priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today);
     }
 
+    @Test (expected = NoPriceFoundException.class)
+    public void shouldGetNoPriceFoundExceptionWhenNoPriceFound() {
+        mockPriceRetrieverResponseForNoPrice();
+        priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, START_DATE);
+    }
+
 
 }
