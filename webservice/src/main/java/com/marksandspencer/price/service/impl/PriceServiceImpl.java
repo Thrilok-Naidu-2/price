@@ -107,9 +107,7 @@ public class PriceServiceImpl implements PriceService {
 			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
 
-		if (null == prices || prices.size() == 0) {
-			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
-		}
+		noPricesFoundException(prices, nodeId);
 
 		prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
 
