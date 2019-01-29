@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
@@ -85,7 +86,7 @@ public class PriceServiceImpl implements PriceService {
         final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		final RetailPrice activeUnitOfPrice = filterPriceByActiveUnitOfPrice(nodePrice);
 		final RetailPrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
-		if (filteredPrice == null) {
+		if (filteredPrice == null || !hasValidPriceHierarchyByDate(activeUnitOfPrice, startDate, endDate)) {
 			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
 
@@ -104,7 +105,7 @@ public class PriceServiceImpl implements PriceService {
 			prices = nodePrices;
 
 		} else {
-			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+			prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
 
 		throwNoPricesFoundException(prices, nodeId);
@@ -143,7 +144,40 @@ public class PriceServiceImpl implements PriceService {
 		return price;
 	}
 
-	private RetailPrice filterPriceByActiveUnitOfPrice(final RetailPrice price) {
+    private boolean hasValidPriceHierarchyByDate(final RetailPrice price, final LocalDate startDate, final LocalDate endDate) {
+        if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
+            for (PriceHierarchy priceHierarchy : price.getPriceHierarchies()) {
+                if (hasValidPriceByUnitOfPrice(startDate, endDate, priceHierarchy)) return true;
+            }
+
+        }
+        return false;
+    }
+
+    private boolean hasValidPriceByUnitOfPrice(LocalDate startDate, LocalDate endDate, PriceHierarchy priceHierarchy) {
+        for (PriceByUnitOfPrice priceByUnitOfPrice : priceHierarchy.getPriceByUnitOfPriceList()) {
+            if (hasValidPriceByCurrency(startDate, endDate, priceByUnitOfPrice)) return true;
+        }
+        return false;
+    }
+
+    private boolean hasValidPriceByCurrency(LocalDate startDate, LocalDate endDate, PriceByUnitOfPrice priceByUnitOfPrice) {
+        for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
+            if (hasValidPriceInfo(startDate, endDate, priceByCurrency)) return true;
+        }
+        return false;
+    }
+
+    private boolean hasValidPriceInfo(LocalDate startDate, LocalDate endDate, PriceByCurrency priceByCurrency) {
+        for (PriceInfo priceInfo : priceByCurrency.getPriceInfoList()) {
+            if (isPriceDatingValid(priceInfo, startDate, endDate)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private RetailPrice filterPriceByActiveUnitOfPrice(final RetailPrice price) {
 		if ( price != null ) {
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByActiveStatus(priceHierarchy)).collect(Collectors.toList());
 			price.setPriceHierarchies(priceHierarchies);
@@ -411,6 +445,7 @@ public class PriceServiceImpl implements PriceService {
 			}
 
 		}
+		retailPrice.removeIf(Objects::isNull);
 		throwNoPricesFoundException(retailPrice, nodeId);
 		return retailPrice;
 	}
@@ -439,6 +474,7 @@ public class PriceServiceImpl implements PriceService {
 			}
 
 		}
+		retailPrice.removeIf(Objects::isNull);
 		throwNoPricesFoundException(retailPrice, nodeId);
 		return retailPrice;
 	}
