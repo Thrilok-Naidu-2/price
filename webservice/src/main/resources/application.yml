@@ -130,6 +130,10 @@ kafka:
   handler:
       basePriceUrl: price-service.prod.services.mnscorp.net
 
+price:
+  uuid:
+    key: 'x-transaction-id'
+
 security:
   azureConn: true
 
