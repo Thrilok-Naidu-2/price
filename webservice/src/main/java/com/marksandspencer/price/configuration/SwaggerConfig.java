@@ -22,11 +22,13 @@ public class SwaggerConfig {
 
 	@Value("${price.uuid.key:x-transaction-id}")
 	private String appUuidKey;
+
 	/**
 	 * Build an api to use for Swagger documentation.
 	 *
 	 * @return api path built for swagger.
 	 */
+
 	@Bean
 	public Docket api() {
 		return new Docket(DocumentationType.SWAGGER_2)
