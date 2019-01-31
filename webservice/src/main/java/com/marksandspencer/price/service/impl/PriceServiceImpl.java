@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
@@ -85,7 +86,7 @@ public class PriceServiceImpl implements PriceService {
         final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		final RetailPrice activeUnitOfPrice = filterPriceByActiveUnitOfPrice(nodePrice);
 		final RetailPrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
-		if (filteredPrice == null) {
+		if (filteredPrice == null || !hasValidPriceHierarchyByDate(activeUnitOfPrice, startDate, endDate)) {
 			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
 
@@ -104,10 +105,10 @@ public class PriceServiceImpl implements PriceService {
 			prices = nodePrices;
 
 		} else {
-			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+			prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
 
-		throwNoPricesFoundException(prices, nodeId);
+		handleNullOrEmptyRetailPriceList(prices, nodeId);
 
 		prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
 
@@ -143,7 +144,40 @@ public class PriceServiceImpl implements PriceService {
 		return price;
 	}
 
-	private RetailPrice filterPriceByActiveUnitOfPrice(final RetailPrice price) {
+    private boolean hasValidPriceHierarchyByDate(final RetailPrice price, final LocalDate startDate, final LocalDate endDate) {
+        if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
+            for (PriceHierarchy priceHierarchy : price.getPriceHierarchies()) {
+                return hasValidPriceByUnitOfPrice(startDate, endDate, priceHierarchy);
+            }
+
+        }
+        return true;
+    }
+
+    private boolean hasValidPriceByUnitOfPrice(LocalDate startDate, LocalDate endDate, PriceHierarchy priceHierarchy) {
+        for (PriceByUnitOfPrice priceByUnitOfPrice : priceHierarchy.getPriceByUnitOfPriceList()) {
+            if (hasValidPriceByCurrency(startDate, endDate, priceByUnitOfPrice)) return true;
+        }
+        return false;
+    }
+
+    private boolean hasValidPriceByCurrency(LocalDate startDate, LocalDate endDate, PriceByUnitOfPrice priceByUnitOfPrice) {
+        for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
+            if (hasValidPriceInfo(startDate, endDate, priceByCurrency)) return true;
+        }
+        return false;
+    }
+
+    private boolean hasValidPriceInfo(LocalDate startDate, LocalDate endDate, PriceByCurrency priceByCurrency) {
+        for (PriceInfo priceInfo : priceByCurrency.getPriceInfoList()) {
+            if (isPriceDatingValid(priceInfo, startDate, endDate)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private RetailPrice filterPriceByActiveUnitOfPrice(final RetailPrice price) {
 		if ( price != null ) {
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByActiveStatus(priceHierarchy)).collect(Collectors.toList());
 			price.setPriceHierarchies(priceHierarchies);
@@ -151,7 +185,7 @@ public class PriceServiceImpl implements PriceService {
 		return price;
 	}
 
-	private void throwNoPricesFoundException(List retailPrice, String nodeId) {
+	private void handleNullOrEmptyRetailPriceList(List retailPrice, String nodeId) {
 
 		if (null == retailPrice || retailPrice.size() == 0) {
 			throw new NoPriceFoundException("Price could not be found for the given product IDs and node ID: " + nodeId);
@@ -282,8 +316,11 @@ public class PriceServiceImpl implements PriceService {
 	public Price getLastRetailPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
 		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
-		com.marksandspencer.price.domain.mapper.objects.current.Price price;
+		com.marksandspencer.price.domain.mapper.objects.current.Price price = null;
 		com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice lastRetailPrice;
+		if (nodePrice == null || !hasValidPriceHierarchyByDate(nodePrice, today, today)) {
+			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
+		}
 		if (nodePrice != null) {
 			List<PriceInfo> referencePriceInfoList = formReferencePriceInfoList(nodePrice);
 			filterPriceByActiveUnitOfPrice(nodePrice);
@@ -295,10 +332,7 @@ public class PriceServiceImpl implements PriceService {
 			} else {
 				price = PriceMapper.mapToCurrentPrice(nodePrice, today);
 			}
-		} else {
-			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
 		}
-
 		return price;
 	}
 
@@ -359,18 +393,19 @@ public class PriceServiceImpl implements PriceService {
 		nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
 		List<RetailPrice> prices;
 
-		List<com.marksandspencer.price.domain.mapper.objects.Price> retailPrice = new ArrayList<>();
-		prices = nodePrices.stream().map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+		List<com.marksandspencer.price.domain.mapper.objects.Price> retailPriceList = new ArrayList<>();
+		prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		for (RetailPrice filteredPrice: prices ) {
 			for (RetailPrice refPrice:  priceRetriever.getPrices(productIds, nodeId)) {
 				if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
 					String lastRetailPriceValue = findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
-					retailPrice.add(PriceMapper.mapLastRetailPrice(filteredPrice, lastRetailPriceValue));
+					retailPriceList.add(PriceMapper.mapLastRetailPrice(filteredPrice, lastRetailPriceValue));
 				}
 			}
 		}
-		throwNoPricesFoundException(retailPrice, nodeId);
-		return retailPrice;
+		retailPriceList.removeIf(Objects::isNull);
+		handleNullOrEmptyRetailPriceList(retailPriceList, nodeId);
+		return retailPriceList;
 	}
 
 	@Override
@@ -380,10 +415,10 @@ public class PriceServiceImpl implements PriceService {
 		nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
 		List<RetailPrice> prices;
 
-		List<com.marksandspencer.price.domain.mapper.objects.current.Price> retailPrice = new ArrayList<>();
+		List<com.marksandspencer.price.domain.mapper.objects.current.Price> retailPriceList = new ArrayList<>();
 		if (CommonUtils.hasEmptyObjects(today, today)) {
 			nodePrices.stream().map(price -> formReferencePriceInfoList(price)).collect(Collectors.toList());
-			retailPrice = nodePrices.stream()
+			retailPriceList = nodePrices.stream()
 					.map(price -> {
 						String lastRetailPriceValue = findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
 						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
@@ -402,17 +437,18 @@ public class PriceServiceImpl implements PriceService {
 						Boolean result =  isMarkdownPrice(filterPriceListByDate(filteredPrice, today, today));
 						if (result) {
 							String lastRetailPriceValue = findValidLastRetailPrice(refPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
-							retailPrice.add(PriceMapper.mapToLastRetailPrice(filterPriceListByDate(filteredPrice, today, today), lastRetailPriceValue , today));
+							retailPriceList.add(PriceMapper.mapToLastRetailPrice(filterPriceListByDate(filteredPrice, today, today), lastRetailPriceValue , today));
 						} else {
-							retailPrice.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
+							retailPriceList.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
 						}
 					}
 				}
 			}
 
 		}
-		throwNoPricesFoundException(retailPrice, nodeId);
-		return retailPrice;
+		retailPriceList.removeIf(Objects::isNull);
+		handleNullOrEmptyRetailPriceList(retailPriceList, nodeId);
+		return retailPriceList;
 	}
 
 	@Override
@@ -422,9 +458,9 @@ public class PriceServiceImpl implements PriceService {
 		nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
 		List<RetailPrice> prices;
 
-		List<com.marksandspencer.price.domain.mapper.objects.current.Price> retailPrice = new ArrayList<>();
+		List<com.marksandspencer.price.domain.mapper.objects.current.Price> retailPriceList = new ArrayList<>();
 		if (CommonUtils.hasEmptyObjects(today, today)) {
-			retailPrice = nodePrices.stream()
+			retailPriceList = nodePrices.stream()
 					.map(price -> PriceMapper.mapToCurrentPrice(price, today))
 					.collect(Collectors.toList());
 
@@ -433,13 +469,14 @@ public class PriceServiceImpl implements PriceService {
 			for (RetailPrice filteredPrice: prices ) {
 				for (RetailPrice refPrice: nodePrices) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
-						retailPrice.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
+						retailPriceList.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
 					}
 				}
 			}
 
 		}
-		throwNoPricesFoundException(retailPrice, nodeId);
-		return retailPrice;
+		retailPriceList.removeIf(Objects::isNull);
+		handleNullOrEmptyRetailPriceList(retailPriceList, nodeId);
+		return retailPriceList;
 	}
 }
