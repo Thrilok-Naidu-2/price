@@ -65,9 +65,9 @@ public class DataReconciliationHelper {
 		return 0L;
 	}
 
-	public static Aggregation getPriceDataUpdatedBetweenDatesQuery(Instant dateFrom, List<String> idocsListFromSap) {
-		Instant startDate = resetFromDateTimeToZero(dateFrom);
-		Instant endDate = resetToDateTimeToMax(dateFrom);
+	public static Aggregation getPriceDataUpdatedBetweenDatesQuery(Instant dateFrom, Instant dateTo, List<String> idocsListFromSap) {
+		Instant startDate = resetFromDateTimeToPreviousDay(dateFrom);
+		Instant endDate = resetToDateTimeToMax(dateTo);
 		Aggregation agg = newAggregation(
 				match(Criteria.where("priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList.reconciliationData.idocNumber").in(idocsListFromSap)),
 				unwind("$priceHierarchies"),
@@ -86,16 +86,16 @@ public class DataReconciliationHelper {
 		return agg;
 	}
 
-	public static Instant resetFromDateTimeToZero(Instant dateFrom) {
+	public static Instant resetFromDateTimeToPreviousDay(Instant dateFrom) {
 		long secToDeduct =  dateFrom.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
-		long newStartSec = dateFrom.getEpochSecond() - secToDeduct ;
+		long newStartSec = (dateFrom.getEpochSecond() - secToDeduct) - TOTAL_SECONDS_A_DAY;
 		Instant newDateFrom = Instant.ofEpochSecond(newStartSec);
 		return newDateFrom;
 	}
 
-	public static Instant resetToDateTimeToMax(Instant dateFrom) {
-		long secToDeduct =  dateFrom.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
-		long newStartSec = dateFrom.getEpochSecond() - secToDeduct ;
+	public static Instant resetToDateTimeToMax(Instant dateTo) {
+		long secToDeduct = dateTo.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
+		long newStartSec = dateTo.getEpochSecond() - secToDeduct ;
 		Instant newToDate = Instant.ofEpochSecond(newStartSec + (TOTAL_SECONDS_A_DAY - 1));
 		return newToDate;
 	}
