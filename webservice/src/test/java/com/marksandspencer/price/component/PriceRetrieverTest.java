@@ -232,12 +232,14 @@ public class PriceRetrieverTest {
     }
 
     private void mockPrice(final String productId, final String nodeId, final RetailPrice result) {
+        when(priceHelper.getSapSiteCode(nodeId)).thenReturn(nodeId);
         when(repository.findByProductIdAndNodeId(productId, nodeId)).thenReturn(result);
         when(priceHelper.filterPriceByNodeId(result, nodeId)).thenReturn(result);
     }
 
     private void mockOrganisation(final String productId) {
-        when(priceHelper.getOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
+        when(priceHelper.getOrganisationIdFromGln(any())).thenReturn(NODE_ID_ORGANISATION);
+        when(priceHelper.getOrganisationIdFromPriceList(any())).thenReturn(NODE_ID_ORGANISATION);
         mockPrice(productId, NODE_ID_ORGANISATION, getOrganisationPrice(productId));
     }
 
@@ -294,11 +296,12 @@ public class PriceRetrieverTest {
 
     private void mockStore(final String productId) {
         when(priceHelper.getGln(any())).thenReturn(NODE_ID_STORE);
+        when(priceHelper.getSapSiteCode(any())).thenReturn(NODE_ID_STORE);
         mockPrice(productId, NODE_ID_STORE, getStorePrice(productId));
     }
 
     private void mockOrganisationWithoutPrice(final String productId) {
-        when(priceHelper.getOrganisationId(any())).thenReturn(NODE_ID_ORGANISATION);
+        when(priceHelper.getOrganisationIdFromGln(any())).thenReturn(NODE_ID_ORGANISATION);
         when(repository.findByProductIdAndNodeId(productId, NODE_ID_ORGANISATION)).thenReturn(null);
     }
 
@@ -311,6 +314,7 @@ public class PriceRetrieverTest {
     private void mockStoreWithoutPrice(final String productId) {
         when(priceRetrieverFactory.getParentLevelPriceRetriever(PriceEnums.Level.STORE)).thenReturn(priceListPriceRetriever);
         when(priceHelper.getGln(any())).thenReturn(NODE_ID_STORE);
+        when(priceHelper.getSapSiteCode(any())).thenReturn(NODE_ID_STORE);
         when(repository.findByProductIdAndNodeId(productId, NODE_ID_STORE)).thenReturn(null);
     }
 
@@ -359,7 +363,7 @@ public class PriceRetrieverTest {
     public void getPricesByStartDateTest() {
         PageRequest pageRequest = PageRequest.of(1, 2, null);
 
-        when(priceListFilterByDateRepository.findBynodeIdInAndStartDate(NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
+        when(priceListFilterByDateRepository.findByNodeIdInAndStartDate(NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
         final Page<PriceListingByStartDate> listingResponse = priceListPriceRetriever.getPricesByStartDate("21", VALIDFROMDATE, VALIDTODATE, pageRequest);
         assertThat(listingResponse.getTotalElements(), is(2L));
     }

@@ -275,7 +275,7 @@ public class PriceServiceTest {
 
     @Test
     public void shouldGetCurrentPrice() {
-        mockCurrentPriceRetrieverResponseForPrices();
+        mockPriceRetrieverResponseForPrice();
 
         final com.marksandspencer.price.domain.mapper.objects.current.Price price = priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, START_DATE);
 
@@ -431,6 +431,12 @@ public class PriceServiceTest {
         PRICE_3.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).setPriceInfoList(Arrays.asList(priceInfo));
         when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_3);
         priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today);
+    }
+
+    @Test (expected = NoPriceFoundException.class)
+    public void shouldGetNoPriceFoundExceptionWhenNoPriceFound() {
+        mockPriceRetrieverResponseForNoPrice();
+        priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, START_DATE);
     }
 
 

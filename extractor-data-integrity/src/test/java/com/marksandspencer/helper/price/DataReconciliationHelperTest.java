@@ -32,11 +32,13 @@ public class DataReconciliationHelperTest {
 
 	public static final String DATETIME_PATTERN = "dd.MM.yyyy HH:mm:ss";
 
-	public static final Instant START_TIME = DataReconciliationHelper.getInstantForDateTime("12.10.2018 05:10:47", "dd.MM.yyyy HH:mm:ss");
+	public static final Instant START_TIME = DataReconciliationHelper.getInstantForDateTime("12.10.2018 05:10:47", DATETIME_PATTERN);
 
-	public static final Instant EXPECTED_START_TIME = DataReconciliationHelper.getInstantForDateTime("12.10.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
+	public static final Instant END_TIME = DataReconciliationHelper.getInstantForDateTime("12.10.2018 08:12:17", DATETIME_PATTERN);
 
-	public static final Instant EXPECTED_END_TIME = DataReconciliationHelper.getInstantForDateTime("12.10.2018 23:59:59", "dd.MM.yyyy HH:mm:ss");
+	public static final Instant EXPECTED_START_TIME = DataReconciliationHelper.getInstantForDateTime("11.10.2018 00:00:00", DATETIME_PATTERN);
+
+	public static final Instant EXPECTED_END_TIME = DataReconciliationHelper.getInstantForDateTime("12.10.2018 23:59:59", DATETIME_PATTERN);
 
 
 	@Test
@@ -117,12 +119,12 @@ public class DataReconciliationHelperTest {
 	}
 
 	@Test
-	public void testResetFromDateTimeToZero() {
-		assertEquals(EXPECTED_START_TIME, DataReconciliationHelper.resetFromDateTimeToZero(START_TIME));
+	public void testResetFromDateTimeToPreviousDay() {
+		assertEquals(EXPECTED_START_TIME, DataReconciliationHelper.resetFromDateTimeToPreviousDay(START_TIME));
 	}
 
 	@Test
 	public void testResetToDateTimeToMax() {
-		assertEquals(EXPECTED_END_TIME, DataReconciliationHelper.resetToDateTimeToMax(START_TIME));
+		assertEquals(EXPECTED_END_TIME, DataReconciliationHelper.resetToDateTimeToMax(END_TIME));
 	}
 }

@@ -30,7 +30,6 @@ import java.util.List;
 import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
-import static org.hamcrest.core.IsEqual.equalTo;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -192,9 +191,9 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-        .when()
+                .when()
                 .get(PRICE_PATH + PRODUCT_ID)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
@@ -205,9 +204,9 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-        .when()
+                .when()
                 .get(PRICE_PATH + PRODUCT_ID)
-        .then()
+                .then()
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
@@ -218,9 +217,9 @@ public class PriceControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, START_DATE_INVALID_FORMAT)
                 .queryParam(PARAMETER_END_DATE, END_DATE_INVALID_FORMAT)
-        .when()
+                .when()
                 .get(RETAIL_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(400)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
@@ -233,9 +232,9 @@ public class PriceControllerTest {
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, START_DATE_INVALID_FORMAT)
-        .when()
+                .when()
                 .get(RETAIL_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
@@ -248,9 +247,9 @@ public class PriceControllerTest {
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_END_DATE, END_DATE_INVALID_FORMAT)
-        .when()
+                .when()
                 .get(RETAIL_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
@@ -264,9 +263,9 @@ public class PriceControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, END_DATE.toString())
                 .queryParam(PARAMETER_END_DATE, START_DATE.toString())
-        .when()
+                .when()
                 .get(RETAIL_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
 
@@ -293,9 +292,9 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-        .when()
+                .when()
                 .get(RETAIL_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
@@ -310,9 +309,9 @@ public class PriceControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, START_DATE.toString())
                 .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
-        .when()
+                .when()
                 .get(RETAIL_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
@@ -324,9 +323,9 @@ public class PriceControllerTest {
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_START_DATE, START_DATE.toString())
-        .when()
+                .when()
                 .get(RETAIL_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
@@ -338,9 +337,9 @@ public class PriceControllerTest {
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
-        .when()
+                .when()
                 .get(RETAIL_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
@@ -353,9 +352,9 @@ public class PriceControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
-        .when()
+                .when()
                 .post(RETAIL_PRICES_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }
@@ -386,67 +385,12 @@ public class PriceControllerTest {
                 .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
-        .when()
+                .when()
                 .post(RETAIL_PRICES_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }
-
-    @Test
-    public void shouldGetLastRetailPricesByProductIdsAndStartDateAndEndDatePriceHierarchy() {
-        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_1));
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
-                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
-                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
-                .contentType(ContentType.JSON)
-                .body(POST_PRODUCT_IDS)
-                .when()
-                .post(RETAIL_PRICES_PATH)
-                .then()
-                .statusCode(HttpStatus.OK.value())
-                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE, LAST_RETAIL_PRICE)));
-    }
-
-    @Test
-    public void shouldGetLastRetailPricesForMultipleCurrencies() {
-        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1));
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
-                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
-                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
-                .contentType(ContentType.JSON)
-                .body(POST_PRODUCT_IDS)
-                .when()
-                .post(RETAIL_PRICES_PATH)
-                .then()
-                .statusCode(HttpStatus.OK.value())
-                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE)));
-    }
-
-    @Test
-    public void shouldGetLastRetailPricesForMultipleUomS() {
-        when(priceService.getPricesByLastRetailPrice(productsIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(Arrays.asList(PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1));
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
-                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
-                .queryParam(PARAMETER_LAST_RETAIL_PRICE, true)
-                .contentType(ContentType.JSON)
-                .body(POST_PRODUCT_IDS)
-                .when()
-                .post(RETAIL_PRICES_PATH)
-                .then()
-                .body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].lastRetailPrice", equalTo(Arrays.asList(LAST_RETAIL_PRICE, LAST_RETAIL_PRICE)));
-
-    }
-
 
     @Test
     public void shouldGetRetailPricesByProductIdsAndStartDateAndPriceHierarchy() {
@@ -457,9 +401,9 @@ public class PriceControllerTest {
                 .queryParam(PARAMETER_START_DATE, START_DATE.toString())
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
-        .when()
+                .when()
                 .post(RETAIL_PRICES_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }
@@ -473,9 +417,9 @@ public class PriceControllerTest {
                 .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
-        .when()
+                .when()
                 .post(RETAIL_PRICES_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }
@@ -594,9 +538,9 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-        .when()
+                .when()
                 .get(ORGANISATION_PRICE_PATH)
-         .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
@@ -607,9 +551,9 @@ public class PriceControllerTest {
 
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-        .when()
+                .when()
                 .get(ORGANISATION_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
@@ -625,9 +569,9 @@ public class PriceControllerTest {
                 .queryParam(PARAMETER_START_DATE, START_DATE.toString())
                 .queryParam(PARAMETER_END_DATE, now.toString())
                 .contentType(ContentType.JSON)
-        .when()
+                .when()
                 .get(ORGANISATION_PRICE_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.NOT_FOUND.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
@@ -640,9 +584,9 @@ public class PriceControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
-        .when()
+                .when()
                 .post(ORGANISATION_PRICES_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }
@@ -694,9 +638,9 @@ public class PriceControllerTest {
                 .queryParam(PARAMETER_END_DATE, endDate.toString())
                 .contentType(ContentType.JSON)
                 .body(POST_PRODUCT_IDS)
-        .when()
+                .when()
                 .post(ORGANISATION_PRICES_PATH)
-        .then()
+                .then()
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON));
     }

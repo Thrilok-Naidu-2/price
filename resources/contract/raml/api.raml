@@ -30,6 +30,9 @@ types:
   CurrentPrice:
       type: !include responses/get-current-price-200.schema.json
       example: !include responses/get-current-price-200.example.json
+  LastRetailPrice:
+      type: !include responses/get-last-retail-price-200.schema.json
+      example: !include responses/get-last-retail-price-200.example.json
   DataExtract-Price:
       type: !include responses/dataextract-price.schema.json
       example: !include responses/dataextract-price.example.json
@@ -64,6 +67,7 @@ traits: !include common/common-traits.yaml
 
     The mandatory inputs are productId, nodeId. If no date is entered default to current date.
   /{productId}/{nodeId}:
+    type: general-types
     uriParameters:
       productId:
         displayName: Product Id
@@ -93,6 +97,7 @@ traits: !include common/common-traits.yaml
               type: !include responses/get-last-retail-price-200.schema.json
               example: !include responses/get-last-retail-price-200.example.json
   /{productId}/{level}/{nodeId}:
+      type: general-types
       uriParameters:
         productId:
           displayName: Product Id
@@ -134,6 +139,7 @@ traits: !include common/common-traits.yaml
   description: |
     This returns the price records with a validFrom date between the provided dates.
   /{level}/{nodeId}:
+    type: general-types
     uriParameters:
       level:
         enum: ["ORGANISATION", "PRICELIST", "STORE"]
@@ -176,6 +182,7 @@ traits: !include common/common-traits.yaml
 
     By default the price shown here is not the actual retail price, but a price at a hierarchy level
   /{level}/{nodeId}:
+    type: general-types
     uriParameters:
       level:
         enum: ["ORGANISATION", "PRICELIST", "STORE"]
@@ -213,6 +220,7 @@ traits: !include common/common-traits.yaml
               type: !include responses/get-last-price-200.schema.json
               example: !include responses/get-last-price-200.example.json
   /{productId}/{level}/{nodeId}:
+    type: general-types
     uriParameters:
       productId:
         displayName: Product Id
@@ -248,6 +256,7 @@ traits: !include common/common-traits.yaml
               example: !include responses/get-price-200.example.json
 /wholesalePrice:
   /{productId}/{level}/{nodeId}:
+    type: general-types
     uriParameters:
       productId:
         displayName: Product Id
@@ -445,6 +454,7 @@ traits: !include common/common-traits.yaml
     description: |
       This returns the price records with a validFrom date between the provided dates.
     /{level}:
+      type: general-types
       uriParameters:
         level:
           enum: ["ORGANISATION", "PRICELIST", "STORE"]
@@ -584,6 +594,7 @@ traits: !include common/common-traits.yaml
 
     By default the price shown here is not the actual retail price, but a price at a hierarchy level
   /{productId}/{level}/{nodeId}:
+    type: general-types
     uriParameters:
       productId:
         displayName: Product Id

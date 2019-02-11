@@ -5,6 +5,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
+import com.marksandspencer.price.utility.CommonUtils;
 
 public class PriceListPriceRetriever extends PriceRetriever {
 
@@ -21,7 +22,11 @@ public class PriceListPriceRetriever extends PriceRetriever {
     }
 
     protected String getMappedNodeId(final String nodeId) {
-        return priceHelper.getPriceListId(nodeId);
+        return CommonUtils.isPriceList(nodeId) ? nodeId : priceHelper.getPriceListId(nodeId);
+    }
+
+    protected String getGlnFromLocationId(final String locationId) {
+        return locationId;
     }
 
     protected PriceEnums.Level getLevel() {
