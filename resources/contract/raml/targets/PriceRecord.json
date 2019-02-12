@@ -67,6 +67,10 @@
 											"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd. True implies the price is a markown",
 											"type": "boolean"
 										},
+										"promotion": {
+											"description": "ID of a promotion being used to set the price (only for TPRs). This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion",
+											"type": "string"
+										},
 										"conditionType": {
 											"description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType and mapped to VKA0 is TPR, ZMSP is MinPrice and VKP0 is Retail",
 											"type": "string",
