@@ -14,7 +14,7 @@ public class PriceValidityDatesHandler {
 
     private static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
 
-    public List<PeriodOfTime> getTimePeriodsWithoutPrices(final List<PriceInfo> priceInfoList) {
+    public List<PeriodOfTime> getTimePeriodsWithoutPrices(final List<PriceInfo> priceInfoList, final boolean shouldKeepFutureTimeSlots) {
         final List<PeriodOfTime> unpricedTimePeriodList = new ArrayList<>();
         PriceInfo previousPriceInfo = null;
         for (final PriceInfo priceInfo:priceInfoList) {
@@ -24,7 +24,7 @@ public class PriceValidityDatesHandler {
             }
             previousPriceInfo = priceInfo;
         }
-        if (!previousPriceInfo.getValidTo().equals(END_OF_TIME)) {
+        if (!previousPriceInfo.getValidTo().equals(END_OF_TIME) && shouldKeepFutureTimeSlots) {
             final PeriodOfTime toTheEndOfTime = new PeriodOfTime(previousPriceInfo.getValidTo().plusDays(1), END_OF_TIME);
             unpricedTimePeriodList.add(toTheEndOfTime);
         }
