@@ -608,12 +608,6 @@ public class OutOfSequencePriceFactory {
 						.validTo(VALID_TO_DATE_FEB_27)
 						.isTpr()
 						.lastUpdated(CREATED_TIMESTAMP2)
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_MAR_08)
-						.validTo(VALID_TO_DATE_MAR_08)
-						.isTpr()
-						.lastUpdated(CREATED_TIMESTAMP3)
 						.build()
 		);
 
@@ -658,12 +652,6 @@ public class OutOfSequencePriceFactory {
 						.build(),
 				new PriceInfoBuilder()
 						.validFrom(VALID_TO_DATE_MAR_08)
-						.validTo(VALID_TO_DATE_MAR_08)
-						.lastUpdated(CREATED_TIMESTAMP3)
-						.isTpr()
-						.build(),
-				new PriceInfoBuilder()
-						.validFrom(VALID_TO_DATE_MAR_09)
 						.validTo(VALID_TO_DATE_MAR_09)
 						.lastUpdated(CREATED_TIMESTAMP1)
 						.amount(new BigDecimal(AMOUNT_28))
