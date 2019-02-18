@@ -352,7 +352,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
         displayName: GET_retail_prices_extract
-        description: Getting the retail prices extract
+        description: Getting the retail prices extract. Expiry time of the data-extract blob is 4 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
         queryParameters:
@@ -384,7 +384,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
         displayName: GET_wholesale_prices_extract
-        description: Getting the wholesale prices extract
+        description: Getting the wholesale prices extract. Expiry time of the data-extract blob is 4 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
         queryParameters:
@@ -410,7 +410,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
         displayName: GET_minimum_selling_prices_extract
-        description: Getting the minimum selling prices extract
+        description: Getting the minimum selling prices extract. Expiry time of the data-extract blob is 4 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
         queryParameters:
@@ -436,7 +436,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
         displayName: GET_Cost_prices_extract
-        description: Getting the cost prices extract
+        description: Getting the cost prices extract. Expiry time of the data-extract blob is 4 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
         responses:
@@ -462,6 +462,9 @@ traits: !include common/common-traits.yaml
           required: true
           description: The price hierarchy level
       get:
+        description: Expiry time of the data-extract blob is 1 hour.
+        securedBy: basic
+        is: [with-common-error-responses-json, with-paging]
         queryParameters:
           nodeId:
             displayName: nodeId
@@ -477,8 +480,6 @@ traits: !include common/common-traits.yaml
             required: true
             example: "2017-08-31"
             description: Must be after and within 14 days of startDate
-        securedBy: basic
-        is: [with-common-error-responses-json, with-paging]
         responses:
           200:
             body:
@@ -490,7 +491,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
         displayName: GET_retail_prices_extract
-        description: Getting the retail prices extract
+        description: Getting the retail prices extract. Expiry time of the data-extract blob is 4 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
         queryParameters:
@@ -528,7 +529,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
         displayName: GET_wholesale_prices_extract
-        description: Getting the wholesale prices extract
+        description: Getting the wholesale prices extract. Expiry time of the data-extract blob is 4 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
         queryParameters:
@@ -559,7 +560,7 @@ traits: !include common/common-traits.yaml
     type: general-types
     get:
         displayName: GET_minimum_selling_prices_extract
-        description: Getting the minimum selling prices extract
+        description: Getting the minimum selling prices extract. Expiry time of the data-extract blob is 4 hours.
         securedBy: basic
         is: [with-common-error-responses-json]
         queryParameters:
