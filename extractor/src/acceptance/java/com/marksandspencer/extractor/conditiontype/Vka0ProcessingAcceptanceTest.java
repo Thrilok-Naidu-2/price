@@ -16,6 +16,8 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String FILENAME_PRICES_VKA0_2017_AND_2018_2019 = BASE_DIRECTORY + "/vka0-2017-and-2018-2019.xml";
 
+    private static final String FILENAME_PRICES_VKA0_2018_AND_2020 = BASE_DIRECTORY + "/vka0-2018-and-2020.xml";
+
     @Autowired
     private PriceRepository priceRepository;
 
@@ -36,12 +38,20 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     }
 
     @Test
-    public void shouldReplaceFutureVka0sOnUpdate() throws Exception {
+    public void shouldReplaceFutureVka0sOnOverlappingUpdate() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_2017_AND_2018_2019);
         processMessages();
 
         expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And20182019());
 
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldDeleteFutureVka0sOnNonOverlappingUpdate() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_2018_AND_2020);
+        processMessages();
+        expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And2018And2020());
         assertActualIsExpected();
     }
 }

@@ -33,6 +33,8 @@ public class PriceArrangerTest {
 
     private static PriceInfo PRICE_INFO_2019 = buildPriceInfo(PriceValues.START_OF_2019, PriceValues.END_OF_2019);
 
+    private static PriceInfo PRICE_INFO_2020 = buildPriceInfo(PriceValues.START_OF_2020, PriceValues.END_OF_2020);
+
     private List<PriceInfo> lowPriorityPriceInfoList;
 
     private List<PriceInfo> highPriorityPriceInfoList;
@@ -73,19 +75,14 @@ public class PriceArrangerTest {
     }
 
     @Test
-    public void shouldArrangeNewPriceReplacingOldFuture() {
+    public void shouldArrangeNewPriceWithOverlapReplacingOldFuture() {
         final PriceInfo priceInfo2019To2020 = new PriceInfoBuilder()
                 .validFrom(PriceValues.START_OF_2019)
                 .validTo(PriceValues.END_OF_2020)
                 .build();
 
-        final PriceInfo priceInfo2020 = new PriceInfoBuilder()
-                .validFrom(PriceValues.START_OF_2020)
-                .validTo(PriceValues.END_OF_2020)
-                .build();
-
         withLowPriorityPriceInfos(PRICE_INFO_2018, priceInfo2019To2020);
-        withHighPriorityPriceInfos(PRICE_INFO_2018, priceInfo2020);
+        withHighPriorityPriceInfos(PRICE_INFO_2018, PRICE_INFO_2020);
 
         setKeepFutureTimeSlots(false);
         mockFreePeriodsOfTime(
@@ -93,7 +90,22 @@ public class PriceArrangerTest {
                 PeriodOfTimeFactory.buildPeriodOfTime(PriceValues.START_OF_2019, PriceValues.END_OF_2019)
         );
 
-        expect(PRICE_INFO_2018, priceInfo2020);
+        expect(PRICE_INFO_2018, PRICE_INFO_2020);
+        assertActualIsAsExpected();
+    }
+
+    @Test
+    public void shouldArrangeNewPriceReplacingOldFuture() {
+
+        withLowPriorityPriceInfos(PRICE_INFO_2018, PRICE_INFO_2019);
+        withHighPriorityPriceInfos(PRICE_INFO_2018, PRICE_INFO_2020);
+
+        setKeepFutureTimeSlots(false);
+        mockFreePeriodsOfTime(
+                PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2017)
+        );
+
+        expect(PRICE_INFO_2018, PRICE_INFO_2020);
         assertActualIsAsExpected();
     }
 
