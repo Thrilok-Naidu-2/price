@@ -137,6 +137,41 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
+	public static Price buildVka0PriceFrom2017And2018And2020() {
+		final PriceInfo vka0PriceInfo2017 = new PriceInfoBuilder()
+				.isTpr()
+				.validFrom(PriceValues.START_OF_2017)
+				.validTo(PriceValues.END_OF_2017)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+				.build();
+
+		final PriceInfo vka0PriceInfo2018 = new PriceInfoBuilder()
+				.isTpr()
+				.validFrom(PriceValues.START_OF_2018)
+				.validTo(PriceValues.END_OF_2018)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2020)
+				.build();
+
+		final PriceInfo vka0PriceInfo2020 = new PriceInfoBuilder()
+				.isTpr()
+				.validFrom(PriceValues.START_OF_2020)
+				.validTo(PriceValues.END_OF_2020)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2020)
+				.build();
+
+		final List<PriceInfo> vkp0PriceInfoList = Collections.emptyList();
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo2017, vka0PriceInfo2018, vka0PriceInfo2020);
+		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo2017, vka0PriceInfo2018, vka0PriceInfo2020);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2020,
+				vkp0PriceInfoList,
+				vka0PriceInfoList,
+				mergedPriceInfoList
+		);
+
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
     public static Price buildShortenedVkp0Price(final int validForDays) {
         final PriceInfo shortenedPriceInfo = new PriceInfoBuilder()
                 .lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019)

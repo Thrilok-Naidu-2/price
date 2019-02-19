@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Component
@@ -15,6 +16,10 @@ public class PriceValidityDatesHandler {
     private static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
 
     public List<PeriodOfTime> getTimePeriodsWithoutPrices(final List<PriceInfo> priceInfoList, final boolean shouldKeepFutureTimeSlots) {
+        return shouldKeepFutureTimeSlots ? getTimePeriodsWithoutPrices(priceInfoList) : getFirstTimePeriodWithoutPrices(priceInfoList);
+    }
+
+    private List<PeriodOfTime> getTimePeriodsWithoutPrices(final List<PriceInfo> priceInfoList) {
         final List<PeriodOfTime> unpricedTimePeriodList = new ArrayList<>();
         PriceInfo previousPriceInfo = null;
         for (final PriceInfo priceInfo:priceInfoList) {
@@ -24,9 +29,18 @@ public class PriceValidityDatesHandler {
             }
             previousPriceInfo = priceInfo;
         }
-        if (!previousPriceInfo.getValidTo().equals(END_OF_TIME) && shouldKeepFutureTimeSlots) {
+        if (!previousPriceInfo.getValidTo().equals(END_OF_TIME)) {
             final PeriodOfTime toTheEndOfTime = new PeriodOfTime(previousPriceInfo.getValidTo().plusDays(1), END_OF_TIME);
             unpricedTimePeriodList.add(toTheEndOfTime);
+        }
+        return unpricedTimePeriodList;
+    }
+
+    private List<PeriodOfTime> getFirstTimePeriodWithoutPrices(final List<PriceInfo> priceInfoList) {
+        sortPriceInfoList(priceInfoList);
+        final List<PeriodOfTime> unpricedTimePeriodList = new ArrayList<>();
+        if (priceInfoList != null && !priceInfoList.isEmpty()) {
+            unpricedTimePeriodList.add(buildStartingTimePeriod(priceInfoList.get(0)));
         }
         return unpricedTimePeriodList;
     }
@@ -51,6 +65,10 @@ public class PriceValidityDatesHandler {
 
     private boolean areAdjacentDates(final LocalDate date1, final LocalDate date2) {
         return date1.plusDays(1).equals(date2);
+    }
+
+    private void sortPriceInfoList(final List<PriceInfo> priceInfoList) {
+        Collections.sort(priceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
     }
 
 }
