@@ -10,12 +10,16 @@ public class PeriodOfTimeFactory {
 
     private static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
 
-    public static PeriodOfTime buildPeriodOfTimeFromStartOfTime(final LocalDate endDate) {
-        return new PeriodOfTime(START_OF_TIME, endDate);
+    public static PeriodOfTime buildPeriodOfTimeFromStartOfTime(final LocalDate toDate) {
+        return buildPeriodOfTime(START_OF_TIME, toDate);
     }
 
     public static PeriodOfTime buildPeriodOfTimeUntilEndOfTime(final LocalDate fromDate) {
-        return new PeriodOfTime(fromDate, END_OF_TIME);
+        return buildPeriodOfTime(fromDate, END_OF_TIME);
+    }
+
+    public static PeriodOfTime buildPeriodOfTime(final LocalDate fromDate, final LocalDate toDate) {
+        return new PeriodOfTime(fromDate, toDate);
     }
 
 }
