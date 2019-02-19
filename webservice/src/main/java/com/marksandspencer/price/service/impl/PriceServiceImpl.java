@@ -30,11 +30,12 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Optional;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Objects;
+import java.util.Arrays;
 import java.util.stream.Collectors;
 
 import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
@@ -375,7 +376,7 @@ public class PriceServiceImpl implements PriceService {
 
 	private Boolean isMarkdownPrice(final RetailPrice price) {
 		Boolean condition = false;
-		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
+		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null && ! price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ) {
 			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
 			if (priceByUnitOfPrice.getPriceByCurrency() != null && ! priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().isEmpty()) {
 				for (PriceInfo filteredPriceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
@@ -420,7 +421,8 @@ public class PriceServiceImpl implements PriceService {
 			nodePrices.stream().map(price -> formReferencePriceInfoList(price)).collect(Collectors.toList());
 			retailPriceList = nodePrices.stream()
 					.map(price -> {
-						String lastRetailPriceValue = findValidLastRetailPrice(price, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
+                        List<PriceInfo> priceInfoList =  price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ? Collections.emptyList() : price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
+						String lastRetailPriceValue = findValidLastRetailPrice(price, priceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
 						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
 							return PriceMapper.mapToLastRetailPrice(price, lastRetailPriceValue , today);
 						} else {
@@ -436,7 +438,8 @@ public class PriceServiceImpl implements PriceService {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
 						Boolean result =  isMarkdownPrice(filterPriceListByDate(filteredPrice, today, today));
 						if (result) {
-							String lastRetailPriceValue = findValidLastRetailPrice(refPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
+                            List<PriceInfo> priceInfoList =  refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ? Collections.emptyList() : refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
+							String lastRetailPriceValue = findValidLastRetailPrice(refPrice, priceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
 							retailPriceList.add(PriceMapper.mapToLastRetailPrice(filterPriceListByDate(filteredPrice, today, today), lastRetailPriceValue , today));
 						} else {
 							retailPriceList.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
