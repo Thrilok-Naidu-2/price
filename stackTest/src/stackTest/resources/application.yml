@@ -9,7 +9,7 @@ spring:
 price:
   apiKey: DummyKey
 mq:
-  broker: dev-eun-mqqm-es-pip-0001.northeurope.cloudapp.azure.com
+  broker: 10.105.116.25
   queueManager: AZMQES01
   channel: CONNECT.SVRCONN
 wait:
