@@ -1,9 +1,9 @@
 {
   "credentials" : {
-    "webservice/src/main/resources/application-credentials":"projects/mainframeservices/price-service-webservice-credentials",
-    "dataextract/src/main/resources/application-credentials":"projects/mainframeservices/price-service-dataextract-credentials",
-    "extractor/src/main/resources/application-credentials":"projects/mainframeservices/price-service-extractor-credentials",
-    "stackTest/src/stackTest/resources/application-credentials":"projects/mainframeservices/price-service-stackTest-credentials"
+    "webservice/src/main/resources/application-credentials.yml":"projects/mainframeservices/price-service-webservice-credentials",
+    "dataextract/src/main/resources/application-credentials.yml":"projects/mainframeservices/price-service-dataextract-credentials",
+    "extractor/src/main/resources/application-credentials.yml":"projects/mainframeservices/price-service-extractor-credentials",
+    "stackTest/src/stackTest/resources/application-credentials.yml":"projects/mainframeservices/price-service-stackTest-credentials"
   },
   "keys" : {
     "stackTest/src/stackTest/resources/keystore.jks":"projects/mainframeservices/keystore"
