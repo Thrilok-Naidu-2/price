@@ -13,11 +13,13 @@ import org.mockito.junit.MockitoJUnitRunner;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 
+import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
 import static org.mockito.Mockito.when;
 
+//TODO more test scenarios required here
 @RunWith(MockitoJUnitRunner.class)
 public class PriceArrangerTest {
 
@@ -27,57 +29,103 @@ public class PriceArrangerTest {
     @Mock
     private PriceValidityDatesHandler priceValidityDatesHandler;
 
+    private static PriceInfo PRICE_INFO_2018 = buildPriceInfo(PriceValues.START_OF_2018, PriceValues.END_OF_2018);
+
+    private static PriceInfo PRICE_INFO_2019 = buildPriceInfo(PriceValues.START_OF_2019, PriceValues.END_OF_2019);
+
+    private List<PriceInfo> lowPriorityPriceInfoList;
+
+    private List<PriceInfo> highPriorityPriceInfoList;
+
+    private boolean shouldKeepFutureTimeSlots = true;
+
+    private List<PriceInfo> expected;
+
     @Test
     public void shouldArrangeNewPrice() {
-        final PriceInfo priceInfo = new PriceInfoBuilder()
-                .validFrom(PriceValues.START_OF_2018)
-                .validTo(PriceValues.END_OF_2018)
-                .build();
-        final List<PriceInfo> lowPriorityPriceInfoList = Arrays.asList(priceInfo);
+        withLowPriorityPriceInfos(PRICE_INFO_2018);
+        withHighPriorityPriceInfos(PRICE_INFO_2019);
 
-        final PriceInfo priceInfo2 = new PriceInfoBuilder()
-                .validFrom(PriceValues.START_OF_2019)
-                .validTo(PriceValues.END_OF_2019)
-                .build();
-        final List<PriceInfo> highPriorityPriceInfoList = Arrays.asList(priceInfo2);
+        setKeepFutureTimeSlots(true);
+        mockFreePeriodsOfTime(
+                PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2018),
+                PeriodOfTimeFactory.buildPeriodOfTimeUntilEndOfTime(PriceValues.START_OF_2020)
+        );
 
-        final PeriodOfTime periodOfTime1 = PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2018);
-        final PeriodOfTime periodOfTime2 = PeriodOfTimeFactory.buildPeriodOfTimeUntilEndOfTime(PriceValues.START_OF_2020);
-        final List<PeriodOfTime> freePeriodsOfTime = Arrays.asList(periodOfTime1, periodOfTime2);
+        expect(PRICE_INFO_2018, PRICE_INFO_2019);
 
-        when(priceValidityDatesHandler.getTimePeriodsWithoutPrices(highPriorityPriceInfoList, true)).thenReturn(freePeriodsOfTime);
-
-        final List<PriceInfo> expected = Arrays.asList(priceInfo, priceInfo2);
-        final List<PriceInfo> actual = priceArranger.mergePriceInfoLists(lowPriorityPriceInfoList, highPriorityPriceInfoList, true);
-
-        assertThat(actual, is(expected));
+        assertActualIsAsExpected();
     }
 
     @Test
     // TODO Test is a little useless at the moment, as Mockito returns empty list for mocked method when not called
     // TODO with mocked params. This means the test passes.
-    public void shouldArrangeNewPriceOverwritingFuture() {
+    public void shouldArrangeNewPriceDeletingOldFuture() {
+        withLowPriorityPriceInfos(PRICE_INFO_2018, PRICE_INFO_2019);
+        withHighPriorityPriceInfos(PRICE_INFO_2018);
 
-        final PriceInfo priceInfo = new PriceInfoBuilder()
+        setKeepFutureTimeSlots(false);
+        mockFreePeriodsOfTime(PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2017));
+
+        expect(PRICE_INFO_2018);
+
+        assertActualIsAsExpected();
+    }
+
+    @Test
+    public void shouldArrangeNewPriceReplacingOldFuture() {
+        final PriceInfo priceInfo2019To2020 = new PriceInfoBuilder()
                 .validFrom(PriceValues.START_OF_2019)
-                .validTo(PriceValues.END_OF_2019)
+                .validTo(PriceValues.END_OF_2020)
                 .build();
-        final List<PriceInfo> lowPriorityPriceInfoList = Arrays.asList(priceInfo);
 
-        final PriceInfo priceInfo2 = new PriceInfoBuilder()
-                .validFrom(PriceValues.START_OF_2018)
-                .validTo(PriceValues.END_OF_2018)
+        final PriceInfo priceInfo2020 = new PriceInfoBuilder()
+                .validFrom(PriceValues.START_OF_2020)
+                .validTo(PriceValues.END_OF_2020)
                 .build();
-        final List<PriceInfo> highPriorityPriceInfoList = Arrays.asList(priceInfo2);
 
-        final PeriodOfTime periodOfTime = PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2017);
-        final List<PeriodOfTime> freePeriodsOfTime = Arrays.asList(periodOfTime);
+        withLowPriorityPriceInfos(PRICE_INFO_2018, priceInfo2019To2020);
+        withHighPriorityPriceInfos(PRICE_INFO_2018, priceInfo2020);
 
-        when(priceValidityDatesHandler.getTimePeriodsWithoutPrices(highPriorityPriceInfoList, false)).thenReturn(freePeriodsOfTime);
+        setKeepFutureTimeSlots(false);
+        mockFreePeriodsOfTime(
+                PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2017),
+                PeriodOfTimeFactory.buildPeriodOfTime(PriceValues.START_OF_2019, PriceValues.END_OF_2019)
+        );
 
-        final List<PriceInfo> expected = Arrays.asList(priceInfo2);
-        final List<PriceInfo> actual = priceArranger.mergePriceInfoLists(lowPriorityPriceInfoList, highPriorityPriceInfoList, false);
+        expect(PRICE_INFO_2018, priceInfo2020);
+        assertActualIsAsExpected();
+    }
 
+    private void withLowPriorityPriceInfos(final PriceInfo... priceInfos) {
+        lowPriorityPriceInfoList = Arrays.asList(priceInfos);
+    }
+
+    private void withHighPriorityPriceInfos(final PriceInfo... priceInfos) {
+        highPriorityPriceInfoList = Arrays.asList(priceInfos);
+    }
+
+    private void setKeepFutureTimeSlots(final boolean shouldKeepFutureTimeSlots) {
+        this.shouldKeepFutureTimeSlots = shouldKeepFutureTimeSlots;
+    }
+
+    private void mockFreePeriodsOfTime(final PeriodOfTime... freePeriodsOfTime) {
+        when(priceValidityDatesHandler.getTimePeriodsWithoutPrices(highPriorityPriceInfoList, shouldKeepFutureTimeSlots)).thenReturn(Arrays.asList(freePeriodsOfTime));
+    }
+
+    private void expect(final PriceInfo... priceInfos) {
+        expected = Arrays.asList(priceInfos);
+    }
+
+    private void assertActualIsAsExpected() {
+        final List<PriceInfo> actual = priceArranger.mergePriceInfoLists(lowPriorityPriceInfoList, highPriorityPriceInfoList, shouldKeepFutureTimeSlots);
         assertThat(actual, is(expected));
+    }
+
+    private static PriceInfo buildPriceInfo(final LocalDate fromDate, final LocalDate toDate) {
+        return new PriceInfoBuilder()
+                .validFrom(fromDate)
+                .validTo(toDate)
+                .build();
     }
 }
