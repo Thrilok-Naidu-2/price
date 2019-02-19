@@ -29,7 +29,7 @@ public class PriceMapper {
 			mappedPrice.setNodeId(nodeId);
 			mappedPrice.setDate(today);
 
-			if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
+			if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null &&  ! price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ) {
 
 				PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
 				mappedPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
@@ -197,7 +197,7 @@ public class PriceMapper {
 			mappedPrice.setNodeId(nodeId);
 			mappedPrice.setDate(today);
 
-			if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
+			if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null && ! price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty()) {
 
 				PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
 				mappedPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
