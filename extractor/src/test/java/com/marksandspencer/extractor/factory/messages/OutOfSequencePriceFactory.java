@@ -1746,6 +1746,33 @@ public class OutOfSequencePriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
+	public static Price buildVka0PriceTimestamp2021() {
+		final PriceInfo priceInfo2018 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2018)
+				.validTo(PriceValues.END_OF_2018)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+				.isTpr()
+				.build();
+
+		final PriceInfo priceInfo2019 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2019)
+				.validTo(PriceValues.END_OF_2019)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2021)
+				.isTpr()
+				.build();
+
+		final PriceInfo priceInfo2021 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2021)
+				.validTo(PriceValues.END_OF_2021)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2021)
+				.isTpr()
+				.build();
+
+		final List<PriceInfo> priceInfoList = Arrays.asList(priceInfo2018, priceInfo2019, priceInfo2021);
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2021, Collections.emptyList(), priceInfoList, priceInfoList);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2021, PRODUCT_ID_DEFAULT, priceHierarchy);
+	}
+
 	public static ReconciliationData buildReconciliationData() {
 		ReconciliationData reconciliationData = new ReconciliationData();
 		reconciliationData.setMessageId(PriceValues.MESSAGE_ID);

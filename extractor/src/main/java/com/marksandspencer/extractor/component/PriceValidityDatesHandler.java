@@ -16,6 +16,7 @@ public class PriceValidityDatesHandler {
     private static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
 
     public List<PeriodOfTime> getTimePeriodsWithoutPrices(final List<PriceInfo> priceInfoList, final boolean shouldKeepFutureTimeSlots) {
+        sortPriceInfoList(priceInfoList);
         return shouldKeepFutureTimeSlots ? getTimePeriodsWithoutPrices(priceInfoList) : getFirstTimePeriodWithoutPrices(priceInfoList);
     }
 
@@ -37,7 +38,6 @@ public class PriceValidityDatesHandler {
     }
 
     private List<PeriodOfTime> getFirstTimePeriodWithoutPrices(final List<PriceInfo> priceInfoList) {
-        sortPriceInfoList(priceInfoList);
         final List<PeriodOfTime> unpricedTimePeriodList = new ArrayList<>();
         if (priceInfoList != null && !priceInfoList.isEmpty()) {
             unpricedTimePeriodList.add(buildStartingTimePeriod(priceInfoList.get(0)));
