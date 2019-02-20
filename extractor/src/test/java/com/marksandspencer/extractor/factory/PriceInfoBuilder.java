@@ -36,6 +36,23 @@ public class PriceInfoBuilder {
 
 	private PriceEnums.ConditionTypeSap conditionTypeSap = PriceEnums.ConditionTypeSap.VKP0;
 
+	public PriceInfoBuilder(final PriceInfo basePriceInfo) {
+		validFrom = basePriceInfo.getValidFrom();
+		validTo = basePriceInfo.getValidTo();
+		lastUpdated = basePriceInfo.getReconciliationData().getLastUpdated();
+		messageId = basePriceInfo.getReconciliationData().getMessageId();
+		idocNumber = basePriceInfo.getReconciliationData().getIdocNumber();
+		priceTypeCondition = basePriceInfo.getConditionType();
+		amount = basePriceInfo.getAmount();
+		unitQty = basePriceInfo.getUnitQty();
+		markdownIndicator = basePriceInfo.isMarkdownIndicator();
+		conditionTypeSap = basePriceInfo.getConditionTypeSap();
+	}
+
+	public PriceInfoBuilder() {
+
+	}
+
 	public PriceInfoBuilder validFrom(final LocalDate date) {
 		this.validFrom = date;
 		return this;
