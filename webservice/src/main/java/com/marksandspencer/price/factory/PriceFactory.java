@@ -75,6 +75,19 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static RetailPrice getPromotionalPrice() {
+		return PriceFactory.getPromotionalPrice(DEFAULT_PRICE_ID);
+	}
+
+	public static RetailPrice getPromotionalPrice(final String priceId) {
+		final RetailPrice price = getBasicPromotionalPrice(priceId);
+
+		final AdminPrice adminPrice = getAdminPrice();
+		price.setAdminPrice(adminPrice);
+
+		return price;
+	}
+
 	public static RetailPrice getPriceWithConditionTypeZmsp(final String priceId) {
 		final RetailPrice price = getBasicPriceOfConditionTypeZmsp(priceId);
 
@@ -192,6 +205,28 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static RetailPrice getBasicPromotionalPrice(final String priceId) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPromotionalPriceByUnitOfPriceForSingleCurrency();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
+		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+		priceHierarchies.add(priceHierarchy1);
+
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(priceId);
+		price.setPriceHierarchies(priceHierarchies);
+
+		return price;
+	}
+
 	public static RetailPrice getBasicPriceOfConditionTypeZmsp(final String priceId) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForZmspForSingleCurrency();
@@ -288,6 +323,17 @@ public class PriceFactory {
 		return Arrays.asList(priceByCurrency);
 	}
 
+	public static List<PriceByCurrency> createPromotionalPriceByCurrencyList() {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+
+		final PriceInfo priceInfo = PriceInfoFactory.createPromotionalPriceInfo();
+
+		priceByCurrency.setPriceInfoList(Arrays.asList(priceInfo));
+		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
+
+		return Arrays.asList(priceByCurrency);
+	}
+
 	public static List<PriceByCurrency> createZmspPriceByCurrencyList() {
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 
@@ -324,6 +370,15 @@ public class PriceFactory {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList();
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
+	public static List<PriceByUnitOfPrice> createPromotionalPriceByUnitOfPriceForSingleCurrency() {
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
+		List<PriceByCurrency> priceByCurrencyList = createPromotionalPriceByCurrencyList();
 		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
