@@ -115,7 +115,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS)));
+        expect(UnitOfPricePriceFactory.buildPriceForSequenceEaThenKgmUoms());
 
         assertActualIsExpected();
 
