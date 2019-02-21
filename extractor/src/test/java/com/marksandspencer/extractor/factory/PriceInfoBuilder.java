@@ -131,7 +131,7 @@ public class PriceInfoBuilder {
 		return amount(new BigDecimal(PriceValues.AMOUNT_TPR))
 				.priceTypeCondition(PriceEnums.ConditionType.TPR)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
-				.promotion(PROMOTION_DEFAULT);
+				.promotion(promotion);
 	}
 
 	public PriceInfoBuilder isMulticurrencyPrice() {
