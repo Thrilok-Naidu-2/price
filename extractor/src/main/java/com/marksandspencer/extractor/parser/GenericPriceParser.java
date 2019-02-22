@@ -197,6 +197,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
                         priceInfo.setValidTo(parseDate(condition.getValidToDate()));
                         priceInfo.setReconciliationData(reconciliationData);
                         priceInfo.setMarkdownIndicator(markdownIndicator);
+                        priceInfo.setPromotion(condition.getPromotion());
                         priceInfoList.add(priceInfo);
                     }
                 }

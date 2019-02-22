@@ -145,6 +145,7 @@ public class PriceMapper {
 		mappedPriceInfo.setUnitOfPrice(unitOfPrice);
 		mappedPriceInfo.setAmount(priceInfo.getAmount());
 		mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+		mappedPriceInfo.setPromotion(priceInfo.getPromotion());
 
 		return mappedPriceInfo;
 	}

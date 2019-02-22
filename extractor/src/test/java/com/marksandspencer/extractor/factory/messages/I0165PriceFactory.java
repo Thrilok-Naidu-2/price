@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.math.BigDecimal;
@@ -63,6 +64,7 @@ public class I0165PriceFactory {
         priceInfo.setUnitQty(UNIT_QTY);
         priceInfo.setAmount(new BigDecimal(13.00).setScale(2));
         priceInfo.setReconciliationData(reconciliationDataVka0());
+        priceInfo.setPromotion(PriceValues.PROMOTION);
 
         priceInfoList.add(priceInfo);
 
@@ -92,6 +94,7 @@ public class I0165PriceFactory {
         priceInfo.setUnitQty(UNIT_QTY);
         priceInfo.setAmount(new BigDecimal(13.00).setScale(2));
         priceInfo.setReconciliationData(reconciliationDataVka0());
+        priceInfo.setPromotion(PriceValues.PROMOTION);
         priceInfoList.add(priceInfo);
 
         return priceInfoList;
