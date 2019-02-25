@@ -36,6 +36,10 @@ public class PriceInfoBuilder {
 
 	private PriceEnums.ConditionTypeSap conditionTypeSap = PriceEnums.ConditionTypeSap.VKP0;
 
+	private String promotion;
+
+	private static final String PROMOTION_DEFAULT = "0500033780";
+
 	public PriceInfoBuilder(final PriceInfo basePriceInfo) {
 		validFrom = basePriceInfo.getValidFrom();
 		validTo = basePriceInfo.getValidTo();
@@ -47,6 +51,7 @@ public class PriceInfoBuilder {
 		unitQty = basePriceInfo.getUnitQty();
 		markdownIndicator = basePriceInfo.isMarkdownIndicator();
 		conditionTypeSap = basePriceInfo.getConditionTypeSap();
+		promotion = basePriceInfo.getPromotion();
 	}
 
 	public PriceInfoBuilder() {

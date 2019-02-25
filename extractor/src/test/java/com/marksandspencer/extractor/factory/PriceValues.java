@@ -171,6 +171,10 @@ public final class PriceValues {
 
     public static final String EXCLUDED_PRICE_LIST = "Z250";
 
+    public static final String PROMOTION = "0500033780";
+
+    public static final String PROMOTION_2 = "0500033781";
+
     private PriceValues() {}
 
 }

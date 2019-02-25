@@ -164,6 +164,19 @@ public class AcceptanceTest {
 	}
 
 	@Test
+	public void shouldGetPromotionalPrice() {
+		when(mockPriceService.getPrice(productId)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPromotionalPrice()));
+
+		given().config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("productId", equalTo(productId))
+				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].promotion", equalTo("0500033780"));
+		verify(mockPriceService, times(1)).getPrice(anyString());	}
+
+	@Test
 	public void shouldThrowExceptionIfOrganisationPriceNotFound() {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenThrow(new NoPriceFoundException(errorMessage));
 
