@@ -85,7 +85,7 @@ spring:
   profiles: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
       replicaset: dev-es-azure-eun-0002-shard-0
       username: botman
       database: stage-es-0001
@@ -94,7 +94,6 @@ spring:
       CostPriceCollectionName: Price_Cost
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      port: 27017
 
 
 security:
@@ -124,7 +123,7 @@ spring:
   profiles: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
       replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001
@@ -133,7 +132,6 @@ spring:
       CostPriceCollectionName: Price_Cost
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      port: 27017
 
 security:
   azureConn: true
@@ -162,7 +160,7 @@ spring:
   profiles: integration
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
       replicaset: dev-es-azure-eun-0001-shard-0
       username: botman
       database: dev-es-0001-mock
@@ -170,7 +168,6 @@ spring:
       wholesaleCollectionName: Price_Wholesale_Test
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      port: 27017
 
 security:
   azureConn: true
@@ -180,7 +177,7 @@ spring:
   profiles: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
       replicaset: prod-es-azure-eun-0001-shard-0
       username: botman
       database: prod-es-0001
@@ -189,7 +186,6 @@ spring:
       wholesaleCollectionName: Price_Wholesale_v12
       CostPriceCollectionName: Price_Cost
       customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      port: 27017
 
 security:
   azureConn: true
