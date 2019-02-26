@@ -131,6 +131,9 @@ public class GenericPriceMessage implements PriceMessage {
         @XStreamAlias("MarkDownInd")
         private String markdownIndicator;
 
+        @XStreamAlias("Promotion")
+        private String promotion;
+
         public String getConditionType() {
             return conditionType;
         }
@@ -169,6 +172,14 @@ public class GenericPriceMessage implements PriceMessage {
 
         public void setMarkdownIndicator(final String markdownIndicator) {
             this.markdownIndicator = markdownIndicator;
+        }
+
+        public String getPromotion() {
+            return promotion;
+        }
+
+        public void setPromotion(String promotion) {
+            this.promotion = promotion;
         }
 
     }

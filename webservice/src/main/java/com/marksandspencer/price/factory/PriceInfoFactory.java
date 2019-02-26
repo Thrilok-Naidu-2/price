@@ -18,6 +18,7 @@ public class PriceInfoFactory {
         priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo.setMarkdownIndicator(false);
+        priceInfo.setPromotion(null);
         return priceInfo;
     }
 
@@ -30,7 +31,21 @@ public class PriceInfoFactory {
         priceInfo2.setConditionType(PriceEnums.ConditionType.RETAIL);
         priceInfo2.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo2.setMarkdownIndicator(false);
+        priceInfo2.setPromotion(null);
         return priceInfo2;
+    }
+
+    public static PriceInfo createPromotionalPriceInfo() {
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount("10000");
+        priceInfo.setUnitQty(1);
+        priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
+        priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
+        priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo.setMarkdownIndicator(false);
+        priceInfo.setPromotion("0500033780");
+        return priceInfo;
     }
 
     public static PriceInfo createPriceInfoZmsp() {
@@ -42,6 +57,7 @@ public class PriceInfoFactory {
         priceInfo.setConditionType(PriceEnums.ConditionType.MinPrice);
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.ZMSP);
         priceInfo.setMarkdownIndicator(false);
+        priceInfo.setPromotion(null);
         return priceInfo;
     }
 
