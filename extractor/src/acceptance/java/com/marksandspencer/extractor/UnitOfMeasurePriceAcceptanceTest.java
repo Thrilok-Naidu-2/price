@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
 import org.junit.Test;
 
+import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
@@ -12,6 +13,8 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     private static final String FILENAME_PRICES_KGM_UOM = "sample-price-kgm-uom.xml";
 
     private static final String FILENAME_PRICES_EA_UOM = "sample-price-ea-uom.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM_ONE = "sample-price-ea-uom1.xml";
 
     private static final String FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE = "sample-price-kgm-uom-cw-unit-type-code.xml";
 
@@ -25,7 +28,6 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_LTR_UOM = "sample-price-ltr-uom.xml";
 
-   
     @Test
     public void shouldSavePriceWithKgmUom() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
@@ -107,30 +109,32 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     }
 
     @Test
-    public void shouldSavePricesWithUomDifferentThanExistingPrice() throws Exception {
+    public void shouldSavePricesWithEaUomThenUpdateExistingPriceWithKgmUom() throws Exception {
 
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM);
-
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceForSequenceEaThenKgmUoms());
+        Instant timestampOfFirstMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
+        Instant timestampOfSecondMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS);
+        expect(UnitOfPricePriceFactory.buildPriceForSequenceEaThenKgmUoms(timestampOfFirstMessage, timestampOfSecondMessage));
 
         assertActualIsExpected();
 
     }
 
     @Test
-    public void shouldSaveOosPricesWithUomDifferentThanExistingPrice() throws Exception {
+    public void shouldSavePricesWithKgmUomThenUpdateExistingPriceWithEaUom() throws Exception {
 
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
-
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_ONE);
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS)));
+        Instant timestampOfFirstMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
+        Instant timestampOfSecondMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS);
+        expect(UnitOfPricePriceFactory.buildPriceForSequenceEaThenKgmUoms(timestampOfFirstMessage, timestampOfSecondMessage));
 
         assertActualIsExpected();
 

@@ -41,15 +41,26 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
-    public static Price buildPriceForSequenceEaThenKgmUoms() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS), PriceEnums.Level.ORGANISATION,
+    public static Price buildPriceForSequenceEaThenKgmUoms(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage) {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, timestampOfSecondMessage, PriceEnums.Level.ORGANISATION,
                 PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
-                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS)).build())
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfSecondMessage).build())
                 ), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
-                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfFirstMessage).build())
                 )
         );
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS), PriceValues.ARTICLE_NUMBER, priceHierarchy);
+        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildPriceForSequenceKgmThenEaUoms(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage) {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, timestampOfSecondMessage, PriceEnums.Level.ORGANISATION,
+                PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false,
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfFirstMessage).build())
+                ), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfSecondMessage).build())
+                )
+        );
+        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
 }
