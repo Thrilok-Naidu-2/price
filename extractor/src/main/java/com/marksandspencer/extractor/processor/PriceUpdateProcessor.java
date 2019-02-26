@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.component.PriceValidationHandler;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
@@ -15,10 +16,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 @Component
 public class PriceUpdateProcessor {
+
+	private static final String NON_CONTIGUOUS_PRICES_FOUND_MESSAGE = " Non Contiguous prices updated in db ";
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -129,7 +133,21 @@ public class PriceUpdateProcessor {
 
 			priceRepositoryImpl.updateHierarchy(updatedNewPrice);
 		}
+		checkForNonContiguousDates(updatedNewPrice);
 		logger.info("Price Updated Successfully");
+	}
+
+	private void checkForNonContiguousDates(Price updatedNewPrice) {
+		final List<PriceInfo> updatedVkpoPriceInfoList = updatedNewPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVkp0PriceInfoList();
+		for (int i = 0; i < updatedVkpoPriceInfoList.size() - 1; i++) {
+			PriceInfo pastPriceInfo = updatedVkpoPriceInfoList.get(i);
+			PriceInfo priceInfo = updatedVkpoPriceInfoList.get(i + 1);
+			if (!pastPriceInfo.getValidTo().plus(1, ChronoUnit.DAYS).equals(priceInfo.getValidFrom())) {
+				logger.info("Non Contiguous prices updated in db");
+				priceHelper.logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, pastPriceInfo, priceInfo);
+			}
+		}
+
 	}
 
 }
