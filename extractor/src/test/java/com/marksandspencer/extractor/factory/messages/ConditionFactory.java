@@ -53,6 +53,7 @@ public class ConditionFactory {
         condition.setConditionType(CONDITION_TYPE_MARKDOWN_PRICE);
         condition.setValidFromDate(validFrom);
         condition.setValidToDate(validTo);
+        condition.setPromotion(PriceValues.PROMOTION);
 
         return condition;
     }
