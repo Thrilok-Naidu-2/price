@@ -93,6 +93,12 @@ public class GenericPriceMessage implements PriceMessage {
         @XStreamAlias("UoM")
         private String uom;
 
+        @XStreamAlias("BUoMConvNumerator")
+        private String uomConvNumerator;
+
+        @XStreamAlias("BUoMConvDenominator")
+        private String uomConvDenominator;
+
         @XStreamImplicit
         private List<Condition> conditions;
 
@@ -102,6 +108,22 @@ public class GenericPriceMessage implements PriceMessage {
 
         public void setUom(final String uom) {
             this.uom = uom;
+        }
+
+        public String getUomConvNumerator() {
+            return uomConvNumerator;
+        }
+
+        public void setUomConvNumerator(final String uomConvNumerator) {
+            this.uomConvNumerator = uomConvNumerator;
+        }
+
+        public String getUomConvDenominator() {
+            return uomConvDenominator;
+        }
+
+        public void setUomConvDenominator(final String uomConvDenominator) {
+            this.uomConvDenominator = uomConvDenominator;
         }
 
         public List<Condition> getConditions() {

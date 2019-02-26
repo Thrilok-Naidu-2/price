@@ -1,6 +1,9 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.component.PriceConstants;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +24,23 @@ public class CacheLoaderFactory {
         glnToSapSiteCodeCacheList.add(glnToSapSiteCodeCache1);
 
         return glnToSapSiteCodeCacheList;
+    }
+
+    public static List<ProductCatchweightCache> getProductCatchweight() {
+        ProductCatchweightCache productCatchweightCache = new ProductCatchweightCache();
+        productCatchweightCache.setId(PriceValues.ARTICLE_NUMBER);
+        productCatchweightCache.setValue(PriceEnums.Catchweight.CATCHWEIGHT.value());
+
+        ProductCatchweightCache productCatchweightCache1 = new ProductCatchweightCache();
+        productCatchweightCache.setId(PriceValues.ARTICLE_NUMBER1);
+        productCatchweightCache.setValue(PriceEnums.Catchweight.NOT_DEFINED.value());
+
+
+        List<ProductCatchweightCache> productCatchweightCacheList = new ArrayList<>();
+        productCatchweightCacheList.add(productCatchweightCache);
+        productCatchweightCacheList.add(productCatchweightCache1);
+
+        return productCatchweightCacheList;
     }
 
 }
