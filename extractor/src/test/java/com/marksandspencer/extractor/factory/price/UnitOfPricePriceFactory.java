@@ -11,7 +11,6 @@ import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
 
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 
 public class UnitOfPricePriceFactory extends AbstractPriceFactory {
 

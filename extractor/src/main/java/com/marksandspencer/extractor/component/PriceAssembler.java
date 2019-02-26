@@ -13,7 +13,10 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
 import java.time.Instant;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.Optional;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
@@ -94,7 +97,7 @@ public class PriceAssembler {
 			final Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice = filterUnitOfPriceList(unitOfPrice, existingPricesByUnitOfPrice);
 			final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = filterUnitOfPriceList(unitOfPrice, newPricesByUnitOfPrice);
 			PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, existingPriceByUnitOfPrice, newPriceByUnitOfPrice);
-			if(null != updatedPriceByUnitOfPrice){
+			if (null != updatedPriceByUnitOfPrice) {
 				updatedPricesByUnitOfPrice.add(updatedPriceByUnitOfPrice);
 			}
 		});
@@ -104,20 +107,20 @@ public class PriceAssembler {
 	}
 
 	private PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice) {
+		PriceByUnitOfPrice updatedPriceByUnitOfPrice = null;
 		if (existingPriceByUnitOfPrice.isPresent()) {
 			PriceByUnitOfPrice existingPriceByUnitOfPriceInstance = existingPriceByUnitOfPrice.get();
 			existingPriceByUnitOfPriceInstance.setActive(existingPriceByUnitOfPriceInstance.getUnitOfPrice() == activeUoM);
 			if (newPriceByUnitOfPrice.isPresent()) {
-				List<PriceByCurrency> updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency());
-				PriceByUnitOfPrice updatedPriceByUnitOfPrice = createPriceByUnitOfPrice(existingPriceByUnitOfPriceInstance, updatedPriceByCurrencyList);
-				return updatedPriceByUnitOfPrice;
+				List<PriceByCurrency> mergedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency());
+				updatedPriceByUnitOfPrice  = createPriceByUnitOfPrice(existingPriceByUnitOfPriceInstance, mergedPriceByCurrencyList);
 			} else {
-				return existingPriceByUnitOfPriceInstance;
+				updatedPriceByUnitOfPrice = existingPriceByUnitOfPriceInstance;
 			}
 		} else if (newPriceByUnitOfPrice.isPresent()) {
-			return newPriceByUnitOfPrice.get();
+			updatedPriceByUnitOfPrice = newPriceByUnitOfPrice.get();
 		}
-		return null;
+		return updatedPriceByUnitOfPrice;
 	}
 
 	private PriceEnums.UnitOfPrice getActiveUnitOfPrice(List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
@@ -128,8 +131,9 @@ public class PriceAssembler {
 				logger.warn("More than one active price by unit of price found for price update");
 			}
 			activeUoM = activePricesByUnitOfPriceInIncomingRequest.get(0).getUnitOfPrice();
+		} else {
+			logger.warn("No active price by unit of price found for price update");
 		}
-
 		return activeUoM;
 	}
 
