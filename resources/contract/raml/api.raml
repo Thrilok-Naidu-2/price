@@ -96,13 +96,9 @@ traits: !include common/common-traits.yaml
             application/json:
               type: !include responses/get-last-retail-price-200.schema.json
               example: !include responses/get-last-retail-price-200.example.json
-  /{productId}/{level}/{nodeId}:
+  /{level}/{nodeId}:
       type: general-types
       uriParameters:
-        productId:
-          displayName: Product Id
-          required: true
-          example: "000000060000717004"
         level:
           enum: ["ORGANISATION", "PRICELIST", "STORE"]
           displayName: level

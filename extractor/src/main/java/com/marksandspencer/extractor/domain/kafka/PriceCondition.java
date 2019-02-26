@@ -14,4 +14,6 @@ public interface PriceCondition {
 
     String getValidToDate();
 
+    String getPromotion();
+
 }
