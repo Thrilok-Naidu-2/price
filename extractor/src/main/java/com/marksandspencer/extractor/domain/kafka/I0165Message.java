@@ -156,6 +156,9 @@ public class I0165Message implements PriceMessage {
 		@XStreamAlias("MarkDownInd")
 		private String markdownIndicator;
 
+		@XStreamAlias("PromoNo")
+		private String promoNo;
+
 		public String getConditionType() {
 			return conditionType;
 		}
@@ -198,6 +201,14 @@ public class I0165Message implements PriceMessage {
 
 		public List<I0165Message.Price> getConditionValues() {
 			return prices;
+		}
+
+		public String getPromotion() {
+			return promoNo;
+		}
+
+		public void setPromotion(String promotion) {
+			this.promoNo = promotion;
 		}
 	}
 

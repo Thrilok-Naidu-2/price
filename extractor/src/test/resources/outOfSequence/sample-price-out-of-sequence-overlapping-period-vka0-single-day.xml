@@ -106,6 +106,7 @@
                 </EAN-UPC>
                 <UoMCondition>
                     <CondType>VKA0</CondType>
+                    <Promotion>0500033780</Promotion>
                     <ValidFromDate>20180227</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
                     <ValidToDate>20180227</ValidToDate>

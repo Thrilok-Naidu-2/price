@@ -2,9 +2,9 @@
 # Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 #
 # Previous tag:
-# 28-Oct-2018 Sachin updating the api console to remove dx apis
-# 1.0.114
-# Date   Name	Reason
 # 12-Feb-2019 Nithin updating the api console transactionid in header
+# 1.0.118
+# Date   Name	Reason
+# 12-Feb-2019 Nithin updating the api console to add dataextract expiry time
 # Deploy tag:
-1.0.118
+1.0.121

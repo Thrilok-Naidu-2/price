@@ -23,7 +23,9 @@ public class StorePriceFactory extends AbstractPriceFactory {
 
     public static Price buildMulticurrencyPrice() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyStorePriceHierarchyWithVkA0(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
-                new PriceInfoBuilder().isStorePrice().idocNumber(null).build(), new PriceInfoBuilder().isStorePrice().isMulticurrencyPrice().idocNumber(null).build());
+                new PriceInfoBuilder().isStorePrice().promotion(PriceValues.PROMOTION).idocNumber(null).build(),
+                new PriceInfoBuilder().isStorePrice().promotion(PriceValues.PROMOTION).isMulticurrencyPrice().idocNumber(null).build()
+        );
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 

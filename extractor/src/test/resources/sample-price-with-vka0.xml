@@ -107,6 +107,7 @@
                 </UoMCondition>
                 <UoMCondition>
                     <CondType>VKA0</CondType>
+                    <Promotion>0500033780</Promotion>
                     <ValidFromDate>20180101</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
                     <ValidToDate>20181231</ValidToDate>

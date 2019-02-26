@@ -1,6 +1,6 @@
-package com.marksandspencer.extractor.component;
+package com.marksandspencer.extractor.component.helper;
 
-
+import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
@@ -15,41 +15,23 @@ import org.javers.core.diff.Diff;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
-import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.assertj.core.api.Assertions.assertThat;
-
-
+import static org.junit.Assert.assertThat;
+import static org.hamcrest.CoreMatchers.is;
 
 @RunWith(MockitoJUnitRunner.class)
 public class PriceHelperTest {
 
 	private static final String NODE_ID_Z200 = "1000";
 
-	private static final String NODE_ID_Z205 = "05";
-
 	@InjectMocks
 	private PriceHelper priceHelper;
 
-	@InjectMocks
-	private PriceInfoFactoryBuilder priceInfoFactoryBuilder;
-
-	@InjectMocks
-	private PriceAssembler priceAssembler;
-
-	@InjectMocks
-	private PriceArranger priceArranger;
-
-	@InjectMocks
-	private PriceValidityDatesHandler priceValidityDatesHandler;
-
-	@Mock
-	private PeriodOfTime periodOfTime;
 /*
 	@Test
 	public void shouldReturnPriceInfoWithSplitandMergedDates() {
@@ -152,11 +134,9 @@ public class PriceHelperTest {
 		assertEquals(expectedPriceInfo, mergedPriceInfoDates);
 	}
 
-
-
 	private void assertEquals(final Object obj1, final Object obj2) {
 		final Diff diff = ObjectUtils.getDiffOfObjects(obj1, obj2);
-		assertThat(diff.getChanges()).hasSize(0);
+		assertThat(diff.getChanges().size(), is(0));
 	}
 
 

@@ -41,6 +41,10 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP_START_OF_2019 = InstantUtils.fromIsoDateTime("2019-01-01T00:00:00Z");
 
+    public static final Instant CREATED_TIMESTAMP_START_OF_2020 = InstantUtils.fromIsoDateTime("2020-01-01T00:00:00Z");
+
+    public static final Instant CREATED_TIMESTAMP_START_OF_2021 = InstantUtils.fromIsoDateTime("2021-01-01T00:00:00Z");
+
     public static final Instant CREATED_TIMESTAMP_PAST = PriceValues.CREATED_TIMESTAMP.minusSeconds(SECONDS_IN_HOUR);
 
     public static final Instant CREATED_TIMESTAMP_FUTURE = PriceValues.CREATED_TIMESTAMP.plusSeconds(SECONDS_IN_HOUR);
@@ -166,6 +170,10 @@ public final class PriceValues {
     public static final String NODE_ID_PRICE_LIST_WHOLESALE_41 = "41";
 
     public static final String EXCLUDED_PRICE_LIST = "Z250";
+
+    public static final String PROMOTION = "0500033780";
+
+    public static final String PROMOTION_2 = "0500033781";
 
     private PriceValues() {}
 
