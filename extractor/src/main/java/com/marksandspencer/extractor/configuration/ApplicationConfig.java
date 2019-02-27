@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
+import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
@@ -73,6 +74,11 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     ValidationJsonUtils validationJsonUtils() {
         return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
+    }
+
+    @Bean
+    public KubernetesHelper kubernetesHelper() {
+        return new KubernetesHelper();
     }
 
 }
