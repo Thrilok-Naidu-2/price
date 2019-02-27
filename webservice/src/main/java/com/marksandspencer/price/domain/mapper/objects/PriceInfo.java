@@ -9,6 +9,7 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 
@@ -23,6 +24,7 @@ import java.time.LocalDate;
 		"amount",
 		"unitQty",
 		"promotion",
+		"averageAmount",
 		"lastRetailPrice"
         })
 
@@ -56,6 +58,9 @@ public class PriceInfo {
 
 	@JsonProperty
 	private String promotion;
+
+	@JsonProperty
+	private BigDecimal averageAmount;
 
 	@JsonProperty
 	private String lastRetailPrice;
@@ -133,6 +138,13 @@ public class PriceInfo {
 		this.promotion = promotion;
 	}
 
+	public BigDecimal getAverageAmount() {
+		return averageAmount;
+	}
+
+	public void setAverageAmount(BigDecimal averageAmount) {
+		this.averageAmount = averageAmount;
+	}
 
 	public String getLastRetailPrice() {
 		return lastRetailPrice;
@@ -159,6 +171,7 @@ public class PriceInfo {
 				.append(amount, priceInfo.amount)
 				.append(unitQty, priceInfo.unitQty)
 				.append(promotion, priceInfo.promotion)
+				.append(averageAmount, priceInfo.averageAmount)
 				.append(lastRetailPrice, priceInfo.lastRetailPrice)
 				.isEquals();
 	}
@@ -174,6 +187,7 @@ public class PriceInfo {
 				.append(amount)
 				.append(unitQty)
 				.append(promotion)
+				.append(averageAmount)
 				.append(lastRetailPrice)
 				.toHashCode();
 	}
@@ -189,6 +203,7 @@ public class PriceInfo {
 				+ ", amount='" + amount + '\''
 				+ ", unitQty='" + unitQty + '\''
 				+ ", promotion='" + promotion + '\''
+				+ ", averageAmount='" + averageAmount + '\''
 				+ ", lastRetailPrice='" + lastRetailPrice + '\''
 				+ '}';
 	}

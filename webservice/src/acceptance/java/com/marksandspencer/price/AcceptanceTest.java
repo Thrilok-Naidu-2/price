@@ -87,6 +87,8 @@ public class AcceptanceTest {
 	@MockBean(name = "adminPriceService")
 	private AdminPriceService mockAdminPriceService;
 
+	private final String PRODUCTID = "productId";
+
 	private final String productId = "123400";
 
 	private final String nodeId = "2002";
@@ -159,7 +161,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPrice()));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
@@ -172,8 +174,21 @@ public class AcceptanceTest {
 				.get(path)
 				.then()
 				.statusCode(HttpStatus.SC_OK)
-				.body("productId", equalTo(productId))
+				.body(PRODUCTID, equalTo(productId))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].promotion", equalTo("0500033780"));
+		verify(mockPriceService, times(1)).getPrice(anyString());	}
+
+	@Test
+	public void shouldGetAverageAmount() {
+		when(mockPriceService.getPrice(productId)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPromotionalPrice()));
+
+		given().config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.get(path)
+				.then()
+				.statusCode(HttpStatus.SC_OK)
+				.body("productId", equalTo(productId))
+				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].averageAmount", equalTo(120.3));
 		verify(mockPriceService, times(1)).getPrice(anyString());	}
 
 	@Test
@@ -192,7 +207,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getOrganisationPrice(productId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
@@ -202,7 +217,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, minPriceNodeId, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceWithConditionTypeZmsp(productId)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
@@ -211,7 +226,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 

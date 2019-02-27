@@ -38,7 +38,8 @@ public class BasePriceQueryHelper {
 
                 + "'markdownIndicator': '$$$mergedPriceInfoList.markdownIndicator',"
                 + "'unitQty': '$$$mergedPriceInfoList.unitQty',"
-                + "'promotion': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotion',null]},'$$$mergedPriceInfoList.promotion','$$REMOVE']}"
+                + "'promotion': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotion',null]},'$$$mergedPriceInfoList.promotion','$$REMOVE']},"
+                + "'averageAmount': '$$$mergedPriceInfoList.averageAmount'"
                 + "}}}";
     }
 
