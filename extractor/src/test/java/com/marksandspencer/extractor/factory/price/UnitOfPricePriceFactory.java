@@ -14,7 +14,7 @@ import java.time.Instant;
 
 public class UnitOfPricePriceFactory extends AbstractPriceFactory {
 
-    public static Price buildPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active, Instant createdTimestamp) {
+    public static Price buildPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active, Instant createdTimestamp, final String articleNumber) {
 
 
         final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(createdTimestamp).build());
@@ -25,7 +25,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                 )
         );
 
-        return buildPrice(createdTimestamp, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+        return buildPrice(createdTimestamp, articleNumber, priceHierarchy);
 
     }
 

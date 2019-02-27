@@ -32,8 +32,8 @@ public class CacheLoaderFactory {
         productCatchweightCache.setValue(PriceEnums.Catchweight.CATCHWEIGHT.value());
 
         ProductCatchweightCache productCatchweightCache1 = new ProductCatchweightCache();
-        productCatchweightCache.setId(PriceValues.ARTICLE_NUMBER1);
-        productCatchweightCache.setValue(PriceEnums.Catchweight.NOT_DEFINED.value());
+        productCatchweightCache1.setId(PriceValues.ARTICLE_NUMBER1);
+        productCatchweightCache1.setValue(PriceEnums.Catchweight.NOT_DEFINED.value());
 
 
         List<ProductCatchweightCache> productCatchweightCacheList = new ArrayList<>();

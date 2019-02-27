@@ -97,7 +97,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
     private boolean isCatchWeight(String articleNumber) {
         //TODO
         ProductCatchweightCache cacheEntry = this.cacheLoader.getProductCatchweightCacheList().stream()
-                .filter(productCatchweightCache -> productCatchweightCache.getValue().equals(articleNumber)).findFirst().orElse(null);
+                .filter(productCatchweightCache -> productCatchweightCache.getId().equals(articleNumber)).findFirst().orElse(null);
         if (cacheEntry == null) {
             logger.debug("No entry found in the catchweight cache for article " + articleNumber);
             return false;
@@ -225,8 +225,8 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
                         priceInfo.setMarkdownIndicator(markdownIndicator);
                         priceInfo.setPromotion(condition.getPromotion());
                         double amount = Double.valueOf(conditionValue.getAmount());
-                        double uomNum = Double.valueOf(uom.getUomNumerator());
-                        double uomDen = Double.valueOf(uom.getUomDenominator());
+                        double uomNum = Double.valueOf(uom.getUomConvNumerator());
+                        double uomDen = Double.valueOf(uom.getUomConvDenominator());
                         double averageAmount = (amount/uomNum)*uomDen;
                         if(isCatchweightProduct) {
                             priceInfo.setAverageAmount(BigDecimal.valueOf(averageAmount));
