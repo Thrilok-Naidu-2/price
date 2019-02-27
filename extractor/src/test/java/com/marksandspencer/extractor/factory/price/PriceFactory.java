@@ -365,6 +365,7 @@ public class PriceFactory {
 				.priceTypeCondition(PriceEnums.ConditionType.TPR)
 				.markdownIndicator(true)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+				.promotion(PriceValues.PROMOTION)
 				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
 				.messageId(LAST_DIRC_PRICE_MESSAGE_ID)
 				.build());
@@ -395,6 +396,7 @@ public class PriceFactory {
 						.priceTypeCondition(PriceEnums.ConditionType.TPR)
 						.markdownIndicator(true)
 						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+						.promotion(PriceValues.PROMOTION)
 						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC)
 						.messageId(LAST_DIRC_PRICE_MESSAGE_ID)
 						.build(),
@@ -435,6 +437,7 @@ public class PriceFactory {
 						.priceTypeCondition(PriceEnums.ConditionType.TPR)
 						.markdownIndicator(true)
 						.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+						.promotion(PriceValues.PROMOTION)
 						.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
 						.messageId(DIRC_PRICE_MESSAGE_ID)
 						.build(),
@@ -486,6 +489,7 @@ public class PriceFactory {
 				.priceTypeCondition(PriceEnums.ConditionType.TPR)
 				.markdownIndicator(true)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+				.promotion(PriceValues.PROMOTION)
 				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
 				.messageId(DIRC_PRICE_MESSAGE_ID)
 				.build());
@@ -507,6 +511,7 @@ public class PriceFactory {
 				.priceTypeCondition(PriceEnums.ConditionType.TPR)
 				.markdownIndicator(true)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+				.promotion(PriceValues.PROMOTION)
 				.lastUpdated(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY)
 				.messageId(DIRC_PRICE_MESSAGE_ID)
 				.build());

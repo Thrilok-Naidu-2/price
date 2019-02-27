@@ -66,6 +66,7 @@ public class I0165MessageAssembly {
 		conditionData.put("amount", PriceValues.AMOUNT_TPR);
 		conditionData.put("currencyKey", PriceValues.CURRENCY);
 		conditionData.put("quantity", PriceValues.QUANTITY);
+		conditionData.put("promotion", PriceValues.PROMOTION);
 
 		final List<Map<String, String>> conditionDataList = new ArrayList<>();
 		conditionDataList.add(conditionData);

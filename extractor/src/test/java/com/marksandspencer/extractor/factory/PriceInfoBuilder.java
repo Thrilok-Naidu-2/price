@@ -36,6 +36,28 @@ public class PriceInfoBuilder {
 
 	private PriceEnums.ConditionTypeSap conditionTypeSap = PriceEnums.ConditionTypeSap.VKP0;
 
+	private String promotion;
+
+	private static final String PROMOTION_DEFAULT = "0500033780";
+
+	public PriceInfoBuilder(final PriceInfo basePriceInfo) {
+		validFrom = basePriceInfo.getValidFrom();
+		validTo = basePriceInfo.getValidTo();
+		lastUpdated = basePriceInfo.getReconciliationData().getLastUpdated();
+		messageId = basePriceInfo.getReconciliationData().getMessageId();
+		idocNumber = basePriceInfo.getReconciliationData().getIdocNumber();
+		priceTypeCondition = basePriceInfo.getConditionType();
+		amount = basePriceInfo.getAmount();
+		unitQty = basePriceInfo.getUnitQty();
+		markdownIndicator = basePriceInfo.isMarkdownIndicator();
+		conditionTypeSap = basePriceInfo.getConditionTypeSap();
+		promotion = basePriceInfo.getPromotion();
+	}
+
+	public PriceInfoBuilder() {
+
+	}
+
 	public PriceInfoBuilder validFrom(final LocalDate date) {
 		this.validFrom = date;
 		return this;
@@ -90,6 +112,11 @@ public class PriceInfoBuilder {
 		return this;
 	}
 
+	public PriceInfoBuilder promotion(final String promotion) {
+		this.promotion = promotion;
+		return this;
+	}
+
 	public PriceInfoBuilder isStorePrice() {
 		return priceTypeCondition(PriceEnums.ConditionType.TPR)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
@@ -97,9 +124,14 @@ public class PriceInfoBuilder {
 	}
 
 	public PriceInfoBuilder isTpr() {
+		return isTpr(PROMOTION_DEFAULT);
+	}
+
+	public PriceInfoBuilder isTpr(final String promotion) {
 		return amount(new BigDecimal(PriceValues.AMOUNT_TPR))
 				.priceTypeCondition(PriceEnums.ConditionType.TPR)
-				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
+				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+				.promotion(promotion);
 	}
 
 	public PriceInfoBuilder isMulticurrencyPrice() {
@@ -120,6 +152,7 @@ public class PriceInfoBuilder {
 		priceInfo.setUnitQty(unitQty);
 		priceInfo.setMarkdownIndicator(markdownIndicator);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setPromotion(promotion);
 		return priceInfo;
 	}
 
@@ -136,6 +169,7 @@ public class PriceInfoBuilder {
 		priceInfo.setAmount(amount);
 		priceInfo.setUnitQty(unitQty);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setPromotion(promotion);
 
 		return priceInfo;
 	}
@@ -153,6 +187,7 @@ public class PriceInfoBuilder {
 		priceInfo.setAmount(AMOUNT_13);
 		priceInfo.setUnitQty(unitQty);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setPromotion(promotion);
 
 		return priceInfo;
 	}
