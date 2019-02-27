@@ -23,6 +23,7 @@ import java.util.List;
 		"date",
 		"priceByCurrency",
 		"unitOfPrice",
+		"promotion",
 		"markdownIndicator"
         })
 public class LastRetailPrice extends Price {
