@@ -23,6 +23,7 @@ import java.util.List;
 		"date",
 		"priceByCurrency",
 		"unitOfPrice",
+		"promotion",
 		"markdownIndicator"
         })
 public class Price {
@@ -48,6 +49,9 @@ public class Price {
 	@JsonProperty
 	@Field(value = "unitOfPrice")
 	private PriceEnums.UnitOfPrice unitOfPrice;
+
+	@JsonProperty
+	private String promotion;
 
 	@JsonProperty
 	private Boolean markdownIndicator;
@@ -100,6 +104,14 @@ public class Price {
 		this.unitOfPrice = unitOfPrice;
 	}
 
+	public String getPromotion() {
+		return promotion;
+	}
+
+	public void setPromotion(String promotion) {
+		this.promotion = promotion;
+	}
+
 	public Boolean isMarkdownIndicator() {
 		return markdownIndicator;
 	}
@@ -125,6 +137,7 @@ public class Price {
 				.append(date, price.date)
 				.append(priceByCurrency, price.priceByCurrency)
 				.append(unitOfPrice, price.unitOfPrice)
+				.append(promotion, price.promotion)
 				.isEquals();
 	}
 
@@ -137,6 +150,7 @@ public class Price {
 				.append(date)
 				.append(priceByCurrency)
 				.append(unitOfPrice)
+				.append(promotion)
 				.append(markdownIndicator)
 				.toHashCode();
 	}
@@ -150,6 +164,7 @@ public class Price {
 				.append("date", date)
 				.append("priceByCurrency", priceByCurrency)
 				.append("unitOfPrice", unitOfPrice)
+				.append("promotion", promotion)
 				.append("markdownIndicator", markdownIndicator)
 				.toString();
 	}
