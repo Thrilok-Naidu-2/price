@@ -29,7 +29,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
-@ComponentScan(value = {"com.marksandspencer.utils"})
 public abstract class GenericPriceParser<T extends PriceMessage> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());

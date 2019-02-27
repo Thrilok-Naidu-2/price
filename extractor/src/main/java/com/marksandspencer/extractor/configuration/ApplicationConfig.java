@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
-import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
@@ -22,7 +21,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils"})
+@ComponentScan(value = {"com.marksandspencer.utils.middleware"})
 public class ApplicationConfig implements WebMvcConfigurer {
 
     @Value("${spring.data.mongodb.collectionName}")
@@ -76,9 +75,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
     }
 
-    @Bean
-    public KubernetesHelper kubernetesHelper() {
-        return new KubernetesHelper();
-    }
+
 
 }
