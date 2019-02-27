@@ -152,11 +152,8 @@ public class PriceAssembler {
 	}
 
 	private PriceByUnitOfPrice createPriceByUnitOfPrice(final PriceByUnitOfPrice priceByUnitOfPrice, final List<PriceByCurrency> updatedPriceByCurrencyList) {
-		final PriceByUnitOfPrice updatedPriceByUnitOfPrice = new PriceByUnitOfPrice();
-		updatedPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
-		updatedPriceByUnitOfPrice.setActive(priceByUnitOfPrice.isActive());
+		final PriceByUnitOfPrice updatedPriceByUnitOfPrice = priceByUnitOfPrice.clone();
 		updatedPriceByUnitOfPrice.setPriceByCurrency(updatedPriceByCurrencyList);
-
 		return updatedPriceByUnitOfPrice;
 	}
 
