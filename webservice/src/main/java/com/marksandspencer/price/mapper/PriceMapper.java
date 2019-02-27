@@ -45,6 +45,7 @@ public class PriceMapper {
 						priceByCurrency.setCurrency(currency);
 						priceByCurrency.setAmount(priceInfo.getAmount());
 						priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
+						priceByCurrency.setAverageAmount(priceInfo.getAverageAmount());
 						priceByCurrencyList.add(priceByCurrency);
 					}
 					mappedPrice.setPriceByCurrency(priceByCurrencyList);
