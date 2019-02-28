@@ -43,7 +43,7 @@ public abstract class AbstractPriceParserTest {
         MockitoAnnotations.initMocks(this);
         setupM032Service();
         setupM031Service();
-
+        setupCacheLoader();
         glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
 
     }

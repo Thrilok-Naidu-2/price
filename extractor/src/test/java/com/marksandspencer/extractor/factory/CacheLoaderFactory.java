@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.component.PriceConstants;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
@@ -28,7 +27,7 @@ public class CacheLoaderFactory {
 
     public static List<ProductCatchweightCache> getProductCatchweight() {
         ProductCatchweightCache productCatchweightCache = new ProductCatchweightCache();
-        productCatchweightCache.setId(PriceValues.ARTICLE_NUMBER);
+        productCatchweightCache.setId(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
         productCatchweightCache.setValue(PriceEnums.Catchweight.CATCHWEIGHT.value());
 
         ProductCatchweightCache productCatchweightCache1 = new ProductCatchweightCache();

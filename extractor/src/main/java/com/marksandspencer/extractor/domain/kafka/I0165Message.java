@@ -158,11 +158,7 @@ public class I0165Message implements PriceMessage {
 		public void setUomConvDenominator(final String orderToBaseUnitDenom) {
 			this.orderToBaseUnitDenom = orderToBaseUnitDenom;
 		}
-
-		}
-
-
-
+	}
 
 
 	@XStreamAlias("Promotion")

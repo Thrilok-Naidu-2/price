@@ -121,7 +121,7 @@ public abstract class AbstractPriceAcceptanceTest {
     public void setUpBeforeTest() throws Exception {
         mockReferenceData();
         glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
-        for( ProductCatchweightCache productCatchweightCache : productCatchweightCacheList) {
+        for (ProductCatchweightCache productCatchweightCache : productCatchweightCacheList) {
             productCatchweightCacheRepository.save(productCatchweightCache);
         }
         cacheLoader.refreshSapSiteCodeToGlnCache();
@@ -131,9 +131,11 @@ public abstract class AbstractPriceAcceptanceTest {
     @After
     public void teardown() {
         priceRepository.deleteById(articleNo);
+        priceRepository.deleteById(PriceValues.ARTICLE_NUMBER1);
+        priceRepository.deleteById(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
         priceRepository.deleteById(articleNoDIRC);
         glnToSapSiteCodeCacheRepository.deleteById(glnToSapSiteCodeCache.getId());
-        for( ProductCatchweightCache productCatchweightCache : productCatchweightCacheList) {
+        for ( ProductCatchweightCache productCatchweightCache : productCatchweightCacheList) {
             productCatchweightCacheRepository.delete(productCatchweightCache);
         }
         cacheLoader.refreshSapSiteCodeToGlnCache();
