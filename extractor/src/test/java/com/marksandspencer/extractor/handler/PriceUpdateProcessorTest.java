@@ -203,7 +203,7 @@ public class PriceUpdateProcessorTest {
 	}
 
 	@Test
-	public void shouldNotLoContiguousPrices() {
+	public void shouldNotLogContiguousPrices() {
 		final Price nonContiguousPrice = PriceListPriceFactory.buildOrderedPrice();
 		priceUpdateProcessor.checkForNonContiguousDates(nonContiguousPrice);
 		verify(priceHelper, times(0)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPastPriceInfo(), PriceHierarchyFactory.buildCurrentPriceInfo());
