@@ -175,6 +175,7 @@ public class PriceMapper {
 			mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
 			mappedPriceInfo.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : lastRetailPrice);
 			mappedPriceInfo.setPromotion(priceInfo.getPromotion());
+			mappedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
 		} else {
 			mappedPriceInfo.setConditionType(priceInfo.getConditionType());
 			mappedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
@@ -185,6 +186,7 @@ public class PriceMapper {
 			mappedPriceInfo.setAmount(priceInfo.getAmount());
 			mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
 			mappedPriceInfo.setPromotion(priceInfo.getPromotion());
+			mappedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
 		}
 		return mappedPriceInfo;
 	}
@@ -219,6 +221,7 @@ public class PriceMapper {
 						lastRetailPriceByCurrency.setCurrency(currency);
 						lastRetailPriceByCurrency.setAmount(priceInfo.getAmount());
 						lastRetailPriceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
+						lastRetailPriceByCurrency.setAverageAmount(priceInfo.getAverageAmount());
 						lastRetailPriceByCurrency.setLastRetailPrice(lastRetailPrice);
 						lastRetailPriceByCurrencyList.add(lastRetailPriceByCurrency);
 					}

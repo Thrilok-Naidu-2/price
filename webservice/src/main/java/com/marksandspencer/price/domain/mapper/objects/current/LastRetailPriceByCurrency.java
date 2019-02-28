@@ -1,9 +1,14 @@
 package com.marksandspencer.price.domain.mapper.objects.current;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import java.math.BigDecimal;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class LastRetailPriceByCurrency {
 
     private String currency;
@@ -13,6 +18,9 @@ public class LastRetailPriceByCurrency {
     private String unitQty;
 
     private String lastRetailPrice;
+
+    @JsonProperty
+    private BigDecimal averageAmount;
 
     public String getCurrency() {
         return currency;
@@ -46,6 +54,14 @@ public class LastRetailPriceByCurrency {
         this.lastRetailPrice = lastRetailPrice;
     }
 
+    public BigDecimal getAverageAmount() {
+        return averageAmount;
+    }
+
+    public void setAverageAmount(BigDecimal averageAmount) {
+        this.averageAmount = averageAmount;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -59,6 +75,7 @@ public class LastRetailPriceByCurrency {
                 .append(amount, that.amount)
                 .append(unitQty, that.unitQty)
                 .append(lastRetailPrice, that.lastRetailPrice)
+                .append(averageAmount, that.averageAmount)
                 .isEquals();
     }
 
@@ -69,6 +86,7 @@ public class LastRetailPriceByCurrency {
                 .append(amount)
                 .append(unitQty)
                 .append(lastRetailPrice)
+                .append(averageAmount)
                 .toHashCode();
     }
 
@@ -79,6 +97,7 @@ public class LastRetailPriceByCurrency {
                 .append("amount", amount)
                 .append("unitQty", unitQty)
                 .append("lastRetailPrice", lastRetailPrice)
+                .append("averageAmount", averageAmount)
                 .toString();
     }
 }
