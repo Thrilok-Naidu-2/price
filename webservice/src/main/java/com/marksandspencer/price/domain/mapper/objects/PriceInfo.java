@@ -22,6 +22,7 @@ import java.time.LocalDate;
 		"conditionTypeSap",
 		"amount",
 		"unitQty",
+		"promotion",
 		"lastRetailPrice"
         })
 
@@ -52,6 +53,9 @@ public class PriceInfo {
 
 	@JsonProperty
 	private Integer unitQty;
+
+	@JsonProperty
+	private String promotion;
 
 	@JsonProperty
 	private String lastRetailPrice;
@@ -121,6 +125,15 @@ public class PriceInfo {
 		return unitQty;
 	}
 
+	public String getPromotion() {
+		return promotion;
+	}
+
+	public void setPromotion(String promotion) {
+		this.promotion = promotion;
+	}
+
+
 	public String getLastRetailPrice() {
 		return lastRetailPrice;
 	}
@@ -145,6 +158,7 @@ public class PriceInfo {
 				.append(conditionTypeSap, priceInfo.conditionTypeSap)
 				.append(amount, priceInfo.amount)
 				.append(unitQty, priceInfo.unitQty)
+				.append(promotion, priceInfo.promotion)
 				.append(lastRetailPrice, priceInfo.lastRetailPrice)
 				.isEquals();
 	}
@@ -159,6 +173,7 @@ public class PriceInfo {
 				.append(conditionTypeSap)
 				.append(amount)
 				.append(unitQty)
+				.append(promotion)
 				.append(lastRetailPrice)
 				.toHashCode();
 	}
@@ -173,6 +188,7 @@ public class PriceInfo {
 				+ ", conditionTypeSap='" + conditionTypeSap + '\''
 				+ ", amount='" + amount + '\''
 				+ ", unitQty='" + unitQty + '\''
+				+ ", promotion='" + promotion + '\''
 				+ ", lastRetailPrice='" + lastRetailPrice + '\''
 				+ '}';
 	}

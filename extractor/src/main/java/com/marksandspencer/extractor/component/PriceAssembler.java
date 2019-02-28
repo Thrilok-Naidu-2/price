@@ -10,9 +10,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.Optional;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -87,19 +90,58 @@ public class PriceAssembler {
 	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final PriceHierarchy existingPriceHierarchy) {
 
 		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
-		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList().stream()
-				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice))
-				.collect(Collectors.toList());
+		List<PriceByUnitOfPrice> existingPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList();
+		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = new ArrayList<>();
+		final PriceEnums.UnitOfPrice activeUnitOfPrice = getActiveUnitOfPrice(newPricesByUnitOfPrice);
+		EnumSet.allOf(PriceEnums.UnitOfPrice.class).forEach(unitOfPrice -> {
+			final Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice = filterUnitOfPriceList(unitOfPrice, existingPricesByUnitOfPrice);
+			final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = filterUnitOfPriceList(unitOfPrice, newPricesByUnitOfPrice);
+			PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, existingPriceByUnitOfPrice, newPriceByUnitOfPrice);
+			if (null != updatedPriceByUnitOfPrice) {
+				updatedPricesByUnitOfPrice.add(updatedPriceByUnitOfPrice);
+			}
+		});
 
 		Price updatedPrice = createPrice(newPrice, updatedPricesByUnitOfPrice, newPrice.getCreatedTimeStamp());
 		return updatedPrice;
 	}
 
+	private PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice) {
+		PriceByUnitOfPrice updatedPriceByUnitOfPrice = null;
+		if (existingPriceByUnitOfPrice.isPresent()) {
+			PriceByUnitOfPrice existingPriceByUnitOfPriceInstance = existingPriceByUnitOfPrice.get();
+			existingPriceByUnitOfPriceInstance.setActive(existingPriceByUnitOfPriceInstance.getUnitOfPrice() == activeUoM);
+			if (newPriceByUnitOfPrice.isPresent()) {
+				List<PriceByCurrency> mergedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency());
+				updatedPriceByUnitOfPrice  = createPriceByUnitOfPrice(existingPriceByUnitOfPriceInstance, mergedPriceByCurrencyList);
+			} else {
+				updatedPriceByUnitOfPrice = existingPriceByUnitOfPriceInstance;
+			}
+		} else if (newPriceByUnitOfPrice.isPresent()) {
+			updatedPriceByUnitOfPrice = newPriceByUnitOfPrice.get();
+		}
+		return updatedPriceByUnitOfPrice;
+	}
+
+	private PriceEnums.UnitOfPrice getActiveUnitOfPrice(List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
+		List<PriceByUnitOfPrice> activePricesByUnitOfPriceInIncomingRequest = newPricesByUnitOfPrice.stream().filter(priceByUnitOfPrice -> priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+		PriceEnums.UnitOfPrice activeUoM = null;
+		if (!CollectionUtils.isEmpty(activePricesByUnitOfPriceInIncomingRequest)) {
+			if (activePricesByUnitOfPriceInIncomingRequest.size() > 1) {
+				logger.warn("More than one active price by unit of price found for price update");
+			}
+			activeUoM = activePricesByUnitOfPriceInIncomingRequest.get(0).getUnitOfPrice();
+		} else {
+			logger.warn("No active price by unit of price found for price update");
+		}
+		return activeUoM;
+	}
+
 	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
-		final PriceByUnitOfPrice newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
+		final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
 		List<PriceByCurrency> updatedPriceByCurrencyList;
-		if (newPriceByUnitOfPrice != null) {
-			updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency());
+		if (newPriceByUnitOfPrice.isPresent()) {
+			updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency());
 			return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
 		} else {
 			logger.warn("More than one price by unit of price found for price creation");
@@ -110,26 +152,23 @@ public class PriceAssembler {
 	}
 
 	private PriceByUnitOfPrice createPriceByUnitOfPrice(final PriceByUnitOfPrice priceByUnitOfPrice, final List<PriceByCurrency> updatedPriceByCurrencyList) {
-		final PriceByUnitOfPrice updatedPriceByUnitOfPrice = new PriceByUnitOfPrice();
-		updatedPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
-		updatedPriceByUnitOfPrice.setActive(priceByUnitOfPrice.isActive());
+		final PriceByUnitOfPrice updatedPriceByUnitOfPrice = priceByUnitOfPrice.clone();
 		updatedPriceByUnitOfPrice.setPriceByCurrency(updatedPriceByCurrencyList);
-
 		return updatedPriceByUnitOfPrice;
 	}
 
-	public PriceByUnitOfPrice filterUnitOfPriceList(final PriceEnums.UnitOfPrice unitOfPrice, final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+	public Optional<PriceByUnitOfPrice> filterUnitOfPriceList(final PriceEnums.UnitOfPrice unitOfPrice, final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
 		final List<PriceByUnitOfPrice> filterResultList = priceByUnitOfPriceList.stream()
 				.filter(priceByUnitOfPrice -> priceByUnitOfPrice.getUnitOfPrice().equals(unitOfPrice))
 				.collect(Collectors.toList());
 
-		PriceByUnitOfPrice filterResult = null;
+		Optional<PriceByUnitOfPrice> filterResult = Optional.empty();
 
 		if (filterResultList.size() > 0) {
 			if (filterResultList.size() > 1) {
 				logger.warn("More than one price by unit of price found for price creation");
 			}
-			filterResult = filterResultList.get(0);
+			filterResult = Optional.of(filterResultList.get(0));
 		}
 
 		return filterResult;

@@ -19,7 +19,7 @@ jar {
 dependencies {
     compile "com.thoughtworks.xstream:xstream:1.4.10"
     compile "org.apache.commons:commons-lang3:3.6"
-    compile "com.marksandspencer:common-utils:1.0.9"
+    compile "com.marksandspencer:common-utils:1.0.68"
     compile "com.internetitem:logback-elasticsearch-appender:1.6"
     compile "commons-collections:commons-collections:3.2.1"
     compile "ch.qos.logback:logback-access:1.2.3"

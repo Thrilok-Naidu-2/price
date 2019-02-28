@@ -18,7 +18,6 @@ import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -29,7 +28,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
-@ComponentScan(value = {"com.marksandspencer.utils"})
 public abstract class GenericPriceParser<T extends PriceMessage> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -197,6 +195,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
                         priceInfo.setValidTo(parseDate(condition.getValidToDate()));
                         priceInfo.setReconciliationData(reconciliationData);
                         priceInfo.setMarkdownIndicator(markdownIndicator);
+                        priceInfo.setPromotion(condition.getPromotion());
                         priceInfoList.add(priceInfo);
                     }
                 }
