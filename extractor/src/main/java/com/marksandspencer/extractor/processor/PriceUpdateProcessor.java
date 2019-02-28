@@ -137,7 +137,7 @@ public class PriceUpdateProcessor {
 		logger.info("Price Updated Successfully");
 	}
 
-	private void checkForNonContiguousDates(Price updatedNewPrice) {
+	public void checkForNonContiguousDates(Price updatedNewPrice) {
 		final List<PriceInfo> updatedVkpoPriceInfoList = updatedNewPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVkp0PriceInfoList();
 		for (int i = 0; i < updatedVkpoPriceInfoList.size() - 1; i++) {
 			PriceInfo pastPriceInfo = updatedVkpoPriceInfoList.get(i);

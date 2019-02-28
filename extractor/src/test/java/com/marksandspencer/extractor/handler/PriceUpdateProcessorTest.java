@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
@@ -54,6 +55,8 @@ public class PriceUpdateProcessorTest {
 	private List<Price> priceList = Arrays.asList(PriceListPriceFactory.buildPrice());
 
 	private static final String EMPTY_STRING = "";
+
+	private static final String NON_CONTIGUOUS_PRICES_FOUND_MESSAGE = " Non Contiguous prices updated in db ";
 
 	@Test
 	public void shouldSaveNewPrice() {
@@ -190,5 +193,21 @@ public class PriceUpdateProcessorTest {
 		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
 
 	}
+
+
+	@Test
+	public void shouldLogNonContiguousPrices() {
+		final Price nonContiguousPrice = PriceListPriceFactory.buildNonContiguousPrice();
+		priceUpdateProcessor.checkForNonContiguousDates(nonContiguousPrice);
+		verify(priceHelper, times(1)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPastPriceInfo(), PriceHierarchyFactory.buildCurrentPriceInfo());
+	}
+
+	@Test
+	public void shouldNotLoContiguousPrices() {
+		final Price nonContiguousPrice = PriceListPriceFactory.buildOrderedPrice();
+		priceUpdateProcessor.checkForNonContiguousDates(nonContiguousPrice);
+		verify(priceHelper, times(0)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPastPriceInfo(), PriceHierarchyFactory.buildCurrentPriceInfo());
+	}
+
 
 }
