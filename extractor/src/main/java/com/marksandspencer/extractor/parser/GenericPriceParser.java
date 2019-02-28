@@ -13,15 +13,11 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
-import com.marksandspencer.utils.middleware.cache.CacheLoader;
-import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
 import net.logstash.logback.encoder.org.apache.commons.lang.StringUtils;
 import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -32,7 +28,6 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
-@ComponentScan(value = {"com.marksandspencer.utils"})
 public abstract class GenericPriceParser<T extends PriceMessage> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
