@@ -15,7 +15,7 @@ public class MongoConfig {
 
     @Bean
     public MongoClientURI mongoClientUri(final MongoDbConfig mongoDbConfig, final SecurityConfig securityConfig) {
-        return new MongoClientURI(mongoDbConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+        return new MongoClientURI(mongoDbConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).sslInvalidHostNameAllowed(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
     }
 
     @Bean

@@ -34,6 +34,9 @@ public class PriceInfo {
 	@JsonProperty
 	private BigDecimal amount;
 
+	@JsonProperty
+	private String promotion;
+
 	public LocalDate getValidFrom() {
 		return validFrom;
 	}
@@ -98,6 +101,14 @@ public class PriceInfo {
 		this.unitQty = unitQty;
 	}
 
+	public String getPromotion() {
+		return promotion;
+	}
+
+	public void setPromotion(String promotion) {
+		this.promotion = promotion;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceInfo{"
@@ -109,6 +120,7 @@ public class PriceInfo {
 				+ ", conditionTypeSap='" + conditionTypeSap + '\''
 				+ ", amount='" + amount.toString() + '\''
 				+ ", unitQty='" + unitQty + '\''
+				+ ", promotion='" + promotion + '\''
 				+ '}';
 	}
 
@@ -128,6 +140,7 @@ public class PriceInfo {
 				.append(conditionTypeSap, priceInfo.conditionTypeSap)
 				.append(amount, priceInfo.amount)
 				.append(unitQty, priceInfo.unitQty)
+				.append(promotion, priceInfo.promotion)
 				.isEquals();
 	}
 
@@ -141,6 +154,7 @@ public class PriceInfo {
 				.append(conditionTypeSap)
 				.append(amount)
 				.append(unitQty)
+				.append(promotion)
 				.toHashCode();
 	}
 }

@@ -155,6 +155,10 @@ public class DownstreamIntegrationTest {
 
 	private static final String EVENT_URL = "/api/prices/v1/admin/labelType";
 
+	private static final String BODY_POST_CURRENT_RETAIL_PRICE = "{\"productIds\": [ \"214234234\" ]}";
+
+	private static final String TEST_LEVEL = "STORE";
+
 
 	@BeforeClass
 	public static void setUpBeforeClass() throws Exception {
@@ -238,6 +242,19 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
+	}
+
+	@Test
+	public void postCurrentPrice() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(BODY_POST_CURRENT_RETAIL_PRICE)
+				.when()
+				.post(path + V1 + currentServiceUri + TEST_LEVEL + "/" + TEST_NODE_ID + currentPriceDate)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/post-current-price-200.schema.json"));
 	}
 
 	@Test

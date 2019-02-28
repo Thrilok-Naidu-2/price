@@ -22,11 +22,11 @@ public class OutOfSequencePriceArranger {
 		this.priceValidityDatesHandler = priceValidityDatesHandler;
 	}
 
-	public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final ReconciliationData reconciliationData) {
+	public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final ReconciliationData reconciliationData, final boolean shouldMergeLowPriorityPricesIntoFuture) {
 		final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
 		if (!highPriorityPriceInfoList.isEmpty()) {
 			mergedPriceInfoList.addAll(highPriorityPriceInfoList);
-			final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(lowPriorityPriceInfoList, highPriorityPriceInfoList, reconciliationData);
+			final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(lowPriorityPriceInfoList, highPriorityPriceInfoList, reconciliationData, shouldMergeLowPriorityPricesIntoFuture);
 			mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);
 			Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 		} else {
@@ -35,8 +35,8 @@ public class OutOfSequencePriceArranger {
 		return mergedPriceInfoList;
 	}
 
-	private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final ReconciliationData reconciliationData) {
-		final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList);
+	private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final ReconciliationData reconciliationData, final boolean shouldMergeLowPriorityPricesIntoFuture) {
+		final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList, shouldMergeLowPriorityPricesIntoFuture);
 		final List<PriceInfo> mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods, reconciliationData);
 		return mergedPriceInfoList;
 	}

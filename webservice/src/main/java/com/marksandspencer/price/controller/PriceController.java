@@ -151,7 +151,7 @@ public class PriceController {
 
 	// new endpoint for price listing by lastRetailPrice
 
-	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{level}/{nodeId}", method = RequestMethod.POST)
+	@RequestMapping(value = "/v1/currentRetailPrice/{level}/{nodeId}", method = RequestMethod.POST)
 	public ResponseEntity getLastRetailPriceByProductId(@PathVariable final PriceEnums.Level level,
 														@PathVariable final String nodeId,
 														@RequestBody final ProductIds productIds,

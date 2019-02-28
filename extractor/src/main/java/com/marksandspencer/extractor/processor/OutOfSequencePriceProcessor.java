@@ -19,6 +19,7 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Component
@@ -87,9 +88,9 @@ public class OutOfSequencePriceProcessor {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
 
-				final List<PriceInfo> updatedVkp0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
+				final List<PriceInfo> updatedVkp0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
 
-				final List<PriceInfo> updatedVka0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList());
+				final List<PriceInfo> updatedVka0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
 
 				newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
 				newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
@@ -103,7 +104,7 @@ public class OutOfSequencePriceProcessor {
 		return updatedPriceByCurrencyList;
 	}
 
-	private List<PriceInfo> adjustLayerForOutOfSequencePrices(final ReconciliationData reconciliationData, final List<PriceInfo> existingPriceInfoList, final List<PriceInfo> newPriceInfoList) {
+	private List<PriceInfo> adjustLayerForOutOfSequencePrices(final ReconciliationData reconciliationData, final List<PriceInfo> existingPriceInfoList, final List<PriceInfo> newPriceInfoList, final boolean shouldMergePricesIntoFuture) {
 
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 		List<PriceInfo> futureDatesList = new ArrayList<>();
@@ -123,10 +124,10 @@ public class OutOfSequencePriceProcessor {
 				}
 			}
 
-			final List<PriceInfo> priceDates = outOfSequencePriceArranger.mergePriceInfoLists(newPriceInfoList, futureDatesList, reconciliationData);
+			final List<PriceInfo> priceDates = outOfSequencePriceArranger.mergePriceInfoLists(newPriceInfoList, futureDatesList, reconciliationData, shouldMergePricesIntoFuture);
 			List<PriceInfo> updatedPrices = new ArrayList<>();
 			if (!pastDatesList.isEmpty()) {
-				updatedPrices = outOfSequencePriceArranger.mergePriceInfoLists(pastDatesList, priceDates, pastDatesList.get(0).getReconciliationData());
+				updatedPrices = outOfSequencePriceArranger.mergePriceInfoLists(pastDatesList, priceDates, pastDatesList.get(0).getReconciliationData(), shouldMergePricesIntoFuture);
 			} else {
 				updatedPrices.addAll(priceDates);
 			}
@@ -135,10 +136,10 @@ public class OutOfSequencePriceProcessor {
 	}
 
 	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice, ReconciliationData reconciliationData) {
-		final PriceByUnitOfPrice newPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
+		final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
 		List<PriceByCurrency> updatedPriceByCurrencyList;
-		if (newPriceByUnitOfPrice != null) {
-			updatedPriceByCurrencyList = splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.getPriceByCurrency(), reconciliationData);
+		if (newPriceByUnitOfPrice.isPresent()) {
+			updatedPriceByCurrencyList = splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency(), reconciliationData);
 		} else {
 			updatedPriceByCurrencyList = existingPriceByUnitOfPrice.getPriceByCurrency();
 		}

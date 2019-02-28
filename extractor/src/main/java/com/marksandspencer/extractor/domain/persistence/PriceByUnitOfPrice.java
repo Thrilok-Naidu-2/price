@@ -3,10 +3,13 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class PriceByUnitOfPrice {
+public class PriceByUnitOfPrice implements Cloneable {
 
     @JsonProperty
     private Boolean active;
@@ -16,6 +19,8 @@ public class PriceByUnitOfPrice {
 
     @JsonProperty
     private List<PriceByCurrency> priceByCurrency;
+
+    private static final Logger logger = LoggerFactory.getLogger(PriceByUnitOfPrice.class);
 
     public Boolean isActive() {
         return active;
@@ -75,4 +80,15 @@ public class PriceByUnitOfPrice {
                 .toHashCode();
     }
 
+    @Override
+    public PriceByUnitOfPrice clone() {
+        PriceByUnitOfPrice clone = null;
+        try {
+            clone = (PriceByUnitOfPrice) super.clone();
+            clone.priceByCurrency = new ArrayList<>(priceByCurrency);
+        } catch (CloneNotSupportedException exception) {
+            logger.error("Error while cloning PriceByUnitOfPrice", exception);
+        }
+        return clone;
+    }
 }

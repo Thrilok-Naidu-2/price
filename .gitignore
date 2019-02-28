@@ -42,3 +42,4 @@ price-service.iml
 /webservice-meta/package-lock.json
 /webservice-meta/package.json
 /resources/contract/raml-deref
+/stackTest/src/stackTest/resources/keystore.jks
