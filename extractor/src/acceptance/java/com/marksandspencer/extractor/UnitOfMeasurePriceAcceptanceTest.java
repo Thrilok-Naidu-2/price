@@ -68,8 +68,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     }
 
     @Test
-    //todo
-    public void shouldSaveKgmPriceAsActiveForCatchWeightProduct() throws Exception {
+	public void shouldSaveKgmPriceAsActiveForCatchWeightProduct() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE);
 
         processMessages();

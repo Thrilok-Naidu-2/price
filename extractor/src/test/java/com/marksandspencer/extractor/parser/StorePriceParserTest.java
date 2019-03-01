@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.factory.messages.assembler.store.I0165MessageAssembly;
 import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 
@@ -24,6 +25,7 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
     private final CacheLoader cacheLoader = mock(CacheLoader.class);
 
     @Test
+    @Ignore
     public void shouldReturnPriceForStoreMessage() {
 
         usingMessage(i0165MessageAssembly.assembleData());
