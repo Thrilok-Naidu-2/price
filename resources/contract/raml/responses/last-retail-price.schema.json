@@ -75,6 +75,10 @@
 				"markdownIndicator": {
 					"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd, where UoM refers to the values used in unitOfPrice",
 					"type": "boolean"
+				},
+				"promotion": {
+					"description": "ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion",
+					"type": "string"
 				}
 			},
 			"required": [

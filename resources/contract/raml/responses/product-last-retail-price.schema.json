@@ -101,6 +101,10 @@
                             "description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency",
                             "type": "integer"
                           },
+                          "promotion": {
+                            "description": "ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion",
+                            "type": "string"
+                          },
                           "unitOfPrice": {
                             "description": "This is the units in whoch the item is priced in. This is taken from the I0020 AssortmentList/UoM/UoM",
                             "type": "string",
