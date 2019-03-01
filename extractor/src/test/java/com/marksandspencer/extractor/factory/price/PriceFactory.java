@@ -557,7 +557,7 @@ public class PriceFactory {
 
 	}
 
-	public static Price getPriceWithEaAndKgmUoms() {
+	public static Price getPriceWithEaAndKgmUoms(String articleNumber) {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false,
 						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
@@ -565,7 +565,7 @@ public class PriceFactory {
 						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, articleNumber, priceHierarchy);
 	}
 
 	public static Price getPriceWithEaAndKgmUomsForCatchweightProduct() {

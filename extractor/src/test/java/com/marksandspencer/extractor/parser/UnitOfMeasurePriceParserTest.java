@@ -9,120 +9,121 @@ import org.junit.Test;
 
 public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest {
 
-    private final I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
+	private final I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
 
-    @Test
-    public void shouldReturnPriceWithKgmUom() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPrices());
+	@Test
+	public void shouldReturnPriceWithKgmUom() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithKgmPrices());
 
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER1));
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER1));
 
-        parseMessage();
+		parseMessage();
 
-        assertActualIsAsExpected();
-    }
+		assertActualIsAsExpected();
+	}
 
-    @Test
-    public void shouldReturnPriceWithInactiveEaUomWhenBaseUomIsEaForCatchweightProduct() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithInactiveEaPrices());
+	@Test
+	public void shouldReturnPriceWithInactiveEaUomWhenBaseUomIsEaForCatchweightProduct() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithInactiveEaPrices());
 
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, false, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, false, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
-        parseMessage();
+		parseMessage();
 
-        assertActualIsAsExpected();
-    }
+		assertActualIsAsExpected();
+	}
 
-    @Test
-    //todo
-    public void shouldReturnPriceWithActiveKgmUomWhenBaseUomIsEaForCatchweightProduct() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomAsEaForCatchweightProduct());
+	@Test
+	//todo
+	public void shouldReturnPriceWithActiveKgmUomWhenBaseUomIsEaForCatchweightProduct() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomAsEaForCatchweightProduct());
 
-        expect(PriceFactory.getPriceWithUomWithAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+		expect(PriceFactory.getPriceWithUomWithAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
-        parseMessage();
+		parseMessage();
 
-        assertActualIsAsExpected();
-    }
-
-
-    @Test
-    public void shouldReturnPriceWithInactiveKgmUomWhenBaseUomIsEaForNonCatchweightProduct() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomEaForNonCatchweightProduct());
-
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, false, PriceValues.ARTICLE_NUMBER1));
-
-        parseMessage();
-
-        assertActualIsAsExpected();
-    }
-
-    @Test
-    public void shouldReturnPriceWithEaUom() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithEaPrices());
-
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.ARTICLE_NUMBER1));
-
-        parseMessage();
-
-        assertActualIsAsExpected();
-    }
-
-    @Test
-    public void shouldReturnPriceWithEaAndKgmUom() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(PriceValues.ARTICLE_NUMBER1));
-
-        expect(PriceFactory.getPriceWithEaAndKgmUoms());
-
-        parseMessage();
-
-        assertActualIsAsExpected();
-    }
+		assertActualIsAsExpected();
+	}
 
 
-    @Test
-    public void shouldReturnPriceWithEaAndKgmUomForCatchweightProduct() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+	@Test
+	public void shouldReturnPriceWithInactiveKgmUomWhenBaseUomIsEaForNonCatchweightProduct() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomEaForNonCatchweightProduct());
 
-        expect(PriceFactory.getPriceWithEaAndKgmUomsForCatchweightProduct());
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, false, PriceValues.ARTICLE_NUMBER1));
 
-        parseMessage();
+		parseMessage();
 
-        assertActualIsAsExpected();
-    }
+		assertActualIsAsExpected();
+	}
 
-    @Test
-    public void shouldReturnPriceWithLtrUom() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithLtrPrices());
+	@Test
+	public void shouldReturnPriceWithEaUom() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithEaPrices());
 
-        expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.LTR, true, PriceValues.ARTICLE_NUMBER1));
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.ARTICLE_NUMBER1));
 
-        parseMessage();
+		parseMessage();
 
-        assertActualIsAsExpected();
-    }
+		assertActualIsAsExpected();
+	}
 
-    @Test
-    @Ignore
-    public void shouldReturnAveragePriceForCatchweightProduct() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomAsEaAndAveragePrice());
+	@Test
+	public void shouldReturnPriceWithEaAndKgmUom() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(PriceValues.ARTICLE_NUMBER1));
 
-        expect(PriceFactory.getPriceWithUomWithAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+		expect(PriceFactory.getPriceWithEaAndKgmUoms(PriceValues.ARTICLE_NUMBER1));
 
-        parseMessage();
+		parseMessage();
 
-        assertActualIsAsExpected();
-    }
+		assertActualIsAsExpected();
+	}
 
-    @Test
-    @Ignore
-        public void shouldThrowErrorWhenCatchweightProductDoesNotExistInCache() throws Exception {
-        usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(PriceValues.ARTICLE_NUMBER));
 
-        expect(PriceFactory.getPriceWithUomWithAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+	@Test
+	public void shouldReturnPriceWithEaAndKgmUomForCatchweightProduct() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
-        parseMessage();
+		expect(PriceFactory.getPriceWithEaAndKgmUomsForCatchweightProduct());
 
-        assertActualIsAsExpected();
-    }
+		parseMessage();
+
+		assertActualIsAsExpected();
+	}
+
+	@Test
+	public void shouldReturnPriceWithLtrUom() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithLtrPrices());
+
+		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.LTR, true, PriceValues.ARTICLE_NUMBER1));
+
+		parseMessage();
+
+		assertActualIsAsExpected();
+	}
+
+	@Test
+	@Ignore
+	public void shouldReturnAveragePriceForCatchweightProduct() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomAsEaAndAveragePrice());
+
+		expect(PriceFactory.getPriceWithUomWithAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+
+		parseMessage();
+
+		assertActualIsAsExpected();
+	}
+
+
+	@Test
+	public void shouldConsiderProductAsNonCatchweightWhenCatchweightProductDoesNotExistInCache() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(PriceValues.ARTICLE_NUMBER));
+
+		expect(PriceFactory.getPriceWithEaAndKgmUoms(PriceValues.ARTICLE_NUMBER));
+
+		parseMessage();
+
+		assertActualIsAsExpected();
+
+	}
 }

@@ -92,15 +92,18 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 	}
 
 	private boolean isCatchWeight(String articleNumber) {
-		//TODO
 		ProductCatchweightCache cacheEntry = this.cacheLoader.getProductCatchweightCacheList().stream()
 				.filter(productCatchweightCache -> productCatchweightCache.getId().equals(articleNumber)).findFirst().orElse(null);
 		if (cacheEntry == null) {
-			logger.warn("No entry found in the catchweight cache for article " + articleNumber);
+			logError(articleNumber, "No entry found in the catchweight cache for article ");
 			return false;
 		}
 
 		return PriceEnums.Catchweight.CATCHWEIGHT.toString().equals(cacheEntry.getValue());
+	}
+
+	private void logError(final String articleNumber, final String errorMsg) {
+		logger.error(errorMsg + articleNumber);
 	}
 
 	private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
