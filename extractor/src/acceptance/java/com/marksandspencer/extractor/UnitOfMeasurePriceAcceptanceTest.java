@@ -56,7 +56,6 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     }
 
     @Test
-    //Todo
     public void shouldSavePriceWithKgmAndEaUom() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_EA_UOM);
 
