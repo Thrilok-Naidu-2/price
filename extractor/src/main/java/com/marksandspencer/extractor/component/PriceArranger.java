@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -16,6 +18,14 @@ public class PriceArranger {
 
     @Autowired
     private PriceValidityDatesHandler priceValidityDatesHandler;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    public static final String OVERLAPPING_PRICES_FOUND_MESSAGE = "Overlapping prices updated in db  ";
+
+    @Autowired
+    private PriceHelper priceHelper;
+
 
     public PriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
         this.priceValidityDatesHandler = priceValidityDatesHandler;
@@ -58,6 +68,8 @@ public class PriceArranger {
         if (nonOverlappingvalidFrom && nonOverlappingvalidTo) {
             return priceInfo;
         }
+        logger.info("Overlapping prices updated in db ");
+        priceHelper.logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, priceInfo);
         return null;
     }
 
