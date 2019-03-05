@@ -250,6 +250,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 				priceInfo.setAverageAmount(String.valueOf(averageAmount));
 			} else {
 				priceInfo.setAverageAmount(PriceEnums.NOT_DEFINED);
+				logger.warn("Unable to calculate average amount as one or more of the inputs has null or empty value");
 			}
 		} catch (Exception exception) {
 			throw new RuntimeException("Exception While setting average amount : " + exception);
