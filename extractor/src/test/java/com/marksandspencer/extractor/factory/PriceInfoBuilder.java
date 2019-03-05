@@ -16,6 +16,8 @@ public class PriceInfoBuilder {
 
 	private BigDecimal amount = new BigDecimal(PriceValues.AMOUNT);
 
+	private String averageAmount = PriceValues.AVERAGE_AMOUNT;
+
 	private Instant lastUpdated = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
 
 	private String messageId = "059e2cc936d011e78a8900001a7618f4";
@@ -117,6 +119,12 @@ public class PriceInfoBuilder {
 		return this;
 	}
 
+	public PriceInfoBuilder averageAmount(final String averageAmount) {
+		this.averageAmount = averageAmount;
+		return this;
+	}
+
+
 	public PriceInfoBuilder isStorePrice() {
 		return priceTypeCondition(PriceEnums.ConditionType.TPR)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
@@ -153,8 +161,30 @@ public class PriceInfoBuilder {
 		priceInfo.setMarkdownIndicator(markdownIndicator);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
+		//priceInfo.setAverageAmount(averageAmount);
 		return priceInfo;
 	}
+
+
+	public PriceInfo buildForCatchweightProduct() {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(validFrom);
+		priceInfo.setValidTo(validTo);
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(messageId);
+		reconciliationData.setLastUpdated(lastUpdated);
+		reconciliationData.setIdocNumber(idocNumber);
+		priceInfo.setReconciliationData(reconciliationData);
+		priceInfo.setConditionType(priceTypeCondition);
+		priceInfo.setAmount(amount);
+		priceInfo.setUnitQty(unitQty);
+		priceInfo.setMarkdownIndicator(markdownIndicator);
+		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setPromotion(promotion);
+		priceInfo.setAverageAmount(averageAmount);
+		return priceInfo;
+	}
+
 
 	public PriceInfo buildWithMultipleCurrencies() {
 		final PriceInfo priceInfo = new PriceInfo();

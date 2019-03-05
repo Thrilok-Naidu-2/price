@@ -535,26 +535,59 @@ public class PriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_DIRC_FUTURE_DAY, priceHierarchy);
 	}
 
-	public static Price getPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active) {
+	public static Price getPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active, String articleNumber) {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build());
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
 						priceByCurrency
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, articleNumber, priceHierarchy);
 
 	}
 
-	public static Price getPriceWithEaAndKgmUoms() {
+	public static Price getPriceWithUomWithAveragePrice(final PriceEnums.UnitOfPrice uom, final boolean active, String articleNumber) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().buildForCatchweightProduct());
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
+						priceByCurrency
+				)
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, articleNumber, priceHierarchy);
+
+	}
+
+	public static Price getPriceWithUomWithNotDefinedAveragePrice(final PriceEnums.UnitOfPrice uom, final boolean active, String articleNumber) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().averageAmount(PriceEnums.NOT_DEFINED).buildForCatchweightProduct());
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
+						priceByCurrency
+				)
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, articleNumber, priceHierarchy);
+
+	}
+
+	public static Price getPriceWithEaAndKgmUoms(String articleNumber) {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false,
+						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
+				), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
+						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
+				)
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, articleNumber, priceHierarchy);
+	}
+
+	public static Price getPriceWithEaAndKgmUomsForCatchweightProduct() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(
 				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
-						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
+						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().averageAmount(PriceValues.AVERAGE_AMOUNT).buildForCatchweightProduct())
 				), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
 						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, priceHierarchy);
 	}
 
 	public static Price getPriceWithMultipleCurrenciesInDifferentDateRange() {

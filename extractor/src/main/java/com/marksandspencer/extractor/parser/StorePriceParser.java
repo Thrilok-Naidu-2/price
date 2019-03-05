@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import net.logstash.logback.encoder.org.apache.commons.lang.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
@@ -21,8 +20,9 @@ public class StorePriceParser extends GenericPriceParser {
 
     private static final int STORE_SITE_NO_LENGTH = 4;
 
-    @Autowired
-    private CacheLoader cacheLoader;
+    public StorePriceParser(final CacheLoader cacheLoader) {
+        super(cacheLoader);
+    }
 
     protected String getNodeId(final PricedArticle pricedArticle) {
         String siteNo = StringUtils.right(pricedArticle.getSiteNo(), STORE_SITE_NO_LENGTH);

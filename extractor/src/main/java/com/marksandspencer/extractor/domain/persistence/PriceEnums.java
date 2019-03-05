@@ -224,4 +224,45 @@ public class PriceEnums {
 
 	}
 
+	public enum Catchweight {
+
+		CATCHWEIGHT("Catchweight"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+
+		private String value;
+
+		private static final Map<String, Catchweight> CONSTANTS = new HashMap<String, Catchweight>();
+
+		static {
+			for (Catchweight catchweight : values()) {
+				CONSTANTS.put(catchweight.value, catchweight);
+			}
+		}
+
+		Catchweight(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static Catchweight fromValue(final String value) {
+			final Catchweight constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
 }

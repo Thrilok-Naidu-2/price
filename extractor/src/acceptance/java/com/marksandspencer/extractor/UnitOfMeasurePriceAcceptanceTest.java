@@ -18,7 +18,9 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE = "sample-price-kgm-uom-cw-unit-type-code.xml";
 
-    private static final String FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE = "sample-price-ea-uom-cw-unit-type-code.xml";
+    private static final String FILENAME_PRICES_EA_UOM_CATCHWEIGHT_PRODUCT = "sample-price-ea-uom-catchweight-product.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM_NON_CATCHWEIGHT_PRODUCT_WITH_CW_UNIT_TYPE_CODE = "sample-price-ea-uom-non-catchweight-cw-unit-type-code.xml";
 
     private static final String FILENAME_PRICES_EA_UOM_SL_UNIT_TYPE_CODE = "sample-price-ea-uom-sl-unit-type-code.xml";
 
@@ -34,11 +36,12 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS)));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS), PriceValues.ARTICLE_NUMBER1));
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
 
     }
+
 
     @Test
     public void shouldSavePriceWithEaUom() throws Exception {
@@ -46,9 +49,9 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1));
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
 
     }
 
@@ -60,30 +63,30 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         expect(UnitOfPricePriceFactory.buildPriceWithEaAndKgmUoms());
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
     }
 
     @Test
-    public void shouldSaveKgmPriceAsActiveWithUnitTypeCodeCw() throws Exception {
+	public void shouldSaveKgmPriceAsActiveForCatchWeightProduct() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE);
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
 
     }
 
     @Test
-    public void shouldSaveEaPriceAsInactiveWithUnitTypeCodeCw() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_CW_UNIT_TYPE_CODE);
+    public void shouldSaveEaPriceAsInactiveForCatchweightProduct() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_CATCHWEIGHT_PRODUCT);
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
     }
 
     @Test
@@ -92,9 +95,20 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1));
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
+    }
+
+    @Test
+    public void shouldSavePriceWithBaseUomForNonCatchWeightProductWithUnitTypeCodeCw() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_NON_CATCHWEIGHT_PRODUCT_WITH_CW_UNIT_TYPE_CODE);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1));
+
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
     }
 
     @Test
@@ -103,10 +117,11 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, false, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, false, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1));
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
     }
+
 
     @Test
     public void shouldSavePricesWithEaUomThenUpdateExistingPriceWithKgmUom() throws Exception {
@@ -120,7 +135,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         Instant timestampOfSecondMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS);
         expect(UnitOfPricePriceFactory.buildPriceForSequenceEaThenKgmUoms(timestampOfFirstMessage, timestampOfSecondMessage));
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
 
     }
 
@@ -136,7 +151,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         Instant timestampOfSecondMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(2, ChronoUnit.DAYS);
         expect(UnitOfPricePriceFactory.buildPriceForSequenceKgmThenEaUoms(timestampOfFirstMessage, timestampOfSecondMessage));
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
 
     }
 
@@ -146,9 +161,9 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.LTR, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.LTR, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1));
 
-        assertActualIsExpected();
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
 
     }
 

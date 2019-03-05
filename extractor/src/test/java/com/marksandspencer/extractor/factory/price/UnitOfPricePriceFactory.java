@@ -14,7 +14,7 @@ import java.time.Instant;
 
 public class UnitOfPricePriceFactory extends AbstractPriceFactory {
 
-    public static Price buildPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active, Instant createdTimestamp) {
+    public static Price buildPriceWithUom(final PriceEnums.UnitOfPrice uom, final boolean active, Instant createdTimestamp, final String articleNumber) {
 
 
         final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(createdTimestamp).build());
@@ -25,7 +25,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                 )
         );
 
-        return buildPrice(createdTimestamp, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+        return buildPrice(createdTimestamp, articleNumber, priceHierarchy);
 
     }
 
@@ -37,7 +37,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
                 )
         );
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, priceHierarchy);
     }
 
     public static Price buildPriceForSequenceEaThenKgmUoms(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage) {
@@ -48,7 +48,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfFirstMessage).build())
                 )
         );
-        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
     }
 
     public static Price buildPriceForSequenceKgmThenEaUoms(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage) {
@@ -59,7 +59,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfSecondMessage).build())
                 )
         );
-        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
     }
 
 }
