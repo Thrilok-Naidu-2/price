@@ -50,6 +50,4 @@ public class RetailPriceParser extends GenericPriceParser {
         return priceMessage.getIdocNumber();
     }
 
-
-
 }

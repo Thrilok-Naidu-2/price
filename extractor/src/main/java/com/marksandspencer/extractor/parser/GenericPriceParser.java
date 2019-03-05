@@ -241,7 +241,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 
 	private void setAverageAmountForCatchweightProduct(final UnitOfPrice uom, final PriceConditionValue conditionValue, final PriceInfo priceInfo) {
 		try {
-			if (isNotNullAndNotEmpty(conditionValue.getAmount()) && isNotNullAndNotEmpty(uom.getUomConvNumerator()) && isNotNullAndNotEmpty(uom.getUomConvDenominator())) {
+			if (!isNullOrEmpty(conditionValue.getAmount(), uom.getUomConvNumerator(), uom.getUomConvDenominator())) {
 				double amount = Double.valueOf(conditionValue.getAmount());
 				double uomNum = Double.valueOf(uom.getUomConvNumerator());
 				double uomDen = Double.valueOf(uom.getUomConvDenominator());
@@ -257,8 +257,15 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 
 	}
 
-	protected boolean isNotNullAndNotEmpty(String str) {
-		return (str != null && !str.isEmpty());
+	protected boolean isNullOrEmpty(String... values) {
+
+		boolean isAnyValueEmptyOrNull = false;
+		for (String str : values) {
+			if (str == null || str.isEmpty()) {
+				isAnyValueEmptyOrNull = true;
+			}
+		}
+		return isAnyValueEmptyOrNull;
 	}
 
 	private boolean isPriceWithPriceInfos(final Price price) {
