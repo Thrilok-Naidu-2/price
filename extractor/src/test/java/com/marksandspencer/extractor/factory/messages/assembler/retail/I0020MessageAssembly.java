@@ -91,10 +91,19 @@ public class I0020MessageAssembly {
 		return buildI0020Message(PriceValues.SITE_REFERENCE_ORGANISATION, assortmentList);
 	}
 
-	public I0020Message assembleDataWithKgmPricesWithBaseUomAsEaAndAveragePrice() {
+	public I0020Message assembleDataForNotDefinedAveragePrice() {
 		I0020Message.Condition condition = ConditionFactory.createConditionForFullPrice(PriceValues.START_OF_2018_STRING, PriceValues.END_OF_TIME_STRING);
 		final List<I0020Message.Condition> conditionList = Arrays.asList(condition);
-		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUomForCatchweightProduct(PriceEnums.UnitOfPrice.KGM, conditionList);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUomWithSomeNullValuesForCatchweightProduct(PriceEnums.UnitOfPrice.KGM, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, PriceValues.SITE_REFERENCE_ORGANISATION, PriceEnums.UnitOfPrice.EA, uomList);
+
+		return buildI0020Message(PriceValues.SITE_REFERENCE_ORGANISATION, assortmentList);
+	}
+
+	public I0020Message assembleDataForNotDefinedAveragePriceWithEmptyValues() {
+		I0020Message.Condition condition = ConditionFactory.createConditionForFullPrice(PriceValues.START_OF_2018_STRING, PriceValues.END_OF_TIME_STRING);
+		final List<I0020Message.Condition> conditionList = Arrays.asList(condition);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUomWithSomeEmptyValuesForCatchweightProduct(PriceEnums.UnitOfPrice.KGM, conditionList);
 		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, PriceValues.SITE_REFERENCE_ORGANISATION, PriceEnums.UnitOfPrice.EA, uomList);
 
 		return buildI0020Message(PriceValues.SITE_REFERENCE_ORGANISATION, assortmentList);

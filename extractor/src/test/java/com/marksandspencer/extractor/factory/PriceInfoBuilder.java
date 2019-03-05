@@ -16,7 +16,7 @@ public class PriceInfoBuilder {
 
 	private BigDecimal amount = new BigDecimal(PriceValues.AMOUNT);
 
-	private BigDecimal averageAmount = new BigDecimal(PriceValues.AVERAGE_AMOUNT);
+	private String averageAmount = PriceValues.AVERAGE_AMOUNT;
 
 	private Instant lastUpdated = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
 
@@ -119,7 +119,7 @@ public class PriceInfoBuilder {
 		return this;
 	}
 
-	public PriceInfoBuilder averageAmount(final BigDecimal averageAmount) {
+	public PriceInfoBuilder averageAmount(final String averageAmount) {
 		this.averageAmount = averageAmount;
 		return this;
 	}

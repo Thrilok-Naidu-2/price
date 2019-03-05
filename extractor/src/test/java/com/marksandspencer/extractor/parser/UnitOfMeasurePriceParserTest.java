@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
-import org.junit.Ignore;
 import org.junit.Test;
 
 public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest {
@@ -34,7 +33,6 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	}
 
 	@Test
-	//todo
 	public void shouldReturnPriceWithActiveKgmUomWhenBaseUomIsEaForCatchweightProduct() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomAsEaForCatchweightProduct());
 
@@ -103,16 +101,27 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	}
 
 	@Test
-	@Ignore
-	public void shouldReturnAveragePriceForCatchweightProduct() throws Exception {
-		usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomAsEaAndAveragePrice());
+	public void shouldReturnAveragePriceAsNotDefinedForCatchweightProductWhenAnyOfTheInputValueIsNull() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataForNotDefinedAveragePrice());
 
-		expect(PriceFactory.getPriceWithUomWithAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+		expect(PriceFactory.getPriceWithUomWithNotDefinedAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
 		parseMessage();
 
 		assertActualIsAsExpected();
 	}
+
+	@Test
+	public void shouldReturnAveragePriceAsNotDefinedForCatchweightProductWhenAnyOfTheInputValueIsEmpty() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleDataForNotDefinedAveragePriceWithEmptyValues());
+
+		expect(PriceFactory.getPriceWithUomWithNotDefinedAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+
+		parseMessage();
+
+		assertActualIsAsExpected();
+	}
+
 
 
 	@Test
@@ -126,4 +135,6 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 		assertActualIsAsExpected();
 
 	}
+
+
 }

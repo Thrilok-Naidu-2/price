@@ -43,8 +43,8 @@ public abstract class AbstractPriceParserTest {
         MockitoAnnotations.initMocks(this);
         setupM032Service();
         setupM031Service();
-        setupCacheLoader();
-        glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
+		glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
+		setupCacheLoader();
 
     }
 
@@ -60,7 +60,9 @@ public abstract class AbstractPriceParserTest {
 
     private void setupCacheLoader() throws Exception {
         when(cacheLoader.getProductCatchweightCacheList()).thenReturn(CacheLoaderFactory.getProductCatchweight());
-    }
+		when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
+
+	}
 
     protected void expect(final Price expected) {
         this.expected = expected;

@@ -31,6 +31,28 @@ public class I0020MessageCreation {
 		return uomList;
 	}
 
+	public List<I0020Message.Uom>  createUomWithSomeNullValuesForCatchweightProduct(final PriceEnums.UnitOfPrice uom, final List<I0020Message.Condition> conditionList) {
+		final List<I0020Message.Uom> uomList = new ArrayList<>();
+		final I0020Message.Uom uoms = new I0020Message.Uom();
+		uoms.setUomConvDenominator(null);
+		uoms.setUomConvNumerator(PriceValues.UOM_CONV_NUMERATOR);
+		uoms.setUom(uom.toString());
+		uoms.setConditions(conditionList);
+		uomList.add(uoms);
+		return uomList;
+	}
+
+	public List<I0020Message.Uom>  createUomWithSomeEmptyValuesForCatchweightProduct(final PriceEnums.UnitOfPrice uom, final List<I0020Message.Condition> conditionList) {
+		final List<I0020Message.Uom> uomList = new ArrayList<>();
+		final I0020Message.Uom uoms = new I0020Message.Uom();
+		uoms.setUomConvDenominator(PriceValues.UOM_CONV_NUMERATOR);
+		uoms.setUomConvNumerator("");
+		uoms.setUom(uom.toString());
+		uoms.setConditions(conditionList);
+		uomList.add(uoms);
+		return uomList;
+	}
+
 	public List<I0020Message.AssortmentList> createAssortmentList(final String articleNo,
 																  final String siteNo,
 																  final PriceEnums.UnitOfPrice baseUom,

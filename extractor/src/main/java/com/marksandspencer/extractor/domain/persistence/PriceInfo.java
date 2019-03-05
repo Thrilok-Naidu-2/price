@@ -38,7 +38,7 @@ public class PriceInfo {
 	private String promotion;
 
 	@JsonProperty
-	private BigDecimal averageAmount;
+	private String averageAmount;
 
 	public LocalDate getValidFrom() {
 		return validFrom;
@@ -112,11 +112,11 @@ public class PriceInfo {
 		this.promotion = promotion;
 	}
 
-	public BigDecimal getAverageAmount() {
+	public String getAverageAmount() {
 		return averageAmount;
 	}
 
-	public void setAverageAmount(final BigDecimal averageAmount) {
+	public void setAverageAmount(final String averageAmount) {
 		this.averageAmount = averageAmount;
 	}
 

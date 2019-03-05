@@ -168,7 +168,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		final List<? extends PriceCondition> conditions = uom.getConditions();
 		if (conditions != null) {
 			currencies.addAll(conditions.stream()
-						.map(condition -> condition.getConditionValues())
+							.map(condition -> condition.getConditionValues())
 					.flatMap(List::stream)
 					.map(value -> value.getCurrencyKey())
 					.distinct()
@@ -224,11 +224,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 						priceInfo.setMarkdownIndicator(markdownIndicator);
 						priceInfo.setPromotion(condition.getPromotion());
 						if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {
-							double amount = Double.valueOf(conditionValue.getAmount());
-							double uomNum = Double.valueOf(uom.getUomConvNumerator());
-							double uomDen = Double.valueOf(uom.getUomConvDenominator());
-							double averageAmount = (amount / uomNum) * uomDen;
-							priceInfo.setAverageAmount(BigDecimal.valueOf(averageAmount));
+							setAverageAmountForCatchweightProduct(uom, conditionValue, priceInfo);
 						}
 						priceInfoList.add(priceInfo);
 					}
@@ -241,6 +237,28 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		}
 
 		return priceInfoList;
+	}
+
+	private void setAverageAmountForCatchweightProduct(final UnitOfPrice uom, final PriceConditionValue conditionValue, final PriceInfo priceInfo) {
+		try {
+			if (isNotNullAndNotEmpty(conditionValue.getAmount()) && isNotNullAndNotEmpty(uom.getUomConvNumerator()) && isNotNullAndNotEmpty(uom.getUomConvDenominator())) {
+				double amount = Double.valueOf(conditionValue.getAmount());
+				double uomNum = Double.valueOf(uom.getUomConvNumerator());
+				double uomDen = Double.valueOf(uom.getUomConvDenominator());
+				double averageAmount = (amount / uomNum) * uomDen;
+
+				priceInfo.setAverageAmount(String.valueOf(averageAmount));
+			} else {
+				priceInfo.setAverageAmount(PriceEnums.NOT_DEFINED);
+			}
+		} catch (Exception exception) {
+			throw new RuntimeException("Exception While setting average amount : " + exception);
+		}
+
+	}
+
+	protected boolean isNotNullAndNotEmpty(String str) {
+		return (str != null && !str.isEmpty());
 	}
 
 	private boolean isPriceWithPriceInfos(final Price price) {
