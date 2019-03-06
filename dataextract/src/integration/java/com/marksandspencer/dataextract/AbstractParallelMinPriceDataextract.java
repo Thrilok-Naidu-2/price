@@ -3,14 +3,17 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
+import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
 
+import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 
+import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 
@@ -32,6 +35,8 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
     private static final int NUM_OF_RETAIL_PRICES = 3;
 
     private static final String TEST_ID_BASE = "0000";
+
+    private static final int HTTP_CODE_OK = 200;
 
     private static final String RETAIL_ID_BASE = TEST_ID_BASE + "1";
 
@@ -83,6 +88,24 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, minPriceRequestUrl);
         assertContentValues(blobContent);
     }
+
+    @Test
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
+        parallelPriceIntegrationTestHelper.startExtraction(minPriceRequestUrl);
+        parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
+        final ValidatableResponse completedMessage = parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertCompletedResponse(minPriceRequestUrl);
+        final String zippedSasUri = parallelPriceIntegrationTestHelper.getZippedSasUri(completedMessage);
+        final Response blobContentZipped =
+                when()
+                        .get(zippedSasUri)
+                        .then()
+                        .statusCode(HTTP_CODE_OK).extract().response();
+        String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
+        assertContentValues(blobContent);
+    }
+
+    protected abstract void assertContentValues(String blobContent);
 
     protected abstract void assertContentValues(ValidatableResponse blobContent);
 

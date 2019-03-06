@@ -2,11 +2,14 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
+import com.marksandspencer.dataextract.helper.FileUtils;
 import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.Instant;
@@ -24,6 +27,8 @@ public class ParallelPriceWholesaleDeltaDataextractIntegrationTest extends Abstr
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale/deltas?nodeId=88&updatedSince=2018-09-02T00:00:00.000Z";
 
+    protected static final String EXPECTED_JSON = "wholeSaleDelta_extract.json";
+
     @Autowired
     private WholesalePriceRepository wholesalePriceRepository;
 
@@ -33,6 +38,11 @@ public class ParallelPriceWholesaleDeltaDataextractIntegrationTest extends Abstr
     protected String getDataExtractPath() {
         return DATA_EXTRACT_PATH;
     }
+
+    private String getExpectedJsonPath() {
+        return EXPECTED_JSON;
+    }
+
 
     protected void createTestPrices(final int number, final String idBase, final Collection<WholesalePrice> wholesalePrices) {
         for (int index = 0; index < number; index++) {
@@ -58,6 +68,13 @@ public class ParallelPriceWholesaleDeltaDataextractIntegrationTest extends Abstr
         List<WholesalePrice> wholesalePrices = wholesalePriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice mappedPrice = PriceMapper.mapWholesalePrice(wholesalePrices.get(2));
         assertTrue((asList(prices).contains(mappedPrice)));
+    }
+
+    @Override
+    protected void assertContentValues(String blobContent) {
+        String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
+
     }
 
 }

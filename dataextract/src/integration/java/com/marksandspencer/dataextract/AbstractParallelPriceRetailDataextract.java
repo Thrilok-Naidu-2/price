@@ -61,6 +61,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     protected abstract String getDataExtractStorePath();
 
+    protected abstract String getExpectedJsonPath();
+
     @LocalServerPort
     private int port;
 

@@ -3,11 +3,14 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.helper.FileUtils;
 import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.Instant;
@@ -24,12 +27,26 @@ public class ParallelMinPriceDeltaDataextractIntegrationTest extends AbstractPar
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice/deltas?nodeId=A9&updatedSince=2018-09-02T00:00:00.000Z";
 
+    protected static final String EXPECTED_JSON = "minPriceDelta_extract.json";
+
     @Autowired
     private RetailPriceRepository retailPriceRepository;
 
     @Override
     protected String getDataExtractPath() {
         return DATA_EXTRACT_PATH;
+    }
+
+    private String getExpectedJsonPath() {
+        return EXPECTED_JSON;
+    }
+
+
+    @Override
+    protected void assertContentValues(String blobContent) {
+        String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
+
     }
 
     protected void assertContentValues(ValidatableResponse blobContent) {

@@ -1,0 +1,28 @@
+[
+   {
+      "productId":"000013",
+      "priceHierarchies":[
+         {
+            "level":"PRICELIST",
+            "nodeId":"88",
+            "priceByCurrency":[
+               {
+                  "currency":"GBP",
+                  "priceInfoList":[
+                     {
+                        "unitOfPrice":"EA",
+                        "amount":"10090",
+                        "conditionType":"TPR",
+                        "conditionTypeSap":"VKP0",
+                        "validFrom":"2018-11-27",
+                        "validTo":"2019-03-08",
+                        "markdownIndicator":false,
+                        "unitQty":0
+                     }
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+]
