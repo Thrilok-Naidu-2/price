@@ -59,7 +59,8 @@
               "conditionTypeSap": "VKA0",
               "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "KGM"
+              "unitOfPrice": "KGM",
+              "promotion": "05000123"
             },
             {
               "validFrom": "2017-05-28",
@@ -69,7 +70,8 @@
               "conditionTypeSap": "VKP0",
               "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "KGM"
+              "unitOfPrice": "KGM",
+              "promotion": "05000123"
             }
           ]
         }

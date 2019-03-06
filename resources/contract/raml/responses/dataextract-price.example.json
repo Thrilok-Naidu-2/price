@@ -51,7 +51,8 @@
         "conditionTypeSap": "VKP0",
         "amount": "10090",
         "unitQty": 0,
-        "lastRetailPrice" : "20.00"
+        "lastRetailPrice" : "20.00",
+        "promotion" : "05100012"
       }]
     }]
   }]
