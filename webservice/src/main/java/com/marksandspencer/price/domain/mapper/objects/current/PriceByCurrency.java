@@ -6,7 +6,6 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
-import java.math.BigDecimal;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PriceByCurrency {
@@ -18,7 +17,7 @@ public class PriceByCurrency {
     private String unitQty;
 
     @JsonProperty
-    private BigDecimal averageAmount;
+    private String averageAmount;
 
     public String getCurrency() {
         return currency;
@@ -44,11 +43,11 @@ public class PriceByCurrency {
         this.unitQty = unitQty;
     }
 
-    public BigDecimal getAverageAmount() {
+    public String getAverageAmount() {
         return averageAmount;
     }
 
-    public void setAverageAmount(BigDecimal averageAmount) {
+    public void setAverageAmount(String averageAmount) {
         this.averageAmount = averageAmount;
     }
 

@@ -10,7 +10,6 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
 
@@ -73,7 +72,7 @@ public class PriceInfo {
 
     @JsonProperty
     @Field(value = "averageAmount")
-    private BigDecimal averageAmount;
+    private String averageAmount;
 
     @JsonProperty
     private String lastRetailPrice;
@@ -150,11 +149,11 @@ public class PriceInfo {
         this.promotion = promotion;
     }
 
-    public BigDecimal getAverageAmount() {
+    public String getAverageAmount() {
         return averageAmount;
     }
 
-    public void setAverageAmount(BigDecimal averageAmount) {
+    public void setAverageAmount(String averageAmount) {
         this.averageAmount = averageAmount;
     }
 

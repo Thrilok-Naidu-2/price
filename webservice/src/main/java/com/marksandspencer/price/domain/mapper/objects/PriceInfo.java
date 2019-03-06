@@ -9,7 +9,6 @@ import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 
 
@@ -60,7 +59,7 @@ public class PriceInfo {
 	private String promotion;
 
 	@JsonProperty
-	private BigDecimal averageAmount;
+	private String averageAmount;
 
 	@JsonProperty
 	private String lastRetailPrice;
@@ -138,11 +137,11 @@ public class PriceInfo {
 		this.promotion = promotion;
 	}
 
-	public BigDecimal getAverageAmount() {
+	public String getAverageAmount() {
 		return averageAmount;
 	}
 
-	public void setAverageAmount(BigDecimal averageAmount) {
+	public void setAverageAmount(String averageAmount) {
 		this.averageAmount = averageAmount;
 	}
 

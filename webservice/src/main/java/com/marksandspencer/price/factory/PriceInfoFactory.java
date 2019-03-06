@@ -3,7 +3,6 @@ package com.marksandspencer.price.factory;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceInfo;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 
 
@@ -46,7 +45,7 @@ public class PriceInfoFactory {
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo.setMarkdownIndicator(false);
         priceInfo.setPromotion("0500033780");
-        priceInfo.setAverageAmount(new BigDecimal(120.3));
+        priceInfo.setAverageAmount("120.3");
         return priceInfo;
     }
 
