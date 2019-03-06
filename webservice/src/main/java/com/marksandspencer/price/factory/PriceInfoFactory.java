@@ -45,6 +45,7 @@ public class PriceInfoFactory {
         priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
         priceInfo.setMarkdownIndicator(false);
         priceInfo.setPromotion("0500033780");
+        priceInfo.setAverageAmount("120.3");
         return priceInfo;
     }
 
