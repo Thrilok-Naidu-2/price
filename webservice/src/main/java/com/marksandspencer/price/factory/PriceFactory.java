@@ -377,7 +377,7 @@ public class PriceFactory {
 
 	public static List<PriceByUnitOfPrice> createPromotionalPriceByUnitOfPriceForSingleCurrency() {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
-		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true);
 		List<PriceByCurrency> priceByCurrencyList = createPromotionalPriceByCurrencyList();
 		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);

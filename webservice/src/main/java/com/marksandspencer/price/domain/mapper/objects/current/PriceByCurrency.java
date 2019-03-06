@@ -1,9 +1,13 @@
 package com.marksandspencer.price.domain.mapper.objects.current;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
 public class PriceByCurrency {
 
     private String currency;
@@ -11,6 +15,9 @@ public class PriceByCurrency {
     private String amount;
 
     private String unitQty;
+
+    @JsonProperty
+    private String averageAmount;
 
     public String getCurrency() {
         return currency;
@@ -36,6 +43,13 @@ public class PriceByCurrency {
         this.unitQty = unitQty;
     }
 
+    public String getAverageAmount() {
+        return averageAmount;
+    }
+
+    public void setAverageAmount(String averageAmount) {
+        this.averageAmount = averageAmount;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -49,6 +63,7 @@ public class PriceByCurrency {
                 .append(currency, that.currency)
                 .append(amount, that.amount)
                 .append(unitQty, that.unitQty)
+                .append(averageAmount, that.averageAmount)
                 .isEquals();
     }
 
@@ -58,6 +73,7 @@ public class PriceByCurrency {
                 .append(currency)
                 .append(amount)
                 .append(unitQty)
+                .append(averageAmount)
                 .toHashCode();
     }
 
@@ -67,6 +83,7 @@ public class PriceByCurrency {
                 .append("currency", currency)
                 .append("amount", amount)
                 .append("unitQty", unitQty)
+                .append("averageAmount", averageAmount)
                 .toString();
     }
 }

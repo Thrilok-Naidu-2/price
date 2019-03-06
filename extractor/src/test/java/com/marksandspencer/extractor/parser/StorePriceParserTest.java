@@ -3,13 +3,10 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.factory.messages.assembler.store.I0165MessageAssembly;
 import com.marksandspencer.extractor.factory.price.StorePriceFactory;
-import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import org.junit.Test;
 import org.mockito.InjectMocks;
 
 
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 public class StorePriceParserTest extends AbstractPriceParserTest {
 
@@ -21,8 +18,6 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
     private I0165Message message;
 
 
-    private final CacheLoader cacheLoader = mock(CacheLoader.class);
-
     @Test
     public void shouldReturnPriceForStoreMessage() {
 
@@ -30,12 +25,23 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
 
         expect(StorePriceFactory.buildPriceWithoutMergedPriceInfo());
 
-        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
-
         parseMessage();
 
         assertActualIsAsExpected();
     }
+
+
+	@Test
+	public void shouldReturnAveragePriceForStoreMessage() {
+
+		usingMessage(i0165MessageAssembly.assembleDataForAverageAmount());
+
+		expect(StorePriceFactory.buildPriceWithAverageAmount());
+
+		parseMessage();
+
+		assertActualIsAsExpected();
+	}
 
     protected void usingMessage(final I0165Message message) {
         this.message = message;

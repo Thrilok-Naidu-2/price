@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.factory.CacheLoaderFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.I0165PriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
@@ -9,7 +10,9 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
+import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
+import com.marksandspencer.utils.middleware.repository.ProductCatchweightCacheRepository;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import org.javers.core.Javers;
@@ -58,6 +61,9 @@ public abstract class AbstractPriceAcceptanceTest {
     private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
 
     @Autowired
+    private ProductCatchweightCacheRepository productCatchweightCacheRepository;
+
+    @Autowired
     private CacheLoader cacheLoader;
 
     @MockBean
@@ -90,6 +96,8 @@ public abstract class AbstractPriceAcceptanceTest {
 
     private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
+    private List<ProductCatchweightCache> productCatchweightCacheList =  CacheLoaderFactory.getProductCatchweight();
+
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
@@ -113,14 +121,23 @@ public abstract class AbstractPriceAcceptanceTest {
     public void setUpBeforeTest() throws Exception {
         mockReferenceData();
         glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+        for (ProductCatchweightCache productCatchweightCache : productCatchweightCacheList) {
+            productCatchweightCacheRepository.save(productCatchweightCache);
+        }
         cacheLoader.refreshSapSiteCodeToGlnCache();
+        cacheLoader.refreshProductCatchweightCache();
     }
 
     @After
     public void teardown() {
         priceRepository.deleteById(articleNo);
+        priceRepository.deleteById(PriceValues.ARTICLE_NUMBER1);
+        priceRepository.deleteById(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
         priceRepository.deleteById(articleNoDIRC);
         glnToSapSiteCodeCacheRepository.deleteById(glnToSapSiteCodeCache.getId());
+        for ( ProductCatchweightCache productCatchweightCache : productCatchweightCacheList) {
+            productCatchweightCacheRepository.delete(productCatchweightCache);
+        }
         cacheLoader.refreshSapSiteCodeToGlnCache();
     }
 

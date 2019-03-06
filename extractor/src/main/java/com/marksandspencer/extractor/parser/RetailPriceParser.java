@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.kafka.PricedArticle;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.utils.datetime.DateUtils;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,11 @@ public class RetailPriceParser extends GenericPriceParser {
 
     @Autowired
     private M032Service m032Service;
+
+    public RetailPriceParser(final CacheLoader cacheLoader) {
+        super(cacheLoader);
+    }
+
 
     protected String getNodeId(final PricedArticle pricedArticle) throws Exception {
         final String siteNo = pricedArticle.getSiteNo();
