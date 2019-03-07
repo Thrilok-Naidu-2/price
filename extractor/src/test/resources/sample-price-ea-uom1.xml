@@ -3,7 +3,7 @@
     <NS1:Header>
         <MessageId>059e2cc936d011e78a8900001a7618f4</MessageId>
         <CorrelationId>0000001688445950</CorrelationId>
-        <CreatedTimestamp>2018-01-01T00:00:00</CreatedTimestamp>
+        <CreatedTimestamp>2018-01-03T00:00:00</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I020</InterfaceId>
         <InterfaceName>Article Master Distribution(InclSellingPrice)</InterfaceName>
@@ -35,7 +35,7 @@
     <NS1:Payload>
         <NS1:AssortmentList>
             <SiteNo>Z200</SiteNo>
-            <ArticleNo>000000060121084006</ArticleNo>
+            <ArticleNo>000000060121084007</ArticleNo>
             <ChangeValidFrom>20170511</ChangeValidFrom>
             <AssortListChangeInd>MODI</AssortListChangeInd>
             <LangCodeInd>E</LangCodeInd>
@@ -77,7 +77,6 @@
             <PMPeriodInd>D</PMPeriodInd>
             <PrimRangeCode>ZH</PrimRangeCode>
             <PrimSizeIndex>06</PrimSizeIndex>
-            <UnitTypeCode>CW</UnitTypeCode>
             <UoM>
                 <UoM>DIS</UoM>
                 <BUoMConvNumerator>1</BUoMConvNumerator>

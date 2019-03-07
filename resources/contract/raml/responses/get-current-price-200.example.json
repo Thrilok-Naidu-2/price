@@ -12,5 +12,6 @@
 
 	],
 	"unitOfPrice": "EA",
-	"markdownIndicator": false
+	"markdownIndicator": false,
+	"promotion": "05000123"
 }

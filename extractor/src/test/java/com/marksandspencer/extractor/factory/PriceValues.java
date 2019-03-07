@@ -27,6 +27,8 @@ public final class PriceValues {
 
     public static final String ARTICLE_NUMBER1 = "000000060121084007";
 
+    public static final String ARTICLE_NUMBER_CATCHWEIGHT = "000000060121084008";
+
     public static final String ARTICLE_NUMBER_WHOLESALE = "000000000021107179";
 
     private static final String CREATED_TIMESTAMP_STRING = "2017-05-12T07:01:13Z";
@@ -128,6 +130,14 @@ public final class PriceValues {
     public static final LocalDate VALID_TO_2 = LocalDate.parse("9999-12-30");
 
     public static final String AMOUNT = "30.00";
+
+    public static final String UOM_CONV_NUMERATOR = "12.00";
+
+    public static final String UOM_CONV_DENOMINATOR = "1.00";
+
+    public static final String AVERAGE_AMOUNT = "2.5";
+
+    public static final String AVERAGE_AMOUNT1 = "30.0";
 
     public static final String AMOUNT_TPR = "13.00";
 

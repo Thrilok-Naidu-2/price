@@ -45,10 +45,12 @@ public class PriceMapper {
 						priceByCurrency.setCurrency(currency);
 						priceByCurrency.setAmount(priceInfo.getAmount());
 						priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
+						priceByCurrency.setAverageAmount(priceInfo.getAverageAmount());
 						priceByCurrencyList.add(priceByCurrency);
 					}
 					mappedPrice.setPriceByCurrency(priceByCurrencyList);
 					mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
+					mappedPrice.setPromotion(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getPromotion());
 				} else {
 					return null;
 				}
@@ -146,6 +148,7 @@ public class PriceMapper {
 		mappedPriceInfo.setAmount(priceInfo.getAmount());
 		mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
 		mappedPriceInfo.setPromotion(priceInfo.getPromotion());
+		mappedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
 
 		return mappedPriceInfo;
 	}
@@ -171,6 +174,8 @@ public class PriceMapper {
 			mappedPriceInfo.setAmount(priceInfo.getAmount());
 			mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
 			mappedPriceInfo.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : lastRetailPrice);
+			mappedPriceInfo.setPromotion(priceInfo.getPromotion());
+			mappedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
 		} else {
 			mappedPriceInfo.setConditionType(priceInfo.getConditionType());
 			mappedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
@@ -180,6 +185,8 @@ public class PriceMapper {
 			mappedPriceInfo.setUnitOfPrice(unitOfPrice);
 			mappedPriceInfo.setAmount(priceInfo.getAmount());
 			mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+			mappedPriceInfo.setPromotion(priceInfo.getPromotion());
+			mappedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
 		}
 		return mappedPriceInfo;
 	}
@@ -214,11 +221,13 @@ public class PriceMapper {
 						lastRetailPriceByCurrency.setCurrency(currency);
 						lastRetailPriceByCurrency.setAmount(priceInfo.getAmount());
 						lastRetailPriceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
+						lastRetailPriceByCurrency.setAverageAmount(priceInfo.getAverageAmount());
 						lastRetailPriceByCurrency.setLastRetailPrice(lastRetailPrice);
 						lastRetailPriceByCurrencyList.add(lastRetailPriceByCurrency);
 					}
 					mappedPrice.setLastRetailPriceByCurrency(lastRetailPriceByCurrencyList);
 					mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
+					mappedPrice.setPromotion(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getPromotion());
 				}
 			}
 		}

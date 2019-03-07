@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.factory.messages.assembler.store;
 
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.factory.PriceValues;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,6 +69,8 @@ public class I0165MessageCreation {
 		final List<I0165Message.Uom> uomList = new ArrayList<>();
 		final I0165Message.Uom uoms = new I0165Message.Uom();
 		uoms.setStdUom(uom.toString());
+		uoms.setUomConvDenominator(PriceValues.UOM_CONV_DENOMINATOR);
+		uoms.setUomConvNumerator(PriceValues.UOM_CONV_NUMERATOR);
 		uoms.setPromotion(promotionList);
 		uomList.add(uoms);
 		return uomList;

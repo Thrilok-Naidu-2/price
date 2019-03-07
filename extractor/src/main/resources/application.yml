@@ -55,6 +55,10 @@ eventhub:
 shouldProcessOutOfSequencePrices: false
 messageFilters:
   excludedPriceLists: NONE
+
+cache:
+  collectionName:
+    productcatchweight: Cache_Product_Catchweight
 ---
 spring:
   profiles: dev

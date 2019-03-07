@@ -7,7 +7,7 @@ import org.springframework.test.context.TestPropertySource;
 
 @TestPropertySource(properties = {
         "kafka.listeningInterface=i0036"
-})
+        })
 public class I0036MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String FILENAME_PRICES_PRICELIST_WHOLESALE = "sample-price-pricelist-wholesale.xml";

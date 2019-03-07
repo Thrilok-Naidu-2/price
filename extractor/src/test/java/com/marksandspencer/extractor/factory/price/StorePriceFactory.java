@@ -11,6 +11,8 @@ public class StorePriceFactory extends AbstractPriceFactory {
 
     private static final PriceInfo STORE_PRICE_INFO = new PriceInfoBuilder().isStorePrice().build();
 
+    public static final String AVERAGE_AMOUNT = PriceValues.AVERAGE_AMOUNT;
+
     public static Price buildPrice() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTpr().idocNumber(null).build());
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
@@ -19,6 +21,11 @@ public class StorePriceFactory extends AbstractPriceFactory {
     public static Price buildPriceWithoutMergedPriceInfo() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTpr().build());
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildPriceWithAverageAmount() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().averageAmount(AVERAGE_AMOUNT).isStorePrice().isTpr().build());
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
     }
 
     public static Price buildMulticurrencyPrice() {

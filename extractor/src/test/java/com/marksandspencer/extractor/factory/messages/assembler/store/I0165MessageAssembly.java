@@ -41,6 +41,27 @@ public class I0165MessageAssembly {
 		return i0165Message;
 	}
 
+	public I0165Message assembleDataForAverageAmount() {
+		final List<I0165Message.Promotion> promotion = i0165MessageCreation.createPromotionList(createPromotionData());
+		final List<I0165Message.Uom> uomList = i0165MessageCreation.createUom(baseUom, promotion);
+		final List<I0165Message.Article> articleList =  i0165MessageCreation.createArticleList(PriceValues.ARTICLE_NUMBER1, PriceValues.NODE_ID_STORE, PriceEnums.UnitOfPrice.EA, uomList);
+
+		final I0165Message.Pricing pricing = new I0165Message.Pricing();
+		pricing.setArticles(articleList);
+
+		final I0165Message.Payload payload = new I0165Message.Payload();
+		payload.setPricing(pricing);
+
+		final I0165Message.Header header = new I0165Message.Header();
+		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP_START_OF_2018);
+		header.setMessageId(PriceValues.MESSAGE_ID_STORE);
+		final I0165Message i0165Message = new I0165Message();
+		i0165Message.setHeader(header);
+		i0165Message.setPayload(payload);
+
+		return i0165Message;
+	}
+
 	public I0165Message assembleDataForMultipleCurrencies() {
 		final List<I0165Message.Promotion> promotion = i0165MessageCreation.createPromotionListForMultipleCurrencies(createPromotionData());
 		final List<I0165Message.Uom> uomList = i0165MessageCreation.createUom(baseUom, promotion);

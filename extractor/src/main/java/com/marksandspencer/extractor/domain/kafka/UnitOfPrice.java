@@ -6,6 +6,10 @@ public interface UnitOfPrice {
 
     String getUom();
 
+    String getUomConvNumerator();
+
+    String getUomConvDenominator();
+
     List<? extends PriceCondition> getConditions();
 
 }

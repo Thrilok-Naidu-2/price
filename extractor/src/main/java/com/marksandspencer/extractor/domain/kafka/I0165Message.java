@@ -110,6 +110,12 @@ public class I0165Message implements PriceMessage {
 		@XStreamAlias("StdUOM")
 		private String stdUom;
 
+		@XStreamAlias("OrderToBaseUnitNumer")
+		private String orderToBaseUnitNumer;
+
+		@XStreamAlias("OrderToBaseUnitDenom")
+		private String orderToBaseUnitDenom;
+
 		@XStreamImplicit
 		private List<I0165Message.Promotion> promotion;
 
@@ -136,7 +142,24 @@ public class I0165Message implements PriceMessage {
 		public List<Promotion> getConditions() {
 			return promotion;
 		}
+
+		public String getUomConvNumerator() {
+			return orderToBaseUnitNumer;
+		}
+
+		public void setUomConvNumerator(final String orderToBaseUnitNumer) {
+			this.orderToBaseUnitNumer = orderToBaseUnitNumer;
+		}
+
+		public String getUomConvDenominator() {
+			return orderToBaseUnitDenom;
+		}
+
+		public void setUomConvDenominator(final String orderToBaseUnitDenom) {
+			this.orderToBaseUnitDenom = orderToBaseUnitDenom;
+		}
 	}
+
 
 	@XStreamAlias("Promotion")
 	public static class Promotion implements PriceCondition {

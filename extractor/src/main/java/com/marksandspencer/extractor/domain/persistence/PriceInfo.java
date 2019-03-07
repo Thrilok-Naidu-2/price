@@ -37,6 +37,9 @@ public class PriceInfo {
 	@JsonProperty
 	private String promotion;
 
+	@JsonProperty
+	private String averageAmount;
+
 	public LocalDate getValidFrom() {
 		return validFrom;
 	}
@@ -109,6 +112,14 @@ public class PriceInfo {
 		this.promotion = promotion;
 	}
 
+	public String getAverageAmount() {
+		return averageAmount;
+	}
+
+	public void setAverageAmount(final String averageAmount) {
+		this.averageAmount = averageAmount;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceInfo{"
@@ -121,6 +132,7 @@ public class PriceInfo {
 				+ ", amount='" + amount.toString() + '\''
 				+ ", unitQty='" + unitQty + '\''
 				+ ", promotion='" + promotion + '\''
+				+ ", averageAmount='" + averageAmount + '\''
 				+ '}';
 	}
 
@@ -141,6 +153,7 @@ public class PriceInfo {
 				.append(amount, priceInfo.amount)
 				.append(unitQty, priceInfo.unitQty)
 				.append(promotion, priceInfo.promotion)
+				.append(averageAmount, priceInfo.averageAmount)
 				.isEquals();
 	}
 
@@ -155,6 +168,7 @@ public class PriceInfo {
 				.append(amount)
 				.append(unitQty)
 				.append(promotion)
+				.append(averageAmount)
 				.toHashCode();
 	}
 }
