@@ -72,7 +72,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+        expect(UnitOfPricePriceFactory.buildPriceWithUomForCatchweightProduct(PriceEnums.UnitOfPrice.KGM, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
         assertActualIsExpected(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
 

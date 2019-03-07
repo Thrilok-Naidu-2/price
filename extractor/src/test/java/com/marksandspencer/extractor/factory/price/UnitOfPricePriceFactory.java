@@ -29,10 +29,25 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
 
     }
 
+    public static Price buildPriceWithUomForCatchweightProduct(final PriceEnums.UnitOfPrice uom, final boolean active, Instant createdTimestamp, final String articleNumber) {
+
+
+        final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(createdTimestamp).averageAmount(PriceValues.AVERAGE_AMOUNT1).buildForCatchweightProduct());
+
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, createdTimestamp, PriceEnums.Level.ORGANISATION,
+                PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(uom, active,
+                        priceByCurrency
+                )
+        );
+
+        return buildPrice(createdTimestamp, articleNumber, priceHierarchy);
+
+    }
+
     public static Price buildPriceWithEaAndKgmUoms() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceEnums.Level.ORGANISATION,
                 PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
-                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().averageAmount(PriceValues.AVERAGE_AMOUNT1).buildForCatchweightProduct())
                 ), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
                 )

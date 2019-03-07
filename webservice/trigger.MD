@@ -15,3 +15,4 @@
 * trigger a build for MFS-2604
 * trigger deployment mfs-2235
 * trigger deployment for MFS-2589
+* trigger deployment

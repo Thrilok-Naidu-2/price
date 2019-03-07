@@ -210,7 +210,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 							.filter(conditionValue -> conditionValue.getCurrencyKey().equals(currency))
 							.collect(Collectors.toList());
 					for (final PriceConditionValue conditionValue : conditionValuesForCurrency) {
-						final PriceInfo priceInfo = new PriceInfo();
+						PriceInfo priceInfo = new PriceInfo();
 						priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
 						if (condition.getMarkdownIndicator() != null) {
 							markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
@@ -224,7 +224,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 						priceInfo.setMarkdownIndicator(markdownIndicator);
 						priceInfo.setPromotion(condition.getPromotion());
 						if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {
-							setAverageAmountForCatchweightProduct(uom, conditionValue, priceInfo);
+							priceInfo = setAverageAmountForCatchweightProduct(uom, conditionValue, priceInfo);
 						}
 						priceInfoList.add(priceInfo);
 					}
@@ -239,7 +239,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		return priceInfoList;
 	}
 
-	private void setAverageAmountForCatchweightProduct(final UnitOfPrice uom, final PriceConditionValue conditionValue, final PriceInfo priceInfo) {
+	private PriceInfo setAverageAmountForCatchweightProduct(final UnitOfPrice uom, final PriceConditionValue conditionValue, final PriceInfo priceInfo) {
 		try {
 			if (!isNullOrEmpty(conditionValue.getAmount(), uom.getUomConvNumerator(), uom.getUomConvDenominator())) {
 				double amount = Double.valueOf(conditionValue.getAmount());
@@ -255,6 +255,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		} catch (Exception exception) {
 			throw new RuntimeException("Exception While setting average amount : " + exception);
 		}
+		return  priceInfo;
 
 	}
 
