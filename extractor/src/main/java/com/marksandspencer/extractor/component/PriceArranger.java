@@ -23,6 +23,10 @@ public class PriceArranger {
 
     public static final String OVERLAPPING_PRICES_FOUND_MESSAGE = "Overlapping prices updated in db  ";
 
+    public static final String PRICE_INFO_MESSAGE = " PriceInfo :";
+
+    public static final String EMPTY_STRING = " ";
+
     @Autowired
     private PriceHelper priceHelper;
 
@@ -69,7 +73,8 @@ public class PriceArranger {
             return priceInfo;
         }
         logger.info("Overlapping prices updated in db ");
-        priceHelper.logErrorMessage(OVERLAPPING_PRICES_FOUND_MESSAGE, priceInfo);
+        logger.warn(OVERLAPPING_PRICES_FOUND_MESSAGE + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
+                + EMPTY_STRING + priceInfo.getValidTo() + EMPTY_STRING );
         return null;
     }
 
