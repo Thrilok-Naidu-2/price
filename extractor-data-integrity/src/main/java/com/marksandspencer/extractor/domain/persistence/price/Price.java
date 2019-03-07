@@ -14,7 +14,7 @@ import java.util.List;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 
-@Document(collection = "#{applicationConfig.getPriceCollectionName()}")
+@Document(collection = "#{@applicationConfig.getPriceCollectionName()}")
 public class Price {
 
     @JsonProperty
