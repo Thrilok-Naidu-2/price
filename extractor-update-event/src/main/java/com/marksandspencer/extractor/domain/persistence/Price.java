@@ -19,7 +19,7 @@ import java.time.Instant;
         "adminPrice"
 		})
 
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public  class Price {
 
 	@JsonProperty
