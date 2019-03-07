@@ -22,9 +22,9 @@ public class PriceArranger {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public static final String OVERLAPPING_PRICES_FOUND_MESSAGE = "Overlapping prices updated in db  ";
+    private static final String OVERLAPPING_PRICES_FOUND_MESSAGE = "Overlapping prices updated in db  ";
 
-    public static final String PRICE_INFO_MESSAGE = " PriceInfo :";
+    private static final String PRICE_INFO_MESSAGE = " PriceInfo :";
 
     @Autowired
     private PriceHelper priceHelper;
