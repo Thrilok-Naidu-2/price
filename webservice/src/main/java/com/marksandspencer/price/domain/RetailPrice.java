@@ -2,7 +2,7 @@ package com.marksandspencer.price.domain;
 
 import org.springframework.data.mongodb.core.mapping.Document;
 
-@Document(collection = "#{applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class RetailPrice extends Price{
 
 }
