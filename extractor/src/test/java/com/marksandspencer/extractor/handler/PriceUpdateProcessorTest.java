@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
@@ -194,19 +195,35 @@ public class PriceUpdateProcessorTest {
 	}
 
 
-	/*@Test
+	@Test
 	public void shouldLogNonContiguousPrices() {
-		final Price nonContiguousPrice = PriceListPriceFactory.buildNonContiguousPrice();
-		priceUpdateProcessor.checkForNonContiguousDates(nonContiguousPrice);
+		final Price existingprice = PriceListPriceFactory.buildPrice();
+		List<PriceHierarchy> priceHierarchies = priceList.get(0).getPriceHierarchies();
+		final Price mergedNonContiguousPrice = PriceListPriceFactory.buildNonContiguousPrice();
+		when(priceRepository.findByProductId(anyString())).thenReturn(existingprice);
+		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
+		when(priceHelper.filterExistingPriceByNodeId(existingprice, mergedNonContiguousPrice)).thenReturn(priceHierarchies);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(mergedNonContiguousPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(mergedNonContiguousPrice);
+		when(priceAssembler.createMergedPriceInfoList(mergedNonContiguousPrice)).thenReturn(mergedNonContiguousPrice);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 		verify(priceHelper, times(1)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPastPriceInfo(), PriceHierarchyFactory.buildCurrentPriceInfo());
-	}*/
+	}
 
-/*	@Test
+	@Test
 	public void shouldNotLogContiguousPrices() {
-		final Price nonContiguousPrice = PriceListPriceFactory.buildOrderedPrice();
-		priceUpdateProcessor.checkForNonContiguousDates(nonContiguousPrice);
+		final Price existingprice = PriceListPriceFactory.buildPrice();
+		List<PriceHierarchy> priceHierarchies = priceList.get(0).getPriceHierarchies();
+		final Price mergedContiguousPrice = PriceListPriceFactory.buildContiguousPrice();
+		when(priceRepository.findByProductId(anyString())).thenReturn(existingprice);
+		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
+		when(priceHelper.filterExistingPriceByNodeId(existingprice, mergedContiguousPrice)).thenReturn(priceHierarchies);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(mergedContiguousPrice);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any())).thenReturn(mergedContiguousPrice);
+		when(priceAssembler.createMergedPriceInfoList(mergedContiguousPrice)).thenReturn(mergedContiguousPrice);
+		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 		verify(priceHelper, times(0)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPastPriceInfo(), PriceHierarchyFactory.buildCurrentPriceInfo());
-	}*/
+	}
 
 
 }
