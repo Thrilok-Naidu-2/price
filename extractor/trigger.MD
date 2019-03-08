@@ -24,4 +24,4 @@
  * trigger extractor build for MFS-2589
  * trigger extractor build
  * trigger extractor build for MFS-2610
- * triggering build for MFS-2766
+ * triggering new build

@@ -55,6 +55,8 @@ public class PriceUpdateProcessorTest {
 
 	private static final String EMPTY_STRING = "";
 
+	private static final String NON_CONTIGUOUS_PRICES_FOUND_MESSAGE = " Non Contiguous prices updated in db ";
+
 	@Test
 	public void shouldSaveNewPrice() {
 		final Price newPrice = PriceListPriceFactory.buildPriceWithoutMergedPriceInfo();
@@ -190,5 +192,21 @@ public class PriceUpdateProcessorTest {
 		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
 
 	}
+
+
+	/*@Test
+	public void shouldLogNonContiguousPrices() {
+		final Price nonContiguousPrice = PriceListPriceFactory.buildNonContiguousPrice();
+		priceUpdateProcessor.checkForNonContiguousDates(nonContiguousPrice);
+		verify(priceHelper, times(1)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPastPriceInfo(), PriceHierarchyFactory.buildCurrentPriceInfo());
+	}*/
+
+/*	@Test
+	public void shouldNotLogContiguousPrices() {
+		final Price nonContiguousPrice = PriceListPriceFactory.buildOrderedPrice();
+		priceUpdateProcessor.checkForNonContiguousDates(nonContiguousPrice);
+		verify(priceHelper, times(0)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPastPriceInfo(), PriceHierarchyFactory.buildCurrentPriceInfo());
+	}*/
+
 
 }

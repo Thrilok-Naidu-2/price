@@ -416,6 +416,12 @@ public class PriceHelper {
 		removeMessageFromMdc();
 	}
 
+	public void logErrorMessage(String overlappingPricesFoundMessage, PriceInfo priceInfo) {
+		logMessageInMdc(priceInfo);
+		logger.warn(overlappingPricesFoundMessage + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
+				+ EMPTY_STRING + priceInfo.getValidTo() + EMPTY_STRING );
+	}
+ 
 	private void removeMessageFromMdc() {
 		MDC.remove("PreviousPriceValidFrom");
 		MDC.remove("PreviousPriceValidTo");
@@ -436,6 +442,13 @@ public class PriceHelper {
 		MDC.put("PreviousPriceCreatedTimeStamp", "" + pastPriceInfo.getReconciliationData().getLastUpdated());
 		MDC.put("CurrentPrice", "" + priceInfo.getAmount());
 		MDC.put("CurrentPriceCreatedTimeStamp", "" + priceInfo.getReconciliationData().getLastUpdated());
+	}
+
+	private void logMessageInMdc(PriceInfo priceInfo) {
+		MDC.put("OverlappingPriceValidFrom", "" + priceInfo.getValidFrom());
+		MDC.put("OverlappingPriceValidTo", "" + priceInfo.getValidTo());
+		MDC.put("Price", "" + priceInfo.getAmount());
+		MDC.put("OverLappingPriceCreatedTimeStamp", "" + priceInfo.getReconciliationData().getLastUpdated());
 	}
 
 }
