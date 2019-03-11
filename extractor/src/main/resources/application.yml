@@ -71,6 +71,7 @@ spring:
       authentication-database: admin
       #collectionName: Price_v17
       #offsetCollectionName: Out_of_sequence_offset_v17
+      port: 27017
 security:
   azureConn: true
 
@@ -94,7 +95,7 @@ spring:
   mongodb:
     embedded:
     #  features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-    #  version: 3.6.4
+    #  version: 4.0.2
 ---
 
 spring:
@@ -108,6 +109,7 @@ spring:
       authentication-database: admin
       #collectionName: Price_v19
       #offsetCollectionName: Out_of_sequence_offset_v19
+      port: 27017
 security:
   azureConn: true
 
@@ -137,6 +139,7 @@ spring:
       authentication-database: admin
       #collectionName: Price_v14
       #offsetCollectionName: Out_of_sequence_offset_v14
+      port: 27017
 
 kafka:
   #bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092
