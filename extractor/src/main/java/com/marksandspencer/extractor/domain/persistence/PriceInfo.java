@@ -116,10 +116,17 @@ public class PriceInfo {
 		return averageAmount;
 	}
 
-	public void setAverageAmount(final String averageAmount) {
-		this.averageAmount = averageAmount;
+	public void setAverageAmount(final String averageAmount)
+	{
+		if(averageAmount != null) {
+			BigDecimal avgAmount = new BigDecimal(averageAmount);
+			BigDecimal roundedAmount = avgAmount.setScale(2, BigDecimal.ROUND_HALF_EVEN);
+			this.averageAmount = roundedAmount.toString();
+		}
+		else{
+			this.averageAmount = averageAmount;
+		}
 	}
-
 	@Override
 	public String toString() {
 		return "PriceInfo{"
