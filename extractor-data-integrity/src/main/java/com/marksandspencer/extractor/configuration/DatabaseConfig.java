@@ -39,7 +39,7 @@ public class DatabaseConfig {
         if (host.startsWith("localhost")) {
             this.uri = "mongodb://" + getHost();
         } else {
-            this.uri = "mongodb:+srv//" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
+            this.uri = "mongodb+srv://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
         }
     }
 
