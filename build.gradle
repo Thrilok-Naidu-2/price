@@ -69,7 +69,7 @@ private String lookupEnvVar(String envVarKey) {
 def springBootVersion = '2.1.1.RELEASE'
 def prometheusVersion = '0.5.0'
 def restAssuredVersion = '3.1.1'
-sourceCompatibility = 1.8
+sourceCompatibility = JavaVersion.VERSION_11
 
 subprojects {
 
@@ -177,6 +177,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "ch.qos.logback:logback-core:1.1.11"
         compile "ch.qos.logback:logback-access:1.2.3"
         compile "net.logstash.logback:logstash-logback-encoder:4.8"
+        compile "javax.xml.bind:jaxb-api:2.3.0"
 
         testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
         testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
@@ -201,7 +202,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
             }
 
             javaApplication {
-                baseImage = "openjdk:8u121-jdk"
+                baseImage = "openjdk:11.0.1-jdk-slim"
                 maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
                 ports = [8080]
                 tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
