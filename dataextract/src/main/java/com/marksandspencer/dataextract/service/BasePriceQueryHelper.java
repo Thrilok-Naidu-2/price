@@ -100,7 +100,7 @@ public class BasePriceQueryHelper {
         return  "'priceByCurrency': {"
                 + "'$arrayElemAt': [{"
                 + "'$map': {"
-                + "'input': '$$$priceHierarchies.priceByUnitOfPriceList',"
+                + "'input': {'$filter':{'input':'$$$priceHierarchies.priceByUnitOfPriceList','cond':{'$eq':['$$$this.active',true]}}},"
                 + "'as' :'priceByUnitOfPriceList',"
                 + "'in': {"
                 + "'$map': {"
