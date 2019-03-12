@@ -9,16 +9,21 @@ import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.junit.After;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 
@@ -42,11 +47,21 @@ public class ParallelWriteAcceptanceTest {
 
     private static final String IDOC_NUMBER = PriceValues.IDOC_NUMBER;
 
+    @ClassRule
+    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+
     @Autowired
     private PriceRepository priceRepository;
 
     @Autowired
     private PriceUpdateProcessor priceUpdateProcessor;
+
+    @BeforeClass
+    public static void setUpBeforeClass() throws Exception {
+        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+        System.setProperty("appender", "logstashConsoleAppender");
+        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+    }
 
     @After
     public void tearDown() {

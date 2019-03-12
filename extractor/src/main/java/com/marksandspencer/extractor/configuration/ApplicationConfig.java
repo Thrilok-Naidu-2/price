@@ -75,6 +75,4 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
     }
 
-
-
 }

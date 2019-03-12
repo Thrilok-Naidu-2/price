@@ -4,7 +4,7 @@ import java.nio.file.Files
 // When these plugins are used we have set them as consistent versions
 plugins {
     id "java"
-    id "org.springframework.boot"               version "2.0.4.RELEASE"
+    id "org.springframework.boot"               version "2.1.1.RELEASE"
     id "io.spring.dependency-management"        version "1.0.6.RELEASE"
     id "com.marksandspencer.acceptance-test"    version "1.0.2"
     id "com.marksandspencer.integration-test"   version "1.0.1"
@@ -66,7 +66,7 @@ private String lookupEnvVar(String envVarKey) {
     return envVar
 }
 
-def springBootVersion = '2.0.4.RELEASE'
+def springBootVersion = '2.1.1.RELEASE'
 def prometheusVersion = '0.5.0'
 def restAssuredVersion = '3.1.1'
 sourceCompatibility = 1.8

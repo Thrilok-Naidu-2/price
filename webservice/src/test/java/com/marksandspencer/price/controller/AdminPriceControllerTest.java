@@ -114,7 +114,7 @@ public class AdminPriceControllerTest {
         withRequest(PATH, POST_LABEL_TYPE_PATH + PRODUCT_ID);
         withRequest(BODY, POST_LABEL_TYPE_BODY_JSON);
 
-        expect(STATUS_CODE, HttpStatus.OK.toString());
+        expect(STATUS_CODE, Integer.toString(HttpStatus.OK.value()));
         expect(SCHEMA, CONTRACT_RAML_RESPONSES_SUCCESS_JSON);
 
         postAndExpectJsonResponse();
@@ -128,7 +128,7 @@ public class AdminPriceControllerTest {
         withRequest(PATH, POST_LABEL_TYPE_PATH + PRODUCT_ID);
         withRequest(BODY, POST_LABEL_TYPE_BODY_JSON);
 
-        expect(STATUS_CODE, HttpStatus.NOT_FOUND.toString());
+        expect(STATUS_CODE, Integer.toString(HttpStatus.NOT_FOUND.value()));
         expect(SCHEMA, CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON);
 
         postAndExpectJsonResponse();
@@ -142,7 +142,7 @@ public class AdminPriceControllerTest {
         withRequest(PATH, POST_LABEL_TYPE_PATH + PRODUCT_ID);
         withRequest(BODY, POST_LABEL_TYPE_BODY_JSON);
 
-        expect(STATUS_CODE, HttpStatus.BAD_REQUEST.toString());
+        expect(STATUS_CODE, Integer.toString(HttpStatus.BAD_REQUEST.value()));
         expect(SCHEMA, CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON);
 
         postAndExpectJsonResponse();

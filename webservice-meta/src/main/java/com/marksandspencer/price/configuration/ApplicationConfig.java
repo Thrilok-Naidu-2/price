@@ -16,11 +16,13 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Profile;
+
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
@@ -38,6 +40,7 @@ import java.util.List;
 @Configuration
 @EnableWebMvc
 @ComponentScan(basePackages = {"com.marksandspencer.utils.logging"})
+@PropertySource(value = "classpath:/price.properties", ignoreResourceNotFound = true)
 @Order(0)
 public class ApplicationConfig implements WebMvcConfigurer {
 
@@ -49,6 +52,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 
+    @Value("${price.uuid.key:x-transaction-id}")
+    private String appUuidKey;
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
@@ -124,7 +129,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     public FilterRegistrationBean filterRegistrationBean() {
         final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-        filterRegBean.setFilter(new LoggingFilter());
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey));
         filterRegBean.addUrlPatterns("/api/price/v1/*");
         filterRegBean.setEnabled(Boolean.TRUE);
         filterRegBean.setName("Requestloggingfilter");

@@ -2,11 +2,18 @@ price:
   apiKey: DummyKey
   endpoint: http://localhost
 security:
-  user.name: mfs
   ignored: /metrics
   azureConn: false
 spring.profiles.include: 'credentials'
 spring:
+  main:
+    allow-bean-definition-overriding: true
+  security:
+    user:
+      name: mfs
+      roles: USER
+  profiles:
+    include: credentials
   data:
     mongodb:
       host: localhost

@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import javax.annotation.PostConstruct;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -40,6 +41,11 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.customClusterUrl:#{null}}")
     private String clusterUrl;
 
+    private String uri;
+
+    @Value("${spring.data.mongodb.replicaset:}")
+    private String replicaSet;
+
     @Bean
     public Map<PriceEnums.Group, String> collections() {
         final Map<PriceEnums.Group, String> collections = new HashMap<>();
@@ -49,6 +55,17 @@ public class DatabaseConfig {
         collections.put(COSTPRICE, CostPriceCollectionName);
 
         return collections;
+    }
+
+
+    @PostConstruct
+    public void setMongoUri()  {
+        if (host.startsWith("localhost")) {
+            this.uri = "mongodb://" + getHost();
+        } else {
+            this.uri = "mongodb+srv://" + getDbUsername() + ":" + getDbPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
+
+        }
     }
 
     public String getDbUsername() {
@@ -65,6 +82,22 @@ public class DatabaseConfig {
 
     public String getHost() {
         return host;
+    }
+
+    public String getUri() {
+        return this.uri;
+    }
+
+    public void setUri(final String uri) {
+        this.uri = uri;
+    }
+
+    public String getReplicaSet() {
+        return replicaSet;
+    }
+
+    public void setReplicaSet(final String replicaSet) {
+        this.replicaSet = replicaSet;
     }
 
     public String getClusterUrl() {
