@@ -118,12 +118,11 @@ public class PriceInfo {
 
 	public void setAverageAmount(final String averageAmount)
 	{
-		if(averageAmount != null) {
+		if (averageAmount != null) {
 			BigDecimal avgAmount = new BigDecimal(averageAmount);
 			BigDecimal roundedAmount = avgAmount.setScale(2, BigDecimal.ROUND_HALF_EVEN);
 			this.averageAmount = roundedAmount.toString();
-		}
-		else{
+		} else {
 			this.averageAmount = averageAmount;
 		}
 	}
