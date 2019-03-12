@@ -116,8 +116,7 @@ public class PriceInfo {
 		return averageAmount;
 	}
 
-	public void setAverageAmount(final String averageAmount)
-	{
+	public void setAverageAmount(final String averageAmount) {
 		if (averageAmount != null) {
 			BigDecimal avgAmount = new BigDecimal(averageAmount);
 			BigDecimal roundedAmount = avgAmount.setScale(2, BigDecimal.ROUND_HALF_EVEN);
@@ -126,13 +125,14 @@ public class PriceInfo {
 			this.averageAmount = averageAmount;
 		}
 	}
+
 	@Override
 	public String toString() {
 		return "PriceInfo{"
 				+ "validFrom='" + validFrom + '\''
 				+ ", validTo='" + validTo.toString() + '\''
 				+ ", reconciliationData='" + reconciliationData.toString() + '\''
-			    + ", conditionType='" + conditionType + '\''
+				+ ", conditionType='" + conditionType + '\''
 				+ ", markdownIndicator='" + markdownIndicator + '\''
 				+ ", conditionTypeSap='" + conditionTypeSap + '\''
 				+ ", amount='" + amount.toString() + '\''
@@ -144,9 +144,13 @@ public class PriceInfo {
 
 	@Override
 	public boolean equals(final Object o) {
-		if (this == o) return true;
+		if (this == o) {
+			return true;
+		}
 
-		if (o == null || getClass() != o.getClass()) return false;
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
 
 		final PriceInfo priceInfo = (PriceInfo) o;
 
