@@ -153,7 +153,7 @@ public class BasePriceQueryHelper {
     }
 
     public String exclusionProject() {
-        return "{"
+        return "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#{"
                 + "'$project': {"
                 + "'_id':0"
                 + "}}";

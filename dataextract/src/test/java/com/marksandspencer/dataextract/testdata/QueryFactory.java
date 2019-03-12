@@ -35,7 +35,7 @@ public class QueryFactory {
                   + "'promotion': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotion',null]},'$$$mergedPriceInfoList.promotion','$$REMOVE']},"
                   + "'averageAmount': {'$cond':[{'$ne':['$$$mergedPriceInfoList.averageAmount',null]},'$$$mergedPriceInfoList.averageAmount','$$REMOVE']}"
                   + "}}}}}}}},0]}}}}}}#"
-                  + "{'$project': {"
+                  + "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#{'$project': {"
                   + "'_id':0"
                   + "}}";
         return dbQueryForPriceListId;
@@ -74,7 +74,7 @@ public class QueryFactory {
                 + "'promotion': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotion',null]},'$$$mergedPriceInfoList.promotion','$$REMOVE']},"
                 + "'averageAmount': {'$cond':[{'$ne':['$$$mergedPriceInfoList.averageAmount',null]},'$$$mergedPriceInfoList.averageAmount','$$REMOVE']}"
                 + "}}}}}}}},0]}}}}}}#"
-                + "{'$project': {"
+                + "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#{'$project': {"
                 + "'_id':0"
                 + "}}";
         return dbQueryForPriceListId;
