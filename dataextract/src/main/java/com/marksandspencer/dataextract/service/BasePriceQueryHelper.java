@@ -100,7 +100,7 @@ public class BasePriceQueryHelper {
         return  "'priceByCurrency': {"
                 + "'$arrayElemAt': [{"
                 + "'$map': {"
-                + "'input': '$$$priceHierarchies.priceByUnitOfPriceList',"
+                + "'input': {'$filter':{'input':'$$$priceHierarchies.priceByUnitOfPriceList','cond':{'$eq':['$$$this.active',true]}}},"
                 + "'as' :'priceByUnitOfPriceList',"
                 + "'in': {"
                 + "'$map': {"
@@ -153,7 +153,7 @@ public class BasePriceQueryHelper {
     }
 
     public String exclusionProject() {
-        return "{"
+        return "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#{"
                 + "'$project': {"
                 + "'_id':0"
                 + "}}";
