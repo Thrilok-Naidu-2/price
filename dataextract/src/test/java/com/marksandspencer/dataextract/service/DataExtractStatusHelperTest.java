@@ -29,7 +29,7 @@ import static org.mockito.Mockito.when;
 @RunWith(MockitoJUnitRunner.class)
 public class DataExtractStatusHelperTest {
 
-    private static final Instant EXTRACT_TIME = Instant.now();
+    private static final Instant EXTRACT_TIME = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
     private static final String EXTRACT_NAME = "extractName1";
 
@@ -176,7 +176,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNeedNewExtractWhenLastGeneratedExtractHasExpired() {
-        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
+        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now().truncatedTo(ChronoUnit.MILLIS));
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, EXTRACT_URL, EXTRACT_TIME, transactionId);
         when(extractTimeUtils.hasExpired(dataExtractStatus, NAME_DUMMY)).thenReturn(true);
 
@@ -187,7 +187,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotNeedNewExtractWhenLastGeneratedExtractHasNotExpired() {
-        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now());
+        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now().truncatedTo(ChronoUnit.MILLIS));
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, EXTRACT_URL, EXTRACT_TIME, transactionId);
         when(extractTimeUtils.hasExpired(dataExtractStatus, NAME_DUMMY)).thenReturn(false);
 

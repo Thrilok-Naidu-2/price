@@ -48,7 +48,7 @@ public class DataExtractTimeUtilsTest {
 
     @Test
     public void getExpectedTime() {
-        Instant startedAt = Instant.now();
+        Instant startedAt = Instant.now().truncatedTo(ChronoUnit.MILLIS);
         Instant expectedTime = dataExtractTimeUtils.getExpectedTime(startedAt);
 
         assertEquals(TIME_TO_CREATE_SEC, ChronoUnit.SECONDS.between(startedAt, expectedTime));
@@ -56,7 +56,7 @@ public class DataExtractTimeUtilsTest {
 
     @Test
     public void getExpiryTime() {
-        Instant createdAt = Instant.now();
+        Instant createdAt = Instant.now().truncatedTo(ChronoUnit.MILLIS);
         dataExtractStatus.setExtractTime(createdAt);
         Instant expiryTime = dataExtractTimeUtils.getExpiryTime(dataExtractStatus, NAME_DUMMY);
 
@@ -65,7 +65,7 @@ public class DataExtractTimeUtilsTest {
 
     @Test
     public void hasExpiredIfElapsedTimeMoreThenExtractInterval() {
-        Instant currentTime = Instant.now();
+        Instant currentTime = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).minus(1, ChronoUnit.SECONDS);
         dataExtractStatus.setExtractTime(extractTime);
@@ -76,7 +76,7 @@ public class DataExtractTimeUtilsTest {
 
     @Test
     public void hasExpiredIfElapsedTimeEqualToExtractInterval() {
-        Instant currentTime = Instant.now();
+        Instant currentTime = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS);
         dataExtractStatus.setExtractTime(extractTime);
@@ -87,7 +87,7 @@ public class DataExtractTimeUtilsTest {
 
     @Test
     public void hasNotExpiredIfElapsedTimeLessThenExtractInterval() {
-        Instant currentTime = Instant.now();
+        Instant currentTime = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).plus(1, ChronoUnit.SECONDS);
         dataExtractStatus.setExtractTime(extractTime);
