@@ -135,7 +135,7 @@ public final class PriceValues {
 
     public static final String UOM_CONV_DENOMINATOR = "1.00";
 
-    public static final String AVERAGE_AMOUNT = "2.5";
+    public static final String AVERAGE_AMOUNT = "2.50";
 
     public static final String AVERAGE_AMOUNT1 = "30.0";
 
