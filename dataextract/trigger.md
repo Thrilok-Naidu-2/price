@@ -21,8 +21,4 @@ triggering build for MFS-2235
 triggering build for MFS-2235
 triggering build for MFS-2589
 triggering build for MFS-2668
-triggering build for MFS-2782
-triggering build for MFS-2782
-triggering build for MFS-2782
-triggering build for MFS-2782
  
