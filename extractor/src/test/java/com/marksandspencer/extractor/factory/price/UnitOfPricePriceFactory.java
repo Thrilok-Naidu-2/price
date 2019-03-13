@@ -47,7 +47,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
     public static Price buildPriceWithEaAndKgmUoms() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceEnums.Level.ORGANISATION,
                 PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
-                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().averageAmount(PriceValues.AVERAGE_AMOUNT1).buildForCatchweightProduct())
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().averageAmount(PriceValues.AVERAGE_AMOUNT_ROUNDED).buildForCatchweightProduct())
                 ), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
                 )
