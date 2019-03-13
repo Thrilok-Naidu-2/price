@@ -19,7 +19,7 @@ public class QueryFactory {
                   + "'sapSiteCode': {'$cond':[{'$eq':['$$$priceHierarchies.level','STORE']},'$$$priceHierarchies.sapSiteCode','$$REMOVE']},"
                   + "'priceByCurrency': {"
                   + "'$arrayElemAt': [{'$map': {"
-                  + "'input': '$$$priceHierarchies.priceByUnitOfPriceList','as' :'priceByUnitOfPriceList','in': {'$map': {"
+                  + "'input': {'$filter':{'input':'$$$priceHierarchies.priceByUnitOfPriceList','cond':{'$eq':['$$$this.active',true]}}},'as' :'priceByUnitOfPriceList','in': {'$map': {"
                   + "'input': '$$$priceByUnitOfPriceList.priceByCurrency','in': {"
                   + "'currency':'$$$this.currency',"
                   + "'priceInfoList': {'$map': {"
@@ -35,7 +35,7 @@ public class QueryFactory {
                   + "'promotion': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotion',null]},'$$$mergedPriceInfoList.promotion','$$REMOVE']},"
                   + "'averageAmount': {'$cond':[{'$ne':['$$$mergedPriceInfoList.averageAmount',null]},'$$$mergedPriceInfoList.averageAmount','$$REMOVE']}"
                   + "}}}}}}}},0]}}}}}}#"
-                  + "{'$project': {"
+                  + "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#{'$project': {"
                   + "'_id':0"
                   + "}}";
         return dbQueryForPriceListId;
@@ -58,7 +58,7 @@ public class QueryFactory {
                 + "'sapSiteCode': {'$cond':[{'$eq':['$$$priceHierarchies.level','STORE']},'$$$priceHierarchies.sapSiteCode','$$REMOVE']},"
                 + "'priceByCurrency': {"
                 + "'$arrayElemAt': [{'$map': {"
-                + "'input': '$$$priceHierarchies.priceByUnitOfPriceList','as' :'priceByUnitOfPriceList','in': {'$map': {"
+                + "'input': {'$filter':{'input':'$$$priceHierarchies.priceByUnitOfPriceList','cond':{'$eq':['$$$this.active',true]}}},'as' :'priceByUnitOfPriceList','in': {'$map': {"
                 + "'input': '$$$priceByUnitOfPriceList.priceByCurrency','in': {"
                 + "'currency':'$$$this.currency',"
                 + "'priceInfoList': {'$map': {"
@@ -74,7 +74,7 @@ public class QueryFactory {
                 + "'promotion': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotion',null]},'$$$mergedPriceInfoList.promotion','$$REMOVE']},"
                 + "'averageAmount': {'$cond':[{'$ne':['$$$mergedPriceInfoList.averageAmount',null]},'$$$mergedPriceInfoList.averageAmount','$$REMOVE']}"
                 + "}}}}}}}},0]}}}}}}#"
-                + "{'$project': {"
+                + "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#{'$project': {"
                 + "'_id':0"
                 + "}}";
         return dbQueryForPriceListId;
