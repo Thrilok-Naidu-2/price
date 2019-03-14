@@ -60,7 +60,8 @@
               "markdownIndicator": false,
               "unitQty": 1,
               "unitOfPrice": "KGM",
-              "promotion": "05000123"
+              "promotion": "05000123",
+              "averageAmount" : "150.00"
             },
             {
               "validFrom": "2017-05-28",
@@ -71,7 +72,8 @@
               "markdownIndicator": false,
               "unitQty": 1,
               "unitOfPrice": "KGM",
-              "promotion": "05000123"
+              "promotion": "05000123",
+              "averageAmount" : "150.00"
             }
           ]
         }
