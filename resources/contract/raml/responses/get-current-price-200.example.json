@@ -7,7 +7,8 @@
 		{
 			"currency": "EUR",
 			"amount": "10000",
-			"unitQty": "1"
+			"unitQty": "1",
+			"averageAmount" : "150.00"
 		}
 
 	],

@@ -8,7 +8,8 @@
 			"currency": "EUR",
 			"amount": "10000",
 			"unitQty": "1",
-			"lastRetailPrice": "10.00"
+			"lastRetailPrice": "10.00",
+			"averageAmount" : "150.00"
 		}
 
 	],

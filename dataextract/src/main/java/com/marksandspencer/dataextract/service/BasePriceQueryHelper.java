@@ -64,6 +64,7 @@ public class BasePriceQueryHelper {
                 + "{'$unwind' : '$priceHierarchies'}#"
                 + "{'$match' : {'priceHierarchies.nodeId' : {$eq :'" + nodeId + "'} } }#"
                 + "{'$unwind' : '$priceHierarchies.priceByUnitOfPriceList'}#"
+                + "{'$match' : {'priceHierarchies.priceByUnitOfPriceList.active' : {$eq :true} } }#"
                 + "{'$unwind' : '$priceHierarchies.priceByUnitOfPriceList.priceByCurrency'}#"
                 + "{'$project':{"
                 + "'productId':'$_id',"
