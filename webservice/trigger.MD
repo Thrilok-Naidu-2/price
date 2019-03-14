@@ -16,4 +16,5 @@
 * trigger deployment mfs-2235
 * trigger deployment for MFS-2589
 * trigger deployment
-- Trigger build MFS-2766
+* trigger deployment
+* Trigger build MFS-2766
