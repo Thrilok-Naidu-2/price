@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
-@Component
+//@Component
 public class KafkaMessageSender {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
