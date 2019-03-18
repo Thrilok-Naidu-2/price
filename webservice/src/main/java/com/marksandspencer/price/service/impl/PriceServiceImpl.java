@@ -87,7 +87,8 @@ public class PriceServiceImpl implements PriceService {
         final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		final RetailPrice activeUnitOfPrice = filterPriceByActiveUnitOfPrice(nodePrice);
 		final RetailPrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
-		if (filteredPrice == null || !hasValidPriceHierarchyByDate(activeUnitOfPrice, startDate, endDate)) {
+		//if (filteredPrice == null || !hasValidPriceHierarchyByDate(activeUnitOfPrice, startDate, endDate)) {
+		if (filteredPrice == null) {
 			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
 
@@ -109,7 +110,7 @@ public class PriceServiceImpl implements PriceService {
 			prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
 		}
 
-		handleNullOrEmptyRetailPriceList(prices, nodeId);
+		//handleNullOrEmptyRetailPriceList(prices, nodeId);
 
 		prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
 
@@ -129,6 +130,8 @@ public class PriceServiceImpl implements PriceService {
 		com.marksandspencer.price.domain.mapper.objects.current.Price price = null;
 		if (nodePrice != null) {
             price = PriceMapper.mapToCurrentPrice(nodePrice, today);
+		} else {
+			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
 		if (price == null) {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
@@ -319,9 +322,6 @@ public class PriceServiceImpl implements PriceService {
 		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		com.marksandspencer.price.domain.mapper.objects.current.Price price = null;
 		com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice lastRetailPrice;
-		if (nodePrice == null || !hasValidPriceHierarchyByDate(nodePrice, today, today)) {
-			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
-		}
 		if (nodePrice != null) {
 			List<PriceInfo> referencePriceInfoList = formReferencePriceInfoList(nodePrice);
 			filterPriceByActiveUnitOfPrice(nodePrice);
@@ -333,6 +333,11 @@ public class PriceServiceImpl implements PriceService {
 			} else {
 				price = PriceMapper.mapToCurrentPrice(nodePrice, today);
 			}
+		} else {
+			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
+		}
+		if (price == null) {
+			throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
 		}
 		return price;
 	}
@@ -405,7 +410,7 @@ public class PriceServiceImpl implements PriceService {
 			}
 		}
 		retailPriceList.removeIf(Objects::isNull);
-		handleNullOrEmptyRetailPriceList(retailPriceList, nodeId);
+		//handleNullOrEmptyRetailPriceList(retailPriceList, nodeId);
 		return retailPriceList;
 	}
 
@@ -450,7 +455,7 @@ public class PriceServiceImpl implements PriceService {
 
 		}
 		retailPriceList.removeIf(Objects::isNull);
-		handleNullOrEmptyRetailPriceList(retailPriceList, nodeId);
+		//handleNullOrEmptyRetailPriceList(retailPriceList, nodeId);
 		return retailPriceList;
 	}
 
@@ -479,7 +484,7 @@ public class PriceServiceImpl implements PriceService {
 
 		}
 		retailPriceList.removeIf(Objects::isNull);
-		handleNullOrEmptyRetailPriceList(retailPriceList, nodeId);
+		//handleNullOrEmptyRetailPriceList(retailPriceList, nodeId);
 		return retailPriceList;
 	}
 }
