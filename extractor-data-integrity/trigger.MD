@@ -3,3 +3,5 @@ trigger deployment
 trigger deployment mfs-2548 - test pr
 trigger deployment mfs-2548 - test pr
 trigger deployment mfs-2235
+trigger deployment mfs-2235
+trigger deployment mfs-2766
