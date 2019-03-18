@@ -246,8 +246,8 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 				double uomNum = Double.valueOf(uom.getUomConvNumerator());
 				double uomDen = Double.valueOf(uom.getUomConvDenominator());
 				double averageAmount = (amount / uomNum) * uomDen;
-
-				priceInfo.setAverageAmount(String.valueOf(averageAmount));
+				BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, BigDecimal.ROUND_HALF_EVEN);
+				priceInfo.setAverageAmount(roundedAmount.toString());
 			} else {
 				priceInfo.setAverageAmount(PriceEnums.NOT_DEFINED);
 				logger.warn("Unable to calculate average amount as one or more of the inputs has null or empty value");

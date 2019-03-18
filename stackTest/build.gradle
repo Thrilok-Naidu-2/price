@@ -1,7 +1,14 @@
 repositories {
-    mavenCentral()
+    
     flatDir {
         dirs "./gradle/dependencies/mq"
+    }
+    maven {
+        credentials {
+            username nexusUsername
+            password nexusPassword
+        }
+        url "${nexusUrl}/repository/maven-public/"
     }
 }
 
@@ -17,7 +24,7 @@ configurations {
 }
 
 dependencies {
-    stackTestCompile "org.apache.httpcomponents:httpclient:4.3.6"
+    stackTestCompile "org.apache.httpcomponents:httpclient:4.5.2"
     stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
     stackTestCompile "junit:junit:4.12"
     stackTestCompile "javax.jms:jms-api:1.1-rev-1"

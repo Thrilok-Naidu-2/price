@@ -25,7 +25,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
+@ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.extractor",
+		"com.marksandspencer.utils.xstream"})
 public class ApplicationConfig implements WebMvcConfigurer {
 
 

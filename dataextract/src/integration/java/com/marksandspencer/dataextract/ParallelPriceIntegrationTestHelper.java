@@ -103,8 +103,8 @@ public class ParallelPriceIntegrationTestHelper {
 
     protected void sendExtractRequestAndAssertInProgressResponse(String requestUrl) {
         final ValidatableResponse body =
-                given().urlEncodingEnabled(false).
-                when()
+                given().urlEncodingEnabled(false)
+                .when()
                         .get(requestUrl)
                         .then()
                         .statusCode(HTTP_CODE_ACCEPTED)

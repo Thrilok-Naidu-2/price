@@ -49,7 +49,7 @@ spring:
   mongodb:
     embedded:
       #features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      #version: 3.6.4
+      #version: 4.0.2
 ---
 spring:
   profiles: stage
@@ -61,6 +61,7 @@ spring:
      # database: stage-es-0001
      # collectionName: Price_v27
       authentication-database: admin
+      port: 27017
 security:
   azureConn: true
 
@@ -83,6 +84,7 @@ spring:
      # database: dev-es-0001
      # collectionName: Price_v24
       authentication-database: admin
+      port: 27017
 
 security:
   azureConn: true
@@ -105,6 +107,7 @@ spring:
       #database: prod-es-0001
       #collectionName: Price_v2
       authentication-database: admin
+      port: 27017
 
 security:
   azureConn: true
