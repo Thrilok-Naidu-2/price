@@ -25,7 +25,7 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale?nodeId=88";
 
-    protected static final String EXPECTED_JSON = "wholeSale_extract.json";
+    private static final String EXPECTED_JSON = "wholeSale_extract.json";
 
     @Autowired
     private WholesalePriceRepository wholesalePriceRepository;
@@ -37,7 +37,8 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
         return DATA_EXTRACT_PATH;
     }
 
-    private String getExpectedJsonPath() {
+    @Override
+    protected String getExpectedJsonPath() {
         return EXPECTED_JSON;
     }
 

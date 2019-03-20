@@ -27,7 +27,7 @@ public class ParallelMinPriceDeltaDataextractIntegrationTest extends AbstractPar
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice/deltas?nodeId=A9&updatedSince=2018-09-02T00:00:00.000Z";
 
-    protected static final String EXPECTED_JSON = "minPriceDelta_extract.json";
+    private static final String EXPECTED_JSON = "minPriceDelta_extract.json";
 
     @Autowired
     private RetailPriceRepository retailPriceRepository;
@@ -37,7 +37,8 @@ public class ParallelMinPriceDeltaDataextractIntegrationTest extends AbstractPar
         return DATA_EXTRACT_PATH;
     }
 
-    private String getExpectedJsonPath() {
+    @Override
+    protected String getExpectedJsonPath() {
         return EXPECTED_JSON;
     }
 

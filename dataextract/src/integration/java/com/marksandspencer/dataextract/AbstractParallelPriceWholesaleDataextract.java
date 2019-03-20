@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.apache.http.HttpStatus;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
@@ -29,13 +30,13 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
 
     private static final String RETAIL_ID_BASE = TEST_ID_BASE + "1";
 
-    private static final int HTTP_CODE_OK = 200;
-
     private List<WholesalePrice> wholesalePrices = new ArrayList<>(NUM_OF_RETAIL_PRICES);
 
     private WholesalePrice wholesalePrice;
 
     protected abstract String getDataExtractPath();
+
+    protected abstract String getExpectedJsonPath();
 
     @Autowired
     private ParallelPriceIntegrationTestHelper parallelPriceIntegrationTestHelper;
@@ -86,7 +87,7 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
                 when()
                         .get(zippedSasUri)
                         .then()
-                        .statusCode(HTTP_CODE_OK).extract().response();
+                        .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);
     }

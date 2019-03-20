@@ -24,7 +24,7 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/minPrice?nodeId=A9";
 
-    protected static final String EXPECTED_JSON = "minPrice_extract.json";
+    private static final String EXPECTED_JSON = "minPrice_extract.json";
 
     @Autowired
     private RetailPriceRepository retailPriceRepository;
@@ -34,7 +34,8 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
         return DATA_EXTRACT_PATH;
     }
 
-    private String getExpectedJsonPath() {
+    @Override
+    protected String getExpectedJsonPath() {
         return EXPECTED_JSON;
     }
 

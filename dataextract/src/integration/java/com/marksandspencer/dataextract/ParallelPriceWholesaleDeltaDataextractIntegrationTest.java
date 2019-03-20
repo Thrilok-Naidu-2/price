@@ -27,7 +27,7 @@ public class ParallelPriceWholesaleDeltaDataextractIntegrationTest extends Abstr
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale/deltas?nodeId=88&updatedSince=2018-09-02T00:00:00.000Z";
 
-    protected static final String EXPECTED_JSON = "wholeSaleDelta_extract.json";
+    private static final String EXPECTED_JSON = "wholeSaleDelta_extract.json";
 
     @Autowired
     private WholesalePriceRepository wholesalePriceRepository;
@@ -39,7 +39,8 @@ public class ParallelPriceWholesaleDeltaDataextractIntegrationTest extends Abstr
         return DATA_EXTRACT_PATH;
     }
 
-    private String getExpectedJsonPath() {
+    @Override
+    protected String getExpectedJsonPath() {
         return EXPECTED_JSON;
     }
 

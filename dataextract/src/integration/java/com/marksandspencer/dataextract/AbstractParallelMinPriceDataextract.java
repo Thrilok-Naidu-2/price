@@ -6,6 +6,7 @@ import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 
+import org.apache.http.HttpStatus;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
@@ -26,6 +27,8 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
 
     protected abstract String getDataExtractPath();
 
+    protected abstract String getExpectedJsonPath();
+
     protected String getPath() {
         return baseUrl + port + getDataExtractPath();
     }
@@ -35,8 +38,6 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
     private static final int NUM_OF_RETAIL_PRICES = 3;
 
     private static final String TEST_ID_BASE = "0000";
-
-    private static final int HTTP_CODE_OK = 200;
 
     private static final String RETAIL_ID_BASE = TEST_ID_BASE + "1";
 
@@ -100,7 +101,7 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
                 when()
                         .get(zippedSasUri)
                         .then()
-                        .statusCode(HTTP_CODE_OK).extract().response();
+                        .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);
     }

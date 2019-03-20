@@ -31,7 +31,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
 
     private static final String DATA_EXTRACT_PATH_STORE_PRICE = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=true&updatedSince=2018-09-02T00:00:00.000Z";
 
-    protected static final String EXPECTED_JSON = "retailDelta_extract.json";
+    private static final String EXPECTED_JSON = "retailDelta_extract.json";
 
     @Autowired
     private RetailPriceRepository retailPriceRepository;

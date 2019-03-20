@@ -146,7 +146,8 @@
       "required": [
         "productId",
         "priceHierarchies"
-      ]
+      ],
+      "additionalProperties": false
     }
   }
 }
