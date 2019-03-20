@@ -10,7 +10,8 @@ import java.util.List;
 @Component
 public class PriceTypeValidator {
 
-    private List<String> wholesaleNodeIds = Arrays.asList("76", "77", "78", "79", "81", "82", "83", "84", "86", "87", "88", "89", "90", "91", "92", "93", "97", "A2", "A4", "A6", "A7", "A8");
+    private List<String> wholesaleNodeIds = Arrays.asList("16", "17", "31", "32", "33", "34", "35", "36", "37", "38", "39", "41", "42", "43", "44", "45", "46", "47", "48", "50", "51", "52", "54", "55",
+            "57", "58", "59", "60", "61", "62", "76", "77", "78", "79", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "96", "97", "98", "A2", "A4", "A6", "A7", "A8");
 
     private List<String> minimumSellingPriceNodeIds = Arrays.asList("A9");
 
