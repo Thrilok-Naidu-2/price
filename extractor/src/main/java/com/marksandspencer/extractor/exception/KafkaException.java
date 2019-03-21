@@ -1,13 +1,13 @@
 package com.marksandspencer.extractor.exception;
 
-public class KafkaReadException extends RuntimeException {
+public class KafkaException extends RuntimeException {
 
     private String errorCode;
 
-    public KafkaReadException(){
+    public KafkaException(){
 
     }
-    public KafkaReadException( final String message,final Throwable cause, String errorCode) {
+    public KafkaException( final String message,final Throwable cause, String errorCode) {
         super(message);
         this.errorCode = errorCode;
     }

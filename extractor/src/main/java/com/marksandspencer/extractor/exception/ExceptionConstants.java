@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.exception;
 
-public class ExceptionConstant {
+public class ExceptionConstants {
 
 	public static final String KAFKA_READ_ERROR = "KAFKA_READ_ERROR";
 

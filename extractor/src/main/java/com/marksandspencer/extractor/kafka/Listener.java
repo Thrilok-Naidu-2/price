@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.kafka;
 
-import com.marksandspencer.extractor.exception.ExceptionConstant;
-import com.marksandspencer.extractor.exception.KafkaReadException;
+import com.marksandspencer.extractor.exception.ExceptionConstants;
+import com.marksandspencer.extractor.exception.KafkaException;
 import com.marksandspencer.extractor.handler.PriceMessageHandler;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
@@ -39,8 +39,8 @@ public class Listener {
            acknowledgment.acknowledge();
            latch.countDown();
        }
-       catch (KafkaReadException exception){
-           if(exception.getErrorCode().equals(ExceptionConstant.KAFKA_READ_ERROR)) {
+       catch (KafkaException exception){
+           if(exception.getErrorCode().equals(ExceptionConstants.KAFKA_READ_ERROR)) {
                logger.warn(exception.getMessage());
                acknowledgment.acknowledge();
                latch.countDown();

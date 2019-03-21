@@ -2,8 +2,8 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.exception.ExceptionConstant;
-import com.marksandspencer.extractor.exception.KafkaReadException;
+import com.marksandspencer.extractor.exception.ExceptionConstants;
+import com.marksandspencer.extractor.exception.KafkaException;
 import com.marksandspencer.extractor.parser.GenericPriceParser;
 import com.marksandspencer.extractor.parser.PriceParserFactory;
 import com.marksandspencer.extractor.unmarshaller.PriceMessageUnmarshaller;
@@ -75,7 +75,7 @@ public class PriceMessageProcessor {
             logger.info("Message successfully read from Kafka");
         } catch (Exception exception) {
             logger.error("Message unsuccessfully read from Kafka", exception);
-            throw new KafkaReadException("Message unsuccessfully read from Kafka", exception, ExceptionConstant.KAFKA_READ_ERROR);
+            throw new KafkaException("Message unsuccessfully read from Kafka", exception, ExceptionConstants.KAFKA_READ_ERROR);
         }
         return message;
     }
