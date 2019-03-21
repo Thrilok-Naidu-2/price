@@ -9,6 +9,7 @@ import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheReposi
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.apache.http.HttpStatus;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
@@ -32,8 +33,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     private static final String priceList_NodeId = "21";
 
     private static final String storeNodeId = "1001";
-
-    private static final int HTTP_CODE_OK = 200;
 
     private String baseUrl = "http://localhost:";
 
@@ -60,6 +59,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     protected abstract String getDataExtractPath();
 
     protected abstract String getDataExtractStorePath();
+
+    protected abstract String getExpectedJsonPath();
 
     @LocalServerPort
     private int port;
@@ -186,7 +187,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                 when()
                         .get(zippedSasUri)
                         .then()
-                        .statusCode(HTTP_CODE_OK).extract().response();
+                        .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);
     }

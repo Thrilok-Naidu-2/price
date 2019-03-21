@@ -2,11 +2,14 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.WholesalePrice;
+import com.marksandspencer.dataextract.helper.FileUtils;
 import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.LocalDate;
@@ -22,6 +25,8 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/wholesale?nodeId=88";
 
+    private static final String EXPECTED_JSON = "wholeSale_extract.json";
+
     @Autowired
     private WholesalePriceRepository wholesalePriceRepository;
 
@@ -32,9 +37,15 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
         return DATA_EXTRACT_PATH;
     }
 
+    @Override
+    protected String getExpectedJsonPath() {
+        return EXPECTED_JSON;
+    }
+
+
     protected void createTestPrices(final int number, final String idBase, final Collection<WholesalePrice> wholesalePrices) {
         for (int index = 0; index < number; index++) {
-            wholesalePrice = PriceFactory.createDefaultWholesalePrice(idBase + (index + 1), LocalDate.now().plusDays(2), PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+            wholesalePrice = PriceFactory.createDefaultWholesalePrice(idBase + (index + 1), LocalDate.of(2019,03,8).plusDays(2), PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             wholesalePriceRepository.save(wholesalePrice);
             wholesalePrices.add(wholesalePrice);
         }
@@ -51,6 +62,13 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
         List<WholesalePrice> wholesalePrices = wholesalePriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice mappedPrice = PriceMapper.mapWholesalePrice(wholesalePrices.get(0));
         assertTrue((asList(prices).contains(mappedPrice)));
+    }
+
+    @Override
+    protected void assertContentValues(String blobContent) {
+        String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
+
     }
 
 }
