@@ -7,7 +7,8 @@ public class KafkaException extends RuntimeException {
     public KafkaException(){
 
     }
-    public KafkaException( final String message,final Throwable cause, String errorCode) {
+
+    public KafkaException( final String message, final Throwable cause, String errorCode) {
         super(message);
         this.errorCode = errorCode;
     }

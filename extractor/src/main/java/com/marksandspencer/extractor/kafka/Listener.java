@@ -34,18 +34,17 @@ public class Listener {
 
     @KafkaListener(topics = "#{kafkaTopics.getTopics()}")
     public void consumeMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
-       try {
-           priceMessageHandler.handleMessage(record);
-           acknowledgment.acknowledge();
-           latch.countDown();
-       }
-       catch (KafkaException exception){
-           if(exception.getErrorCode().equals(ExceptionConstants.KAFKA_READ_ERROR)) {
-               logger.warn(exception.getMessage());
-               acknowledgment.acknowledge();
-               latch.countDown();
-           }
-       }
+        try {
+            priceMessageHandler.handleMessage(record);
+            acknowledgment.acknowledge();
+            latch.countDown();
+        } catch (KafkaException exception) {
+            if (exception.getErrorCode().equals(ExceptionConstants.KAFKA_READ_ERROR)) {
+                logger.warn(exception.getMessage());
+                acknowledgment.acknowledge();
+                latch.countDown();
+            }
+        }
     }
 
 }
