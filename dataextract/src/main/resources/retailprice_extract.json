@@ -14,8 +14,8 @@
                         "amount":"10090",
                         "conditionType":"TPR",
                         "conditionTypeSap":"VKP0",
-                        "validFrom":"2018-11-25",
-                        "validTo":"2019-03-06",
+                        "validFrom":"2018-11-29",
+                        "validTo":"2019-03-10",
                         "markdownIndicator":false,
                         "unitQty":0
                      }
@@ -40,8 +40,8 @@
                         "amount":"10090",
                         "conditionType":"TPR",
                         "conditionTypeSap":"VKP0",
-                        "validFrom":"2018-11-25",
-                        "validTo":"2019-03-06",
+                        "validFrom":"2018-11-29",
+                        "validTo":"2019-03-10",
                         "markdownIndicator":false,
                         "unitQty":0
                      }
@@ -66,8 +66,8 @@
                         "amount":"10090",
                         "conditionType":"TPR",
                         "conditionTypeSap":"VKP0",
-                        "validFrom":"2018-11-25",
-                        "validTo":"2019-03-06",
+                        "validFrom":"2018-11-29",
+                        "validTo":"2019-03-10",
                         "markdownIndicator":false,
                         "unitQty":0
                      }
