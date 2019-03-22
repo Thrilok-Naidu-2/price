@@ -130,10 +130,16 @@ public class PriceFactory {
 		priceByUnitOfPrice.setActive(true);
 		priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
 
+		final PriceByUnitOfPrice priceByUnitOfPriceKgm = new PriceByUnitOfPrice();
+		priceByUnitOfPrice.setActive(false);
+		priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.KGM);
+
 		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(validToDate, startDate, ConditionType, conditionTypeSap);
 
 		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceKgm.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		priceByUnitOfPriceList.add(priceByUnitOfPriceKgm);
 		return priceByUnitOfPriceList;
 	}
 
