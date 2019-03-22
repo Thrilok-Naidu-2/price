@@ -75,7 +75,7 @@ public class PriceMessageProcessor {
             logger.info("Message successfully read from Kafka");
         } catch (Exception exception) {
             logger.error("Message unsuccessfully read from Kafka", exception);
-            throw new KafkaException("Message unsuccessfully read from Kafka" + ", transactionId:" + UUID.randomUUID().toString() + ", offset:" + Objects.toString(Long.valueOf(record.offset()) + ", topic:" + record.topic()), exception, ExceptionConstants.KAFKA_READ_ERROR);
+            throw new KafkaException("Message unsuccessfully read from Kafka" +  ", offset:" + Objects.toString(Long.valueOf(record.offset()) + ", topic:" + record.topic()), exception, ExceptionConstants.KAFKA_READ_ERROR);
         }
         return message;
     }
