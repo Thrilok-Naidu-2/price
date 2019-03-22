@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.handler.PriceMessageHandler;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
@@ -44,6 +45,8 @@ public class Listener {
                 acknowledgment.acknowledge();
                 latch.countDown();
             }
+        } finally {
+            MDC.clear();
         }
     }
 

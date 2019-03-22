@@ -57,26 +57,23 @@ public class PriceMessageProcessor {
                 logger.warn(record.topic() + " : is a filtered topic and the message doesn't contain allowed price list");
             }
 
-        } finally {
-            MDC.clear();
+        } catch (Exception exception) {
+            logger.error("Failed to read message from Kafka", exception);
+            throw new KafkaException("Failed to read message from Kafka", exception, ExceptionConstants.KAFKA_READ_ERROR);
         }
     }
 
     public PriceMessage getMessage(final ConsumerRecord<?, ?> record) {
         PriceMessage message = null;
-        try {
-            MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
-            MDC.put("topic", record.topic());
+        MDC.put("transactionId", UUID.randomUUID().toString());
+        MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
+        MDC.put("topic", record.topic());
 
-            logger.info("Reading message from Kafka");
-            final String xmlMessage = (String) record.value();
-            message = unmarshaller.unmarshal(xmlMessage, record.topic());
-            logger.info("Message successfully read from Kafka");
-        } catch (Exception exception) {
-            logger.error("Failed to read message from Kafka", exception);
-            throw new KafkaException("Failed to read message from Kafka" +  ", offset:" + Objects.toString(Long.valueOf(record.offset()) + ", topic:" + record.topic()), exception, ExceptionConstants.KAFKA_READ_ERROR);
-        }
+        logger.info("Reading message from Kafka");
+        final String xmlMessage = (String) record.value();
+        message = unmarshaller.unmarshal(xmlMessage, record.topic());
+        logger.info("Message successfully read from Kafka");
+
         return message;
     }
 
