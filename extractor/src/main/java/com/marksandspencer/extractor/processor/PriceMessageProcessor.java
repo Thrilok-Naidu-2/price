@@ -74,8 +74,8 @@ public class PriceMessageProcessor {
             message = unmarshaller.unmarshal(xmlMessage, record.topic());
             logger.info("Message successfully read from Kafka");
         } catch (Exception exception) {
-            logger.error("Message unsuccessfully read from Kafka", exception);
-            throw new KafkaException("Message unsuccessfully read from Kafka" +  ", offset:" + Objects.toString(Long.valueOf(record.offset()) + ", topic:" + record.topic()), exception, ExceptionConstants.KAFKA_READ_ERROR);
+            logger.error("Failed to read message from Kafka", exception);
+            throw new KafkaException("Failed to read message from Kafka" +  ", offset:" + Objects.toString(Long.valueOf(record.offset()) + ", topic:" + record.topic()), exception, ExceptionConstants.KAFKA_READ_ERROR);
         }
         return message;
     }
