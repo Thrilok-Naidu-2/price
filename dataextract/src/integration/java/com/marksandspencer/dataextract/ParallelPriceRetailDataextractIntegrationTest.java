@@ -4,11 +4,14 @@ package com.marksandspencer.dataextract;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.helper.FileUtils;
 import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
@@ -27,6 +30,8 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
 
     private static final String DATA_EXTRACT_PATH_STORE_PRICE = "/api/prices/v1/dataextract/retail?nodeId=21&includeStorePrice=true";
 
+    private static final String EXPECTED_JSON = "retailprice_extract.json";
+
     @Autowired
     private RetailPriceRepository retailPriceRepository;
 
@@ -40,6 +45,11 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
         return DATA_EXTRACT_PATH_STORE_PRICE;
     }
 
+    @Override
+    protected String getExpectedJsonPath() {
+        return EXPECTED_JSON;
+    }
+
     protected void assertContentValues(ValidatableResponse blobContent) {
         com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
                 blobContent
@@ -49,6 +59,7 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0));
         assertTrue((asList(prices).contains(mappedPrice)));
+
     }
 
 
@@ -61,6 +72,8 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0));
         assertTrue((asList(prices).contains(mappedPrice)));
+        String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
     }
 
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
