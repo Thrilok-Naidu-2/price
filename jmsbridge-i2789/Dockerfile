@@ -1,4 +1,4 @@
-FROM registry-mainframeservices.platform.mnscorp.net/services/jmsbridge-jmsbridge:1.0.69
+FROM registry-mainframeservices.platform.mnscorp.net/services/jmsbridge-jmsbridge:1.0.81
 
 
 ENV JAVA_OPTS="-Xms1000m -Xmx1000m -Dcom.sun.management.jmxremote"

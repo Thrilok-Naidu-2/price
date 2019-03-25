@@ -3,8 +3,8 @@
 #
 # Previous tag:
 # 12-Feb-2019 Nithin updating the api console transactionid in header
-# 1.0.121
+# 1.0.128
 # Date   Name	Reason
-# 07-Mar-2019 Nithin updating the api console to add promotion id
+# 07-Mar-2019 Rohiini updating the api console to add average amount
 # Deploy tag:
-1.0.128
+1.0.130

@@ -25,3 +25,5 @@
  * trigger extractor build
  * trigger extractor build for MFS-2610
  * triggering new build
+ *triggering build to check average price
+ * Trigger build MFS-2782

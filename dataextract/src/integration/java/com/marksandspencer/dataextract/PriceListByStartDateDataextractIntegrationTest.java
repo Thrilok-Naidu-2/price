@@ -12,6 +12,7 @@ import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.apache.http.HttpStatus;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -32,8 +33,6 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
     private static final String nodeId1 = "21";
 
     private static final String nodeId2 = "05";
-
-    private static final int HTTP_CODE_OK = 200;
 
     private String baseUrl = "http://localhost:";
 
@@ -101,7 +100,7 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
                 when()
                         .get(zippedSasUri)
                         .then()
-                        .statusCode(HTTP_CODE_OK).extract().response();
+                        .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipPriceListByStartDateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);
     }

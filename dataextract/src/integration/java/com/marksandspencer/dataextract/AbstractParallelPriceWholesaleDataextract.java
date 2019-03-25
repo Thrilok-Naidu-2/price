@@ -2,16 +2,20 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
+import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.apache.http.HttpStatus;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
 
+import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 
@@ -31,6 +35,8 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
     private WholesalePrice wholesalePrice;
 
     protected abstract String getDataExtractPath();
+
+    protected abstract String getExpectedJsonPath();
 
     @Autowired
     private ParallelPriceIntegrationTestHelper parallelPriceIntegrationTestHelper;
@@ -71,6 +77,26 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
     }
 
     @Test
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
+        parallelPriceIntegrationTestHelper.startExtraction(requestUrl);
+        parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
+        final ValidatableResponse completedMessage = parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertCompletedResponse(requestUrl);
+        final String zippedSasUri = parallelPriceIntegrationTestHelper.getZippedSasUri(completedMessage);
+        final Response blobContentZipped =
+                when()
+                        .get(zippedSasUri)
+                        .then()
+                        .statusCode(HttpStatus.SC_OK).extract().response();
+        String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
+        assertContentValues(blobContent);
+    }
+
+    protected abstract void assertContentValues(String blobContent);
+
+    protected abstract void assertContentValues(ValidatableResponse blobContent);
+
+    @Test
     public void testEmptyCollection() {
         clearUpTestFixure();
         long numOfRetailPricesBeforeTest = wholesalePriceRepository.count();
@@ -89,5 +115,5 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
 
     protected abstract void createTestPrices(final int number, final String idBase, final Collection<WholesalePrice> wholesalePrices);
 
-    protected abstract void assertContentValues(ValidatableResponse blobContent);
+
 }

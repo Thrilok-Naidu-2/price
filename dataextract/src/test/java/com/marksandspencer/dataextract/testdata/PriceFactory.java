@@ -37,7 +37,7 @@ public class PriceFactory {
 
 	public static List<RetailPrice> buildRetailPriceDataAsList() {
 
-		LocalDate today = LocalDate.now();
+		LocalDate today = LocalDate.of(2019, 03, 8);
 
 		LocalDate historicEndDate = today.minusDays(2);
 
@@ -52,7 +52,7 @@ public class PriceFactory {
 
 	public static List<Price> buildWholesalePriceDataAsList() {
 
-		LocalDate today = LocalDate.now();
+		LocalDate today = LocalDate.of(2019, 03, 8);
 
 		LocalDate historicEndDate = today.minusDays(2);
 
@@ -75,10 +75,10 @@ public class PriceFactory {
 
 	public static RetailPrice createDefaultRetailPrice(final String productId, LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
-		LocalDate startDate = LocalDate.now();
+		LocalDate startDate = LocalDate.of(2019, 03, 8);
 		startDate = startDate.minusDays(99);
 
-		LocalDate lastUpdated = LocalDate.now();
+		LocalDate lastUpdated = LocalDate.of(2019, 03, 8);
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
@@ -101,11 +101,11 @@ public class PriceFactory {
 
 	public static WholesalePrice createDefaultWholesalePrice(final String productId, LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
-		LocalDate startDate = LocalDate.now();
+		LocalDate startDate = LocalDate.of(2019, 03, 8);
 
 		startDate = startDate.minusDays(99);
 
-		LocalDate lastUpdated = LocalDate.now();
+		LocalDate lastUpdated = LocalDate.of(2019, 03, 8);
 
 
 		final WholesalePrice price = new WholesalePrice();
@@ -166,11 +166,11 @@ public class PriceFactory {
 
 	public static RetailPrice createPriceListPriceAndStorePrice(final String productId, final String priceListId, final String storeNodeId, final LocalDate lastUpdated, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
-		LocalDate startDate = LocalDate.now();
+		LocalDate startDate = LocalDate.of(2019, 03, 8);
 
 		startDate = startDate.minusDays(99);
 
-		LocalDate validToDate = LocalDate.now().plusDays(2);
+		LocalDate validToDate = LocalDate.of(2019, 03, 8).plusDays(2);
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
@@ -193,12 +193,12 @@ public class PriceFactory {
 
 	public static RetailPrice createSinglePriceListPrice(final String productId, String nodeId, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
-		LocalDate startDate = LocalDate.now();
+		LocalDate startDate = LocalDate.of(2019, 03, 8);
 		startDate = startDate.minusDays(99);
 
-		LocalDate validToDate = LocalDate.now().plusDays(2);
+		LocalDate validToDate = LocalDate.of(2019, 03, 8).plusDays(2);
 
-		LocalDate lastUpdated = LocalDate.now();
+		LocalDate lastUpdated = LocalDate.of(2019, 03, 8);
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
@@ -234,11 +234,11 @@ public class PriceFactory {
 
 	public static RetailPrice createSalesOrgPriceListPrice(final String productId, LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
-		LocalDate startDate = LocalDate.now();
+		LocalDate startDate = LocalDate.of(2019, 03, 8);
 
 		startDate = startDate.minusDays(99);
 
-		LocalDate lastUpdated = LocalDate.now();
+		LocalDate lastUpdated = LocalDate.of(2019, 03, 8);
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
