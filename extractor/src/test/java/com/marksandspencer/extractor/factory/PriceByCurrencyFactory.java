@@ -27,7 +27,6 @@ public class PriceByCurrencyFactory {
 		return buildPriceByCurrency(currency, vkp0PriceInfoList, Collections.emptyList(), vkp0PriceInfoList);
 	}
 
-
 	public static PriceByCurrency buildPriceByCurrency(final String currency, final PriceInfo... priceInfos) {
 		return buildPriceByCurrency(currency, Arrays.asList(priceInfos));
 	}
@@ -39,6 +38,8 @@ public class PriceByCurrencyFactory {
 	public static PriceByCurrency buildPriceByCurrency(final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList) {
 		return buildPriceByCurrency(CURRENCY_DEFAULT, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
 	}
+
+
 
 
 	public static PriceByCurrency buildPriceByCurrencyForMergedPriceInfo(final String currency, final List<PriceInfo> mergedPriceInfo, final List<PriceInfo> priceInfoList) {

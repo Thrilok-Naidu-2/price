@@ -35,6 +35,8 @@ public final class PriceValues {
 
     public static final Instant CREATED_TIMESTAMP = InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP_STRING);
 
+    public static final Instant CREATED_TIMESTAMP_START_OF_2016 = InstantUtils.fromIsoDateTime("2016-01-01T00:00:00Z");
+
     public static final Instant CREATED_TIMESTAMP_START_OF_2017 = InstantUtils.fromIsoDateTime("2017-01-01T00:00:00Z");
 
     public static final Instant CREATED_TIMESTAMP_START_OF_2018 = InstantUtils.fromIsoDateTime("2018-01-01T00:00:00Z");
@@ -138,6 +140,8 @@ public final class PriceValues {
     public static final String AVERAGE_AMOUNT = "2.5";
 
     public static final String AVERAGE_AMOUNT1 = "30.0";
+
+    public static final String AVERAGE_AMOUNT2 = "10.00";
 
     public static final String AMOUNT_TPR = "13.00";
 
