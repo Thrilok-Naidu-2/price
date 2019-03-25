@@ -76,6 +76,11 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
         JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
     }
 
+    protected void assertMultiUomContentValues(String blobContent) throws IOException {
+        String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
+    }
+
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
         for (int index = 0; index < number; index++) {
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
@@ -91,4 +96,12 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
             retailPriceRepository.save(price);
         }
     }
+
+    protected void createMultiUomTestPrices(final int number, final String idBase, String nodeId) {
+        for (int index = 0; index < number; index++) {
+            RetailPrice price = PriceFactory.createSinglePriceListMultiUomPrice(idBase + (index + 1), nodeId, null, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+            retailPriceRepository.save(price);
+        }
+    }
+
 }

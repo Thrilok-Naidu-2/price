@@ -116,6 +116,10 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         createTestStorePricesAndRetailPrice(NUM_OF_RETAIL_PRICES, STORE_ID_BASE, nodeId, storeNodeId);
     }
 
+    protected void buildTestFixtureForMultiUomPrice(String nodeId, String storeNodeId) {
+        createMultiUomTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, nodeId);
+    }
+
     private void deleteTestPrices() {
         retailPriceRepository.deleteAll();
     }
@@ -176,6 +180,25 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         assertContentValues(blobContent);
     }
 
+    @Test //need to fix the bug
+    public void shouldProvideValidBlobUrlForMulitUomPriceInCompletedMessage() throws IOException {
+        deleteTestPrices(); //clearing up the price collection
+        buildTestFixtureForMultiUomPrice(nodeId, storeNodeId);
+        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
+        parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
+        parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
+        final ValidatableResponse completedMessage = parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertCompletedResponse(retailRequestUrl);
+        final String zippedSasUri = parallelPriceIntegrationTestHelper.getZippedSasUri(completedMessage);
+        final Response blobContentZipped =
+                when()
+                        .get(zippedSasUri)
+                        .then()
+                        .statusCode(HttpStatus.SC_OK).extract().response();
+        String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
+        assertMultiUomContentValues(blobContent);
+    }
+
+
     @Test
     public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
@@ -197,9 +220,13 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     protected abstract void assertContentValues(String blobContent) throws IOException;
 
+    protected abstract void assertMultiUomContentValues(String blobContent) throws IOException;
+
     protected abstract void createTestPrices(final int number, final String idBase, String nodeId);
 
     protected abstract void createTestStorePricesAndRetailPrice(final int number, final String idBase, final String nodeId, final String storeId);
+
+    protected abstract void createMultiUomTestPrices(final int number, final String idBase, final String nodeId);
 
     private void populateCacheCollection() {
         populateGlnToPriceListCache();
