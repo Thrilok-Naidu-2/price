@@ -1816,6 +1816,7 @@ public class OutOfSequencePriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 
 	}
+
 	public static Price buildPriceWithDifferentCurrencyTypeThanExisting() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrencies(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(

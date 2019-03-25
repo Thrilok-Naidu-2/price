@@ -80,8 +80,8 @@
             <UnitTypeCode>CW</UnitTypeCode>
             <UoM>
                 <UoM>DIS</UoM>
-                <BUoMConvNumerator>1</BUoMConvNumerator>
-                <BUoMConvDenominator>1</BUoMConvDenominator>
+                <BUoMConvNumerator>1000</BUoMConvNumerator>
+                <BUoMConvDenominator>1600</BUoMConvDenominator>
                 <Length>0.000</Length>
                 <Width>0.000</Width>
                 <Height>0.000</Height>
@@ -91,8 +91,8 @@
             </UoM>
             <UoM>
                 <UoM>KGM</UoM>
-                <BUoMConvNumerator>1</BUoMConvNumerator>
-                <BUoMConvDenominator>1</BUoMConvDenominator>
+                <BUoMConvNumerator>1800</BUoMConvNumerator>
+                <BUoMConvDenominator>1000</BUoMConvDenominator>
                 <Length>0.000</Length>
                 <Width>0.000</Width>
                 <Height>0.000</Height>

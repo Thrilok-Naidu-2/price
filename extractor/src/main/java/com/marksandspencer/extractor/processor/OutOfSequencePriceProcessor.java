@@ -94,56 +94,21 @@ public class OutOfSequencePriceProcessor {
 			} else {
 				currency = newPriceByCurrencyList.stream().filter(priceByCurrency -> !priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().toString();
 			}
-			//final List<PriceInfo> updatedVkp0Dates;
-			//final List<PriceInfo> updatedVka0Dates;
-			//if (existingPriceByCurrencyList.size() == 1) {
-				for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
-					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency, reconciliationData);
-				}
-				//for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
-					//createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency);
-//					updatedVkp0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVkp0PriceInfoList(), tempNewPriceByCurrency.getVkp0PriceInfoList(), true);
-//					updatedVka0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVka0PriceInfoList(), tempNewPriceByCurrency.getVka0PriceInfoList(), false);
-//					tempNewPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-//					tempNewPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-		//			createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency, reconciliationData);
 
-				//}
-		//	} else {
-//				if (newPriceByCurrency != null) {
-
-			//		createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency, reconciliationData);
-
-//					if(existingPriceByCurrency.getCurrency().equals(newPriceByCurrency.getCurrency())) {
-//						updatedVkp0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
-//						updatedVka0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
-//
-//					}
-//					else {
-//						updatedVkp0Dates = newPriceByCurrency.getVkp0PriceInfoList();
-//						updatedVka0Dates = newPriceByCurrency.getVka0PriceInfoList();
-//					}
-//
-//
-//
-//					newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-//					newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-//
-//					updatedPriceByCurrencyList.add(newPriceByCurrency);
-
-//				} else {
-//					updatedPriceByCurrencyList.add(existingPriceByCurrency);
-//				}
+			for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
+				createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency, reconciliationData);
 			}
-			if (isDifferentCurrencyType) {
-				MDC.put("currency", currency);
-				if ( null !=  newPriceByCurrencyList && newPriceByCurrencyList.size() > 0 && null != newPriceByCurrencyList.get(0).getMergedPriceInfoList() && newPriceByCurrencyList.get(0).getMergedPriceInfoList().size() > 0) {
-					MDC.put("createdTime", "" + newPriceByCurrencyList.get(0).getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
-				}
-				logger.warn("Prices with currency type different from the existing currency type found");
-				MDC.remove("currency");
-				MDC.remove("createdTime");
+
+		}
+		if (isDifferentCurrencyType) {
+			MDC.put("currency", currency);
+			if (null != newPriceByCurrencyList && newPriceByCurrencyList.size() > 0 && null != newPriceByCurrencyList.get(0).getMergedPriceInfoList() && newPriceByCurrencyList.get(0).getMergedPriceInfoList().size() > 0) {
+				MDC.put("createdTime", "" + newPriceByCurrencyList.get(0).getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
 			}
+			logger.warn("Prices with currency type different from the existing currency type found");
+			MDC.remove("currency");
+			MDC.remove("createdTime");
+		}
 
 		return updatedPriceByCurrencyList;
 	}
@@ -165,33 +130,6 @@ public class OutOfSequencePriceProcessor {
 			checkAndAddToList(newPriceByCurrency, updatedPriceByCurrencyList);
 
 		}
-//		if(existingPriceByCurrency.getCurrency().equals(newPriceByCurrency.getCurrency())) {
-//			updatedVkp0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
-//			updatedVka0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
-//			newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-//			newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-//			if(updatedPriceByCurrencyList.contains(existingPriceByCurrency)) {
-//				updatedPriceByCurrencyList.remove(existingPriceByCurrency);
-//			}
-//			updatedPriceByCurrencyList.add(newPriceByCurrency);
-//		}
-//		else {
-////			updatedVkp0Dates = newPriceByCurrency.getVkp0PriceInfoList();
-////			updatedVka0Dates = newPriceByCurrency.getVka0PriceInfoList();
-//			checkAndAddToList(newPriceByCurrency, updatedPriceByCurrencyList);
-//			if(!updatedPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().isPresent()) {
-//				checkAndAddToList(existingPriceByCurrency, updatedPriceByCurrencyList);
-//			}
-//
-//		}
-
-		//final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
-		//final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
-
-//		newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-//		newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-
-//		updatedPriceByCurrencyList.add(newPriceByCurrency);
 	}
 
 	private boolean checkIfCurrencyDoesNotExistInExistingPriceList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency) {
