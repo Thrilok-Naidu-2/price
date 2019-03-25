@@ -58,8 +58,11 @@ public class PriceMessageProcessor {
             }
 
         } catch (Exception exception) {
-            logger.error("Failed to read message from Kafka", exception);
+            logger.warn("Failed to read message from Kafka");
+            logger.error("Exception:", exception);
             throw new KafkaException("Failed to read message from Kafka", exception, ExceptionConstants.KAFKA_READ_ERROR);
+        } finally {
+            MDC.clear();
         }
     }
 
