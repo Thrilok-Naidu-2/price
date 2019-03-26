@@ -74,7 +74,7 @@ public class PriceHelper {
 			}
 			List<PriceInfo> mergedPriceInfoList = processVkp0(vkp0priceInfo, tempVka0List, updatedMergedPriceInfoList);
 
-		    updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
 
 			updatedMergedPriceInfoList.addAll(pastDatesList);
 			updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
@@ -352,22 +352,13 @@ public class PriceHelper {
 			} else {
 				currency = newPriceByCurrencyList.stream().filter(priceByCurrency -> !priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().toString();
 			}
-			if (existingPriceByCurrencyList.size() == 1) {
-				for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
-					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency);
-				}
-			} else {
-				if (newPriceByCurrency != null) {
-					createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
-				} else {
-					updatedPriceByCurrencyList.add(existingPriceByCurrency);
-				}
+			for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
+				createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency);
 			}
-
 		}
 		if (isDifferentCurrencyType) {
 			MDC.put("currency", currency);
-			if ( null !=  newPriceByCurrencyList && newPriceByCurrencyList.size() > 0 && null != newPriceByCurrencyList.get(0).getMergedPriceInfoList() && newPriceByCurrencyList.get(0).getMergedPriceInfoList().size() > 0) {
+			if (null != newPriceByCurrencyList && newPriceByCurrencyList.size() > 0 && null != newPriceByCurrencyList.get(0).getMergedPriceInfoList() && newPriceByCurrencyList.get(0).getMergedPriceInfoList().size() > 0) {
 				MDC.put("createdTime", "" + newPriceByCurrencyList.get(0).getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
 			}
 			logger.warn("Prices with currency type different from the existing currency type found");
@@ -378,13 +369,42 @@ public class PriceHelper {
 	}
 
 	private void createPriceByCurrencyList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency, final PriceByCurrency newPriceByCurrency) {
-		final List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
-		final List<PriceInfo> updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
+		final List<PriceInfo> updatedVkp0Dates;
+		final List<PriceInfo> updatedVka0Dates;
+		if (existingPriceByCurrency.getCurrency().equals(newPriceByCurrency.getCurrency())) {
+			updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
+			updatedVka0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
+			newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
+			newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
+			removeFromListIfExists(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
+			updatedPriceByCurrencyList.add(newPriceByCurrency);
+		} else {
+			if (checkIfCurrencyDoesNotExistInExistingPriceList(updatedPriceByCurrencyList, existingPriceByCurrency)) {
+				checkAndAddToList(existingPriceByCurrency, updatedPriceByCurrencyList);
+			}
+			checkAndAddToList(newPriceByCurrency, updatedPriceByCurrencyList);
 
-		newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-		newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
+		}
 
-		updatedPriceByCurrencyList.add(newPriceByCurrency);
+	}
+
+	private boolean checkIfCurrencyDoesNotExistInExistingPriceList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency) {
+		return !updatedPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().isPresent();
+	}
+
+	private void removeFromListIfExists(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency, final PriceByCurrency newPriceByCurrency) {
+		if (updatedPriceByCurrencyList.contains(existingPriceByCurrency)) {
+			updatedPriceByCurrencyList.remove(existingPriceByCurrency);
+		}
+		if (updatedPriceByCurrencyList.contains(newPriceByCurrency)) {
+			updatedPriceByCurrencyList.remove(newPriceByCurrency);
+		}
+	}
+
+	private void checkAndAddToList(PriceByCurrency priceByCurrency, List<PriceByCurrency> updatedPriceByCurrencyList) {
+		if (!updatedPriceByCurrencyList.contains(priceByCurrency)) {
+			updatedPriceByCurrencyList.add(priceByCurrency);
+		}
 	}
 
 	public List<PriceHierarchy> filterByNodeId(final Price price, final String nodeId) {
@@ -419,9 +439,9 @@ public class PriceHelper {
 	public void logErrorMessage(String overlappingPricesFoundMessage, PriceInfo priceInfo) {
 		logMessageInMdc(priceInfo);
 		logger.warn(overlappingPricesFoundMessage + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
-				+ EMPTY_STRING + priceInfo.getValidTo() + EMPTY_STRING );
+				+ EMPTY_STRING + priceInfo.getValidTo() + EMPTY_STRING);
 	}
- 
+
 	private void removeMessageFromMdc() {
 		MDC.remove("PreviousPriceValidFrom");
 		MDC.remove("PreviousPriceValidTo");
