@@ -46,7 +46,6 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		assertActualIsExpected();
 	}
 
-	//todo
 	@Test
 	public void shouldSaveMessageWithMixedUpCurrencies() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_INITIAL);
@@ -59,7 +58,6 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		assertActualIsExpected();
 	}
 
-	//todo
 	@Test
 	public void shouldSaveMessageWithMixedUpCurrenciesWhenNoExistingPriceExists() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES);
@@ -71,7 +69,6 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		assertActualIsExpected();
 	}
 
-	//todo
 	@Test
 	public void shouldSaveMessageWithMixedUpCurrenciesWithExistingPriceInGbp() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_INITIAL_GBP);
@@ -83,7 +80,6 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		assertActualIsExpected();
 	}
 
-	//todo
 	@Test
 	public void shouldSaveMessageUpdatedWithMixedUpCurrenciesWithExistingPriceInGbp() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_INITIAL_GBP);
