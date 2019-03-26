@@ -81,6 +81,7 @@ public class OutOfSequenceMulticurrencyPriceAcceptanceTest extends AbstractPrice
 
 		assertActualIsExpected();
 	}
+
 	@Test
 	public void shouldSaveMessagesWithSingleCurrencyAndExistingMultipleCurrencies() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE_UPDATED);
