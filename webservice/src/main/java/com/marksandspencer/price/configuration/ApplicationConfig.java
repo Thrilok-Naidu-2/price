@@ -1,7 +1,6 @@
 package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.eventhub.service.EventHubService;
 import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
@@ -39,7 +38,7 @@ import java.util.List;
 @EnableSpringDataWebSupport
 @PropertySource(value = "classpath:/price.properties", ignoreResourceNotFound = true)
 @Order(0)
-@ComponentScan("com.marksandspencer.utils.middleware")
+@ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.kafkaeventhub" })
 public class ApplicationConfig implements WebMvcConfigurer {
 
 	/**
@@ -60,26 +59,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${price.uuid.key:x-transaction-id}")
 	private String appUuidKey;
 
-	public String getCollectionName() {
-		return collectionName;
-	}
-
-	public String getWholesalePriceCollectionName() {
-		return wholesalePriceCollectionName;
-	}
-
-	public boolean isSendAdminPriceLabelChangeEvent() {
-		return sendAdminPriceLabelChangeEvent;
-	}
-
-	@Bean
-	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
-										   @Value("${eventhub.sasKeyName}") final String sasKeyName,
-										   @Value("${eventhub.nameSpaceName}") final String nameSpaceName,
-										   @Value("${eventhub.eventHubName}") final String eventHubName) {
-		return new EventHubService(sasKey, sasKeyName, nameSpaceName, eventHubName, null);
-	}
-
+	@Value("${spring.data.mongodb.kafkaEventHistoryCollectionName}")
+	private String kafkaEventHistoryCollectionName;
 
 	@Override
 	public void addResourceHandlers(final ResourceHandlerRegistry registry) {
@@ -171,6 +152,19 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
 	}
 
+	public String getCollectionName() {
+		return collectionName;
+	}
 
+	public String getWholesalePriceCollectionName() {
+		return wholesalePriceCollectionName;
+	}
 
+	public boolean isSendAdminPriceLabelChangeEvent() {
+		return sendAdminPriceLabelChangeEvent;
+	}
+
+	public String getKafkaEventHistoryCollectionName() {
+		return kafkaEventHistoryCollectionName;
+	}
 }
