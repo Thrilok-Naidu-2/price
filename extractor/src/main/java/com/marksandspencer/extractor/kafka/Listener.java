@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor.kafka;
 
+import com.marksandspencer.extractor.exception.ExceptionConstants;
+import com.marksandspencer.extractor.exception.KafkaException;
 import com.marksandspencer.extractor.handler.PriceMessageHandler;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,9 +30,16 @@ public class Listener {
 
     @KafkaListener(topics = "#{kafkaTopics.getTopics()}")
     public void consumeMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
-        priceMessageHandler.handleMessage(record);
-        acknowledgment.acknowledge();
-        latch.countDown();
+        try {
+            priceMessageHandler.handleMessage(record);
+            acknowledgment.acknowledge();
+            latch.countDown();
+        } catch (KafkaException exception) {
+            if (exception.getErrorCode().equals(ExceptionConstants.KAFKA_READ_ERROR)) {
+                acknowledgment.acknowledge();
+                latch.countDown();
+            }
+        }
     }
 
 }
