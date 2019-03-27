@@ -8,6 +8,10 @@
 			"type": "string",
 			"maxLength": 18
 		},
+"legacyProductId": {
+			"description": "This is the legacy UPC id used as the unique key for the product in legacy application. Mapping I0020/AssortmentList/UOM/EAN-UPC/IntlArticleNo, where UOM.UoM = AssortmentList.BaseUoM",
+			"type": "string"
+		},
 		"nodeId": {
 			"description": "Node within the level (Location) where the price is active - store/website, PriceList or Sales Org. Assumptions: node IDs across GLNs, Sales orgs and price lists are unique - i.e GLNs 13 char, sales org 4 char, price list max 3 char",
 			"type": "string",
