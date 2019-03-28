@@ -195,7 +195,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                         .then()
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
-        assertMultiUomContentValues(blobContent);
+        assertActualIsExpected(blobContent);
     }
 
 
@@ -220,7 +220,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     protected abstract void assertContentValues(String blobContent) throws IOException;
 
-    protected abstract void assertMultiUomContentValues(String blobContent) throws IOException;
+    protected abstract void assertActualIsExpected(String blobContent) throws IOException;
 
     protected abstract void createTestPrices(final int number, final String idBase, String nodeId);
 

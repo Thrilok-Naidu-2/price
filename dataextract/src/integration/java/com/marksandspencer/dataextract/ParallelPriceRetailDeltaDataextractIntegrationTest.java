@@ -110,7 +110,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
         }
     }
 
-    protected void assertMultiUomContentValues(String blobContent) throws IOException {
+    protected void assertActualIsExpected(String blobContent) throws IOException {
         String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
         JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
     }

@@ -140,13 +140,17 @@ public class PriceFactory {
 	private static List<PriceByUnitOfPrice> createMultiPriceByUnitOfPriceList(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 
+		final PriceByUnitOfPrice priceByUnitOfPriceKgm = new PriceByUnitOfPrice();
+		priceByUnitOfPriceKgm.setActive(false);
+		priceByUnitOfPriceKgm.setUnitOfPrice(PriceEnums.UnitOfPrice.KGM);
+
 		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
 		priceByUnitOfPrice.setActive(true);
 		priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
 
-		final PriceByUnitOfPrice priceByUnitOfPriceKgm = new PriceByUnitOfPrice();
-		priceByUnitOfPriceKgm.setActive(false);
-		priceByUnitOfPriceKgm.setUnitOfPrice(PriceEnums.UnitOfPrice.KGM);
+		final PriceByUnitOfPrice priceByUnitOfPriceLtr = new PriceByUnitOfPrice();
+		priceByUnitOfPriceLtr.setActive(false);
+		priceByUnitOfPriceLtr.setUnitOfPrice(PriceEnums.UnitOfPrice.LTR);
 
 		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(validToDate, startDate, ConditionType, conditionTypeSap);
 
@@ -154,6 +158,7 @@ public class PriceFactory {
 		priceByUnitOfPriceKgm.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		priceByUnitOfPriceList.add(priceByUnitOfPriceKgm);
+		priceByUnitOfPriceList.add(priceByUnitOfPriceLtr);
 		return priceByUnitOfPriceList;
 	}
 
