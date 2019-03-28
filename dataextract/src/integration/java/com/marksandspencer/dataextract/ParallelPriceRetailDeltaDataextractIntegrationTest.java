@@ -101,4 +101,17 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
         }
     }
 
+    protected void createMultiUomTestPrices(final int number, final String idBase, String nodeId) {
+        LocalDate dateAfter = LocalDate.parse("2018-08-31");
+        for (int index = 0; index < number; index++) {
+            dateAfter = dateAfter.plusDays(index);
+            RetailPrice price = PriceFactory.createSinglePriceListMultiUomPrice(idBase + (index + 1), nodeId, dateAfter, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+            retailPriceRepository.save(price);
+        }
+    }
+
+    protected void assertActualIsExpected(String blobContent) throws IOException {
+        String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
+        JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
+    }
 }

@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.exception.ExceptionConstants;
+import com.marksandspencer.extractor.exception.KafkaException;
 import com.marksandspencer.extractor.parser.GenericPriceParser;
 import com.marksandspencer.extractor.parser.PriceParserFactory;
 import com.marksandspencer.extractor.unmarshaller.PriceMessageUnmarshaller;
@@ -55,6 +57,10 @@ public class PriceMessageProcessor {
                 logger.warn(record.topic() + " : is a filtered topic and the message doesn't contain allowed price list");
             }
 
+        } catch (Exception exception) {
+            logger.warn("Failed to read message from Kafka");
+            logger.error("Exception:", exception);
+            throw new KafkaException("Failed to read message from Kafka", exception, ExceptionConstants.KAFKA_READ_ERROR);
         } finally {
             MDC.clear();
         }
@@ -62,19 +68,15 @@ public class PriceMessageProcessor {
 
     public PriceMessage getMessage(final ConsumerRecord<?, ?> record) {
         PriceMessage message = null;
-        try {
-            MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
-            MDC.put("topic", record.topic());
+        MDC.put("transactionId", UUID.randomUUID().toString());
+        MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
+        MDC.put("topic", record.topic());
 
-            logger.info("Reading message from Kafka");
-            final String xmlMessage = (String) record.value();
-            message = unmarshaller.unmarshal(xmlMessage, record.topic());
-            logger.info("Message successfully read from Kafka");
-        } catch (Exception exception) {
-            logger.error("Message unsuccessfully read from Kafka", exception);
-            throw new RuntimeException("Message unsuccessfully read from Kafka", exception);
-        }
+        logger.info("Reading message from Kafka");
+        final String xmlMessage = (String) record.value();
+        message = unmarshaller.unmarshal(xmlMessage, record.topic());
+        logger.info("Message successfully read from Kafka");
+
         return message;
     }
 

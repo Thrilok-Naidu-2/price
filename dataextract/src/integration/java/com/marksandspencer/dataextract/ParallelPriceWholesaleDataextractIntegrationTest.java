@@ -45,7 +45,7 @@ public class ParallelPriceWholesaleDataextractIntegrationTest extends AbstractPa
 
     protected void createTestPrices(final int number, final String idBase, final Collection<WholesalePrice> wholesalePrices) {
         for (int index = 0; index < number; index++) {
-            wholesalePrice = PriceFactory.createDefaultWholesalePrice(idBase + (index + 1), LocalDate.of(2019,03,8).plusDays(2), PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+            wholesalePrice = PriceFactory.createDefaultWholesalePrice(idBase + (index + 1), LocalDate.of(2019, 03, 8).plusDays(2), PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             wholesalePriceRepository.save(wholesalePrice);
             wholesalePrices.add(wholesalePrice);
         }

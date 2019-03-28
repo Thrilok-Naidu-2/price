@@ -10,6 +10,10 @@
 					"type": "string",
 					"maxLength": 18
 				},
+				"legacyProductId": {
+					"description": "This is the legacy UPC id used as the unique key for the product in legacy application (introduced as cloud strategy has change to lift and shift, rather than refactor). Mapping I0020/AssortmentList/UOM/EAN-UPC/IntlArticleNo, where UOM.UoM = AssortmentList.BaseUoM",
+					"type": "string"
+				},
 				"priceHierarchies": {
 					"description": "A product may have different prices in different stores, price Lists or organisations. Defined in Middleware Table 031 (price lists) and 032 (company codes)",
 					"type": "array",
