@@ -32,6 +32,12 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
+	public static Price buildMulticurrencyPriceWithReversedOrder() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
+				Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build()));
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
 	public static Price buildMulticurrencyPriceWithoutMergedPriceInfo() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchyWithoutMergedPriceInfo(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build()));
@@ -93,7 +99,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildMixedCurrenciesWithExistingPriceInGbp() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrencies(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.CURRENCY_EUR,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrenciesWithExistingPriceInGbp(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.CURRENCY_EUR,
 				Arrays.asList(
 						new PriceInfoBuilder()
 								.isMulticurrencyPrice()
@@ -269,7 +275,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildUpdatedMulticurrencyPriceWithDifferentDateRanges() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrencies(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(
 						new PriceInfoBuilder()
 								.validFrom(PriceValues.START_OF_2020)
@@ -324,7 +330,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildPriceWithDifferentCurrencyTypeThanExisting() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrenciesWithExistingPriceInGbp(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrencies(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(
 						new PriceInfoBuilder()
 								.validFrom(PriceValues.START_OF_2017)
