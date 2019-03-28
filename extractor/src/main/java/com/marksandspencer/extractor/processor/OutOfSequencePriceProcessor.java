@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -84,25 +85,72 @@ public class OutOfSequencePriceProcessor {
 
 	private List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, ReconciliationData reconciliationData) {
 		final List<PriceByCurrency> updatedPriceByCurrencyList = new ArrayList<>();
+		boolean isDifferentCurrencyType = true;
+		String currency = "";
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
 			final PriceByCurrency newPriceByCurrency = newPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().orElse(null);
 			if (newPriceByCurrency != null) {
-
-				final List<PriceInfo> updatedVkp0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
-
-				final List<PriceInfo> updatedVka0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
-
-				newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
-				newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-
-				updatedPriceByCurrencyList.add(newPriceByCurrency);
-
+				isDifferentCurrencyType = false;
 			} else {
-				updatedPriceByCurrencyList.add(existingPriceByCurrency);
+				currency = newPriceByCurrencyList.stream().filter(priceByCurrency -> !priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().toString();
 			}
+
+			for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
+				createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency, reconciliationData);
+			}
+
 		}
+		if (isDifferentCurrencyType) {
+			MDC.put("currency", currency);
+			if (null != newPriceByCurrencyList && newPriceByCurrencyList.size() > 0 && null != newPriceByCurrencyList.get(0).getMergedPriceInfoList() && newPriceByCurrencyList.get(0).getMergedPriceInfoList().size() > 0) {
+				MDC.put("createdTime", "" + newPriceByCurrencyList.get(0).getMergedPriceInfoList().get(0).getReconciliationData().getLastUpdated());
+			}
+			logger.warn("Prices with currency type different from the existing currency type found");
+			MDC.remove("currency");
+			MDC.remove("createdTime");
+		}
+
 		return updatedPriceByCurrencyList;
 	}
+
+	private void createPriceByCurrencyList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency, final PriceByCurrency newPriceByCurrency, ReconciliationData reconciliationData) {
+		final List<PriceInfo> updatedVkp0Dates;
+		final List<PriceInfo> updatedVka0Dates;
+		if (existingPriceByCurrency.getCurrency().equals(newPriceByCurrency.getCurrency())) {
+			updatedVkp0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
+			updatedVka0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
+			newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
+			newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
+			removeFromListIfExists(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
+			updatedPriceByCurrencyList.add(newPriceByCurrency);
+		} else {
+			if (checkIfCurrencyDoesNotExistInExistingPriceList(updatedPriceByCurrencyList, existingPriceByCurrency)) {
+				checkAndAddToList(existingPriceByCurrency, updatedPriceByCurrencyList);
+			}
+			checkAndAddToList(newPriceByCurrency, updatedPriceByCurrencyList);
+
+		}
+	}
+
+	private boolean checkIfCurrencyDoesNotExistInExistingPriceList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency) {
+		return !updatedPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().isPresent();
+	}
+
+	private void removeFromListIfExists(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency, final PriceByCurrency newPriceByCurrency) {
+		if (updatedPriceByCurrencyList.contains(existingPriceByCurrency)) {
+			updatedPriceByCurrencyList.remove(existingPriceByCurrency);
+		}
+		if (updatedPriceByCurrencyList.contains(newPriceByCurrency)) {
+			updatedPriceByCurrencyList.remove(newPriceByCurrency);
+		}
+	}
+
+	private void checkAndAddToList(PriceByCurrency priceByCurrency, List<PriceByCurrency> updatedPriceByCurrencyList) {
+		if (!updatedPriceByCurrencyList.contains(priceByCurrency)) {
+			updatedPriceByCurrencyList.add(priceByCurrency);
+		}
+	}
+
 
 	private List<PriceInfo> adjustLayerForOutOfSequencePrices(final ReconciliationData reconciliationData, final List<PriceInfo> existingPriceInfoList, final List<PriceInfo> newPriceInfoList, final boolean shouldMergePricesIntoFuture) {
 

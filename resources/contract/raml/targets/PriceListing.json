@@ -10,6 +10,10 @@
 				"type": "string",
 				"maxLength": 18
 			},
+			"legacyProductId": {
+			"description": "This is the legacy UPC id used as the unique key for the product in legacy application. Mapping I0020/AssortmentList/UOM/EAN-UPC/IntlArticleNo, where UOM.UoM = AssortmentList.BaseUoM",
+			"type": "string"
+		},
 			"level": {
 				"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
 				"type": "string",
