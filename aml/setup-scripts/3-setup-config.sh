@@ -1,1 +1,0 @@
-curl -u "$APIGEE_USERNAME:$APIGEE_PASS" -X POST https://api.enterprise.apigee.com/v1/organizations/$APIGEE_ORG/environments/$APIGEE_ENV/keyvaluemaps/ProxyConfiguration -H "Content-Type: application/json" -d @config.json -v
