@@ -1777,7 +1777,7 @@ public class OutOfSequencePriceFactory {
 	}
 
 	public static Price buildUpdatedMixedCurrenciesWithExistingPriceInGbp() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrenciesWithExistingPriceInGbp(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrencies(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(
 						new PriceInfoBuilder()
 								.isMulticurrencyPrice()
@@ -1818,7 +1818,7 @@ public class OutOfSequencePriceFactory {
 	}
 
 	public static Price buildPriceWithDifferentCurrencyTypeThanExisting() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrencies(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrenciesWithExistingPriceInGbp(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(
 						new PriceInfoBuilder()
 								.validFrom(PriceValues.START_OF_2017)

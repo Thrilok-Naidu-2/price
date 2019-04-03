@@ -49,38 +49,6 @@ public class OutOfSequencePriceArranger {
 		return timePeriodList.stream().map(timePeriod -> slotPriceInfoValidityDatesIntoTimePeriod(priceInfo, timePeriod, reconciliationData)).filter(Objects::nonNull).collect(Collectors.toList());
 	}
 
-//	private PriceInfo slotPriceInfoValidityDatesIntoTimePeriod(final PriceInfo priceInfo, final PeriodOfTime timePeriod, final ReconciliationData reconciliationData) {
-//		final LocalDate timePeriodStart = timePeriod.getStart();
-//		final LocalDate timePeriodEnd = timePeriod.getEnd();
-//		final LocalDate validFrom = priceInfo.getValidFrom();
-//		final LocalDate validTo = priceInfo.getValidTo();
-//		LocalDate updatedValidFrom = null;
-//		LocalDate updatedValidTo = null;
-//
-//		if (validFrom.isBefore(timePeriodStart) || validFrom.equals(timePeriodStart)) {
-//			if (validTo.isAfter(timePeriodStart)) {
-//				updatedValidFrom = timePeriodStart;
-//				updatedValidTo = validTo.isAfter(timePeriodEnd) ? timePeriodEnd : validTo;
-//			}
-//		} else if (validFrom.isBefore(timePeriodEnd) || validFrom.equals(timePeriodEnd)) {
-//
-//			updatedValidFrom = validFrom;
-//			updatedValidTo = validTo.isBefore(timePeriodEnd) ? validTo : timePeriodEnd;
-//		}
-//
-//		PriceInfo newPriceInfo = null;
-//
-//		if (updatedValidFrom != null && updatedValidTo != null) {
-//			newPriceInfo = PriceInfoFactory.createPriceInfo(priceInfo, updatedValidFrom, updatedValidTo);
-//		}
-//
-//
-//		if (newPriceInfo != null && !priceInfo.equals(newPriceInfo)) {
-//			newPriceInfo.setReconciliationData(reconciliationData);
-//		}
-//		return newPriceInfo;
-//	}
-
 	private PriceInfo slotPriceInfoValidityDatesIntoTimePeriod(final PriceInfo priceInfo, final PeriodOfTime timePeriod, final ReconciliationData reconciliationData) {
 		final LocalDate timePeriodStart = timePeriod.getStart();
 		final LocalDate timePeriodEnd = timePeriod.getEnd();

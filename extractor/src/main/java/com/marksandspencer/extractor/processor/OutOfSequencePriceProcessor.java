@@ -84,7 +84,7 @@ public class OutOfSequencePriceProcessor {
 	}
 
 	private List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, ReconciliationData reconciliationData) {
-		final List<PriceByCurrency> updatedPriceByCurrencyList = new ArrayList<>();
+		List<PriceByCurrency> mergedCurrenciesList = new ArrayList<>();
 		boolean isDifferentCurrencyType = true;
 		String currency = "";
 		for (final PriceByCurrency existingPriceByCurrency : existingPriceByCurrencyList) {
@@ -95,9 +95,13 @@ public class OutOfSequencePriceProcessor {
 				currency = newPriceByCurrencyList.stream().filter(priceByCurrency -> !priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().toString();
 			}
 
-			for (final PriceByCurrency tempNewPriceByCurrency : newPriceByCurrencyList) {
-				createPriceByCurrencyList(updatedPriceByCurrencyList, existingPriceByCurrency, tempNewPriceByCurrency, reconciliationData);
-			}
+			final List<PriceByCurrency> newPricesWithExistingCurrencies = newPriceByCurrencyList.stream().filter(priceByCurrency -> isCurrencyInList(priceByCurrency.getCurrency(), existingPriceByCurrencyList)).collect(Collectors.toList());
+			final List<PriceByCurrency> newPricesWithoutExistingCurrencies = newPriceByCurrencyList.stream().filter(priceByCurrency1 -> !isCurrencyInList(priceByCurrency1.getCurrency(), existingPriceByCurrencyList)).collect(Collectors.toList());
+			final List<PriceByCurrency> existingPricesWithoutNewCurrencies = existingPriceByCurrencyList.stream().filter(existingPriceByCurrency1 -> !isCurrencyInList(existingPriceByCurrency1.getCurrency(), newPriceByCurrencyList)).collect(Collectors.toList());
+
+			mergedCurrenciesList = mergePriceByCurrencyLists(newPricesWithExistingCurrencies, existingPriceByCurrencyList, reconciliationData);
+			mergedCurrenciesList.addAll(newPricesWithoutExistingCurrencies);
+			mergedCurrenciesList.addAll(existingPricesWithoutNewCurrencies);
 
 		}
 		if (isDifferentCurrencyType) {
@@ -110,47 +114,32 @@ public class OutOfSequencePriceProcessor {
 			MDC.remove("createdTime");
 		}
 
-		return updatedPriceByCurrencyList;
+		return mergedCurrenciesList;
 	}
 
-	private void createPriceByCurrencyList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency, final PriceByCurrency newPriceByCurrency, ReconciliationData reconciliationData) {
-		final List<PriceInfo> updatedVkp0Dates;
-		final List<PriceInfo> updatedVka0Dates;
-		if (existingPriceByCurrency.getCurrency().equals(newPriceByCurrency.getCurrency())) {
-			updatedVkp0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
-			updatedVka0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
+	private List<PriceByCurrency> mergePriceByCurrencyLists(List<PriceByCurrency> newPriceByCurrencyList, List<PriceByCurrency> existingPriceByCurrencyList, ReconciliationData reconciliationData) {
+
+		List<PriceByCurrency> pricesByCurrencyList = new ArrayList<>();
+		for (PriceByCurrency newPriceByCurrency : newPriceByCurrencyList) {
+			PriceByCurrency existingPriceByCurrency = searchExistingPriceForNewCurrency(newPriceByCurrency.getCurrency(), existingPriceByCurrencyList);
+			List<PriceInfo> updatedVkp0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(), true);
+			List<PriceInfo> updatedVka0Dates = adjustLayerForOutOfSequencePrices(reconciliationData, existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), false);
 			newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
 			newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
-			removeFromListIfExists(updatedPriceByCurrencyList, existingPriceByCurrency, newPriceByCurrency);
-			updatedPriceByCurrencyList.add(newPriceByCurrency);
-		} else {
-			if (checkIfCurrencyDoesNotExistInExistingPriceList(updatedPriceByCurrencyList, existingPriceByCurrency)) {
-				checkAndAddToList(existingPriceByCurrency, updatedPriceByCurrencyList);
-			}
-			checkAndAddToList(newPriceByCurrency, updatedPriceByCurrencyList);
-
+			pricesByCurrencyList.add(newPriceByCurrency);
 		}
+		return pricesByCurrencyList;
 	}
 
-	private boolean checkIfCurrencyDoesNotExistInExistingPriceList(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency) {
-		return !updatedPriceByCurrencyList.stream().filter(priceByCurrency -> priceByCurrency.getCurrency().equals(existingPriceByCurrency.getCurrency())).findFirst().isPresent();
+	private PriceByCurrency searchExistingPriceForNewCurrency(String newCurrency, List<PriceByCurrency> existingPriceInfoList) {
+		return existingPriceInfoList.stream().filter(existingPriceByCurrency -> existingPriceByCurrency.getCurrency().equals(newCurrency)).findFirst().get();
+
 	}
 
-	private void removeFromListIfExists(final List<PriceByCurrency> updatedPriceByCurrencyList, final PriceByCurrency existingPriceByCurrency, final PriceByCurrency newPriceByCurrency) {
-		if (updatedPriceByCurrencyList.contains(existingPriceByCurrency)) {
-			updatedPriceByCurrencyList.remove(existingPriceByCurrency);
-		}
-		if (updatedPriceByCurrencyList.contains(newPriceByCurrency)) {
-			updatedPriceByCurrencyList.remove(newPriceByCurrency);
-		}
-	}
+	private boolean isCurrencyInList(String newCurrency, List<PriceByCurrency> existingPriceInfoList) {
+		return existingPriceInfoList.stream().filter(existingPriceByCurrency -> existingPriceByCurrency.getCurrency().equals(newCurrency)).findFirst().isPresent();
 
-	private void checkAndAddToList(PriceByCurrency priceByCurrency, List<PriceByCurrency> updatedPriceByCurrencyList) {
-		if (!updatedPriceByCurrencyList.contains(priceByCurrency)) {
-			updatedPriceByCurrencyList.add(priceByCurrency);
-		}
 	}
-
 
 	private List<PriceInfo> adjustLayerForOutOfSequencePrices(final ReconciliationData reconciliationData, final List<PriceInfo> existingPriceInfoList, final List<PriceInfo> newPriceInfoList, final boolean shouldMergePricesIntoFuture) {
 
