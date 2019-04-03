@@ -7,7 +7,7 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 
 @SpringBootApplication
 @EnableConfigurationProperties
-@EnableMongoRepositories
+@EnableMongoRepositories(basePackages = {"com.marksandspencer.price.*", "com.marksandspencer.kafkaeventhub.*"})
 public class Application {
 	public static void main(final String[] args) {
 		SpringApplication.run(Application.class, args);
