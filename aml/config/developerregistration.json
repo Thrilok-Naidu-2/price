@@ -1,0 +1,12 @@
+{
+  "email" : "enterprise-services-botman@mnscorp.net",
+  "firstName" : "Enterprise",
+  "lastName" : "Services",
+  "userName" : "enterprise-services-botman",
+  "attributes" : [
+    {
+      "name" : "consumer",
+      "value" : "enterprise-services"
+    }
+  ]
+}
