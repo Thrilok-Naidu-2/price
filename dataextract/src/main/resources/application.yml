@@ -74,7 +74,7 @@ azure:
 dataextract:
   kubernetes:
     podName: price-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.42
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.47
     service:  price-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
@@ -88,9 +88,9 @@ spring:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0002-shard-0
       username: botman
-      database: stage-es-0001
-      retailCollectionName: Price_v24
-      wholesaleCollectionName: Price_Wholesale_v16
+      database: prod-es-0001
+      retailCollectionName: Price_v7
+      wholesaleCollectionName: Price_Valid_Wholesale
       CostPriceCollectionName: Price_Cost
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
