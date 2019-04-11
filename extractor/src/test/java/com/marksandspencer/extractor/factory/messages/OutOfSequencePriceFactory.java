@@ -2,10 +2,12 @@ package com.marksandspencer.extractor.factory.messages;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.factory.PriceByCurrencyFactory;
+import com.marksandspencer.extractor.factory.PriceByUnitOfPriceFactory;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
@@ -1912,6 +1914,17 @@ public class OutOfSequencePriceFactory {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedUpCurrenciesWithVka0(PriceValues.CREATED_TIMESTAMP_START_OF_2018, gbpPriceByCurrency, euroPriceByCurrency);
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 
+	}
+
+	public static Price buildPriceForSequenceEaThenKgmUoms(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage) {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, timestampOfSecondMessage, PriceEnums.Level.ORGANISATION,
+				PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false,
+						PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfSecondMessage).build())
+				), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true,
+						PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfFirstMessage).build())
+				)
+		);
+		return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
 	}
 
 	public static ReconciliationData buildReconciliationData() {
