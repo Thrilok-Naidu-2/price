@@ -110,7 +110,9 @@ public class PriceAssembler {
 		PriceByUnitOfPrice updatedPriceByUnitOfPrice = null;
 		if (existingPriceByUnitOfPrice.isPresent()) {
 			PriceByUnitOfPrice existingPriceByUnitOfPriceInstance = existingPriceByUnitOfPrice.get();
-			existingPriceByUnitOfPriceInstance.setActive(existingPriceByUnitOfPriceInstance.getUnitOfPrice() == activeUoM);
+			if (activeUoM != null) {
+				existingPriceByUnitOfPriceInstance.setActive(existingPriceByUnitOfPriceInstance.getUnitOfPrice() == activeUoM);
+			}
 			if (newPriceByUnitOfPrice.isPresent()) {
 				List<PriceByCurrency> mergedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency());
 				updatedPriceByUnitOfPrice  = createPriceByUnitOfPrice(existingPriceByUnitOfPriceInstance, mergedPriceByCurrencyList);

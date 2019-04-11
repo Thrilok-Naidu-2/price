@@ -1,0 +1,19 @@
+{
+  "name" : "price-service",
+  "displayName": "price-service",
+  "approvalType": "auto",
+  "attributes": [
+    {
+      "name": "access",
+      "value": "public"
+    }
+  ],
+  "description": "enterprise services price service",
+  "apiResources": [ "/**"],
+  "environments": [ "dev", "test", "stage","perf"],
+  "proxies": ["price-service"],
+  "quota": "5000",
+  "quotaInterval": "1",
+  "quotaTimeUnit": "minute",
+  "scopes": []
+}

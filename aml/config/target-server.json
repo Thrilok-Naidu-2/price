@@ -1,7 +1,7 @@
 {
-  "host": "api-template-dev.eu-gb.mybluemix.net",
+  "host": "price-service.dev.platform.mnscorp.net",
   "isEnabled": true,
-  "name": "api-template",
+  "name": "price-service",
   "port": 443,
   "sSLInfo": {
     "ciphers": [],

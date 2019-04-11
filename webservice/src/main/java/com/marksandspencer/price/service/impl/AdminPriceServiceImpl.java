@@ -34,7 +34,7 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 	@Value("#{applicationConfig.isSendAdminPriceLabelChangeEvent()}")
 	private boolean sendAdminPriceLabelUpdateEvent;
 
-	@Value("${eventhub.sendAdminPriceLabelUpdateEvent}")
+	@Value("${kafkaeventhub.sendAdminPriceLabelUpdateEvent}")
 	private boolean sendAdminPriceLabelUpdateEventHub;
 
 	@Override

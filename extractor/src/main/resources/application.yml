@@ -54,11 +54,6 @@ kafka:
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
-eventhub:
-  sasKeyName: mfs
-  storageAccountName: centralservices
-  nameSpaceName: pot-eventhub
-  eventHubName: central-pot-eventhub
 shouldProcessOutOfSequencePrices: false
 messageFilters:
   excludedPriceLists: NONE

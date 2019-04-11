@@ -77,4 +77,15 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
         return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
     }
 
+    public static Price buildPriceForSequenceKgmThenEaUomsForCatchweightArticle(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage) {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceHierarchy(PriceValues.NODE_ID_ORGANISATION, timestampOfSecondMessage, PriceEnums.Level.ORGANISATION,
+                PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true,
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().averageAmount(PriceValues.AVERAGE_AMOUNT1).lastUpdated(timestampOfFirstMessage).buildForCatchweightProduct())
+                ), PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false,
+                        PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfSecondMessage).build())
+                )
+        );
+        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, priceHierarchy);
+    }
+
 }

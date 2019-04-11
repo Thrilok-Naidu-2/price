@@ -1,8 +1,8 @@
 package com.marksandspencer.price.handler;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.eventhub.service.EventHubService;
+import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
+import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
@@ -14,7 +14,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,58 +31,58 @@ import static org.springframework.test.util.ReflectionTestUtils.setField;
 @RunWith(MockitoJUnitRunner.class)
 public class AdminPriceLabelUpdateEventHubHandlerTest {
 
-	private static final String PRODUCT_ID = "87654321";
+    private static final String PRODUCT_ID = "87654321";
 
-	private static final String LABEL_TYPE = "J";
+    private static final String LABEL_TYPE = "J";
 
-	private static final String SEND_EVENTS_FLAG = "sendAdminPriceLabelUpdateEvent";
+    private static final String SEND_EVENTS_FLAG = "sendAdminPriceLabelUpdateEvent";
 
-	private static final String EVENT_NAME = "AdminPriceLabelUpdate";
+    private static final String EVENT_NAME = "AdminPriceLabelUpdate";
 
-	private static final String URL = "price-service.dev.platform.mnscorp.net";
+    private static final String URL = "price-service.dev.platform.mnscorp.net";
 
-	private static final String BASE_URL = "baseUrl";
+    private static final String BASE_URL = "baseUrl";
 
-	private Price price = new RetailPrice();
+    private Price price = new RetailPrice();
 
-	@Mock
-	private EventHubService eventHubService;
+    @Mock
+    private KafkaEventHubService kafkaEventHubService;
 
-	@InjectMocks
-	private AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler;
-
-
-	List<ProductAdminPriceLabel> productAdminPriceLabelList;
+    @InjectMocks
+    private AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler;
 
 
-	@Before
-	public void before() {
+    List<ProductAdminPriceLabel> productAdminPriceLabelList;
 
-		productAdminPriceLabelList = new ArrayList<>();
-		ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(PRODUCT_ID, LABEL_TYPE);
-		productAdminPriceLabelList.add(productAdminPriceLabel);
 
-	}
+    @Before
+    public void before() {
 
-	@Test
-	public void testHandlerIfEventIsEmitted() throws Exception {
-		setField(adminPriceLabelUpdateEventHubHandler, BASE_URL, URL);
-		adminPriceLabelUpdateEventHubHandler.process(PRODUCT_ID, productAdminPriceLabelList);
-		verify(eventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EVENT_NAME), eq(ChangeTypeEnums.UPDATE));
-	}
+        productAdminPriceLabelList = new ArrayList<>();
+        ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(PRODUCT_ID, LABEL_TYPE);
+        productAdminPriceLabelList.add(productAdminPriceLabel);
 
-	@Test
-	public void testHandlerWhenExceptionIsThrown() throws Exception {
-		setField(adminPriceLabelUpdateEventHubHandler, BASE_URL, URL);
-		doThrow(new IOException()).when(eventHubService).sendEvent(any(EventMetaData.class), anyString(), any(ChangeTypeEnums.class));
+    }
 
-		try {
-			adminPriceLabelUpdateEventHubHandler.process(PRODUCT_ID, productAdminPriceLabelList);
-			fail();
-		} catch (EventMessageHandlerException e) {
-			assertEquals("Error occurred while processing the admin price label update request for Product", e.getMessage());
+    @Test
+    public void testHandlerIfEventIsEmitted() throws Exception {
+        setField(adminPriceLabelUpdateEventHubHandler, BASE_URL, URL);
+        adminPriceLabelUpdateEventHubHandler.process(PRODUCT_ID, productAdminPriceLabelList);
+        verify(kafkaEventHubService, times(1)).sendEvent(any(EventMetaData.class), eq(EVENT_NAME), eq(ChangeTypeEnums.UPDATE));
+    }
 
-		}
-	}
+    @Test
+    public void testHandlerWhenExceptionIsThrown() {
+        setField(adminPriceLabelUpdateEventHubHandler, BASE_URL, URL);
+        doThrow(new IllegalStateException()).when(kafkaEventHubService).sendEvent(any(EventMetaData.class), anyString(), any(ChangeTypeEnums.class));
+
+        try {
+            adminPriceLabelUpdateEventHubHandler.process(PRODUCT_ID, productAdminPriceLabelList);
+            fail();
+        } catch (EventMessageHandlerException e) {
+            assertEquals("Error occurred while processing the admin price label update request for Product", e.getMessage());
+
+        }
+    }
 
 }

@@ -1,8 +1,8 @@
 package com.marksandspencer.price.handler;
 
-import com.marksandspencer.domain.ChangeTypeEnums;
-import com.marksandspencer.domain.EventMetaData;
-import com.marksandspencer.eventhub.service.EventHubService;
+import com.marksandspencer.kafkaeventhub.domain.enums.ChangeTypeEnums;
+import com.marksandspencer.kafkaeventhub.domain.event.EventMetaData;
+import com.marksandspencer.kafkaeventhub.handler.KafkaEventHubService;
 import com.marksandspencer.price.domain.event.EventEnums;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
 import com.marksandspencer.price.exception.EventMessageHandlerException;
@@ -19,70 +19,70 @@ import java.util.Map;
 @Component
 public class AdminPriceLabelUpdateEventHubHandler {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private static final String PATH_TO_RESOURCE = "/api/prices/v1/admin/labelType/";
+    private static final String PATH_TO_RESOURCE = "/api/prices/v1/admin/labelType/";
 
-	private static final String PRICE_UPDATE_TRIGGER = "Admin price end point update";
+    private static final String PRICE_UPDATE_TRIGGER = "Admin price end point update";
 
-	private static final String LABEL_TYPE = "labelType";
+    private static final String LABEL_TYPE = "labelType";
 
-	@Value("${kafka.handler.basePriceUrl}")
-	private String baseUrl;
+    @Value("${kafka.handler.basePriceUrl}")
+    private String baseUrl;
 
-	@Autowired
-	private EventHubService eventHubService;
+    @Autowired
+    private KafkaEventHubService kafkaEventHubService;
 
-	public AdminPriceLabelUpdateEventHubHandler(EventHubService eventHubService) {
-		this.eventHubService = eventHubService;
+    public AdminPriceLabelUpdateEventHubHandler(KafkaEventHubService kafkaEventHubService) {
+        this.kafkaEventHubService = kafkaEventHubService;
 
-	}
+    }
 
-	public void process(final String productId, final List<ProductAdminPriceLabel> productAdminPriceLabelList) {
-		logger.info("Sending event to event hub");
-		Map<String, String> changedAttributesMap = new HashMap<>();
-		for (ProductAdminPriceLabel productAdminPriceLabel : productAdminPriceLabelList) {
-			changedAttributesMap.put(LABEL_TYPE, productAdminPriceLabel.getLabelType());
-		}
+    public void process(final String productId, final List<ProductAdminPriceLabel> productAdminPriceLabelList) {
+        logger.info("Sending event to event hub");
+        Map<String, String> changedAttributesMap = new HashMap<>();
+        for (ProductAdminPriceLabel productAdminPriceLabel : productAdminPriceLabelList) {
+            changedAttributesMap.put(LABEL_TYPE, productAdminPriceLabel.getLabelType());
+        }
 
-		if (changedAttributesMap.size() > 0) {
-			emitUpdateEvent(buildUpdateEvent(productId, changedAttributesMap));
-		}
+        if (changedAttributesMap.size() > 0) {
+            emitUpdateEvent(buildUpdateEvent(productId, changedAttributesMap));
+        }
 
-	}
-
-
-	private EventMetaData buildUpdateEvent(String productId, Map changedAttributes) {
-
-		EventMetaData eventMetaData = new EventMetaData();
-		eventMetaData.setChangedAttributes(changedAttributes);
-		eventMetaData.setId(productId);
-		eventMetaData.setUrl(generateUri());
-
-		return eventMetaData;
-
-	}
+    }
 
 
-	protected void emitUpdateEvent(final EventMetaData eventMetaData) {
+    private EventMetaData buildUpdateEvent(String productId, Map changedAttributes) {
 
-		try {
-			String eventType = EventEnums.ADMIN_PRICE_LABEL_UPDATE_EVENT.value();
-			logger.info("Sending event " + eventType);
-			eventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
+        EventMetaData eventMetaData = new EventMetaData();
+        eventMetaData.setChangedAttributes(changedAttributes);
+        eventMetaData.setId(productId);
+        eventMetaData.setUrl(generateUri());
 
-		} catch (Exception e) {
-			logger.error("Error Thrown in Event Hub " + e.getMessage());
-			throw new EventMessageHandlerException("Error occurred while processing the admin price label update request for Product", e);
+        return eventMetaData;
 
-		}
+    }
 
-	}
 
-	private String generateUri() {
-		final String apiKey = baseUrl + PATH_TO_RESOURCE;
-		return apiKey;
-	}
+    protected void emitUpdateEvent(final EventMetaData eventMetaData) {
+
+        try {
+            String eventType = EventEnums.ADMIN_PRICE_LABEL_UPDATE_EVENT.value();
+            logger.info("Sending event " + eventType);
+            kafkaEventHubService.sendEvent(eventMetaData, eventType, ChangeTypeEnums.UPDATE);
+
+        } catch (Exception e) {
+            logger.error("Error Thrown in Event Hub " + e.getMessage());
+            throw new EventMessageHandlerException("Error occurred while processing the admin price label update request for Product", e);
+
+        }
+
+    }
+
+    private String generateUri() {
+        final String apiKey = baseUrl + PATH_TO_RESOURCE;
+        return apiKey;
+    }
 
 
 }

@@ -1,7 +1,0 @@
-# target-server.json
-{
-"host": "http://registry-account-01.documents.azure.com:443/registry/listing",
-"isEnabled": true,
-"name": "registry",
-"port": 80
-}
