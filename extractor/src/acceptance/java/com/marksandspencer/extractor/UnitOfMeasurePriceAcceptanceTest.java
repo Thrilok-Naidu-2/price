@@ -16,7 +16,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     private static final String FILENAME_PRICES_EA_UOM_ONE = "sample-price-ea-uom1.xml";
 
-    private static final String FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE = "sample-price-kgm-uom-cw-unit-type-code.xml";
+    private static final String FILENAME_PRICES_KGM_UOM_CATCHWEIGHT_PRODUCT = "sample-price-kgm-uom-catchweight-product.xml";
 
     private static final String FILENAME_PRICES_EA_UOM_CATCHWEIGHT_PRODUCT = "sample-price-ea-uom-catchweight-product.xml";
 
@@ -68,7 +68,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
     @Test
 	public void shouldSaveKgmPriceAsActiveForCatchWeightProduct() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM_CATCHWEIGHT_PRODUCT);
 
         processMessages();
 
@@ -84,7 +84,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
         processMessages();
 
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS), PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
         assertActualIsExpected(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
     }
@@ -152,6 +152,22 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         expect(UnitOfPricePriceFactory.buildPriceForSequenceKgmThenEaUoms(timestampOfFirstMessage, timestampOfSecondMessage));
 
         assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
+
+    }
+
+    @Test
+    public void shouldSavePricesWithKgmUomForCatchweightProductThenUpdateExistingPriceWithEaUom() throws Exception {
+
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM_CATCHWEIGHT_PRODUCT);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_CATCHWEIGHT_PRODUCT);
+
+        processMessages();
+
+        Instant timestampOfFirstMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
+        Instant timestampOfSecondMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS);
+        expect(UnitOfPricePriceFactory.buildPriceForSequenceKgmThenEaUomsForCatchweightArticle(timestampOfFirstMessage, timestampOfSecondMessage));
+
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
 
     }
 
