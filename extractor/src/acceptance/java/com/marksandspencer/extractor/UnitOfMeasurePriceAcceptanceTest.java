@@ -172,7 +172,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	}
 
 	@Test
-	public void shouldSavePricesWithKgmAndEAWhenProductChangesToNonCatchweight() throws Exception {
+	public void shouldSavePricesWithKgmAndEaWhenProductChangesToNonCatchweight() throws Exception {
 
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM_CATCHWEIGHT_PRODUCT);
 		processMessages();
