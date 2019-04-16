@@ -210,18 +210,22 @@ public abstract class AbstractPriceAcceptanceTest {
 
 	protected void modifyCatchweightCache(String article, String value) {
 		Optional<ProductCatchweightCache> productCatchweightCacheOptional = productCatchweightCacheRepository.findById(article);
-		ProductCatchweightCache productCatchweightCache = productCatchweightCacheOptional.get();
-		productCatchweightCache.setValue(value);
-		productCatchweightCacheRepository.save(productCatchweightCache);
+		if(productCatchweightCacheOptional.isPresent()) {
+			ProductCatchweightCache productCatchweightCache = productCatchweightCacheOptional.get();
+			productCatchweightCache.setValue(value);
+			productCatchweightCacheRepository.save(productCatchweightCache);
+		}
 		cacheLoader.refreshProductCatchweightCache();
 
 	}
 
 	protected void revertModificationOfCatchweightCache(String article, String value) {
 		Optional<ProductCatchweightCache> productCatchweightCacheOptional = productCatchweightCacheRepository.findById(article);
-		ProductCatchweightCache productCatchweightCache = productCatchweightCacheOptional.get();
-		productCatchweightCache.setValue(value);
-		productCatchweightCacheRepository.save(productCatchweightCache);
+		if(productCatchweightCacheOptional.isPresent()) {
+			ProductCatchweightCache productCatchweightCache = productCatchweightCacheOptional.get();
+			productCatchweightCache.setValue(value);
+			productCatchweightCacheRepository.save(productCatchweightCache);
+		}
 		cacheLoader.refreshProductCatchweightCache();
 
 	}
