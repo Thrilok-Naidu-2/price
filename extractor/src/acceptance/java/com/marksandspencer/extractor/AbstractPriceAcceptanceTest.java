@@ -65,7 +65,7 @@ public abstract class AbstractPriceAcceptanceTest {
 	private ProductCatchweightCacheRepository productCatchweightCacheRepository;
 
 	@Autowired
-	private CacheLoader cacheLoader;
+	protected CacheLoader cacheLoader;
 
 	@MockBean
 	private M031Service m031Service;
@@ -203,6 +203,7 @@ public abstract class AbstractPriceAcceptanceTest {
 		assertObjectsHaveSameData(expected, actual);
 	}
 
+
 	protected void addI0165ToCollection() {
 		Price price = I0165PriceFactory.buildPrice();
 		priceRepository.save(price);
@@ -215,8 +216,6 @@ public abstract class AbstractPriceAcceptanceTest {
 			productCatchweightCache.setValue(value);
 			productCatchweightCacheRepository.save(productCatchweightCache);
 		}
-		cacheLoader.refreshProductCatchweightCache();
-
 	}
 
 	protected void revertModificationOfCatchweightCache(String article, String value) {
