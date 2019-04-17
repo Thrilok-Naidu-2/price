@@ -22,6 +22,7 @@ spring:
       host: localhost:27017
       database: regDB
       collectionName: Price_v11
+      priceDataIntegrityCollectionName: Price_Reconciliation
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
   log4j.category.org.springframework.data.document.mongodb: debug

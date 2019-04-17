@@ -6,13 +6,16 @@ import com.marksandspencer.extractor.domain.kafka.PriceConditionValue;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.kafka.PricedArticle;
 import com.marksandspencer.extractor.domain.kafka.UnitOfPrice;
+
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
+import com.marksandspencer.extractor.domain.persistence.Assortment;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
 import net.logstash.logback.encoder.org.apache.commons.lang.StringUtils;
@@ -42,9 +45,10 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		this.cacheLoader = cacheLoader;
 	}
 
-	public List<Price> parse(final T message) {
+	public List<Price> parse(final T message, PriceReconciliationData priceReconciliationData) {
 		final List<Price> priceList = new ArrayList<>();
 		final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
+		final List<Assortment> assortmentList = new ArrayList<>();
 		final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
 		int priceMissingProductsCount = 0;
 		logger.info(articleSize + " Product(s) found.");
@@ -52,7 +56,14 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		Instant createdTimeStamp = message.getCreatedAt();
 		String messageId = message.getMessageId();
 		String iDocNumber = message.getIdocNumber();
+		priceReconciliationData.setCreatedTimeStamp(createdTimeStamp);
+		priceReconciliationData.setMessageId(messageId);
+		priceReconciliationData.setIdocNumber(iDocNumber);
 		for (final PricedArticle pricedArticle : pricedArticleList) {
+			Assortment assortment = new Assortment();
+			assortment.setArticleNo(pricedArticle.getArticleNo());
+			assortment.setSiteNo(pricedArticle.getSiteNo());
+			assortment.setAssortmentListChangeIndicator(pricedArticle.getAssortmentListChangeIndicator());
 			String nodeId = null;
 			try {
 				nodeId = getNodeId(pricedArticle);
@@ -76,7 +87,9 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 					logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
 				}
 			}
+		    assortmentList.add(assortment);
 		}
+		priceReconciliationData.setAssortmentList(assortmentList);
 		return priceList;
 	}
 

@@ -27,11 +27,18 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
+    @Value("${spring.data.mongodb.priceDataIntegrityCollectionName}")
+    private String priceDataIntegrityCollectionName;
+
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 
     public String getCollectionName() {
         return collectionName;
+    }
+
+    public String getPriceDataIntegrityCollectionName() {
+        return priceDataIntegrityCollectionName;
     }
 
 
