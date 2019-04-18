@@ -2,8 +2,7 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.repository.PriceRepository;
-import com.marksandspencer.extractor.repository.WholeSalePriceRepository;
+import com.marksandspencer.extractor.repository.PriceReconRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
 import org.junit.BeforeClass;
@@ -18,11 +17,9 @@ import static org.mockito.Mockito.mock;
 
 public class PriceDataIntegrityProcessorTest {
 
-    private final PriceRepository priceRepository = mock(PriceRepository.class);
+    private final PriceReconRepository priceReconRepository = mock(PriceReconRepository.class);
 
-    private final WholeSalePriceRepository wholeSalePriceRepository = mock(WholeSalePriceRepository.class);
-
-    DataIntegrityProcessor priceDataIntegrityProcessor = new PriceDataIntegrityProcessor(priceRepository, wholeSalePriceRepository);
+    DataIntegrityProcessor priceDataIntegrityProcessor = new PriceDataIntegrityProcessor(priceReconRepository);
 
     public static I0882Message priceMessage;
 
@@ -47,14 +44,12 @@ public class PriceDataIntegrityProcessorTest {
         assertEquals(0, dataIntegrityResult.getiDocCountInMongo());
         assertEquals(2, dataIntegrityResult.getiDocCountInSap());
         assertEquals(0, dataIntegrityResult.getAdditionalIDocsInMongo().size());
-        assertEquals(2, dataIntegrityResult.getAdditionalIDocsInSap().size());
+        assertEquals(2, dataIntegrityResult.getMissingIdocsInEs().size());
         assertEquals(2, dataIntegrityResult.getPriceModifiedCountInSap());
         assertEquals(1, dataIntegrityResult.getSiteNumInSap().size());
         assertEquals(2, dataIntegrityResult.getChangeIndicatorInSap().size());
         assertEquals(1, dataIntegrityResult.getUomInSap().size());
         assertEquals(2, dataIntegrityResult.getiDocNumberPerSiteInSap().size());
-        assertEquals(1, dataIntegrityResult.getiDocCountPerUomPerSiteInSap().size());
-
     }
 
 }

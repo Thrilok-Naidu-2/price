@@ -41,6 +41,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.wholeSalePriceCollectionName}")
 	private String wholeSalePriceCollectionName;
 
+	@Value("${spring.data.mongodb.priceDataIntegrityCollectionName}")
+	private String priceDataIntegrityCollectionName;
 
 	@Bean
 	@Profile("!test")
@@ -102,5 +104,13 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	public void setWholesalePriceCollectionName(String wholeSalePriceCollectionName) {
 		this.wholeSalePriceCollectionName = wholeSalePriceCollectionName;
+	}
+
+	public String getPriceDataIntegrityCollectionName() {
+		return priceDataIntegrityCollectionName;
+	}
+
+	public void setPriceDataIntegrityCollectionName(String priceDataIntegrityCollectionName) {
+		this.priceDataIntegrityCollectionName = priceDataIntegrityCollectionName;
 	}
 }

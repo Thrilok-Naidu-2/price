@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.domain.projection;
 
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class PriceQueryResultSet {
 
@@ -9,14 +10,11 @@ public class PriceQueryResultSet {
 
     private LocalDate lastUpdated;
 
-    private  String nodeId;
+    private List<String> nodeId;
 
-    private  String conditionTypeSap;
+    private  List<String> changeId;
 
-    private  String unitOfPrice;
-
-    private String productId;
-
+    private List<String> productId;
 
     public String getIdocNumber() {
         return idocNumber;
@@ -34,37 +32,27 @@ public class PriceQueryResultSet {
         this.lastUpdated = lastUpdated;
     }
 
-    public String getNodeId() {
+    public List<String> getNodeId() {
         return nodeId;
     }
 
-    public void setNodeId(String nodeId) {
+    public void setNodeId(List<String> nodeId) {
         this.nodeId = nodeId;
     }
 
-    public String getConditionTypeSap() {
-        return conditionTypeSap;
+    public List<String> getChangeId() {
+        return changeId;
     }
 
-    public void setConditionTypeSap(String conditionTypeSap) {
-        this.conditionTypeSap = conditionTypeSap;
+    public void setChangeId(List<String> changeId) {
+        this.changeId = changeId;
     }
 
-    public String getUnitOfPrice() {
-        return unitOfPrice;
-    }
-
-    public void setUnitOfPrice(String unitOfPrice) {
-        this.unitOfPrice = unitOfPrice;
-    }
-
-    public String getProductId() {
+    public List<String> getProductId() {
         return productId;
     }
 
-    public void setProductId(String productId) {
+    public void setProductId(List<String> productId) {
         this.productId = productId;
     }
-
-
 }
