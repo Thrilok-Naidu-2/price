@@ -75,11 +75,11 @@ public class OutOfSequencePriceProcessor {
 		List<PriceByUnitOfPrice> existingPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList();
 		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = new ArrayList<>();
 
-		final PriceEnums.UnitOfPrice activeUnitOfPrice = priceAssembler.getActiveUnitOfPrice(newPricesByUnitOfPrice);
+		final PriceEnums.UnitOfPrice activeUnitOfPrice = priceAssembler.getActiveUnitOfPrice(existingPricesByUnitOfPrice);
 		EnumSet.allOf(PriceEnums.UnitOfPrice.class).forEach(unitOfPrice -> {
 			final Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(unitOfPrice, existingPricesByUnitOfPrice);
 			final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(unitOfPrice, newPricesByUnitOfPrice);
-			PriceByUnitOfPrice updatedPriceByUnitOfPrice = priceAssembler.updateMatchingUnitOfPrice(activeUnitOfPrice, existingPriceByUnitOfPrice, newPriceByUnitOfPrice);
+			PriceByUnitOfPrice updatedPriceByUnitOfPrice = priceAssembler.updateMatchingUnitOfPrice(activeUnitOfPrice, newPriceByUnitOfPrice, existingPriceByUnitOfPrice);
 			if (null != updatedPriceByUnitOfPrice) {
 				updatedPricesByUnitOfPrice.add(updatedPriceByUnitOfPrice);
 			}
