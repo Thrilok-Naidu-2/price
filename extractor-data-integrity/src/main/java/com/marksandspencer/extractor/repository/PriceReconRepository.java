@@ -7,7 +7,7 @@ import org.springframework.stereotype.Repository;
 
 
 @Repository
-public interface PriceReconRepository extends MongoRepository<PriceReconciliationData, String>, PriceRecondistinct{
+public interface PriceReconRepository extends MongoRepository<PriceReconciliationData, String>, PriceReconDistinct {
 
 }
 

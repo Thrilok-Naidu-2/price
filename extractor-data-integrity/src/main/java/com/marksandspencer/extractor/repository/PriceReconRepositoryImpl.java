@@ -10,7 +10,7 @@ import java.time.Instant;
 import java.util.List;
 
 
-public class PriceReconRepositoryImpl implements PriceRecondistinct {
+public class PriceReconRepositoryImpl implements PriceReconDistinct {
 
     private final MongoTemplate mongoTemplate;
 
