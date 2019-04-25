@@ -36,7 +36,7 @@ logging:
 logging.level.com.marksandspencer: info
 #To disable set to OFF
 logging.level.extractor-dataintegrity-service-aop: TRACE
-
+interfaceFilters: I0020,I0165,I0036
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000

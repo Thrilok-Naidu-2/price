@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.processor;
 
 
-import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
@@ -11,6 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -30,6 +30,10 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
     @Autowired
     PriceReconRepository priceReconRepository;
+
+    @Value("#{'${interfaceFilters}'.split(',')}")
+    private List<String> interfaceFilters;
+
 
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -58,7 +62,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         mdInterface.getMdInterfaceItems().stream().forEach(item -> idocNumberPerSiteInSapMap.put(item.getiDocNum(), item.getSite()));
         idocsListFromSap.sort(null);
         List<PriceQueryResultSet> priceQueryResultSetListRecon = new ArrayList<>();
-        if ( mdInterface.getInterfaceName().equals(InterfaceType.I0165.value()) || mdInterface.getInterfaceName().equals(InterfaceType.I0020.value()) || mdInterface.getInterfaceName().equals(InterfaceType.I0036.value())) {
+        if ( interfaceFilters.contains(mdInterface.getInterfaceName())) {
             priceQueryResultSetListRecon = priceReconRepository.getPriceReconDataUpdatedBetweenDatesQuery(startTime, endTime, idocsListFromSap);
         }
         if ( ! priceQueryResultSetListRecon.isEmpty()) {
