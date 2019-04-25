@@ -45,7 +45,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		this.cacheLoader = cacheLoader;
 	}
 
-	public List<Price> parse(final T message, PriceReconciliationData priceReconciliationData) {
+	public List<Price> parse(final T message, PriceReconciliationData priceReconciliationData, String topic, long offset) {
 		final List<Price> priceList = new ArrayList<>();
 		final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
 		final List<Assortment> assortmentList = new ArrayList<>();
@@ -59,6 +59,8 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		priceReconciliationData.setCreatedTimeStamp(createdTimeStamp);
 		priceReconciliationData.setMessageId(messageId);
 		priceReconciliationData.setIdocNumber(iDocNumber);
+		priceReconciliationData.setOffset(offset);
+		priceReconciliationData.setTopic(topic);
 		for (final PricedArticle pricedArticle : pricedArticleList) {
 			Assortment assortment = new Assortment();
 			assortment.setArticleNo(pricedArticle.getArticleNo());

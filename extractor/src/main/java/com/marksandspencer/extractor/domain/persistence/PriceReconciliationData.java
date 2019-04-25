@@ -28,6 +28,12 @@ public class PriceReconciliationData {
     private String messageId;
 
     @JsonProperty
+    private String topic;
+
+    @JsonProperty
+    private Long offset;
+
+    @JsonProperty
     private Instant createdTimeStamp;
 
     @JsonProperty
@@ -65,6 +71,22 @@ public class PriceReconciliationData {
         this.assortmentList = assortmentList;
     }
 
+    public String getTopic() {
+        return topic;
+    }
+
+    public void setTopic(String topic) {
+        this.topic = topic;
+    }
+
+    public Long getOffset() {
+        return offset;
+    }
+
+    public void setOffset(Long offset) {
+        this.offset = offset;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -74,6 +96,8 @@ public class PriceReconciliationData {
                 .append(idocNumber, priceReconciliationData.idocNumber)
                 .append(messageId, priceReconciliationData.messageId)
                 .append(createdTimeStamp, priceReconciliationData.createdTimeStamp)
+                .append(topic, priceReconciliationData.topic)
+                .append(offset, priceReconciliationData.offset)
                 .append(assortmentList, priceReconciliationData.assortmentList)
                 .isEquals();
     }
@@ -83,6 +107,8 @@ public class PriceReconciliationData {
         return new HashCodeBuilder(17, 37)
                 .append(idocNumber)
                 .append(messageId)
+                .append(topic)
+                .append(offset)
                 .append(createdTimeStamp)
                 .append(assortmentList)
                 .toHashCode();
@@ -93,6 +119,8 @@ public class PriceReconciliationData {
         return "PriceReconciliationData{"
                 + "idocNumber='" + idocNumber + '\''
                 + " messageId='" + messageId + '\''
+                + " topic='" + topic + '\''
+                + " offset='" + offset + '\''
                 + " createdTimeStamp=" + createdTimeStamp +  '\''
                 + " assortmentList=" + assortmentList.toString() + '\''
                 + '}';

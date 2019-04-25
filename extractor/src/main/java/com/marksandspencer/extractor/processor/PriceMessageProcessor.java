@@ -53,7 +53,7 @@ public class PriceMessageProcessor {
             logMessageIdAndIDocNumber(message);
 
             if (processorUtils.isPriceListToExclude(message)) {
-                List<Price> priceList = generatePriceListFromMessage(message, record.topic(), priceReconciliationData);
+                List<Price> priceList = generatePriceListFromMessage(message, record.topic(), priceReconciliationData, record.offset());
 
                 priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber(), priceReconciliationData);
             } else {
@@ -99,11 +99,11 @@ public class PriceMessageProcessor {
         }
     }
 
-    private List<Price> generatePriceListFromMessage(final PriceMessage message, final String topic, PriceReconciliationData priceReconciliationData) {
+    private List<Price> generatePriceListFromMessage(final PriceMessage message, final String topic, PriceReconciliationData priceReconciliationData, long offset) {
         List<Price> priceList = Collections.emptyList();
         try {
             final GenericPriceParser parser = priceParserFactory.getParser(topic);
-            priceList = parser.parse(message, priceReconciliationData);
+            priceList = parser.parse(message, priceReconciliationData, topic, offset);
             logger.info("Successfully parsed message");
         } catch (Exception exception) {
             logger.error("Unsuccessfully parsed message", exception);
