@@ -1,0 +1,50 @@
+//price-Service-gradle
+
+plugins {
+    id "org.sonarqube" version "2.6.2"
+}
+
+mainClassName = "com.marksandspencer.extractor.UpdateAveragePriceExtractorApplication"
+
+jar {
+    enabled = true
+    baseName = 'price-service-extractor-average-price-event'
+    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'price-service-average-price-event',
+                'Implementation-Version': version
+    }
+}
+
+dependencies {
+    compile group: 'com.marksandspencer', name: 'common-extractor-events', version: '1.0.19'
+    compile group: 'com.googlecode.json-simple', name: 'json-simple', version: '1.1.1'
+    compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.68'
+    compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
+    compile group: 'org.apache.commons', name: 'commons-lang3', version: '3.8'
+    compile group: 'com.thoughtworks.xstream', name: 'xstream', version: '1.4.10'    
+    compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
+    compile group: 'commons-collections', name: 'commons-collections', version: '3.2.1'
+    compile group: 'ch.qos.logback', name: 'logback-access', version: '1.2.3'
+    compile group: 'net.logstash.logback', name: 'logstash-logback-encoder', version: '4.8'
+
+    testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
+    testCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
+    testCompile group: 'org.javers', name: 'javers-core', version: '3.9.0'
+    
+}
+bootRun {
+    systemProperties = System.properties
+}
+
+test{
+    systemProperties = System.properties
+}
+
+acceptanceTest{
+    systemProperties = System.properties
+}
+
+integrationTest {
+    systemProperties = System.properties
+}

@@ -1,0 +1,23 @@
+<configuration>
+    <!-- These logstash encoders transform the output into JSON -->
+    <appender name="logstashConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <timeZone>UTC</timeZone>
+            <fieldNames>
+                <timestamp>time</timestamp>
+                <message>msg</message>
+                <version>[ignore]</version>
+                <levelValue>[ignore]</levelValue>
+                <thread>[ignore]</thread>
+            </fieldNames>
+            <customFields>{"app": "extractor-update-event-service-aop"}</customFields>
+        </encoder>
+    </appender>
+    <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
+    <logger name="extractor-update-event-service-aop" additivity="false" level="trace">
+        <appender-ref ref="logstashConsoleAppender"/>
+    </logger>
+    <root level="INFO">
+        <appender-ref ref="logstashConsoleAppender"/>
+    </root>
+</configuration>
