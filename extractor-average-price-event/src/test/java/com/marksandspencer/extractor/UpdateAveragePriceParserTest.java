@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor;
 
 
-public class UpdateEventMessageParserTest {
+public class UpdateAveragePriceParserTest {
 
 }

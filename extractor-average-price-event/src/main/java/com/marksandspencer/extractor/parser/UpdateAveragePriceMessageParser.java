@@ -14,13 +14,13 @@ import java.time.Instant;
 
 
 @Component
-public class UpdateEventMessageParser implements MessageParser<AveragePriceUpdateEventMessage> {
+public class UpdateAveragePriceMessageParser implements MessageParser<AveragePriceUpdateEventMessage> {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final PriceServiceImpl prirceServiceImpl;
 
-    public UpdateEventMessageParser(String priceCollectionName, PriceServiceImpl prirceServiceImpl) {
+    public UpdateAveragePriceMessageParser(String priceCollectionName, PriceServiceImpl prirceServiceImpl) {
         this.prirceServiceImpl = prirceServiceImpl;
     }
 
