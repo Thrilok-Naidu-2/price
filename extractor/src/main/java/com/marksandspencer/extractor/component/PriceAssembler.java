@@ -106,7 +106,7 @@ public class PriceAssembler {
 		return updatedPrice;
 	}
 
-	private PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice) {
+	public PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice) {
 		PriceByUnitOfPrice updatedPriceByUnitOfPrice = null;
 		if (existingPriceByUnitOfPrice.isPresent()) {
 			PriceByUnitOfPrice existingPriceByUnitOfPriceInstance = existingPriceByUnitOfPrice.get();
@@ -125,7 +125,7 @@ public class PriceAssembler {
 		return updatedPriceByUnitOfPrice;
 	}
 
-	private PriceEnums.UnitOfPrice getActiveUnitOfPrice(List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
+	public PriceEnums.UnitOfPrice getActiveUnitOfPrice(List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
 		List<PriceByUnitOfPrice> activePricesByUnitOfPriceInIncomingRequest = newPricesByUnitOfPrice.stream().filter(priceByUnitOfPrice -> priceByUnitOfPrice.isActive()).collect(Collectors.toList());
 		PriceEnums.UnitOfPrice activeUoM = null;
 		if (!CollectionUtils.isEmpty(activePricesByUnitOfPriceInIncomingRequest)) {

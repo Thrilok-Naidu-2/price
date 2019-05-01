@@ -1,0 +1,85 @@
+package com.marksandspencer.extractor.outofsequence;
+
+import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
+import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
+import org.junit.Test;
+import org.springframework.test.context.TestPropertySource;
+
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true"})
+public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
+
+    private static final String FILENAME_PRICES_KGM_UOM = "sample-price-kgm-uom.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM = "sample-price-ea-uom.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM_ONE = "sample-price-ea-uom1.xml";
+
+    private static final String FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE = "sample-price-kgm-uom-cw-unit-type-code.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM_CATCHWEIGHT_PRODUCT = "sample-price-ea-uom-catchweight-product.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM_NON_CATCHWEIGHT_PRODUCT_WITH_CW_UNIT_TYPE_CODE = "sample-price-ea-uom-non-catchweight-cw-unit-type-code.xml";
+
+    private static final String FILENAME_PRICES_EA_UOM_SL_UNIT_TYPE_CODE = "sample-price-ea-uom-sl-unit-type-code.xml";
+
+    private static final String FILENAME_PRICES_KGM_EA_UOM = "sample-price-ea-and-kgm-uom-cw-unit-type.xml";
+
+    private static final String FILENAME_PRICES_EMPTY_ACTIVE_UOM_AND_PRICED_INACTIVE_UOM = "sample-price-empty-active-uom-priced-inactive-uom.xml";
+
+    private static final String FILENAME_PRICES_LTR_UOM = "sample-price-ltr-uom.xml";
+
+
+
+
+
+    @Test
+    public void shouldSaveOosPricesWithKgmAndEa() throws Exception {
+
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM);
+
+        processMessages();
+
+        Instant timestampOfFirstMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
+        Instant timestampOfSecondMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS);
+        expect(UnitOfPricePriceFactory.buildPriceForSequenceEaThenKgmUoms(timestampOfFirstMessage, timestampOfSecondMessage));
+
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
+
+    }
+
+    @Test
+    public void shouldSavePricesWithKgmUomThenUpdateExistingPriceWithEaUom() throws Exception {
+
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_ONE);
+
+        processMessages();
+
+        Instant timestampOfFirstMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS);
+        Instant timestampOfSecondMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(2, ChronoUnit.DAYS);
+        expect(UnitOfPricePriceFactory.buildPriceForSequenceKgmThenEaUoms(timestampOfFirstMessage, timestampOfSecondMessage));
+
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
+
+    }
+
+    @Test
+    public void shouldSavePriceWithLtrUom() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_LTR_UOM);
+
+        processMessages();
+
+        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.LTR, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1));
+
+        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
+
+    }
+
+}

@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -70,18 +72,45 @@ public class OutOfSequencePriceProcessor {
 
 	private Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final PriceHierarchy existingPriceHierarchy, final ReconciliationData reconciliationData, final Instant createdTimestamp) {
 		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
-		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList().stream()
-				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice, reconciliationData))
-				.collect(Collectors.toList());
+		List<PriceByUnitOfPrice> existingPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList();
+		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = new ArrayList<>();
 
+		final PriceEnums.UnitOfPrice activeUnitOfPrice = priceAssembler.getActiveUnitOfPrice(existingPricesByUnitOfPrice);
+		EnumSet.allOf(PriceEnums.UnitOfPrice.class).forEach(unitOfPrice -> {
+			final Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(unitOfPrice, existingPricesByUnitOfPrice);
+			final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(unitOfPrice, newPricesByUnitOfPrice);
+			PriceByUnitOfPrice updatedPriceByUnitOfPrice = priceAssembler.updateMatchingUnitOfPrice(activeUnitOfPrice, newPriceByUnitOfPrice, existingPriceByUnitOfPrice);
+			if (null != updatedPriceByUnitOfPrice) {
+				updatedPricesByUnitOfPrice.add(updatedPriceByUnitOfPrice);
+			}
+		});
+			Price updatedPrice = null;
+		//Price updatedPrice = priceAssembler.createPrice(newPrice, updatedPricesByUnitOfPrice, newPrice.getCreatedTimeStamp());
+//		return updatedPrice
+			if (updatedPricesByUnitOfPrice.size() > 0) {
+				updatedPrice = priceAssembler.createPrice(newPrice, updatedPricesByUnitOfPrice, createdTimestamp);
+				updatedPrice.getPriceHierarchies().get(0).setLastUpdated(existingPriceHierarchy.getLastUpdated());
+			}
 
-		Price updatedPrice = null;
-		if (updatedPricesByUnitOfPrice.size() > 0) {
-			updatedPrice = priceAssembler.createPrice(newPrice, updatedPricesByUnitOfPrice, createdTimestamp);
-			updatedPrice.getPriceHierarchies().get(0).setLastUpdated(existingPriceHierarchy.getLastUpdated());
-		}
 		return updatedPrice;
 	}
+
+
+
+//	private Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final PriceHierarchy existingPriceHierarchy, final ReconciliationData reconciliationData, final Instant createdTimestamp) {
+//		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
+//		final List<PriceByUnitOfPrice> updatedPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList().stream()
+//				.map(priceByUnitOfPrice -> splitAndMergeDates(priceByUnitOfPrice, newPricesByUnitOfPrice, reconciliationData))
+//				.collect(Collectors.toList());
+//
+//
+//		Price updatedPrice = null;
+//		if (updatedPricesByUnitOfPrice.size() > 0) {
+//			updatedPrice = priceAssembler.createPrice(newPrice, updatedPricesByUnitOfPrice, createdTimestamp);
+//			updatedPrice.getPriceHierarchies().get(0).setLastUpdated(existingPriceHierarchy.getLastUpdated());
+//		}
+//		return updatedPrice;
+//	}
 
 	private List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, ReconciliationData reconciliationData) {
 		List<PriceByCurrency> mergedCurrenciesList = new ArrayList<>();
