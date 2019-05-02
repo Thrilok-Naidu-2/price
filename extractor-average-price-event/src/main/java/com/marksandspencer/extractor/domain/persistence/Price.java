@@ -15,7 +15,6 @@ import java.util.List;
 @JsonPropertyOrder({
         "productId",
         "priceHierarchies",
-        "adminPrice"
 		})
 
 public abstract class Price {
@@ -28,10 +27,6 @@ public abstract class Price {
     @JsonProperty
     @Field(value = "priceHierarchies")
     private List<PriceHierarchy> priceHierarchies;
-
-    @JsonProperty
-    @Field(value = "adminPrice")
-    private AdminPrice adminPrice;
 
     public String getProductId() {
         return productId;
@@ -49,14 +44,6 @@ public abstract class Price {
         this.priceHierarchies = priceHierarchies;
     }
 
-    public AdminPrice getAdminPrice() {
-        return adminPrice;
-    }
-
-    public void setAdminPrice(AdminPrice testprice) {
-        this.adminPrice = testprice;
-    }
-
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -68,7 +55,6 @@ public abstract class Price {
         return new EqualsBuilder()
                 .append(productId, price.productId)
                 .append(priceHierarchies, price.priceHierarchies)
-                .append(adminPrice, price.adminPrice)
                 .isEquals();
     }
 
@@ -77,7 +63,6 @@ public abstract class Price {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
                 .append(priceHierarchies)
-                .append(adminPrice)
                 .toHashCode();
     }
 
@@ -86,7 +71,6 @@ public abstract class Price {
         String str = "Price{"
                 + "productId='" + productId + '\''
                 + ", priceHierarchies=" + priceHierarchies
-                + ", adminPrice=" + adminPrice
                 + '}';
         return str;
     }
