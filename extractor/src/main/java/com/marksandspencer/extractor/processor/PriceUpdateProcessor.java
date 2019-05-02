@@ -2,14 +2,11 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
-
-import com.marksandspencer.extractor.component.PriceValidationHandler;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.component.PriceValidationHandler;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
-import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.repository.PriceDataIntegrityRepository;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import org.jboss.logging.MDC;
@@ -50,10 +47,7 @@ public class PriceUpdateProcessor {
 	@Autowired
 	private OutOfSequencePriceUpdateProcessor outOfSequencePriceUpdateProcessor;
 
-	@Autowired
-	private PriceDataIntegrityRepository priceDataIntegrityRepository;
-
-	public void processPriceList(List<Price> priceList, String messageId, String idocNumber, PriceReconciliationData priceReconciliationData) {
+	public void processPriceList(List<Price> priceList, String messageId, String idocNumber) {
 		final int priceSize = (priceList != null ? priceList.size() : 0);
 
 		logger.info(priceSize + " prices found.");
@@ -66,7 +60,7 @@ public class PriceUpdateProcessor {
 				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
 				priceValidationHandler.validatePrices(price);
 				ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
-				processLatestPrices(price, reconciliationData, priceReconciliationData);
+				processLatestPrices(price, reconciliationData);
 				index++;
 			}
 		}
@@ -92,17 +86,14 @@ public class PriceUpdateProcessor {
 				MDC.put("productID", price.getProductId());
 				logger.info("Storing Price " + index + " of " + priceSize + " prices found.");
 				ReconciliationData reconciliationData = createReconciliationData(price, messageId, idocNumber);
-				processLatestPrices(price, reconciliationData, null);
+				processLatestPrices(price, reconciliationData);
 				index++;
 			}
 		}
 	}
 
-	public void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData, PriceReconciliationData priceReconciliationData) {
+	public void processLatestPrices(final Price newPrice, ReconciliationData reconciliationData) {
 		try {
-		    if (null != priceReconciliationData) {
-				priceDataIntegrityRepository.save(priceReconciliationData);
-			}
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (priceHelper.checkPriceIsLatest(newPrice, existingPrice)) {
 				Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice);

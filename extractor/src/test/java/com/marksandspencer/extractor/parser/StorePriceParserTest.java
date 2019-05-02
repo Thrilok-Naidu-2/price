@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
-import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
 import com.marksandspencer.extractor.factory.messages.assembler.store.I0165MessageAssembly;
 import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import org.junit.Test;
@@ -17,8 +16,6 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
     private final I0165MessageAssembly i0165MessageAssembly = new I0165MessageAssembly();
 
     private I0165Message message;
-
-    private PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
 
 
     @Test
@@ -51,7 +48,7 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
     }
 
     protected void parseMessage() {
-        actual = parser.parse(message, priceReconciliationData, null, 0);
+        actual = parser.parse(message);
     }
 
 }

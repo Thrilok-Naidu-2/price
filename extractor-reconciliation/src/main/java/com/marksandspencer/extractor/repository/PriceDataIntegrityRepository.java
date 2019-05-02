@@ -7,5 +7,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface PriceDataIntegrityRepository extends MongoRepository<PriceReconciliationData, String> {
-
+    PriceReconciliationData findByIdocNumber(String idocNumber);
 }

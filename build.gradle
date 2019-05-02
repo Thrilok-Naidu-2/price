@@ -95,7 +95,7 @@ subprojects {
 
 }
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor"]}){
 
 
     // all java
@@ -151,7 +151,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 }
 
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor"]}){
 
         // not stack
         apply plugin: "com.bmuschko.docker-remote-api"

@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
 import com.marksandspencer.extractor.exception.ExceptionConstants;
 import com.marksandspencer.extractor.exception.KafkaException;
 import com.marksandspencer.extractor.parser.GenericPriceParser;
@@ -48,14 +47,12 @@ public class PriceMessageProcessor {
         try {
             PriceMessage message = getMessage(record);
 
-            PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
-
             logMessageIdAndIDocNumber(message);
 
             if (processorUtils.isPriceListToExclude(message)) {
-                List<Price> priceList = generatePriceListFromMessage(message, record.topic(), priceReconciliationData, record.offset());
+                List<Price> priceList = generatePriceListFromMessage(message, record.topic());
 
-                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber(), priceReconciliationData);
+                priceUpdateProcessor.processPriceList(priceList, message.getMessageId(), message.getIdocNumber());
             } else {
                 logger.warn(record.topic() + " : is a filtered topic and the message doesn't contain allowed price list");
             }
@@ -99,11 +96,11 @@ public class PriceMessageProcessor {
         }
     }
 
-    private List<Price> generatePriceListFromMessage(final PriceMessage message, final String topic, PriceReconciliationData priceReconciliationData, long offset) {
+    private List<Price> generatePriceListFromMessage(final PriceMessage message, final String topic) {
         List<Price> priceList = Collections.emptyList();
         try {
             final GenericPriceParser parser = priceParserFactory.getParser(topic);
-            priceList = parser.parse(message, priceReconciliationData, topic, offset);
+            priceList = parser.parse(message);
             logger.info("Successfully parsed message");
         } catch (Exception exception) {
             logger.error("Unsuccessfully parsed message", exception);
