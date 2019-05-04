@@ -96,7 +96,7 @@ public class PriceAssembler {
 		EnumSet.allOf(PriceEnums.UnitOfPrice.class).forEach(unitOfPrice -> {
 			final Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice = filterUnitOfPriceList(unitOfPrice, existingPricesByUnitOfPrice);
 			final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = filterUnitOfPriceList(unitOfPrice, newPricesByUnitOfPrice);
-			PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, existingPriceByUnitOfPrice, newPriceByUnitOfPrice);
+			PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, existingPriceByUnitOfPrice, newPriceByUnitOfPrice, newPrice.getCreatedTimeStamp());
 			if (null != updatedPriceByUnitOfPrice) {
 				updatedPricesByUnitOfPrice.add(updatedPriceByUnitOfPrice);
 			}
@@ -106,7 +106,7 @@ public class PriceAssembler {
 		return updatedPrice;
 	}
 
-	private PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice) {
+	private PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice, Instant createdTimeStamp) {
 		PriceByUnitOfPrice updatedPriceByUnitOfPrice = null;
 		if (existingPriceByUnitOfPrice.isPresent()) {
 			PriceByUnitOfPrice existingPriceByUnitOfPriceInstance = existingPriceByUnitOfPrice.get();
@@ -114,7 +114,7 @@ public class PriceAssembler {
 				existingPriceByUnitOfPriceInstance.setActive(existingPriceByUnitOfPriceInstance.getUnitOfPrice() == activeUoM);
 			}
 			if (newPriceByUnitOfPrice.isPresent()) {
-				List<PriceByCurrency> mergedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency());
+				List<PriceByCurrency> mergedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency(), createdTimeStamp);
 				updatedPriceByUnitOfPrice  = createPriceByUnitOfPrice(existingPriceByUnitOfPriceInstance, mergedPriceByCurrencyList);
 			} else {
 				updatedPriceByUnitOfPrice = existingPriceByUnitOfPriceInstance;
@@ -139,19 +139,19 @@ public class PriceAssembler {
 		return activeUoM;
 	}
 
-	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
-		final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
-		List<PriceByCurrency> updatedPriceByCurrencyList;
-		if (newPriceByUnitOfPrice.isPresent()) {
-			updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency());
-			return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
-		} else {
-			logger.warn("More than one price by unit of price found for price creation");
-			PriceByUnitOfPrice priceByUnitOfPrice = newPricesByUnitOfPrice.get(0);
-			updatedPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
-			return createPriceByUnitOfPrice(priceByUnitOfPrice, updatedPriceByCurrencyList);
-		}
-	}
+//	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
+//		final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
+//		List<PriceByCurrency> updatedPriceByCurrencyList;
+//		if (newPriceByUnitOfPrice.isPresent()) {
+//			updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency());
+//			return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
+//		} else {
+//			logger.warn("More than one price by unit of price found for price creation");
+//			PriceByUnitOfPrice priceByUnitOfPrice = newPricesByUnitOfPrice.get(0);
+//			updatedPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
+//			return createPriceByUnitOfPrice(priceByUnitOfPrice, updatedPriceByCurrencyList);
+//		}
+//	}
 
 	private PriceByUnitOfPrice createPriceByUnitOfPrice(final PriceByUnitOfPrice priceByUnitOfPrice, final List<PriceByCurrency> updatedPriceByCurrencyList) {
 		final PriceByUnitOfPrice updatedPriceByUnitOfPrice = priceByUnitOfPrice.clone();

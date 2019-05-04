@@ -1,12 +1,15 @@
 package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.utils.datetime.DateUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.sql.Date;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -34,17 +37,65 @@ public class PriceArranger {
         this.priceValidityDatesHandler = priceValidityDatesHandler;
     }
 
-    public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final boolean shouldKeepFutureLowPriorityPrices) {
+    public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList) {
         final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
         if (!highPriorityPriceInfoList.isEmpty()) {
             mergedPriceInfoList.addAll(highPriorityPriceInfoList);
-            final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(lowPriorityPriceInfoList, highPriorityPriceInfoList, shouldKeepFutureLowPriorityPrices);
+            final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(lowPriorityPriceInfoList, highPriorityPriceInfoList, true);
             mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);
             Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
         } else {
             mergedPriceInfoList.addAll(lowPriorityPriceInfoList);
         }
         return mergedPriceInfoList;
+    }
+
+    public List<PriceInfo> mergeVka0PriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final Instant createdTimeStamp) {
+        final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
+        if (!highPriorityPriceInfoList.isEmpty()) {
+            mergedPriceInfoList.addAll(highPriorityPriceInfoList);
+            List<PriceInfo> promotionsMatchingWithHighPriorityList = new ArrayList<>();
+                List<PriceInfo> futurePromotionsInLowPriorityList =  addToFuturePromotionsList(lowPriorityPriceInfoList, createdTimeStamp);
+                promotionsMatchingWithHighPriorityList = futurePromotionsInLowPriorityList.stream().filter(priceInfo -> highPriorityPriceInfoList.contains(priceInfo)).collect(Collectors.toList());
+
+            final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(promotionsMatchingWithHighPriorityList, highPriorityPriceInfoList, false);
+            mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);
+            Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+        } else {
+            List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList =  addToPastAndCurrentPromotionsList(lowPriorityPriceInfoList, createdTimeStamp);
+            mergedPriceInfoList.addAll(pastAndCurrentPromotionsInLowPriorityList);
+        }
+        return mergedPriceInfoList;
+    }
+
+    private List<PriceInfo> addToListIfInHighPriorityList(List<PriceInfo> highPriorityPriceInfoList, List<PriceInfo> futurePromotionsInLowPriorityList) {
+        List<PriceInfo> promotionsMatchingWithHighPriorityList = new ArrayList<>();
+        if(highPriorityPriceInfoList.size() > 0) {
+            promotionsMatchingWithHighPriorityList = futurePromotionsInLowPriorityList.stream().filter(priceInfo -> highPriorityPriceInfoList.contains(priceInfo)).collect(Collectors.toList());
+        }
+        return promotionsMatchingWithHighPriorityList;
+    }
+
+    private List<PriceInfo> addToFuturePromotionsList(List<PriceInfo> lowPriorityPriceInfoList, Instant createdTimeStamp) {
+        List<PriceInfo> futurePromotionsInLowPriorityList = new ArrayList<>();
+        for (PriceInfo priceInfo : lowPriorityPriceInfoList) {
+
+            if (DateUtils.parseLocalDateToInstant(priceInfo.getValidFrom()).isAfter(createdTimeStamp)) {
+                futurePromotionsInLowPriorityList.add(priceInfo);
+            }
+        }
+        return futurePromotionsInLowPriorityList;
+    }
+
+    private List<PriceInfo> addToPastAndCurrentPromotionsList(List<PriceInfo> lowPriorityPriceInfoList, Instant createdTimeStamp) {
+        List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList = new ArrayList<>();
+        for (PriceInfo priceInfo : lowPriorityPriceInfoList) {
+
+            if (!DateUtils.parseLocalDateToInstant(priceInfo.getValidFrom()).isAfter(createdTimeStamp)) {
+                pastAndCurrentPromotionsInLowPriorityList.add(priceInfo);
+            }
+        }
+        return pastAndCurrentPromotionsInLowPriorityList;
     }
 
     private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final boolean shouldKeepFutureTimeSlots) {

@@ -74,10 +74,10 @@ public class PriceMergerTest {
         final List<PriceByCurrency> newPriceByCurrency = Arrays.asList(PriceByCurrencyFactory.buildPriceByCurrency(newVkp0PriceInfoList, newVka0PriceInfoList, newMergedPriceInfoList));
         final List<PriceByCurrency> expected = Arrays.asList(PriceByCurrencyFactory.buildPriceByCurrency(expectedVkp0PriceInfoList, expectedVka0PriceInfoList, expectedMergedPriceInfoList));
 
-        when(priceArranger.mergePriceInfoLists(existingVkp0PriceInfoList, newVkp0PriceInfoList, true)).thenReturn(expectedVkp0PriceInfoList);
-        when(priceArranger.mergePriceInfoLists(existingVka0PriceInfoList, newVka0PriceInfoList, false)).thenReturn(expectedVka0PriceInfoList);
+        when(priceArranger.mergePriceInfoLists(existingVkp0PriceInfoList, newVkp0PriceInfoList)).thenReturn(expectedVkp0PriceInfoList);
+        when(priceArranger.mergePriceInfoLists(existingVka0PriceInfoList, newVka0PriceInfoList)).thenReturn(expectedVka0PriceInfoList);
 
-        final List<PriceByCurrency> actual = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByCurrency, newPriceByCurrency);
+        final List<PriceByCurrency> actual = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByCurrency, newPriceByCurrency, PriceValues.CREATED_TIMESTAMP);
 
         assertThat(actual, is(expected));
     }
