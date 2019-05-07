@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
-import com.marksandspencer.extractor.processor.OutOfSequencePriceProcessor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

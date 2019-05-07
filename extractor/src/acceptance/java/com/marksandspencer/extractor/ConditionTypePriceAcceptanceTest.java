@@ -188,7 +188,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         expect(ConditionTypePriceFactory.buildMultipleVka0PricesOnVkp0Price());
         assertActualIsExpected();
     }
-//todo
+
     @Test
     // 2018        2019           2020     2021
     // (Message 1)

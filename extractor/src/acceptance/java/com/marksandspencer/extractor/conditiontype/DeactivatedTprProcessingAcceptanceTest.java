@@ -12,20 +12,6 @@ public class DeactivatedTprProcessingAcceptanceTest extends AbstractPriceAccepta
 
     private static final String BASE_DIRECTORY = "conditionType";
 
-    private static final String FILENAME_PRICES_VKA0_2017 = BASE_DIRECTORY + "/vka0-2017.xml";
-
-    private static final String FILENAME_PRICES_VKA0_2020 = BASE_DIRECTORY + "/vka0-2020.xml";
-
-    private static final String FILENAME_PRICES_VKA0_2017_AND_2018_2019 = BASE_DIRECTORY + "/vka0-2017-and-2018-2019.xml";
-
-    private static final String FILENAME_PRICES_VKA0_2018_AND_2020 = BASE_DIRECTORY + "/vka0-2018-and-2020.xml";
-
-    private static final String FILENAME_PRICES_VKA0_2018_NEW_PROMOTION = BASE_DIRECTORY + "/vka0-2018-new-promotion.xml";
-
-    private static final String FILENAME_PRICES_VKA0_2019_NEW_PROMOTION = BASE_DIRECTORY + "/vka0-2019-new-promotion.xml";
-
-    private static final String FILENAME_PRICES_VKA0_2020_NEW_PROMOTION = BASE_DIRECTORY + "/vka0-2020-new-promotion.xml";
-
     private static final String FILENAME_PRICES_SINGLE_DEACTIVATED_TPR = BASE_DIRECTORY + "/deactivated-tpr-single.xml";
 
     private static final String FILENAME_PRICES_SECOND_DEACTIVATED_TPR = BASE_DIRECTORY + "/second-deactivated-tpr.xml";
