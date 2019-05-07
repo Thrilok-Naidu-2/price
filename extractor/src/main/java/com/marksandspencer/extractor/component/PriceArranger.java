@@ -68,28 +68,6 @@ public class PriceArranger {
         return mergedPriceInfoList;
     }
 
-    private List<PriceInfo> addToFuturePromotionsList(final List<PriceInfo> lowPriorityPriceInfoList, final Instant createdTimeStamp) {
-        List<PriceInfo> futurePromotionsInLowPriorityList = new ArrayList<>();
-        for (PriceInfo priceInfo : lowPriorityPriceInfoList) {
-
-            if (DateUtils.parseLocalDateToInstant(priceInfo.getValidFrom()).isAfter(createdTimeStamp)) {
-                futurePromotionsInLowPriorityList.add(priceInfo);
-            }
-        }
-        return futurePromotionsInLowPriorityList;
-    }
-
-    private List<PriceInfo> addToPastAndCurrentPromotionsList(final List<PriceInfo> lowPriorityPriceInfoList, final Instant createdTimeStamp) {
-        List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList = new ArrayList<>();
-        for (PriceInfo priceInfo : lowPriorityPriceInfoList) {
-
-            if (!DateUtils.parseLocalDateToInstant(priceInfo.getValidFrom()).isAfter(createdTimeStamp)) {
-                pastAndCurrentPromotionsInLowPriorityList.add(priceInfo);
-            }
-        }
-        return pastAndCurrentPromotionsInLowPriorityList;
-    }
-
     private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final boolean shouldKeepFutureTimeSlots) {
         final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList, shouldKeepFutureTimeSlots);
         final List<PriceInfo> mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods);
