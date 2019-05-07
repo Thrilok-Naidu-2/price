@@ -584,31 +584,31 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildNewVkp0OverEntireDateRangeOfOldVka0AndVkp0() {
-		final PriceInfo vka0PriceInfo1 = new PriceInfoBuilder()
-				.isTpr()
-				.validFrom(PriceValues.START_OF_2019)
-				.validTo(PriceValues.END_OF_2019)
-				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-				.build();
-
-		final PriceInfo vka0PriceInfo2 = new PriceInfoBuilder()
-				.isTpr()
-				.validFrom(PriceValues.START_OF_2020)
-				.validTo(PriceValues.END_OF_2020)
-				.isMulticurrencyPrice()
-				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-				.build();
+//		final PriceInfo vka0PriceInfo1 = new PriceInfoBuilder()
+//				.isTpr()
+//				.validFrom(PriceValues.START_OF_2019)
+//				.validTo(PriceValues.END_OF_2019)
+//				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//				.build();
+//
+//		final PriceInfo vka0PriceInfo2 = new PriceInfoBuilder()
+//				.isTpr()
+//				.validFrom(PriceValues.START_OF_2020)
+//				.validTo(PriceValues.END_OF_2020)
+//				.isMulticurrencyPrice()
+//				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//				.build();
 
 		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2018)
 				.messageId(PriceValues.MESSAGE_ID_2019)
 				.build();
 
-		final PriceInfo mergedVkp0PriceInfo1 = new PriceInfoBuilder()
-				.validFrom(PriceValues.START_OF_2018)
-				.validTo(PriceValues.END_OF_2018)
-				.messageId(PriceValues.MESSAGE_ID_2019)
-				.build();
+//		final PriceInfo mergedVkp0PriceInfo1 = new PriceInfoBuilder()
+//				.validFrom(PriceValues.START_OF_2018)
+//				.validTo(PriceValues.END_OF_2018)
+//				.messageId(PriceValues.MESSAGE_ID_2019)
+//				.build();
 
 //		final PriceInfo mergedVkp0PriceInfo2 = new PriceInfoBuilder()
 //				.validFrom(PriceValues.START_OF_2019)
@@ -623,14 +623,14 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 //				.isTpr()
 //				.build();
 
-		final PriceInfo mergedVkp0PriceInfo2 = new PriceInfoBuilder()
-				.validFrom(PriceValues.START_OF_2021)
-				.messageId(PriceValues.MESSAGE_ID_2019)
-				.build();
+//		final PriceInfo mergedVkp0PriceInfo2 = new PriceInfoBuilder()
+//				.validFrom(PriceValues.START_OF_2021)
+//				.messageId(PriceValues.MESSAGE_ID_2019)
+//				.build();
 
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
-		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo1, vka0PriceInfo2);
-		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(mergedVkp0PriceInfo1, vka0PriceInfo1, vka0PriceInfo2, mergedVkp0PriceInfo2);
+		final List<PriceInfo> vka0PriceInfoList = Collections.emptyList();
+		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vkp0PriceInfo);
 		//final List<PriceInfo> mergedPriceInfoList = Arrays.asList(mergedVkp0PriceInfo, vka0PriceInfo1, vka0PriceInfo2, mergedVkp0PriceInfo2);
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
@@ -855,7 +855,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	public static Price buildPriceAfterAllFutureTprsAreDeactivated() {
 
-		Instant lastUpdated = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
+		Instant lastUpdated = PriceValues.CREATED_TIMESTAMP_START_OF_2017.plus(2, ChronoUnit.DAYS);
 		final PriceInfo vkp0PriceInfo2017 = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2017)
 				.validTo(PriceValues.END_OF_2020)

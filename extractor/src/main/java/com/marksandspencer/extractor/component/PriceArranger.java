@@ -52,17 +52,19 @@ public class PriceArranger {
 
     public List<PriceInfo> mergeVka0PriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final Instant createdTimeStamp) {
         final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
+        List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList =  addToPastAndCurrentPromotionsList(lowPriorityPriceInfoList, createdTimeStamp);
+
         if (!highPriorityPriceInfoList.isEmpty()) {
             mergedPriceInfoList.addAll(highPriorityPriceInfoList);
             List<PriceInfo> promotionsMatchingWithHighPriorityList = new ArrayList<>();
                 List<PriceInfo> futurePromotionsInLowPriorityList =  addToFuturePromotionsList(lowPriorityPriceInfoList, createdTimeStamp);
                 promotionsMatchingWithHighPriorityList = futurePromotionsInLowPriorityList.stream().filter(priceInfo -> highPriorityPriceInfoList.contains(priceInfo)).collect(Collectors.toList());
+            promotionsMatchingWithHighPriorityList.addAll(pastAndCurrentPromotionsInLowPriorityList);
 
             final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(promotionsMatchingWithHighPriorityList, highPriorityPriceInfoList, false);
             mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);
             Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
         } else {
-            List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList =  addToPastAndCurrentPromotionsList(lowPriorityPriceInfoList, createdTimeStamp);
             mergedPriceInfoList.addAll(pastAndCurrentPromotionsInLowPriorityList);
         }
         return mergedPriceInfoList;

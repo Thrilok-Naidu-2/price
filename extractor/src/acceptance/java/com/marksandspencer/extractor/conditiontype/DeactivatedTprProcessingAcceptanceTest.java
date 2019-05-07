@@ -54,7 +54,6 @@ public class DeactivatedTprProcessingAcceptanceTest extends AbstractPriceAccepta
 
     @Test
     public void shouldDeleteAllFutureVka0sWhenNoVka0IsReceived() throws Exception {
-       // addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_SINGLE_DEACTIVATED_TPR);
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_SECOND_DEACTIVATED_TPR);
 
         processMessages();
