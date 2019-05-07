@@ -8,7 +8,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import java.sql.Date;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -52,13 +51,12 @@ public class PriceArranger {
 
     public List<PriceInfo> mergeVka0PriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final Instant createdTimeStamp) {
         final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
-        List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList =  addToPastAndCurrentPromotionsList(lowPriorityPriceInfoList, createdTimeStamp);
+        List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList = addToPastAndCurrentPromotionsList(lowPriorityPriceInfoList, createdTimeStamp);
 
         if (!highPriorityPriceInfoList.isEmpty()) {
             mergedPriceInfoList.addAll(highPriorityPriceInfoList);
-            List<PriceInfo> promotionsMatchingWithHighPriorityList = new ArrayList<>();
-                List<PriceInfo> futurePromotionsInLowPriorityList =  addToFuturePromotionsList(lowPriorityPriceInfoList, createdTimeStamp);
-                promotionsMatchingWithHighPriorityList = futurePromotionsInLowPriorityList.stream().filter(priceInfo -> highPriorityPriceInfoList.contains(priceInfo)).collect(Collectors.toList());
+            List<PriceInfo> futurePromotionsInLowPriorityList = addToFuturePromotionsList(lowPriorityPriceInfoList, createdTimeStamp);
+            List<PriceInfo> promotionsMatchingWithHighPriorityList = futurePromotionsInLowPriorityList.stream().filter(priceInfo -> highPriorityPriceInfoList.contains(priceInfo)).collect(Collectors.toList());
             promotionsMatchingWithHighPriorityList.addAll(pastAndCurrentPromotionsInLowPriorityList);
 
             final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(promotionsMatchingWithHighPriorityList, highPriorityPriceInfoList, false);
@@ -70,15 +68,7 @@ public class PriceArranger {
         return mergedPriceInfoList;
     }
 
-    private List<PriceInfo> addToListIfInHighPriorityList(List<PriceInfo> highPriorityPriceInfoList, List<PriceInfo> futurePromotionsInLowPriorityList) {
-        List<PriceInfo> promotionsMatchingWithHighPriorityList = new ArrayList<>();
-        if(highPriorityPriceInfoList.size() > 0) {
-            promotionsMatchingWithHighPriorityList = futurePromotionsInLowPriorityList.stream().filter(priceInfo -> highPriorityPriceInfoList.contains(priceInfo)).collect(Collectors.toList());
-        }
-        return promotionsMatchingWithHighPriorityList;
-    }
-
-    private List<PriceInfo> addToFuturePromotionsList(List<PriceInfo> lowPriorityPriceInfoList, Instant createdTimeStamp) {
+    private List<PriceInfo> addToFuturePromotionsList(final List<PriceInfo> lowPriorityPriceInfoList, final Instant createdTimeStamp) {
         List<PriceInfo> futurePromotionsInLowPriorityList = new ArrayList<>();
         for (PriceInfo priceInfo : lowPriorityPriceInfoList) {
 
@@ -89,7 +79,7 @@ public class PriceArranger {
         return futurePromotionsInLowPriorityList;
     }
 
-    private List<PriceInfo> addToPastAndCurrentPromotionsList(List<PriceInfo> lowPriorityPriceInfoList, Instant createdTimeStamp) {
+    private List<PriceInfo> addToPastAndCurrentPromotionsList(final List<PriceInfo> lowPriorityPriceInfoList, final Instant createdTimeStamp) {
         List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList = new ArrayList<>();
         for (PriceInfo priceInfo : lowPriorityPriceInfoList) {
 
@@ -126,7 +116,7 @@ public class PriceArranger {
         }
         logger.info("Overlapping prices updated in db ");
         logger.warn(OVERLAPPING_PRICES_FOUND_MESSAGE + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
-                + StringUtils.SPACE + priceInfo.getValidTo() + StringUtils.SPACE );
+                + StringUtils.SPACE + priceInfo.getValidTo() + StringUtils.SPACE);
         return null;
     }
 
