@@ -86,6 +86,22 @@ public class DataReconciliationHelper {
 		return agg;
 	}
 
+	public static Aggregation getPriceReconDataUpdatedBetweenDatesQuery(Instant dateFrom, Instant dateTo, List<String> idocsListFromSap) {
+		Instant startDate = resetFromDateTimeToPreviousDay(dateFrom);
+		Instant endDate = resetToDateTimeToMax(dateTo);
+		Aggregation agg = newAggregation(
+				match(Criteria.where("_id").in(idocsListFromSap)),
+				match(Criteria.where("createdTimeStamp").gte(startDate).lt(endDate)),
+				project().and("$idocNumber").as("idocNumber")
+						.and("$createdTimeStamp").as("lastUpdated")
+						.and("$assortmentList.siteNo").as("nodeId")
+						.and("$assortmentList.articleNo").as("productId")
+						.and("$assortmentList.assortmentListChangeIndicator").as("CHG_ID")
+		);
+		return agg;
+	}
+
+
 	public static Instant resetFromDateTimeToPreviousDay(Instant dateFrom) {
 		long secToDeduct =  dateFrom.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
 		long newStartSec = (dateFrom.getEpochSecond() - secToDeduct) - TOTAL_SECONDS_A_DAY;

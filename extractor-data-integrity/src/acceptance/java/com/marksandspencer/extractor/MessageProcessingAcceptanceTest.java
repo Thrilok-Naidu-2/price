@@ -143,9 +143,8 @@ public class MessageProcessingAcceptanceTest {
 	private void assertPriceData() {
 		assertEquals(InterfaceType.I0020, dataIntegrityResults.get(0).getInterfaceType());
 		assertEquals("WBBDLD05_0000001261206889", dataIntegrityResults.get(0).getSourceTransactionId());
-		assertEquals(2, dataIntegrityResults.get(0).getAdditionalIDocsInSap().size());
+		assertEquals(2, dataIntegrityResults.get(0).getMissingIdocsInEs().size());
 		assertEquals(2, dataIntegrityResults.get(0).getiDocNumberPerSiteInSap().size());
-		assertEquals(1, dataIntegrityResults.get(0).getiDocCountPerUomPerSiteInSap().values().size());
 	}
 
 
