@@ -139,20 +139,6 @@ public class PriceAssembler {
 		return activeUoM;
 	}
 
-//	private PriceByUnitOfPrice splitAndMergeDates(final PriceByUnitOfPrice existingPriceByUnitOfPrice, final List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
-//		final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = filterUnitOfPriceList(existingPriceByUnitOfPrice.getUnitOfPrice(), newPricesByUnitOfPrice);
-//		List<PriceByCurrency> updatedPriceByCurrencyList;
-//		if (newPriceByUnitOfPrice.isPresent()) {
-//			updatedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPrice.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency());
-//			return createPriceByUnitOfPrice(existingPriceByUnitOfPrice, updatedPriceByCurrencyList);
-//		} else {
-//			logger.warn("More than one price by unit of price found for price creation");
-//			PriceByUnitOfPrice priceByUnitOfPrice = newPricesByUnitOfPrice.get(0);
-//			updatedPriceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
-//			return createPriceByUnitOfPrice(priceByUnitOfPrice, updatedPriceByCurrencyList);
-//		}
-//	}
-
 	private PriceByUnitOfPrice createPriceByUnitOfPrice(final PriceByUnitOfPrice priceByUnitOfPrice, final List<PriceByCurrency> updatedPriceByCurrencyList) {
 		final PriceByUnitOfPrice updatedPriceByUnitOfPrice = priceByUnitOfPrice.clone();
 		updatedPriceByUnitOfPrice.setPriceByCurrency(updatedPriceByCurrencyList);
