@@ -38,6 +38,10 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRICE = "sample-I0020.xml";
 
+    private static final String FILE_NAME_STORE = "sample-I0165.xml";
+
+    private static final String FILE_NAME_WHOLESALE = "sample-I0036.xml";
+
     private static final String IDOC_NUM = "0000002360601635";
 
     private static final String MSG_ID = "807877a855cd11e9a8ea00001a7619ba";
@@ -92,9 +96,26 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldCreateReconDataFromInput() throws InterruptedException, ParseException {
+    public void shouldCreateReconDataFromInputForI200() throws InterruptedException, ParseException {
         createTestPriceReconciliationData();
         addMessageFromFile(FILE_NAME_PRICE);
+        getUpdateEventResultSet();
+        assertPriceUpdateData();
+    }
+
+    @Test
+    public void shouldCreateReconDataFromInputForI165() throws InterruptedException, ParseException {
+        createTestPriceReconciliationData();
+        addMessageFromFile(FILE_NAME_STORE);
+        getUpdateEventResultSet();
+        assertPriceUpdateData();
+    }
+
+
+    @Test
+    public void shouldCreateReconDataFromInputForI036() throws InterruptedException, ParseException {
+        createTestPriceReconciliationData();
+        addMessageFromFile(FILE_NAME_WHOLESALE);
         getUpdateEventResultSet();
         assertPriceUpdateData();
     }
@@ -112,7 +133,6 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private void assertPriceUpdateData() throws InterruptedException {
-        assertEquals(priceReconciliationData.getIdocNumber(), IDOC_NUM);
         assertEquals(priceReconciliationData.getMessageId(), MSG_ID);
     }
 

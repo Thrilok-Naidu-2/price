@@ -40,7 +40,7 @@ public class PriceMessageProcessor {
     public void processMessage(final ConsumerRecord<?, ?> record) {
         try {
             PriceMessage message = getMessage(record);
-            PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
+            PriceReconciliationData priceReconciliationData;
             logMessageIdAndIDocNumber(message);
             priceReconciliationData = generateReconDataFromMessage(message, record.topic(), record.offset());
             priceUpdateProcessor.saveReconciliationData(priceReconciliationData);

@@ -1,21 +1,14 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.kafka.KafkaTopics;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
+
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 
 @Component
 public class PriceParserFactory {
-    @Value("#{'${kafka.topic.i0020}'.split(',')}")
-    private List<String> i0020Topics;
 
-    @Value("#{'${kafka.topic.i0165}'.split(',')}")
-    private List<String> i0165Topics;
-
-    @Value("#{'${kafka.topic.i0036}'.split(',')}")
-    private List<String> i0036Topics;
 
     @Autowired
     private RetailPriceParser retailPriceParser;
@@ -23,12 +16,15 @@ public class PriceParserFactory {
     @Autowired
     private StorePriceParser storePriceParser;
 
+    @Autowired
+    KafkaTopics kafkaTopics;
+
     public GenericPriceParser getParser(final String topic) {
-        if (i0020Topics.contains(topic)) {
+        if (kafkaTopics.getI0020().contains(topic)) {
             return retailPriceParser;
-        } else if (i0165Topics.contains(topic)) {
+        } else if (kafkaTopics.getI0165().contains(topic)) {
             return storePriceParser;
-        } else if (i0036Topics.contains(topic)) {
+        } else if (kafkaTopics.getI0036().contains(topic)) {
             return retailPriceParser;
         } else {
             throw new RuntimeException("Price parser not available for topic: " + topic);

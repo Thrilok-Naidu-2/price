@@ -46,23 +46,4 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 	}
 
 
-
-
-	private void logError(final String articleNumber, final String errorMsg) {
-		logger.error(errorMsg + articleNumber);
-	}
-
-
-
-	protected boolean isNullOrEmpty(String... values) {
-
-		boolean isAnyValueEmptyOrNull = false;
-		for (String str : values) {
-			if (str == null || str.isEmpty()) {
-				isAnyValueEmptyOrNull = true;
-			}
-		}
-		return isAnyValueEmptyOrNull;
-	}
-
 }
