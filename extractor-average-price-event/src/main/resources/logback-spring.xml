@@ -1,0 +1,74 @@
+<configuration>
+    <!-- These logstash encoders transform the output into JSON -->
+    <appender name="logstashConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <timeZone>UTC</timeZone>
+            <fieldNames>
+                <timestamp>time</timestamp>
+                <message>msg</message>
+                <version>[ignore]</version>
+                <levelValue>[ignore]</levelValue>
+                <thread>[ignore]</thread>
+            </fieldNames>
+            <customFields>{"app": "extractor-average-price-update-app"}</customFields>
+        </encoder>
+    </appender>
+
+    <!-- elastic Search appender added to move info , debug and trace logs to elastic search and reduce the load on log stash. it wil only be used for inital load extractor run-->
+    <appender name="elasticSearchAppender" class="com.internetitem.logback.elasticsearch.ElasticsearchAppender">
+        <url>${elasticSearchUrl}/_bulk</url>
+        <index>${indexName}-logs-%date{yyyy-MM-dd}</index>
+        <type>logger</type>
+        <loggerName>price-service-logger</loggerName> <!-- optional -->
+        <errorLoggerName>price-service-error-logger</errorLoggerName> <!-- optional -->
+        <connectTimeout>30000</connectTimeout> <!-- optional (in ms, default 30000) -->
+        <errorsToStderr>${errorsToStderr}</errorsToStderr> <!-- optional (default false) -->
+        <includeCallerData>false</includeCallerData> <!-- optional (default false) -->
+        <logsToStderr>${logsToStderr}</logsToStderr> <!-- optional (default false) -->
+        <maxQueueSize>104857600</maxQueueSize> <!-- optional (default 104857600) -->
+        <maxRetries>3</maxRetries> <!-- optional (default 3) -->
+        <readTimeout>30000</readTimeout> <!-- optional (in ms, default 30000) -->
+        <sleepTime>250</sleepTime> <!-- optional (in ms, default 250) -->
+        <rawJsonMessage>false</rawJsonMessage> <!-- optional (default false) -->
+        <includeMdc>true</includeMdc> <!-- optional (default false) -->
+        <maxMessageSize>100</maxMessageSize> <!-- optional (default -1 -->
+        <authentication class="com.internetitem.logback.elasticsearch.config.BasicAuthentication" /> <!-- optional -->
+        <properties>
+            <property>
+                <name>host</name>
+                <value>${HOSTNAME}</value>
+                <allowEmpty>false</allowEmpty>
+            </property>
+            <property>
+                <name>severity</name>
+                <value>%level</value>
+            </property>
+            <property>
+                <name>thread</name>
+                <value>%thread</value>
+            </property>
+            <property>
+                <name>stacktrace</name>
+                <value>%ex</value>
+            </property>
+            <property>
+                <name>logger</name>
+                <value>%logger</value>
+            </property>
+        </properties>
+        <headers>
+            <header>
+                <name>Content-Type</name>
+                <value>application/json</value>
+            </header>
+        </headers>
+    </appender>
+
+    <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
+    <logger name="extractor-average-price-update" additivity="false" level="TRACE">
+        <appender-ref ref = "${appender}" />
+    </logger>
+   <root level= "INFO" >
+       <appender-ref ref = "${appender}"/> <!--  appender can be elasticSearchAppender or logstashConsoleAppender depending on the type of extractor run-->
+    </root>
+</configuration>

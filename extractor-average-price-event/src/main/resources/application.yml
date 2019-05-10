@@ -1,0 +1,124 @@
+price:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  user.name: mfs
+  ignored: /metrics
+  azureConn: false
+spring:
+  profiles:
+    include: credentials
+  data:
+    mongodb:
+      host: localhost
+      database: regDB
+      collectionName: Price_v21
+      maxConnectionIdleTimeInMs: 1740000
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: info
+#To disable set to OFF
+logging.level.extractor-update-event-service-aop: TRACE
+
+kafka:
+  bootstrap-server: localhost:9092
+  topic: averagePriceUpdate_test
+  group: averagePriceUpdate_1
+  timeout: 10000
+  concurrency: 2
+
+server:
+  port: 8080
+
+---
+spring:
+  profiles: acceptanceTest
+  data:
+    mongodb:
+  artemis:
+    mode: embedded
+  mongodb:
+    embedded:
+      #features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
+      #version: 4.0.2
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+     #host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0002-shard-0
+      username: botman
+     # database: stage-es-0001
+     # collectionName: Price_v27
+      authentication-database: admin
+      port: 27017
+security:
+  azureConn: true
+
+
+kafka:
+  # bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+ # topic: AveragePriceUpdate_stage
+ # group: AveragePriceUpdate_stage
+ # timeout: 10000
+ # concurrency: 2
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: botman
+     # database: dev-es-0001
+     # collectionName: Price_v24
+      authentication-database: admin
+      port: 27017
+
+security:
+  azureConn: true
+
+kafka:
+ # bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+ # topic: AveragePriceUpdate_dev
+ # group: AveragePriceUpdate_dev
+ # timeout: 10000
+ # concurrency: 2
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      #host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
+      replicaset: prod-es-azure-eun-0001-shard-0
+      username: botman
+      #database: prod-es-0001
+      #collectionName: Price_v2
+      authentication-database: admin
+      port: 27017
+
+security:
+  azureConn: true
+
+kafka:
+ # bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+ # topic: AveragePriceUpdate
+ # group: AveragePriceUpdate_1
+ # timeout: 10000
+ # concurrency: 2
+
+---
+
+
