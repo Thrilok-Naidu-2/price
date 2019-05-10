@@ -96,4 +96,12 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
         assertActualIsExpected();
     }
 
+    @Test
+    public void shouldDeleteFutureVka0sWhenNoVka0sReceived() throws Exception {
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_2018_AND_2020);
+        processMessages();
+        expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And2018And2020());
+        assertActualIsExpected();
+    }
+
 }
