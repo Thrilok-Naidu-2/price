@@ -1820,7 +1820,7 @@ public class OutOfSequencePriceFactory {
 	}
 
 	public static Price buildPriceWithDifferentCurrencyTypeThanExisting() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrenciesWithExistingPriceInGbp(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrencies(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(
 						new PriceInfoBuilder()
 								.validFrom(PriceValues.START_OF_2017)
@@ -1840,6 +1840,82 @@ public class OutOfSequencePriceFactory {
 
 	}
 
+//	public static Price buildMixedCurrenciesWithVka0() {
+//
+//		List<PriceInfo> vka0PriceInfoList = Arrays.asList(
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2018)
+//						.validTo(PriceValues.END_OF_2018)
+//						.isTpr()
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//						.build()
+//		);
+//		List<PriceInfo> vkp0PriceInfoList = new ArrayList<>();
+//
+//
+//		final PriceByCurrency gbpPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(vkp0PriceInfoList, vka0PriceInfoList, vka0PriceInfoList);
+//
+//		vka0PriceInfoList = Arrays.asList(
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2018)
+//						.validTo(PriceValues.END_OF_2018)
+//						.isTpr()
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//						.build()
+//		);
+//		vkp0PriceInfoList = Arrays.asList(
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2017)
+//						.validTo(PriceValues.END_OF_2017)
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//						.build(),
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2019)
+//						.validTo(PriceValues.END_OF_2019)
+//						.amount(new BigDecimal(PriceValues.AVERAGE_AMOUNT2))
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+//						.build(),
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2020)
+//						.validTo(PriceValues.END_OF_TIME)
+//						.amount(new BigDecimal(PriceValues.AMOUNT_MULTICURRENCY))
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+//						.build()
+//		);
+//
+//		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2017)
+//						.validTo(PriceValues.END_OF_2017)
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//						.build(),
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2018)
+//						.validTo(PriceValues.END_OF_2018)
+//						.isTpr()
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//						.build(),
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2019)
+//						.validTo(PriceValues.END_OF_2019)
+//						.amount(new BigDecimal(PriceValues.AVERAGE_AMOUNT2))
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+//						.build(),
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2020)
+//						.validTo(PriceValues.END_OF_TIME)
+//						.amount(new BigDecimal(PriceValues.AMOUNT_MULTICURRENCY))
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+//						.build()
+//		);
+//		final PriceByCurrency euroPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(PriceValues.CURRENCY_EUR, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
+//
+//
+//		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedUpCurrenciesWithVka0(PriceValues.CREATED_TIMESTAMP_START_OF_2018, gbpPriceByCurrency, euroPriceByCurrency);
+//		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+//
+//	}
+
 	public static Price buildMixedCurrenciesWithVka0() {
 
 		List<PriceInfo> vka0PriceInfoList = Arrays.asList(
@@ -1855,14 +1931,14 @@ public class OutOfSequencePriceFactory {
 
 		final PriceByCurrency gbpPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(vkp0PriceInfoList, vka0PriceInfoList, vka0PriceInfoList);
 
-		vka0PriceInfoList = Arrays.asList(
-				new PriceInfoBuilder()
-						.validFrom(PriceValues.START_OF_2018)
-						.validTo(PriceValues.END_OF_2018)
-						.isTpr()
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-						.build()
-		);
+//		vka0PriceInfoList = Arrays.asList(
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2018)
+//						.validTo(PriceValues.END_OF_2018)
+//						.isTpr()
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//						.build()
+//		);
 		vkp0PriceInfoList = Arrays.asList(
 				new PriceInfoBuilder()
 						.validFrom(PriceValues.START_OF_2017)
@@ -1889,12 +1965,12 @@ public class OutOfSequencePriceFactory {
 						.validTo(PriceValues.END_OF_2017)
 						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
 						.build(),
-				new PriceInfoBuilder()
-						.validFrom(PriceValues.START_OF_2018)
-						.validTo(PriceValues.END_OF_2018)
-						.isTpr()
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-						.build(),
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2018)
+//						.validTo(PriceValues.END_OF_2018)
+//						.isTpr()
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//						.build(),
 				new PriceInfoBuilder()
 						.validFrom(PriceValues.START_OF_2019)
 						.validTo(PriceValues.END_OF_2019)
@@ -1925,6 +2001,40 @@ public class OutOfSequencePriceFactory {
 				)
 		);
 		return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
+	}
+
+	public static Price buildMixedCurrencies() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedCurrencies(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
+				Arrays.asList(
+						new PriceInfoBuilder()
+								.isMulticurrencyPrice()
+								.validFrom(PriceValues.START_OF_2018)
+								.validTo(PriceValues.END_OF_2018)
+								.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+								.build()
+				),
+				Arrays.asList(
+						new PriceInfoBuilder()
+								.validFrom(PriceValues.START_OF_2017)
+								.validTo(PriceValues.END_OF_2017)
+								.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+								.build(),
+						new PriceInfoBuilder()
+								.validFrom(PriceValues.START_OF_2019)
+								.validTo(PriceValues.END_OF_TIME)
+								.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+								.amount(new BigDecimal(PriceValues.AVERAGE_AMOUNT2))
+								.build(),
+						new PriceInfoBuilder()
+								.validFrom(PriceValues.START_OF_2020)
+								.validTo(PriceValues.END_OF_TIME)
+								.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+								.amount(new BigDecimal(PriceValues.AMOUNT_MULTICURRENCY))
+								.build()
+				)
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
 	}
 
 	public static ReconciliationData buildReconciliationData() {

@@ -39,7 +39,7 @@ public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptance
 
 
     @Test
-    public void shouldSaveOosPricesWithKgmAndEa() throws Exception {
+    public void shouldSaveOosPricesWithKgmAndThenEa() throws Exception {
 
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM);
@@ -55,10 +55,10 @@ public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptance
     }
 
     @Test
-    public void shouldSavePricesWithKgmUomThenUpdateExistingPriceWithEaUom() throws Exception {
+    public void shouldSaveOosPricesWithEaAndThenKgm() throws Exception {
 
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_ONE);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
 
         processMessages();
 
@@ -70,16 +70,6 @@ public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptance
 
     }
 
-    @Test
-    public void shouldSavePriceWithLtrUom() throws Exception {
-        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_LTR_UOM);
 
-        processMessages();
-
-        expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.LTR, true, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1));
-
-        assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
-
-    }
 
 }
