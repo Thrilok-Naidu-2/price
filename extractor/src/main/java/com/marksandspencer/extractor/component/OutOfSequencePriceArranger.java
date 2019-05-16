@@ -40,8 +40,18 @@ public class OutOfSequencePriceArranger {
 	public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final ReconciliationData reconciliationData) {
 		final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
 		if (!highPriorityPriceInfoList.isEmpty()) {
-			mergedPriceInfoList.addAll(highPriorityPriceInfoList);
-			final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(lowPriorityPriceInfoList, highPriorityPriceInfoList, reconciliationData, true);
+			final List<PriceInfo> futureHighPriorityList = highPriorityPriceInfoList.stream().filter(priceInfo -> priceInfo.getReconciliationData().getLastUpdated().isAfter(lowPriorityPriceInfoList.get(0).getReconciliationData().getLastUpdated())).collect(Collectors.toList());
+			final List<PriceInfo> pastHighPriorityList = highPriorityPriceInfoList.stream().filter(priceInfo -> priceInfo.getReconciliationData().getLastUpdated().isBefore(lowPriorityPriceInfoList.get(0).getReconciliationData().getLastUpdated())).collect(Collectors.toList());
+			final List<PriceInfo> currentHighPriorityList = highPriorityPriceInfoList.stream().filter(priceInfo -> priceInfo.getReconciliationData().getLastUpdated().equals(lowPriorityPriceInfoList.get(0).getReconciliationData().getLastUpdated())).collect(Collectors.toList());
+
+			final List<PriceInfo> modifiedHighPriorityList = new ArrayList<>();
+			modifiedHighPriorityList.addAll(pastHighPriorityList);
+			modifiedHighPriorityList.addAll(currentHighPriorityList);
+			mergedPriceInfoList.addAll(futureHighPriorityList);
+
+			List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(modifiedHighPriorityList, lowPriorityPriceInfoList, true);
+			mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);
+			mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(lowPriorityPriceInfoList, futureHighPriorityList, reconciliationData, true);
 			mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);
 			Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 		} else {
@@ -88,8 +98,17 @@ public class OutOfSequencePriceArranger {
 		return mergedPriceInfoList;
 	}
 
+	private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList,  final boolean shouldMergeLowPriorityPricesIntoFuture) {
+		final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList, shouldMergeLowPriorityPricesIntoFuture);
+		final List<PriceInfo> mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods);
+		return mergedPriceInfoList;	}
+
 	private List<PriceInfo> slotPriceInfoValidityDatesIntoTimePeriods(final List<PriceInfo> priceInfoList, final List<PeriodOfTime> timePeriodList, final ReconciliationData reconciliationData) {
 		return priceInfoList.stream().map(priceInfo -> slotPriceInfoValidityDatesIntoTimePeriods(priceInfo, timePeriodList, reconciliationData)).flatMap(slottedPriceInfoList -> slottedPriceInfoList.stream()).collect(Collectors.toList());
+	}
+
+	private List<PriceInfo> slotPriceInfoValidityDatesIntoTimePeriods(final List<PriceInfo> priceInfoList, final List<PeriodOfTime> timePeriodList) {
+		return priceInfoList.stream().map(priceInfo -> slotPriceInfoValidityDatesIntoTimePeriods(priceInfo, timePeriodList, priceInfo.getReconciliationData())).flatMap(slottedPriceInfoList -> slottedPriceInfoList.stream()).collect(Collectors.toList());
 	}
 
 	private List<PriceInfo> slotPriceInfoValidityDatesIntoTimePeriods(final PriceInfo priceInfo, final List<PeriodOfTime> timePeriodList, final ReconciliationData reconciliationData) {
