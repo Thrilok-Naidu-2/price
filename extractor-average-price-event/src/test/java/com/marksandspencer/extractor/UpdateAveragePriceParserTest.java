@@ -45,7 +45,7 @@ public class UpdateAveragePriceParserTest {
 
     public static final String AVERAGE_AMOUNT = "2.50";
 
-    private static LocalDate validFrom = DateUtils.parseStringIntoLocalDate(START_OF_2018_STRING);;
+    private static LocalDate validFrom = DateUtils.parseStringIntoLocalDate(START_OF_2018_STRING);
 
     private static LocalDate validTo = VALID_TO;
 
@@ -80,12 +80,12 @@ public class UpdateAveragePriceParserTest {
 
     AveragePriceUpdateEventMessage averagePriceUpdateEventMessage = buildAveragePriceUpdateEventMessage();
 
-    RetailPrice price = buildPricedataEA("0001");
+    RetailPrice price = buildPricedataEa("0001");
 
     private AveragePriceUpdateEventMessage buildAveragePriceUpdateEventMessage() {
         AveragePriceUpdateEventMessage averagePriceUpdateEventMessage = new  AveragePriceUpdateEventMessage();
         List<EventMessage> eventMessages = new ArrayList<>();
-        eventMessages.add(new EventMessage("0001","cw"));
+        eventMessages.add(new EventMessage("0001", "cw"));
         averagePriceUpdateEventMessage.setEventMessages(eventMessages);
         return averagePriceUpdateEventMessage;
     }
@@ -107,7 +107,7 @@ public class UpdateAveragePriceParserTest {
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "46.00");
     }
 
-    public static RetailPrice buildPricedataEA(String productId ) {
+    public static RetailPrice buildPricedataEa(String productId ) {
         final RetailPrice price = new RetailPrice();
         price.setProductId(productId);
         PriceByCurrency priceByCurrency = buildPriceByCurrency("EU");
@@ -117,7 +117,7 @@ public class UpdateAveragePriceParserTest {
         return price;
     }
 
-    public static Price buildPricedataLTR(String productId ) {
+    public static Price buildPricedataLtr(String productId ) {
         final Price price = new RetailPrice();
         price.setProductId(productId);
         PriceByCurrency priceByCurrency = buildPriceByCurrency("EU");

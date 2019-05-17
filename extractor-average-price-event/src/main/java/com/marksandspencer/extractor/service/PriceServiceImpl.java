@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.service;
 
 
-import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.RetailPrice;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.slf4j.Logger;

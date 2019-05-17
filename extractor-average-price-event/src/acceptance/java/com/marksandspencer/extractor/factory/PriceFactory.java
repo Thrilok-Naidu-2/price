@@ -48,12 +48,12 @@ public class PriceFactory {
         return price;
     }
 
-    public static RetailPrice buildPricedataKGM(String productId) {
+    public static RetailPrice buildPricedataKgm(String productId) {
         final RetailPrice price = new RetailPrice();
         price.setProductId(productId);
-        PriceByCurrency priceByCurrency = buildPriceByCurrency("EU", "CW");
-        PriceByCurrency priceByCurrencyEa = buildPriceByCurrency("EU", "LW");
-        PriceByCurrency priceByCurrencyLtr = buildPriceByCurrency("EU", "LW");
+        PriceByCurrency priceByCurrency = buildPriceByCurrency(CURRENCY_EURO, "CW");
+        PriceByCurrency priceByCurrencyEa = buildPriceByCurrency(CURRENCY_EURO, "LW");
+        PriceByCurrency priceByCurrencyLtr = buildPriceByCurrency(CURRENCY_EURO, "LW");
         final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true, Arrays.asList(priceByCurrency));
         final PriceByUnitOfPrice priceByUnitOfPriceEa = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false, Arrays.asList(priceByCurrencyEa));
         final PriceByUnitOfPrice priceByUnitOfPriceLtr = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.LTR, false, Arrays.asList(priceByCurrencyLtr));
@@ -61,20 +61,20 @@ public class PriceFactory {
         return price;
     }
 
-    public static RetailPrice buildPricedataEA(String productId ) {
+    public static RetailPrice buildPricedataEa(String productId ) {
         final RetailPrice price = new RetailPrice();
         price.setProductId(productId);
-        PriceByCurrency priceByCurrency = buildPriceByCurrency("EU", "LW");
+        PriceByCurrency priceByCurrency = buildPriceByCurrency(CURRENCY_EURO, "LW");
         final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false, Arrays.asList(priceByCurrency));
         final PriceByUnitOfPrice priceByUnitOfPriceEA = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true, Arrays.asList(priceByCurrency));
         price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEA)));
         return price;
     }
 
-    public static RetailPrice buildPricedataLTR(String productId ) {
+    public static RetailPrice buildPricedataLtr(String productId ) {
         final RetailPrice price = new RetailPrice();
         price.setProductId(productId);
-        PriceByCurrency priceByCurrency = buildPriceByCurrency("EU", "LTR");
+        PriceByCurrency priceByCurrency = buildPriceByCurrency(CURRENCY_EURO, "LTR");
         final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false, Arrays.asList(priceByCurrency));
         final PriceByUnitOfPrice priceByUnitOfPriceEA = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.LTR, true, Arrays.asList(priceByCurrency));
         price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEA)));
@@ -120,7 +120,7 @@ public class PriceFactory {
         return priceInfo;
     }
 
-    public static List<BumValuesCache> createBuomValuesCache () {
+    public static List<BumValuesCache> createBuomValuesCache() {
 
         List<BumValuesCache> buomList = new ArrayList<>();
 
@@ -132,14 +132,14 @@ public class PriceFactory {
 
         BumValuesCache bumValuesCache1 = new BumValuesCache();
         bumValuesCache1.setId("000000000000000002");
-        bumValuesCache1.setValue("1");
-        bumValuesCache1.setValue2("1");
+        bumValuesCache1.setValue("2");
+        bumValuesCache1.setValue2("2");
         bumValuesCache1.setValue3("EA");
 
         BumValuesCache bumValuesCache2 = new BumValuesCache();
         bumValuesCache2.setId("000000000000000003");
-        bumValuesCache2.setValue("1");
-        bumValuesCache2.setValue2("1");
+        bumValuesCache2.setValue("3");
+        bumValuesCache2.setValue2("3");
         bumValuesCache2.setValue3("LTR");
 
 

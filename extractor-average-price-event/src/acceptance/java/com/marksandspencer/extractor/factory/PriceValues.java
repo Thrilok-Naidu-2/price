@@ -1,10 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.utils.datetime.DateUtils;
-import com.marksandspencer.utils.datetime.InstantUtils;
 
-import java.time.Duration;
-import java.time.Instant;
 import java.time.LocalDate;
 
 public final class PriceValues {

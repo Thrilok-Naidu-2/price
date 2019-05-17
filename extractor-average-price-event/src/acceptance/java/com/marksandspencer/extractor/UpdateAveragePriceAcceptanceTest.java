@@ -121,48 +121,48 @@ public class UpdateAveragePriceAcceptanceTest {
 
     @Test
     public void shouldUpdateActiveUomForCatchWeight() throws InterruptedException, ParseException {
-        createTestPriceDataWithActiveUomEA();
+        createTestPriceDataWithActiveUomEa();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
         getUpdateEventResultSet(PRODUCT_ID);
         assertPriceUpdateDataCatchWeight();
     }
 
     @Test
-    public void shouldUpdateActiveUomForLoseWeightKGM() throws InterruptedException, ParseException {
-        createTestPriceDataWithActiveUomKGM();
+    public void shouldUpdateActiveUomForLoseWeightKgm() throws InterruptedException, ParseException {
+        createTestPriceDataWithActiveUomKgm();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT_LW_KGM);
         getUpdateEventResultSet(PRODUCT_ID);
-        assertPriceUpdateDataLoseWeightKGM();
+        assertPriceUpdateDataLoseWeightKgm();
     }
 
     @Test
-    public void shouldUpdateActiveUomForLoseWeightEA() throws InterruptedException, ParseException {
-        createTestPriceDataWithActiveUomKGM(PRODUCT_ID1);
+    public void shouldUpdateActiveUomForLoseWeightEa() throws InterruptedException, ParseException {
+        createTestPriceDataWithActiveUomKgm(PRODUCT_ID1);
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT_LW_EA);
         getUpdateEventResultSet(PRODUCT_ID1);
-        assertPriceUpdateDataLoseWeightEA();
+        assertPriceUpdateDataLoseWeightEa();
     }
 
     @Test
-    public void shouldUpdateActiveUomForLoseWeightLTR() throws InterruptedException, ParseException {
-        createTestPriceDataWithActiveUomKGM(PRODUCT_ID2);
+    public void shouldUpdateActiveUomForLoseWeightLtr() throws InterruptedException, ParseException {
+        createTestPriceDataWithActiveUomKgm(PRODUCT_ID2);
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT_LW_LTR);
         getUpdateEventResultSet(PRODUCT_ID2);
-        assertPriceUpdateDataLoseWeightLTR();
+        assertPriceUpdateDataLoseWeightLtr();
     }
 
-    private  void createTestPriceDataWithActiveUomEA() {
-        RetailPrice testPrice = PriceFactory.buildPricedataEA(PRODUCT_ID);
+    private  void createTestPriceDataWithActiveUomEa() {
+        RetailPrice testPrice = PriceFactory.buildPricedataEa(PRODUCT_ID);
         priceRepository.save(testPrice);
     }
 
-    private  void createTestPriceDataWithActiveUomKGM(String productId) {
-        RetailPrice testPrice = PriceFactory.buildPricedataKGM(productId);
+    private  void createTestPriceDataWithActiveUomKgm(String productId) {
+        RetailPrice testPrice = PriceFactory.buildPricedataKgm(productId);
         priceRepository.save(testPrice);
     }
 
-    private  void createTestPriceDataWithActiveUomKGM() {
-        RetailPrice testPrice = PriceFactory.buildPricedataKGM(PRODUCT_ID);
+    private  void createTestPriceDataWithActiveUomKgm() {
+        RetailPrice testPrice = PriceFactory.buildPricedataKgm(PRODUCT_ID);
         priceRepository.save(testPrice);
     }
 
@@ -176,18 +176,18 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
 
-    private void assertPriceUpdateDataLoseWeightKGM() throws InterruptedException {
+    private void assertPriceUpdateDataLoseWeightKgm() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), null);
     }
 
-    private void assertPriceUpdateDataLoseWeightLTR() throws InterruptedException {
+    private void assertPriceUpdateDataLoseWeightLtr() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID2);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(2).getUnitOfPrice(), PriceEnums.UnitOfPrice.LTR);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(2).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), null);
     }
 
-    private void assertPriceUpdateDataLoseWeightEA() throws InterruptedException {
+    private void assertPriceUpdateDataLoseWeightEa() throws InterruptedException {
 
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), true);

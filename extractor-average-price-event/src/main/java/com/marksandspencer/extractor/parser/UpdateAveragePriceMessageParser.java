@@ -126,7 +126,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
 
     private PriceInfo setAverageAmountNull(final PriceInfo priceInfo) {
         try {
-                priceInfo.setAverageAmount(null);
+            priceInfo.setAverageAmount(null);
         } catch (Exception exception) {
             throw new RuntimeException("Exception While setting average amount : " + exception);
         }
