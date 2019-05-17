@@ -4,5 +4,5 @@
   "eventType":"UPDATE",
   "eventUrl":"",
   "eventTime":"2018-09-05T08:42:21Z",
-  "eventMessages":[{"productId":"000000000000000001"}]
+  "eventMessages":[{"productId":"000000000000000001","changeType":"cw"}]
 }
