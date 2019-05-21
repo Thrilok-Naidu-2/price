@@ -4,12 +4,13 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.RetailPrice;
+import com.marksandspencer.extractor.factory.CacheFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractorevents.kafka.GenericListener;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
-import com.marksandspencer.utils.middleware.repository.BumValuesCacheRepository;
+import com.marksandspencer.utils.middleware.repository.BuomValuesCacheRepository;
 import org.json.simple.parser.ParseException;
 import org.junit.After;
 import org.junit.Before;
@@ -71,7 +72,7 @@ public class UpdateAveragePriceAcceptanceTest {
     protected CacheLoader cacheLoader;
 
     @Autowired
-    protected BumValuesCacheRepository bumValuesCacheRepository;
+    protected BuomValuesCacheRepository bumValuesCacheRepository;
 
     @Autowired
     private GenericListener updateEventExtractor;
@@ -96,7 +97,7 @@ public class UpdateAveragePriceAcceptanceTest {
 
     @Before
     public void setUpBeforeTest() throws Exception {
-        bumValuesCacheRepository.saveAll(PriceFactory.createBuomValuesCache());
+        bumValuesCacheRepository.saveAll(CacheFactory.createBuomValuesCache());
         cacheLoader.refreshBumValuesCache();
     }
 
@@ -172,17 +173,27 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private void assertPriceUpdateDataCatchWeight() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
     }
 
 
     private void assertPriceUpdateDataLoseWeightKgm() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), true);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), null);
     }
 
     private void assertPriceUpdateDataLoseWeightLtr() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID2);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), false);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(2).getUnitOfPrice(), PriceEnums.UnitOfPrice.LTR);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(2).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), null);
     }
@@ -191,6 +202,8 @@ public class UpdateAveragePriceAcceptanceTest {
 
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), true);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), null);
     }
 }

@@ -8,10 +8,8 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.RetailPrice;
-import com.marksandspencer.utils.middleware.domain.BumValuesCache;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -31,7 +29,7 @@ public class PriceFactory {
 
     private static final String CURRENCY_EURO = "EUR";
 
-    private static int unitQty = Integer.parseInt("1");
+    private static int unitQty = 1;
 
     private static boolean markdownIndicator;
 
@@ -101,7 +99,7 @@ public class PriceFactory {
         final PriceByCurrency priceByCurrency = new PriceByCurrency();
         priceByCurrency.setCurrency(currency);
         priceByCurrency.setVkp0PriceInfoList(Arrays.asList(build(catchweight)));
-        priceByCurrency.setVka0PriceInfoList(Arrays.asList(build("LW")));
+        priceByCurrency.setVka0PriceInfoList(Arrays.asList(build(catchweight)));
         priceByCurrency.setMergedPriceInfoList(Arrays.asList(build(catchweight)));
         return priceByCurrency;
     }
@@ -120,33 +118,4 @@ public class PriceFactory {
         return priceInfo;
     }
 
-    public static List<BumValuesCache> createBuomValuesCache() {
-
-        List<BumValuesCache> buomList = new ArrayList<>();
-
-        BumValuesCache bumValuesCache = new BumValuesCache();
-        bumValuesCache.setId("000000000000000001");
-        bumValuesCache.setValue("1");
-        bumValuesCache.setValue2("1");
-        bumValuesCache.setValue3("KGM");
-
-        BumValuesCache bumValuesCache1 = new BumValuesCache();
-        bumValuesCache1.setId("000000000000000002");
-        bumValuesCache1.setValue("2");
-        bumValuesCache1.setValue2("2");
-        bumValuesCache1.setValue3("EA");
-
-        BumValuesCache bumValuesCache2 = new BumValuesCache();
-        bumValuesCache2.setId("000000000000000003");
-        bumValuesCache2.setValue("3");
-        bumValuesCache2.setValue2("3");
-        bumValuesCache2.setValue3("LTR");
-
-
-        buomList.add(bumValuesCache);
-        buomList.add(bumValuesCache1);
-        buomList.add(bumValuesCache2);
-
-        return buomList;
-    }
 }

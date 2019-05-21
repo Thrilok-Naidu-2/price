@@ -3,19 +3,16 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.AveragePriceUpdateEventMessage;
 import com.marksandspencer.extractor.domain.kafka.EventMessage;
-import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
-import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.RetailPrice;
+import com.marksandspencer.extractor.factory.PriceFactory;
+import com.marksandspencer.extractor.helper.PriceInfoUpdate;
 import com.marksandspencer.extractor.parser.UpdateAveragePriceMessageParser;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.service.PriceServiceImpl;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
-import com.marksandspencer.utils.middleware.domain.BumValuesCache;
+import com.marksandspencer.utils.middleware.domain.BuomValuesCache;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -26,7 +23,6 @@ import org.springframework.beans.factory.annotation.Value;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
@@ -70,6 +66,9 @@ public class UpdateAveragePriceParserTest {
     private CacheLoader cacheLoader;
 
     @Mock
+    private PriceInfoUpdate priceInfoUpdate;
+
+    @Mock
     private PriceServiceImpl priceServiceImpl;
 
     @Value("${spring.data.mongodb.collectionName}")
@@ -80,7 +79,7 @@ public class UpdateAveragePriceParserTest {
 
     AveragePriceUpdateEventMessage averagePriceUpdateEventMessage = buildAveragePriceUpdateEventMessage();
 
-    RetailPrice price = buildPricedataEa("0001");
+    RetailPrice price = PriceFactory.buildPricedataEa("0001");
 
     private AveragePriceUpdateEventMessage buildAveragePriceUpdateEventMessage() {
         AveragePriceUpdateEventMessage averagePriceUpdateEventMessage = new  AveragePriceUpdateEventMessage();
@@ -93,77 +92,18 @@ public class UpdateAveragePriceParserTest {
     @Test
     public void shouldParseAndSaveEventMessage() {
         when(priceServiceImpl.getPrice("0001")).thenReturn(price);
-        List<BumValuesCache> buomList = new ArrayList<>();
-        BumValuesCache bumValuesCache = new BumValuesCache();
+        List<BuomValuesCache> buomList = new ArrayList<>();
+        BuomValuesCache bumValuesCache = new BuomValuesCache();
         bumValuesCache.setId("0001");
         bumValuesCache.setValue("1");
         bumValuesCache.setValue2("2");
         bumValuesCache.setValue3("KGM");
         buomList.add(bumValuesCache);
-        when(cacheLoader.getBumValuesCacheList()).thenReturn(buomList);
+        when(cacheLoader.getBuomValuesCacheList()).thenReturn(buomList);
         updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), true);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "46.00");
-    }
-
-    public static RetailPrice buildPricedataEa(String productId ) {
-        final RetailPrice price = new RetailPrice();
-        price.setProductId(productId);
-        PriceByCurrency priceByCurrency = buildPriceByCurrency("EU");
-        final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false, Arrays.asList(priceByCurrency));
-        final PriceByUnitOfPrice priceByUnitOfPriceEA = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true, Arrays.asList(priceByCurrency));
-        price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEA)));
-        return price;
-    }
-
-    public static Price buildPricedataLtr(String productId ) {
-        final Price price = new RetailPrice();
-        price.setProductId(productId);
-        PriceByCurrency priceByCurrency = buildPriceByCurrency("EU");
-        final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false, Arrays.asList(priceByCurrency));
-        final PriceByUnitOfPrice priceByUnitOfPriceEA = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.LTR, true, Arrays.asList(priceByCurrency));
-        price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEA)));
-        return price;
-    }
-
-    public static PriceHierarchy buildPriceHierarchy(final PriceByUnitOfPrice... pricesByUnitOfPrice) {
-        final PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setNodeId("1000");
-        priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
-        priceHierarchy.setPriceByUnitOfPriceList(Arrays.asList(pricesByUnitOfPrice));
-        return priceHierarchy;
-    }
-
-    public static PriceByUnitOfPrice buildPriceByUnitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice, final boolean active, final List<PriceByCurrency> priceByCurrencyList) {
-        final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
-        priceByUnitOfPrice.setUnitOfPrice(unitOfPrice);
-        priceByUnitOfPrice.setActive(active);
-        priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
-        return priceByUnitOfPrice;
-    }
-
-    public static PriceByCurrency buildPriceByCurrency(final String currency) {
-        final PriceByCurrency priceByCurrency = new PriceByCurrency();
-        priceByCurrency.setCurrency(currency);
-        priceByCurrency.setVkp0PriceInfoList(Arrays.asList(build()));
-        priceByCurrency.setVka0PriceInfoList(Arrays.asList(build()));
-        priceByCurrency.setMergedPriceInfoList(Arrays.asList(build()));
-        return priceByCurrency;
-    }
-
-    public static PriceInfo build() {
-        final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setValidFrom(validFrom);
-        priceInfo.setValidTo(validTo);
-        priceInfo.setConditionType(priceTypeCondition);
-        priceInfo.setAmount(amount);
-        priceInfo.setUnitQty(unitQty);
-        priceInfo.setMarkdownIndicator(markdownIndicator);
-        priceInfo.setConditionTypeSap(conditionTypeSap);
-        priceInfo.setPromotion(promotion);
-        priceInfo.setAverageAmount(averageAmount);
-        return priceInfo;
     }
 
 }
