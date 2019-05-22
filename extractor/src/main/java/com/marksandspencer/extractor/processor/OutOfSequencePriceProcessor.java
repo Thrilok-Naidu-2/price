@@ -173,7 +173,11 @@ public class OutOfSequencePriceProcessor {
 		for (PriceByCurrency newPriceByCurrency : newPriceByCurrencyList) {
 			PriceByCurrency existingPriceByCurrency = searchExistingPriceForNewCurrency(newPriceByCurrency.getCurrency(), existingPriceByCurrencyList);
 			List<PriceInfo> updatedVkp0Dates = outOfSequencePriceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList(),  reconciliationData);
-			List<PriceInfo> updatedVka0Dates = outOfSequencePriceArranger.mergeVka0PriceInfoLists(newPriceByCurrency.getVka0PriceInfoList(), existingPriceByCurrency.getVka0PriceInfoList(), reconciliationData, createdTimestamp);
+			List<PriceInfo> vka0PriceInfo1 = newPriceByCurrency.getVka0PriceInfoList();
+			List<PriceInfo> vka0PriceInfo2 = existingPriceByCurrency.getVka0PriceInfoList();
+			List<PriceInfo> updatedVka0Dates = outOfSequencePriceArranger.mergeVka0PriceInfoLists(vka0PriceInfo2, vka0PriceInfo1, createdTimestamp);
+
+//			List<PriceInfo> updatedVka0Dates = outOfSequencePriceArranger.mergeVka0PriceInfoLists(newPriceByCurrency.getVka0PriceInfoList(), existingPriceByCurrency.getVka0PriceInfoList(), createdTimestamp);
 			newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
 			newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
 			pricesByCurrencyList.add(newPriceByCurrency);

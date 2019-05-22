@@ -58,6 +58,7 @@ public class OutOfSequenceMulticurrencyPriceAcceptanceTest extends AbstractPrice
 
 	@Test
 	public void shouldSaveMessageWithMixedUpCurrenciesWithVka0() throws Exception {
+
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_UPDATED);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_VKA0);
 

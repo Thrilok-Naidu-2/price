@@ -107,9 +107,23 @@
                 <UoMCondition>
                     <CondType>VKA0</CondType>
                     <Promotion>0500033780</Promotion>
-                    <ValidFromDate>20180101</ValidFromDate>
+                    <ValidFromDate>20190101</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
-                    <ValidToDate>20181231</ValidToDate>
+                    <ValidToDate>20191231</ValidToDate>
+                    <PriceDeactivTime>0000</PriceDeactivTime>
+                    <UoMConditionValue>
+                        <ConditionSign>+</ConditionSign>
+                        <Amount>13.00</Amount>
+                        <Quantity>1</Quantity>
+                        <CurrencyKey>GBP</CurrencyKey>
+                    </UoMConditionValue>
+                </UoMCondition>
+                <UoMCondition>
+                    <CondType>VKA0</CondType>
+                    <Promotion>0500033780</Promotion>
+                    <ValidFromDate>20210101</ValidFromDate>
+                    <PriceActivTime>0000</PriceActivTime>
+                    <ValidToDate>20211231</ValidToDate>
                     <PriceDeactivTime>0000</PriceDeactivTime>
                     <UoMConditionValue>
                         <ConditionSign>+</ConditionSign>
