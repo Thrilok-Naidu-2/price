@@ -6,7 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.RetailPrice;
-import com.marksandspencer.extractor.helper.PriceInfoUpdate;
+import com.marksandspencer.extractor.processor.AveragePriceProcessor;
 import com.marksandspencer.extractor.helper.UomHelper;
 import com.marksandspencer.extractor.service.PriceServiceImpl;
 import com.marksandspencer.extractorevents.parser.MessageParser;
@@ -66,27 +66,23 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
         if (StringUtils.isBlank(bUom)) {
             throw new NullPointerException("Base Uom is null for ProductId " + productId);
         }
-        logger.info("****************CATCHWEIGHT FROM MEESSAGE: " + catchWeight);
         if ("cw".equals(catchWeight)) {
             if (PriceEnums.UnitOfPrice.KGM.equals(priceByUnitOfPrice.getUnitOfPrice())) {
-                logger.info("****************MAKING KGM ACTIVE**************");
                 priceByUnitOfPrice.setActive(true);
-                PriceInfoUpdate.updatePriceInfo(priceByUnitOfPrice, false, productId, buomList);
+                AveragePriceProcessor.setPriceInfoAveragePrice(priceByUnitOfPrice, productId, buomList);
             } else {
-                logger.info("****************MAKING EA/LTR INACTIVE**************");
                 priceByUnitOfPrice.setActive(false);
             }
         } else {
             if (bUom.equals(priceByUnitOfPrice.getUnitOfPrice().value())) {
                 priceByUnitOfPrice.setActive(true);
                 if (PriceEnums.UnitOfPrice.KGM.equals(priceByUnitOfPrice.getUnitOfPrice())) {
-                    PriceInfoUpdate.updatePriceInfo(priceByUnitOfPrice, true, productId, buomList);
+                    AveragePriceProcessor.nullifyPriceInfoAveragePrice(priceByUnitOfPrice, productId, buomList);
                 }
             } else {
                 priceByUnitOfPrice.setActive(false);
             }
         }
     }
-
 
 }

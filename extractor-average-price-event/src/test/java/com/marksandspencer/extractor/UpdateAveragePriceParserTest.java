@@ -7,7 +7,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.RetailPrice;
 import com.marksandspencer.extractor.factory.CacheFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
-import com.marksandspencer.extractor.helper.PriceInfoUpdate;
+import com.marksandspencer.extractor.processor.AveragePriceProcessor;
 import com.marksandspencer.extractor.parser.UpdateAveragePriceMessageParser;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.service.PriceServiceImpl;
@@ -66,7 +66,7 @@ public class UpdateAveragePriceParserTest {
     private CacheLoader cacheLoader;
 
     @Mock
-    private PriceInfoUpdate priceInfoUpdate;
+    private AveragePriceProcessor averagePriceProcessor;
 
     @Mock
     private PriceServiceImpl priceServiceImpl;
