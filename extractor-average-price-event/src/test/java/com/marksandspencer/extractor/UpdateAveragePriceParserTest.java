@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.AveragePriceUpdateEventMessage
 import com.marksandspencer.extractor.domain.kafka.EventMessage;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.RetailPrice;
+import com.marksandspencer.extractor.factory.CacheFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.helper.PriceInfoUpdate;
 import com.marksandspencer.extractor.parser.UpdateAveragePriceMessageParser;
@@ -12,7 +13,6 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.service.PriceServiceImpl;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
-import com.marksandspencer.utils.middleware.domain.BuomValuesCache;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
@@ -84,26 +84,27 @@ public class UpdateAveragePriceParserTest {
     private AveragePriceUpdateEventMessage buildAveragePriceUpdateEventMessage() {
         AveragePriceUpdateEventMessage averagePriceUpdateEventMessage = new  AveragePriceUpdateEventMessage();
         List<EventMessage> eventMessages = new ArrayList<>();
-        eventMessages.add(new EventMessage("0001", "cw"));
+        eventMessages.add(new EventMessage("000000000000000001", "cw"));
         averagePriceUpdateEventMessage.setEventMessages(eventMessages);
         return averagePriceUpdateEventMessage;
     }
 
     @Test
     public void shouldParseAndSaveEventMessage() {
-        when(priceServiceImpl.getPrice("0001")).thenReturn(price);
-        List<BuomValuesCache> buomList = new ArrayList<>();
-        BuomValuesCache bumValuesCache = new BuomValuesCache();
-        bumValuesCache.setId("0001");
-        bumValuesCache.setValue("1");
-        bumValuesCache.setValue2("2");
-        bumValuesCache.setValue3("KGM");
-        buomList.add(bumValuesCache);
-        when(cacheLoader.getBuomValuesCacheList()).thenReturn(buomList);
+        when(priceServiceImpl.getPrice("000000000000000001")).thenReturn(price);
+        when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
         updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), true);
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "46.00");
+        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
+    }
+
+    @Test(expected = NullPointerException.class)
+    public void shouldThrowNullPointerException() {
+        when(priceServiceImpl.getPrice("000000000000000004")).thenReturn(price);
+        when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
+        averagePriceUpdateEventMessage.getEventMessages().get(0).setProductId("000000000000000004");
+        updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
     }
 
 }

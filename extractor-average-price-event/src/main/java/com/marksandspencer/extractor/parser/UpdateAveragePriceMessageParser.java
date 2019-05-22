@@ -12,6 +12,7 @@ import com.marksandspencer.extractor.service.PriceServiceImpl;
 import com.marksandspencer.extractorevents.parser.MessageParser;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.BuomValuesCache;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -62,8 +63,8 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
     public void updatePriceByUnitOfPriceList(PriceByUnitOfPrice priceByUnitOfPrice, String productId, String catchWeight) {
         List<BuomValuesCache> buomList = cacheLoader.getBuomValuesCacheList();
         String bUom = UomHelper.getUomBaseValue(buomList, productId);
-        if (null == bUom) {
-            logger.error("*************NO BASEUOM FOUND FOR PRODUCTID {}", productId );
+        if (StringUtils.isBlank(bUom)) {
+            throw new NullPointerException("Base Uom is null for ProductId " + productId);
         }
         logger.info("****************CATCHWEIGHT FROM MEESSAGE: " + catchWeight);
         if ("cw".equals(catchWeight)) {
