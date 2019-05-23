@@ -32,10 +32,10 @@ public class CacheFactory {
         bumValuesCache2.setValue3("LTR");
 
         BuomValuesCache bumValuesCache3 = new BuomValuesCache();
-        bumValuesCache2.setId("000000000000000004");
-        bumValuesCache2.setValue("3");
-        bumValuesCache2.setValue2("3");
-        bumValuesCache2.setValue3(null);
+        bumValuesCache3.setId("000000000000000004");
+        bumValuesCache3.setValue("3");
+        bumValuesCache3.setValue2("3");
+        bumValuesCache3.setValue3(null);
 
         buomList.add(bumValuesCache);
         buomList.add(bumValuesCache1);
