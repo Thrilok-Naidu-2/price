@@ -2,27 +2,33 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.repository.PriceRepository;
-import com.marksandspencer.extractor.repository.WholeSalePriceRepository;
+import com.marksandspencer.extractor.repository.PriceReconRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
+import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.util.ReflectionTestUtils;
+
 
 import java.time.Instant;
+import java.util.Arrays;
 
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.mock;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-
+@ExtendWith(SpringExtension.class)
+@SpringBootTest(webEnvironment = RANDOM_PORT)
 public class PriceDataIntegrityProcessorTest {
 
-    private final PriceRepository priceRepository = mock(PriceRepository.class);
+    private final PriceReconRepository priceReconRepository = mock(PriceReconRepository.class);
 
-    private final WholeSalePriceRepository wholeSalePriceRepository = mock(WholeSalePriceRepository.class);
-
-    DataIntegrityProcessor priceDataIntegrityProcessor = new PriceDataIntegrityProcessor(priceRepository, wholeSalePriceRepository);
+    DataIntegrityProcessor priceDataIntegrityProcessor = new PriceDataIntegrityProcessor(priceReconRepository);
 
     public static I0882Message priceMessage;
 
@@ -40,6 +46,12 @@ public class PriceDataIntegrityProcessorTest {
 
     }
 
+    @Before
+    public void setup() {
+        ReflectionTestUtils.setField(priceDataIntegrityProcessor, "interfaceFilters", Arrays.asList("I0020,I0165,I0036"));
+    }
+
+
     @Test
     public void testGetDataIntegrityResult() throws Exception {
 
@@ -47,14 +59,12 @@ public class PriceDataIntegrityProcessorTest {
         assertEquals(0, dataIntegrityResult.getiDocCountInMongo());
         assertEquals(2, dataIntegrityResult.getiDocCountInSap());
         assertEquals(0, dataIntegrityResult.getAdditionalIDocsInMongo().size());
-        assertEquals(2, dataIntegrityResult.getAdditionalIDocsInSap().size());
+        assertEquals(2, dataIntegrityResult.getMissingIdocsInEs().size());
         assertEquals(2, dataIntegrityResult.getPriceModifiedCountInSap());
         assertEquals(1, dataIntegrityResult.getSiteNumInSap().size());
         assertEquals(2, dataIntegrityResult.getChangeIndicatorInSap().size());
         assertEquals(1, dataIntegrityResult.getUomInSap().size());
         assertEquals(2, dataIntegrityResult.getiDocNumberPerSiteInSap().size());
-        assertEquals(1, dataIntegrityResult.getiDocCountPerUomPerSiteInSap().size());
-
     }
 
 }

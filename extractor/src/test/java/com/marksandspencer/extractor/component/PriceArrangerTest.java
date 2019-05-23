@@ -130,7 +130,7 @@ public class PriceArrangerTest {
     }
 
     private void assertActualIsAsExpected() {
-        final List<PriceInfo> actual = priceArranger.mergePriceInfoLists(lowPriorityPriceInfoList, highPriorityPriceInfoList, shouldKeepFutureTimeSlots);
+        final List<PriceInfo> actual = priceArranger.mergePriceInfoLists(lowPriorityPriceInfoList, highPriorityPriceInfoList);
         assertThat(actual, is(expected));
     }
 

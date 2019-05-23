@@ -51,7 +51,7 @@ public class DataIntegrityResult {
 	private long iDocCountInSap;
 
 	@JsonProperty
-	private List<String> additionalIDocsInSap;
+	private List<String> missingIdocsInEs;
 
 	@JsonProperty
 	private List<String> additionalIDocsInMongo;
@@ -138,12 +138,12 @@ public class DataIntegrityResult {
 		this.interfaceType = interfaceType;
 	}
 
-	public List<String> getAdditionalIDocsInSap() {
-		return additionalIDocsInSap;
+	public List<String> getMissingIdocsInEs() {
+		return missingIdocsInEs;
 	}
 
-	public void setAdditionalIDocsInSap(final List<String> additionalIDocsInSap) {
-		this.additionalIDocsInSap = additionalIDocsInSap;
+	public void setMissingIdocsInEs(List<String> missingIdocsInEs) {
+		this.missingIdocsInEs = missingIdocsInEs;
 	}
 
 	public List<String> getAdditionalIDocsInMongo() {
@@ -304,7 +304,7 @@ public class DataIntegrityResult {
 				+ ", interfaceType=" + interfaceType
 				+ ", iDocCountInMongo='" + iDocCountInMongo + '\''
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
-				+ ", additionalIDocsInSap=" + additionalIDocsInSap
+				+ ", missingIdocsInEs=" + missingIdocsInEs
 				+ ", additionalIDocsInMongo=" + additionalIDocsInMongo
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource

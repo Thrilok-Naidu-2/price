@@ -6,6 +6,7 @@ include 'webservice-meta'
 include 'extractor-data-integrity'
 include 'extractor-update-event'
 include 'extractor-average-price-event'
+include 'extractor-reconciliation'
 rootProject.name = 'price-service'
 
 
