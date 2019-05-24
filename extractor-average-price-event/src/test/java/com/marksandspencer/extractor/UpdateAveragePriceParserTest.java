@@ -103,7 +103,7 @@ public class UpdateAveragePriceParserTest {
     public void shouldThrowNullPointerException() {
         when(priceServiceImpl.getPrice("000000000000000004")).thenReturn(price);
         when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
-        averagePriceUpdateEventMessage.getEventMessages().get(0).setProductId("000000000000000004");
+        averagePriceUpdateEventMessage.getEventMessages().get(0).setKey("000000000000000004");
         updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
     }
 

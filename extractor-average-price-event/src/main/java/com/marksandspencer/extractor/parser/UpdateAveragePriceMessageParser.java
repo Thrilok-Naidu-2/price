@@ -46,11 +46,15 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
 
 
     public void updatePriceRepo(Instant eventTime, EventMessage eventMessage) {
-        String productId = eventMessage.getProductId();
+        String productId = eventMessage.getKey();
         String catchWeight = eventMessage.getChangeType();
         RetailPrice price =  priceServiceImpl.getPrice(productId);
 
-        price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));
+        if (null != price) {
+            price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));
+        } else {
+            logger.info("No price found for productId : " + productId);
+        }
 
         logger.info("***********Price Update *********: {}", price.getProductId() );
         priceServiceImpl.savePrice(price);
