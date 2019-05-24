@@ -6,7 +6,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public class EventMessage {
 
-    private String productId;
+    private String key;
 
     private String changeType;
 
@@ -14,17 +14,17 @@ public class EventMessage {
 
     }
 
-    public EventMessage(final String productId, final String changeType) {
-        this.productId = productId;
+    public EventMessage(final String key, final String changeType) {
+        this.key = key;
         this.changeType = changeType;
     }
 
-    public String getProductId() {
-        return productId;
+    public String getKey() {
+        return key;
     }
 
-    public void setProductId(final String productId) {
-        this.productId = productId;
+    public void setKey(String key) {
+        this.key = key;
     }
 
     public String getChangeType() {
@@ -44,7 +44,7 @@ public class EventMessage {
         EventMessage that = (EventMessage) o;
 
         return new EqualsBuilder()
-                .append(productId, that.productId)
+                .append(key, that.key)
                 .append(changeType, that.changeType)
                 .isEquals();
     }
@@ -52,7 +52,7 @@ public class EventMessage {
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(productId)
+                .append(key)
                 .append(changeType)
                 .toHashCode();
     }
@@ -60,7 +60,7 @@ public class EventMessage {
     @Override
     public String toString() {
         return new ToStringBuilder(this)
-                .append("productId", productId)
+                .append("key", key)
                 .append("changeType", changeType)
                 .toString();
     }

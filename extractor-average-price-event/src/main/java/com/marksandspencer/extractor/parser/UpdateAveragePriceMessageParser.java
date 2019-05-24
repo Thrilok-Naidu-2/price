@@ -46,7 +46,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
 
 
     public void updatePriceRepo(Instant eventTime, EventMessage eventMessage) {
-        String productId = eventMessage.getProductId();
+        String productId = eventMessage.getKey();
         String catchWeight = eventMessage.getChangeType();
         RetailPrice price =  priceServiceImpl.getPrice(productId);
 
