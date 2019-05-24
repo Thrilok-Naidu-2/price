@@ -52,12 +52,11 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
 
         if (null != price) {
             price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));
+            logger.info("***********Price Update *********: {}", productId );
+            priceServiceImpl.savePrice(price);
         } else {
             logger.info("No price found for productId : " + productId);
         }
-
-        logger.info("***********Price Update *********: {}", price.getProductId() );
-        priceServiceImpl.savePrice(price);
     }
 
     public void updatePriceHierarchy(PriceHierarchy priceHierarchy, String productId, String catchWeight) {
