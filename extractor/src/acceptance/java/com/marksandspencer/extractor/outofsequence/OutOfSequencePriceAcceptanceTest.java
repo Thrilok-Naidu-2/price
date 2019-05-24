@@ -241,7 +241,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	/* CreatedTimestamp : 2018-02-24T07:01:13
 	£13 25 - 28 Feb
 	*/
-	//todo
+	//todo***
 	@Test
 	public void shouldDropOosRecordWithOverlappingVka0Dates() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_VKA0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
@@ -332,7 +332,7 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	£13 08 - 08 Mar
 	*/
 
-//todo
+//todo***
 	@Test
 	public void shouldSavePartialVka0OosRecordWithoutOverlapOfExistingPrices() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_VKA0_PRICES_OUT_OF_SEQUENCE_PRICELIST);
