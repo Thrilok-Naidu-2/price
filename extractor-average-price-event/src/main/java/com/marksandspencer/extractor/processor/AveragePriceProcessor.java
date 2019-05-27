@@ -37,8 +37,8 @@ public class AveragePriceProcessor {
     public static PriceInfo setAverageAmountForCatchweightProduct(final PriceEnums.UnitOfPrice uom, final PriceInfo priceInfo, String productId, List<BuomValuesCache> buomList) {
         try {
             BuomValues buomValue = UomHelper.getUomNumandDenValues(buomList, productId);
-            if (!StringUtil.isNullOrEmpty(priceInfo.getAmount(), buomValue.getbUomDenomenator(), buomValue.getbUomNumerator())) {
-                double amount = Double.valueOf(priceInfo.getAmount());
+            if (!StringUtil.isNullOrEmpty(buomValue.getbUomDenomenator(), buomValue.getbUomNumerator()) && null != priceInfo.getAmount()) {
+                double amount = priceInfo.getAmount().doubleValue();
                 double uomNumValue = Double.valueOf(buomValue.getbUomNumerator());
                 double uomDenValue = Double.valueOf(buomValue.getbUomDenomenator());
                 double averageAmount = (amount / uomNumValue) * uomDenValue;

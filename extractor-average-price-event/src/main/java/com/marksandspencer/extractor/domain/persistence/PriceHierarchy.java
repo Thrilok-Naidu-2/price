@@ -1,104 +1,107 @@
 package com.marksandspencer.extractor.domain.persistence;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.mapping.Field;
+import org.springframework.data.mongodb.core.index.Indexed;
 
+import java.time.Instant;
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "level",
-        "nodeId",
-        "priceByUnitOfPriceList",
-        })
 public class PriceHierarchy {
 
-    @JsonProperty
-    @Field(value = "level")
-    private PriceEnums.Level level;
+	@JsonProperty
+	private PriceEnums.Level level;
 
-    @JsonProperty
-    @Field(value = "nodeId")
-    private String nodeId;
+	@JsonProperty
+	@Indexed(name = "nodeId_1", background = true)
+	private String nodeId;
 
-    @JsonProperty
-    @Field(value = "sapSiteCode")
-    private String sapSiteCode;
+	@JsonProperty
+        @Indexed(name = "lastUpdated_1", background = true)
+	private Instant lastUpdated;
 
-    @JsonProperty
-    @Field(value = "priceByUnitOfPriceList")
-    private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
+	private String sapSiteCode;
 
-    public List<PriceByUnitOfPrice> getPriceByUnitOfPriceList() {
-        return priceByUnitOfPriceList;
-    }
+	@JsonProperty
+	private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
 
-    public void setPriceByUnitOfPriceList(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
-        this.priceByUnitOfPriceList = priceByUnitOfPriceList;
-    }
+	public PriceEnums.Level getLevel() {
+		return level;
+	}
 
-    public PriceEnums.Level getLevel() {
-        return level;
-    }
+	public void setLevel(final PriceEnums.Level level) {
+		this.level = level;
+	}
 
-    public void setLevel(final PriceEnums.Level level) {
-        this.level = level;
-    }
+	public String getNodeId() {
+		return nodeId;
+	}
 
-    public String getNodeId() {
-        return nodeId;
-    }
+	public void setNodeId(final String nodeId) {
+		this.nodeId = nodeId;
+	}
 
-    public void setNodeId(final String nodeId) {
-        this.nodeId = nodeId;
-    }
+	public Instant getLastUpdated() {
+		return lastUpdated;
+	}
 
-    public String getSapSiteCode() {
-        return sapSiteCode;
-    }
+	public void setLastUpdated(final Instant lastUpdated) {
+		this.lastUpdated = lastUpdated;
+	}
 
-    public void setSapSiteCode(String sapSiteCode) {
-        this.sapSiteCode = sapSiteCode;
-    }
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) return true;
+	public List<PriceByUnitOfPrice> getPriceByUnitOfPriceList() {
+		return priceByUnitOfPriceList;
+	}
 
-        if (o == null || getClass() != o.getClass()) return false;
+	public void setPriceByUnitOfPriceList(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+		this.priceByUnitOfPriceList = priceByUnitOfPriceList;
+	}
 
-        final PriceHierarchy price = (PriceHierarchy) o;
+	public String getSapSiteCode() {
+		return sapSiteCode;
+	}
 
-        return new EqualsBuilder()
-                .append(level, price.level)
-                .append(nodeId, price.nodeId)
-                .append(sapSiteCode, price.sapSiteCode)
-                .append(priceByUnitOfPriceList, price.priceByUnitOfPriceList)
-                .isEquals();
-    }
+	public void setSapSiteCode(String sapSiteCode) {
+		this.sapSiteCode = sapSiteCode;
+	}
 
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(level)
-                .append(nodeId)
-                .append(sapSiteCode)
-                .append(priceByUnitOfPriceList)
-                .toHashCode();
-    }
+	@Override
+	public String toString() {
+		return "PriceHierarchy{"
+				+ "level='" + level + '\''
+				+ "nodeId='" + nodeId + '\''
+				+ "sapSiteCode='" + sapSiteCode + '\''
+				+ ", priceByUnitOfPriceList='" + priceByUnitOfPriceList.toString() + '\''
+				+ '}';
+	}
 
-    @Override
-    public String toString() {
-        return "PriceHierarchy{"
-                + "nodeId='" + nodeId + '\''
-                + "sapSiteCode='" + sapSiteCode + '\''
-                + "level='" + level + '\''
-                + ", priceByUnitOfPriceList=" + priceByUnitOfPriceList.toString()
-                + '}';
-    }
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) return true;
+
+		if (o == null || getClass() != o.getClass()) return false;
+
+		final PriceHierarchy price = (PriceHierarchy) o;
+
+		return new EqualsBuilder()
+				.append(level, price.level)
+				.append(nodeId, price.nodeId)
+				.append(sapSiteCode, price.sapSiteCode)
+				.append(priceByUnitOfPriceList, price.priceByUnitOfPriceList)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(level)
+				.append(nodeId)
+				.append(sapSiteCode)
+				.append(priceByUnitOfPriceList)
+				.toHashCode();
+	}
 
 }
