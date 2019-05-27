@@ -2,10 +2,10 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.AveragePriceUpdateEventMessage;
 import com.marksandspencer.extractor.domain.kafka.EventMessage;
+import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.RetailPrice;
 import com.marksandspencer.extractor.processor.AveragePriceProcessor;
 import com.marksandspencer.extractor.helper.UomHelper;
 import com.marksandspencer.extractor.service.PriceServiceImpl;
@@ -48,7 +48,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
     public void updatePriceRepo(Instant eventTime, EventMessage eventMessage) {
         String productId = eventMessage.getKey();
         String catchWeight = eventMessage.getChangeType();
-        RetailPrice price =  priceServiceImpl.getPrice(productId);
+        Price price =  priceServiceImpl.getPrice(productId);
 
         if (null != price) {
             price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));

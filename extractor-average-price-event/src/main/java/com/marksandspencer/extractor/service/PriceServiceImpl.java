@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.service;
 
 
-import com.marksandspencer.extractor.domain.persistence.RetailPrice;
+import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,13 +22,13 @@ public class PriceServiceImpl {
 	}
 
 
-	public RetailPrice getPrice(final String productId) {
-        RetailPrice price = priceRepository.findByProductId(productId);
+	public Price getPrice(final String productId) {
+		Price price = priceRepository.findByProductId(productId);
 
 		return price;
 	}
 
-	public RetailPrice savePrice(final RetailPrice price) {
+	public Price savePrice(final Price price) {
 		priceRepository.save(price);
 		return price;
 	}

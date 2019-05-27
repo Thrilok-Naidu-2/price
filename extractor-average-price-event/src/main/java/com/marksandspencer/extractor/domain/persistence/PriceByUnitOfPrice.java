@@ -1,33 +1,26 @@
 package com.marksandspencer.extractor.domain.persistence;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.mapping.Field;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
+import java.util.ArrayList;
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "unitOfPrice",
-        "priceByCurrency"
-        })
-public class PriceByUnitOfPrice {
+public class PriceByUnitOfPrice implements Cloneable {
 
-    @JsonIgnore
-    @Field(value = "active")
+    @JsonProperty
     private Boolean active;
 
     @JsonProperty
-    @Field(value = "unitOfPrice")
     private PriceEnums.UnitOfPrice unitOfPrice;
 
     @JsonProperty
-    @Field(value = "priceByCurrency")
     private List<PriceByCurrency> priceByCurrency;
+
+    private static final Logger logger = LoggerFactory.getLogger(PriceByUnitOfPrice.class);
 
     public Boolean isActive() {
         return active;
@@ -87,4 +80,15 @@ public class PriceByUnitOfPrice {
                 .toHashCode();
     }
 
+    @Override
+    public PriceByUnitOfPrice clone() {
+        PriceByUnitOfPrice clone = null;
+        try {
+            clone = (PriceByUnitOfPrice) super.clone();
+            clone.priceByCurrency = new ArrayList<>(priceByCurrency);
+        } catch (CloneNotSupportedException exception) {
+            logger.error("Error while cloning PriceByUnitOfPrice", exception);
+        }
+        return clone;
+    }
 }

@@ -7,8 +7,8 @@ import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.domain.persistence.RetailPrice;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
@@ -21,7 +21,7 @@ public class PriceFactory {
 
     private static LocalDate validTo = PriceValues.VALID_TO;
 
-    private static String amount = "23";
+    private static BigDecimal amount = new BigDecimal("23");
 
     private static String averageAmount = PriceValues.AVERAGE_AMOUNT;
 
@@ -40,14 +40,14 @@ public class PriceFactory {
     private static final String PROMOTION_DEFAULT = "0500033780";
 
     public static Price buildPricedata() {
-        final Price price = new RetailPrice();
+        final Price price = new Price();
         price.setProductId("0001");
 
         return price;
     }
 
-    public static RetailPrice buildPricedataKgm(String productId) {
-        final RetailPrice price = new RetailPrice();
+    public static Price buildPricedataKgm(String productId) {
+        final Price price = new Price();
         price.setProductId(productId);
         PriceByCurrency priceByCurrency = buildPriceByCurrency(CURRENCY_EURO, "CW");
         PriceByCurrency priceByCurrencyEa = buildPriceByCurrency(CURRENCY_EURO, "LW");
@@ -59,8 +59,8 @@ public class PriceFactory {
         return price;
     }
 
-    public static RetailPrice buildPricedataEa(String productId ) {
-        final RetailPrice price = new RetailPrice();
+    public static Price buildPricedataEa(String productId ) {
+        final Price price = new Price();
         price.setProductId(productId);
         PriceByCurrency priceByCurrency = buildPriceByCurrency(CURRENCY_EURO, "LW");
         final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false, Arrays.asList(priceByCurrency));
@@ -69,8 +69,8 @@ public class PriceFactory {
         return price;
     }
 
-    public static RetailPrice buildPricedataLtr(String productId ) {
-        final RetailPrice price = new RetailPrice();
+    public static Price buildPricedataLtr(String productId ) {
+        final Price price = new Price();
         price.setProductId(productId);
         PriceByCurrency priceByCurrency = buildPriceByCurrency(CURRENCY_EURO, "LTR");
         final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false, Arrays.asList(priceByCurrency));

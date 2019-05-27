@@ -3,7 +3,6 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
-import com.marksandspencer.extractor.domain.persistence.RetailPrice;
 import com.marksandspencer.extractor.factory.CacheFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -57,7 +56,7 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private static final String EVENT_TIME = "2018-09-05T08:42:21Z";
 
-    private Price price = new RetailPrice();
+    private Price price = new Price();
 
     @Value("${kafka.topic}")
     private String topic;
@@ -153,17 +152,17 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
     private  void createTestPriceDataWithActiveUomEa() {
-        RetailPrice testPrice = PriceFactory.buildPricedataEa(PRODUCT_ID);
+        Price testPrice = PriceFactory.buildPricedataEa(PRODUCT_ID);
         priceRepository.save(testPrice);
     }
 
     private  void createTestPriceDataWithActiveUomKgm(String productId) {
-        RetailPrice testPrice = PriceFactory.buildPricedataKgm(productId);
+        Price testPrice = PriceFactory.buildPricedataKgm(productId);
         priceRepository.save(testPrice);
     }
 
     private  void createTestPriceDataWithActiveUomKgm() {
-        RetailPrice testPrice = PriceFactory.buildPricedataKgm(PRODUCT_ID);
+        Price testPrice = PriceFactory.buildPricedataKgm(PRODUCT_ID);
         priceRepository.save(testPrice);
     }
 

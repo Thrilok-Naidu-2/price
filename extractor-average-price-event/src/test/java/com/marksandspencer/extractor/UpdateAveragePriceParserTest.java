@@ -3,8 +3,8 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.kafka.AveragePriceUpdateEventMessage;
 import com.marksandspencer.extractor.domain.kafka.EventMessage;
+import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
-import com.marksandspencer.extractor.domain.persistence.RetailPrice;
 import com.marksandspencer.extractor.factory.CacheFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.processor.AveragePriceProcessor;
@@ -79,7 +79,7 @@ public class UpdateAveragePriceParserTest {
 
     AveragePriceUpdateEventMessage averagePriceUpdateEventMessage = buildAveragePriceUpdateEventMessage();
 
-    RetailPrice price = PriceFactory.buildPricedataEa("0001");
+    Price price = PriceFactory.buildPricedataEa("0001");
 
     private AveragePriceUpdateEventMessage buildAveragePriceUpdateEventMessage() {
         AveragePriceUpdateEventMessage averagePriceUpdateEventMessage = new  AveragePriceUpdateEventMessage();
