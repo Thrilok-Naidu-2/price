@@ -66,6 +66,9 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
     public void updatePriceByUnitOfPriceList(PriceByUnitOfPrice priceByUnitOfPrice, String productId, String catchWeight) {
         List<BuomValuesCache> buomList = cacheLoader.getBuomValuesCacheList();
         String bUom = UomHelper.getUomBaseValue(buomList, productId);
+        if ("KG".equals(bUom)) {
+            bUom = "KGM";
+        }
         if (StringUtils.isBlank(bUom)) {
             throw new NullPointerException("Base Uom is null for ProductId " + productId);
         }

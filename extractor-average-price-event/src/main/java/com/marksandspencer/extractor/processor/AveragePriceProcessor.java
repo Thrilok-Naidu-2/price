@@ -20,17 +20,17 @@ public class AveragePriceProcessor {
 
     public static void setPriceInfoAveragePrice(PriceByUnitOfPrice priceByUnitOfPrice, String productId, List<BuomValuesCache> buomList) {
         List<List<PriceInfo>> priceInfoList = new ArrayList<>();
-        priceInfoList.add(priceByUnitOfPrice.getPriceByCurrency().get(0).getVka0PriceInfoList());
-        priceInfoList.add(priceByUnitOfPrice.getPriceByCurrency().get(0).getVkp0PriceInfoList());
-        priceInfoList.add(priceByUnitOfPrice.getPriceByCurrency().get(0).getMergedPriceInfoList());
+        priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVkp0PriceInfoList()));
+        priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVka0PriceInfoList()));
+        priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getMergedPriceInfoList()));
         priceInfoList.forEach(priceInfos -> priceInfos.forEach(priceInfo -> setAverageAmountForCatchweightProduct(priceByUnitOfPrice.getUnitOfPrice(), priceInfo, productId, buomList)));
     }
 
     public static void nullifyPriceInfoAveragePrice(PriceByUnitOfPrice priceByUnitOfPrice, String productId, List<BuomValuesCache> buomList) {
         List<List<PriceInfo>> priceInfoList = new ArrayList<>();
-        priceInfoList.add(priceByUnitOfPrice.getPriceByCurrency().get(0).getVka0PriceInfoList());
-        priceInfoList.add(priceByUnitOfPrice.getPriceByCurrency().get(0).getVkp0PriceInfoList());
-        priceInfoList.add(priceByUnitOfPrice.getPriceByCurrency().get(0).getMergedPriceInfoList());
+        priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVkp0PriceInfoList()));
+        priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVka0PriceInfoList()));
+        priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getMergedPriceInfoList()));
         priceInfoList.forEach(priceInfos -> priceInfos.forEach(priceInfo -> setAverageAmountNull(priceInfo)));
     }
 
