@@ -164,7 +164,7 @@ public class OutOfSequencePriceProcessor {
 
             }
 
-            List<PriceInfo> updatedVka0Dates = priceArranger.mergeVka0PriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), createdTimestamp);
+            List<PriceInfo> updatedVka0Dates = outOfSequencePriceArranger.mergeVka0PriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), createdTimestamp);
 
             newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
             newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);

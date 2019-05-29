@@ -2,9 +2,11 @@ package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
+import com.marksandspencer.utils.datetime.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -15,12 +17,12 @@ import java.util.stream.Collectors;
 @Component
 public class OutOfSequencePriceArranger {
 
-    @Autowired
-    private PriceValidityDatesHandler priceValidityDatesHandler;
+	@Autowired
+	private PriceValidityDatesHandler priceValidityDatesHandler;
 
-    public OutOfSequencePriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
-        this.priceValidityDatesHandler = priceValidityDatesHandler;
-    }
+	public OutOfSequencePriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
+		this.priceValidityDatesHandler = priceValidityDatesHandler;
+	}
 
     public List<PriceInfo> mergePriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final ReconciliationData reconciliationData) {
         final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
@@ -51,11 +53,33 @@ public class OutOfSequencePriceArranger {
         return mergedPriceInfoList;
     }
 
+    public List<PriceInfo> mergeVka0PriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final Instant createdTimeStamp) {
+        final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
+        List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList = lowPriorityPriceInfoList.stream().filter(priceInfo -> !DateUtils.parseLocalDateToInstant(priceInfo.getValidFrom()).isAfter(createdTimeStamp)).collect(Collectors.toList());
+        if (!highPriorityPriceInfoList.isEmpty()) {
+            mergedPriceInfoList.addAll(highPriorityPriceInfoList);
+            List<PriceInfo> futurePromotionsInLowPriorityList = lowPriorityPriceInfoList.stream().filter(priceInfo -> DateUtils.parseLocalDateToInstant(priceInfo.getValidFrom()).isAfter(createdTimeStamp)).collect(Collectors.toList());
+
+            List<PriceInfo> promotionsMatchingWithHighPriorityList = futurePromotionsInLowPriorityList.stream().filter(priceInfo -> highPriorityPriceInfoList.contains(priceInfo)).collect(Collectors.toList());
+            promotionsMatchingWithHighPriorityList.addAll(pastAndCurrentPromotionsInLowPriorityList);
+
+            final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(promotionsMatchingWithHighPriorityList, highPriorityPriceInfoList, true);
+
+            mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);
+            Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+        } else {
+            mergedPriceInfoList.addAll(pastAndCurrentPromotionsInLowPriorityList);
+        }
+        return mergedPriceInfoList;
+    }
+
+
     private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final ReconciliationData reconciliationData, final boolean shouldMergeLowPriorityPricesIntoFuture) {
         final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList, shouldMergeLowPriorityPricesIntoFuture);
         final List<PriceInfo> mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods, reconciliationData);
         return mergedPriceInfoList;
     }
+
 
     private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final boolean shouldMergeLowPriorityPricesIntoFuture) {
         List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
