@@ -1,9 +1,7 @@
 package com.marksandspencer.extractor.outofsequence;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
-import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;
@@ -19,24 +17,6 @@ public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptance
     private static final String FILENAME_PRICES_EA_UOM = "sample-price-ea-uom.xml";
 
     private static final String FILENAME_PRICES_EA_UOM_ONE = "sample-price-ea-uom1.xml";
-
-    private static final String FILENAME_PRICES_KGM_UOM_CW_UNIT_TYPE_CODE = "sample-price-kgm-uom-cw-unit-type-code.xml";
-
-    private static final String FILENAME_PRICES_EA_UOM_CATCHWEIGHT_PRODUCT = "sample-price-ea-uom-catchweight-product.xml";
-
-    private static final String FILENAME_PRICES_EA_UOM_NON_CATCHWEIGHT_PRODUCT_WITH_CW_UNIT_TYPE_CODE = "sample-price-ea-uom-non-catchweight-cw-unit-type-code.xml";
-
-    private static final String FILENAME_PRICES_EA_UOM_SL_UNIT_TYPE_CODE = "sample-price-ea-uom-sl-unit-type-code.xml";
-
-    private static final String FILENAME_PRICES_KGM_EA_UOM = "sample-price-ea-and-kgm-uom-cw-unit-type.xml";
-
-    private static final String FILENAME_PRICES_EMPTY_ACTIVE_UOM_AND_PRICED_INACTIVE_UOM = "sample-price-empty-active-uom-priced-inactive-uom.xml";
-
-    private static final String FILENAME_PRICES_LTR_UOM = "sample-price-ltr-uom.xml";
-
-
-
-
 
     @Test
     public void shouldSaveOosPricesWithKgmAndThenEa() throws Exception {
@@ -69,7 +49,6 @@ public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptance
         assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
 
     }
-
 
 
 }

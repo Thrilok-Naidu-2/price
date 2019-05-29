@@ -35,11 +35,11 @@ public class OutOfSequencePriceArranger {
         }
         mergedPriceInfoList.addAll(futureHighPriorityList);
         mergedPriceInfoList.addAll(currentHighPriorityList);
-        if (!pastHighPriorityList.isEmpty() && !lowPriorityPriceInfoList.isEmpty()) {
-            mergedPriceInfoList.addAll(getDifferenceOfPriceInfoListsByValidityDates(pastHighPriorityList, lowPriorityPriceInfoList, true));
-        }
-        else if (lowPriorityPriceInfoList.isEmpty()) {
+
+        if (lowPriorityPriceInfoList.isEmpty()) {
             mergedPriceInfoList.addAll(pastHighPriorityList);
+        } else if (!pastHighPriorityList.isEmpty()) {
+            mergedPriceInfoList.addAll(getDifferenceOfPriceInfoListsByValidityDates(pastHighPriorityList, lowPriorityPriceInfoList, true));
         }
         if (futureHighPriorityList.isEmpty()) {
             mergedPriceInfoList.addAll(lowPriorityPriceInfoList);
@@ -81,14 +81,9 @@ public class OutOfSequencePriceArranger {
 
     private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final boolean shouldMergeLowPriorityPricesIntoFuture) {
         List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
-//        if (minuendPriceInfoList.isEmpty()) {
-//              mergedPriceInfoList.addAll(subtrahendPriceInfoList);
-//
-//        }  else {
-            final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList, shouldMergeLowPriorityPricesIntoFuture);
-            mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods);
+        final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList, shouldMergeLowPriorityPricesIntoFuture);
+        mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods);
 
-       // }
         return mergedPriceInfoList;
     }
 

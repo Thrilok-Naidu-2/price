@@ -1,17 +1,15 @@
 package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.component.OutOfSequencePriceArranger;
-import com.marksandspencer.extractor.component.PriceArranger;
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
-import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

@@ -211,7 +211,7 @@ public abstract class AbstractPriceAcceptanceTest {
 
 	protected void modifyCatchweightCache(String article, String value) {
 		Optional<ProductCatchweightCache> productCatchweightCacheOptional = productCatchweightCacheRepository.findById(article);
-		if(productCatchweightCacheOptional.isPresent()) {
+		if (productCatchweightCacheOptional.isPresent()) {
 			ProductCatchweightCache productCatchweightCache = productCatchweightCacheOptional.get();
 			productCatchweightCache.setValue(value);
 			productCatchweightCacheRepository.save(productCatchweightCache);
@@ -220,7 +220,7 @@ public abstract class AbstractPriceAcceptanceTest {
 
 	protected void revertModificationOfCatchweightCache(String article, String value) {
 		Optional<ProductCatchweightCache> productCatchweightCacheOptional = productCatchweightCacheRepository.findById(article);
-		if(productCatchweightCacheOptional.isPresent()) {
+		if (productCatchweightCacheOptional.isPresent()) {
 			ProductCatchweightCache productCatchweightCache = productCatchweightCacheOptional.get();
 			productCatchweightCache.setValue(value);
 			productCatchweightCacheRepository.save(productCatchweightCache);
