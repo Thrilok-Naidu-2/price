@@ -68,7 +68,7 @@ public class PriceArranger {
         return mergedPriceInfoList;
     }
 
-    private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final boolean shouldKeepFutureTimeSlots) {
+    public List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final boolean shouldKeepFutureTimeSlots) {
         final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList, shouldKeepFutureTimeSlots);
         final List<PriceInfo> mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods);
         return mergedPriceInfoList;
