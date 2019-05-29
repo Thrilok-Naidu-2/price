@@ -287,13 +287,6 @@ public class OutOfSequencePriceFactory {
 
 	public static Price buildVka0SlottedPrices() {
 
-//		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(new PriceInfoBuilder()
-//				.validFrom(VALID_TO_DATE_MAR_10)
-//				.validTo(VALID_TO_DATE_MAR_12)
-//				.isTpr()
-//				.lastUpdated(CREATED_TIMESTAMP3)
-//				.build());
-
 		final List<PriceInfo> vka0PriceInfoList = Collections.EMPTY_LIST;
 
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(
@@ -339,58 +332,6 @@ public class OutOfSequencePriceFactory {
 						.lastUpdated(CREATED_TIMESTAMP4)
 						.amount(new BigDecimal(AMOUNT_35))
 						.build());
-
-
-//		List<PriceInfo> mergedPriceInfoList = Arrays.asList(
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_FROM_DATE_FEB_22)
-//						.validTo(VALID_TO_DATE_FEB_23)
-//						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-//						.amount(new BigDecimal(AMOUNT_10))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_FEB_24)
-//						.validTo(VALID_TO_DATE_FEB_28)
-//						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-//						.amount(new BigDecimal(AMOUNT_30))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_01)
-//						.validTo(VALID_TO_DATE_MAR_05)
-//						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-//						.amount(new BigDecimal(AMOUNT_32))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_06)
-//						.validTo(VALID_TO_DATE_MAR_07)
-//						.lastUpdated(CREATED_TIMESTAMP_DEFAULT)
-//						.amount(new BigDecimal(AMOUNT_33))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_08)
-//						.validTo(VALID_TO_DATE_MAR_09)
-//						.lastUpdated(CREATED_TIMESTAMP1)
-//						.amount(new BigDecimal(AMOUNT_28))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_10)
-//						.validTo(VALID_TO_DATE_MAR_12)
-//						.lastUpdated(CREATED_TIMESTAMP3)
-//						.isTpr()
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_13)
-//						.validTo(VALID_TO_DATE_MAR_15)
-//						.lastUpdated(CREATED_TIMESTAMP4)
-//						.amount(new BigDecimal(AMOUNT_25))
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_16)
-//						.validTo(VALID_TO_DATE_DEFAULT)
-//						.lastUpdated(CREATED_TIMESTAMP4)
-//						.amount(new BigDecimal(AMOUNT_35))
-//						.build());
-
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP4, vkp0PriceInfoList, vka0PriceInfoList, vkp0PriceInfoList);
 		return buildPrice(CREATED_TIMESTAMP4, PRODUCT_ID_DEFAULT, priceHierarchy);
@@ -1350,13 +1291,6 @@ public class OutOfSequencePriceFactory {
 						.isTpr()
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.build()
-//				,
-//				new PriceInfoBuilder()
-//						.validFrom(VALID_TO_DATE_MAR_02)
-//						.validTo(VALID_TO_DATE_MAR_05)
-//						.isTpr()
-//						.lastUpdated(CREATED_TIMESTAMP2)
-//						.build()
 		);
 
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(
@@ -1796,19 +1730,6 @@ public class OutOfSequencePriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PRODUCT_ID_DEFAULT, priceHierarchy);
 	}
 
-//	public static Price buildVka0PriceTimestamp2020() {
-//		final PriceInfo priceInfo2018 = new PriceInfoBuilder()
-//				.validFrom(PriceValues.START_OF_2018)
-//				.validTo(PriceValues.END_OF_2018)
-//				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2020)
-//				.isTpr()
-//				.build();
-//		final List<PriceInfo> priceInfoList = Arrays.asList(priceInfo2018);
-//		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2020, Collections.emptyList(), priceInfoList, priceInfoList);
-//		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PRODUCT_ID_DEFAULT, priceHierarchy);
-//	}
-
-
 	public static Price buildTobeRestoredVka0PriceTimestamp2021() {
 		final PriceInfo priceInfo2018 = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2018)
@@ -1934,82 +1855,6 @@ public class OutOfSequencePriceFactory {
 
 	}
 
-//	public static Price buildMixedCurrenciesWithVka0() {
-//
-//		List<PriceInfo> vka0PriceInfoList = Arrays.asList(
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2018)
-//						.validTo(PriceValues.END_OF_2018)
-//						.isTpr()
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-//						.build()
-//		);
-//		List<PriceInfo> vkp0PriceInfoList = new ArrayList<>();
-//
-//
-//		final PriceByCurrency gbpPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(vkp0PriceInfoList, vka0PriceInfoList, vka0PriceInfoList);
-//
-//		vka0PriceInfoList = Arrays.asList(
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2018)
-//						.validTo(PriceValues.END_OF_2018)
-//						.isTpr()
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-//						.build()
-//		);
-//		vkp0PriceInfoList = Arrays.asList(
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2017)
-//						.validTo(PriceValues.END_OF_2017)
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2019)
-//						.validTo(PriceValues.END_OF_2019)
-//						.amount(new BigDecimal(PriceValues.AVERAGE_AMOUNT2))
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2020)
-//						.validTo(PriceValues.END_OF_TIME)
-//						.amount(new BigDecimal(PriceValues.AMOUNT_MULTICURRENCY))
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
-//						.build()
-//		);
-//
-//		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2017)
-//						.validTo(PriceValues.END_OF_2017)
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2018)
-//						.validTo(PriceValues.END_OF_2018)
-//						.isTpr()
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2019)
-//						.validTo(PriceValues.END_OF_2019)
-//						.amount(new BigDecimal(PriceValues.AVERAGE_AMOUNT2))
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
-//						.build(),
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2020)
-//						.validTo(PriceValues.END_OF_TIME)
-//						.amount(new BigDecimal(PriceValues.AMOUNT_MULTICURRENCY))
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
-//						.build()
-//		);
-//		final PriceByCurrency euroPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(PriceValues.CURRENCY_EUR, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
-//
-//
-//		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedUpCurrenciesWithVka0(PriceValues.CREATED_TIMESTAMP_START_OF_2018, gbpPriceByCurrency, euroPriceByCurrency);
-//		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
-//
-//	}
-
 	public static Price buildMixedCurrenciesWithVka0() {
 
 		List<PriceInfo> vka0PriceInfoList = Arrays.asList(
@@ -2025,14 +1870,6 @@ public class OutOfSequencePriceFactory {
 
 		final PriceByCurrency gbpPriceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(vkp0PriceInfoList, vka0PriceInfoList, vka0PriceInfoList);
 
-//		vka0PriceInfoList = Arrays.asList(
-//				new PriceInfoBuilder()
-//						.validFrom(PriceValues.START_OF_2018)
-//						.validTo(PriceValues.END_OF_2018)
-//						.isTpr()
-//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-//						.build()
-//		);
 		vkp0PriceInfoList = Arrays.asList(
 				new PriceInfoBuilder()
 						.validFrom(PriceValues.START_OF_2017)
