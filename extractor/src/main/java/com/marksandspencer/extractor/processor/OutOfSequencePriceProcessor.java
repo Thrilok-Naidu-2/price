@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.component.OutOfSequencePriceArranger;
-import com.marksandspencer.extractor.component.PriceArranger;
 import com.marksandspencer.extractor.component.PriceAssembler;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
@@ -41,9 +40,6 @@ public class OutOfSequencePriceProcessor {
 
     @Autowired
     private OutOfSequencePriceArranger outOfSequencePriceArranger;
-
-    @Autowired
-    private PriceArranger priceArranger;
 
     public void processPrice(final Price existingPrice, Price newPrice, ReconciliationData reconciliationData) {
 
