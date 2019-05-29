@@ -69,6 +69,7 @@ public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPrice
 	£25     01 Mar - 07 Mar
 	£26     08 Mar- EOT
 	*/
+
 	@Test
 	public void shouldSaveOutOfSequenceDircModiPrice() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
@@ -95,6 +96,7 @@ public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPrice
 	£26     24 Feb - 07 Mar
 	£27     08 Mar- EOT
 	*/
+
 	@Test
 	public void shouldSaveOutOfSequenceDircModiModiPrice() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_DIRC_24_FEB_07AM);
@@ -140,6 +142,7 @@ public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPrice
 	£25     01 Mar - 07 Mar
 	£26     08 Mar- EOT
 	*/
+
 	@Test
 	public void shouldSaveOutOfSequenceModiPrice() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST_MODI_24_FEB);
