@@ -1,77 +1,108 @@
 package com.marksandspencer.extractor.domain.persistence;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.google.gson.annotations.SerializedName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
-
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.CompoundIndexes;
+import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
+import java.time.Instant;
 import java.util.List;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "productId",
-        "priceHierarchies",
-		})
 
-public abstract class Price {
+@Document(collection = "#{@applicationConfig.getCollectionName()}")
+@CompoundIndexes( {
+		@CompoundIndex(def = "{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList':-1, 'priceHierarchies.nodeId':1}", name = "vkp0PriceInfoList_1.nodeId_1", background = true),
+		@CompoundIndex(def = "{'priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList':-1, 'priceHierarchies.nodeId':1}", name = "vka0PriceInfoList_1.nodeId_1", background = true)
+        })
+
+public class Price {
 
 	@JsonProperty
 	@Id
-    @Field(value = "_id")
-    private String productId;
+	@Field(value = "_id")
+	@SerializedName("_id")
+	private String productId;
 
-    @JsonProperty
-    @Field(value = "priceHierarchies")
-    private List<PriceHierarchy> priceHierarchies;
+	@JsonProperty
+	private Instant createdTimeStamp;
 
-    public String getProductId() {
-        return productId;
-    }
+	@JsonProperty
+	private List<PriceHierarchy> priceHierarchies;
 
-    public void setProductId(final String productId) {
-        this.productId = productId;
-    }
+	@JsonProperty
+	@Field(value = "adminPrice")
+	private AdminPrice adminPrice;
 
-    public List<PriceHierarchy> getPriceHierarchies() {
-        return priceHierarchies;
-    }
+	public String getProductId() {
+		return productId;
+	}
 
-    public void setPriceHierarchies(final List<PriceHierarchy> priceHierarchies) {
-        this.priceHierarchies = priceHierarchies;
-    }
+	public void setProductId(final String productId) {
+		this.productId = productId;
+	}
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) return true;
+	public List<PriceHierarchy> getPriceHierarchies() {
+		return priceHierarchies;
+	}
 
-        if (o == null || getClass() != o.getClass()) return false;
+	public void setPriceHierarchies(final List<PriceHierarchy> priceHierarchies) {
+		this.priceHierarchies = priceHierarchies;
+	}
 
-        final Price price = (Price) o;
+	public Instant getCreatedTimeStamp() {
+		return createdTimeStamp;
+	}
 
-        return new EqualsBuilder()
-                .append(productId, price.productId)
-                .append(priceHierarchies, price.priceHierarchies)
-                .isEquals();
-    }
+	public void setCreatedTimeStamp(final Instant createdTimeStamp) {
+		this.createdTimeStamp = createdTimeStamp;
+	}
 
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(productId)
-                .append(priceHierarchies)
-                .toHashCode();
-    }
+	public AdminPrice getAdminPrice() {
+		return adminPrice;
+	}
 
-    @Override
-    public String toString() {
-        String str = "Price{"
-                + "productId='" + productId + '\''
-                + ", priceHierarchies=" + priceHierarchies
-                + '}';
-        return str;
-    }
+	public void setAdminPrice(AdminPrice adminPrice) {
+		this.adminPrice = adminPrice;
+	}
+
+	@Override
+	public String toString() {
+		return "Price{"
+				+ "productId='" + productId + '\''
+				+ "createdTimeStamp='" + createdTimeStamp + '\''
+				+ ", priceHierarchies='" + priceHierarchies.toString() + '\''
+				+ ", adminPrice='" + adminPrice.toString() + '\''
+				+ '}';
+	}
+
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) return true;
+
+		if (o == null || getClass() != o.getClass()) return false;
+
+		final Price price = (Price) o;
+
+		return new EqualsBuilder()
+				.append(productId, price.productId)
+				.append(createdTimeStamp, price.createdTimeStamp)
+				.append(priceHierarchies, price.priceHierarchies)
+				.append(adminPrice, price.adminPrice)
+				.isEquals();
+	}
+
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(productId)
+				.append(priceHierarchies)
+				.append(adminPrice)
+				.append(createdTimeStamp)
+				.toHashCode();
+	}
 }

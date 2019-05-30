@@ -13,11 +13,12 @@ public class PriceEnums {
 
 		ORGANISATION("ORGANISATION"),
 		PRICELIST("PRICELIST"),
-		STORE("STORE");
+		STORE("STORE"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
 		private String value;
 
-		private static final Map<String, Level> CONSTANTS = new HashMap<String, Level>(3);
+		private static final Map<String, Level> CONSTANTS = new HashMap<String, Level>();
 
 		static {
 			for (Level l : values()) {
@@ -52,14 +53,14 @@ public class PriceEnums {
 
 	public enum ConditionType {
 
-		RETAIL("Retail"),
+		RETAIL("RETAIL"),
 		TPR("TPR"),
 		MinPrice("MinPrice"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
 		private String value;
 
-		private static final Map<String, ConditionType> CONSTANTS = new HashMap<String, ConditionType>(3);
+		private static final Map<String, ConditionType> CONSTANTS = new HashMap<String, ConditionType>();
 
 		static {
 			for (ConditionType conditionType : values()) {
@@ -102,7 +103,7 @@ public class PriceEnums {
 
 		private String value;
 
-		private static final Map<String, ConditionTypeSap> CONSTANTS = new HashMap<String, ConditionTypeSap>(3);
+		private static final Map<String, ConditionTypeSap> CONSTANTS = new HashMap<String, ConditionTypeSap>();
 
 		static {
 			for (ConditionTypeSap conditionTypeSap : values()) {
@@ -146,7 +147,7 @@ public class PriceEnums {
 
 		private String value;
 
-		private static final Map<String, UnitOfPrice> CONSTANTS = new HashMap<String, UnitOfPrice>(3);
+		private static final Map<String, UnitOfPrice> CONSTANTS = new HashMap<String, UnitOfPrice>();
 
 		static {
 			for (UnitOfPrice unitOfPrice : values()) {
@@ -178,4 +179,90 @@ public class PriceEnums {
 			return value;
 		}
 	}
+
+	public enum UnitTypeCode {
+
+		CW("CW"),
+		SL("SL"),
+		LI("LI"),
+		LW("LW"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, UnitTypeCode> CONSTANTS = new HashMap<>();
+
+		static {
+			for (UnitTypeCode unitTypeCode : values()) {
+				CONSTANTS.put(unitTypeCode.value, unitTypeCode);
+			}
+		}
+
+		UnitTypeCode(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static UnitTypeCode fromValue(final String value) {
+			final UnitTypeCode constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+
+	}
+
+	public enum Catchweight {
+
+		CATCHWEIGHT("Catchweight"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+
+		private String value;
+
+		private static final Map<String, Catchweight> CONSTANTS = new HashMap<String, Catchweight>();
+
+		static {
+			for (Catchweight catchweight : values()) {
+				CONSTANTS.put(catchweight.value, catchweight);
+			}
+		}
+
+		Catchweight(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static Catchweight fromValue(final String value) {
+			final Catchweight constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
 }

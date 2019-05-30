@@ -1,221 +1,174 @@
 package com.marksandspencer.extractor.domain.persistence;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonInclude;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.time.Instant;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
-
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-        "validFrom",
-        "validTo",
-        "unitOfPrice",
-        "markdownIndicator",
-        "conditionType",
-        "conditionTypeSap",
-        "amount",
-        "unitQty"
-        })
-/*
- The @Field annotations are the field names in the Mongo database we want to interact with.
- */
-// This is the annotation for MongoDB
-//@Document(collection = "PriceInfo")
 public class PriceInfo {
 
-    @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @Field(value = "validFrom")
-    private LocalDate validFrom;
+	@JsonProperty
+	private LocalDate validFrom;
 
-    @JsonProperty
-    @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @Field(value = "validTo")
-    private LocalDate validTo;
+	@JsonProperty
+	private LocalDate validTo;
 
-    @Field(value = "lastUpdated")
-    @JsonIgnore
-    private Instant lastUpdated;
+	@JsonProperty
+	private ReconciliationData reconciliationData;
 
-    @JsonProperty
-    @Field(value = "conditionType")
-    private PriceEnums.ConditionType conditionType;
+	@JsonProperty
+	private PriceEnums.ConditionType conditionType;
 
-    @JsonProperty
-    @Field(value = "unitQty")
-    private Integer unitQty;
+	@JsonProperty
+	private Boolean markdownIndicator;
 
-    @JsonProperty
-    @Field(value = "amount")
-    private String amount;
+	@JsonProperty
+	private PriceEnums.ConditionTypeSap conditionTypeSap;
 
-    @JsonProperty
-    @Field(value = "markdownIndicator")
-    private Boolean markdownIndicator;
+	@JsonProperty
+	private Integer unitQty;
 
-    @JsonProperty
-    @Field(value = "conditionTypeSap")
-    private PriceEnums.ConditionTypeSap conditionTypeSap;
+	@JsonProperty
+	private BigDecimal amount;
 
-    @JsonProperty
-    @Field(value = "promotion")
-    private String promotion;
+	@JsonProperty
+	private String promotion;
 
-    @JsonProperty
-    @Field(value = "averageAmount")
-    private String averageAmount;
+	@JsonProperty
+	private String averageAmount;
 
-    @JsonProperty
-    private String lastRetailPrice;
+	public LocalDate getValidFrom() {
+		return validFrom;
+	}
 
-    public LocalDate getValidFrom() {
-        return validFrom;
-    }
+	public void setValidFrom(final LocalDate validFrom) {
+		this.validFrom = validFrom;
+	}
 
-    public void setValidFrom(final LocalDate validFrom) {
-        this.validFrom = validFrom;
-    }
+	public LocalDate getValidTo() {
+		return validTo;
+	}
 
-    public LocalDate getValidTo() {
-        return validTo;
-    }
+	public void setValidTo(final LocalDate validTo) {
+		this.validTo = validTo;
+	}
 
-    public void setValidTo(final LocalDate validTo) {
-        this.validTo = validTo;
-    }
+	public PriceEnums.ConditionType getConditionType() {
+		return conditionType;
+	}
 
-    public PriceEnums.ConditionType getConditionType() {
-        return conditionType;
-    }
+	public void setConditionType(final PriceEnums.ConditionType priceTypeCondition) {
+		this.conditionType = priceTypeCondition;
+	}
 
-    public void setConditionType(final PriceEnums.ConditionType conditionType) {
-        this.conditionType = conditionType;
-    }
+	public Boolean isMarkdownIndicator() {
+		return markdownIndicator;
+	}
 
-    public Boolean isMarkdownIndicator() {
-        return markdownIndicator;
-    }
+	public void setMarkdownIndicator(final Boolean markdownIndicator) {
+		this.markdownIndicator = markdownIndicator;
+	}
 
-    public void setMarkdownIndicator(final Boolean markdownIndicator) {
-        this.markdownIndicator = markdownIndicator;
-    }
+	public PriceEnums.ConditionTypeSap getConditionTypeSap() {
+		return conditionTypeSap;
+	}
 
-    public PriceEnums.ConditionTypeSap getConditionTypeSap() {
-        return conditionTypeSap;
-    }
+	public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
+		this.conditionTypeSap = conditionTypeSap;
+	}
 
-    public void setConditionTypeSap(final PriceEnums.ConditionTypeSap conditionTypeSap) {
-        this.conditionTypeSap = conditionTypeSap;
-    }
+	public ReconciliationData getReconciliationData() {
+		return reconciliationData;
+	}
 
-    public Instant getLastUpdated() {
-        return lastUpdated;
-    }
+	public void setReconciliationData(final ReconciliationData reconciliationData) {
+		this.reconciliationData = reconciliationData;
+	}
 
-    public void setLastUpdated(Instant lastUpdated) {
-        this.lastUpdated = lastUpdated;
-    }
+	public BigDecimal getAmount() {
+		return amount;
+	}
 
-    public String getAmount() {
-        return amount;
-    }
+	public void setAmount(BigDecimal amount) {
+		this.amount = amount;
+	}
 
-    public void setAmount(String amount) {
-        this.amount = amount;
-    }
+	public Integer getUnitQty() {
+		return unitQty;
+	}
 
-    public void setUnitQty(Integer unitQty) {
-        this.unitQty = unitQty;
-    }
+	public void setUnitQty(Integer unitQty) {
+		this.unitQty = unitQty;
+	}
 
-    public Integer getUnitQty() {
-        return unitQty;
-    }
+	public String getPromotion() {
+		return promotion;
+	}
 
-    public String getPromotion() {
-        return promotion;
-    }
+	public void setPromotion(String promotion) {
+		this.promotion = promotion;
+	}
 
-    public void setPromotion(String promotion) {
-        this.promotion = promotion;
-    }
+	public String getAverageAmount() {
+		return averageAmount;
+	}
 
-    public String getAverageAmount() {
-        return averageAmount;
-    }
+	public void setAverageAmount(final String averageAmount) {
+		this.averageAmount = averageAmount;
+	}
 
-    public void setAverageAmount(String averageAmount) {
-        this.averageAmount = averageAmount;
-    }
+	@Override
+	public String toString() {
+		return "PriceInfo{"
+				+ "validFrom='" + validFrom + '\''
+				+ ", validTo='" + validTo.toString() + '\''
+				+ ", reconciliationData='" + reconciliationData.toString() + '\''
+			    + ", conditionType='" + conditionType + '\''
+				+ ", markdownIndicator='" + markdownIndicator + '\''
+				+ ", conditionTypeSap='" + conditionTypeSap + '\''
+				+ ", amount='" + amount.toString() + '\''
+				+ ", unitQty='" + unitQty + '\''
+				+ ", promotion='" + promotion + '\''
+				+ ", averageAmount='" + averageAmount + '\''
+				+ '}';
+	}
 
-    public String getLastRetailPrice() {
-        return lastRetailPrice;
-    }
+	@Override
+	public boolean equals(final Object o) {
+		if (this == o) return true;
 
-    public void setLastRetailPrice(final String lastRetailPrice) {
-        this.lastRetailPrice = lastRetailPrice;
-    }
+		if (o == null || getClass() != o.getClass()) return false;
 
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) return true;
+		final PriceInfo priceInfo = (PriceInfo) o;
 
-        if (o == null || getClass() != o.getClass()) return false;
+		return new EqualsBuilder()
+				.append(validFrom, priceInfo.validFrom)
+				.append(validTo, priceInfo.validTo)
+				.append(conditionType, priceInfo.conditionType)
+				.append(markdownIndicator, priceInfo.markdownIndicator)
+				.append(conditionTypeSap, priceInfo.conditionTypeSap)
+				.append(amount, priceInfo.amount)
+				.append(unitQty, priceInfo.unitQty)
+				.append(promotion, priceInfo.promotion)
+				.append(averageAmount, priceInfo.averageAmount)
+				.isEquals();
+	}
 
-        final PriceInfo priceInfo = (PriceInfo) o;
-
-        return new EqualsBuilder()
-                .append(validFrom, priceInfo.validFrom)
-                .append(validTo, priceInfo.validTo)
-                .append(conditionType, priceInfo.conditionType)
-                .append(markdownIndicator, priceInfo.markdownIndicator)
-                .append(conditionTypeSap, priceInfo.conditionTypeSap)
-                .append(amount, priceInfo.amount)
-                .append(unitQty, priceInfo.unitQty)
-                .append(promotion, priceInfo.promotion)
-                .append(averageAmount, priceInfo.averageAmount)
-                .append(lastRetailPrice, priceInfo.lastRetailPrice)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(validFrom)
-                .append(validTo)
-                .append(conditionType)
-                .append(markdownIndicator)
-                .append(conditionTypeSap)
-                .append(amount)
-                .append(unitQty)
-                .append(promotion)
-                .append(averageAmount)
-                .append(lastRetailPrice)
-                .toHashCode();
-    }
-
-    @Override
-    public String toString() {
-        return "PriceInfo{"
-                + "validFrom='" + validFrom + '\''
-                + ", validTo='" + validTo + '\''
-                + ", conditionType='" + conditionType + '\''
-                + ", markdownIndicator='" + markdownIndicator + '\''
-                + ", conditionTypeSap='" + conditionTypeSap + '\''
-                + ", amount='" + amount + '\''
-                + ", unitQty='" + unitQty + '\''
-                + ", promotion='" + promotion + '\''
-                + ", averageAmount='" + averageAmount + '\''
-                + ", lastRetailPrice='" + lastRetailPrice + '\''
-                + '}';
-    }
+	@Override
+	public int hashCode() {
+		return new HashCodeBuilder(17, 37)
+				.append(validFrom)
+				.append(validTo)
+				.append(conditionType)
+				.append(markdownIndicator)
+				.append(conditionTypeSap)
+				.append(amount)
+				.append(unitQty)
+				.append(promotion)
+				.append(averageAmount)
+				.toHashCode();
+	}
 }
