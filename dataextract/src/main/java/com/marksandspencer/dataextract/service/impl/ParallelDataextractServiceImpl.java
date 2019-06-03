@@ -73,7 +73,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private DataExtractStatus startDataExtract(final PriceRequest priceRequest) {
         final String transactionId = generateTransactionId();
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), transactionId);
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), transactionId, priceRequest.getNodeId());
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }

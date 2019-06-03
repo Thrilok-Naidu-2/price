@@ -29,7 +29,9 @@ public class DataExtractStatusHelper {
 
     private final String zippedDataextractExtension = ".json.gz";
 
-    private final String parallelExtractName = "extract";
+    private final String parallelExtractName = "extract-";
+
+    private final String separator = "-";
 
     public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final DataExtractTimeUtils dataExtractTimeUtils, final String extractName, final ParallelExtractProcessingConfig parallelExtractProcessingConfig) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
@@ -59,9 +61,9 @@ public class DataExtractStatusHelper {
         return dataExtractStatus;
     }
 
-    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String transactionId) {
-        final String blobName = getBlobName(getCurrentTimestampAsString(), dataextractExtension);
-        final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), zippedDataextractExtension);
+    public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String transactionId, String nodeId) {
+        final String blobName = getBlobName(getCurrentTimestampAsString(), nodeId, transactionId, dataextractExtension);
+        final String zippedBlobName = getBlobName(getCurrentTimestampAsString(), nodeId, transactionId, zippedDataextractExtension);
         return setExtractionStatusByUrl(status, urlCheck, blobName, zippedBlobName, transactionId);
     }
 
@@ -84,8 +86,8 @@ public class DataExtractStatusHelper {
         return dataExtractStatus;
     }
 
-    private String getBlobName(final String timestamp, final String extension) {
-        return parallelExtractName + timestamp + extension;
+    private String getBlobName(final String timestamp, final String nodeId, final String transactionId, final String extension) {
+        return parallelExtractName + nodeId + separator + timestamp + separator + transactionId + extension;
     }
 
     public boolean isDataExtractionRunning(final DataExtractStatus dataExtractStatus) {

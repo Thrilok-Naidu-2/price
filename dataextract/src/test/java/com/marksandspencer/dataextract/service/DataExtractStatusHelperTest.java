@@ -33,6 +33,8 @@ public class DataExtractStatusHelperTest {
 
     private static final String EXTRACT_NAME = "extractName1";
 
+    private static final String NODE_ID = "10";
+
     private static final String EXTRACT_URL = "/api/prices/v1/dataextract/price";
 
     private static final String NAME_DUMMY = "";
@@ -91,7 +93,7 @@ public class DataExtractStatusHelperTest {
         when(dataExtractStatusRepository.findByExtractNameAndExtractUrl(EXTRACT_NAME , EXTRACT_URL)).thenReturn(null);
         when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
 
-        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatusByUrl(IN_PROGRESS, EXTRACT_URL, transactionId);
+        DataExtractStatus dataExtractStatus = dataExtractStatusHelper.setExtractionStatusByUrl(IN_PROGRESS, EXTRACT_URL, transactionId, NODE_ID);
 
         assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
         assertEquals(EXTRACT_NAME, dataExtractStatus.getExtractName());
@@ -104,7 +106,7 @@ public class DataExtractStatusHelperTest {
         when(dataExtractStatusRepository.findByExtractNameAndExtractUrl(EXTRACT_NAME , EXTRACT_URL)).thenReturn(dataExtractStatus);
         when(extractTimeUtils.getCurrentTime()).thenReturn(EXTRACT_TIME);
 
-        dataExtractStatusHelper.setExtractionStatusByUrl(COMPLETED , EXTRACT_URL, transactionId);
+        dataExtractStatusHelper.setExtractionStatusByUrl(COMPLETED , EXTRACT_URL, transactionId, NODE_ID);
 
         verify(dataExtractStatus).setExtractStatus(COMPLETED);
         verify(dataExtractStatus).setExtractTime(EXTRACT_TIME);
