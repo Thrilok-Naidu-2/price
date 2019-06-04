@@ -20,6 +20,19 @@ public class OutOfSequenceVka0ProcessingAcceptanceTest extends AbstractPriceAcce
 
     private static final String FILENAME_PRICES_VKA0_2019_2020_TIMESTAMP_2020 = BASE_DIRECTORY + "/vka0s-2019-2020-timestamp-2020.xml";
 
+
+    /*
+	All the tests use the existing VKA0 price with the below sample data:
+    CREATED_TIMESTAMP_START_OF_2018
+	START_OF_2018 END_OF_2018
+	START_OF_2019 END_OF_2019
+
+    CREATED_TIMESTAMP_START_OF_2020
+	START_OF_2020 END_OF_2020
+
+	CREATED_TIMESTAMP_START_OF_2021
+	START_OF_2021 END_OF_2021*/
+
     @Before
     public void setup() {
         mockPriceData();
@@ -30,6 +43,14 @@ public class OutOfSequenceVka0ProcessingAcceptanceTest extends AbstractPriceAcce
         priceRepository.save(price);
     }
 
+
+    /* Created Timestamp 2021-01-01T00:00:00
+        VKA0 20210101 20211231
+
+       Created Timestamp 2020-01-01T00:00:00
+        VKA0 20180101 20181231
+        VKA0 20200101 20201231
+     */
     @Test
     public void shouldRestorePastVka0RecordNotInFutureMessage() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_2021_TIMESTAMP_2021);
@@ -41,6 +62,15 @@ public class OutOfSequenceVka0ProcessingAcceptanceTest extends AbstractPriceAcce
 
         assertActualIsExpected();
     }
+
+    /* Created Timestamp 2020-01-01T00:00:00
+        VKA0 20190101 20191231
+        VKA0 20210101 20211231
+
+       Created Timestamp 2019-01-01T00:00:00
+        VKA0 20190101 20191231
+        VKA0 20220101 20221231
+        */
 
     @Test
     public void shouldNotRestoreVka0RecordDeletedInFutureMessageWithoutOverlap() throws Exception {

@@ -18,6 +18,12 @@ public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptance
 
     private static final String FILENAME_PRICES_EA_UOM_ONE = "sample-price-ea-uom1.xml";
 
+
+    /* Created Timestamp 2018-01-02T00:00:00
+           KGM VKP0 20180101 EOT
+
+        Created Timestamp 2018-01-01T00:00:00
+           EA VKP0 20180101 EOT*/
     @Test
     public void shouldSaveOosPricesWithKgmAndThenEa() throws Exception {
 
@@ -34,6 +40,12 @@ public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptance
 
     }
 
+
+    /*Created Timestamp 2018-01-03T00:00:00
+           EA VKP0 20180101 EOT
+
+      Created Timestamp 2018-01-02T00:00:00
+           KGM VKP0 20180101 EOT*/
     @Test
     public void shouldSaveOosPricesWithEaAndThenKgm() throws Exception {
 
