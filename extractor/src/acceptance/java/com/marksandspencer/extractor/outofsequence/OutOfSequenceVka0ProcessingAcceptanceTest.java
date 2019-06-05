@@ -50,6 +50,13 @@ public class OutOfSequenceVka0ProcessingAcceptanceTest extends AbstractPriceAcce
        Created Timestamp 2020-01-01T00:00:00
         VKA0 20180101 20181231
         VKA0 20200101 20201231
+
+        Expected: Created Timestamp 2021-01-01T00:00:00
+        VKA0 20180101 20181231 LastUpdated 2018-01-01
+        VKA0 20190101 20191231 LastUpdated 2018-01-01
+        VKA0 20200101 20201231 LastUpdated 2020-01-01
+        VKA0 20210101 20211231 LastUpdated 2021-01-01
+
      */
     @Test
     public void shouldRestorePastVka0RecordNotInFutureMessage() throws Exception {
@@ -67,9 +74,14 @@ public class OutOfSequenceVka0ProcessingAcceptanceTest extends AbstractPriceAcce
         VKA0 20190101 20191231
         VKA0 20210101 20211231
 
-       Created Timestamp 2019-01-01T00:00:00
+       Created Timestamp 2019-01-01T00:00:00Condition
         VKA0 20190101 20191231
         VKA0 20220101 20221231
+
+        Expected: Created Timestamp 2020-01-01T00:00:00
+        VKA0 20180101 20181231 LastUpdated 2018-01-01
+        VKA0 20190101 20191231 LastUpdated 2020-01-01
+        VKA0 20210101 20211231 LastUpdated 2020-01-01
         */
 
     @Test

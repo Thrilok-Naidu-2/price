@@ -23,7 +23,14 @@ public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptance
            KGM VKP0 20180101 EOT
 
         Created Timestamp 2018-01-01T00:00:00
-           EA VKP0 20180101 EOT*/
+           EA VKP0 20180101 EOT
+
+        Expected
+        Created Timestamp 2018-01-02
+            KGM VKP0 20180101 EOT
+            EA VKP0 20180101 EOT
+
+           */
     @Test
     public void shouldSaveOosPricesWithKgmAndThenEa() throws Exception {
 
@@ -45,7 +52,13 @@ public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptance
            EA VKP0 20180101 EOT
 
       Created Timestamp 2018-01-02T00:00:00
-           KGM VKP0 20180101 EOT*/
+           KGM VKP0 20180101 EOT
+
+       Expected
+        Created Timestamp 2018-01-03
+            KGM VKP0 20180101 EOT
+            EA VKP0 20180101 EOT
+     */
     @Test
     public void shouldSaveOosPricesWithEaAndThenKgm() throws Exception {
 
