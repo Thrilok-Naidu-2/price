@@ -3,7 +3,7 @@
     <NS1:Header>
         <MessageId>059e2cc936d011e78a8900001a7618f4</MessageId>
         <CorrelationId>0000001688445950</CorrelationId>
-        <CreatedTimestamp>2018-02-21T07:01:13</CreatedTimestamp>
+        <CreatedTimestamp>2018-02-23T07:01:13</CreatedTimestamp>
         <SourceApplicationName>SAP</SourceApplicationName>
         <InterfaceId>I020</InterfaceId>
         <InterfaceName>Article Master Distribution(InclSellingPrice)</InterfaceName>

@@ -125,7 +125,7 @@ public class PriceAssembler {
 		return updatedPriceByUnitOfPrice;
 	}
 
-	private PriceEnums.UnitOfPrice getActiveUnitOfPrice(List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
+	public PriceEnums.UnitOfPrice getActiveUnitOfPrice(List<PriceByUnitOfPrice> newPricesByUnitOfPrice) {
 		List<PriceByUnitOfPrice> activePricesByUnitOfPriceInIncomingRequest = newPricesByUnitOfPrice.stream().filter(priceByUnitOfPrice -> priceByUnitOfPrice.isActive()).collect(Collectors.toList());
 		PriceEnums.UnitOfPrice activeUoM = null;
 		if (!CollectionUtils.isEmpty(activePricesByUnitOfPriceInIncomingRequest)) {
