@@ -2,8 +2,8 @@ dev:
   kafka:
     brokers: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
     group: dev-price-topic-splitter-2
-    retailReadTopic: I0020_V3_Deltas
-    wholesaleReadTopic: I0036_V3_Deltas
+    retailReadTopic: I0020_V2_Deltas
+    wholesaleReadTopic: I0036_V2_Deltas
     retailWriteTopicPrefix: I0020_V3
     wholesaleWriteTopicPrefix: I0036_V3
     retailUnknownPLTopic: I0020_V3_UNKNOWN
