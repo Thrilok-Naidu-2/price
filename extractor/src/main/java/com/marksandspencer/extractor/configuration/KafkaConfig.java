@@ -27,6 +27,9 @@ public class KafkaConfig {
     @Value("${kafka.group}")
     private String groupId;
 
+    @Value("${kafka.max-poll-records}")
+    private String maxPollRecords;
+
     @Bean
     KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> kafkaListenerContainerFactory() {
         final ConcurrentKafkaListenerContainerFactory<String, String> factory = new ConcurrentKafkaListenerContainerFactory<>();
@@ -51,7 +54,7 @@ public class KafkaConfig {
         propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
         propsMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         propsMap.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
-        propsMap.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, "10");
+        propsMap.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, maxPollRecords);
         return propsMap;
     }
 
