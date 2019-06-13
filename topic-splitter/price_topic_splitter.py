@@ -31,7 +31,7 @@ comma_seperated_price_lists = data.get('pricelists').get(price_list_type)
 price_lists = comma_seperated_price_lists.split(",")
 unknown_pl_topic = kafka_config.get(price_list_type + 'UnknownPLTopic')
 
-
+logging.info("Environment is " + environment + " and Price List type is " + price_list_type)
 logging.info("Brokers are " + str(brokers))
 while True:
     try:
