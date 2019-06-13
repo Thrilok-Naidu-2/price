@@ -13,4 +13,4 @@ COPY price_topic_splitter.py price_topic_splitter.py
 
 COPY application.yaml application.yaml
 
-CMD ["python", "price_topic_splitter.py", "$profile", "$price_type"]
+ENTRYPOINT ["python", "price_topic_splitter.py"]
