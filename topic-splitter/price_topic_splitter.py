@@ -1,20 +1,22 @@
 import yaml
-import sys
 import logging
+from os import environ
 from kafka import TopicPartition, KafkaConsumer, KafkaProducer, OffsetAndMetadata
 from lxml import objectify
 
-if len(sys.argv) < 3:
-    logging.error("Script can't be executed without passing an environment and type value  as arguments. Enter either 'dev' or 'prod' first "
-          "argument and 'retail' or 'wholesale' as second argument")
+if environ.get("ENVIRONMENT") is None:
+    logging.error("Topic splitter app can't be started without setting 'ENVIRONMENT' as an environment variable . Set any of the three ('dev', 'stage' or 'prod') values")
     exit()
-environment = str(sys.argv[1])
-price_list_type = str(sys.argv[2])
+if environ.get("PRICE_TYPE") is None:
+    logging.error("Topic splitter app can't be started without setting 'PRICE_TYPE' as an environment variable . Set either 'retail' or 'wholesale' as PRICE_TYPE")
+    exit()
+environment = environ.get("ENVIRONMENT")
+price_list_type = environ.get("PRICE_TYPE")
 if environment not in  ['dev','prod']:
-    logging.error("Invalid environment value passed as argument. Enter either 'dev' or 'prod'")
+    logging.error("Invalid environment value (ie: '" + environment + "') passed as argument. Enter either 'dev' or 'prod'")
     exit()
 if price_list_type not in ['retail', 'wholesale']:
-    logging.error("Invalid pricelist type value passed as argument. Enter either 'retail' or 'wholesale'")
+    logging.error("Invalid pricelist type value (ie: '" + price_list_type + "') passed as argument. Enter either 'retail' or 'wholesale'")
     exit()
 def yaml_loader(file):
     with open(file, "r") as file_descriptor:
