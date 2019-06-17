@@ -13,8 +13,8 @@ if environ.get("PRICE_TYPE") is None:
     exit()
 environment = environ.get("ENVIRONMENT")
 price_list_type = environ.get("PRICE_TYPE")
-if environment not in  ['dev','prod']:
-    logging.error(str(datetime.datetime.now()) + " Invalid environment value (ie: '" + environment + "') passed as argument. Enter either 'dev' or 'prod'")
+if environment not in  ['dev', 'stage', 'prod']:
+    logging.error(str(datetime.datetime.now()) + " Invalid environment value (ie: '" + environment + "') set as environment variable . Set any of the three ('dev', 'stage' or 'prod') values")
     exit()
 if price_list_type not in ['retail', 'wholesale']:
     logging.error(str(datetime.datetime.now()) + " Invalid pricelist type value (ie: '" + price_list_type + "') passed as argument. Enter either 'retail' or 'wholesale'")
@@ -28,11 +28,11 @@ data = yaml_loader("application.yaml")
 kafka_config = data.get(environment).get('kafka');
 brokers = kafka_config.get('brokers').strip().split(",")
 group = kafka_config.get('group')
-read_topic = kafka_config.get(price_list_type + 'ReadTopic')
-write_topic_prefix = kafka_config.get(price_list_type + 'WriteTopicPrefix')
-comma_seperated_price_lists = data.get('pricelists').get(price_list_type)
+read_topic = kafka_config.get(price_list_type + 'ReadTopic').strip()
+write_topic_prefix = kafka_config.get(price_list_type + 'WriteTopicPrefix').strip()
+comma_seperated_price_lists = data.get('pricelists').get(price_list_type).strip()
 price_lists = comma_seperated_price_lists.split(",")
-unknown_pl_topic = kafka_config.get(price_list_type + 'UnknownPLTopic')
+unknown_pl_topic = kafka_config.get(price_list_type + 'UnknownPLTopic').strip()
 
 logging.info(str(datetime.datetime.now()) + " Environment is " + environment + " and Price List type is " + price_list_type)
 logging.info(str(datetime.datetime.now()) + " Brokers are " + str(brokers))
