@@ -1,6 +1,6 @@
 dev:
   kafka:
-    brokers: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092,dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+    brokers: 10.105.116.31:9092,10.105.116.32:9092,10.105.116.33:9092
     group: dev-price-topic-splitter-2
     retailReadTopic: I0020_V2_Deltas
     wholesaleReadTopic: I0036_V2_Deltas
@@ -11,7 +11,7 @@ dev:
 
 prod:
   kafka:
-    brokers: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
+    brokers: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
     group: prod-price-topic-splitter
     retailReadTopic: I0020_V3_Deltas
     wholesaleReadTopic: I0036_V3_Deltas
