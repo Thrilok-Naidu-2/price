@@ -26,7 +26,7 @@ def yaml_loader(file):
 
 data = yaml_loader("application.yaml")
 kafka_config = data.get(environment).get('kafka');
-brokers = kafka_config.get('brokers').split(",")
+brokers = kafka_config.get('brokers').strip().split(",")
 group = kafka_config.get('group')
 read_topic = kafka_config.get(price_list_type + 'ReadTopic')
 write_topic_prefix = kafka_config.get(price_list_type + 'WriteTopicPrefix')
