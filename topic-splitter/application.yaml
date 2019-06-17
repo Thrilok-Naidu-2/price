@@ -2,7 +2,7 @@ dev:
   kafka:
     brokers: 10.105.116.31:9092,10.105.116.32:9092,10.105.116.33:9092
     group: dev-price-topic-splitter-2
-    retailReadTopic: I0020_V2_Deltas
+    retailReadTopic: I0020_V3
     wholesaleReadTopic: I0036_V2_Deltas
     retailWriteTopicPrefix: I0020_V3
     wholesaleWriteTopicPrefix: I0036_V3
