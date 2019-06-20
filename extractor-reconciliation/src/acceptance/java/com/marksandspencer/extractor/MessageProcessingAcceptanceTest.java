@@ -1,12 +1,17 @@
 package com.marksandspencer.extractor;
 
 
-
 import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
 import com.marksandspencer.extractor.factory.PriceReconciliationDataFactory;
+import com.marksandspencer.extractor.handler.PriceMessageHandler;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceDataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import io.restassured.RestAssured;
+import io.restassured.config.RestAssuredConfig;
+import io.restassured.config.SSLConfig;
+
+import io.restassured.http.ContentType;
 import org.json.simple.parser.ParseException;
 import org.junit.After;
 import org.junit.BeforeClass;
@@ -16,23 +21,31 @@ import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
+import static io.restassured.RestAssured.given;
 import static org.junit.Assert.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
+@TestPropertySource(properties = {"security.basic.enabled = false"})
 @DirtiesContext
 public class MessageProcessingAcceptanceTest {
 
@@ -48,11 +61,20 @@ public class MessageProcessingAcceptanceTest {
 
     private PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
 
+    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
+    @LocalServerPort
+    private int port;
+
     @Value("${kafka.topic.i0020}")
     private String topic;
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
+
+    @MockBean(name = "priceMessageHandler")
+    private PriceMessageHandler mockPriceMessageHandler;
+
 
     @Autowired
     private PriceDataIntegrityRepository priceDataIntegrityRepository;
@@ -76,7 +98,6 @@ public class MessageProcessingAcceptanceTest {
         template = new KafkaTemplate<>(pf);
 
     }
-
 
     @After
     public void tearDown() {
@@ -120,6 +141,20 @@ public class MessageProcessingAcceptanceTest {
         assertPriceUpdateData();
     }
 
+    @Test
+    public void shouldStopKafkaListener()  throws InterruptedException, ParseException  {
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON).get("http://localhost:" + port + "/stop");
+        addMessageFromFile(FILE_NAME_STORE);
+        verify(mockPriceMessageHandler, times(0)).handleMessage(any());
+    }
+
+
+    @Test
+    public void shouldStartKafkaListener()  throws InterruptedException, ParseException  {
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON).get("http://localhost:" + port + "/start");
+        addMessageFromFile(FILE_NAME_STORE);
+        verify(mockPriceMessageHandler, times(2)).handleMessage(any());
+    }
 
     private  void createTestPriceReconciliationData() {
         PriceReconciliationData testPrice = PriceReconciliationDataFactory.createReconciliationData(IDOC_NUM);
