@@ -238,7 +238,7 @@
             <con:jmsPropertyConfig/>
             <con:parameters>
   <con:entry key="level" value="PRICELIST"/>
-  <con:entry key="nodeId" value="111000111"/>
+  <con:entry key="nodeId" value="01"/>
 </con:parameters>
           <con:parameterOrder><con:entry>level</con:entry><con:entry>nodeId</con:entry></con:parameterOrder></con:restRequest>
         </con:config>
