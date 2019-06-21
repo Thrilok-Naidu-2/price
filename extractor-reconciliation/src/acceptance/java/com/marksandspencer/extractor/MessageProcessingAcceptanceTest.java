@@ -40,6 +40,7 @@ import static org.junit.Assert.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyZeroInteractions;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -142,19 +143,17 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldStopKafkaListener()  throws InterruptedException, ParseException  {
+    public void shouldStopStartKafkaListener()  throws InterruptedException, ParseException  {
+        addMessageFromFile(FILE_NAME_STORE);
+        verify(mockPriceMessageHandler, times(1)).handleMessage(any());
         given().config(relaxedValidationConfig).contentType(ContentType.JSON).get("http://localhost:" + port + "/stop");
         addMessageFromFile(FILE_NAME_STORE);
-        verify(mockPriceMessageHandler, times(0)).handleMessage(any());
-    }
-
-
-    @Test
-    public void shouldStartKafkaListener()  throws InterruptedException, ParseException  {
+        verifyZeroInteractions(mockPriceMessageHandler);
         given().config(relaxedValidationConfig).contentType(ContentType.JSON).get("http://localhost:" + port + "/start");
-        addMessageFromFile(FILE_NAME_STORE);
-        verify(mockPriceMessageHandler, times(2)).handleMessage(any());
+        verify(mockPriceMessageHandler, times(1)).handleMessage(any());
     }
+
+
 
     private  void createTestPriceReconciliationData() {
         PriceReconciliationData testPrice = PriceReconciliationDataFactory.createReconciliationData(IDOC_NUM);
