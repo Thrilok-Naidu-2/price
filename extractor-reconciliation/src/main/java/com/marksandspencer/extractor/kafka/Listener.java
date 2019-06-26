@@ -28,7 +28,7 @@ public class Listener {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "#{kafkaTopics.getTopics()}")
+    @KafkaListener(topics = "#{kafkaTopics.getTopics()}", id = "reconciliation-listener")
     public void consumeMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             priceMessageHandler.handleMessage(record);
