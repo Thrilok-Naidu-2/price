@@ -13,6 +13,4 @@ COPY price_topic_splitter.py price_topic_splitter.py
 
 COPY application.yaml application.yaml
 
-ENV PRICE_TYPE="retail"
-
 ENTRYPOINT ["python", "price_topic_splitter.py"]

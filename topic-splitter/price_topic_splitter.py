@@ -1,23 +1,20 @@
 import yaml
+import sys
 import logging
-import datetime
-from os import environ
 from kafka import TopicPartition, KafkaConsumer, KafkaProducer, OffsetAndMetadata
 from lxml import objectify
 
-if environ.get("ENVIRONMENT") is None:
-    logging.error(str(datetime.datetime.now()) + " Topic splitter app can't be started without setting 'ENVIRONMENT' as an environment variable . Set any of the three ('dev', 'stage' or 'prod') values")
+if len(sys.argv) < 3:
+    logging.error("Script can't be executed without passing an environment and type value  as arguments. Enter either 'dev' or 'prod' first "
+          "argument and 'retail' or 'wholesale' as second argument")
     exit()
-if environ.get("PRICE_TYPE") is None:
-    logging.error(str(datetime.datetime.now()) + " Topic splitter app can't be started without setting 'PRICE_TYPE' as an environment variable . Set either 'retail' or 'wholesale' as PRICE_TYPE")
-    exit()
-environment = environ.get("ENVIRONMENT")
-price_list_type = environ.get("PRICE_TYPE")
-if environment not in  ['dev', 'stage', 'prod']:
-    logging.error(str(datetime.datetime.now()) + " Invalid environment value (ie: '" + environment + "') set as environment variable . Set any of the three ('dev', 'stage' or 'prod') values")
+environment = str(sys.argv[1])
+price_list_type = str(sys.argv[2])
+if environment not in  ['dev','prod']:
+    logging.error("Invalid environment value passed as argument. Enter either 'dev' or 'prod'")
     exit()
 if price_list_type not in ['retail', 'wholesale']:
-    logging.error(str(datetime.datetime.now()) + " Invalid pricelist type value (ie: '" + price_list_type + "') passed as argument. Enter either 'retail' or 'wholesale'")
+    logging.error("Invalid pricelist type value passed as argument. Enter either 'retail' or 'wholesale'")
     exit()
 def yaml_loader(file):
     with open(file, "r") as file_descriptor:
@@ -26,16 +23,16 @@ def yaml_loader(file):
 
 data = yaml_loader("application.yaml")
 kafka_config = data.get(environment).get('kafka');
-brokers = kafka_config.get('brokers').strip().split(",")
+brokers = kafka_config.get('brokers').split(",")
 group = kafka_config.get('group')
-read_topic = kafka_config.get(price_list_type + 'ReadTopic').strip()
-write_topic_prefix = kafka_config.get(price_list_type + 'WriteTopicPrefix').strip()
-comma_seperated_price_lists = data.get('pricelists').get(price_list_type).strip()
+read_topic = kafka_config.get(price_list_type + 'ReadTopic')
+write_topic_prefix = kafka_config.get(price_list_type + 'WriteTopicPrefix')
+comma_seperated_price_lists = data.get('pricelists').get(price_list_type)
 price_lists = comma_seperated_price_lists.split(",")
-unknown_pl_topic = kafka_config.get(price_list_type + 'UnknownPLTopic').strip()
+unknown_pl_topic = kafka_config.get(price_list_type + 'UnknownPLTopic')
 
-logging.info(str(datetime.datetime.now()) + " Environment is " + environment + " and Price List type is " + price_list_type)
-logging.info(str(datetime.datetime.now()) + " Brokers are " + str(brokers))
+logging.info("Environment is " + environment + " and Price List type is " + price_list_type)
+logging.info("Brokers are " + str(brokers))
 while True:
     try:
         consumer = KafkaConsumer(group_id=group,
@@ -49,7 +46,7 @@ while True:
         print(partition)
         consumer.assign([partition])
         current_offset = consumer.position(partition)
-        logging.info(str(datetime.datetime.now()) + " Current offset is " + str(current_offset))
+        logging.info("Current offset is " + str(current_offset))
         if current_offset != 0:
             current_offset = current_offset + 1
 
@@ -61,17 +58,17 @@ while True:
                 price_list = integration_extension.xpath("ReceiverPartnerNum")[0].text
                 if price_list in price_lists:
                     producer.send(write_topic_prefix + "_" + price_list, msg.value)
-                    logging.info(str(datetime.datetime.now()) + " Message at offset " + str(msg.offset) + " with price list " + price_list + " pushed to topic: " + write_topic_prefix + "_" + price_list)
+                    logging.info("Message at offset " + str(msg.offset) + " with price list " + price_list + " pushed to topic: " + write_topic_prefix + "_" + price_list)
                 else:
                     producer.send(unknown_pl_topic, msg.value)
-                    logging.info(str(datetime.datetime.now()) + " Message at offset " + str(msg.offset) + " with price list " + price_list + " pushed to topic: " + unknown_pl_topic)
+                    logging.info("Message at offset " + str(msg.offset) + " with price list " + price_list + " pushed to topic: " + unknown_pl_topic)
                 producer.flush()
                 consumer.commit({partition: OffsetAndMetadata(msg.offset, None)})
             except Exception as ex:
-                logging.error(str(datetime.datetime.now()) + " Exception in read/write of message at offset" + str(msg.offset))
+                logging.error("Exception in read/write of message at offset" + str(msg.offset))
                 logging.error(str(ex))
     except Exception as ex:
-        logging.error(str(datetime.datetime.now()) + " Exception occured.. Retrying")
+        logging.error("Exception occured.. Retrying")
         logging.error(str(ex))
 
 

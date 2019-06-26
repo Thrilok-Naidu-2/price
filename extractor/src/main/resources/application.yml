@@ -45,7 +45,7 @@ logging.level.price-service-extractor-aop: TRACE
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  max-poll-records: 10
+  max-poll-records: 1
   topic:
     i0020: I0020
     i0165: I0165
