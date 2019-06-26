@@ -146,10 +146,10 @@ public class MessageProcessingAcceptanceTest {
     public void shouldStopStartKafkaListener()  throws InterruptedException, ParseException  {
         addMessageFromFile(FILE_NAME_STORE);
         verify(mockPriceMessageHandler, times(1)).handleMessage(any());
-        given().config(relaxedValidationConfig).contentType(ContentType.JSON).get("http://localhost:" + port + "/stop");
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON).get("http://localhost:" + port + "/api/recon/v1/stop");
         addMessageFromFile(FILE_NAME_STORE);
         verifyZeroInteractions(mockPriceMessageHandler);
-        given().config(relaxedValidationConfig).contentType(ContentType.JSON).get("http://localhost:" + port + "/start");
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON).get("http://localhost:" + port + "/api/recon/v1/start");
         verify(mockPriceMessageHandler, times(1)).handleMessage(any());
     }
 
