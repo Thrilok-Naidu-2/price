@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.kafka;
 
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.config.KafkaListenerEndpointRegistry;
 import org.springframework.kafka.listener.MessageListenerContainer;
@@ -13,15 +15,19 @@ public class KafkaController {
     @Autowired
     private KafkaListenerEndpointRegistry kafkaListenerEndpointRegistry;
 
+    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     @RequestMapping("/api/recon/v1/stop")
     public void stop() {
         MessageListenerContainer listenerContainer = kafkaListenerEndpointRegistry.getListenerContainer("reconciliation-listener");
+        logger.info("reconciliation-listener Stopped");
         listenerContainer.stop();
     }
 
     @RequestMapping("/api/recon/v1/start")
     public void start() {
         MessageListenerContainer listenerContainer = kafkaListenerEndpointRegistry.getListenerContainer("reconciliation-listener");
+        logger.info("reconciliation-listener Started");
         listenerContainer.start();
     }
 }
