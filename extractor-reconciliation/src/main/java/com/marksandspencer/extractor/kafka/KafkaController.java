@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequestMapping(value = "/api/recon/v1")
 public class KafkaController {
 
     @Autowired
@@ -19,7 +20,7 @@ public class KafkaController {
 
     protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @RequestMapping("/api/recon/v1/stop")
+    @RequestMapping(value = "/stop")
     public ResponseEntity stop() {
         MessageListenerContainer listenerContainer = kafkaListenerEndpointRegistry.getListenerContainer("reconciliation-listener");
         logger.info("reconciliation-listener Stopped");
@@ -27,7 +28,7 @@ public class KafkaController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
-    @RequestMapping("/api/recon/v1/start")
+    @RequestMapping(value = "/start")
     public ResponseEntity start() {
         MessageListenerContainer listenerContainer = kafkaListenerEndpointRegistry.getListenerContainer("reconciliation-listener");
         logger.info("reconciliation-listener Started");
