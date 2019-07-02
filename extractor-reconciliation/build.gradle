@@ -30,9 +30,6 @@ dependencies {
     testCompile "org.javers:javers-core:3.9.0"
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
-    testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
-
-    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     
 }
 
