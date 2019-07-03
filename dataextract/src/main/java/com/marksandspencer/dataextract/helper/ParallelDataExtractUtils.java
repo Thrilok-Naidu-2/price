@@ -33,6 +33,10 @@ public class ParallelDataExtractUtils {
         return new DataExtractBlobContext(name, storageAccessPolicyName, containerName, processingConfig);
     }
 
+    public String getSizeTolerance() {
+        return processingConfig.getSizeTolerance();
+    }
+
     private BlobManager getBlobManager(final DataExtractBlobContext blobContext) {
         return new BlobManager(cloudBlobService, blobContext);
     }
