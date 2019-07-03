@@ -8,7 +8,7 @@ import java.util.HashMap;
 
 @ConfigurationProperties("processing.parallelpriceextract")
 @Configuration
-public class ParallelExtractProcessingConfig  {
+public class ParallelExtractProcessingConfig {
 
     private int maxHeartbeatAgeInSec;
 
@@ -17,6 +17,9 @@ public class ParallelExtractProcessingConfig  {
      */
     @NotNull
     private int extractInterval;
+
+    @NotNull
+    private String sizeTolerance;
 
     @NotNull
     private int priceListByStartDateExtractInterval;
@@ -40,6 +43,14 @@ public class ParallelExtractProcessingConfig  {
 
     public int getExtractInterval() {
         return extractInterval;
+    }
+
+    public String getSizeTolerance() {
+        return sizeTolerance;
+    }
+
+    public void setSizeTolerance(String sizeTolerance) {
+        this.sizeTolerance = sizeTolerance;
     }
 
     public void setExtractInterval(final int extractInterval) {

@@ -15,7 +15,7 @@ spring:
       CostPriceCollectionName: Price_Cost
       maxConnectionIdleTimeInMs: 1740000
 
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
@@ -35,6 +35,7 @@ processing:
   parallelpriceextract:
     estimatedTimeToCreateInSec: 300
     extractInterval:  4
+    sizeTolerance: 100000
     maxHeartbeatAgeInSec: 120
     priceListByStartDateExtractInterval: 1
     maximumDays: 14
@@ -74,7 +75,7 @@ azure:
 dataextract:
   kubernetes:
     podName: price-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.47
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.76
     service:  price-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml

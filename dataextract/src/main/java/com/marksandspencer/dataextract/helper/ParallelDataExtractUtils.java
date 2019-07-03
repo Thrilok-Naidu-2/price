@@ -15,7 +15,7 @@ public class ParallelDataExtractUtils {
     public String storageAccessPolicyName;
 
     @Value("${storage.blob.resourceContext.parallelExtract.containerName}")
-    public  String containerName;
+    public String containerName;
 
     @Autowired
     public ParallelExtractProcessingConfig processingConfig;
@@ -31,6 +31,11 @@ public class ParallelDataExtractUtils {
 
     private DataExtractBlobContext getDataextractBlobContext(final String name) {
         return new DataExtractBlobContext(name, storageAccessPolicyName, containerName, processingConfig);
+    }
+
+    public String getSizeTolerance() {
+
+        return processingConfig.getSizeTolerance();
     }
 
     private BlobManager getBlobManager(final DataExtractBlobContext blobContext) {
