@@ -75,6 +75,7 @@ public class DataExtractHelper {
         aciEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
         aciEnvironmentVariable.put("blobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
         aciEnvironmentVariable.put("zippedBlobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
+        aciEnvironmentVariable.put("sizeTolerance", parallelDataExtractUtils.getSizeTolerance());
 
         aciEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
         aciEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
