@@ -8,7 +8,7 @@ import java.util.HashMap;
 
 @ConfigurationProperties("processing.parallelpriceextract")
 @Configuration
-public class ParallelExtractProcessingConfig {
+public class ParallelExtractProcessingConfig  {
 
     private int maxHeartbeatAgeInSec;
 
