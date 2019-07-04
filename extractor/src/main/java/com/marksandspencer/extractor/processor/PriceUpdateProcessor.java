@@ -121,16 +121,15 @@ public class PriceUpdateProcessor {
 
 	private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
 		List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
+		if (existingPrice.getCreatedTimeStamp().isAfter(updatedNewPrice.getCreatedTimeStamp())) {
+			updatedNewPrice.setCreatedTimeStamp(existingPrice.getCreatedTimeStamp());
+		}
 		if (priceHierarchies.size() > 0) {
 			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0));
 			Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates);
 			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
 			priceRepositoryImpl.updateHierarchy(mergedPriceInfoPrice);
 		} else {
-			if (existingPrice.getCreatedTimeStamp().isAfter(updatedNewPrice.getCreatedTimeStamp())) {
-				updatedNewPrice.setCreatedTimeStamp(existingPrice.getCreatedTimeStamp());
-			}
-
 			priceRepositoryImpl.updateHierarchy(updatedNewPrice);
 		}
 		checkForNonContiguousDates(updatedNewPrice);
