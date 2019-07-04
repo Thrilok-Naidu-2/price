@@ -36,6 +36,8 @@ public class DataExtractStatus {
 
     private String zippedBlobName;
 
+    private Long extractFileSize;
+
     private String transactionId;
 
     public String getId() {
@@ -88,6 +90,14 @@ public class DataExtractStatus {
 
     public String getBlobName() {
         return blobName;
+    }
+
+    public Long getExtractFileSize() {
+        return extractFileSize;
+    }
+
+    public void setExtractFileSize(Long extractFileSize) {
+        this.extractFileSize = extractFileSize;
     }
 
     public void setBlobName(final String blobName) {
