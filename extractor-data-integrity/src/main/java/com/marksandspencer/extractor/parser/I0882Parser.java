@@ -104,7 +104,7 @@ public class I0882Parser {
 				logger.info("DataIntegrityResult Created");
 			} else {
 				//do not save if interfacetype is not of Price, i.e. (I0020,I0165,I0036)
-				logger.warn("Ignoring message as interface type is not valid for price ", mdInterface.getInterfaceName());
+				logger.warn("Ignoring message as interface type is not valid for price, ", mdInterface.getInterfaceName());
 			}
 
 		} catch (Exception e) {
