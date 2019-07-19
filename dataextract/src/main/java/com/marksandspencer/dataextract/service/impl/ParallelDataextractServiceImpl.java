@@ -15,8 +15,8 @@ import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.util.UUID;
+import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Value;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
@@ -37,6 +37,17 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     private final DataExtractHelper dataExtractHelper;
 
     private final KubernetesParameters kubernetesParameters;
+
+    @Value("${price.uuid.key:x-transaction-id}")
+    private String appUuidKey;
+
+    public String getAppUuidKey() {
+        return appUuidKey;
+    }
+
+    public void setAppUuidKey(String appUuidKey) {
+        this.appUuidKey = appUuidKey;
+    }
 
     Logger logger = LoggerFactory.getLogger(ParallelDataextractServiceImpl.class);
 
@@ -86,7 +97,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     }
 
     private String generateTransactionId() {
-        return UUID.randomUUID().toString();
+        return MDC.get("x-transaction-id");
     }
 
     private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {

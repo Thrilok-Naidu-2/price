@@ -13,6 +13,7 @@ import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.runners.MockitoJUnitRunner;
+import org.slf4j.MDC;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -76,6 +77,8 @@ public class ParallelDataextractServiceTest {
     @Test
     public void shouldStartNewExtractIfNeedNewExtract() {
 
+        MDC.put("x-transaction-id", transactionId);
+
         givenPriceRequest();
 
         mockCommonBehaviour();
@@ -85,6 +88,8 @@ public class ParallelDataextractServiceTest {
         whenExtractData();
 
         thenAssertNewExtractIsStartedAndAciContainerIsInvoked();
+
+        MDC.remove("x-transaction-id");
     }
 
 
@@ -123,6 +128,8 @@ public class ParallelDataextractServiceTest {
 
     @Test
     public void shouldSetStatusAsRestartedIfExtractHasFailed() {
+
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey("x-transaction-id");
 
         givenPriceRequest();
 
