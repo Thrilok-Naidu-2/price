@@ -20,6 +20,9 @@ public class PriceHierarchy {
 	private Instant lastUpdated;
 
 	@JsonProperty
+	private Instant lastUpdatedEs;
+
+	@JsonProperty
 	private String sapSiteCode;
 
 	@JsonProperty
@@ -55,6 +58,14 @@ public class PriceHierarchy {
 
 	public void setLastUpdated(Instant lastUpdated) {
 		this.lastUpdated = lastUpdated;
+	}
+
+	public Instant getLastUpdatedEs() {
+		return lastUpdatedEs;
+	}
+
+	public void setLastUpdatedEs(final Instant lastUpdatedEs) {
+		this.lastUpdatedEs = lastUpdatedEs;
 	}
 
 	public String getSapSiteCode() {

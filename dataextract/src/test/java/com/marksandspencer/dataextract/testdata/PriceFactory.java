@@ -248,7 +248,7 @@ public class PriceFactory {
 		LocalDate validToDate = LocalDate.of(2019, 03, 8).plusDays(2);
 
 		LocalDate lastUpdatedDate = lastUpdated == null ? LocalDate.of(2019, 03, 8) : lastUpdated;
-
+		2018-08-31
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
@@ -276,6 +276,7 @@ public class PriceFactory {
 		}
 		Instant instantUpdated = lastUpdated.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
 		priceHierarchy.setLastUpdated(instantUpdated);
+		priceHierarchy.setLastUpdatedEs(Instant.now());
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchy.setNodeId(nodeId);
 		return priceHierarchy;
