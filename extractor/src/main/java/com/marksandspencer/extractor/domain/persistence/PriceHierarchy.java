@@ -4,6 +4,7 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.Indexed;
 
 import java.time.Instant;
@@ -21,6 +22,11 @@ public class PriceHierarchy {
 	@JsonProperty
         @Indexed(name = "lastUpdated_1", background = true)
 	private Instant lastUpdated;
+
+	@JsonProperty
+	@LastModifiedDate
+	@Indexed(name = "lastUpdatedEs_1", background = true)
+	private Instant lastUpdatedEs;
 
 	@JsonProperty
 	private String sapSiteCode;
@@ -52,6 +58,13 @@ public class PriceHierarchy {
 		this.lastUpdated = lastUpdated;
 	}
 
+	public Instant getLastUpdatedEs() {
+		return lastUpdatedEs;
+	}
+
+	public void setLastUpdatedEs(final Instant lastUpdatedEs) {
+		this.lastUpdatedEs = lastUpdatedEs;
+	}
 
 	public List<PriceByUnitOfPrice> getPriceByUnitOfPriceList() {
 		return priceByUnitOfPriceList;
