@@ -248,7 +248,6 @@ public class PriceFactory {
 		LocalDate validToDate = LocalDate.of(2019, 03, 8).plusDays(2);
 
 		LocalDate lastUpdatedDate = lastUpdated == null ? LocalDate.of(2019, 03, 8) : lastUpdated;
-		2018-08-31
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
