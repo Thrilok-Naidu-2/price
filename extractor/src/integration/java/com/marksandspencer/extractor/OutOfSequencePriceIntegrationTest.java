@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
@@ -14,6 +15,7 @@ import com.marksandspencer.utils.middleware.service.M032Service;
 import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
+import org.javers.core.metamodel.clazz.EntityDefinition;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -33,6 +35,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -153,7 +156,9 @@ public class OutOfSequencePriceIntegrationTest {
     }
 
     private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
-        final Javers javers = JaversBuilder.javers().build();
+        final Javers javers = 	JaversBuilder.javers()
+                .registerEntity(new EntityDefinition(PriceHierarchy.class, "level", Arrays.asList("lastUpdatedEs")))
+                .build();
         final Diff diff = javers.compare(expectedPrice, actualPrice);
         assertThat(diff.getChanges()).hasSize(0);
     }
