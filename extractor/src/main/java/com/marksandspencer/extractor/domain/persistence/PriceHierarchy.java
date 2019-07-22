@@ -24,7 +24,6 @@ public class PriceHierarchy {
 	private Instant lastUpdated;
 
 	@JsonProperty
-	@LastModifiedDate
 	@Indexed(name = "lastUpdatedEs_1", background = true)
 	private Instant lastUpdatedEs;
 

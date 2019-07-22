@@ -22,7 +22,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @EnableWebMvc
 @EnableCaching
 @Configuration
-@EnableMongoAuditing
 @ComponentScan(value = {"com.marksandspencer.utils.middleware"})
 public class ApplicationConfig implements WebMvcConfigurer {
 
