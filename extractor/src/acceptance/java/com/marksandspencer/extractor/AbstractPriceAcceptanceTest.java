@@ -233,7 +233,6 @@ public abstract class AbstractPriceAcceptanceTest {
 	}
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
-		//final Javers javers = JaversBuilder.javers().build();
 		final Javers javers = 	JaversBuilder.javers()
 				.registerEntity(new EntityDefinition(PriceHierarchy.class, "level", Arrays.asList("lastUpdatedEs")))
 				.build();
