@@ -18,6 +18,10 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 
+import java.util.UUID;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
@@ -96,8 +100,17 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         return dataExtractStatus;
     }
 
-    private String generateTransactionId() {
-        return MDC.get("x-transaction-id");
+    public String generateTransactionId() {
+        Pattern p = Pattern.compile("[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*");
+        String transactionId = MDC.get("x-transaction-id");
+        if (null != transactionId) {
+            Matcher transactionIdMatcher = p.matcher(transactionId.toLowerCase());
+            if (transactionIdMatcher.matches()) {
+                return MDC.get("x-transaction-id").toLowerCase();
+            }
+        }
+        logger.warn("Invalid Transaction Id : {}",  transactionId);
+        return UUID.randomUUID().toString();
     }
 
     private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
