@@ -275,7 +275,7 @@ public class PriceFactory {
 		}
 		Instant instantUpdated = lastUpdated.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
 		priceHierarchy.setLastUpdated(instantUpdated);
-		priceHierarchy.setLastUpdatedEs(Instant.now());
+		priceHierarchy.setLastUpdatedEs(instantUpdated);
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchy.setNodeId(nodeId);
 		return priceHierarchy;
