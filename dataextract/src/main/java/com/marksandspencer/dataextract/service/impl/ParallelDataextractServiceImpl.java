@@ -45,10 +45,6 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     @Value("${price.uuid.key:x-transaction-id}")
     private String appUuidKey;
 
-    public String getAppUuidKey() {
-        return appUuidKey;
-    }
-
     public void setAppUuidKey(String appUuidKey) {
         this.appUuidKey = appUuidKey;
     }
@@ -102,11 +98,11 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     public String generateTransactionId() {
         Pattern p = Pattern.compile("[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*");
-        String transactionId = MDC.get("x-transaction-id");
+        String transactionId = MDC.get(appUuidKey);
         if (null != transactionId) {
             Matcher transactionIdMatcher = p.matcher(transactionId.toLowerCase());
             if (transactionIdMatcher.matches()) {
-                return MDC.get("x-transaction-id").toLowerCase();
+                return MDC.get(appUuidKey).toLowerCase();
             }
         }
         logger.warn("Invalid Transaction Id : {}",  transactionId);

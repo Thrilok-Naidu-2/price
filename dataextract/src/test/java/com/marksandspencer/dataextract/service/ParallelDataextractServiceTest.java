@@ -85,6 +85,8 @@ public class ParallelDataextractServiceTest {
     @Test
     public void shouldStartNewExtractIfNeedNewExtract() {
 
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
+
         MDC.put(X_TRANSACTION_ID, transactionId);
 
         givenPriceRequest();
@@ -154,6 +156,7 @@ public class ParallelDataextractServiceTest {
 
     @Test
     public void shouldReturnCustomTransactionIdIfValid() {
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
         MDC.put(X_TRANSACTION_ID, transactionId);
         assertTrue(transactionId.equals(parallelDataextractService.generateTransactionId()));
         MDC.remove(X_TRANSACTION_ID);
@@ -161,6 +164,7 @@ public class ParallelDataextractServiceTest {
 
     @Test
     public void shouldReturnRandomTransactionIdIfNull() {
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
         MDC.put(X_TRANSACTION_ID, null);
         assertNotNull(parallelDataextractService.generateTransactionId());
         MDC.remove(X_TRANSACTION_ID);
@@ -168,6 +172,7 @@ public class ParallelDataextractServiceTest {
 
     @Test
     public void shouldReturnRandomTransactionIdIfNotValid() {
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
         MDC.put(X_TRANSACTION_ID, invalidTransactionId);
         assertNotNull(parallelDataextractService.generateTransactionId());
         MDC.remove(X_TRANSACTION_ID);
@@ -175,6 +180,7 @@ public class ParallelDataextractServiceTest {
 
     @Test
     public void shouldReturnLowerCaseTransactionIdIfUpperCase() {
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
         MDC.put(X_TRANSACTION_ID, invalidTransactionId_1);
         assertNotNull(parallelDataextractService.generateTransactionId());
         assertTrue(invalidTransactionId_1.toLowerCase().equals(parallelDataextractService.generateTransactionId()));
