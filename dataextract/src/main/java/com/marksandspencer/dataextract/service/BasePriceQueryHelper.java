@@ -141,7 +141,7 @@ public class BasePriceQueryHelper {
                 + "}}}}#";
     }
 
-    public String filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(final String filterConditionForNodeId, final String lastUpdateDate) {
+    public String filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(final String filterConditionForNodeId, final String lastUpdateDateEs) {
         return  "{'$project': {"
                 + "'priceHierarchies': {"
                 + "'$filter': {"
@@ -149,7 +149,7 @@ public class BasePriceQueryHelper {
                 + "'cond': {"
                 + "'$and': ["
                 + filterConditionForNodeId + ","
-                + "{'$gte':['$$$this.lastUpdated', new ISODate('" + lastUpdateDate + "')]}"
+                + "{'$gte':['$$$this.lastUpdatedEs', new ISODate('" + lastUpdateDateEs + "')]}"
                 + "]}}}}}#";
     }
 

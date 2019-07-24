@@ -153,6 +153,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			newPriceHierarchy.setSapSiteCode(priceHierarchyList.get(0).getSapSiteCode());
 		}
 		newPriceHierarchy.setLastUpdated(priceHierarchyList.get(0).getLastUpdated());
+		newPriceHierarchy.setLastUpdatedEs(Instant.now());
 
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = priceHierarchyList.get(0).getPriceByUnitOfPriceList();
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceListNew = new ArrayList<>();

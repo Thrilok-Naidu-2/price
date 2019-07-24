@@ -52,7 +52,7 @@ public class ParallelPriceWholesaleDeltaDataextractIntegrationTest extends Abstr
             wholesalePrice = PriceFactory.createDefaultWholesalePrice(idBase + (index + 1), LocalDate.of(2019, 03, 8).plusDays(2), PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             dateAfter = dateAfter.plusDays(index);
             instantUpdated = dateAfter.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
-            wholesalePrice.getPriceHierarchies().get(0).setLastUpdated(instantUpdated);
+            wholesalePrice.getPriceHierarchies().get(0).setLastUpdatedEs(instantUpdated);
             wholesalePriceRepository.save(wholesalePrice);
             wholesalePrices.add(wholesalePrice);
         }

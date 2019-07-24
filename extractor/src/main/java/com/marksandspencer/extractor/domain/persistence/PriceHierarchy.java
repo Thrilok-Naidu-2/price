@@ -23,6 +23,10 @@ public class PriceHierarchy {
 	private Instant lastUpdated;
 
 	@JsonProperty
+	@Indexed(name = "lastUpdatedEs_1", background = true)
+	private Instant lastUpdatedEs;
+
+	@JsonProperty
 	private String sapSiteCode;
 
 	@JsonProperty
@@ -52,6 +56,13 @@ public class PriceHierarchy {
 		this.lastUpdated = lastUpdated;
 	}
 
+	public Instant getLastUpdatedEs() {
+		return lastUpdatedEs;
+	}
+
+	public void setLastUpdatedEs(final Instant lastUpdatedEs) {
+		this.lastUpdatedEs = lastUpdatedEs;
+	}
 
 	public List<PriceByUnitOfPrice> getPriceByUnitOfPriceList() {
 		return priceByUnitOfPriceList;

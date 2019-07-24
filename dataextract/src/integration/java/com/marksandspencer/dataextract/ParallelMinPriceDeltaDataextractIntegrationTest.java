@@ -71,7 +71,7 @@ public class ParallelMinPriceDeltaDataextractIntegrationTest extends AbstractPar
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             dateAfter = dateAfter.plusDays(index);
             instantUpdated = dateAfter.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
-            price.getPriceHierarchies().get(0).setLastUpdated(instantUpdated);
+            price.getPriceHierarchies().get(0).setLastUpdatedEs(instantUpdated);
             retailPriceRepository.save(price);
         }
     }
