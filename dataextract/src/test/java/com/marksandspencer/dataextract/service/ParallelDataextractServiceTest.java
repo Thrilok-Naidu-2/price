@@ -21,14 +21,12 @@ import java.time.temporal.ChronoUnit;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Matchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.never;
 
 @RunWith(MockitoJUnitRunner.class)
 public class ParallelDataextractServiceTest {
@@ -65,10 +63,6 @@ public class ParallelDataextractServiceTest {
     private static final String NAME_DUMMY = "";
 
     private static final String X_TRANSACTION_ID = "x-transaction-id";
-
-    private String invalidTransactionId = "ASDFASDFER&831423@";
-
-    private String invalidTransactionId_1 = "A1CD-E2GH-I3KL-M4OP";
 
     PriceRequest priceRequest;
 
@@ -152,39 +146,6 @@ public class ParallelDataextractServiceTest {
         whenExtractData();
 
         thenAssertExtractIsRestarted();
-    }
-
-    @Test
-    public void shouldReturnCustomTransactionIdIfValid() {
-        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
-        MDC.put(X_TRANSACTION_ID, transactionId);
-        assertTrue(transactionId.equals(parallelDataextractService.generateTransactionId()));
-        MDC.remove(X_TRANSACTION_ID);
-    }
-
-    @Test
-    public void shouldReturnRandomTransactionIdIfNull() {
-        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
-        MDC.put(X_TRANSACTION_ID, null);
-        assertNotNull(parallelDataextractService.generateTransactionId());
-        MDC.remove(X_TRANSACTION_ID);
-    }
-
-    @Test
-    public void shouldReturnRandomTransactionIdIfNotValid() {
-        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
-        MDC.put(X_TRANSACTION_ID, invalidTransactionId);
-        assertNotNull(parallelDataextractService.generateTransactionId());
-        MDC.remove(X_TRANSACTION_ID);
-    }
-
-    @Test
-    public void shouldReturnLowerCaseTransactionIdIfUpperCase() {
-        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
-        MDC.put(X_TRANSACTION_ID, invalidTransactionId_1);
-        assertNotNull(parallelDataextractService.generateTransactionId());
-        assertTrue(invalidTransactionId_1.toLowerCase().equals(parallelDataextractService.generateTransactionId()));
-        MDC.remove(X_TRANSACTION_ID);
     }
 
     private void givenPriceRequest() {
