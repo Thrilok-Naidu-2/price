@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.service.impl;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.aci.AzureParameters;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.AciHelper;
 import com.marksandspencer.dataextract.service.AciService;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
@@ -15,6 +16,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.springframework.scheduling.annotation.Async;
+
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
@@ -98,6 +104,24 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         aciService.startAciContainer(aciVariables, azureParameters);*/
         DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
+
+        CompletableFuture.runAsync(() -> {
+            getStatusKubernetesPod(dataExtractStatus);
+        });
+    }
+
+
+    @Async
+    public void getStatusKubernetesPod(final DataExtractStatus dataExtractStatus) {
+        try {
+            Thread.sleep(200000);
+        } catch (InterruptedException exception) {
+            logger.error("Exception while waiting for " + exception.getMessage(), exception);
+        }
+        logger.info("DataExtract Failed : {}", statusHelper.isDataExtractFailed(dataExtractStatus));
+        if (statusHelper.isDataExtractFailed(dataExtractStatus)) {
+            logger.error("DataExtract pod is failing");
+        }
     }
 
 }
