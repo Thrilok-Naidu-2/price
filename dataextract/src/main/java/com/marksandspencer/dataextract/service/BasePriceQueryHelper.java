@@ -1,10 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
-import com.mongodb.BasicDBObject;
-import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.Instant;
-import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 
 /**
