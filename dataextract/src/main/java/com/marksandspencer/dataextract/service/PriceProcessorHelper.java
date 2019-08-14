@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToOrganisationCache;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -20,6 +21,7 @@ public class PriceProcessorHelper {
 
 	public String getStoresForPriceListAndPriceList(final String priceListId) {
 		List<String> stores = getStoresForPriceList(priceListId);
+		stores.addAll(getGlnForOrganization(priceListId));
 		stores.add(priceListId);
 		StringBuffer storeandPriceList = new StringBuffer();
 		for (String storeId :stores) {
@@ -40,8 +42,18 @@ public class PriceProcessorHelper {
 		return filteredGlns;
 	}
 
+	private List<String> getGlnForOrganization(final String priceList) {
+		List<GlnToOrganisationCache> cacheLoaderGlnToOrganisationCacheList = cacheLoader.getGlnToOrganisationCacheList();
+		List<String> filteredGlns = cacheLoaderGlnToOrganisationCacheList.stream().filter(glnToPrice -> isGlnCorrespondingToOrganization(glnToPrice, priceList)).map(glnToPriceFiltered -> glnToPriceFiltered.getId()).collect(Collectors.toList());
+		return filteredGlns;
+	}
+
 	private boolean isGlnCorrespondingToPriceList(final GlnToPriceListCache glnToPriceList, final String priceList) {
 		return glnToPriceList != null && glnToPriceList.getValue() != null && glnToPriceList.getValue().equals(priceList);
+	}
+
+	private boolean isGlnCorrespondingToOrganization(final GlnToOrganisationCache glnToOrganization, final String organizaqtion) {
+		return glnToOrganization != null && glnToOrganization.getValue() != null && glnToOrganization.getValue().equals(organizaqtion);
 	}
 
 }
