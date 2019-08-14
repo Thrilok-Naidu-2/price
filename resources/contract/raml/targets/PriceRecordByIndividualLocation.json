@@ -1,0 +1,189 @@
+{
+	"$schema": "http://json-schema.org/draft-04/schema#",
+	"type": "object",
+	"properties": {
+		"price": {
+			"description": "version 1.1 28/01/2019. Add MessageStatus  Version 1.2 01/02/2019 Added LTR in enumerated list in unitOfPrice, added fields baseTradeItemFormat and catchweightType  Version 1.3 11/02/2019 changecatchweightType to use just abbreviations e.g. CW Version 1.4 12/02/2019 add promotion ID as required to manage TPRs (orphans) 1.5 inserted priceByCurrency segement and averagePrice ",
+			"type": "object",
+			"properties": {
+				"productId": {
+					"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. mapped from AssortmentList/ArticleNo",
+					"type": "string",
+					"maxLength": 18
+				},
+				"level": {
+					"description": "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field AssortmentList/SiteNo. Zx00 is Organisation, Z[2-9]xx is price list, else without the Z prefix it is store",
+					"type": "string",
+					"enum": [
+						"Organisation",
+						"PriceList",
+						"Store"
+					]
+				},
+				"nodeID": {
+					"description": "Location where the price is active - store/website, PriceList or Sales Org. Mapped from AssortmentList/SiteNo",
+					"type": "string",
+					"maxLength": 13
+				},
+				"priceInfoList": {
+					"description": "Used to define price status, value in given currency for retail, wholesale and selling price",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"properties": {
+							"validFrom": {
+								"description": "Mapped from AssortmentList/UoM/UoMConditions/ValidFromDate",
+								"type": "string",
+								"format": "date-time"
+							},
+							"validTo": {
+								"description": "Mapped from AssortmentList/UoM/UoMConditions/ValidToDate",
+								"type": "string",
+								"format": "date-time"
+							},
+							"unitOfPrice": {
+								"description": "This is the units in whoch the item is priced in.  Mapped from AssortmentList/UoM/UoMConditions/UoMConditionValue/Quantity",
+								"type": "string",
+								"enum": [
+									"KGM",
+									"EA",
+									"UNKNOWN",
+									"LTR"
+								]
+							},
+							"priceByCurrency": {
+								"type": "array",
+								"items": {
+									"type": "object",
+									"properties": {
+										"currency": {
+											"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
+											"type": "string",
+											"maxLength": 3
+										},
+										"amount": {
+											"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency",
+											"type": "string",
+											"maxLength": 12
+										},
+										"unitQty": {
+											"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency",
+											"type": "string",
+											"maxLength": 5
+										},
+										"averageAmount": {
+											"description": "Only populated for a catchweight product (I0020 AssortmentList/unitType = CW) and where unitOfPrice = KGM. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator",
+											"type": "string"
+										}
+									},
+									"required": [
+										"currency",
+										"amount",
+										"unitQty"
+									]
+								}
+							},
+							"markdownIndicator": {
+								"description": "Defines whether this is a markdown price used in clearance sales.  Mapped from AssortmentList/UoM/UoMConditions/MarkDownInd",
+								"type": "boolean"
+							},
+							"promotion": {
+								"description": "ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion",
+								"type": "object",
+								"properties": {
+									"tPRtYPE": {
+										"type": "string",
+										"enum": [
+											"0001",
+											"0002",
+											"0003",
+											"0004"
+										]
+									},
+									"tPRdESCRIPTION": {
+										"type": "string",
+										"enum": [
+											"ExtraFree",
+											"GenuineTPR",
+											"FixedPrice",
+											"ReducedtoClear"
+										]
+									},
+									"promotiondescription": {
+										"type": "string"
+									}
+								}
+							},
+							"conditionType": {
+								"description": "Price condition type - Retail, TPR. Mapped from AssortmentList/UoM/UoMConditions/CondType where Retail = VKP0 and TPR = VKA0",
+								"type": "string",
+								"enum": [
+									"Retail",
+									"TPR"
+								]
+							}
+						},
+						"required": [
+							"validFrom",
+							"validTo",
+							"unitOfPrice",
+							"markdownIndicator",
+							"conditionType"
+						]
+					}
+				},
+				"UPC": {
+					"description": "UPC of product. Mapped from AssortmentList/UoM/EAN-UPC/IntlArticleNo where AssortmentList/UoM/EAN-UPC/MainEANInd = 'X'",
+					"type": "string",
+					"minLength": 8,
+					"maxLength": 8
+				},
+				"Description": {
+					"description": "Long description in English language of the product. Mapped from AssortmentList/UoM/UoMDescription/ArtUoMDesc",
+					"type": "string",
+					"maxLength": 500
+				},
+				"MessageStatus": {
+					"description": "Defines type of message. Full refresh  or delta",
+					"type": "string",
+					"enum": [
+						"DIRC",
+						"MODI"
+					]
+				},
+				"baseTradeItemFormat": {
+					"description": "Only L, EA or KGM allowed. Defines the base units of the product. Mapping  AssortmentList/BaseUoM. Required to calculate current price",
+					"type": "string",
+					"enum": [
+						"EA",
+						"KGM",
+						"UNKNOWN",
+						"NotDefined",
+						"LTR"
+					]
+				},
+				"catchweightType": {
+					"description": "Defines the type of catchweight. Mapped from I0016/AssortmentList/UnitType. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced",
+					"type": "string",
+					"enum": [
+						"CW",
+						"LI",
+						"LW",
+						"SL",
+						"NotDefined"
+					]
+				}
+			},
+			"required": [
+				"productId",
+				"level",
+				"nodeID",
+				"priceInfoList",
+				"MessageStatus",
+				"baseTradeItemFormat"
+			],
+			"additionalProperties": false
+		}
+	},
+	"additionalProperties": false
+}
