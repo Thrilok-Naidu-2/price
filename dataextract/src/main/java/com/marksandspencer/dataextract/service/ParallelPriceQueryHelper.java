@@ -1,8 +1,5 @@
 package com.marksandspencer.dataextract.service;
 
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-
 public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
 
     public String getQueryForPriceListIdAndStoreIds(final String nodeIds) {
@@ -64,9 +61,7 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
 
     private String deltaSinceUpdatedDate(String lastUpdatedEs) {
         //return "{'$match':{'priceHierarchies.nodeId':'" + nodeId + "'}, {'priceHierarchies.lastUpdated': { '$gte': " + lastUpdated + " }}}#";
-        Instant sinceThenInUtc = Instant.parse(lastUpdatedEs).minus(1, ChronoUnit.HOURS);
-
-        return "{'$match':{ 'priceHierarchies.lastUpdatedEs': { $gte: new ISODate('" + sinceThenInUtc.toString() + "')}}}#";
+        return "{'$match':{ 'priceHierarchies.lastUpdatedEs': { $gte: new ISODate('" + lastUpdatedEs + "')}}}#";
     }
 
 

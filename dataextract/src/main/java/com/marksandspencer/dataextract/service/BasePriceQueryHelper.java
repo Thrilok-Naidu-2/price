@@ -1,9 +1,5 @@
 package com.marksandspencer.dataextract.service;
 
-
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-
 /**
  * this class is used to store all the common aggregation stages being used in prie aggregation query.
  */
@@ -146,7 +142,6 @@ public class BasePriceQueryHelper {
     }
 
     public String filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(final String filterConditionForNodeId, final String lastUpdateDateEs) {
-        Instant sinceThenInUtc = Instant.parse(lastUpdateDateEs).minus(1, ChronoUnit.HOURS);
         return  "{'$project': {"
                 + "'priceHierarchies': {"
                 + "'$filter': {"
@@ -154,7 +149,7 @@ public class BasePriceQueryHelper {
                 + "'cond': {"
                 + "'$and': ["
                 + filterConditionForNodeId + ","
-                + "{'$gte':['$$$this.lastUpdatedEs', new ISODate('" + sinceThenInUtc.toString() + "')]}"
+                + "{'$gte':['$$$this.lastUpdatedEs', new ISODate('" + lastUpdateDateEs + "')]}"
                 + "]}}}}}#";
     }
 
