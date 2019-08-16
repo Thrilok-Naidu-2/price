@@ -31,6 +31,8 @@ public class PriceFactory {
 
 	private static final String STORE_NODE_ID = "1001";
 
+	private static final String STORE_NODE_ID1 = "1002";
+
 	private static final String CURRENCY_GBP = "GBP";
 
 	private static final String BP_PRICELIST = "21";
@@ -269,7 +271,7 @@ public class PriceFactory {
 			priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
 		} else if (nodeId.equalsIgnoreCase(MIN_SELLPRICE) || nodeId.equalsIgnoreCase(WHOLESALE_NODEID) || nodeId.equalsIgnoreCase(PRICELIST_NODEID)) {
 			priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
-		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID)) {
+		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID) || nodeId.equalsIgnoreCase(STORE_NODE_ID1)) {
 			priceHierarchy.setLevel(PriceEnums.Level.STORE);
 			priceHierarchy.setSapSiteCode(nodeId);
 		}

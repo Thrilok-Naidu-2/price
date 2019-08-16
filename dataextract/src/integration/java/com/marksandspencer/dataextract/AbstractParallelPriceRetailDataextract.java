@@ -4,7 +4,9 @@ package com.marksandspencer.dataextract;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToOrganisationCache;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
+import com.marksandspencer.utils.middleware.repository.GlnToOrganisationCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import io.restassured.response.Response;
@@ -34,6 +36,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     private static final String storeNodeId = "1001";
 
+    private static final String storeNodeId1 = "1002";
+
     private String baseUrl = "http://localhost:";
 
     private static final int NUM_OF_RETAIL_PRICES = 3;
@@ -56,9 +60,13 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     private String storePriceRequestUrl;
 
+    private String storeOrganizationPriceRequestUrl;
+
     protected abstract String getDataExtractPath();
 
     protected abstract String getDataExtractStorePath();
+
+    protected abstract String getDataExtractStoreOrganizationPath();
 
     protected abstract String getExpectedJsonPath();
 
@@ -78,6 +86,9 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     private GlnToPriceListCacheRepository glnToPriceListCacheRepository;
 
     @Autowired
+    private GlnToOrganisationCacheRepository glnToOrganisationCacheRepository;
+
+    @Autowired
     private CacheLoader cacheLoader;
 
     protected String getPath() {
@@ -89,12 +100,16 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
         storePriceRequestUrl = getStorePricePath();
+        storeOrganizationPriceRequestUrl = getStoreOrganizationPriceRequestUrlPricePath();
         parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture(nodeId);
         populateCacheCollection();
     }
 
 
+    protected String getStoreOrganizationPriceRequestUrlPricePath() {
+        return baseUrl + port + getDataExtractStoreOrganizationPath();
+    }
 
     protected String getStorePricePath() {
         return baseUrl + port + getDataExtractStorePath();
@@ -127,6 +142,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     private void clearCacheCollections() {
         glnToSapSiteCodeCacheRepository.deleteAll();
         glnToPriceListCacheRepository.deleteAll();
+        glnToOrganisationCacheRepository.deleteAll();
+
     }
 
    /* @Test need to fix this test as deref was adding optional field as required field and hence it was failing the raml validation
@@ -157,7 +174,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertInProgressResponse(retailRequestUrl);
     }
 
-
     @Test
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
@@ -177,6 +193,14 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         deleteTestPrices(); //clearing up the price collection
         buildAdditionalTestFixtureForStorePrice(priceList_NodeId, storeNodeId);
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, storePriceRequestUrl);
+        assertContentValues(blobContent);
+    }
+
+    @Test //need to fix the bug
+    public void shouldProvideValidBlobUrlInCompletedMessageForStoreOrganizationPrice() throws UnsupportedEncodingException {
+        deleteTestPrices(); //clearing up the price collection
+        buildAdditionalTestFixtureForStorePrice(nodeId, storeNodeId1);
+        ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, storeOrganizationPriceRequestUrl);
         assertContentValues(blobContent);
     }
 
@@ -230,6 +254,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     private void populateCacheCollection() {
         populateGlnToPriceListCache();
+        populateGlnToOrganizationCache();
         cacheLoader.refresh();
     }
 
@@ -238,6 +263,13 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         glnToPriceListCache.setId("1001");
         glnToPriceListCache.setValue("21");
         glnToPriceListCacheRepository.save(glnToPriceListCache);
+    }
+
+    private void populateGlnToOrganizationCache() {
+        GlnToOrganisationCache glnToOrganisationCache = new GlnToOrganisationCache();
+        glnToOrganisationCache.setId("1002");
+        glnToOrganisationCache.setValue("1000");
+        glnToOrganisationCacheRepository.save(glnToOrganisationCache);
     }
 
     @Test

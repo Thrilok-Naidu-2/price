@@ -30,6 +30,8 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
 
     private static final String DATA_EXTRACT_PATH_STORE_PRICE = "/api/prices/v1/dataextract/retail?nodeId=21&includeStorePrice=true";
 
+    private static final String DATA_EXTRACT_PATH_STORE_ORGANIZATION_PRICE = "/api/prices/v1/dataextract/retail?nodeId=1000&includeStorePrice=true";
+
     private static final String EXPECTED_JSON = "retailprice_extract.json";
 
     @Autowired
@@ -43,6 +45,11 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
     @Override
     protected String getDataExtractStorePath() {
         return DATA_EXTRACT_PATH_STORE_PRICE;
+    }
+
+    @Override
+    protected String getDataExtractStoreOrganizationPath() {
+        return DATA_EXTRACT_PATH_STORE_ORGANIZATION_PRICE;
     }
 
     @Override
