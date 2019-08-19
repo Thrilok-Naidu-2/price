@@ -12,6 +12,7 @@ import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.IOException;
@@ -31,7 +32,11 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
 
     private static final String DATA_EXTRACT_PATH_STORE_PRICE = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=true&updatedSince=2018-09-02T00:00:00.000Z";
 
+    private static final String DATA_EXTRACT_PATH_STORE_ORGANIZATION_PRICE = "/api/prices/v1/dataextract/retail/deltas?nodeId=1000&includeStorePrice=true&updatedSince=2018-09-02T00:00:00.000Z";
+
     private static final String EXPECTED_JSON = "retailDelta_extract.json";
+
+    private final org.slf4j.Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Autowired
     private RetailPriceRepository retailPriceRepository;
@@ -44,6 +49,11 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
     @Override
     protected String getDataExtractStorePath() {
         return DATA_EXTRACT_PATH_STORE_PRICE;
+    }
+
+    @Override
+    protected String getDataExtractStoreOrganizationPath() {
+        return DATA_EXTRACT_PATH_STORE_ORGANIZATION_PRICE;
     }
 
     @Override
@@ -78,6 +88,21 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
         assertTrue((asList(prices).contains(mappedPrice)));
         String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
         JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
+    }
+
+    protected void assertStoreContentValues(ValidatableResponse blobContent) {
+        com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
+
+        assertThat(prices.length, equalTo(1));
+
+        List<RetailPrice> retailPrices = retailPriceRepository.findAll();
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2));
+        logger.info("prices" + prices[0].getPriceHierarchies().toString());
+        logger.info("price" + mappedPrice.getPriceHierarchies().get(1).toString());
+        assertTrue(prices[0].getPriceHierarchies().contains(mappedPrice.getPriceHierarchies().get(1)));
     }
 
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
