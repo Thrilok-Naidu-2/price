@@ -14,6 +14,8 @@ public class PriceProcessorHelper {
 
 	private final CacheLoader cacheLoader;
 
+	private static final String ORGANIZATION_ID = "1000";
+
 	@Autowired
 	public PriceProcessorHelper(final CacheLoader cacheLoader) {
 		this.cacheLoader = cacheLoader;
@@ -21,7 +23,9 @@ public class PriceProcessorHelper {
 
 	public String getStoresForPriceListAndPriceList(final String priceListId) {
 		List<String> stores = getStoresForPriceList(priceListId);
-		stores.addAll(getGlnForOrganization(priceListId));
+		if (ORGANIZATION_ID.equals(priceListId)) {
+			stores.addAll(getGlnForOrganization(priceListId));
+		}
 		stores.add(priceListId);
 		StringBuffer storeandPriceList = new StringBuffer();
 		for (String storeId :stores) {
