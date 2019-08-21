@@ -152,6 +152,8 @@ public class ParallelDataextractServiceTest {
     @Test
     public void shouldInvokePodStatusChecker() throws InterruptedException {
 
+        when(statusHelper.isDataExtractionRunning(dataExtractStatus)).thenReturn(true);
+
         ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
         ((ParallelDataextractServiceImpl) parallelDataextractService).setDataExtractStatusCheckInterval(5);
 
@@ -173,6 +175,8 @@ public class ParallelDataextractServiceTest {
 
     @Test
     public void shouldNotThrowErrorIfPodIsHealthy() throws InterruptedException {
+
+        when(statusHelper.isDataExtractionRunning(dataExtractStatus)).thenReturn(true);
 
         ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
         ((ParallelDataextractServiceImpl) parallelDataextractService).setDataExtractStatusCheckInterval(5);
