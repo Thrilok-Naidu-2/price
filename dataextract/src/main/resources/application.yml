@@ -3,6 +3,7 @@ price:
     key: 'x-transaction-id'
   apiKey: DummyKey
   endpoint: http://localhost
+  dataExtractStatusCheckInterval: 180
 security:
   ignored: /metrics
   azureConn: false

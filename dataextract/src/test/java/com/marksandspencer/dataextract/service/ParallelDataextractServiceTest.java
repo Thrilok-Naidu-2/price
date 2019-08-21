@@ -17,6 +17,7 @@ import org.slf4j.MDC;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
@@ -146,6 +147,50 @@ public class ParallelDataextractServiceTest {
         whenExtractData();
 
         thenAssertExtractIsRestarted();
+    }
+
+    @Test
+    public void shouldInvokePodStatusChecker() throws InterruptedException {
+
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setDataExtractStatusCheckInterval(5);
+
+        givenPriceRequest();
+
+        mockCommonBehaviour();
+
+        mockNeedNewExtractTrue();
+
+        mockFailedExtract(true);
+
+        whenExtractData();
+
+        TimeUnit.SECONDS.sleep(10);
+
+        verify(statusHelper, times(1)).isDataExtractFailed(any());
+        verify(statusHelper, times(1)).logErrorMessage("DataExtract pod is not responding", dataExtractStatus);
+    }
+
+    @Test
+    public void shouldNotThrowErrorIfPodIsHealthy() throws InterruptedException {
+
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setAppUuidKey(X_TRANSACTION_ID);
+        ((ParallelDataextractServiceImpl) parallelDataextractService).setDataExtractStatusCheckInterval(5);
+
+        givenPriceRequest();
+
+        mockCommonBehaviour();
+
+        mockNeedNewExtractTrue();
+
+        mockFailedExtract(false);
+
+        whenExtractData();
+
+        TimeUnit.SECONDS.sleep(10);
+
+        verify(statusHelper, times(1)).isDataExtractFailed(any());
+        verify(statusHelper, times(0)).logErrorMessage("DataExtract pod is not responding", dataExtractStatus);
     }
 
     private void givenPriceRequest() {
