@@ -28,9 +28,10 @@ import java.util.concurrent.Executors;
 @Configuration
 public class ParallelExtractConfig {
 
-    public static final String EXTRACT_STATUS_RECORD_NAME = "parallelPriceList";
+    @Value("${price.numberOfThreads}")
+    private int numberOfThreads;
 
-    public static final int NUMBER_OF_THREADS = 50;
+    public static final String EXTRACT_STATUS_RECORD_NAME = "parallelPriceList";
 
     @Bean
     public DataExtractTimeUtils parallelExtractDataExtractTimeUtils(final ParallelExtractProcessingConfig processingConfig) {
@@ -39,7 +40,7 @@ public class ParallelExtractConfig {
 
     @Bean
     public Executor executorService() {
-        Executor executor = Executors.newFixedThreadPool(NUMBER_OF_THREADS);
+        Executor executor = Executors.newFixedThreadPool(numberOfThreads);
         return executor;
     }
 

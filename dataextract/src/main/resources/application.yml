@@ -4,6 +4,7 @@ price:
   apiKey: DummyKey
   endpoint: http://localhost
   dataExtractStatusCheckInterval: 180
+  numberOfThreads: 50
 security:
   ignored: /metrics
   azureConn: false
@@ -179,6 +180,13 @@ spring:
 security:
   azureConn: true
 
+processing:
+  parallelPriceExtract:
+    maxHeartbeatAgeInSec: 60
+    numberOfThreads: 30
+price:
+  dataExtractStatusCheckInterval: 70
+
 ---
 spring:
   profiles: prod
@@ -217,3 +225,32 @@ dataextract:
     namespace:  centralservices
     configFileName: prod-kubeconfig.yaml
 ---
+
+spring:
+  profiles: test
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: botman
+      database: dev-es-0001-mock
+      retailCollectionName: Price_Test
+      wholesaleCollectionName: Price_Wholesale_Test
+      authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      port: 27017
+
+security:
+  azureConn: true
+
+dataextract:
+  kubernetes:
+    image:  test
+
+processing:
+  parallelPriceExtract:
+    maxHeartbeatAgeInSec: 120
+
+price:
+  dataExtractStatusCheckInterval: 125
+  numberOfThreads: 30

@@ -147,7 +147,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
             } catch (InterruptedException exception) {
                 logger.error("Exception while waiting for " + exception.getMessage(), exception);
             }
-            if (statusHelper.isDataExtractionRunning(dataExtractStatus) && statusHelper.isDataExtractFailed(dataExtractStatus)) {
+            if (statusHelper.isDataExtractionRunningOrRestarted(dataExtractStatus) && statusHelper.isDataExtractFailed(dataExtractStatus)) {
                 statusHelper.logErrorMessage("DataExtract pod is not responding", dataExtractStatus);
             }
         }, executor);
