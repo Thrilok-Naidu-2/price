@@ -53,6 +53,11 @@ public class PriceController {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 
+		if (productIds.getProductIds().size() > 200) {
+
+			return new ResponseEntity<>(new MessageResponse("Number of products in the request exceeds 200"), HttpStatus.PAYLOAD_TOO_LARGE);
+		}
+
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 
 		if (null != lastRetailPrice && lastRetailPrice) {
@@ -160,6 +165,12 @@ public class PriceController {
 
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+		}
+
+		if (productIds.getProductIds().size() > 200) {
+
+			return new ResponseEntity<>(new MessageResponse("Number of products in the request exceeds 200"), HttpStatus.PAYLOAD_TOO_LARGE);
+
 		}
 
 		LocalDate dateForPrice = date;
