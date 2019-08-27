@@ -182,10 +182,10 @@ security:
 
 processing:
   parallelPriceExtract:
-    maxHeartbeatAgeInSec: 60
+    maxHeartbeatAgeInSec: 120
     numberOfThreads: 30
 price:
-  dataExtractStatusCheckInterval: 70
+  dataExtractStatusCheckInterval: 125
 
 ---
 spring:
@@ -252,5 +252,5 @@ processing:
     maxHeartbeatAgeInSec: 120
 
 price:
-  dataExtractStatusCheckInterval: 125
-  numberOfThreads: 30
+  dataExtractStatusCheckInterval: 180
+  numberOfThreads: 100

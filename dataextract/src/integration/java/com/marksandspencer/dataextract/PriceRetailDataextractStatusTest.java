@@ -40,7 +40,7 @@ public class PriceRetailDataextractStatusTest {
 
     private static final int HTTP_CODE_ACCEPTED = 202;
 
-    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/priceListByStartDate/ORGANISATION?nodeId=1000&startDate=2018-08-31&endDate=2018-09-04";
+    private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/priceListByStartDate/ORGANISATION?nodeId=1000&startDate=2018-08-31&endDate=2018-09-05";
 
     private String extractName;
 
@@ -89,20 +89,13 @@ public class PriceRetailDataextractStatusTest {
                         .statusCode(HTTP_CODE_ACCEPTED);
 
         try {
-            TimeUnit.SECONDS.sleep(130);
+            TimeUnit.SECONDS.sleep(185);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
 
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         final String expectedWarning = "DataExtract pod is not responding Extract Url: " + DATA_EXTRACT_PATH;
-
-        captor.getAllValues().stream()
-                .filter(event -> Level.ERROR.equals(event.getLevel()))
-                .map(ILoggingEvent::getFormattedMessage)
-                .forEach(msg -> System.out.println(msg));
-
-        System.out.println("expectedStringWarning : " + expectedWarning);
 
         Assert.assertTrue(
                 captor.getAllValues().stream()

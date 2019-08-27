@@ -15,12 +15,9 @@ import com.marksandspencer.utils.xstream.CommonUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.scheduling.annotation.Async;
 
 import java.time.Instant;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
@@ -115,42 +112,21 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         aciService.startAciContainer(aciVariables, azureParameters);*/
         DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
-        executor.execute(new Runnable() {
-            public void run() {
-                try {
-                    System.out.println("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
-                    TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
-                    System.out.println("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
-                } catch (InterruptedException exception) {
-                    logger.error("Exception while waiting for " + exception.getMessage(), exception);
-                }
-                System.out.println("DataExtract Pod Running : " + statusHelper.isDataExtractionRunning(dataExtractStatus));
-                System.out.println("DataExtract Pod Failed : " + statusHelper.isDataExtractFailed(dataExtractStatus));
-                if (statusHelper.isDataExtractionRunning(dataExtractStatus) && statusHelper.isDataExtractFailed(dataExtractStatus)) {
-                    statusHelper.logErrorMessage("DataExtract pod is not responding", dataExtractStatus);
-                } else {
-                    logger.info("DataExtract pods is Running");
-                }
-            }
-        });
-    }
-
-    @Async
-    public void getStatusKubernetesPod(final DataExtractStatus dataExtractStatus, final int dataExtractStatusCheckInterval) {
-
-        Executor executor = Executors.newFixedThreadPool(15);
-        CompletableFuture.runAsync(() -> {
+        executor.execute(() -> {
             try {
-                System.out.println("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
+                logger.info("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
                 TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
-                System.out.println("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
+                logger.info("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
             } catch (InterruptedException exception) {
                 logger.error("Exception while waiting for " + exception.getMessage(), exception);
             }
-            if (statusHelper.isDataExtractionRunningOrRestarted(dataExtractStatus) && statusHelper.isDataExtractFailed(dataExtractStatus)) {
+            DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
+            if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
                 statusHelper.logErrorMessage("DataExtract pod is not responding", dataExtractStatus);
+            } else {
+                logger.info("DataExtract pods is Running");
             }
-        }, executor);
+        });
     }
 
 }
