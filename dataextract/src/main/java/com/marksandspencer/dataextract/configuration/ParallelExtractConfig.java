@@ -6,13 +6,13 @@ import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.AciHelper;
-import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import com.marksandspencer.dataextract.service.AciService;
-import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
-import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
+import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
+import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
@@ -22,14 +22,26 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 @Configuration
 public class ParallelExtractConfig {
+
+    @Value("${price.numberOfThreads}")
+    private int numberOfThreads;
 
     public static final String EXTRACT_STATUS_RECORD_NAME = "parallelPriceList";
 
     @Bean
     public DataExtractTimeUtils parallelExtractDataExtractTimeUtils(final ParallelExtractProcessingConfig processingConfig) {
         return new DataExtractTimeUtils(processingConfig);
+    }
+
+    @Bean
+    public Executor executorService() {
+        Executor executor = Executors.newFixedThreadPool(numberOfThreads);
+        return executor;
     }
 
 
@@ -75,9 +87,9 @@ public class ParallelExtractConfig {
     public ParallelDataextractService parallelDataextractService(
             @Qualifier("parallelExtractDataExtractStatusHelper") final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
             final AciService aciService, final AzureParameters azureParameters, final AciHelper aciHelper, final KubernetesPodService kubernetesPodService,
-            final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters) {
+            final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters, final Executor executorService) {
         return new ParallelDataextractServiceImpl(parallelExtractDataExtractStatusHelper, aciService, azureParameters , aciHelper, kubernetesPodService, dataExtractHelper,
-                kubernetesParameters);
+                kubernetesParameters, executorService);
     }
 
     // need to decomission this class after kube pod deployment works smoothly
