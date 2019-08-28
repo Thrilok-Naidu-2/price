@@ -32,7 +32,7 @@ public class PriceController {
 
 	private final PriceService priceService;
 
-	@Value("${postarticlerequestlimit}")
+	@Value("${price.postArticleRequestLimit}")
 	private int postArticleRequestLimit;
 
 	public int getPostArticleRequestLimit() {
