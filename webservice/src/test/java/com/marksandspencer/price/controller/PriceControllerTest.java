@@ -3,6 +3,7 @@ package com.marksandspencer.price.controller;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
@@ -24,6 +25,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -48,9 +50,9 @@ public class PriceControllerTest {
 
     private static final String NODEID = "21";
 
-    private final List<String> productsIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+    private final List<String> productsIds = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
-    private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID +  "found.";
+    private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID + "found.";
 
     private static final int PAGE_NO = 0;
 
@@ -148,6 +150,10 @@ public class PriceControllerTest {
 
     private static final String PATH_PRICE_DETAILS = "/api/prices/v1/retailPrice/{" + PATH_PARAM_PRODUCT_ID + "}/{" + PATH_PARAM_LEVEL + "}/{" + PATH_PARAM_NODE_ID + "}";
 
+    private static final String PATH_RETAIL_PRICE_PRODUCTIDS_POST = "/api/prices/v1/retailPrice/ORGANISATION/1000";
+
+    private static final String PATH_CURRENT_RETAIL_PRICE_PRODUCTIDS_POST = "/api/prices/v1/currentRetailPrice/ORGANISATION/05";
+
     private final PriceService priceService = mock(PriceServiceImpl.class);
 
     private static final String OUTLET_NODE_ID = "05";
@@ -178,9 +184,12 @@ public class PriceControllerTest {
 
     PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
+    PriceController priceController = new PriceController(priceService);
+
     @Before
     public void setup() {
-        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new PriceController(priceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
+        priceController.setPostArticleRequestLimit(200);
+        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(priceController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
         when(priceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
@@ -298,7 +307,6 @@ public class PriceControllerTest {
                 .statusCode(HttpStatus.OK.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
-
 
 
     @Test
@@ -834,6 +842,50 @@ public class PriceControllerTest {
                 .then().statusCode(200)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_TARGET_PRICERECORD_JSON));
 
+    }
+
+    @Test
+    public void shouldGet400WhenArticlesExceedLimitForPostRetailPrice() {
+
+
+        given()
+
+                .body(returnProductIdsMoreThanLimit(priceController.getPostArticleRequestLimit()))
+                .contentType(ContentType.JSON)
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .post(PATH_RETAIL_PRICE_PRODUCTIDS_POST)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+
+    @Test
+    public void shouldGet400WhenArticlesExceedLimitForPostCurrentRetailPrice() {
+
+        given()
+                .body(returnProductIdsMoreThanLimit(priceController.getPostArticleRequestLimit()))
+                .contentType(ContentType.JSON)
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .post(PATH_CURRENT_RETAIL_PRICE_PRODUCTIDS_POST)
+                .then()
+                .statusCode(HttpStatus.BAD_REQUEST.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    private ProductIds returnProductIdsMoreThanLimit(int limit) {
+
+        List<String> productIds = new ArrayList<>(limit + 1);
+
+        for (int i = 0; i < limit + 1; i++) {
+            productIds.add(Integer.toString(i));
+        }
+
+        ProductIds ids = new ProductIds();
+        ids.setProductIds(productIds);
+        return ids;
     }
 
 }

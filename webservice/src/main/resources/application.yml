@@ -3,6 +3,7 @@ price:
   endpoint: http://localhost
   #Adding minpricenoid to filter nodeids for Z202,Z203(scottish minimum price for alcohol) pricelist
   minpricenodeid: A9,B1
+  postArticleRequestLimit: 200
 security:
   azureConn: false
   ignored: /metrics
