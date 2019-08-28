@@ -845,12 +845,12 @@ public class PriceControllerTest {
     }
 
     @Test
-    public void shouldGet413WhenArticlesExceed200ForPostRetailPrice() {
+    public void shouldGet400WhenArticlesExceedLimitForPostRetailPrice() {
 
 
         given()
 
-                .body(returnProductIdsMoreThan200())
+                .body(returnProductIdsMoreThanLimit(priceController.getPostArticleRequestLimit()))
                 .contentType(ContentType.JSON)
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .when()
@@ -862,10 +862,10 @@ public class PriceControllerTest {
 
 
     @Test
-    public void shouldGet413WhenArticlesExceed200ForPostCurrentRetailPrice() {
+    public void shouldGet400WhenArticlesExceedLimitForPostCurrentRetailPrice() {
 
         given()
-                .body(returnProductIdsMoreThan200())
+                .body(returnProductIdsMoreThanLimit(priceController.getPostArticleRequestLimit()))
                 .contentType(ContentType.JSON)
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .when()
@@ -875,11 +875,11 @@ public class PriceControllerTest {
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
-    private ProductIds returnProductIdsMoreThan200() {
+    private ProductIds returnProductIdsMoreThanLimit(int limit) {
 
-        List<String> productIds = new ArrayList<>(201);
+        List<String> productIds = new ArrayList<>(limit + 1);
 
-        for (int i = 0; i < 201; i++) {
+        for (int i = 0; i < limit + 1; i++) {
             productIds.add(Integer.toString(i));
         }
 
