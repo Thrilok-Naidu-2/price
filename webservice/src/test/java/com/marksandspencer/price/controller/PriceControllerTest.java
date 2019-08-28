@@ -184,9 +184,12 @@ public class PriceControllerTest {
 
     PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
+    PriceController priceController = new PriceController(priceService);
+
     @Before
     public void setup() {
-        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new PriceController(priceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
+        priceController.setPostArticleRequestLimit(200);
+        final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(priceController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
         when(priceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
@@ -853,7 +856,7 @@ public class PriceControllerTest {
                 .when()
                 .post(PATH_RETAIL_PRICE_PRODUCTIDS_POST)
                 .then()
-                .statusCode(HttpStatus.PAYLOAD_TOO_LARGE.value())
+                .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
@@ -868,7 +871,7 @@ public class PriceControllerTest {
                 .when()
                 .post(PATH_CURRENT_RETAIL_PRICE_PRODUCTIDS_POST)
                 .then()
-                .statusCode(HttpStatus.PAYLOAD_TOO_LARGE.value())
+                .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
 
