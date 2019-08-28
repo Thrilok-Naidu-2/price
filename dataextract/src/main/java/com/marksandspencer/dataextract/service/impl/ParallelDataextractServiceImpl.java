@@ -119,6 +119,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
                 logger.info("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
             } catch (InterruptedException exception) {
                 logger.error("Exception while waiting for " + exception.getMessage(), exception);
+                Thread.currentThread().interrupt();
             }
             DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
             if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
