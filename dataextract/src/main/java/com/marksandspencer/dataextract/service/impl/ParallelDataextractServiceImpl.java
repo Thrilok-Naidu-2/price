@@ -11,10 +11,14 @@ import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
+import com.marksandspencer.utils.xstream.CommonUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import com.marksandspencer.utils.xstream.CommonUtils;
+
+import java.time.Instant;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
@@ -36,8 +40,17 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private final KubernetesParameters kubernetesParameters;
 
+    private final Executor executor;
+
     @Value("${price.uuid.key:x-transaction-id}")
     private String appUuidKey;
+
+    @Value("${price.dataExtractStatusCheckInterval}")
+    private int dataExtractStatusCheckInterval;
+
+    public void setDataExtractStatusCheckInterval(int dataExtractStatusCheckInterval) {
+        this.dataExtractStatusCheckInterval = dataExtractStatusCheckInterval;
+    }
 
     public void setAppUuidKey(String appUuidKey) {
         this.appUuidKey = appUuidKey;
@@ -47,7 +60,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     // will need to remove AciHelper,AciService,AzureParameters once kubepod is smoothly working
     public ParallelDataextractServiceImpl(final DataExtractStatusHelper statusHelper, final AciService aciService, final AzureParameters azureParameters ,
-                                          final AciHelper aciHelper, final KubernetesPodService kubernetesPodService, final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters) {
+                                          final AciHelper aciHelper, final KubernetesPodService kubernetesPodService, final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters, final Executor executor) {
         this.statusHelper = statusHelper;
         this.aciService = aciService;
         this.azureParameters = azureParameters;
@@ -55,6 +68,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         this.kubernetesPodService = kubernetesPodService;
         this.dataExtractHelper = dataExtractHelper;
         this.kubernetesParameters = kubernetesParameters;
+        this.executor = executor;
     }
 
     @Override
@@ -92,12 +106,27 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
 
 
-    private void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
+    public void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
         logger.info("Starting azure client");
         /*final AciVariables aciVariables = aciHelper.populateAciVariables(priceRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
         aciService.startAciContainer(aciVariables, azureParameters);*/
         DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
+        executor.execute(() -> {
+            try {
+                logger.info("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
+                TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
+                logger.info("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
+            } catch (InterruptedException exception) {
+                logger.error("Exception while waiting for " + exception.getMessage(), exception);
+            }
+            DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
+            if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
+                statusHelper.logErrorMessage("DataExtract pod is not responding", dataExtractStatus);
+            } else {
+                logger.info("DataExtract pods is Running");
+            }
+        });
     }
 
 }

@@ -5,7 +5,8 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -13,6 +14,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
 public class DataExtractStatusHelper {
@@ -32,6 +34,8 @@ public class DataExtractStatusHelper {
     private final String parallelExtractName = "extract-";
 
     private final String separator = "-";
+
+    Logger logger = LoggerFactory.getLogger(DataExtractStatusHelper.class);
 
     public DataExtractStatusHelper(final DataExtractStatusRepository dataExtractStatusRepository, final DataExtractTimeUtils dataExtractTimeUtils, final String extractName, final ParallelExtractProcessingConfig parallelExtractProcessingConfig) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
@@ -92,6 +96,10 @@ public class DataExtractStatusHelper {
 
     public boolean isDataExtractionRunning(final DataExtractStatus dataExtractStatus) {
         return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
+    }
+
+    public boolean isDataExtractionRunningOrRestarted(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus() || RESTARTED == dataExtractStatus.getExtractStatus());
     }
 
     public boolean isDataExtractFailed(final DataExtractStatus dataExtractStatus) {
@@ -156,4 +164,9 @@ public class DataExtractStatusHelper {
         final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
         return ageInSeconds > parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec();
     }
+
+    public void logErrorMessage(String error, DataExtractStatus dataExtractStatus) {
+        logger.error(error + " Extract Url: " + dataExtractStatus.getExtractUrl());
+    }
+
 }
