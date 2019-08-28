@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
@@ -239,6 +240,11 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertActualIsExpected(blobContent);
+        try {
+            TimeUnit.SECONDS.sleep(130);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         final String expectedWarning = "DataExtract pods is Running";
         Assert.assertTrue(
