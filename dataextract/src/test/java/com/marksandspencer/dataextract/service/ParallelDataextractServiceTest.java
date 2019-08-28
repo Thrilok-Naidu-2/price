@@ -17,7 +17,6 @@ import org.slf4j.MDC;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.concurrent.Executor;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
@@ -49,9 +48,6 @@ public class ParallelDataextractServiceTest {
 
     @Mock
     private KubernetesPodService kubernetesPodService;
-
-    @Mock
-    private Executor executor;
 
     @InjectMocks
     private ParallelDataextractServiceImpl parallelDataextractService;

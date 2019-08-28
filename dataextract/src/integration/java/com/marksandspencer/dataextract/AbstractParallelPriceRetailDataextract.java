@@ -1,9 +1,6 @@
 package com.marksandspencer.dataextract;
 
 
-import ch.qos.logback.classic.Level;
-import ch.qos.logback.classic.spi.ILoggingEvent;
-import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -15,13 +12,7 @@ import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepo
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.http.HttpStatus;
-import org.junit.Assert;
 import org.junit.Test;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Captor;
-import org.mockito.Mock;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
 
@@ -34,8 +25,6 @@ import java.util.concurrent.TimeUnit;
 import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
-import static org.mockito.Mockito.atLeastOnce;
-import static org.mockito.Mockito.verify;
 
 
 public abstract class AbstractParallelPriceRetailDataextract extends AbstractParallelTest {
@@ -103,12 +92,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     @Autowired
     private CacheLoader cacheLoader;
 
-    @Mock
-    Appender<ILoggingEvent> appender;
-
-    @Captor
-    ArgumentCaptor<ILoggingEvent> captor;
-
     protected String getPath() {
         return baseUrl + port + getDataExtractPath();
     }
@@ -122,8 +105,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture(nodeId);
         populateCacheCollection();
-        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
-        logger.addAppender(appender);
     }
 
 
