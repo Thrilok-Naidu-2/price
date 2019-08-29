@@ -40,3 +40,4 @@
 - Trigger canary from test job 44c69579-2e98-4e21-880f-0a4bf375ff3e
 - Trigger canary from test job b795b4ca-9cb7-4a4f-8610-316723dc331a
 - Trigger canary from test job 7ee0ec61-3d1d-4bad-9ee3-58d30c8017c5
+- Trigger canary from test job 4da195a4-7bde-4ebd-b65a-333dba839bce
