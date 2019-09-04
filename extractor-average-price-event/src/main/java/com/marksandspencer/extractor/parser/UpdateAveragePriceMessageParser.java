@@ -55,6 +55,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
             price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));
             logger.info("***********Price Update *********: {}", productId );
             priceServiceImpl.savePrice(price);
+            logger.info("After saving");
         } else {
             logger.info("No price found for productId : " + productId);
         }
@@ -67,6 +68,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
     public void updatePriceByUnitOfPriceList(PriceByUnitOfPrice priceByUnitOfPrice, String productId, String catchWeight) {
         List<BuomValuesCache> buomList = cacheLoader.getBuomValuesCacheList();
         String bUom = UomHelper.getUomBaseValue(buomList, productId);
+        logger.info("setting correct buom");
         if ("KG".equals(bUom)) {
             bUom = "KGM";
         }
@@ -74,17 +76,24 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
             throw new NullPointerException("Base Uom is null for ProductId " + productId);
         }
         if ("cw".equals(catchWeight)) {
+            logger.info("catchweight change");
             if (PriceEnums.UnitOfPrice.KGM.equals(priceByUnitOfPrice.getUnitOfPrice())) {
+                logger.info("KGM changes");
                 priceByUnitOfPrice.setActive(true);
                 AveragePriceProcessor.setPriceInfoAveragePrice(priceByUnitOfPrice, productId, buomList);
+                logger.info("set av price value");
             } else {
+                logger.info("EA changes");
                 priceByUnitOfPrice.setActive(false);
             }
         } else {
+            logger.info("Non catchweight change");
             if (bUom.equals(priceByUnitOfPrice.getUnitOfPrice().value())) {
+                logger.info("buom equals unit of price");
                 priceByUnitOfPrice.setActive(true);
                 if (PriceEnums.UnitOfPrice.KGM.equals(priceByUnitOfPrice.getUnitOfPrice())) {
                     AveragePriceProcessor.nullifyPriceInfoAveragePrice(priceByUnitOfPrice, productId, buomList);
+                    logger.info("Modified avg price to null");
                 }
             } else {
                 priceByUnitOfPrice.setActive(false);
