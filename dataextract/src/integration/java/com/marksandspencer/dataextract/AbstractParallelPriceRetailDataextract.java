@@ -1,16 +1,27 @@
 package com.marksandspencer.dataextract;
 
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import com.marksandspencer.utils.middleware.domain.GlnToOrganisationCache;
 import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
+import com.marksandspencer.utils.middleware.repository.GlnToOrganisationCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.http.HttpStatus;
+import org.junit.Assert;
 import org.junit.Test;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.Mock;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
 
@@ -18,10 +29,13 @@ import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.verify;
 
 
 public abstract class AbstractParallelPriceRetailDataextract extends AbstractParallelTest {
@@ -33,6 +47,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     private static final String priceList_NodeId = "21";
 
     private static final String storeNodeId = "1001";
+
+    private static final String storeNodeId1 = "1002";
 
     private String baseUrl = "http://localhost:";
 
@@ -56,9 +72,13 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     private String storePriceRequestUrl;
 
+    private String storeOrganizationPriceRequestUrl;
+
     protected abstract String getDataExtractPath();
 
     protected abstract String getDataExtractStorePath();
+
+    protected abstract String getDataExtractStoreOrganizationPath();
 
     protected abstract String getExpectedJsonPath();
 
@@ -78,7 +98,16 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     private GlnToPriceListCacheRepository glnToPriceListCacheRepository;
 
     @Autowired
+    private GlnToOrganisationCacheRepository glnToOrganisationCacheRepository;
+
+    @Autowired
     private CacheLoader cacheLoader;
+
+    @Mock
+    Appender<ILoggingEvent> appender;
+
+    @Captor
+    ArgumentCaptor<ILoggingEvent> captor;
 
     protected String getPath() {
         return baseUrl + port + getDataExtractPath();
@@ -89,12 +118,18 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
         storePriceRequestUrl = getStorePricePath();
+        storeOrganizationPriceRequestUrl = getStoreOrganizationPriceRequestUrlPricePath();
         parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture(nodeId);
         populateCacheCollection();
+        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
+        logger.addAppender(appender);
     }
 
 
+    protected String getStoreOrganizationPriceRequestUrlPricePath() {
+        return baseUrl + port + getDataExtractStoreOrganizationPath();
+    }
 
     protected String getStorePricePath() {
         return baseUrl + port + getDataExtractStorePath();
@@ -127,6 +162,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     private void clearCacheCollections() {
         glnToSapSiteCodeCacheRepository.deleteAll();
         glnToPriceListCacheRepository.deleteAll();
+        glnToOrganisationCacheRepository.deleteAll();
+
     }
 
    /* @Test need to fix this test as deref was adding optional field as required field and hence it was failing the raml validation
@@ -157,7 +194,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertInProgressResponse(retailRequestUrl);
     }
 
-
     @Test
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
@@ -181,6 +217,14 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     }
 
     @Test //need to fix the bug
+    public void shouldProvideValidBlobUrlInCompletedMessageForStoreOrganizationPrice() throws UnsupportedEncodingException {
+        deleteTestPrices(); //clearing up the price collection
+        buildAdditionalTestFixtureForStorePrice(nodeId, storeNodeId1);
+        ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, storeOrganizationPriceRequestUrl);
+        assertContentValues(blobContent);
+    }
+
+    @Test //need to fix the bug
     public void shouldProvideValidBlobUrlForMulitUomPriceInCompletedMessage() throws IOException {
         deleteTestPrices(); //clearing up the price collection
         buildTestFixtureForMultiUomPrice(nodeId, storeNodeId);
@@ -196,6 +240,19 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertActualIsExpected(blobContent);
+        try {
+            TimeUnit.SECONDS.sleep(130);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        final String expectedWarning = "DataExtract pods is Running";
+        Assert.assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.INFO.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(expectedWarning::equals)
+        );
     }
 
 
@@ -230,6 +287,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     private void populateCacheCollection() {
         populateGlnToPriceListCache();
+        populateGlnToOrganizationCache();
         cacheLoader.refresh();
     }
 
@@ -238,6 +296,13 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         glnToPriceListCache.setId("1001");
         glnToPriceListCache.setValue("21");
         glnToPriceListCacheRepository.save(glnToPriceListCache);
+    }
+
+    private void populateGlnToOrganizationCache() {
+        GlnToOrganisationCache glnToOrganisationCache = new GlnToOrganisationCache();
+        glnToOrganisationCache.setId("1002");
+        glnToOrganisationCache.setValue("1000");
+        glnToOrganisationCacheRepository.save(glnToOrganisationCache);
     }
 
     @Test

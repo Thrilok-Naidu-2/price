@@ -11,6 +11,7 @@ import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.DateUtility;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -31,7 +32,18 @@ public class PriceController {
 
 	private final PriceService priceService;
 
-	private Integer maximumPageSizeForPrice = 100;
+	@Value("${price.postArticleRequestLimit}")
+	private int postArticleRequestLimit;
+
+	public int getPostArticleRequestLimit() {
+		return postArticleRequestLimit;
+	}
+
+    public void setPostArticleRequestLimit(int postArticleRequestLimit) {
+        this.postArticleRequestLimit = postArticleRequestLimit;
+    }
+
+    private Integer maximumPageSizeForPrice = 100;
 
 	public PriceController(PriceService priceService) {
 		this.priceService = priceService;
@@ -51,6 +63,12 @@ public class PriceController {
 																					   @RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+		}
+
+		if (productIds.getProductIds().size() > getPostArticleRequestLimit()) {
+
+			return new ResponseEntity<>(new MessageResponse("Number of products in the request exceeds " + getPostArticleRequestLimit()), HttpStatus.BAD_REQUEST);
+
 		}
 
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
@@ -160,6 +178,12 @@ public class PriceController {
 
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+		}
+
+		if (productIds.getProductIds().size() > getPostArticleRequestLimit()) {
+
+			return new ResponseEntity<>(new MessageResponse("Number of products in the request exceeds " + getPostArticleRequestLimit()), HttpStatus.BAD_REQUEST);
+
 		}
 
 		LocalDate dateForPrice = date;
