@@ -91,7 +91,7 @@
 								"description": "ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion",
 								"type": "object",
 								"properties": {
-									"tPRtYPE": {
+									"tprType": {
 										"type": "string",
 										"enum": [
 											"0001",
@@ -100,7 +100,7 @@
 											"0004"
 										]
 									},
-									"tPRdESCRIPTION": {
+									"tprDescription": {
 										"type": "string",
 										"enum": [
 											"ExtraFree",
