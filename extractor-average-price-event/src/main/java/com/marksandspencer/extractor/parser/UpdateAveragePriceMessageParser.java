@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.processor.AveragePriceProcessor;
 import com.marksandspencer.extractor.helper.UomHelper;
 import com.marksandspencer.extractor.service.PriceServiceImpl;
