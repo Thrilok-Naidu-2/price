@@ -59,6 +59,8 @@ public class UpdateAveragePriceParserTest {
 
     private static String promotion;
 
+    private static final String I0016_IDOC_NUMBER = "0000001972125820";
+
     @Mock
     private PriceRepository priceRepository;
 
@@ -84,7 +86,7 @@ public class UpdateAveragePriceParserTest {
     private AveragePriceUpdateEventMessage buildAveragePriceUpdateEventMessage() {
         AveragePriceUpdateEventMessage averagePriceUpdateEventMessage = new  AveragePriceUpdateEventMessage();
         List<EventMessage> eventMessages = new ArrayList<>();
-        eventMessages.add(new EventMessage("000000000000000001", "cw"));
+        eventMessages.add(new EventMessage("000000000000000001", "cw", "0000001972125820"));
         averagePriceUpdateEventMessage.setEventMessages(eventMessages);
         return averagePriceUpdateEventMessage;
     }
@@ -94,6 +96,7 @@ public class UpdateAveragePriceParserTest {
         when(priceServiceImpl.getPrice("000000000000000001")).thenReturn(price);
         when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
         updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
+        assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), true);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");

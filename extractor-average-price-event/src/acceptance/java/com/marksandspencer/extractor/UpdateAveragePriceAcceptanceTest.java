@@ -50,6 +50,8 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private static final String PRODUCT_ID = "000000000000000001";
 
+    private static final String I0016_IDOC_NUMBER = "0000001972125820";
+
     private static final String PRODUCT_ID1 = "000000000000000002";
 
     private static final String PRODUCT_ID2 = "000000000000000003";
@@ -172,6 +174,7 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private void assertPriceUpdateDataCatchWeight() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
+        assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
@@ -180,6 +183,7 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private void assertPriceUpdateDataLoseWeightKgm() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
+        assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
@@ -189,6 +193,7 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private void assertPriceUpdateDataLoseWeightLtr() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID2);
+        assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
@@ -198,7 +203,7 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
     private void assertPriceUpdateDataLoseWeightEa() throws InterruptedException {
-
+        assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), true);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
