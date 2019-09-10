@@ -38,6 +38,9 @@ public class Price {
 	@Field(value = "adminPrice")
 	private AdminPrice adminPrice;
 
+	@JsonProperty
+	private String i0016IdocNumber;
+
 	public String getProductId() {
 		return productId;
 	}
@@ -70,6 +73,14 @@ public class Price {
 		this.adminPrice = adminPrice;
 	}
 
+	public String getI0016IdocNumber() {
+		return i0016IdocNumber;
+	}
+
+	public void setI0016IdocNumber(final String i0016IdocNumber) {
+		this.i0016IdocNumber = i0016IdocNumber;
+	}
+
 	@Override
 	public String toString() {
 		return "Price{"
@@ -77,6 +88,7 @@ public class Price {
 				+ "createdTimeStamp='" + createdTimeStamp + '\''
 				+ ", priceHierarchies='" + priceHierarchies.toString() + '\''
 				+ ", adminPrice='" + adminPrice.toString() + '\''
+				+ ", i0016IdocNumber='" + i0016IdocNumber + '\''
 				+ '}';
 	}
 
@@ -93,6 +105,7 @@ public class Price {
 				.append(createdTimeStamp, price.createdTimeStamp)
 				.append(priceHierarchies, price.priceHierarchies)
 				.append(adminPrice, price.adminPrice)
+				.append(i0016IdocNumber, price.i0016IdocNumber)
 				.isEquals();
 	}
 
@@ -103,6 +116,7 @@ public class Price {
 				.append(priceHierarchies)
 				.append(adminPrice)
 				.append(createdTimeStamp)
+				.append(i0016IdocNumber)
 				.toHashCode();
 	}
 }

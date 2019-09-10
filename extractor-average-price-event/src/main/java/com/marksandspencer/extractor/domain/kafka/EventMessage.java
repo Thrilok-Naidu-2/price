@@ -10,13 +10,16 @@ public class EventMessage {
 
     private String changeType;
 
+    private String idocNumber;
+
     public EventMessage() {
 
     }
 
-    public EventMessage(final String key, final String changeType) {
+    public EventMessage(final String key, final String changeType, String idocNumber) {
         this.key = key;
         this.changeType = changeType;
+        this.idocNumber = idocNumber;
     }
 
     public String getKey() {
@@ -35,6 +38,14 @@ public class EventMessage {
         this.changeType = changeType;
     }
 
+    public String getIdocNumber() {
+        return idocNumber;
+    }
+
+    public void setIdocNumber(final String idocNumber) {
+        this.idocNumber = idocNumber;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -46,6 +57,7 @@ public class EventMessage {
         return new EqualsBuilder()
                 .append(key, that.key)
                 .append(changeType, that.changeType)
+                .append(idocNumber, that.idocNumber)
                 .isEquals();
     }
 
