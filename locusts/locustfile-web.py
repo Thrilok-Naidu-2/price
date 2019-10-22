@@ -7,6 +7,7 @@ import common_lib as lib
 
 retailPriceListNodelds = ["09"]
 retailPriceListproductIds = []
+retailPriceGln = ["5012068039552"]
 
 startDate = datetime.date.today()
 startDate = startDate.replace(year=startDate.year-1)
@@ -34,6 +35,13 @@ class WebTests(TaskSet):
     def getprice_product_id(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/" + random.choice(
             retailPriceListproductIds), name="/api/prices/v1/[productId]")
+        parsed_response = json.loads(response.content)
+
+    @task(5)
+    def getcurrentprice_product_id_and_nodeid(self):
+        response = lib.get_http_request(self.client, url="/api/prices/v1/currentRetailPrice/" + random.choice(
+            retailPriceListproductIds) + "/" + random.choice(
+            retailPriceGln), name="/api/prices/v1/currentRetailPrice/[productId]/[nodeId]")
         parsed_response = json.loads(response.content)
 
     @task(4)
