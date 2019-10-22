@@ -56,7 +56,7 @@ class WebTests(TaskSet):
         lib.post_http_request(self.client, url="/api/prices/v1/retailPrice/PRICELIST/" + random.choice(
             retailPriceListNodelds), data=json.dumps({"productIds": retailPriceListproductIds}), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
 
-    @task(5)
+    @task(1)
     def admin_label_get_ids(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/admin/" + random.choice(
             retailPriceListproductIds) , name="/api/prices/v1/admin/[productId]")
