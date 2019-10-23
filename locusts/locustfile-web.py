@@ -51,7 +51,7 @@ class WebTests(TaskSet):
             retailPriceListNodelds), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
         parsed_response = json.loads(response.content)
 
-    @task(1)
+    @task(5)
     def getprice_details_post_ids(self):
         lib.post_http_request(self.client, url="/api/prices/v1/retailPrice/PRICELIST/" + random.choice(
             retailPriceListNodelds), data=json.dumps({"productIds": retailPriceListproductIds}), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
