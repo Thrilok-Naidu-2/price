@@ -31,20 +31,20 @@ class WebTests(TaskSet):
             for i in range(len(parsed_response["content"])):
                 retailPriceListproductIds.append(parsed_response["content"][i]["productId"])
 
-    @task(1)
+    @task(5)
     def getprice_product_id(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/" + random.choice(
             retailPriceListproductIds), name="/api/prices/v1/[productId]")
         parsed_response = json.loads(response.content)
 
-    @task(1)
+    @task(5)
     def getcurrentprice_product_id_and_nodeid(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/currentRetailPrice/" + random.choice(
             retailPriceListproductIds) + "/" + random.choice(
             retailPriceGln), name="/api/prices/v1/currentRetailPrice/[productId]/[nodeId]")
         parsed_response = json.loads(response.content)
 
-    @task(1)
+    @task(4)
     def getprice_product_id_and_nodeid(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/retailPrice/" + random.choice(
             retailPriceListproductIds) + "/PRICELIST/" + random.choice(
@@ -56,7 +56,7 @@ class WebTests(TaskSet):
         lib.post_http_request(self.client, url="/api/prices/v1/retailPrice/PRICELIST/" + random.choice(
             retailPriceListNodelds), data=json.dumps({"productIds": retailPriceListproductIds}), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
 
-    @task(1)
+    @task(5)
     def admin_label_get_ids(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/admin/" + random.choice(
             retailPriceListproductIds) , name="/api/prices/v1/admin/[productId]")
