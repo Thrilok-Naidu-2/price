@@ -22,7 +22,7 @@ class WebTests(TaskSet):
         self.pricelist_listing()
 
 
-    @task(1)
+    @task(3)
     def pricelist_listing(self):
         response = lib.get_http_request(self.client,
                                         url="/api/prices/v1/priceListByStartDate/PRICELIST/09?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'), name="/api/prices/v1/priceListByStartDate/[level]/[nodeId]")
