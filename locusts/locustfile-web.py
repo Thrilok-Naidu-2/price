@@ -62,12 +62,6 @@ class WebTests(TaskSet):
             retailPriceListproductIds) , name="/api/prices/v1/admin/[productId]")
         parsed_response = json.loads(response.content)
 
-    @task(1)
-    def admin_label_post_ids(self):
-        lib.post_http_request(self.client, url="/api/prices/v1/admin/labelType/" + random.choice(
-            retailPriceListproductIds), data=json.dumps({"labelType": "N"}) , name="/api/prices/v1/admin/labelType/[productId]")
-
-
 
 class WebsiteUser(HttpLocust):
     task_set = WebTests
