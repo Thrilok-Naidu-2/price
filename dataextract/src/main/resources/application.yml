@@ -92,7 +92,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0002-shard-0
-      username: botman
+      username: esuser
       database: prod-es-0001
       retailCollectionName: Price_v7
       wholesaleCollectionName: Price_Valid_Wholesale
@@ -131,7 +131,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: botman
+      username: esuser
       database: dev-es-0001
       retailCollectionName: Price_v25
       wholesaleCollectionName: Price_Wholesale_v16
@@ -169,7 +169,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: botman
+      username: esuser
       database: dev-es-0001-mock
       retailCollectionName: Price_Test
       wholesaleCollectionName: Price_Wholesale_Test
@@ -232,7 +232,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: botman
+      username: esuser
       database: dev-es-0001-mock
       retailCollectionName: Price_Test
       wholesaleCollectionName: Price_Wholesale_Test
