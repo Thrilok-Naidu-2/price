@@ -22,7 +22,7 @@ class WebTests(TaskSet):
         self.pricelist_listing()
 
 
-    @task(2)
+    @task(1)
     def pricelist_listing(self):
         response = lib.get_http_request(self.client,
                                         url="/api/prices/v1/priceListByStartDate/PRICELIST/09?startDate=" + startDate.strftime('%Y-%m-%d') + "&endDate=" + endDate.strftime('%Y-%m-%d'), name="/api/prices/v1/priceListByStartDate/[level]/[nodeId]")
@@ -31,38 +31,38 @@ class WebTests(TaskSet):
             for i in range(len(parsed_response["content"])):
                 retailPriceListproductIds.append(parsed_response["content"][i]["productId"])
 
-    @task(5)
+    @task(1)
     def getprice_product_id(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/" + random.choice(
             retailPriceListproductIds), name="/api/prices/v1/[productId]")
         parsed_response = json.loads(response.content)
 
-    @task(5)
+    @task(1)
     def getcurrentprice_product_id_and_nodeid(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/currentRetailPrice/" + random.choice(
             retailPriceListproductIds) + "/" + random.choice(
             retailPriceGln), name="/api/prices/v1/currentRetailPrice/[productId]/[nodeId]")
         parsed_response = json.loads(response.content)
 
-    @task(4)
+    @task(1)
     def getprice_product_id_and_nodeid(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/retailPrice/" + random.choice(
             retailPriceListproductIds) + "/PRICELIST/" + random.choice(
             retailPriceListNodelds), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
         parsed_response = json.loads(response.content)
 
-    @task(5)
+    @task(1)
     def getprice_details_post_ids(self):
         lib.post_http_request(self.client, url="/api/prices/v1/retailPrice/PRICELIST/" + random.choice(
             retailPriceListNodelds), data=json.dumps({"productIds": retailPriceListproductIds}), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
 
-    @task(5)
+    @task(1)
     def admin_label_get_ids(self):
         response = lib.get_http_request(self.client, url="/api/prices/v1/admin/" + random.choice(
             retailPriceListproductIds) , name="/api/prices/v1/admin/[productId]")
         parsed_response = json.loads(response.content)
 
-    @task(5)
+    @task(1)
     def admin_label_post_ids(self):
         lib.post_http_request(self.client, url="/api/prices/v1/admin/labelType/" + random.choice(
             retailPriceListproductIds), data=json.dumps({"labelType": "N"}) , name="/api/prices/v1/admin/labelType/[productId]")
