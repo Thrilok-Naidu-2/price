@@ -69,7 +69,7 @@ spring:
     mongodb:
       #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
       #replicaset: dev-es-azure-eun-0001-shard-0
-      username: botman
+      username: esuser
       #database: dev-es-0001
       authentication-database: admin
       #collectionName: Price_v17
@@ -107,7 +107,7 @@ spring:
     mongodb:
       #host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
       #replicaset: dev-es-azure-eun-0002-shard-0
-      username: botman
+      username: esuser
       #database: stage-es-0001
       authentication-database: admin
       #collectionName: Price_v19
