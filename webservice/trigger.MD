@@ -24,3 +24,4 @@
 * Trigger build MFS-2859
 * Trigger build MFS-3271
 * Trigger build MFS-3271
+* Trigger build for soap-ui test
