@@ -47,8 +47,8 @@ soapui {
         printReport = true
         junitReport = true
         outputFolder = 'output'
-        username='mfs'
-        password='demo'
+        username=project.hasProperty("username") ? project["username"] :'mfs'
+        password=project.hasProperty("password") ? project["password"] :'demo'
         host=project.hasProperty("host") ? project["host"] :'price-service.dev.platform.mnscorp.net'
     }
 }
