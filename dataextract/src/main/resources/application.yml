@@ -51,7 +51,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: devdataextractblob
+      accountName: esdevdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
       parallelExtract:
@@ -111,6 +111,8 @@ processing:
 
 storage:
   blob:
+    account:
+      accountName: esstagedataextractblob
     resourceContext:
       parallelExtract:
         containerName: stage-priceextracts
@@ -212,6 +214,8 @@ processing:
 
 storage:
   blob:
+    account:
+      accountName: esproddataextractblob
     resourceContext:
       parallelExtract:
         containerName: prod-priceextracts
