@@ -66,5 +66,5 @@ class WebTests(TaskSet):
 class WebsiteUser(HttpLocust):
     task_set = WebTests
     # simulated user will wait between executing each task (in ms)
-    min_wait = 3000
-    max_wait = 5000
+    min_wait = 1000
+    max_wait = 1000
