@@ -25,7 +25,7 @@ dependencies {
     compile group: 'org.apache.tomcat.embed', name: 'tomcat-embed-core'
     compile group: 'commons-io', name: 'commons-io', version: '2.5'
     compile group: 'joda-time', name: 'joda-time', version: '2.9.4'
-    compile group: 'com.marksandspencer', name: 'blob-framework', version: '0.6'
+    compile group: 'com.marksandspencer', name: 'blob-framework', version: '0.12'
     compile group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.3.6'
     compile group: 'org.javers', name: 'javers-core', version: '3.9.0'
     compile group: 'com.thoughtworks.xstream', name: 'xstream', version: '1.4.10'
