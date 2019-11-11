@@ -79,7 +79,7 @@ azure:
 dataextract:
   kubernetes:
     podName: price-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.79
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.82
     service:  price-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
