@@ -14,8 +14,7 @@
         "markdownIndicator": false,
         "conditionTypeSap": "VKP0",
         "amount": "10090",
-        "unitQty": 0,
-        "lastRetailPrice" : "20.00"
+        "unitQty": 0
       }]
     }]
   }, {
@@ -32,8 +31,7 @@
         "markdownIndicator": false,
         "conditionTypeSap": "VKP0",
         "amount": "10090",
-        "unitQty": 0,
-        "lastRetailPrice" : "20.00"
+        "unitQty": 0
       }]
     }]
   }, {
@@ -51,7 +49,6 @@
         "conditionTypeSap": "VKP0",
         "amount": "10090",
         "unitQty": 0,
-        "lastRetailPrice" : "20.00",
         "promotion" : "05100012",
         "averageAmount" : "150.00"
       }]
