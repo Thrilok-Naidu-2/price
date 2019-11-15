@@ -33,7 +33,6 @@ logging:
 logging.level.org.springframework: INFO
 #To disable set to OFF
 logging.level.price-service-webservice-aop: TRACE
-logging.level.com.mongodb.internal.connection: DEBUG
 
 cache:
   collectionName:
