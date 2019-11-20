@@ -2,9 +2,9 @@
 ## Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 #
 # Previous tag:
-# 1.0.514
+# 1.0.516
 # Date		     Name		  Reason
-# 31-Oct-2019  Moses	  Moving MFS-3483
+# 21-Nov-2019  Nithin	  Moving MFS-3912
 # Deploy tag:
-1.0.516
+1.0.534
 
