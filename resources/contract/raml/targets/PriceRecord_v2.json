@@ -97,7 +97,7 @@
                                           ]
                                        },
                                        "markdownIndicator":{  
-                                          "description":"Defines whether this is a markdown price used in clearance sales. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/markdownIndicator. True implies the price is a markown",
+                                          "description":"Defines whether this is a markdown price used in clearance sales. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/markdownIndicator. True implies the price is a markdown",
                                           "type":"boolean"
                                        },
                                        "promotion":{  
