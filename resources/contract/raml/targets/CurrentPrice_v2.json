@@ -1,0 +1,131 @@
+{  
+   "$schema":"http://json-schema.org/draft-04/schema#",
+   "description":"Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, if where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM. Note changing to a date range, is a breaking change. This derived UoM value is used to selectthe records in case multiple UoMs are present.",
+   "type":"object",
+   "properties":{  
+      "productId":{  
+         "description":"Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I2789 payload/price/productId",
+         "type":"string",
+         "maxLength":18
+      },
+      "legacyProductId":{  
+         "description":"This is the legacy UPC id used as the unique key for the product in legacy application (introduced as cloud strategy has change to lift and shift, rather than refactor). Mapping I2789 payload/price/productId/UPC",
+         "type":"string"
+      },
+      "nodeId":{  
+         "description":"Node within the level (Location) where the price is active - store/website, PriceList or Sales Org. Assumptions: node IDs across GLNs, Sales orgs and price lists are unique - i.e GLNs 13 char, sales org 4 char, price list max 3 char. This is based on the field I2789 payload/price/nodeID",
+         "type":"string",
+         "maxLength":13
+      },
+      "level":{  
+         "description":"Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I2789 payload/price/level",
+         "type":"string",
+         "enum":[  
+            "ORGANISATION",
+            "PRICELIST",
+            "STORE",
+            "NotDefined"
+         ],
+         "default":"STORE"
+      },
+      "sapSiteCode":{  
+         "description":"legacy site ID from SAP for applications not able to build GLN. Enables applications to request store prices using sapSiteCodes",
+         "type":"string",
+         "minLength":4,
+         "maxLength":4
+      },
+      "date":{  
+         "description":"start date for which the price applies YYYY-MM-DD",
+         "type":"string",
+         "pattern":"^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+      },
+      "priceByCurrency":{  
+         "type":"array",
+         "items":{  
+            "type":"object",
+            "properties":{  
+               "currency":{  
+                  "description":"ISO currency definitions 3 digit. This is taken from the I2789 payload/price/priceByCurrency/currency, where UoM refers to the values used in unitOfPrice",
+                  "type":"string",
+                  "maxLength":3
+               },
+               "amount":{  
+                  "description":"Monetary amount based on PriceUnit. This is taken from the This is taken from the I2789 payload/price/priceByCurrency/currency for the currency, and where UoM refers to the values used in unitOfPrice",
+                  "type":"string",
+                  "maxLength":12
+               },
+               "lastFullPrice":{  
+                  "description":"Only set if the markdownIndicator is true. This is the last VKP0 price previous to the markdown flag being set. Note 1) price change occur whilst in markdown, so it is not always the provious price. 2) limited to VKP0 3) gets reset if the markdown indicator is removed, as this will be required for outlets",
+                  "type":"string",
+                  "maxLength":12
+               },
+               "averageAmount":{  
+                  "description":"Only populated for a catchweight product. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/averageAmount",
+                  "type":"string"
+               },
+               "unitQty":{  
+                  "description":"This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency, and where UoM refers to the values used in unitOfPrice",
+                  "type":"string",
+                  "maxLength":5
+               }
+            },
+            "required":[  
+               "currency",
+               "amount",
+               "unitQty"
+            ]
+         }
+      },
+      "unitOfPrice":{  
+         "description":"This is the units in which the item is priced in.  If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM",
+         "type":"string",
+         "enum":[  
+            "KGM",
+            "EA",
+            "UNKNOWN",
+            "NotDefined",
+            "LTR"
+         ]
+      },
+      "markdownIndicator":{  
+         "description":"Defines whether this is a markdown price used in clearance sales. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/markdownIndicator, where UoM refers to the values used in unitOfPrice",
+         "type":"boolean"
+      },
+      "promotion":{  
+         "description":"ID of a promotion if the current price is set by a promotional TPR. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/promotion",
+         "type":"string"
+      },
+      "promotionDescription":{  
+         "description":"Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/promotionDescription",
+         "type":"string"
+      },
+      "tprType":{  
+         "description":"Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprType",
+         "type":"string",
+         "enum":[  
+            "0001",
+            "0002",
+            "0003",
+            "0004"
+         ]
+      },
+      "tprDescription":{  
+         "description":"Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprDescription",
+         "type":"string",
+         "enum":[  
+            "ExtraFree",
+            "GenuineTPR",
+            "FixedPrice",
+            "ReducedtoClear"
+         ]
+      }
+   },
+   "required":[  
+      "productId",
+      "nodeId",
+      "level",
+      "date",
+      "unitOfPrice",
+      "markdownIndicator"
+   ]
+}
