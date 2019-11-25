@@ -9,7 +9,7 @@
          "maxLength":18
       },
       "legacyProductId":{  
-         "description":"This is the legacy UPC id used as the unique key for the product in legacy application (introduced as cloud strategy has change to lift and shift, rather than refactor). Mapping I2789 payload/price/productId/UPC",
+         "description":"This is the legacy UPC id used as the unique key for the product in legacy application (introduced as cloud strategy has change to lift and shift, rather than refactor). Mapping I2789 payload/price/UPC",
          "type":"string"
       },
       "nodeId":{  
@@ -64,7 +64,7 @@
                   "type":"string"
                },
                "unitQty":{  
-                  "description":"This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency, and where UoM refers to the values used in unitOfPrice",
+                  "description":"This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/unitQty for the currency, and where unitOfPrice refers to the values used in unitOfPrice",
                   "type":"string",
                   "maxLength":5
                }
@@ -77,7 +77,7 @@
          }
       },
       "unitOfPrice":{  
-         "description":"This is the units in which the item is priced in.  If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM",
+         "description":"This is the units in which the item is priced in.  If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat",
          "type":"string",
          "enum":[  
             "KGM",
@@ -88,7 +88,7 @@
          ]
       },
       "markdownIndicator":{  
-         "description":"Defines whether this is a markdown price used in clearance sales. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/markdownIndicator, where UoM refers to the values used in unitOfPrice",
+         "description":"Defines whether this is a markdown price used in clearance sales. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/markdownIndicator, where unitOfPrice refers to the values used in unitOfPrice",
          "type":"boolean"
       },
       "promotion":{  
@@ -106,7 +106,9 @@
             "0001",
             "0002",
             "0003",
-            "0004"
+            "0004",
+            "NotDefined"
+
          ]
       },
       "tprDescription":{  
@@ -116,7 +118,9 @@
             "ExtraFree",
             "GenuineTPR",
             "FixedPrice",
-            "ReducedtoClear"
+            "ReducedtoClear",
+            "NotDefined",
+
          ]
       }
    },
