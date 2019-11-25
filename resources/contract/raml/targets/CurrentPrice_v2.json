@@ -29,7 +29,7 @@
          "default":"STORE"
       },
       "sapSiteCode":{  
-         "description":"legacy site ID from SAP for applications not able to build GLN. Enables applications to request store prices using sapSiteCodes",
+         "description":"legacy site ID from SAP for applications not able to build GLN. Enables applications to request store prices using sapSiteCodes. Mapping of I0165 Pricing/SiteNo",
          "type":"string",
          "minLength":4,
          "maxLength":4
