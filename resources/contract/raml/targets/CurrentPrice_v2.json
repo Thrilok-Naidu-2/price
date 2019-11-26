@@ -1,6 +1,6 @@
 {  
    "$schema":"http://json-schema.org/draft-04/schema#",
-   "description":"Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, if where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM. Note changing to a date range, is a breaking change. This derived UoM value is used to selectthe records in case multiple UoMs are present.",
+   "description":"Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I2789, the UoM is derived by, if where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat. Note changing to a date range, is a breaking change. This derived UoM value is used to selectthe records in case multiple UoMs are present.",
    "type":"object",
    "properties":{  
       "productId":{  
@@ -119,7 +119,7 @@
             "GenuineTPR",
             "FixedPrice",
             "ReducedtoClear",
-            "NotDefined",
+            "NotDefined"
 
          ]
       }
