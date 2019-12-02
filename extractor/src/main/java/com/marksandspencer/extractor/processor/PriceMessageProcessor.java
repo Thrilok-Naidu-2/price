@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.exception.ExceptionConstants;
 import com.marksandspencer.extractor.exception.KafkaException;
+import com.marksandspencer.extractor.exception.PriceHandlerException;
 import com.marksandspencer.extractor.parser.GenericPriceParser;
 import com.marksandspencer.extractor.parser.PriceParserFactory;
 import com.marksandspencer.extractor.unmarshaller.PriceMessageUnmarshaller;
@@ -66,18 +67,22 @@ public class PriceMessageProcessor {
         }
     }
 
-    public PriceMessage getMessage(final ConsumerRecord<?, ?> record) {
-        PriceMessage message = null;
-        MDC.put("transactionId", UUID.randomUUID().toString());
-        MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
-        MDC.put("topic", record.topic());
+    public PriceMessage getMessage(final ConsumerRecord<?, ?> record) throws PriceHandlerException {
+        try {
+            PriceMessage message = null;
+            MDC.put("transactionId", UUID.randomUUID().toString());
+            MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
+            MDC.put("topic", record.topic());
 
-        logger.info("Reading message from Kafka");
-        final String xmlMessage = (String) record.value();
-        message = unmarshaller.unmarshal(xmlMessage, record.topic());
-        logger.info("Message successfully read from Kafka");
+            logger.info("Reading message from Kafka");
+            final String inputMessage = (String) record.value();
+            message = unmarshaller.unmarshal(inputMessage, record.topic());
+            logger.info("Message successfully read from Kafka");
 
-        return message;
+            return message;
+        } catch (Exception e) {
+            throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
+        }
     }
 
     private void logMessageIdAndIDocNumber(final PriceMessage message) {

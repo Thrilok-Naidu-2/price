@@ -1,8 +1,12 @@
 package com.marksandspencer.extractor.unmarshaller;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.kafka.I2789Message;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
+import com.marksandspencer.extractor.exception.PriceHandlerException;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
@@ -14,10 +18,33 @@ public class PriceMessageUnmarshaller {
     @Resource(name = "messageClasses")
     private Map<String, Class> messageClasses;
 
+    ObjectMapper objectMapper;
+
+    @Autowired
+    public PriceMessageUnmarshaller(final ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
+
+
     public PriceMessage unmarshal(final String message, final String topic) {
         final Class messageClass = getMessageClass(topic);
-        final XStream xStream = XStreamFactory.buildXStream(messageClass);
-        return (PriceMessage) xStream.fromXML(message);
+
+            if (messageClass.getName().equals("com.marksandspencer.extractor.domain.kafka.I2789Message")) {
+                try {
+
+                 //   String content = ((String) record.value()).toString();
+                    PriceMessage priceMessage = objectMapper.readValue(message, I2789Message.class);
+                    return priceMessage;
+                } catch (Exception e) {
+                    throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
+                }
+            } else {
+                final XStream xStream = XStreamFactory.buildXStream(messageClass);
+                return (PriceMessage) xStream.fromXML(message);
+            }
+
+
+
     }
 
     private Class getMessageClass(final String topic) {
