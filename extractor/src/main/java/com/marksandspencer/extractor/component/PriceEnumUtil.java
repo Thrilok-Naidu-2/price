@@ -14,7 +14,7 @@ public class PriceEnumUtil {
 
 	public static PriceEnums.UnitOfPrice parseUnitOfPrice(final String unitOfPrice) {
 		if (StringUtils.isBlank(unitOfPrice)) {
-			return PriceEnums.UnitOfPrice.NOT_DEFINED;
+			return PriceEnums.UnitOfPrice.UNKNOWN;
 		}
 		try {
 			return PriceEnums.UnitOfPrice.fromValue(unitOfPrice);

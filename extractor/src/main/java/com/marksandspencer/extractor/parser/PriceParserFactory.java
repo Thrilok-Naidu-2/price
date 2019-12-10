@@ -11,6 +11,9 @@ public class PriceParserFactory {
     @Value("#{'${kafka.topic.i0020}'.split(',')}")
     private List<String> i0020Topics;
 
+    @Value("#{'${kafka.topic.i2789}'.split(',')}")
+    private List<String> i2789Topics;
+
     @Value("#{'${kafka.topic.i0165}'.split(',')}")
     private List<String> i0165Topics;
 
@@ -21,11 +24,16 @@ public class PriceParserFactory {
     private RetailPriceParser retailPriceParser;
 
     @Autowired
+    private RetailPriceJsonParser retailPriceJsonParser;
+
+    @Autowired
     private StorePriceParser storePriceParser;
 
     public GenericPriceParser getParser(final String topic) {
         if (i0020Topics.contains(topic)) {
             return retailPriceParser;
+        } else if (i2789Topics.contains(topic)) {
+            return retailPriceJsonParser;
         } else if (i0165Topics.contains(topic)) {
             return storePriceParser;
         } else if (i0036Topics.contains(topic)) {

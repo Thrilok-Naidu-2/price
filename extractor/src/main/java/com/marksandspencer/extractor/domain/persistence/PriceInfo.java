@@ -38,6 +38,15 @@ public class PriceInfo {
 	private String promotion;
 
 	@JsonProperty
+	private String promotionDescription;
+
+	@JsonProperty
+	private PriceEnums.TPRTYPE tprType;
+
+	@JsonProperty
+	private PriceEnums.TPRDESCRIPTION tprDescription;
+
+	@JsonProperty
 	private String averageAmount;
 
 	public LocalDate getValidFrom() {
@@ -120,6 +129,30 @@ public class PriceInfo {
 		this.averageAmount = averageAmount;
 	}
 
+	public String getPromotionDescription() {
+		return promotionDescription;
+	}
+
+	public void setPromotionDescription(final String promotionDescription) {
+		this.promotionDescription = promotionDescription;
+	}
+
+	public PriceEnums.TPRTYPE getTprType() {
+		return tprType;
+	}
+
+	public void setTprType(final PriceEnums.TPRTYPE tprType) {
+		this.tprType = tprType;
+	}
+
+	public PriceEnums.TPRDESCRIPTION getTprDescription() {
+		return tprDescription;
+	}
+
+	public void setTprDescription(final PriceEnums.TPRDESCRIPTION tprDescription) {
+		this.tprDescription = tprDescription;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceInfo{"
@@ -132,6 +165,9 @@ public class PriceInfo {
 				+ ", amount='" + amount.toString() + '\''
 				+ ", unitQty='" + unitQty + '\''
 				+ ", promotion='" + promotion + '\''
+				+ ", promotionDescription='" + promotionDescription + '\''
+				+ ", tprType='" + tprType + '\''
+				+ ", tprDescription='" + tprDescription + '\''
 				+ ", averageAmount='" + averageAmount + '\''
 				+ '}';
 	}
@@ -153,6 +189,9 @@ public class PriceInfo {
 				.append(amount, priceInfo.amount)
 				.append(unitQty, priceInfo.unitQty)
 				.append(promotion, priceInfo.promotion)
+				.append(promotionDescription, priceInfo.promotionDescription)
+				.append(tprType, priceInfo.tprType)
+				.append(tprDescription, priceInfo.tprDescription)
 				.append(averageAmount, priceInfo.averageAmount)
 				.isEquals();
 	}

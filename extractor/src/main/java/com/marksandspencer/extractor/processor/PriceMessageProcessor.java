@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.processor;
 
+import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.exception.ExceptionConstants;
@@ -46,7 +47,7 @@ public class PriceMessageProcessor {
 
     public void processMessage(final ConsumerRecord<?, ?> record) {
         try {
-            PriceMessage message = getMessage(record);
+            BasePriceMessage message = getMessage(record);
 
             logMessageIdAndIDocNumber(message);
 
@@ -67,9 +68,9 @@ public class PriceMessageProcessor {
         }
     }
 
-    public PriceMessage getMessage(final ConsumerRecord<?, ?> record) throws PriceHandlerException {
+    public BasePriceMessage getMessage(final ConsumerRecord<?, ?> record) throws PriceHandlerException {
         try {
-            PriceMessage message = null;
+            BasePriceMessage message = null;
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
             MDC.put("topic", record.topic());
@@ -85,7 +86,7 @@ public class PriceMessageProcessor {
         }
     }
 
-    private void logMessageIdAndIDocNumber(final PriceMessage message) {
+    private void logMessageIdAndIDocNumber(final BasePriceMessage message) {
         String messageId = message.getMessageId();
         if (messageId.isEmpty()) {
             logger.warn("Parsing message. No Message ID found");
@@ -101,7 +102,7 @@ public class PriceMessageProcessor {
         }
     }
 
-    private List<Price> generatePriceListFromMessage(final PriceMessage message, final String topic) {
+    private List<Price> generatePriceListFromMessage(final BasePriceMessage message, final String topic) {
         List<Price> priceList = Collections.emptyList();
         try {
             final GenericPriceParser parser = priceParserFactory.getParser(topic);

@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.unmarshaller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.I2789Message;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.exception.PriceHandlerException;
@@ -26,21 +27,21 @@ public class PriceMessageUnmarshaller {
     }
 
 
-    public PriceMessage unmarshal(final String message, final String topic) {
+    public BasePriceMessage unmarshal(final String message, final String topic) {
         final Class messageClass = getMessageClass(topic);
 
             if (messageClass.getName().equals("com.marksandspencer.extractor.domain.kafka.I2789Message")) {
                 try {
 
                  //   String content = ((String) record.value()).toString();
-                    PriceMessage priceMessage = objectMapper.readValue(message, I2789Message.class);
-                    return priceMessage;
+                    BasePriceMessage basePriceMessage = objectMapper.readValue(message, I2789Message.class);
+                    return basePriceMessage;
                 } catch (Exception e) {
                     throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
                 }
             } else {
                 final XStream xStream = XStreamFactory.buildXStream(messageClass);
-                return (PriceMessage) xStream.fromXML(message);
+                return (BasePriceMessage) xStream.fromXML(message);
             }
 
 

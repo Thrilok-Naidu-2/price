@@ -4,446 +4,307 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.marksandspencer.extractor.domain.persistence.enums.MsgType;
-import com.marksandspencer.extractor.domain.persistence.enums.OrderType;
-import com.marksandspencer.extractor.domain.persistence.enums.ReceivingLocationType;
-import com.marksandspencer.extractor.domain.persistence.enums.SendingLocationType;
-import com.marksandspencer.extractor.domain.persistence.enums.ShippingMethod;
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.apache.commons.lang3.builder.ToStringBuilder;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 
-import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Pattern;
 import javax.validation.constraints.Size;
 import java.util.List;
 
 
-/**
- * Purchase order meta data within event. Version 1.01 - rebaselined release 14/12/2018
- */
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
-		"orderNumber",
-		"orderType",
-		"msgType",
-		"sendingLocationType",
-		"sendingLocationId",
-		"sendSapCode",
-		"supplierFactoryId",
-		"purchDept",
-		"timestamp",
-		"initialOrderRef",
-		"initialOrderDate",
-		"receivingLocationType",
-		"receivingLocationId",
-		"recSapCode",
-		"requestedDeliveryDate",
-		"fobDate",
-		"forwardingAgentId",
-		"invoicingPartyId",
-		"orderingPartyId",
-		"rtmPartyId",
-		"reprocessorPartyId",
-		"shippingMethod",
-		"lineItems" })
 public class Payload {
 
-	@JsonProperty("orderNumber")
-	@JsonPropertyDescription("This is the PO number mapped from E1EDK01/BELNR")
-	@Size(max = 35)
+	@JsonProperty("price")
 	@NotNull
-	public String orderNumber;
+	private Price price;
 
-	@JsonProperty("orderType")
-	@JsonPropertyDescription("This is the type of order mapped from E1EDK01/BSART, where if the first 2 chars are 'ZP' then PurchaseOrder and if the first 2 chars are 'ZS' then STO")
-	@NotNull
-	public OrderType orderType;
-
-	@JsonProperty("msgType")
-	@JsonPropertyDescription("This is the type of PO mapped from EDI_DC40/MESTYP ORDERS = create, ORDCHG = change. Delete is setting quantity to zero via a change")
-	@NotNull
-	public MsgType msgType;
-
-	@JsonProperty("sendingLocationType")
-	@JsonPropertyDescription("Determine if the Location refers to a site or supplier")
-	@NotNull
-	public SendingLocationType sendingLocationType;
-
-	@JsonProperty("sendingLocationId")
-	@JsonPropertyDescription("GLN of Sending location (if location) or Supplier")
-	@Size(min = 13, max = 13)
-	@NotNull
-	public String sendingLocationId;
-
-	@JsonProperty("sendSapCode")
-	@JsonPropertyDescription("legacy site/supplier ID from SAP for applications not able to build GLN. if sendingLocationType = Location. Look for a segment where PARVW = 'LW' - mapped from PARTN.  if sendingLocationType= Supplier, then look in segment where E1EDKA1/PARVW = 'LF' and map PARTN. ")
-	@Size(max = 10)
-	public String sendSapCode;
-
-	@JsonProperty("supplierFactoryId")
-	@JsonPropertyDescription("Id of supplying Factory Only if sendingLocationType = Supplier. Look for a segment where PARVW = 'ZF' - mapped from PARTN and convert to GLN")
-	@Size(min = 13, max = 13)
-	public String supplierFactoryId;
-
-	@JsonProperty("purchDept")
-	@JsonPropertyDescription("currently POs can only be raised on a per dept basis, and this is used to define the department.Look for a segment where PARVW = 'AG' - mapped from PAGRU")
-	@NotNull
-	public String purchDept;
-
-	@JsonProperty("timestamp")
-	@JsonPropertyDescription("creation timestamp. Map from concatenation of  EDI_DC40/CREDAT and EDI_DC40/CRETIM and add timezone reference. should include timezone")
-	@NotNull
-	public String timestamp;
-
-	@JsonProperty("initialOrderRef")
-	@JsonPropertyDescription("Used to defined the id of the order demand that triggered the PO, or STO")
-	@NotNull
-	public String initialOrderRef = "0";
-
-	@JsonProperty("initialOrderDate")
-	@JsonPropertyDescription("Date initial order request was raised - all scenarios. A default of 0000-00-00 is set when no InitialOrder is set")
-	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
-	@NotNull
-	public String initialOrderDate = "0000-00-00";
-
-	@JsonProperty("receivingLocationType")
-	@JsonPropertyDescription("Defines if the receiving party is a location or a customer")
-	@NotNull
-	public ReceivingLocationType receivingLocationType;
-
-	@JsonProperty("receivingLocationId")
-	@JsonPropertyDescription("GLN of receiving Site that is receiving the dispatched stock. look in segment where E1EDKA1/PARVW = 'WE' and map Z1PR_E1EDKA1_001.PARTN and convert to GLN")
-	@Size(min = 13, max = 13)
-	@NotNull
-	public String receivingLocationId;
-
-	@JsonProperty("recSapCode")
-	@JsonPropertyDescription("legacy site ID from SAP for applications not able to build GLN. look in segment where E1EDKA1/PARVW = 'WE' and map PARTN")
-	@Size(max = 4)
-	public String recSapCode;
-
-	@JsonProperty("requestedDeliveryDate")
-	@JsonPropertyDescription("Date of requested delivery to receiving site. Mapped from  first E1EDP01/E1EDP20/EDATU where E1EDP01/ACTION does not equal 003")
-	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
-	@NotNull
-	public String requestedDeliveryDate;
-
-	@JsonProperty("fobDate")
-	@JsonPropertyDescription("Date of requested FOB date. Map from E1EDP01/Z1PR_GM_E1EDP01/ZZ_GM_FOB_DATE")
-	@Pattern(regexp = "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]")
-	public String fobDate;
-
-	@JsonProperty("forwardingAgentId")
-	@JsonPropertyDescription("defines the forwading agent of the vendor. if segment where E1EDKA1/PARVW = 'SP' exists then map PARTN")
-	public String forwardingAgentId;
-
-	@JsonProperty("invoicingPartyId")
-	@JsonPropertyDescription("defines the party the invoice should be raised to of the vendor. if segment where E1EDKA1/PARVW = 'RS' exists then map PARTN ")
-	public String invoicingPartyId;
-
-	@JsonProperty("orderingPartyId")
-	@JsonPropertyDescription("defines the party where the order should be sent to if using this location.   if segment where E1EDKA1/PARVW = 'BA' exists then map PARTN")
-	public String orderingPartyId;
-
-	@JsonProperty("rtmPartyId")
-	@JsonPropertyDescription("defines the party where the order should be sent to if segment where E1EDKA1/PARVW = 'ZR' exists then map PARTN ")
-	public String rtmPartyId;
-
-	@JsonProperty("reprocessorPartyId")
-	@JsonPropertyDescription("defines the party where the order should be sent to if segment where E1EDKA1/PARVW = 'Z1' exists then map PARTN ")
-	public String reprocessorPartyId;
-
-	@JsonProperty("shippingMethod")
-	@JsonPropertyDescription("defines how the goods are shipped. Mapped from E1EDK01/Z1PR_GM_E1EDK01/ZZ_GM_SHIPMENT_METHOD where 1=Sea, 2=Rail, 3=Road, 4=Air, Z=SeaAir, else NotDefined")
-	public ShippingMethod shippingMethod;
-
-	@JsonProperty("lineItems")
-	@JsonPropertyDescription("The contents of the PO. As this is a mandatroy field, then it must be possible to have a quantity of zero, if looking to delete a line item")
-	@Valid
-	@NotNull
-	public List<LineItem> lineItems = null;
-
-	public String getOrderNumber() {
-		return orderNumber;
+	public Price getPrice() {
+		return price;
 	}
 
-	public void setOrderNumber(final String orderNumber) {
-		this.orderNumber = orderNumber;
+	public void setPrice(final Price price) {
+		this.price = price;
 	}
 
-	public OrderType getOrderType() {
-		return orderType;
-	}
+	public static class Price {
+		@JsonProperty("productId")
+		@JsonPropertyDescription("Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I2789 payload/price/productId")
+		@NotNull
+		private String productId;
 
-	public void setOrderType(final OrderType orderType) {
-		this.orderType = orderType;
-	}
+		@JsonProperty("level")
+		@JsonPropertyDescription("Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I2789 payload/price/level")
+		@NotNull
+		private PriceEnums.Level level;
 
-	public MsgType getMsgType() {
-		return msgType;
-	}
+		@JsonProperty("nodeID")
+		@JsonPropertyDescription("Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I2789 payload/price/nodeID")
+		@Size(max = 13)
+		@NotNull
+		private String nodeID;
 
-	public void setMsgType(final MsgType msgType) {
-		this.msgType = msgType;
-	}
+		@JsonProperty("priceByCurrency")
+		@NotNull
+		private List<PriceByCurrency> priceByCurrency;
 
-	public SendingLocationType getSendingLocationType() {
-		return sendingLocationType;
-	}
+		@JsonProperty("UPC")
+		@JsonPropertyDescription("This is the legacy UPC id used as the unique key for the product in legacy application (introduced as cloud strategy has change to lift and shift, rather than refactor). Mapping I2789 payload/price/UPC")
+		@Size(min = 8, max = 8)
+		private String upc;
 
-	public void setSendingLocationType(final SendingLocationType sendingLocationType) {
-		this.sendingLocationType = sendingLocationType;
-	}
+		@JsonProperty("baseTradeItemFormat")
+		@JsonPropertyDescription("Only L, EA or KGM allowed. Defines the base units of the product. Mapping  I2789 payload/price/baseTradeItemFormat. Required to calculate current price")
+		@NotNull
+		private PriceEnums.UnitOfPrice baseTradeItemFormat;
 
-	public String getSendingLocationId() {
-		return sendingLocationId;
-	}
 
-	public void setSendingLocationId(final String sendingLocationId) {
-		this.sendingLocationId = sendingLocationId;
-	}
+		@JsonProperty("assortListType")
+		@JsonPropertyDescription("Article category of product. Mapping of I2789 payload/price/assortListType")
+		@NotNull
+		private PriceEnums.ASSORTLISTTYPE assortListType;
 
-	public String getSendSapCode() {
-		return sendSapCode;
-	}
 
-	public void setSendSapCode(final String sendSapCode) {
-		this.sendSapCode = sendSapCode;
-	}
-
-	public String getSupplierFactoryId() {
-		return supplierFactoryId;
-	}
-
-	public void setSupplierFactoryId(final String supplierFactoryId) {
-		this.supplierFactoryId = supplierFactoryId;
-	}
-
-	public String getPurchDept() {
-		return purchDept;
-	}
-
-	public void setPurchDept(final String purchDept) {
-		this.purchDept = purchDept;
-	}
-
-	public String getTimestamp() {
-		return timestamp;
-	}
-
-	public void setTimestamp(final String timestamp) {
-		this.timestamp = timestamp;
-	}
-
-	public String getInitialOrderRef() {
-		return initialOrderRef;
-	}
-
-	public void setInitialOrderRef(final String initialOrderRef) {
-		this.initialOrderRef = initialOrderRef;
-	}
-
-	public String getInitialOrderDate() {
-		return initialOrderDate;
-	}
-
-	public void setInitialOrderDate(final String initialOrderDate) {
-		this.initialOrderDate = initialOrderDate;
-	}
-
-	public ReceivingLocationType getReceivingLocationType() {
-		return receivingLocationType;
-	}
-
-	public void setReceivingLocationType(final ReceivingLocationType receivingLocationType) {
-		this.receivingLocationType = receivingLocationType;
-	}
-
-	public String getReceivingLocationId() {
-		return receivingLocationId;
-	}
-
-	public void setReceivingLocationId(final String receivingLocationId) {
-		this.receivingLocationId = receivingLocationId;
-	}
-
-	public String getRecSapCode() {
-		return recSapCode;
-	}
-
-	public void setRecSapCode(final String recSapCode) {
-		this.recSapCode = recSapCode;
-	}
-
-	public String getRequestedDeliveryDate() {
-		return requestedDeliveryDate;
-	}
-
-	public void setRequestedDeliveryDate(final String requestedDeliveryDate) {
-		this.requestedDeliveryDate = requestedDeliveryDate;
-	}
-
-	public String getFobDate() {
-		return fobDate;
-	}
-
-	public void setFobDate(final String fobDate) {
-		this.fobDate = fobDate;
-	}
-
-	public String getForwardingAgentId() {
-		return forwardingAgentId;
-	}
-
-	public void setForwardingAgentId(final String forwardingAgentId) {
-		this.forwardingAgentId = forwardingAgentId;
-	}
-
-	public String getInvoicingPartyId() {
-		return invoicingPartyId;
-	}
-
-	public void setInvoicingPartyId(final String invoicingPartyId) {
-		this.invoicingPartyId = invoicingPartyId;
-	}
-
-	public String getOrderingPartyId() {
-		return orderingPartyId;
-	}
-
-	public void setOrderingPartyId(final String orderingPartyId) {
-		this.orderingPartyId = orderingPartyId;
-	}
-
-	public String getRtmPartyId() {
-		return rtmPartyId;
-	}
-
-	public void setRtmPartyId(final String rtmPartyId) {
-		this.rtmPartyId = rtmPartyId;
-	}
-
-	public String getReprocessorPartyId() {
-		return reprocessorPartyId;
-	}
-
-	public void setReprocessorPartyId(final String reprocessorPartyId) {
-		this.reprocessorPartyId = reprocessorPartyId;
-	}
-
-	public ShippingMethod getShippingMethod() {
-		return shippingMethod;
-	}
-
-	public void setShippingMethod(final ShippingMethod shippingMethod) {
-		this.shippingMethod = shippingMethod;
-	}
-
-	public List<LineItem> getLineItems() {
-		return lineItems;
-	}
-
-	public void setLineItems(final List<LineItem> lineItems) {
-		this.lineItems = lineItems;
-	}
-
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
+		public PriceEnums.UnitOfPrice getBaseTradeItemFormat() {
+			return baseTradeItemFormat;
 		}
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
+		public void setBaseTradeItemFormat(PriceEnums.UnitOfPrice baseTradeItemFormat) {
+			this.baseTradeItemFormat = baseTradeItemFormat;
 		}
 
-		final Payload payload = (Payload) o;
+		public String getProductId() {
+			return productId;
+		}
 
-		return new EqualsBuilder()
-				.append(orderNumber, payload.orderNumber)
-				.append(orderType, payload.orderType)
-				.append(msgType, payload.msgType)
-				.append(sendingLocationType, payload.sendingLocationType)
-				.append(sendingLocationId, payload.sendingLocationId)
-				.append(sendSapCode, payload.sendSapCode)
-				.append(supplierFactoryId, payload.supplierFactoryId)
-				.append(purchDept, payload.purchDept)
-				.append(timestamp, payload.timestamp)
-				.append(initialOrderRef, payload.initialOrderRef)
-				.append(initialOrderDate, payload.initialOrderDate)
-				.append(receivingLocationType, payload.receivingLocationType)
-				.append(receivingLocationId, payload.receivingLocationId)
-				.append(recSapCode, payload.recSapCode)
-				.append(requestedDeliveryDate, payload.requestedDeliveryDate)
-				.append(fobDate, payload.fobDate)
-				.append(forwardingAgentId, payload.forwardingAgentId)
-				.append(invoicingPartyId, payload.invoicingPartyId)
-				.append(orderingPartyId, payload.orderingPartyId)
-				.append(rtmPartyId, payload.rtmPartyId)
-				.append(reprocessorPartyId, payload.reprocessorPartyId)
-				.append(shippingMethod, payload.shippingMethod)
-				.append(lineItems, payload.lineItems)
-				.isEquals();
+		public void setProductId(String productId) {
+			this.productId = productId;
+		}
+
+		public PriceEnums.Level getLevel() {
+			return level;
+		}
+
+		public void setLevel(PriceEnums.Level level) {
+			this.level = level;
+		}
+
+		public String getNodeID() {
+			return nodeID;
+		}
+
+		public void setNodeID(String nodeID) {
+			this.nodeID = nodeID;
+		}
+
+		public List<PriceByCurrency> getPriceByCurrency() {
+			return priceByCurrency;
+		}
+
+		public void setPriceByCurrency(final List<PriceByCurrency> priceByCurrency) {
+			this.priceByCurrency = priceByCurrency;
+		}
+
+		public String getUpc() {
+			return upc;
+		}
+
+		public void setUpc(String upc) {
+			this.upc = upc;
+		}
+
+		public PriceEnums.ASSORTLISTTYPE getAssortListType() {
+			return assortListType;
+		}
+
+		public void setAssortListType(PriceEnums.ASSORTLISTTYPE assortListType) {
+			this.assortListType = assortListType;
+		}
 	}
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(orderNumber)
-				.append(orderType)
-				.append(msgType)
-				.append(sendingLocationType)
-				.append(sendingLocationId)
-				.append(sendSapCode)
-				.append(supplierFactoryId)
-				.append(purchDept)
-				.append(timestamp)
-				.append(initialOrderRef)
-				.append(initialOrderDate)
-				.append(receivingLocationType)
-				.append(receivingLocationId)
-				.append(recSapCode)
-				.append(requestedDeliveryDate)
-				.append(fobDate)
-				.append(forwardingAgentId)
-				.append(invoicingPartyId)
-				.append(orderingPartyId)
-				.append(rtmPartyId)
-				.append(reprocessorPartyId)
-				.append(shippingMethod)
-				.append(lineItems)
-				.toHashCode();
+	public static class PriceByCurrency {
+
+		@JsonProperty("currency")
+		@JsonPropertyDescription("ISO currency definitions 3 digit. This is taken from the I2789 payload/price/priceByCurrency/currency")
+		@Size(max = 3)
+		@NotNull
+		public String currency;
+
+		@JsonProperty("priceInfoList")
+		@JsonPropertyDescription("Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price.This is taken from the I2789 payload/price/priceByCurrency/priceInfoList The UoM of the records to be considered is defined by where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat. This derived UoM value is used to select the records in case multiple UoMs are present")
+		@NotNull
+		public List<PriceInfo> PriceInfoList;
+
+		public String getCurrency() {
+			return currency;
+		}
+
+		public void setCurrency(final String currency) {
+			this.currency = currency;
+		}
+
+		public List<PriceInfo> getPriceInfoList() {
+			return PriceInfoList;
+		}
+
+		public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
+			PriceInfoList = priceInfoList;
+		}
 	}
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("orderNumber", orderNumber)
-				.append("orderType", orderType)
-				.append("msgType", msgType)
-				.append("sendingLocationType", sendingLocationType)
-				.append("sendingLocationId", sendingLocationId)
-				.append("sendSapCode", sendSapCode)
-				.append("supplierFactoryId", supplierFactoryId)
-				.append("purchDept", purchDept)
-				.append("timestamp", timestamp)
-				.append("initialOrderRef", initialOrderRef)
-				.append("initialOrderDate", initialOrderDate)
-				.append("receivingLocationType", receivingLocationType)
-				.append("receivingLocationId", receivingLocationId)
-				.append("recSapCode", recSapCode)
-				.append("requestedDeliveryDate", requestedDeliveryDate)
-				.append("fobDate", fobDate)
-				.append("forwardingAgentId", forwardingAgentId)
-				.append("invoicingPartyId", invoicingPartyId)
-				.append("orderingPartyId", orderingPartyId)
-				.append("rtmPartyId", rtmPartyId)
-				.append("reprocessorPartyId", reprocessorPartyId)
-				.append("shippingMethod", shippingMethod)
-				.append("lineItems", lineItems)
-				.toString();
+	public static class PriceInfo {
+
+		@JsonProperty("validFrom")
+		@JsonPropertyDescription("This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/ValidFrom")
+		@NotNull
+		private String validFrom;
+
+		@JsonProperty("validTo")
+		@JsonPropertyDescription("This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/ValidTo")
+		@NotNull
+		private String validTo;
+
+		@JsonProperty("unitOfPrice")
+		@JsonPropertyDescription("This is the units in which the item is priced in. If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat")
+		@NotNull
+		private PriceEnums.UnitOfPrice unitOfPrice;
+
+		@JsonProperty("amount")
+		@JsonPropertyDescription("Monetary amount based on PriceUnit. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/amount for the currency")
+		@Size(max = 12)
+		@NotNull
+		private String amount;
+
+		@JsonProperty("unitQty")
+		@JsonPropertyDescription("This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/unitQty for the currency")
+		@Size(max = 5)
+		@NotNull
+		private String unitQty;
+
+		@JsonProperty("averageAmount")
+		@JsonPropertyDescription("Only populated for a catchweight product (where the productID in the product service cache defines catchweightType = Catchweight) and where unitOfPrice = KGM. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/averageAmount")
+		private String averageAmount;
+
+		@JsonProperty("markdownIndicator")
+		@JsonPropertyDescription("Defines whether this is a markdown price used in clearance sales. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/markdownIndicator. True implies the price is a markdown")
+		@NotNull
+		private String markdownIndicator;
+
+		@JsonProperty("promotion")
+		@JsonPropertyDescription("ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/promotion")
+		private String promotion;
+
+
+		@JsonProperty("tprType")
+		@JsonPropertyDescription("Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprType")
+		private PriceEnums.TPRTYPE tprType;
+
+		@JsonProperty("tprDescription")
+		@JsonPropertyDescription("Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprDescription")
+		private PriceEnums.TPRDESCRIPTION tprDescription;
+
+		@JsonProperty("promotionDescription")
+		@JsonPropertyDescription("Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/promotionDescription")
+		private String promotionDescription;
+
+		@JsonProperty("conditionType")
+		@JsonPropertyDescription("Price condition type - Retail, TPR. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/conditionType")
+		@NotNull
+		private PriceEnums.ConditionType conditionType;
+
+		public String getValidFrom() {
+			return validFrom;
+		}
+
+		public void setValidFrom(String validFrom) {
+			this.validFrom = validFrom;
+		}
+
+		public String getValidTo() {
+			return validTo;
+		}
+
+		public void setValidTo(String validTo) {
+			this.validTo = validTo;
+		}
+
+		public PriceEnums.UnitOfPrice getUnitOfPrice() {
+			return unitOfPrice;
+		}
+
+		public void setUnitOfPrice(PriceEnums.UnitOfPrice unitOfPrice) {
+			this.unitOfPrice = unitOfPrice;
+		}
+
+		public String getAmount() {
+			return amount;
+		}
+
+		public void setAmount(String amount) {
+			this.amount = amount;
+		}
+
+		public String getUnitQty() {
+			return unitQty;
+		}
+
+		public void setUnitQty(String unitQty) {
+			this.unitQty = unitQty;
+		}
+
+		public String getAverageAmount() {
+			return averageAmount;
+		}
+
+		public void setAverageAmount(String averageAmount) {
+			this.averageAmount = averageAmount;
+		}
+
+		public String getMarkdownIndicator() {
+			return markdownIndicator;
+		}
+
+		public void setMarkdownIndicator(String markdownIndicator) {
+			this.markdownIndicator = markdownIndicator;
+		}
+
+		public String getPromotion() {
+			return promotion;
+		}
+
+		public void setPromotion(String promotion) {
+			this.promotion = promotion;
+		}
+
+		public PriceEnums.TPRTYPE getTprType() {
+			return tprType;
+		}
+
+		public void setTprType(PriceEnums.TPRTYPE tprType) {
+			this.tprType = tprType;
+		}
+
+		public PriceEnums.TPRDESCRIPTION getTprDescription() {
+			return tprDescription;
+		}
+
+		public void setTprDescription(PriceEnums.TPRDESCRIPTION tprDescription) {
+			this.tprDescription = tprDescription;
+		}
+
+		public String getPromotionDescription() {
+			return promotionDescription;
+		}
+
+		public void setPromotionDescription(String promotionDescription) {
+			this.promotionDescription = promotionDescription;
+		}
+
+		public PriceEnums.ConditionType getConditionType() {
+			return conditionType;
+		}
+
+		public void setConditionType(PriceEnums.ConditionType conditionType) {
+			this.conditionType = conditionType;
+		}
 	}
 }
+

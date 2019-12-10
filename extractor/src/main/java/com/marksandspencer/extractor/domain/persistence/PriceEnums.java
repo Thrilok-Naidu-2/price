@@ -141,8 +141,7 @@ public class PriceEnums {
 		KGM("KGM"),
 		EA("EA"),
 		LTR("LTR"),
-		UNKNOWN("UNKNOWN"),
-		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+		UNKNOWN("UNKNOWN");
 
 
 		private String value;
@@ -264,5 +263,138 @@ public class PriceEnums {
 			return value;
 		}
 	}
+
+	public enum TPRTYPE {
+
+		TPR_0001("0001"),
+		TPR_0002("0002"),
+		TPR_0003("0003"),
+		TPR_0004("0004"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, TPRTYPE> CONSTANTS = new HashMap<>();
+
+		static {
+			for (TPRTYPE tprtype : values()) {
+				CONSTANTS.put(tprtype.value, tprtype);
+			}
+		}
+
+		TPRTYPE(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static TPRTYPE fromValue(final String value) {
+			final TPRTYPE constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+
+	}
+
+	public enum TPRDESCRIPTION {
+
+		EXTRA_FREE("ExtraFree"),
+		GENUINE_TPR("GenuineTPR"),
+		FIXED_PRICE("FixedPrice"),
+		REDUCED_TO_CLEAR("ReducedtoClear"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, TPRDESCRIPTION> CONSTANTS = new HashMap<>();
+
+		static {
+			for (TPRDESCRIPTION tprdescription : values()) {
+				CONSTANTS.put(tprdescription.value, tprdescription);
+			}
+		}
+
+		TPRDESCRIPTION(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static TPRDESCRIPTION fromValue(final String value) {
+			final TPRDESCRIPTION constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+
+	}
+
+	public enum ASSORTLISTTYPE {
+
+		TYPE_A("A"),
+		TYPE_B("B"),
+		TYPE_C("C"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, ASSORTLISTTYPE> CONSTANTS = new HashMap<>();
+
+		static {
+			for (ASSORTLISTTYPE assortlisttype : values()) {
+				CONSTANTS.put(assortlisttype.value, assortlisttype);
+			}
+		}
+
+		ASSORTLISTTYPE(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static ASSORTLISTTYPE fromValue(final String value) {
+			final ASSORTLISTTYPE constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+
+	}
+
+
 
 }

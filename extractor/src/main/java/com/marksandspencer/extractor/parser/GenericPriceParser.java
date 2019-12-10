@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.component.PriceEnumUtil;
+import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.PriceCondition;
 import com.marksandspencer.extractor.domain.kafka.PriceConditionValue;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
@@ -31,7 +32,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
-public abstract class GenericPriceParser<T extends PriceMessage> {
+public abstract class GenericPriceParser<T extends BasePriceMessage> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 

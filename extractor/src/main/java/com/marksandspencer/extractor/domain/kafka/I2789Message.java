@@ -5,11 +5,15 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
 		"header",
 		"payload"})
-public class I2789Message {
+public class I2789Message implements  BasePriceMessage{
 
 	@JsonProperty("header")
 	private Header header;
@@ -36,5 +40,26 @@ public class I2789Message {
 	public void setPayload(Payload payload) {
 		this.payload = payload;
 	}
+
+	public String getIdocNumber(){
+	return header.getCorrelationId();
+	}
+
+	public String getPriceList() {
+		return payload.getPrice().getLevel().toString();
+	}
+
+	public String getMessageId(){
+		return header.getMessageId();
+	}
+
+	public List<? extends PricedArticle> getPricedArticles() {
+		return new ArrayList<>();
+	}
+
+	public Instant getCreatedAt() {
+		return header.getCreatedTimestamp();
+	}
+
 
 }
