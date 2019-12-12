@@ -17,9 +17,8 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Map;
 
-@Document(collection = "price-data-integrity-admin")
+@Document(collection = "#{@applicationConfig.getPriceDataIntegrityResultCollectionName()}")
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public class DataIntegrityResult {
 
@@ -79,19 +78,6 @@ public class DataIntegrityResult {
 
 	@JsonProperty
 	private List<PriceQueryResultSet> priceDataSavedInDb;
-
-	@JsonProperty
-	private Map<String, String> iDocNumberPerSiteInSap;
-
-	@JsonProperty
-	private Map<String, String> iDocNumberPerNodeIdInMongo;
-
-	@JsonProperty
-	Map<String, Map<String, String>> iDocCountPerUomPerSiteInSap;
-
-	@JsonProperty
-	Map<String, Map<String, Integer>> iDocCountPerUomPerNodeIdInMongo;
-
 
 	@JsonProperty
 	@Indexed(name = "lastUpdated_1")
@@ -259,39 +245,6 @@ public class DataIntegrityResult {
 
 	public void setPriceListFromSiteNuminSap(List<String> priceListFromSiteNuminSap) {
 		this.priceListFromSiteNuminSap = priceListFromSiteNuminSap;
-	}
-
-	public Map<String, String> getiDocNumberPerSiteInSap() {
-		return iDocNumberPerSiteInSap;
-	}
-
-	public void setiDocNumberPerSiteInSap(Map<String, String> iDocNumberPerSiteInSap) {
-		this.iDocNumberPerSiteInSap = iDocNumberPerSiteInSap;
-	}
-
-
-	public Map<String, String> getiDocNumberPerNodeIdInMongo() {
-		return iDocNumberPerNodeIdInMongo;
-	}
-
-	public void setiDocNumberPerNodeIdInMongo(Map<String, String> iDocNumberPerNodeIdInMongo) {
-		this.iDocNumberPerNodeIdInMongo = iDocNumberPerNodeIdInMongo;
-	}
-
-	public Map<String, Map<String, String>> getiDocCountPerUomPerSiteInSap() {
-		return iDocCountPerUomPerSiteInSap;
-	}
-
-	public void setiDocCountPerUomPerSiteInSap(Map<String, Map<String, String>> iDocCountPerUomPerSiteInSap) {
-		this.iDocCountPerUomPerSiteInSap = iDocCountPerUomPerSiteInSap;
-	}
-
-	public Map<String, Map<String, Integer>> getiDocCountPerUomPerNodeIdInMongo() {
-		return iDocCountPerUomPerNodeIdInMongo;
-	}
-
-	public void setiDocCountPerUomPerNodeIdInMongo(Map<String, Map<String, Integer>> iDocCountPerUomPerNodeIdInMongo) {
-		this.iDocCountPerUomPerNodeIdInMongo = iDocCountPerUomPerNodeIdInMongo;
 	}
 
 	@Override

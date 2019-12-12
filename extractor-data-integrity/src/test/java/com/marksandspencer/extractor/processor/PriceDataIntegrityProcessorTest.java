@@ -13,10 +13,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
-
 import java.time.Instant;
 import java.util.Arrays;
-
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.mock;
@@ -64,7 +62,6 @@ public class PriceDataIntegrityProcessorTest {
         assertEquals(1, dataIntegrityResult.getSiteNumInSap().size());
         assertEquals(2, dataIntegrityResult.getChangeIndicatorInSap().size());
         assertEquals(1, dataIntegrityResult.getUomInSap().size());
-        assertEquals(2, dataIntegrityResult.getiDocNumberPerSiteInSap().size());
     }
 
 }

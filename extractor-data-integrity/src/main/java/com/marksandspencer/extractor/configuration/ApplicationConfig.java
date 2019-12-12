@@ -44,6 +44,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.priceDataIntegrityCollectionName}")
 	private String priceDataIntegrityCollectionName;
 
+	@Value("${spring.data.mongodb.priceDataIntegrityResultCollectionName}")
+	private String priceDataIntegrityResultCollectionName;
+
 	@Bean
 	@Profile("!test")
 	public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
@@ -112,5 +115,13 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	public void setPriceDataIntegrityCollectionName(String priceDataIntegrityCollectionName) {
 		this.priceDataIntegrityCollectionName = priceDataIntegrityCollectionName;
+	}
+
+	public String getPriceDataIntegrityResultCollectionName() {
+		return priceDataIntegrityResultCollectionName;
+	}
+
+	public void setPriceDataIntegrityResultCollectionName(String priceDataIntegrityResultCollectionName) {
+		this.priceDataIntegrityResultCollectionName = priceDataIntegrityResultCollectionName;
 	}
 }

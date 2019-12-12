@@ -14,14 +14,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Comparator;
 import java.util.stream.Collectors;
-import java.util.LinkedHashMap;
 
 @Component
 @Qualifier("PriceDataIntegrityProcessor")
@@ -84,38 +81,8 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         dataIntegrityResult.setUomInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getUom()).distinct().collect(Collectors.toList()));
         dataIntegrityResult.setAdditionalIDocsInMongo(idocsPresentInMongoNotInSap);
         dataIntegrityResult.setMissingIdocsInEs(idocsPresentInSapNotInMongo);
-        dataIntegrityResult.setiDocNumberPerSiteInSap(sortByValue(idocNumberPerSiteInSapMap));
         priceQueryResultSetListRecon.stream().forEach(result -> putDataIniDocNumberPerSiteNumInMongoMap(result, idocNumberPerNodeIdInMongoMap , idocNumberPerUomPerSiteInMongoMap));
-        dataIntegrityResult.setiDocNumberPerNodeIdInMongo(sortByValue(idocNumberPerNodeIdInMongoMap));
-
     }
-
-    private Map<String, String> sortByValue(Map<String, String> unSortedMap) {
-        Map<String, String> sortedMap = unSortedMap.entrySet().stream()
-                .sorted(Map.Entry.comparingByValue(Comparator.naturalOrder()))
-                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue,
-                        (oldValue, newValue) -> oldValue, LinkedHashMap::new));
-        return sortedMap;
-    }
-
-
-    private Map<String, Map<String, Integer>> getIDocCountPerUomPerSiteInMongoMap(Map<String, Map<String, String>> iDocNumberPerUomPerSiteInMongoMap, Map<String, Map<String, Integer>> iDocCountPerUomPerSiteInMongoMap) {
-        iDocNumberPerUomPerSiteInMongoMap.forEach((k, v) -> groupByUom(k, v, iDocCountPerUomPerSiteInMongoMap));
-        return iDocCountPerUomPerSiteInMongoMap;
-    }
-
-    private void groupByUom(String k, Map<String, String> iDocUomMap, Map<String, Map<String, Integer>> iDocCountPerUomPerSiteInMongoMap) {
-        Map<String, Integer> iDocCountPerUom = new HashMap<>();
-        for ( String uom: iDocUomMap.values() ) {
-            if ( iDocCountPerUom.containsKey(uom)) {
-                iDocCountPerUom.put(uom, iDocCountPerUom.get(uom) + 1 );
-            } else {
-                iDocCountPerUom.put(uom, 1);
-            }
-        }
-        iDocCountPerUomPerSiteInMongoMap.put(k, iDocCountPerUom);
-    }
-
 
     private void putDataIniDocNumberPerSiteNumInMongoMap(PriceQueryResultSet result, Map<String, String> iDocNumberPerSiteInMongoMap, Map<String, Map<String, String>> iDocNumberPerUomPerSiteInMongoMap) {
         if ( null != result.getIdocNumber() && ! (iDocNumberPerSiteInMongoMap.containsKey(result.getIdocNumber()))) {
