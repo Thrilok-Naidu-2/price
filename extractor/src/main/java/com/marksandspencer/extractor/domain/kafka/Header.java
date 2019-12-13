@@ -11,6 +11,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
+import java.time.Instant;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -49,7 +50,7 @@ public class Header {
 	@JsonProperty("createdTimestamp")
 	@JsonPropertyDescription("The created timestamp is held to provide the timestamp when the data object is created by the sending application in milliseconds.")
 	@NotNull
-	private String createdTimestamp;
+	private Instant createdTimestamp;
 
 	@JsonProperty("sequenceId")
 	@JsonPropertyDescription("Running sequence number from the source system for this interface. This MUST be present, or ab alternative manifest operation MUST be present")
@@ -128,11 +129,11 @@ public class Header {
 		this.correlationId = correlationId;
 	}
 
-	public String getCreatedTimestamp() {
+	public Instant getCreatedTimestamp() {
 		return createdTimestamp;
 	}
 
-	public void setCreatedTimestamp(String createdTimestamp) {
+	public void setCreatedTimestamp(Instant createdTimestamp) {
 		this.createdTimestamp = createdTimestamp;
 	}
 
