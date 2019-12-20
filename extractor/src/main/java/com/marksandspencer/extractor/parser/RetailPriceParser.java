@@ -28,8 +28,7 @@ public class RetailPriceParser extends GenericPriceParser {
     }
 
 
-    protected String getNodeId(final PricedArticle pricedArticle) throws Exception {
-        final String siteNo = pricedArticle.getSiteNo();
+    protected String getNodeId(final String siteNo) throws Exception {
         return m031Service.getPriceListFromSiteRef(siteNo);
     }
 

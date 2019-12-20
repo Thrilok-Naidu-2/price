@@ -29,7 +29,7 @@ public class PriceParserFactory {
     @Autowired
     private StorePriceParser storePriceParser;
 
-    public GenericPriceParser getParser(final String topic) {
+    public BaseGenericPriceParser getParser(final String topic) {
         if (i0020Topics.contains(topic)) {
             return retailPriceParser;
         } else if (i2789Topics.contains(topic)) {

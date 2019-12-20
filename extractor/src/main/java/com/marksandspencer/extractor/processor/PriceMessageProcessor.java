@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.exception.ExceptionConstants;
 import com.marksandspencer.extractor.exception.KafkaException;
 import com.marksandspencer.extractor.exception.PriceHandlerException;
+import com.marksandspencer.extractor.parser.BaseGenericPriceParser;
 import com.marksandspencer.extractor.parser.GenericPriceParser;
 import com.marksandspencer.extractor.parser.PriceParserFactory;
 import com.marksandspencer.extractor.unmarshaller.PriceMessageUnmarshaller;
@@ -105,7 +106,7 @@ public class PriceMessageProcessor {
     private List<Price> generatePriceListFromMessage(final BasePriceMessage message, final String topic) {
         List<Price> priceList = Collections.emptyList();
         try {
-            final GenericPriceParser parser = priceParserFactory.getParser(topic);
+            final BaseGenericPriceParser parser = priceParserFactory.getParser(topic);
             priceList = parser.parse(message);
             logger.info("Successfully parsed message");
         } catch (Exception exception) {

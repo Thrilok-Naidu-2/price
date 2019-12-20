@@ -11,9 +11,9 @@ public class PriceEnums {
 
 	public enum Level {
 
-		ORGANISATION("ORGANISATION"),
-		PRICELIST("PRICELIST"),
-		STORE("STORE"),
+		ORGANISATION("Organisation"),
+		PRICELIST("PriceList"),
+		STORE("Store"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
 		private String value;
@@ -53,7 +53,7 @@ public class PriceEnums {
 
 	public enum ConditionType {
 
-		RETAIL("RETAIL"),
+		RETAIL("Retail"),
 		TPR("TPR"),
 		MinPrice("MinPrice"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
@@ -118,6 +118,49 @@ public class PriceEnums {
 		@JsonCreator
 		public static ConditionTypeSap fromValue(final String value) {
 			final ConditionTypeSap constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
+	public enum ConditionTypeSapJson {
+
+		TPR("VKA0"),
+		Retail("VKP0"),
+		MinPrice("ZMSP"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+
+		private String value;
+
+		private static final Map<String, ConditionTypeSapJson> CONSTANTS = new HashMap<String, ConditionTypeSapJson>();
+
+		static {
+			for (ConditionTypeSapJson conditionTypeSapJson : values()) {
+				CONSTANTS.put(conditionTypeSapJson.value, conditionTypeSapJson);
+			}
+		}
+
+		ConditionTypeSapJson(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static ConditionTypeSapJson fromValue(final String value) {
+			final ConditionTypeSapJson constant = CONSTANTS.get(value);
 			if (constant == null) {
 				throw new IllegalArgumentException(value);
 			} else {
@@ -246,6 +289,49 @@ public class PriceEnums {
 		@JsonCreator
 		public static Catchweight fromValue(final String value) {
 			final Catchweight constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
+	public enum CatchweightFromSap {
+
+		CW("CW"),
+		LI("LI"),
+		LW("LW"),
+		SL("SL"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, CatchweightFromSap> CONSTANTS = new HashMap<String, CatchweightFromSap>();
+
+		static {
+			for (CatchweightFromSap catchweightFromSap : values()) {
+				CONSTANTS.put(catchweightFromSap.value, catchweightFromSap);
+			}
+		}
+
+		CatchweightFromSap(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static CatchweightFromSap fromValue(final String value) {
+			final CatchweightFromSap constant = CONSTANTS.get(value);
 			if (constant == null) {
 				throw new IllegalArgumentException(value);
 			} else {

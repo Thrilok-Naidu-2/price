@@ -31,4 +31,12 @@ public class PriceEnumUtil {
 
 	}
 
+	public static PriceEnums.ConditionTypeSapJson parseConditionTypeSapJson(final String conditionType) {
+		if (StringUtils.isBlank(conditionType)) {
+			return PriceEnums.ConditionTypeSapJson.NOT_DEFINED;
+		}
+		return PriceEnums.ConditionTypeSapJson.fromValue(conditionType);
+
+	}
+
 }

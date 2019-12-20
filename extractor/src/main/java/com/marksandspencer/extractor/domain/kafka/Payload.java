@@ -56,6 +56,11 @@ public class Payload {
 		@NotNull
 		private PriceEnums.UnitOfPrice baseTradeItemFormat;
 
+		@JsonProperty("catchweightType")
+		@JsonPropertyDescription("Defines the type of catchweight. Mapped from I2789/catchweightType. CW = Catchweight, LI = LooseItem, LW = LooseWeighed, SL = Sliced")
+		@NotNull
+		private PriceEnums.CatchweightFromSap catchweightType;
+
 
 		@JsonProperty("assortListType")
 		@JsonPropertyDescription("Article category of product. Mapping of I2789 payload/price/assortListType")
@@ -69,6 +74,14 @@ public class Payload {
 
 		public void setBaseTradeItemFormat(PriceEnums.UnitOfPrice baseTradeItemFormat) {
 			this.baseTradeItemFormat = baseTradeItemFormat;
+		}
+
+		public PriceEnums.CatchweightFromSap getCatchweightType() {
+			return catchweightType;
+		}
+
+		public void setCatchweightType(final PriceEnums.CatchweightFromSap catchweightType) {
+			this.catchweightType = catchweightType;
 		}
 
 		public String getProductId() {
@@ -128,10 +141,10 @@ public class Payload {
 		@NotNull
 		public String currency;
 
-		@JsonProperty("priceInfoList")
+		@JsonProperty("priceInfo")
 		@JsonPropertyDescription("Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price.This is taken from the I2789 payload/price/priceByCurrency/priceInfoList The UoM of the records to be considered is defined by where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat. This derived UoM value is used to select the records in case multiple UoMs are present")
 		@NotNull
-		public List<PriceInfo> PriceInfoList;
+		public PriceInfo priceInfo;
 
 		public String getCurrency() {
 			return currency;
@@ -141,12 +154,21 @@ public class Payload {
 			this.currency = currency;
 		}
 
-		public List<PriceInfo> getPriceInfoList() {
-			return PriceInfoList;
+//		public List<PriceInfo> getPriceInfoList() {
+//			return PriceInfoList;
+//		}
+//
+//		public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
+//			PriceInfoList = priceInfoList;
+//		}
+
+
+		public PriceInfo getPriceInfo() {
+			return priceInfo;
 		}
 
-		public void setPriceInfoList(final List<PriceInfo> priceInfoList) {
-			PriceInfoList = priceInfoList;
+		public void setPriceInfo(final PriceInfo priceInfo) {
+			this.priceInfo = priceInfo;
 		}
 	}
 

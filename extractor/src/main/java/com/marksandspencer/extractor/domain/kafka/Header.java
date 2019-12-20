@@ -50,7 +50,7 @@ public class Header {
 	@JsonProperty("createdTimestamp")
 	@JsonPropertyDescription("The created timestamp is held to provide the timestamp when the data object is created by the sending application in milliseconds.")
 	@NotNull
-	private Instant createdTimestamp;
+	private String createdTimestamp;
 
 	@JsonProperty("sequenceId")
 	@JsonPropertyDescription("Running sequence number from the source system for this interface. This MUST be present, or ab alternative manifest operation MUST be present")
@@ -129,11 +129,11 @@ public class Header {
 		this.correlationId = correlationId;
 	}
 
-	public Instant getCreatedTimestamp() {
+	public String getCreatedTimestamp() {
 		return createdTimestamp;
 	}
 
-	public void setCreatedTimestamp(Instant createdTimestamp) {
+	public void setCreatedTimestamp(String createdTimestamp) {
 		this.createdTimestamp = createdTimestamp;
 	}
 

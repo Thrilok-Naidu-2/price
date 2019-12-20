@@ -24,8 +24,8 @@ public class StorePriceParser extends GenericPriceParser {
         super(cacheLoader);
     }
 
-    protected String getNodeId(final PricedArticle pricedArticle) {
-        String siteNo = StringUtils.right(pricedArticle.getSiteNo(), STORE_SITE_NO_LENGTH);
+    protected String getNodeId(String tempSiteNo) {
+        String siteNo = StringUtils.right(tempSiteNo, STORE_SITE_NO_LENGTH);
         return getGln(siteNo);
     }
 

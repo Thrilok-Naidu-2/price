@@ -4,6 +4,7 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -58,7 +59,8 @@ public class I2789Message implements  BasePriceMessage{
 	}
 
 	public Instant getCreatedAt() {
-		return header.getCreatedTimestamp();
+		Instant instant = InstantUtils.fromIsoDateTime(header.getCreatedTimestamp());
+		return instant;
 	}
 
 
