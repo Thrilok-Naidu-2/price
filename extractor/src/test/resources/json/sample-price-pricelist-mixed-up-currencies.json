@@ -1,0 +1,52 @@
+{
+  "header": {
+    "envelopeVersion": 3.0,
+    "messageId": "059e2cc936d011e78a8900001a7618f4",
+    "correlationId": "0000001688445950",
+    "createdTimestamp": "2017-01-01T00:00:00Z",
+    "sequenceId": "",
+    "sourceApplicationName": "SAP",
+    "interfaceId": "I2789",
+    "interfaceName": "Retail Price",
+    "securityClassification": "Internal",
+    "payloadName": "PriceAtLocation",
+    "payloadVersion": "1.0",
+    "batchRecordCount": 1
+  },
+  "payload": {"price": {
+    "productId": "000000060121084006",
+    "level": "Organisation",
+    "nodeID": "Z200",
+    "priceByCurrency": [
+      {
+        "currency": "EUR",
+        "priceInfo": {
+          "validFrom": "2017-01-01",
+          "validTo": "2017-12-31",
+          "unitOfPrice": "EA",
+          "amount": "30.00",
+          "unitQty": "1",
+          "markdownIndicator": "false",
+          "conditionType": "Retail"
+        }
+      },
+      {
+        "currency": "GBP",
+        "priceInfo": {
+          "validFrom": "2018-01-01",
+          "validTo": "2018-12-31",
+          "unitOfPrice": "EA",
+          "amount": "20.00",
+          "unitQty": "1",
+          "markdownIndicator": "false",
+          "conditionType": "Retail"
+        }
+      }
+    ],
+    "UPC": "486293",
+    "Description": "F/TRADE DARK CH BAR*",
+    "MessageStatus": "DIRC",
+    "baseTradeItemFormat": "EA",
+    "assortListType": "B"
+  }}
+}

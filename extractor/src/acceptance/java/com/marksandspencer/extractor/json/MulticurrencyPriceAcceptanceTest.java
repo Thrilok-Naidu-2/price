@@ -3,20 +3,26 @@ package com.marksandspencer.extractor.json;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import org.junit.Test;
+import org.springframework.test.context.TestPropertySource;
 
+@TestPropertySource(properties = {
+		"kafka.listeningInterface=i2789"
+})
 public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
-	private static final String FILENAME_PRICES_MULTIPLE_PRICES = "sample-price-mainchain-multiple-currencies.xml";
+	private static final String BASE_DIRECTORY = "json";
 
-	private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE = "sample-price-pricelist-multiple-currencies-different-date-range.xml";
+	private static final String FILENAME_PRICES_MULTIPLE_PRICES = BASE_DIRECTORY + "/sample-price-mainchain-multiple-currencies.json";
 
-	private static final String FILENAME_PRICES_MIXED_UP_CURRENCIES = "sample-price-pricelist-mixed-up-currencies.xml";
+	private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE = BASE_DIRECTORY + "/sample-price-pricelist-multiple-currencies-different-date-range.json";
 
-	private static final String FILENAME_PRICES_MIXED_UP_CURRENCIES_INITIAL = "sample-price-pricelist-mixed-up-currencies-initial.xml";
+	private static final String FILENAME_PRICES_MIXED_UP_CURRENCIES = BASE_DIRECTORY +  "/sample-price-pricelist-mixed-up-currencies.json";
+
+	private static final String FILENAME_PRICES_MIXED_UP_CURRENCIES_INITIAL = BASE_DIRECTORY + "/sample-price-pricelist-mixed-up-currencies-initial.json";
 
 	private static final String FILENAME_PRICES_MIXED_UP_CURRENCIES_INITIAL_GBP = "sample-price-pricelist-mixed-up-currencies-initial-gbp.xml";
 
-	private static final String FILENAME_PRICES_MIXED_UP_CURRENCIES_UPDATED = "sample-price-pricelist-mixed-up-currencies-updated.xml";
+	private static final String FILENAME_PRICES_MIXED_UP_CURRENCIES_UPDATED = BASE_DIRECTORY  + "/sample-price-pricelist-mixed-up-currencies-updated.json";
 
 	private static final String FILENAME_PRICES_MIXED_UP_CURRENCIES_VKA0 = "sample-price-pricelist-mixed-up-currencies-vka0.xml";
 
@@ -29,7 +35,7 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	@Test
 	public void testMessagesWithMainchainAndMultipleCurrencies() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTIPLE_PRICES);
+		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MULTIPLE_PRICES);
 		processMessages();
 
 		expect(OrganisationPriceFactory.buildMulticurrencyPrice());
@@ -39,7 +45,7 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	@Test
 	public void shouldSaveMessageWithMultipleCurrenciesAndDifferentDateRanges() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE);
+		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE);
 		processMessages();
 
 		expect(OrganisationPriceFactory.buildMulticurrencyPriceWithDifferentDateRanges());
@@ -49,9 +55,9 @@ public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	@Test
 	public void shouldSaveMessageWithMixedUpCurrencies() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_INITIAL);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_UPDATED);
+		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_INITIAL);
+		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES);
+		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_UPDATED);
 		processMessages();
 
 		expect(OrganisationPriceFactory.buildMixedCurrencies());

@@ -83,7 +83,7 @@ public class PriceMessageProcessor {
 
             return message;
         } catch (Exception e) {
-            throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
+            throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid json.", e);
         }
     }
 

@@ -37,7 +37,7 @@ public class PriceMessageUnmarshaller {
                     BasePriceMessage basePriceMessage = objectMapper.readValue(message, I2789Message.class);
                     return basePriceMessage;
                 } catch (Exception e) {
-                    throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid JSON.", e);
+                    throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid json.", e);
                 }
             } else {
                 final XStream xStream = XStreamFactory.buildXStream(messageClass);
