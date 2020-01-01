@@ -62,8 +62,8 @@ public class PriceMessageProcessor {
         MDC.put("topic", record.topic());
 
         logger.info("Reading message from Kafka");
-        final String xmlMessage = (String) record.value();
-        message = unmarshaller.unmarshal(xmlMessage, record.topic());
+        final String jsonMessage = (String) record.value();
+        message = unmarshaller.unmarshal(jsonMessage, record.topic());
         logger.info("Message successfully read from Kafka");
 
         return message;

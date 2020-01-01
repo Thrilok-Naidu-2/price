@@ -29,8 +29,6 @@ public class PriceMessageUnmarshaller {
 
         if (messageClass.getName().equals("com.marksandspencer.extractor.domain.kafka.I2789Message")) {
             try {
-
-                //   String content = ((String) record.value()).toString();
                 BasePriceMessage basePriceMessage = objectMapper.readValue(message, I2789Message.class);
                 return basePriceMessage;
             } catch (Exception e) {

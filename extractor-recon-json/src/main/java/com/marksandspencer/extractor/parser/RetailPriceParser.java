@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.domain.kafka.PriceMessage;
+import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.utils.datetime.DateUtils;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
@@ -15,7 +15,7 @@ public class RetailPriceParser extends GenericPriceParser {
         return DateUtils.parseStringIntoLocalDate(date);
     }
 
-    protected  String getIdocNumber(final PriceMessage priceMessage) {
+    protected  String getIdocNumber(final BasePriceMessage priceMessage) {
         return priceMessage.getIdocNumber();
     }
 
