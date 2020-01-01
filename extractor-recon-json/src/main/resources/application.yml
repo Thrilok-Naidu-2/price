@@ -21,7 +21,7 @@ spring:
     mongodb:
       host: localhost:27017
       database: regDB
-      priceDataIntegrityCollectionName: Price_Reconciliation
+      priceReconciliationCollectionName: Price_Reconciliation
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
   log4j.category.org.springframework.data.document.mongodb: debug
@@ -69,7 +69,7 @@ spring:
       username: esuser
       #database: dev-es-0001
       authentication-database: admin
-      priceDataIntegrityCollectionName: Price_Reconciliation
+      priceReconciliationCollectionName: Price_Reconciliation
       port: 27017
 security:
   azureConn: true
@@ -93,7 +93,7 @@ spring:
       host: localhost
       port: 27017
       database: regDB
-      priceDataIntegrityCollectionName: Price_Reconciliation
+      priceReconciliationCollectionName: Price_Reconciliation
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
 ---
@@ -107,7 +107,7 @@ spring:
       username: esuser
       #database: stage-es-0001
       authentication-database: admin
-      priceDataIntegrityCollectionName: Price_Reconciliation
+      priceReconciliationCollectionName: Price_Reconciliation
       port: 27017
 security:
   azureConn: true
@@ -136,7 +136,7 @@ spring:
       username: botman
       #database: prod-es-0001
       authentication-database: admin
-      priceDataIntegrityCollectionName: Price_Reconciliation
+      priceReconciliationCollectionName: Price_Reconciliation
       port: 27017
 
 kafka:

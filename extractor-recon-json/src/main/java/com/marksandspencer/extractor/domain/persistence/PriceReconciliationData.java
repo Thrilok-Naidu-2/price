@@ -14,7 +14,7 @@ import java.time.Instant;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 
-@Document(collection = "#{@applicationConfig.getPriceDataIntegrityCollectionName()}")
+@Document(collection = "#{@applicationConfig.getPriceReconciliationCollectionName()}")
 public class PriceReconciliationData {
 
     @JsonProperty

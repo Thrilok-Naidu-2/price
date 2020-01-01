@@ -90,11 +90,11 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldCreateReconDataFromInputForI2789() throws InterruptedException, ParseException {
         addMessageFromFile(FILE_NAME_PRICE);
-        getUpdateEventResultSet();
+        getReconciliationResultSet();
         assertPriceUpdateData();
     }
 
-    private void getUpdateEventResultSet() {
+    private void getReconciliationResultSet() {
         priceReconciliationData  = priceDataIntegrityRepository.findByIdocNumber(IDOC_NUM);
     }
 

@@ -25,16 +25,15 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class ApplicationConfig implements WebMvcConfigurer {
 
 
-    @Value("${spring.data.mongodb.priceDataIntegrityCollectionName}")
-    private String priceDataIntegrityCollectionName;
+    @Value("${spring.data.mongodb.priceReconciliationCollectionName}")
+    private String priceReconciliationCollectionName;
 
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 
-    public String getPriceDataIntegrityCollectionName() {
-        return priceDataIntegrityCollectionName;
+    public String getPriceReconciliationCollectionName() {
+        return priceReconciliationCollectionName;
     }
-
 
     @Bean
     @Profile("!test")
