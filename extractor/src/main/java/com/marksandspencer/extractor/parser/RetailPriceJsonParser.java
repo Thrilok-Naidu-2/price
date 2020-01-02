@@ -193,9 +193,9 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
         return isCatchweightProduct ? PriceEnums.UnitOfPrice.KGM.toString() : baseUom.toString();
     }
 
-    private List<PriceByCurrency> createPriceByCurrencyList(final Payload.Price price,final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+    private List<PriceByCurrency> createPriceByCurrencyList(final PriceEnums.UnitOfPrice unitOfPrice, final Payload.Price price,final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
         final List<String> currencies = getCurrenciesFromPriceByCurrency(price);
-        final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(currency, price.getPriceByCurrency(), reconciliationData, isCatchweightProduct)).collect(Collectors.toList());
+        final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(unitOfPrice, currency, price.getPriceByCurrency(), reconciliationData, isCatchweightProduct)).collect(Collectors.toList());
         return priceByCurrencyList;
     }
 
@@ -213,11 +213,11 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
         return currencies;
     }
 
-   private PriceByCurrency createPriceByCurrency(final String currency, final List<Payload.PriceByCurrency> priceByCurrencies, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+   private PriceByCurrency createPriceByCurrency(final PriceEnums.UnitOfPrice unitOfPrice, final String currency, final List<Payload.PriceByCurrency> priceByCurrencies, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
         final PriceByCurrency priceByCurrency = new PriceByCurrency();
         priceByCurrency.setCurrency(currency);
       //  List<PriceInfo> priceInfoList = null;
-       final List<PriceInfo> priceInfoList =  priceByCurrencies.stream().filter(priceByCurrency1 -> priceByCurrency1.getCurrency().equalsIgnoreCase(currency)).map(priceByCurrency1 -> createPriceInfo(currency, priceByCurrency1, reconciliationData, isCatchweightProduct)).collect(Collectors.toList());
+       final List<PriceInfo> priceInfoList =  priceByCurrencies.stream().filter(priceByCurrency1 -> priceByCurrency1.getCurrency().equalsIgnoreCase(currency)).map(priceByCurrency1 -> createPriceInfo(unitOfPrice, priceByCurrency1, reconciliationData)).filter(priceInfo -> priceInfo.getValidFrom() !=null).collect(Collectors.toList());
 
 //       priceByCurrencies.forEach(priceByCurrency1 -> {
 //           final PriceInfo tempPriceInfoList =  createPriceInfo(currency, priceByCurrency1, reconciliationData, isCatchweightProduct);
@@ -247,7 +247,7 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
             final boolean active = uom.toString().equalsIgnoreCase(activeUom);
             priceByUnitOfPrice.setActive(active);
 
-            final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(price, reconciliationData, isCatchweightProduct);
+            final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, price, reconciliationData, isCatchweightProduct);
 
             priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 
@@ -261,15 +261,17 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
 
 
 
-        private PriceInfo createPriceInfo(final String currency, final Payload.PriceByCurrency priceByCurrency, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+        private PriceInfo createPriceInfo(final PriceEnums.UnitOfPrice unitOfPrice, final Payload.PriceByCurrency priceByCurrency, final ReconciliationData reconciliationData) {
         PriceInfo priceInfo = new PriceInfo();
         boolean markdownIndicator = false;
 
             Payload.PriceInfo priceInfoMsg = priceByCurrency.getPriceInfo();
             try {
-                if (priceInfoMsg != null) {
+                if (priceInfoMsg != null ) {
 
-                    String conditionTypeSapJson = PriceEnums.ConditionTypeSapJson.valueOf(priceInfoMsg.getConditionType().toString()).toString();
+                    if(priceInfoMsg.getUnitOfPrice().equals(unitOfPrice)) {
+
+                        String conditionTypeSapJson = PriceEnums.ConditionTypeSapJson.valueOf(priceInfoMsg.getConditionType().toString()).toString();
                         priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(conditionTypeSapJson));
                         if (priceInfoMsg.getMarkdownIndicator() != null) {
                             markdownIndicator = priceInfoMsg.getMarkdownIndicator().equalsIgnoreCase("Y");
@@ -288,8 +290,8 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
 //                        if (isCatchweightProduct && priceInfoMsg.getUnitOfPrice().equals(PriceEnums.UnitOfPrice.KGM.value())) {
 //                            priceInfo.setAverageAmount(priceInfoMsg.getAverageAmount());
 //                        }
-                    priceInfo.setAverageAmount(priceInfoMsg.getAverageAmount());
-
+                        priceInfo.setAverageAmount(priceInfoMsg.getAverageAmount());
+                    }
                 } else {
                     logger.warn("No price infos found for priceByCurrency: " + priceByCurrency);
                 }

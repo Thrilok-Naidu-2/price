@@ -22,22 +22,18 @@ public class I2789Message implements  BasePriceMessage{
 	@JsonProperty("payload")
 	private Payload payload;
 
-	@JsonProperty("header")
 	public Header getHeader() {
 		return header;
 	}
 
-	@JsonProperty("header")
 	public void setHeader(Header header) {
 		this.header = header;
 	}
 
-	@JsonProperty("payload")
 	public Payload getPayload() {
 		return payload;
 	}
 
-	@JsonProperty("payload")
 	public void setPayload(Payload payload) {
 		this.payload = payload;
 	}
@@ -47,7 +43,7 @@ public class I2789Message implements  BasePriceMessage{
 	}
 
 	public String getPriceList() {
-		return payload.getPrice().getLevel().toString();
+		return payload.getPrice().getNodeID();
 	}
 
 	public String getMessageId(){

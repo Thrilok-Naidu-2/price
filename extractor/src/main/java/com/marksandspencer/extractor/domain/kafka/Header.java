@@ -64,12 +64,12 @@ public class Header {
 	@JsonProperty("interfaceId")
 	@JsonPropertyDescription("Interface or service unique identifier from iServer. In the event bus or publish pattern it will be the main (root) of the topic tree for publications")
 	@NotNull
-	private String interfaceId = "I0180";
+	private String interfaceId = "I2789";
 
 	@JsonProperty("interfaceName")
 	@JsonPropertyDescription("Interface or service unique name from iServer. This defines the object definition and must be precise as drives the batchMessageCount and payloadId")
 	@NotNull
-	private String interfaceName = "OutboundPOandSTO";
+	private String interfaceName = "Retail Price";
 
 	@JsonProperty("securityClassification")
 	@JsonPropertyDescription("Classification of the data sensitivity for the content. If payload is scPurchaseOrder then 'Internal'. Else if payload is PurchaseOrder then 'Classified'")
