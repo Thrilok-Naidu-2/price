@@ -1,0 +1,47 @@
+//Price-Service-gradle
+plugins {
+    id "org.sonarqube"  version "2.6.2"
+}
+
+
+mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
+
+jar {
+    enabled = true
+    baseName = 'price-service-extractor-metadata'
+    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'Extractor-Reconciliation',
+                'Implementation-Version': version
+    }
+}
+
+dependencies {
+    compile "com.thoughtworks.xstream:xstream:1.4.10"
+    compile "org.apache.commons:commons-lang3:3.6"
+    compile "com.marksandspencer:common-utils:1.0.68"
+    compile "com.internetitem:logback-elasticsearch-appender:1.6"
+    compile "commons-collections:commons-collections:3.2.1"
+    compile "ch.qos.logback:logback-access:1.2.3"
+    compile "net.logstash.logback:logstash-logback-encoder:4.8"
+    compile "com.google.code.gson:gson:2.6.2"
+    compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
+
+    testCompile "org.javers:javers-core:3.9.0"
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+    testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
+    
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+springBoot {
+    mainClassName = 'com.marksandspencer.extractor.ExtractorApplication'
+}
+
+bootJar {
+    enabled = false
+}

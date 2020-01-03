@@ -1,0 +1,158 @@
+################################################
+# Many properties now stored in Service Whisks #
+################################################
+price:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  azureConn: false
+  ignored: /metrics
+  spring.profiles.include: 'credentials'
+spring:
+  main:
+    allow-bean-definition-overriding: true
+  security:
+    user:
+      name: mfs
+      roles: USER
+  profiles:
+    include: credentials
+  data:
+    mongodb:
+      host: localhost:27017
+      database: regDB
+      priceMetadataCollectionName: Price_Reconciliation
+      maxConnectionIdleTimeInMs: 1740000
+      nativeMongo: true
+  log4j.category.org.springframework.data.document.mongodb: debug
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+mocked:
+  data: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: DEBUG
+#To disable set to OFF
+logging.level.price-service-extractor-reconciliation-aop: TRACE
+
+kafka:
+  bootstrap-server: localhost:9092
+  timeout: 10000
+  topic:
+    i2789: i2789
+  topics: i2789
+  listeningInterface: i2789
+  group: local_priceextractor_04
+  handler:
+    baseProductUrl: price-service.devk8s.mnsdigital.io
+shouldProcessOutOfSequencePrices: false
+messageFilters:
+  excludedPriceLists: NONE
+
+cache:
+  collectionName:
+    productcatchweight: Cache_Product_Catchweight
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      #host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      #replicaset: dev-es-azure-eun-0001-shard-0
+      username: esuser
+      #database: dev-es-0001
+      authentication-database: admin
+      priceMetadataCollectionName: Price_Reconciliation
+      port: 27017
+security:
+  azureConn: true
+
+kafka:
+  #bootstrap-server: 10.105.116.31:9092,10.105.116.32:9092,10.105.116.33:9092
+  timeout: 10000
+  #group: dev_priceextractor_15
+  handler:
+    baseProductUrl: price-service.dev.platform.mnscorp.net
+  #topic:
+    #i0020: I0020_V1
+
+mocked:
+  data: false
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      priceMetadataCollectionName: Price_Reconciliation
+      maxConnectionIdleTimeInMs: 1740000
+      nativeMongo: true
+---
+
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      #host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
+      #replicaset: dev-es-azure-eun-0002-shard-0
+      username: esuser
+      #database: stage-es-0001
+      authentication-database: admin
+      priceMetadataCollectionName: Price_Reconciliation
+      port: 27017
+security:
+  azureConn: true
+
+kafka:
+  #bootstrap-server: 10.105.116.31:9092,10.105.116.32:9092,10.105.116.33:9092
+  timeout: 10000
+  #group: stage_priceextractor_v14
+  concurrency: 2
+  handler:
+    baseProductUrl: price-service-stage.dev.platform.mnscorp.net
+
+mocked:
+  data: false
+  
+#messageFilters:
+  #filteredTopics: I0020_Cleaned_v2
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      #host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
+      #replicaset: prod-es-azure-eun-0001-shard-0
+      username: botman
+      #database: prod-es-0001
+      authentication-database: admin
+      priceMetadataCollectionName: Price_Reconciliation
+      port: 27017
+
+kafka:
+  #bootstrap-server: 10.105.132.32:9092,10.105.132.33:9092,10.105.132.34:9092
+  timeout: 10000
+  #topic:
+    #i0020: I0020
+  # remember to set the offset for prod to 222402 if changing group
+  #group: prod_priceextractor_v13
+  concurrency: 2
+  handler:
+    baseProductUrl: price-service.prod.services.mnscorp.net
+
+security:
+  azureConn: true
+
+mocked:
+  data: false
+---

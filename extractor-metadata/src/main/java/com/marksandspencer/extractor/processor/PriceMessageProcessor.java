@@ -1,0 +1,96 @@
+package com.marksandspencer.extractor.processor;
+
+import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
+import com.marksandspencer.extractor.domain.persistence.PriceMetadata;
+import com.marksandspencer.extractor.exception.ExceptionConstants;
+import com.marksandspencer.extractor.exception.KafkaException;
+import com.marksandspencer.extractor.parser.GenericPriceParser;
+import com.marksandspencer.extractor.parser.PriceParserFactory;
+import com.marksandspencer.extractor.unmarshaller.PriceMessageUnmarshaller;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.Objects;
+import java.util.UUID;
+
+@Component
+public class PriceMessageProcessor {
+
+    @Autowired
+    private PriceMessageUnmarshaller unmarshaller;
+
+    @Autowired
+    private PriceUpdateProcessor priceUpdateProcessor;
+
+    @Autowired
+    private PriceParserFactory priceParserFactory;
+
+
+    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    public PriceMessageProcessor(PriceMessageUnmarshaller unmarshaller, PriceUpdateProcessor priceUpdateProcessor, PriceParserFactory priceParserFactory) {
+        this.unmarshaller = unmarshaller;
+        this.priceUpdateProcessor = priceUpdateProcessor;
+    }
+
+    public void processMessage(final ConsumerRecord<?, ?> record) {
+        try {
+            BasePriceMessage message = getMessage(record);
+            logMessageIdAndIDocNumber(message);
+            PriceMetadata priceMetadata = generateMetaDataFromMessage(message, record.topic(), record.offset());
+            priceUpdateProcessor.saveMetadata(priceMetadata);
+
+
+        } catch (Exception exception) {
+            logger.warn("Failed to read message from Kafka");
+            logger.error("Exception:", exception);
+            throw new KafkaException("Failed to read message from Kafka", exception, ExceptionConstants.KAFKA_READ_ERROR);
+        } finally {
+            MDC.clear();
+        }
+    }
+
+    public BasePriceMessage getMessage(final ConsumerRecord<?, ?> record) {
+        BasePriceMessage message = null;
+        MDC.put("transactionId", UUID.randomUUID().toString());
+        MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
+        MDC.put("topic", record.topic());
+
+        logger.info("Reading message from Kafka");
+        final String jsonMessage = (String) record.value();
+        message = unmarshaller.unmarshal(jsonMessage, record.topic());
+        logger.info("Message successfully read from Kafka");
+
+        return message;
+    }
+
+    private void logMessageIdAndIDocNumber(final BasePriceMessage message) {
+        String messageId = message.getMessageId();
+        if (messageId.isEmpty()) {
+            logger.warn("Parsing message. No Message ID found");
+        } else {
+            MDC.put("messageId", messageId);
+            logger.info("Parsing message");
+        }
+        String iDocNumber = message.getIdocNumber() ;
+        if (null != iDocNumber && ! iDocNumber.isEmpty()) {
+            MDC.put("iDocNumber", iDocNumber);
+        } else {
+            logger.warn("Parsing message. No IDoc number found");
+        }
+    }
+
+    private PriceMetadata generateMetaDataFromMessage(final BasePriceMessage message, final String topic, long offset) {
+        try {
+            final GenericPriceParser parser = priceParserFactory.getParser(topic);
+            return  parser.parse(message, topic, offset);
+        } catch (Exception exception) {
+            logger.error("Unsuccessfully parsed message", exception);
+            throw new RuntimeException("Unsuccessfully parsed message", exception);
+        }
+    }
+} 
