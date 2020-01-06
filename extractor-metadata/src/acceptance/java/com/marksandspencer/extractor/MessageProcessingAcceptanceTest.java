@@ -1,0 +1,105 @@
+package com.marksandspencer.extractor;
+
+
+import com.marksandspencer.extractor.domain.persistence.PriceMetadata;
+import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.repository.PriceDataIntegrityRepository;
+import com.marksandspencer.utils.files.FileUtils;
+import org.json.simple.parser.ParseException;
+import org.junit.After;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.kafka.core.DefaultKafkaProducerFactory;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.utils.KafkaTestUtils;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+
+import static org.junit.Assert.assertEquals;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest(webEnvironment = RANDOM_PORT)
+@ActiveProfiles("test")
+@DirtiesContext
+public class MessageProcessingAcceptanceTest {
+
+    private static final String FILE_NAME_PRICE = "sample-I2789.json";
+
+    private static final String IDOC_NUM = "0000001688445951";
+
+    private static final String MSG_ID = "bbdf526d558911e7b73900001a7602af";
+
+    private PriceMetadata priceMetadata = new PriceMetadata();
+
+    @Value("${kafka.topic.i2789}")
+    private String topic;
+
+    @Value("${kafka.timeout}")
+    private int kafkaTimeout;
+
+    @Autowired
+    private PriceDataIntegrityRepository priceDataIntegrityRepository;
+
+    @Autowired
+    private Listener listener;
+
+    @ClassRule
+    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+
+    private static KafkaTemplate<String, String> template;
+
+
+    @BeforeClass
+    public static void setUpBeforeClass() throws Exception {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
+        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+        final DefaultKafkaProducerFactory<String, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        template = new KafkaTemplate<>(pf);
+
+    }
+
+    @After
+    public void tearDown() {
+        priceDataIntegrityRepository.deleteById(IDOC_NUM);
+    }
+
+    private void addMessageFromFile(final String fileName) throws InterruptedException, ParseException {
+        final String fileContents = FileUtils.readFile(fileName);
+        putMessageOnKafka(fileContents);
+    }
+
+    private void putMessageOnKafka(final String message) throws InterruptedException {
+        template.send(topic, message);
+        listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        listener.resetLatch();
+    }
+
+    @Test
+    public void shouldCreateMetadataFromInputForI2789() throws InterruptedException, ParseException {
+        addMessageFromFile(FILE_NAME_PRICE);
+        getMetadataResultSet();
+        assertPriceUpdateData();
+    }
+
+    private void getMetadataResultSet() {
+        priceMetadata  = priceDataIntegrityRepository.findByIdocNumber(IDOC_NUM);
+    }
+
+    private void assertPriceUpdateData() throws InterruptedException {
+        assertEquals(priceMetadata.getMessageId(), MSG_ID);
+    }
+
+}
