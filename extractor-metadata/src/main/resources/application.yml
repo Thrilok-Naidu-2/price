@@ -91,6 +91,7 @@ spring:
   data:
     mongodb:
       host: localhost
+      priceMetadataCollectionName: Price_Reconciliation
   mongodb:
     embedded:
     #  features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
