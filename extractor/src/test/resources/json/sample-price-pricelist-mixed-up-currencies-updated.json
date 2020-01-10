@@ -34,7 +34,7 @@
         "currency": "EUR",
         "priceInfo": {
           "validFrom": "2020-01-01",
-          "validTo": "1999-12-31",
+          "validTo": "9999-12-31",
           "unitOfPrice": "EA",
           "amount": "20.00",
           "unitQty": "1",

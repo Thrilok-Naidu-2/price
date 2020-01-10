@@ -1,0 +1,134 @@
+{
+    "header": {
+        "envelopeVersion": 3.0,
+        "messageId": "059e2cc936d011e78a8900001a7618f4",
+        "correlationId": "0000001688445950",
+        "createdTimestamp": "2018-02-24T07:01:13Z",
+        "sequenceId": "",
+        "sourceApplicationName": "SAP",
+        "interfaceId": "I2789",
+        "interfaceName": "Retail Price",
+        "securityClassification": "Internal",
+        "payloadName": "PriceAtLocation",
+        "payloadVersion": "1.0",
+        "batchRecordCount": 1
+    },
+    "payload": {"price": {
+        "productId": "000000060121084006",
+        "level": "PriceList",
+        "nodeID": "Z205",
+        "priceByCurrency": [
+           {
+                "currency": "GBP",
+                "priceInfo": {
+                    "validFrom": "2018-02-24",
+                    "validTo": "2018-02-25",
+                    "unitOfPrice": "EA",
+                    "amount": "25.00",
+                    "unitQty": "1",
+                    "markdownIndicator": "false",
+                    "conditionType": "Retail"
+                }
+
+            },
+            {
+                "currency": "GBP",
+                "priceInfo": {
+                    "validFrom": "2018-02-26",
+                    "validTo": "2018-02-27",
+                    "unitOfPrice": "EA",
+                    "amount": "28.00",
+                    "unitQty": "1",
+                    "markdownIndicator": "false",
+                    "conditionType": "Retail"
+                }
+
+            },
+            {
+                "currency": "GBP",
+                "priceInfo": {
+                    "validFrom": "2018-02-27",
+                    "validTo": "2018-03-01",
+                    "unitOfPrice": "EA",
+                    "amount": "13.00",
+                    "unitQty": "1",
+                    "markdownIndicator": "false",
+                    "promotion": "0500033780",
+                    "conditionType": "TPR"
+                }
+            },
+            {
+                "currency": "GBP",
+                "priceInfo": {
+                    "validFrom": "2018-02-28",
+                    "validTo": "2018-03-01",
+                    "unitOfPrice": "EA",
+                    "amount": "27.00",
+                    "unitQty": "1",
+                    "markdownIndicator": "false",
+                    "conditionType": "Retail"
+                }
+
+            },
+            {
+                "currency": "GBP",
+                "priceInfo": {
+                    "validFrom": "2018-03-02",
+                    "validTo": "2018-03-05",
+                    "unitOfPrice": "EA",
+                    "amount": "13.00",
+                    "unitQty": "1",
+                    "markdownIndicator": "false",
+                    "conditionType": "TPR",
+                    "promotion": "0500033780"
+
+                }
+
+            },
+            {
+                "currency": "GBP",
+                "priceInfo": {
+                    "validFrom": "2018-03-06",
+                    "validTo": "2018-03-07",
+                    "unitOfPrice": "EA",
+                    "amount": "30.00",
+                    "unitQty": "1",
+                    "markdownIndicator": "false",
+                    "conditionType": "Retail"
+                }
+
+            },
+            {
+                "currency": "GBP",
+                "priceInfo": {
+                    "validFrom": "2018-03-08",
+                    "validTo": "2018-03-09",
+                    "unitOfPrice": "EA",
+                    "amount": "31.00",
+                    "unitQty": "1",
+                    "markdownIndicator": "false",
+                    "conditionType": "Retail"
+                }
+
+            },
+            {
+                "currency": "GBP",
+                "priceInfo": {
+                    "validFrom": "2018-03-10",
+                    "validTo": "9999-12-31",
+                    "unitOfPrice": "EA",
+                    "amount": "35.00",
+                    "unitQty": "1",
+                    "markdownIndicator": "false",
+                    "conditionType": "Retail"
+                }
+
+            }
+        ],
+        "UPC": "486293",
+        "Description": "F/TRADE DARK CH BAR*",
+        "MessageStatus": "DIRC",
+        "baseTradeItemFormat": "EA",
+        "assortListType": "B"
+    }}
+}
