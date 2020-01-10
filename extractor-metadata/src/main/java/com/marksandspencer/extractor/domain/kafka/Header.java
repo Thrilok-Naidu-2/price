@@ -8,33 +8,16 @@ import org.apache.commons.lang.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
-        "envelopeVersion",
         "messageId",
         "correlationId",
         "createdTimestamp",
-        "sequenceId",
-        "sourceApplicationName",
-        "interfaceId",
-        "interfaceName",
-        "securityClassification",
-        "payloadName",
-        "payloadKey",
-        "payloadVersion",
-        "batchRecordCount",
-        "filter",
-        "integrationExtension"})
+        "sourceApplicationName"})
 public class Header {
-
-    @JsonProperty("envelopeVersion")
-    @JsonPropertyDescription("Version Id for the CME. Default 3.0")
-    @NotNull
-    private Double envelopeVersion = 3.0D;
 
     @JsonProperty("messageId")
     @JsonPropertyDescription("A unique identifier of the payload data object provided by source application, Map from EDI_DC40/DOCNUM")
@@ -50,66 +33,10 @@ public class Header {
     @NotNull
     private String createdTimestamp;
 
-    @JsonProperty("sequenceId")
-    @JsonPropertyDescription("Running sequence number from the source system for this interface. This MUST be present, or ab alternative manifest operation MUST be present")
-    private String sequenceId;
-
     @JsonProperty("sourceApplicationName")
     @JsonPropertyDescription("Name of the sending application. This is a standardised system code")
     @NotNull
     private String sourceApplicationName = "SAP";
-
-    @JsonProperty("interfaceId")
-    @JsonPropertyDescription("Interface or service unique identifier from iServer. In the event bus or publish pattern it will be the main (root) of the topic tree for publications")
-    @NotNull
-    private String interfaceId = "I0180";
-
-    @JsonProperty("interfaceName")
-    @JsonPropertyDescription("Interface or service unique name from iServer. This defines the object definition and must be precise as drives the batchMessageCount and payloadId")
-    @NotNull
-    private String interfaceName = "OutboundPOandSTO";
-
-    @JsonProperty("securityClassification")
-    @JsonPropertyDescription("Classification of the data sensitivity for the content. If payload is scPurchaseOrder then 'Internal'. Else if payload is PurchaseOrder then 'Classified'")
-    @NotNull
-    private String securityClassification;
-
-    @JsonProperty("payloadName")
-    @JsonPropertyDescription("Name of the payload present in the message. If payload is scPurchaseOrder then concatenate 'SC' and payload fields orderType, msgType. Else if payload is PurchaseOrder then concatenate payload fields orderType, msgType")
-    @NotNull
-    private String payloadName;
-
-    @JsonProperty("payloadKey")
-    @JsonPropertyDescription("The business identifier or key for the message (say OrderId, productId etc). Leave blank if batch of messages. Map from E1EDK01/BELNR")
-    private String payloadKey;
-
-    @JsonProperty("payloadVersion")
-    @JsonPropertyDescription("Version of the Data Contract payload present in the message. This must be the Data Contract version the source system is using to publish the message")
-    @NotNull
-    private String payloadVersion;
-
-    @JsonProperty("batchRecordCount")
-    @JsonPropertyDescription("The number of individual, stand-alone data structures in the message based on InterfaceName")
-    @NotNull
-    private Double batchRecordCount = 1.0D;
-
-    @JsonProperty("filter")
-    @JsonPropertyDescription("CMEv2.0: Defines the filter schema")
-    @Valid
-    private Filter filter;
-
-    @JsonProperty("integrationExtension")
-    @JsonPropertyDescription("CMEv2.0: Extension container to be used for interface specific metadata.")
-    @Valid
-    private IntegrationExtension integrationExtension;
-
-    public Double getEnvelopeVersion() {
-        return envelopeVersion;
-    }
-
-    public void setEnvelopeVersion(Double envelopeVersion) {
-        this.envelopeVersion = envelopeVersion;
-    }
 
     public String getMessageId() {
         return messageId;
@@ -135,14 +62,6 @@ public class Header {
         this.createdTimestamp = createdTimestamp;
     }
 
-    public String getSequenceId() {
-        return sequenceId;
-    }
-
-    public void setSequenceId(String sequenceId) {
-        this.sequenceId = sequenceId;
-    }
-
     public String getSourceApplicationName() {
         return sourceApplicationName;
     }
@@ -151,96 +70,14 @@ public class Header {
         this.sourceApplicationName = sourceApplicationName;
     }
 
-    public String getInterfaceId() {
-        return interfaceId;
-    }
-
-    public void setInterfaceId(String interfaceId) {
-        this.interfaceId = interfaceId;
-    }
-
-    public String getInterfaceName() {
-        return interfaceName;
-    }
-
-    public void setInterfaceName(String interfaceName) {
-        this.interfaceName = interfaceName;
-    }
-
-    public String getSecurityClassification() {
-        return securityClassification;
-    }
-
-    public void setSecurityClassification(String securityClassification) {
-        this.securityClassification = securityClassification;
-    }
-
-    public String getPayloadName() {
-        return payloadName;
-    }
-
-    public void setPayloadName(String payloadName) {
-        this.payloadName = payloadName;
-    }
-
-    public String getPayloadKey() {
-        return payloadKey;
-    }
-
-    public void setPayloadKey(String payloadKey) {
-        this.payloadKey = payloadKey;
-    }
-
-    public String getPayloadVersion() {
-        return payloadVersion;
-    }
-
-    public void setPayloadVersion(String payloadVersion) {
-        this.payloadVersion = payloadVersion;
-    }
-
-    public Double getBatchRecordCount() {
-        return batchRecordCount;
-    }
-
-    public void setBatchRecordCount(Double batchRecordCount) {
-        this.batchRecordCount = batchRecordCount;
-    }
-
-    public Filter getFilter() {
-        return filter;
-    }
-
-    public void setFilter(Filter filter) {
-        this.filter = filter;
-    }
-
-    public IntegrationExtension getIntegrationExtension() {
-        return integrationExtension;
-    }
-
-    public void setIntegrationExtension(IntegrationExtension integrationExtension) {
-        this.integrationExtension = integrationExtension;
-    }
 
     @Override
     public String toString() {
         return new ToStringBuilder(this)
-                .append("envelopeVersion", envelopeVersion)
                 .append("messageId", messageId)
                 .append("correlationId", correlationId)
                 .append("createdTimestamp", createdTimestamp)
-                .append("sequenceId", sequenceId)
-                .append("sourceApplicationName", sourceApplicationName)
-                .append("interfaceId", interfaceId)
-                .append("interfaceName", interfaceName)
-                .append("securityClassification", securityClassification)
-                .append("payloadName", payloadName)
-                .append("payloadKey", payloadKey)
-                .append("payloadVersion", payloadVersion)
-                .append("batchRecordCount", batchRecordCount)
-                .append("filter", filter)
-                .append("integrationExtension", integrationExtension).toString();
+                .append("sourceApplicationName", sourceApplicationName).toString();
     }
 
     @Override
@@ -256,42 +93,20 @@ public class Header {
         final Header header = (Header) o;
 
         return new EqualsBuilder()
-                .append(envelopeVersion, header.envelopeVersion)
                 .append(messageId, header.messageId)
                 .append(correlationId, header.correlationId)
                 .append(createdTimestamp, header.createdTimestamp)
-                .append(sequenceId, header.sequenceId)
                 .append(sourceApplicationName, header.sourceApplicationName)
-                .append(interfaceId, header.interfaceId)
-                .append(interfaceName, header.interfaceName)
-                .append(securityClassification, header.securityClassification)
-                .append(payloadName, header.payloadName)
-                .append(payloadKey, header.payloadKey)
-                .append(payloadVersion, header.payloadVersion)
-                .append(batchRecordCount, header.batchRecordCount)
-                .append(filter, header.filter)
-                .append(integrationExtension, header.integrationExtension)
                 .isEquals();
     }
 
     @Override
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
-                .append(envelopeVersion)
                 .append(messageId)
                 .append(correlationId)
                 .append(createdTimestamp)
-                .append(sequenceId)
                 .append(sourceApplicationName)
-                .append(interfaceId)
-                .append(interfaceName)
-                .append(securityClassification)
-                .append(payloadName)
-                .append(payloadKey)
-                .append(payloadVersion)
-                .append(batchRecordCount)
-                .append(filter)
-                .append(integrationExtension)
                 .toHashCode();
     }
 }
