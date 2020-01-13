@@ -1,7 +1,6 @@
 
 package com.marksandspencer.extractor.domain.kafka;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
@@ -36,11 +35,11 @@ public class Payload {
 		@NotNull
 		private PriceEnums.Level level;
 
-		@JsonProperty("nodeID")
-		@JsonPropertyDescription("Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I2789 payload/price/nodeID")
+		@JsonProperty("nodeId")
+		@JsonPropertyDescription("Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I2789 payload/price/nodeId")
 		@Size(max = 13)
 		@NotNull
-		private String nodeID;
+		private String nodeId;
 
 		@JsonProperty("priceByCurrency")
 		@NotNull
@@ -65,7 +64,7 @@ public class Payload {
 		@JsonProperty("assortListType")
 		@JsonPropertyDescription("Article category of product. Mapping of I2789 payload/price/assortListType")
 		@NotNull
-		private PriceEnums.ASSORTLISTTYPE assortListType;
+		private PriceEnums.AssortListType assortListType;
 
 
 		public PriceEnums.UnitOfPrice getBaseTradeItemFormat() {
@@ -100,12 +99,12 @@ public class Payload {
 			this.level = level;
 		}
 
-		public String getNodeID() {
-			return nodeID;
+		public String getNodeId() {
+			return nodeId;
 		}
 
-		public void setNodeID(String nodeID) {
-			this.nodeID = nodeID;
+		public void setNodeId(String nodeId) {
+			this.nodeId = nodeId;
 		}
 
 		public List<PriceByCurrency> getPriceByCurrency() {
@@ -124,11 +123,11 @@ public class Payload {
 			this.upc = upc;
 		}
 
-		public PriceEnums.ASSORTLISTTYPE getAssortListType() {
+		public PriceEnums.AssortListType getAssortListType() {
 			return assortListType;
 		}
 
-		public void setAssortListType(PriceEnums.ASSORTLISTTYPE assortListType) {
+		public void setAssortListType(PriceEnums.AssortListType assortListType) {
 			this.assortListType = assortListType;
 		}
 	}
@@ -142,7 +141,8 @@ public class Payload {
 		public String currency;
 
 		@JsonProperty("priceInfo")
-		@JsonPropertyDescription("Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price.This is taken from the I2789 payload/price/priceByCurrency/priceInfoList The UoM of the records to be considered is defined by where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat. This derived UoM value is used to select the records in case multiple UoMs are present")
+		@JsonPropertyDescription("Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price.This is taken from the I2789 payload/price/priceByCurrency/priceInfoList The UoM of the records to be considered is defined by where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat. " +
+				"This derived UoM value is used to select the records in case multiple UoMs are present")
 		@NotNull
 		public PriceInfo priceInfo;
 
@@ -217,11 +217,11 @@ public class Payload {
 
 		@JsonProperty("tprType")
 		@JsonPropertyDescription("Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprType")
-		private PriceEnums.TPRTYPE tprType;
+		private PriceEnums.TprType tprType;
 
 		@JsonProperty("tprDescription")
 		@JsonPropertyDescription("Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprDescription")
-		private PriceEnums.TPRDESCRIPTION tprDescription;
+		private PriceEnums.TprDescription tprDescription;
 
 		@JsonProperty("promotionDescription")
 		@JsonPropertyDescription("Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/promotionDescription")
@@ -296,19 +296,19 @@ public class Payload {
 			this.promotion = promotion;
 		}
 
-		public PriceEnums.TPRTYPE getTprType() {
+		public PriceEnums.TprType getTprType() {
 			return tprType;
 		}
 
-		public void setTprType(PriceEnums.TPRTYPE tprType) {
+		public void setTprType(PriceEnums.TprType tprType) {
 			this.tprType = tprType;
 		}
 
-		public PriceEnums.TPRDESCRIPTION getTprDescription() {
+		public PriceEnums.TprDescription getTprDescription() {
 			return tprDescription;
 		}
 
-		public void setTprDescription(PriceEnums.TPRDESCRIPTION tprDescription) {
+		public void setTprDescription(PriceEnums.TprDescription tprDescription) {
 			this.tprDescription = tprDescription;
 		}
 

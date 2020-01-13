@@ -350,7 +350,7 @@ public class PriceEnums {
 		}
 	}
 
-	public enum TPRTYPE {
+	public enum TprType {
 
 		TPR_0001("0001"),
 		TPR_0002("0002"),
@@ -360,21 +360,21 @@ public class PriceEnums {
 
 		private String value;
 
-		private static final Map<String, TPRTYPE> CONSTANTS = new HashMap<>();
+		private static final Map<String, TprType> CONSTANTS = new HashMap<>();
 
 		static {
-			for (TPRTYPE tprtype : values()) {
+			for (TprType tprtype : values()) {
 				CONSTANTS.put(tprtype.value, tprtype);
 			}
 		}
 
-		TPRTYPE(final String value) {
+		TprType(final String value) {
 			this.value = value;
 		}
 
 		@JsonCreator
-		public static TPRTYPE fromValue(final String value) {
-			final TPRTYPE constant = CONSTANTS.get(value);
+		public static TprType fromValue(final String value) {
+			final TprType constant = CONSTANTS.get(value);
 			if (constant == null) {
 				throw new IllegalArgumentException(value);
 			} else {
@@ -394,7 +394,7 @@ public class PriceEnums {
 
 	}
 
-	public enum TPRDESCRIPTION {
+	public enum TprDescription {
 
 		EXTRA_FREE("ExtraFree"),
 		GENUINE_TPR("GenuineTPR"),
@@ -404,21 +404,21 @@ public class PriceEnums {
 
 		private String value;
 
-		private static final Map<String, TPRDESCRIPTION> CONSTANTS = new HashMap<>();
+		private static final Map<String, TprDescription> CONSTANTS = new HashMap<>();
 
 		static {
-			for (TPRDESCRIPTION tprdescription : values()) {
+			for (TprDescription tprdescription : values()) {
 				CONSTANTS.put(tprdescription.value, tprdescription);
 			}
 		}
 
-		TPRDESCRIPTION(final String value) {
+		TprDescription(final String value) {
 			this.value = value;
 		}
 
 		@JsonCreator
-		public static TPRDESCRIPTION fromValue(final String value) {
-			final TPRDESCRIPTION constant = CONSTANTS.get(value);
+		public static TprDescription fromValue(final String value) {
+			final TprDescription constant = CONSTANTS.get(value);
 			if (constant == null) {
 				throw new IllegalArgumentException(value);
 			} else {
@@ -438,7 +438,7 @@ public class PriceEnums {
 
 	}
 
-	public enum ASSORTLISTTYPE {
+	public enum AssortListType {
 
 		TYPE_A("A"),
 		TYPE_B("B"),
@@ -447,21 +447,21 @@ public class PriceEnums {
 
 		private String value;
 
-		private static final Map<String, ASSORTLISTTYPE> CONSTANTS = new HashMap<>();
+		private static final Map<String, AssortListType> CONSTANTS = new HashMap<>();
 
 		static {
-			for (ASSORTLISTTYPE assortlisttype : values()) {
+			for (AssortListType assortlisttype : values()) {
 				CONSTANTS.put(assortlisttype.value, assortlisttype);
 			}
 		}
 
-		ASSORTLISTTYPE(final String value) {
+		AssortListType(final String value) {
 			this.value = value;
 		}
 
 		@JsonCreator
-		public static ASSORTLISTTYPE fromValue(final String value) {
-			final ASSORTLISTTYPE constant = CONSTANTS.get(value);
+		public static AssortListType fromValue(final String value) {
+			final AssortListType constant = CONSTANTS.get(value);
 			if (constant == null) {
 				throw new IllegalArgumentException(value);
 			} else {

@@ -2,13 +2,11 @@ package com.marksandspencer.extractor.factory.messages.assembler.json;
 
 import com.marksandspencer.extractor.domain.kafka.Etag;
 import com.marksandspencer.extractor.domain.kafka.Header;
-import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.kafka.I2789Message;
 import com.marksandspencer.extractor.domain.kafka.IntegrationExtension;
 import com.marksandspencer.extractor.domain.kafka.Payload;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
-import org.apache.commons.collections.ListUtils;
 
 import java.util.List;
 
@@ -166,7 +164,7 @@ public class I2789MessageAssembly {
 
 	private Payload.Price createPrice(String article, String nodeId, PriceEnums.Level level, String currency, PriceEnums.ConditionType conditionType, String validFrom, String validTo, PriceEnums.UnitOfPrice unitOfPrice, String amount, PriceEnums.UnitOfPrice baseUom) {
 		Payload.Price price = new Payload.Price();
-		price.setNodeID(nodeId);
+		price.setNodeId(nodeId);
 		price.setLevel(level);
 		price.setProductId(article);
 		List<Payload.PriceByCurrency> priceByCurrencies = i2789MessageCreation.createPriceByCurrency(currency, conditionType, validFrom, validTo, unitOfPrice, amount );
@@ -177,7 +175,7 @@ public class I2789MessageAssembly {
 
 	private Payload.Price createPriceForCatchweightArticle(String article, String nodeId, PriceEnums.Level level, String currency, PriceEnums.ConditionType conditionType, String validFrom, String validTo, PriceEnums.UnitOfPrice unitOfPrice, String amount, PriceEnums.UnitOfPrice baseUom) {
 		Payload.Price price = new Payload.Price();
-		price.setNodeID(nodeId);
+		price.setNodeId(nodeId);
 		price.setLevel(level);
 		price.setProductId(article);
 		List<Payload.PriceByCurrency> priceByCurrencies = i2789MessageCreation.createPriceByCurrencyWithMultipleUoms(currency, conditionType, validFrom, validTo, amount );
@@ -189,7 +187,7 @@ public class I2789MessageAssembly {
 
 	private Payload.Price createPriceForCatchweightArticleForSingleUom(String article, String nodeId, PriceEnums.Level level, String currency, PriceEnums.ConditionType conditionType, String validFrom, String validTo, PriceEnums.UnitOfPrice unitOfPrice, String amount, PriceEnums.UnitOfPrice baseUom) {
 		Payload.Price price = new Payload.Price();
-		price.setNodeID(nodeId);
+		price.setNodeId(nodeId);
 		price.setLevel(level);
 		price.setProductId(article);
 		List<Payload.PriceByCurrency> priceByCurrencies = i2789MessageCreation.createPriceByCurrencyForCatchweight(currency, conditionType, validFrom, validTo, unitOfPrice, amount );
@@ -201,7 +199,7 @@ public class I2789MessageAssembly {
 
 	private Payload.Price createPriceForCatchweightArticleForNonKgmBaseUom(String article, String nodeId, PriceEnums.Level level, String currency, PriceEnums.ConditionType conditionType, String validFrom, String validTo, PriceEnums.UnitOfPrice unitOfPrice, String amount, PriceEnums.UnitOfPrice baseUom) {
 		Payload.Price price = new Payload.Price();
-		price.setNodeID(nodeId);
+		price.setNodeId(nodeId);
 		price.setLevel(level);
 		price.setProductId(article);
 		List<Payload.PriceByCurrency> priceByCurrencies = i2789MessageCreation.createPriceByCurrencyForCatchweightForNonKgmBaseUom(currency, conditionType, validFrom, validTo, unitOfPrice, amount );
@@ -213,7 +211,7 @@ public class I2789MessageAssembly {
 
 	private Payload.Price createPriceForMultipleUoms(String article, String nodeId, PriceEnums.Level level, String currency, PriceEnums.ConditionType conditionType, String validFrom, String validTo, PriceEnums.UnitOfPrice unitOfPrice, String amount) {
 		Payload.Price price = new Payload.Price();
-		price.setNodeID(nodeId);
+		price.setNodeId(nodeId);
 		price.setLevel(level);
 		price.setProductId(article);
 		List<Payload.PriceByCurrency> priceByCurrencies = i2789MessageCreation.createPriceByCurrencyWithMultipleUoms(currency, conditionType, validFrom, validTo, amount );
@@ -224,7 +222,7 @@ public class I2789MessageAssembly {
 
 	private Payload.Price createPriceForMultipleUomsForCatchweight(String article, String nodeId, PriceEnums.Level level, String currency, PriceEnums.ConditionType conditionType, String validFrom, String validTo, PriceEnums.UnitOfPrice unitOfPrice, String amount, PriceEnums.UnitOfPrice baseUom) {
 		Payload.Price price = new Payload.Price();
-		price.setNodeID(nodeId);
+		price.setNodeId(nodeId);
 		price.setLevel(level);
 		price.setProductId(article);
 		List<Payload.PriceByCurrency> priceByCurrencies = i2789MessageCreation.createPriceByCurrencyWithMultipleUomsForCatchweight(currency, conditionType, validFrom, validTo, amount );

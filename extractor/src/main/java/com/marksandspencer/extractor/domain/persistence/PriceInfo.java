@@ -41,10 +41,10 @@ public class PriceInfo {
 	private String promotionDescription;
 
 	@JsonProperty
-	private PriceEnums.TPRTYPE tprType;
+	private PriceEnums.TprType tprType;
 
 	@JsonProperty
-	private PriceEnums.TPRDESCRIPTION tprDescription;
+	private PriceEnums.TprDescription tprDescription;
 
 	@JsonProperty
 	private String averageAmount;
@@ -137,19 +137,19 @@ public class PriceInfo {
 		this.promotionDescription = promotionDescription;
 	}
 
-	public PriceEnums.TPRTYPE getTprType() {
+	public PriceEnums.TprType getTprType() {
 		return tprType;
 	}
 
-	public void setTprType(final PriceEnums.TPRTYPE tprType) {
+	public void setTprType(final PriceEnums.TprType tprType) {
 		this.tprType = tprType;
 	}
 
-	public PriceEnums.TPRDESCRIPTION getTprDescription() {
+	public PriceEnums.TprDescription getTprDescription() {
 		return tprDescription;
 	}
 
-	public void setTprDescription(final PriceEnums.TPRDESCRIPTION tprDescription) {
+	public void setTprDescription(final PriceEnums.TprDescription tprDescription) {
 		this.tprDescription = tprDescription;
 	}
 

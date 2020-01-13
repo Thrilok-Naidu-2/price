@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.domain.kafka;
 import java.time.Instant;
 import java.util.List;
 
-public interface PriceMessage extends  BasePriceMessage{
+public interface PriceMessage extends  BasePriceMessage {
 
     String getPriceList();
 

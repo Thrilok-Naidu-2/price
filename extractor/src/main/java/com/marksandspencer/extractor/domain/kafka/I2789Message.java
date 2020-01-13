@@ -14,7 +14,7 @@ import java.util.List;
 @JsonPropertyOrder( {
 		"header",
 		"payload"})
-public class I2789Message implements  BasePriceMessage{
+public class I2789Message implements  BasePriceMessage {
 
 	@JsonProperty("header")
 	private Header header;
@@ -38,15 +38,15 @@ public class I2789Message implements  BasePriceMessage{
 		this.payload = payload;
 	}
 
-	public String getIdocNumber(){
-	return header.getCorrelationId();
+	public String getIdocNumber() {
+		return header.getCorrelationId();
 	}
 
 	public String getPriceList() {
-		return payload.getPrice().getNodeID();
+		return payload.getPrice().getNodeId();
 	}
 
-	public String getMessageId(){
+	public String getMessageId() {
 		return header.getMessageId();
 	}
 
