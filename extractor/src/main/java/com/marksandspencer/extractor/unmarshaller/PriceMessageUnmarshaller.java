@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.unmarshaller;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.I2789Message;
-import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.exception.PriceHandlerException;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
