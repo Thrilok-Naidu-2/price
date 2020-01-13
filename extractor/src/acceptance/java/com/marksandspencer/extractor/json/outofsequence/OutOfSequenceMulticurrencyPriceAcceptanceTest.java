@@ -36,7 +36,7 @@ public class OutOfSequenceMulticurrencyPriceAcceptanceTest extends AbstractPrice
 	public void shouldSaveMessageWithMixedUpCurrencies() throws Exception {
 		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_INITIAL);
 		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES_UPDATED);
-//		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES);
+		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MIXED_UP_CURRENCIES);
 
 		processMessages();
 
