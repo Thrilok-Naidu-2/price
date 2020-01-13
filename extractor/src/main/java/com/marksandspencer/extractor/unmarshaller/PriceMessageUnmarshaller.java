@@ -16,44 +16,43 @@ import java.util.Map;
 @Component
 public class PriceMessageUnmarshaller {
 
-    @Resource(name = "messageClasses")
-    private Map<String, Class> messageClasses;
+	@Resource(name = "messageClasses")
+	private Map<String, Class> messageClasses;
 
-    ObjectMapper objectMapper;
+	ObjectMapper objectMapper;
 
-    @Autowired
-    public PriceMessageUnmarshaller(final ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
-
-
-    public BasePriceMessage unmarshal(final String message, final String topic) {
-        final Class messageClass = getMessageClass(topic);
-
-            if (messageClass.getName().equals("com.marksandspencer.extractor.domain.kafka.I2789Message")) {
-                try {
-
-                 //   String content = ((String) record.value()).toString();
-                    BasePriceMessage basePriceMessage = objectMapper.readValue(message, I2789Message.class);
-                    return basePriceMessage;
-                } catch (Exception e) {
-                    throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid json.", e);
-                }
-            } else {
-                final XStream xStream = XStreamFactory.buildXStream(messageClass);
-                return (BasePriceMessage) xStream.fromXML(message);
-            }
+	@Autowired
+	public PriceMessageUnmarshaller(final ObjectMapper objectMapper) {
+		this.objectMapper = objectMapper;
+	}
 
 
+	public BasePriceMessage unmarshal(final String message, final String topic) {
+		final Class messageClass = getMessageClass(topic);
 
-    }
+		if (messageClass.getName().equals("com.marksandspencer.extractor.domain.kafka.I2789Message")) {
+			try {
 
-    private Class getMessageClass(final String topic) {
-        final Class messageClass = messageClasses.get(topic);
-        if (messageClass == null) {
-            throw new RuntimeException("Message class could not be found for topic: " + topic);
-        }
-        return messageClass;
-    }
+				//   String content = ((String) record.value()).toString();
+				BasePriceMessage basePriceMessage = objectMapper.readValue(message, I2789Message.class);
+				return basePriceMessage;
+			} catch (Exception e) {
+				throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid json.", e);
+			}
+		} else {
+			final XStream xStream = XStreamFactory.buildXStream(messageClass);
+			return (BasePriceMessage) xStream.fromXML(message);
+		}
+
+
+	}
+
+	private Class getMessageClass(final String topic) {
+		final Class messageClass = messageClasses.get(topic);
+		if (messageClass == null) {
+			throw new RuntimeException("Message class could not be found for topic: " + topic);
+		}
+		return messageClass;
+	}
 
 }

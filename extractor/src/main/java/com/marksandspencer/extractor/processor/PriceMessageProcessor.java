@@ -1,13 +1,11 @@
 package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
-import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.exception.ExceptionConstants;
 import com.marksandspencer.extractor.exception.KafkaException;
 import com.marksandspencer.extractor.exception.PriceHandlerException;
 import com.marksandspencer.extractor.parser.BaseGenericPriceParser;
-import com.marksandspencer.extractor.parser.GenericPriceParser;
 import com.marksandspencer.extractor.parser.PriceParserFactory;
 import com.marksandspencer.extractor.unmarshaller.PriceMessageUnmarshaller;
 import org.apache.kafka.clients.consumer.ConsumerRecord;

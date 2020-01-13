@@ -141,8 +141,9 @@ public class Payload {
 		public String currency;
 
 		@JsonProperty("priceInfo")
-		@JsonPropertyDescription("Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price.This is taken from the I2789 payload/price/priceByCurrency/priceInfoList The UoM of the records to be considered is defined by where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat. " +
-				"This derived UoM value is used to select the records in case multiple UoMs are present")
+		@JsonPropertyDescription("Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price."
+				+ "This is taken from the I2789 payload/price/priceByCurrency/priceInfoList The UoM of the records to be considered is defined by where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat. "
+				+ "This derived UoM value is used to select the records in case multiple UoMs are present")
 		@NotNull
 		public PriceInfo priceInfo;
 

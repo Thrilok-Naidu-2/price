@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
-import com.marksandspencer.extractor.domain.kafka.PricedArticle;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
