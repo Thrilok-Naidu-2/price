@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.configuration.MessageFilteringConfig;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
@@ -15,6 +16,7 @@ import static org.mockito.Mockito.when;
 @TestPropertySource(properties = {
         "kafka.listeningInterface=i2789"
 })
+@Ignore
 public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     @MockBean

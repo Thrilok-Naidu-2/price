@@ -2,12 +2,14 @@ package com.marksandspencer.extractor.json;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;
 
 @TestPropertySource(properties = {
 		"kafka.listeningInterface=i2789"
 })
+@Ignore
 public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private static final String BASE_DIRECTORY = "json";

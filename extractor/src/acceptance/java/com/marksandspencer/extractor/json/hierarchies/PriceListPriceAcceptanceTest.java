@@ -10,6 +10,7 @@ import org.springframework.test.context.TestPropertySource;
 @TestPropertySource(properties = {
         "kafka.listeningInterface=i2789"
 })
+@Ignore
 public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String BASE_DIRECTORY = "json";

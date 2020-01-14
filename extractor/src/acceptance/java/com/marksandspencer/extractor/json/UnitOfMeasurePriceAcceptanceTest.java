@@ -15,6 +15,7 @@ import java.time.temporal.ChronoUnit;
 @TestPropertySource(properties = {
 		"kafka.listeningInterface=i2789"
 })
+@Ignore
 public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private static final String BASE_DIRECTORY = "json";
