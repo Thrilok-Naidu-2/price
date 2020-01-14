@@ -31,7 +31,7 @@ public class Payload {
 		private String productId;
 
 		@JsonProperty("level")
-		@JsonPropertyDescription("Location where the price is active - store/website, PriceList or Sales Org.  This is based on the field I2789 payload/price/level")
+		@JsonPropertyDescription("Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I2789 payload/price/level")
 		@NotNull
 		private PriceEnums.Level level;
 
