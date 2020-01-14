@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.kafka.I2789Message;
 import org.mockito.InjectMocks;
 
