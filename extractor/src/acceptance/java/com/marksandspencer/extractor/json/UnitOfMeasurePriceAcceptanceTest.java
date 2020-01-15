@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
 import org.junit.Test;
+import org.junit.Ignore;
 import org.springframework.test.context.TestPropertySource;
 
 import java.time.Instant;
