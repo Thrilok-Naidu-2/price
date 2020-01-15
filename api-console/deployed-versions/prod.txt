@@ -2,9 +2,9 @@
 # Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 #
 # Previous tag:
-# 12-Feb-2019 Nithin updating the api console transactionid in header
-# 1.0.128
-# Date   Name	Reason
 # 07-Mar-2019 Rohiini updating the api console to add average amount
+# 1.0.130
+# Date   Name	Reason
+# 15-JAN-2020 Bibin Price API console has incorrect contract example for DE
 # Deploy tag:
-1.0.130
+1.0.140
