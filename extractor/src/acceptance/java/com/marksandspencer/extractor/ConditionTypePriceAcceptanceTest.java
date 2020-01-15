@@ -1,10 +1,8 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
-import org.junit.Ignore;
 import org.junit.Test;
 
-@Ignore
 public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String BASE_DIRECTORY = "conditionType";
