@@ -13,15 +13,14 @@ import java.time.temporal.ChronoUnit;
 public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 
-    private static final String BASE_DIRECTORY = "outOfSequence";
+    private static final String BASE_DIRECTORY = "json";
 
-    private static final String SUB_DIRECTORY = "/json";
 
-    private static final String FILENAME_PRICES_KGM_UOM = BASE_DIRECTORY + SUB_DIRECTORY + "/sample-price-kgm-uom.json";
+    private static final String FILENAME_PRICES_KGM_UOM = BASE_DIRECTORY + "/sample-price-kgm-uom.json";
 
-    private static final String FILENAME_PRICES_EA_UOM = BASE_DIRECTORY + SUB_DIRECTORY + "/sample-price-ea-uom.json";
+    private static final String FILENAME_PRICES_EA_UOM = BASE_DIRECTORY + "/sample-price-ea-uom.json";
 
-    private static final String FILENAME_PRICES_EA_UOM_ONE = BASE_DIRECTORY + SUB_DIRECTORY + "/sample-price-ea-uom1.json";
+    private static final String FILENAME_PRICES_EA_UOM_ONE = BASE_DIRECTORY + "/sample-price-ea-uom1.json";
 
 
     /* Created Timestamp 2018-01-02T00:00:00
