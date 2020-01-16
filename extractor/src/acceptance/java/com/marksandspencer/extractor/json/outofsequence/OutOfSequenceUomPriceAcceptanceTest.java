@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.json.outofsequence;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;
 
@@ -11,7 +10,6 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 @TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
-@Ignore
 public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 

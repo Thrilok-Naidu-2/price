@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.processor.OutOfSequencePriceUpdateProcessor;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.mockito.Mock;
 import org.springframework.test.context.TestPropertySource;
@@ -21,7 +20,6 @@ import static org.mockito.Mockito.verify;
 @TestPropertySource(properties = {
 		"kafka.listeningInterface=i2789"
 })
-@Ignore
 public class NotOutOfSequenceScenariosTest extends AbstractPriceAcceptanceTest {
 
 
