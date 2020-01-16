@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.json;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
-import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.test.context.TestPropertySource;
 

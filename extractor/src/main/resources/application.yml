@@ -52,7 +52,7 @@ kafka:
     i0165: I0165
     i0036: I0036
   topics: I0020,I2789,I0165,I0036
-  listeningInterface: i2789
+  listeningInterface: i0020
   group: local_priceextractor_01
   handler:
     baseProductUrl: price-service.devk8s.mnsdigital.io
