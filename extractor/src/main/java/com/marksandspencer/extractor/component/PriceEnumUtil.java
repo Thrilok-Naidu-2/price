@@ -14,7 +14,7 @@ public class PriceEnumUtil {
 
 	public static PriceEnums.UnitOfPrice parseUnitOfPrice(final String unitOfPrice) {
 		if (StringUtils.isBlank(unitOfPrice)) {
-			return PriceEnums.UnitOfPrice.NOT_DEFINED;
+			return PriceEnums.UnitOfPrice.UNKNOWN;
 		}
 		try {
 			return PriceEnums.UnitOfPrice.fromValue(unitOfPrice);
@@ -28,6 +28,14 @@ public class PriceEnumUtil {
 			return PriceEnums.ConditionTypeSap.NOT_DEFINED;
 		}
 		return PriceEnums.ConditionTypeSap.fromValue(conditionTypeSap);
+
+	}
+
+	public static PriceEnums.ConditionTypeSapJson parseConditionTypeSapJson(final String conditionType) {
+		if (StringUtils.isBlank(conditionType)) {
+			return PriceEnums.ConditionTypeSapJson.NOT_DEFINED;
+		}
+		return PriceEnums.ConditionTypeSapJson.fromValue(conditionType);
 
 	}
 

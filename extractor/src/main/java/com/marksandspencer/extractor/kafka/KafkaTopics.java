@@ -18,16 +18,21 @@ public class KafkaTopics {
     @Value("#{'${kafka.topic.i0020}'.split(',')}")
     private List<String> i0020;
 
+    @Value("#{'${kafka.topic.i2789}'.split(',')}")
+    private List<String> i2789;
+
     @Value("#{'${kafka.topic.i0165}'.split(',')}")
     private List<String> i0165;
 
     @Value("#{'${kafka.topic.i0036}'.split(',')}")
     private List<String> i0036;
 
+
     public  List<String> getTopics() {
         List<String> topics = new ArrayList<>();
         Map<String, List<String>> topicMap = new HashMap<>();
         topicMap.put("i0020", i0020);
+        topicMap.put("i2789", i2789);
         topicMap.put("i0165", i0165);
         topicMap.put("i0036", i0036);
         topics.addAll(topicMap.get(listeningInterface));

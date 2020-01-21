@@ -73,9 +73,6 @@ public class OutOfSequencePriceIntegrationTest {
     @Value("#{'${kafka.topic.i0020}'.split(',')}")
     private List<String> i0020Topics;
 
-    @Value("#{'${kafka.topic.i0165}'.split(',')}")
-    private List<String> i0165Topics;
-
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 

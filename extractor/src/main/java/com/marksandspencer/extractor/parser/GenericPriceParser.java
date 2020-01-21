@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.component.PriceEnumUtil;
+import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.PriceCondition;
 import com.marksandspencer.extractor.domain.kafka.PriceConditionValue;
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
@@ -31,7 +32,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
-public abstract class GenericPriceParser<T extends PriceMessage> {
+public abstract class GenericPriceParser<T extends BasePriceMessage> implements  BaseGenericPriceParser<T> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -42,7 +43,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		this.cacheLoader = cacheLoader;
 	}
 
-	public List<Price> parse(final T message) {
+	public List<Price> parse(T message) {
 		final List<Price> priceList = new ArrayList<>();
 		final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
 		final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
@@ -55,7 +56,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		for (final PricedArticle pricedArticle : pricedArticleList) {
 			String nodeId = null;
 			try {
-				nodeId = getNodeId(pricedArticle);
+				nodeId = getNodeId(pricedArticle.getSiteNo());
 			} catch (Exception exception) {
 				throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
 			}
@@ -305,7 +306,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		return uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.KGM.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.EA.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.LTR.toString());
 	}
 
-	abstract String getNodeId(final PricedArticle pricedArticle) throws Exception;
+	abstract String getNodeId(final String siteNo) throws Exception;
 
 	abstract LocalDate parseDate(final String date);
 

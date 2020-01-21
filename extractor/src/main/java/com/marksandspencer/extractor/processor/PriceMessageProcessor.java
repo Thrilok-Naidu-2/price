@@ -1,10 +1,11 @@
 package com.marksandspencer.extractor.processor;
 
-import com.marksandspencer.extractor.domain.kafka.PriceMessage;
+import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.exception.ExceptionConstants;
 import com.marksandspencer.extractor.exception.KafkaException;
-import com.marksandspencer.extractor.parser.GenericPriceParser;
+import com.marksandspencer.extractor.exception.PriceHandlerException;
+import com.marksandspencer.extractor.parser.BaseGenericPriceParser;
 import com.marksandspencer.extractor.parser.PriceParserFactory;
 import com.marksandspencer.extractor.unmarshaller.PriceMessageUnmarshaller;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -45,7 +46,7 @@ public class PriceMessageProcessor {
 
     public void processMessage(final ConsumerRecord<?, ?> record) {
         try {
-            PriceMessage message = getMessage(record);
+            BasePriceMessage message = getMessage(record);
 
             logMessageIdAndIDocNumber(message);
 
@@ -66,21 +67,25 @@ public class PriceMessageProcessor {
         }
     }
 
-    public PriceMessage getMessage(final ConsumerRecord<?, ?> record) {
-        PriceMessage message = null;
-        MDC.put("transactionId", UUID.randomUUID().toString());
-        MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
-        MDC.put("topic", record.topic());
+    public BasePriceMessage getMessage(final ConsumerRecord<?, ?> record) throws PriceHandlerException {
+        try {
+            BasePriceMessage message = null;
+            MDC.put("transactionId", UUID.randomUUID().toString());
+            MDC.put("offset", Objects.toString(Long.valueOf(record.offset())));
+            MDC.put("topic", record.topic());
 
-        logger.info("Reading message from Kafka");
-        final String xmlMessage = (String) record.value();
-        message = unmarshaller.unmarshal(xmlMessage, record.topic());
-        logger.info("Message successfully read from Kafka");
+            logger.info("Reading message from Kafka");
+            final String inputMessage = (String) record.value();
+            message = unmarshaller.unmarshal(inputMessage, record.topic());
+            logger.info("Message successfully read from Kafka");
 
-        return message;
+            return message;
+        } catch (Exception e) {
+            throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid json.", e);
+        }
     }
 
-    private void logMessageIdAndIDocNumber(final PriceMessage message) {
+    private void logMessageIdAndIDocNumber(final BasePriceMessage message) {
         String messageId = message.getMessageId();
         if (messageId.isEmpty()) {
             logger.warn("Parsing message. No Message ID found");
@@ -96,10 +101,10 @@ public class PriceMessageProcessor {
         }
     }
 
-    private List<Price> generatePriceListFromMessage(final PriceMessage message, final String topic) {
+    private List<Price> generatePriceListFromMessage(final BasePriceMessage message, final String topic) {
         List<Price> priceList = Collections.emptyList();
         try {
-            final GenericPriceParser parser = priceParserFactory.getParser(topic);
+            final BaseGenericPriceParser parser = priceParserFactory.getParser(topic);
             priceList = parser.parse(message);
             logger.info("Successfully parsed message");
         } catch (Exception exception) {

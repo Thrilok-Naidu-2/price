@@ -113,7 +113,7 @@
 					<PriceActivTime>0000</PriceActivTime>
 					<ValidToDate>20180415</ValidToDate>
 					<PriceDeactivTime>0000</PriceDeactivTime>
-					<MarkDownInd>Y</MarkDownInd>
+					<MarkDownInd>N</MarkDownInd>
 					<UoMConditionValue>
 						<ConditionSign>+</ConditionSign>
 						<Amount>10.00</Amount>

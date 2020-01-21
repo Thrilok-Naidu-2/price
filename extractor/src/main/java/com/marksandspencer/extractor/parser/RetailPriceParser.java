@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
-import com.marksandspencer.extractor.domain.kafka.PricedArticle;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -28,8 +27,7 @@ public class RetailPriceParser extends GenericPriceParser {
     }
 
 
-    protected String getNodeId(final PricedArticle pricedArticle) throws Exception {
-        final String siteNo = pricedArticle.getSiteNo();
+    protected String getNodeId(final String siteNo) throws Exception {
         return m031Service.getPriceListFromSiteRef(siteNo);
     }
 

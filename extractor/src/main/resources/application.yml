@@ -48,9 +48,10 @@ kafka:
   max-poll-records: 1
   topic:
     i0020: I0020
+    i2789: I2789
     i0165: I0165
     i0036: I0036
-  topics: I0020,I0165,I0036
+  topics: I0020,I2789,I0165,I0036
   listeningInterface: i0020
   group: local_priceextractor_01
   handler:
