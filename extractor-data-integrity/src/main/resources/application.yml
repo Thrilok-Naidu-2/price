@@ -65,34 +65,6 @@ mocked:
 
 ---
 
-
-spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0002-shard-0
-      username: esuser
-      database: stage-es-0001
-      authentication-database: admin
-      priceCollectionName: Price_v25
-      priceDataIntegrityResultCollectionName: price-data-integrity-result
-      wholeSalePriceCollectionName: Price_Wholesale_v21
-      port: 27017
-security:
-  azureConn: true
-
-
-kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  topic: I0882
-  group: stage_pricedataintegrityextractor_1
-  concurrency: 2
-  handler:
-    baseProductUrl: dataintegrity-service-stage.dev.platform.mnscorp.net
-
----
 spring:
   profiles: dev
   data:
@@ -118,32 +90,5 @@ kafka:
   concurrency: 2
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
-
----
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      replicaset: prod-es-azure-eun-0001-shard-0
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      priceCollectionName: Price_v2
-      priceDataIntegrityResultCollectionName: price-data-integrity-result
-      wholeSalePriceCollectionName: Price_Wholesale_v2
-      port: 27017
-
-security:
-  azureConn: true
-
-kafka:
-  bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  topic: I0882
-  group: prod_pricedataintegrityextractor_2
-  concurrency: 2
-  handler:
-    baseProductUrl: dataintegrity-service.prod.services.mnscorp.net
 
 ---

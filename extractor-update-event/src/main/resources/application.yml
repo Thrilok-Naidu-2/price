@@ -52,29 +52,6 @@ spring:
       #version: 4.0.2
 ---
 spring:
-  profiles: stage
-  data:
-    mongodb:
-     #host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
-      replicaset: dev-es-azure-eun-0002-shard-0
-      username: esuser
-     # database: stage-es-0001
-     # collectionName: Price_v27
-      authentication-database: admin
-      port: 27017
-security:
-  azureConn: true
-
-
-kafka:
-  # bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
- # topic: AdminPriceLabelUpdate
- # group: Admin_Price_Label_Update_stage
- # timeout: 10000
- # concurrency: 2
-
----
-spring:
   profiles: dev
   data:
     mongodb:
@@ -93,29 +70,6 @@ kafka:
  # bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
  # topic: AdminPriceLabelUpdate_dev
  # group: Admin_Price_Label_Update_dev
- # timeout: 10000
- # concurrency: 2
-
----
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      #host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-01-ycaky.azure.mongodb.net:27017,prod-es-azure-eun-0001-shard-00-02-ycaky.azure.mongodb.net:27017
-      replicaset: prod-es-azure-eun-0001-shard-0
-      username: botman
-      #database: prod-es-0001
-      #collectionName: Price_v2
-      authentication-database: admin
-      port: 27017
-
-security:
-  azureConn: true
-
-kafka:
- # bootstrap-server: prod-eun-kafka-cls-pip-0001.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0002.northeurope.cloudapp.azure.com:9092,prod-eun-kafka-cls-pip-0003.northeurope.cloudapp.azure.com:9092
- # topic: AdminPriceLabelUpdate
- # group: Admin_Price_Label_Update_prod
  # timeout: 10000
  # concurrency: 2
 
