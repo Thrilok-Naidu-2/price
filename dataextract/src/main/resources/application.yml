@@ -87,47 +87,6 @@ dataextract:
 
 ---
 spring:
-  profiles: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0002-shard-0
-      username: esuser
-      database: prod-es-0001
-      retailCollectionName: Price_v7
-      wholesaleCollectionName: Price_Valid_Wholesale
-      CostPriceCollectionName: Price_Cost
-      authentication-database: admin
-      customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      port: 27017
-
-
-security:
-  azureConn: true
-
-processing:
-  parallelPriceExtract:
-    estimatedTimeToCreateInSec: 3600
-
-storage:
-  blob:
-    account:
-      accountName: esstagedataextractblob
-    resourceContext:
-      parallelExtract:
-        containerName: stage-priceextracts
-
-azure:
-  containerinstance:
-    resourceGroupName:  stageaciresourcegroup
-
-dataextract:
-  kubernetes:
-    namespace:  centralservices-staging
-    configFileName: stage-kubeconfig.yaml
-
----
-spring:
   profiles: dev
   data:
     mongodb:
@@ -189,45 +148,6 @@ processing:
 price:
   dataExtractStatusCheckInterval: 125
 
----
-spring:
-  profiles: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      replicaset: prod-es-azure-eun-0001-shard-0
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      retailCollectionName: Price_v12
-      wholesaleCollectionName: Price_Wholesale_v12
-      CostPriceCollectionName: Price_Cost
-      customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      port: 27017
-
-security:
-  azureConn: true
-
-processing:
-  parallelPriceExtract:
-    estimatedTimeToCreateInSec: 3600
-
-storage:
-  blob:
-    account:
-      accountName: esproddataextractblob
-    resourceContext:
-      parallelExtract:
-        containerName: prod-priceextracts
-
-azure:
-  containerinstance:
-    resourceGroupName:  prodaciresourcegroup
-
-dataextract:
-  kubernetes:
-    namespace:  centralservices
-    configFileName: prod-kubeconfig.yaml
 ---
 
 spring:
