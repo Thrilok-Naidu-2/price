@@ -40,7 +40,14 @@ public class PriceInfoBuilder {
 
 	private String promotion;
 
+	private String promotionDescription = "Validate";
+
+	private PriceEnums.TprType tprType = PriceEnums.TprType.TPR_0001;
+
+	private PriceEnums.TprDescription tprDescription = PriceEnums.TprDescription.EXTRA_FREE;
+
 	private static final String PROMOTION_DEFAULT = "0500033780";
+
 
 	public PriceInfoBuilder(final PriceInfo basePriceInfo) {
 		validFrom = basePriceInfo.getValidFrom();
@@ -54,6 +61,9 @@ public class PriceInfoBuilder {
 		markdownIndicator = basePriceInfo.isMarkdownIndicator();
 		conditionTypeSap = basePriceInfo.getConditionTypeSap();
 		promotion = basePriceInfo.getPromotion();
+		promotionDescription = basePriceInfo.getPromotionDescription();
+		tprType = basePriceInfo.getTprType();
+		tprDescription = basePriceInfo.getTprDescription();
 	}
 
 	public PriceInfoBuilder() {
@@ -119,6 +129,21 @@ public class PriceInfoBuilder {
 		return this;
 	}
 
+	public PriceInfoBuilder promotionDescription(final String promotionDescription) {
+		this.promotionDescription = promotionDescription;
+		return this;
+	}
+
+	public PriceInfoBuilder tprType(final PriceEnums.TprType tprType) {
+		this.tprType = tprType;
+		return this;
+	}
+
+	public PriceInfoBuilder tprDescription(final PriceEnums.TprDescription tprDescription) {
+		this.tprDescription = tprDescription;
+		return this;
+	}
+
 	public PriceInfoBuilder averageAmount(final String averageAmount) {
 		this.averageAmount = averageAmount;
 		return this;
@@ -139,7 +164,10 @@ public class PriceInfoBuilder {
 		return amount(new BigDecimal(PriceValues.AMOUNT_TPR))
 				.priceTypeCondition(PriceEnums.ConditionType.TPR)
 				.conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
-				.promotion(promotion);
+				.promotion(promotion)
+				.promotionDescription(promotionDescription)
+				.tprType(tprType)
+				.tprDescription(tprDescription);
 	}
 
 	public PriceInfoBuilder isMulticurrencyPrice() {
@@ -161,6 +189,28 @@ public class PriceInfoBuilder {
 		priceInfo.setMarkdownIndicator(markdownIndicator);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
+		//priceInfo.setAverageAmount(averageAmount);
+		return priceInfo;
+	}
+
+	public PriceInfo buildForTpr() {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(validFrom);
+		priceInfo.setValidTo(validTo);
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(messageId);
+		reconciliationData.setLastUpdated(lastUpdated);
+		reconciliationData.setIdocNumber(idocNumber);
+		priceInfo.setReconciliationData(reconciliationData);
+		priceInfo.setConditionType(priceTypeCondition);
+		priceInfo.setAmount(amount);
+		priceInfo.setUnitQty(unitQty);
+		priceInfo.setMarkdownIndicator(markdownIndicator);
+		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setPromotion(promotion);
+		priceInfo.setPromotionDescription(promotionDescription);
+		priceInfo.setTprType(tprType);
+		priceInfo.setTprDescription(tprDescription);
 		//priceInfo.setAverageAmount(averageAmount);
 		return priceInfo;
 	}
