@@ -37,7 +37,6 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
@@ -227,6 +226,15 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
+	}
+
+	@Test
+	public void shouldGetCurrentPriceWithTprDetails() {
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getBasicTprPrice(DEFAULT_PRICE_ID, nodeId), today));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("tprType", equalTo(PriceEnums.TprType.TPR_0004.value()));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 

@@ -39,7 +39,10 @@ public class BasePriceQueryHelper {
                 + "'markdownIndicator': '$$$mergedPriceInfoList.markdownIndicator',"
                 + "'unitQty': '$$$mergedPriceInfoList.unitQty',"
                 + "'promotion': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotion',null]},'$$$mergedPriceInfoList.promotion','$$REMOVE']},"
-                + "'averageAmount': {'$cond':[{'$ne':['$$$mergedPriceInfoList.averageAmount',null]},'$$$mergedPriceInfoList.averageAmount','$$REMOVE']}"
+                + "'averageAmount': {'$cond':[{'$ne':['$$$mergedPriceInfoList.averageAmount',null]},'$$$mergedPriceInfoList.averageAmount','$$REMOVE']},"
+                + "'promotionDescription': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotionDescription',null]},'$$$mergedPriceInfoList.promotionDescription','$$REMOVE']},"
+                + "'tprType': {'$cond':[{'$ne':['$$$mergedPriceInfoList.tprType',null]},'$$$mergedPriceInfoList.tprType','$$REMOVE']},"
+                + "'tprDescription': {'$cond':[{'$ne':['$$$mergedPriceInfoList.tprDescription',null]},'$$$mergedPriceInfoList.tprDescription','$$REMOVE']}"
                 + "}}}";
     }
 

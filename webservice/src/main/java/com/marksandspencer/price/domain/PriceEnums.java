@@ -178,4 +178,93 @@ public class PriceEnums {
 			return value;
 		}
 	}
+
+	public enum TprType {
+
+		TPR_0001("0001"),
+		TPR_0002("0002"),
+		TPR_0003("0003"),
+		TPR_0004("0004"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, TprType> CONSTANTS = new HashMap<>();
+
+		static {
+			for (TprType tprtype : values()) {
+				CONSTANTS.put(tprtype.value, tprtype);
+			}
+		}
+
+		TprType(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static TprType fromValue(final String value) {
+			final TprType constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+
+	}
+
+	public enum TprDescription {
+
+		EXTRA_FREE("ExtraFree"),
+		GENUINE_TPR("GenuineTPR"),
+		FIXED_PRICE("FixedPrice"),
+		REDUCED_TO_CLEAR("ReducedtoClear"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, TprDescription> CONSTANTS = new HashMap<>();
+
+		static {
+			for (TprDescription tprdescription : values()) {
+				CONSTANTS.put(tprdescription.value, tprdescription);
+			}
+		}
+
+		TprDescription(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static TprDescription fromValue(final String value) {
+			final TprDescription constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+
+	}
+
 }

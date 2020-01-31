@@ -56,6 +56,15 @@ public class Price {
 	@JsonProperty
 	private Boolean markdownIndicator;
 
+	@JsonProperty
+	private String promotionDescription;
+
+	@JsonProperty
+	private PriceEnums.TprType tprType;
+
+	@JsonProperty
+	private PriceEnums.TprDescription tprDescription;
+
 	public String getProductId() {
 		return productId;
 	}
@@ -120,6 +129,30 @@ public class Price {
 		this.markdownIndicator = markdownIndicator;
 	}
 
+	public String getPromotionDescription() {
+		return promotionDescription;
+	}
+
+	public void setPromotionDescription(String promotionDescription) {
+		this.promotionDescription = promotionDescription;
+	}
+
+	public PriceEnums.TprType getTprType() {
+		return tprType;
+	}
+
+	public void setTprType(PriceEnums.TprType tprType) {
+		this.tprType = tprType;
+	}
+
+	public PriceEnums.TprDescription getTprDescription() {
+		return tprDescription;
+	}
+
+	public void setTprDescription(PriceEnums.TprDescription tprDescription) {
+		this.tprDescription = tprDescription;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 
@@ -138,6 +171,9 @@ public class Price {
 				.append(priceByCurrency, price.priceByCurrency)
 				.append(unitOfPrice, price.unitOfPrice)
 				.append(promotion, price.promotion)
+				.append(promotionDescription, price.promotionDescription)
+				.append(tprType, price.tprType)
+				.append(tprDescription, price.tprDescription)
 				.isEquals();
 	}
 
@@ -152,6 +188,9 @@ public class Price {
 				.append(unitOfPrice)
 				.append(promotion)
 				.append(markdownIndicator)
+				.append(promotionDescription)
+				.append(tprType)
+				.append(tprDescription)
 				.toHashCode();
 	}
 
@@ -166,6 +205,9 @@ public class Price {
 				.append("unitOfPrice", unitOfPrice)
 				.append("promotion", promotion)
 				.append("markdownIndicator", markdownIndicator)
+				.append("promotionDescription", promotionDescription)
+				.append("tprType", tprType)
+				.append("tprDescription", tprDescription)
 				.toString();
 	}
 }
