@@ -114,6 +114,34 @@
                               "UNKNOWN",
                               "NotDefined"
                             ]
+                          },
+                          "promotionDescription":{
+                            "description":"Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/promotionDescription",
+                            "type":"string"
+                          },
+                          "tprType":{
+                            "description":"Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprType",
+                            "type":"string",
+                            "enum":[
+                              "0001",
+                              "0002",
+                              "0003",
+                              "0004",
+                              "NotDefined"
+
+                            ]
+                          },
+                          "tprDescription":{
+                            "description":"Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprDescription",
+                            "type":"string",
+                            "enum":[
+                              "ExtraFree",
+                              "GenuineTPR",
+                              "FixedPrice",
+                              "ReducedtoClear",
+                              "NotDefined"
+
+                            ]
                           }
                         },
                         "required": [
