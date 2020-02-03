@@ -40,7 +40,7 @@ public class StorePriceFactory extends AbstractPriceFactory {
     public static Price buildTprPrice() {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildTprStorePrice(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018,
                 new PriceInfoBuilder().isStorePrice().promotion(PriceValues.PROMOTION).promotionDescription(PriceValues.PROMOTION_DESC)
-                        .tprType(PriceEnumUtil.parseTPRType(PriceValues.TPR_TYPE)).tprDescription(PriceEnumUtil.parseTPRDescription(PriceValues.TPR_DESC)).idocNumber(null).buildForTpr()
+                        .tprType(PriceEnumUtil.parseTprType(PriceValues.TPR_TYPE)).tprDescription(PriceEnumUtil.parseTprDescription(PriceValues.TPR_DESC)).idocNumber(null).buildForTpr()
         );
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
