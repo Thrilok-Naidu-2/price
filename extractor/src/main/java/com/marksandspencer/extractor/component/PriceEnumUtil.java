@@ -31,5 +31,27 @@ public class PriceEnumUtil {
 
 	}
 
+	public static PriceEnums.TprType parseTPRType(final String tprType) {
+		if (StringUtils.isBlank(tprType)) {
+			return PriceEnums.TprType.NOT_DEFINED;
+		}
+		try {
+			return PriceEnums.TprType.fromValue(tprType);
+		} catch (final IllegalArgumentException ex) {
+			return PriceEnums.TprType.NOT_DEFINED;
+		}
+	}
+
+	public static PriceEnums.TprDescription parseTPRDescription(final String tprDesc) {
+		if (StringUtils.isBlank(tprDesc)) {
+			return PriceEnums.TprDescription.NOT_DEFINED;
+		}
+		try {
+			return PriceEnums.TprDescription.fromValue(tprDesc);
+		} catch (final IllegalArgumentException ex) {
+			return PriceEnums.TprDescription.NOT_DEFINED;
+		}
+	}
+
 
 }

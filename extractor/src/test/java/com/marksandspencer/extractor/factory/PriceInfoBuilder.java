@@ -189,6 +189,9 @@ public class PriceInfoBuilder {
 		priceInfo.setMarkdownIndicator(markdownIndicator);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
+		priceInfo.setPromotionDescription(null);
+		priceInfo.setTprType(PriceEnums.TprType.NOT_DEFINED);
+		priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
 		//priceInfo.setAverageAmount(averageAmount);
 		return priceInfo;
 	}

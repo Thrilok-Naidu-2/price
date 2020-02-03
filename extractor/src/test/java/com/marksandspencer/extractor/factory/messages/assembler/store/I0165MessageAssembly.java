@@ -88,6 +88,11 @@ public class I0165MessageAssembly {
 		conditionData.put("currencyKey", PriceValues.CURRENCY);
 		conditionData.put("quantity", PriceValues.QUANTITY);
 		conditionData.put("promotion", PriceValues.PROMOTION);
+		conditionData.put("promotionDescription", PriceValues.PROMOTION);
+		conditionData.put("tprType", PriceValues.PROMOTION);
+		conditionData.put("tprDescription", PriceValues.PROMOTION);
+
+
 
 		final List<Map<String, String>> conditionDataList = new ArrayList<>();
 		conditionDataList.add(conditionData);

@@ -191,6 +191,15 @@ public final class PriceValues {
 
     public static final String PROMOTION_2 = "0500033781";
 
+    public static final String PROMOTION_DESC = "Test Description for I165 TPR fields";
+
+    public static final String TPR_TYPE = "0001";
+
+    public static final String TPR_DESC = "ExtraFree";
+
+
+
+
     private PriceValues() {}
 
 }

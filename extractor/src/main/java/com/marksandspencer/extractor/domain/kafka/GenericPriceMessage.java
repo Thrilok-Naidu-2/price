@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.domain.kafka;
 
 
+import com.marksandspencer.extractor.component.PriceEnumUtil;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.thoughtworks.xstream.annotations.XStreamAlias;
 import com.thoughtworks.xstream.annotations.XStreamImplicit;
 
@@ -204,6 +206,18 @@ public class GenericPriceMessage implements PriceMessage {
             this.promotion = promotion;
         }
 
+        public String getPromotionDescription() {
+            return null;
+        }
+
+        public String getTprType() {
+            return PriceEnums.TprType.NOT_DEFINED.value();
+        }
+
+        public String getTprDescription() {
+            return PriceEnums.TprDescription.NOT_DEFINED.value();
+        }
+
     }
 
     @XStreamAlias("UoMConditionValue")
@@ -366,4 +380,6 @@ public class GenericPriceMessage implements PriceMessage {
 		}
 
 	}
+
+
 }
