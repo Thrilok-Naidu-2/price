@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory.messages;
 
+import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
@@ -10,6 +11,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.utils.datetime.InstantUtils;
+import com.microsoft.azure.management.appservice.implementation.ProcessModuleInfoInner;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -33,6 +35,9 @@ public class I0165PriceFactory {
     private static final String SAP_SITE_CODE = "2148";
 
     private static final String CURRENCY = "GBP";
+
+    private static final String PROMO_DESC = "Validate";
+
 
     private static int UNIT_QTY = 1;
 
@@ -65,9 +70,10 @@ public class I0165PriceFactory {
         priceInfo.setAmount(new BigDecimal(13.00).setScale(2));
         priceInfo.setReconciliationData(reconciliationDataVka0());
         priceInfo.setPromotion(PriceValues.PROMOTION);
-
+        priceInfo.setPromotionDescription(PROMO_DESC);
         priceInfoList.add(priceInfo);
-
+        priceInfo.setTprType(PriceEnumUtil.parseTprType(PriceValues.TPR_TYPE));
+        priceInfo.setTprDescription(PriceEnumUtil.parseTprDescription(PriceValues.TPR_DESC));
         return priceInfoList;
     }
 
@@ -95,6 +101,9 @@ public class I0165PriceFactory {
         priceInfo.setAmount(new BigDecimal(13.00).setScale(2));
         priceInfo.setReconciliationData(reconciliationDataVka0());
         priceInfo.setPromotion(PriceValues.PROMOTION);
+        priceInfo.setPromotionDescription(PROMO_DESC);
+        priceInfo.setTprType(PriceEnumUtil.parseTprType(PriceValues.TPR_TYPE));
+        priceInfo.setTprDescription(PriceEnumUtil.parseTprDescription(PriceValues.TPR_DESC));
         priceInfoList.add(priceInfo);
 
         return priceInfoList;

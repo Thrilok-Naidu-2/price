@@ -35,7 +35,7 @@ public class DeactivatedTprProcessingAcceptanceTest extends AbstractPriceAccepta
 
         processMessages();
 
-        expect(ConditionTypePriceFactory.buildPriceAfterSingleDeactivatedTpr());
+        expect(ConditionTypePriceFactory.buildPriceAfterSingleDeactivatedTprWithTprInfo());
 
         assertActualIsExpected();
     }

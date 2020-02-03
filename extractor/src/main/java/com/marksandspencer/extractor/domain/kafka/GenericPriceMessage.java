@@ -157,6 +157,15 @@ public class GenericPriceMessage implements PriceMessage {
         @XStreamAlias("Promotion")
         private String promotion;
 
+        @XStreamAlias("PromotionDescription")
+        private String promotionDescription;
+
+        @XStreamAlias("TprDescription")
+        private String tprDescription;
+
+        @XStreamAlias("TprType")
+        private String tprType;
+
         public String getConditionType() {
             return conditionType;
         }
@@ -206,16 +215,40 @@ public class GenericPriceMessage implements PriceMessage {
         }
 
         public String getPromotionDescription() {
-            return null;
+            return promotionDescription;
+        }
+
+        public void setPromotionDescription(final String promotionDescription) {
+            this.promotionDescription = promotionDescription;
         }
 
         public String getTprType() {
-            return PriceEnums.TprType.NOT_DEFINED.value();
+            return tprType;
+        }
+
+        public void setTprType(final String tprType) {
+            this.tprType = tprType;
         }
 
         public String getTprDescription() {
-            return PriceEnums.TprDescription.NOT_DEFINED.value();
+            return tprDescription;
         }
+
+        public void setTprDescription(final String tprDescription) {
+            this.tprDescription = tprDescription;
+        }
+
+        //        public String getPromotionDescription() {
+//            return null;
+//        }
+//
+//        public String getTprType() {
+//            return PriceEnums.TprType.NOT_DEFINED.value();
+//        }
+//
+//        public String getTprDescription() {
+//            return PriceEnums.TprDescription.NOT_DEFINED.value();
+//        }
 
     }
 

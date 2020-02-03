@@ -54,10 +54,12 @@ public class PriceArranger {
         List<PriceInfo> pastAndCurrentPromotionsInLowPriorityList = lowPriorityPriceInfoList.stream().filter(priceInfo -> !DateUtils.parseLocalDateToInstant(priceInfo.getValidFrom()).isAfter(createdTimeStamp)).collect(Collectors.toList());
         if (!highPriorityPriceInfoList.isEmpty()) {
             mergedPriceInfoList.addAll(highPriorityPriceInfoList);
+            List<PriceInfo> pastPromotionsNotInHighPriorityList = pastAndCurrentPromotionsInLowPriorityList.stream().filter(priceInfo -> !highPriorityPriceInfoList.contains(priceInfo)).collect(Collectors.toList());
+
             List<PriceInfo> futurePromotionsInLowPriorityList = lowPriorityPriceInfoList.stream().filter(priceInfo -> DateUtils.parseLocalDateToInstant(priceInfo.getValidFrom()).isAfter(createdTimeStamp)).collect(Collectors.toList());
 
             List<PriceInfo> promotionsMatchingWithHighPriorityList = futurePromotionsInLowPriorityList.stream().filter(priceInfo -> highPriorityPriceInfoList.contains(priceInfo)).collect(Collectors.toList());
-            promotionsMatchingWithHighPriorityList.addAll(pastAndCurrentPromotionsInLowPriorityList);
+            promotionsMatchingWithHighPriorityList.addAll(pastPromotionsNotInHighPriorityList);
 
             final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(promotionsMatchingWithHighPriorityList, highPriorityPriceInfoList, shouldKeepFutureTimeSlots);
             mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);

@@ -33,7 +33,7 @@ public class PriceEnumUtil {
 
 	public static PriceEnums.TprType parseTprType(final String tprType) {
 		if (StringUtils.isBlank(tprType)) {
-			return PriceEnums.TprType.NOT_DEFINED;
+			return null;
 		}
 		try {
 			return PriceEnums.TprType.fromValue(tprType);
@@ -44,7 +44,7 @@ public class PriceEnumUtil {
 
 	public static PriceEnums.TprDescription parseTprDescription(final String tprDesc) {
 		if (StringUtils.isBlank(tprDesc)) {
-			return PriceEnums.TprDescription.NOT_DEFINED;
+			return null;
 		}
 		try {
 			return PriceEnums.TprDescription.fromValue(tprDesc);
