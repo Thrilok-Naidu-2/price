@@ -60,8 +60,8 @@ public class PriceInfoFactory {
         priceInfo.setMarkdownIndicator(false);
         priceInfo.setPromotion("0500033780");
         priceInfo.setAverageAmount("120.3");
-        priceInfo.setTprType(PriceEnums.TprType.TPR_0004);
-        priceInfo.setTprDescription(PriceEnums.TprDescription.EXTRA_FREE);
+        priceInfo.setTprType("0004");
+        priceInfo.setTprDescription(PriceEnums.TprDescription.ExtraFree);
         priceInfo.setPromotionDescription("PromotionDescription");
         return priceInfo;
     }

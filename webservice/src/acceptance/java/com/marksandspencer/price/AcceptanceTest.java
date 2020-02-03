@@ -234,7 +234,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getBasicTprPrice(DEFAULT_PRICE_ID, nodeId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("tprType", equalTo(PriceEnums.TprType.TPR_0004.value()));
+				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("tprType", equalTo("0004"));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 

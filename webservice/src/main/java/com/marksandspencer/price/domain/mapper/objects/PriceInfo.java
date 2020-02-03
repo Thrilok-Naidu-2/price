@@ -68,7 +68,7 @@ public class PriceInfo {
 	private String promotionDescription;
 
 	@JsonProperty
-	private PriceEnums.TprType tprType;
+	private String tprType;
 
 	@JsonProperty
 	private PriceEnums.TprDescription tprDescription;
@@ -170,11 +170,11 @@ public class PriceInfo {
 		this.promotionDescription = promotionDescription;
 	}
 
-	public PriceEnums.TprType getTprType() {
+	public String getTprType() {
 		return tprType;
 	}
 
-	public void setTprType(PriceEnums.TprType tprType) {
+	public void setTprType(String tprType) {
 		this.tprType = tprType;
 	}
 
