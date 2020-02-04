@@ -214,7 +214,7 @@ public class PriceInfoBuilder {
 		priceInfo.setPromotionDescription(promotionDescription);
 		priceInfo.setTprType(tprType);
 		priceInfo.setTprDescription(tprDescription);
-		//priceInfo.setAverageAmount(averageAmount);
+		// priceInfo.setAverageAmount(averageAmount);
 		return priceInfo;
 	}
 
