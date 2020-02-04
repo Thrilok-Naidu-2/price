@@ -189,6 +189,9 @@ public class PriceInfoBuilder {
 		priceInfo.setMarkdownIndicator(markdownIndicator);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
+		//priceInfo.setPromotionDescription(null);
+	//	priceInfo.setTprType(PriceEnums.TprType.NOT_DEFINED);
+	//	priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
 		//priceInfo.setAverageAmount(averageAmount);
 		return priceInfo;
 	}
@@ -232,6 +235,9 @@ public class PriceInfoBuilder {
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
 		priceInfo.setAverageAmount(averageAmount);
+//		priceInfo.setPromotionDescription(null);
+//		priceInfo.setTprType(PriceEnums.TprType.NOT_DEFINED);
+//		priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
 		return priceInfo;
 	}
 
@@ -250,6 +256,9 @@ public class PriceInfoBuilder {
 		priceInfo.setUnitQty(unitQty);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
+		priceInfo.setPromotionDescription(null);
+		priceInfo.setTprType(PriceEnums.TprType.NOT_DEFINED);
+		priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
 
 		return priceInfo;
 	}
@@ -268,7 +277,9 @@ public class PriceInfoBuilder {
 		priceInfo.setUnitQty(unitQty);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
-
+		priceInfo.setPromotionDescription(null);
+		priceInfo.setTprType(PriceEnums.TprType.NOT_DEFINED);
+		priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
 		return priceInfo;
 	}
 

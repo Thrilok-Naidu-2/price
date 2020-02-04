@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory.price;
 
+import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
@@ -19,12 +20,12 @@ public class StorePriceFactory extends AbstractPriceFactory {
     }
 
     public static Price buildPriceWithoutMergedPriceInfo() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTpr().build());
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTpr().buildForTpr());
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }
 
     public static Price buildPriceWithAverageAmount() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().averageAmount(AVERAGE_AMOUNT).isStorePrice().isTpr().build());
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().averageAmount(AVERAGE_AMOUNT).isStorePrice().isTpr().buildForTpr());
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
     }
 
@@ -32,6 +33,14 @@ public class StorePriceFactory extends AbstractPriceFactory {
         final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyStorePriceHierarchyWithVkA0(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
                 new PriceInfoBuilder().isStorePrice().promotion(PriceValues.PROMOTION).idocNumber(null).build(),
                 new PriceInfoBuilder().isStorePrice().promotion(PriceValues.PROMOTION).isMulticurrencyPrice().idocNumber(null).build()
+        );
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+    }
+
+    public static Price buildTprPrice() {
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildTprStorePrice(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+                new PriceInfoBuilder().isStorePrice().promotion(PriceValues.PROMOTION).promotionDescription(PriceValues.PROMOTION_DESC)
+                        .tprType(PriceEnumUtil.parseTprType(PriceValues.TPR_TYPE)).tprDescription(PriceEnumUtil.parseTprDescription(PriceValues.TPR_DESC)).idocNumber(null).buildForTpr()
         );
         return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
     }

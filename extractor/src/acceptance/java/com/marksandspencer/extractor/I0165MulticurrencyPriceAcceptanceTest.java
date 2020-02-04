@@ -11,12 +11,24 @@ public class I0165MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptan
 
     private static final String FILENAME_PRICES_MULTIPLE_PRICES_STORE = "store-price-multiple-currencies.xml";
 
+    private static final String FILENAME_PRICES_STORE_TPR = "store-price-tpr.xml";
+
     @Test
     public void shouldSaveStorePriceMessageWithMultipleCurrencies() throws Exception {
         addMessageFromFile(i0165Topics.get(0), FILENAME_PRICES_MULTIPLE_PRICES_STORE);
         processMessages();
 
         expect(StorePriceFactory.buildMulticurrencyPrice());
+
+        assertActualIsExpected();
+    }
+
+    @Test
+    public void shouldSaveStorePriceMessageWithTPRFields() throws Exception {
+        addMessageFromFile(i0165Topics.get(0), FILENAME_PRICES_STORE_TPR);
+        processMessages();
+
+        expect(StorePriceFactory.buildTprPrice());
 
         assertActualIsExpected();
     }

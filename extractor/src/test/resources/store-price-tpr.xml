@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mns:MnSDocument xmlns:mns="http://www.marksandspencer.com/common/envelope/v2">
+    <mns:Header>
+        <EnvelopeVersion>2.0</EnvelopeVersion>
+        <Language>en-GB</Language>
+        <MessageId>a6627ad380d611e7a52700001a761956</MessageId>
+        <CorrelationId />
+        <CreatedTimestamp>2018-01-01T00:00:00Z</CreatedTimestamp>
+        <SequenceId>0</SequenceId>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I165</InterfaceId>
+        <InterfaceName>Food Temporary Price Reductions Distribution</InterfaceName>
+        <PayloadName>Food TPR Update</PayloadName>
+        <BatchMessageCount>1</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+        <mns:Filter>
+            <Level1 />
+            <Level2>/PROM/SAP/I165</Level2>
+        </mns:Filter>
+    </mns:Header>
+    <mns:Payload>
+        <mns:Pricing>
+            <Article>
+                <SiteNo>0000002148</SiteNo>
+                <ArticleNo>000000060121084006</ArticleNo>
+                <ValidFromDate>2020-01-31</ValidFromDate>
+                <LangKey>E</LangKey>
+                <LangCode>EN</LangCode>
+                <AssortmentTypeInd>B</AssortmentTypeInd>
+                <ArticleType>Z004</ArticleType>
+                <MerchandiseCat>A12020101</MerchandiseCat>
+                <ArticleCat>00</ArticleCat>
+                <BaseUOM>EA</BaseUOM>
+                <PriceBandCat>Z2</PriceBandCat>
+                <PricePeriod>0</PricePeriod>
+                <PeriodInd>D</PeriodInd>
+                <AssortListChangeInd>DIRC</AssortListChangeInd>
+                <UOM>
+                    <StdUOM>DIS</StdUOM>
+                    <OrderToBaseUnitNumer>1</OrderToBaseUnitNumer>
+                    <OrderToBaseUnitDenom>1</OrderToBaseUnitDenom>
+                    <Length>1.000</Length>
+                    <Height>1.000</Height>
+                    <Width>1.000</Width>
+                    <UOD>CMT</UOD>
+                    <Volume>1.000</Volume>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUOM>KGM</WeightUOM>
+                </UOM>
+                <UOM>
+                    <StdUOM>EA</StdUOM>
+                    <OrderToBaseUnitNumer>1</OrderToBaseUnitNumer>
+                    <OrderToBaseUnitDenom>1</OrderToBaseUnitDenom>
+                    <Length>1.000</Length>
+                    <Height>1.000</Height>
+                    <Width>1.000</Width>
+                    <UOD>CMT</UOD>
+                    <Volume>1.000</Volume>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUOM>KGM</WeightUOM>
+                    <ProductCode>
+                        <IntlArticleNo>146173</IntlArticleNo>
+                        <IntlArticleNoCat>Z2</IntlArticleNoCat>
+                        <MainIntlArticleInd>X</MainIntlArticleInd>
+                    </ProductCode>
+                    <Promotion>
+                        <ConditionType>VKA0</ConditionType>
+                        <PromoNo>0500033780</PromoNo>
+                        <ValidFromDate>2018-01-01</ValidFromDate>
+                        <ValidToDate>9999-12-31</ValidToDate>
+                        <ValidFromTime>0000</ValidFromTime>
+                        <ValidToTime>0000</ValidToTime>
+                        <TPRtype>0001</TPRtype>
+                        <TPRtypeDescription>ExtraFree</TPRtypeDescription>
+                        <PromotionDescription>Test Description for I165 TPR fields</PromotionDescription>
+                        <Price>
+                            <SellingPrice>30.00</SellingPrice>
+                            <ConditionPricingUnit>1</ConditionPricingUnit>
+                            <CurrencyCode>GBP</CurrencyCode>
+                        </Price>
+                    </Promotion>
+                    <Characteristics>
+                        <LangKey>E</LangKey>
+                        <TextID>02</TextID>
+                        <ArticleDescUnit>BRONZE TURK MED</ArticleDescUnit>
+                        <LangCode>EN</LangCode>
+                    </Characteristics>
+                </UOM>
+                <UOM>
+                    <StdUOM>O01</StdUOM>
+                    <OrderToBaseUnitNumer>3</OrderToBaseUnitNumer>
+                    <OrderToBaseUnitDenom>1</OrderToBaseUnitDenom>
+                    <Length>0.000</Length>
+                    <Height>0.000</Height>
+                    <Width>0.000</Width>
+                    <Volume>0.000</Volume>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUOM>KGM</WeightUOM>
+                </UOM>
+                <POS />
+                <SalesOrganisation />
+            </Article>
+        </mns:Pricing>
+    </mns:Payload>
+</mns:MnSDocument>

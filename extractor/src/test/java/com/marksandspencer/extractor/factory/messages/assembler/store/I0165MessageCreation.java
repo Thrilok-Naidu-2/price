@@ -46,6 +46,9 @@ public class I0165MessageCreation {
 			promotion.setValidFromDate(values.get("fromDate"));
 			promotion.setValidToDate(values.get("toDate"));
 			promotion.setPromotion(values.get("promotion"));
+			promotion.setPromotionDescription(values.get("promotionDescription"));
+			promotion.setTprType(values.get("tprType"));
+			promotion.setTprDescription(values.get("tprDescription"));
 			promotion.setPrices(createPrices(values.get("amount"), values.get("currencyKey"), values.get("quantity")));
 			promotionList.add(promotion);
 		}

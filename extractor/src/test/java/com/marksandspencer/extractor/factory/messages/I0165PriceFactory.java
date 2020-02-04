@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory.messages;
 
+import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
@@ -34,6 +35,9 @@ public class I0165PriceFactory {
 
     private static final String CURRENCY = "GBP";
 
+    private static final String PROMO_DESC = "Validate";
+
+
     private static int UNIT_QTY = 1;
 
     public static Price buildPrice() {
@@ -65,9 +69,10 @@ public class I0165PriceFactory {
         priceInfo.setAmount(new BigDecimal(13.00).setScale(2));
         priceInfo.setReconciliationData(reconciliationDataVka0());
         priceInfo.setPromotion(PriceValues.PROMOTION);
-
+        priceInfo.setPromotionDescription(PROMO_DESC);
         priceInfoList.add(priceInfo);
-
+        priceInfo.setTprType(PriceEnumUtil.parseTprType(PriceValues.TPR_TYPE));
+        priceInfo.setTprDescription(PriceEnumUtil.parseTprDescription(PriceValues.TPR_DESC));
         return priceInfoList;
     }
 
@@ -95,6 +100,9 @@ public class I0165PriceFactory {
         priceInfo.setAmount(new BigDecimal(13.00).setScale(2));
         priceInfo.setReconciliationData(reconciliationDataVka0());
         priceInfo.setPromotion(PriceValues.PROMOTION);
+        priceInfo.setPromotionDescription(PROMO_DESC);
+        priceInfo.setTprType(PriceEnumUtil.parseTprType(PriceValues.TPR_TYPE));
+        priceInfo.setTprDescription(PriceEnumUtil.parseTprDescription(PriceValues.TPR_DESC));
         priceInfoList.add(priceInfo);
 
         return priceInfoList;
