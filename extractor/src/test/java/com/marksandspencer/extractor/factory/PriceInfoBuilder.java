@@ -214,7 +214,7 @@ public class PriceInfoBuilder {
 		priceInfo.setPromotionDescription(promotionDescription);
 		priceInfo.setTprType(tprType);
 		priceInfo.setTprDescription(tprDescription);
-		// priceInfo.setAverageAmount(averageAmount);
+		//priceInfo.setAverageAmount(averageAmount);
 		return priceInfo;
 	}
 
@@ -282,7 +282,6 @@ public class PriceInfoBuilder {
 		priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
 		return priceInfo;
 	}
-
 
 	public PriceInfoBuilder isZmspPrice() {
 		return amount(new BigDecimal(PriceValues.AMOUNT))
