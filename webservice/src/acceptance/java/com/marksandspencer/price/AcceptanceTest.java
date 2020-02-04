@@ -72,6 +72,8 @@ public class AcceptanceTest {
 
 	private String path = "";
 
+	private static final String slash = "/";
+
 	private String currentServiceUri = "currentRetailPrice/";
 
 	private String currentPricePath = "";
@@ -93,6 +95,8 @@ public class AcceptanceTest {
 	private final String nodeId = "2002";
 
     private final String NODEID_21 = "/21";
+
+	private final String NODEID_01 = "01";
 
     private final String minPriceNodeId = "A9";
 
@@ -149,7 +153,7 @@ public class AcceptanceTest {
 		final UserConfig.User user = userConfig.getUser();
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
-		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + "/" + nodeId;
+		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + slash + nodeId;
 		priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
         priceListByLastUpdatedDatePath = baseUrl + port + priceServiceUri + priceListByLastUpdatedUri + "?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
@@ -212,7 +216,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldGetPriceForZmspConditionType() {
-		final String path = baseUrl + port + priceServiceUri + "minPrice/" + productId + "/" + level + "/" + minPriceNodeId;
+		final String path = baseUrl + port + priceServiceUri + "minPrice/" + productId + slash + level + slash + minPriceNodeId;
 		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, minPriceNodeId, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceWithConditionTypeZmsp(productId)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -236,6 +240,16 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("tprType", equalTo("0004"));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
+	}
+
+	@Test
+	public void shouldGetPriceForPriceListWithTprDetails() {
+		final String path = baseUrl + port + priceServiceUri + "retailPrice/" + productId + slash + level + slash + NODEID_01;
+		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListTprPrice(productId)));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].tprType", equalTo("0004"));
+		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 	@Test

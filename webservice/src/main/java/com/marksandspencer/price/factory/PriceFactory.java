@@ -29,6 +29,8 @@ public class PriceFactory {
 
 	private static final String NODE_ID_STORE = "1234";
 
+	private static final String NODE_ID_01 = "01";
+
 	private static final String DATE_FORMAT = "dd/M/yyyy";
 
     private static final String PRODUCT1 = "000000022492447002";
@@ -156,6 +158,22 @@ public class PriceFactory {
 
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static RetailPrice getPriceListTprPrice(final String productId) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createTprPriceByUnitOfPriceForSingleCurrency();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, NODE_ID_01);
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceHierarchy);
