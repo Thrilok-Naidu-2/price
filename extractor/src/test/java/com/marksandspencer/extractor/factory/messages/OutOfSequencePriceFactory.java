@@ -1734,7 +1734,7 @@ public class OutOfSequencePriceFactory {
 		final PriceInfo priceInfo2018 = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2018)
 				.validTo(PriceValues.END_OF_2018)
-				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2018)
+				.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2020)
 				.isTpr()
 				.build();
 
@@ -1865,6 +1865,7 @@ public class OutOfSequencePriceFactory {
 						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
 						.build()
 		);
+
 		List<PriceInfo> vkp0PriceInfoList = new ArrayList<>();
 
 
@@ -1890,18 +1891,21 @@ public class OutOfSequencePriceFactory {
 						.build()
 		);
 
+		vka0PriceInfoList = new ArrayList<>();
+
+
 		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(
 				new PriceInfoBuilder()
 						.validFrom(PriceValues.START_OF_2017)
 						.validTo(PriceValues.END_OF_2017)
 						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
 						.build(),
-				new PriceInfoBuilder()
-						.validFrom(PriceValues.START_OF_2018)
-						.validTo(PriceValues.END_OF_2018)
-						.isTpr()
-						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
-						.build(),
+//				new PriceInfoBuilder()
+//						.validFrom(PriceValues.START_OF_2018)
+//						.validTo(PriceValues.END_OF_2018)
+//						.isTpr()
+//						.lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017)
+//						.build(),
 				new PriceInfoBuilder()
 						.validFrom(PriceValues.START_OF_2019)
 						.validTo(PriceValues.END_OF_2019)
