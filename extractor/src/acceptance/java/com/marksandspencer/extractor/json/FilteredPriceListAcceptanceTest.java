@@ -14,7 +14,7 @@ import static org.mockito.Mockito.when;
 
 @TestPropertySource(properties = {
         "kafka.listeningInterface=i2789"
-})
+        })
 public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     @MockBean

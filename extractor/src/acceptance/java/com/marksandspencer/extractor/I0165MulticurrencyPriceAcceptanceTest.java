@@ -24,7 +24,7 @@ public class I0165MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptan
     }
 
     @Test
-    public void shouldSaveStorePriceMessageWithTPRFields() throws Exception {
+    public void shouldSaveStorePriceMessageWithTprFields() throws Exception {
         addMessageFromFile(i0165Topics.get(0), FILENAME_PRICES_STORE_TPR);
         processMessages();
 

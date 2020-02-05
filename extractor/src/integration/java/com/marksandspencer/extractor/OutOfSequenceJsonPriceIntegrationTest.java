@@ -64,8 +64,8 @@ public class OutOfSequenceJsonPriceIntegrationTest {
     private static String articleNo = "000000060121084006";
 
     private static final String BASE_DIRECTORY = "outOfSequence";
-    private static final String JSON_SUB_DIRECTORY = "/json";
 
+    private static final String JSON_SUB_DIRECTORY = "/json";
 
     private final String priceListPriceMessage = BASE_DIRECTORY + JSON_SUB_DIRECTORY + "/sample-price-out-of-sequence-pricelist.json";
 

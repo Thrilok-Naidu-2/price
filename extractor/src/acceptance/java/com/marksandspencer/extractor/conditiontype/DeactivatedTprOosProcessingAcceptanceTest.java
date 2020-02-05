@@ -1,10 +1,8 @@
 package com.marksandspencer.extractor.conditiontype;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
-import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
-import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
