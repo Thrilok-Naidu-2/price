@@ -3,15 +3,13 @@ package com.marksandspencer.extractor.json.conditiontype;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
-import com.marksandspencer.extractor.repository.PriceRepository;
 import org.junit.Before;
 import org.junit.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.TestPropertySource;
 
 @TestPropertySource(properties = {
         "kafka.listeningInterface=i2789"
-})
+        })
 public class DeactivatedTprProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String BASE_DIRECTORY = "json";

@@ -1,13 +1,12 @@
 package com.marksandspencer.extractor.factory.messages;
 
-import com.marksandspencer.extractor.component.PriceEnumUtil;
-import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.utils.datetime.InstantUtils;
@@ -71,8 +70,8 @@ public class I0165PriceFactory {
         priceInfo.setPromotion(PriceValues.PROMOTION);
         priceInfo.setPromotionDescription(PROMO_DESC);
         priceInfoList.add(priceInfo);
-        priceInfo.setTprType(PriceEnumUtil.parseTprType(PriceValues.TPR_TYPE));
-        priceInfo.setTprDescription(PriceEnumUtil.parseTprDescription(PriceValues.TPR_DESC));
+        priceInfo.setTprType(PriceValues.TPR_TYPE);
+        priceInfo.setTprDescription(PriceValues.TPR_DESC);
         return priceInfoList;
     }
 
@@ -101,8 +100,8 @@ public class I0165PriceFactory {
         priceInfo.setReconciliationData(reconciliationDataVka0());
         priceInfo.setPromotion(PriceValues.PROMOTION);
         priceInfo.setPromotionDescription(PROMO_DESC);
-        priceInfo.setTprType(PriceEnumUtil.parseTprType(PriceValues.TPR_TYPE));
-        priceInfo.setTprDescription(PriceEnumUtil.parseTprDescription(PriceValues.TPR_DESC));
+        priceInfo.setTprType(PriceValues.TPR_TYPE);
+        priceInfo.setTprDescription(PriceValues.TPR_DESC);
         priceInfoList.add(priceInfo);
 
         return priceInfoList;
