@@ -29,6 +29,8 @@ public class PriceFactory {
 
 	private static final String NODE_ID_STORE = "1234";
 
+	private static final String NODE_ID_01 = "01";
+
 	private static final String DATE_FORMAT = "dd/M/yyyy";
 
     private static final String PRODUCT1 = "000000022492447002";
@@ -128,6 +130,10 @@ public class PriceFactory {
 		return PriceFactory.getStorePrice(DEFAULT_PRICE_ID);
 	}
 
+	public static RetailPrice getStorePrice(final String productId) {
+		return getStorePrice(productId, NODE_ID_STORE);
+	}
+
 	public static RetailPrice getStorePrice(final String productId, String store_node_id) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
@@ -145,8 +151,37 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static RetailPrice getStorePrice(final String productId) {
-		return getStorePrice(productId, NODE_ID_STORE);
+	public static RetailPrice getBasicTprPrice(final String productId, String store_node_id) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createTprPriceByUnitOfPriceForSingleCurrency();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static RetailPrice getPriceListTprPrice(final String productId) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createTprPriceByUnitOfPriceForSingleCurrency();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, NODE_ID_01);
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
 	}
 
 	public static RetailPrice getOrganisationPrice(final String productId) {
@@ -323,6 +358,17 @@ public class PriceFactory {
 		return Arrays.asList(priceByCurrency);
 	}
 
+	public static List<PriceByCurrency> createTprPriceByCurrencyList() {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+
+		final PriceInfo priceInfo = PriceInfoFactory.createTprPriceInfo();
+
+		priceByCurrency.setPriceInfoList(Arrays.asList(priceInfo));
+		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
+
+		return Arrays.asList(priceByCurrency);
+	}
+
 	public static List<PriceByCurrency> createPromotionalPriceByCurrencyList() {
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 
@@ -379,6 +425,15 @@ public class PriceFactory {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true);
 		List<PriceByCurrency> priceByCurrencyList = createPromotionalPriceByCurrencyList();
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
+	public static List<PriceByUnitOfPrice> createTprPriceByUnitOfPriceForSingleCurrency() {
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true);
+		List<PriceByCurrency> priceByCurrencyList = createTprPriceByCurrencyList();
 		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;

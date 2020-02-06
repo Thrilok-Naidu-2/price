@@ -53,6 +53,15 @@ public class LastRetailPrice extends Price {
 	@JsonProperty
 	private Boolean markdownIndicator;
 
+	@JsonProperty
+	private String promotionDescription;
+
+	@JsonProperty
+	private PriceEnums.TprType tprType;
+
+	@JsonProperty
+	private PriceEnums.TprDescription tprDescription;
+
 	public String getProductId() {
 		return productId;
 	}
@@ -110,6 +119,36 @@ public class LastRetailPrice extends Price {
 	}
 
 	@Override
+	public String getPromotionDescription() {
+		return promotionDescription;
+	}
+
+	@Override
+	public void setPromotionDescription(String promotionDescription) {
+		this.promotionDescription = promotionDescription;
+	}
+
+	@Override
+	public PriceEnums.TprType getTprType() {
+		return tprType;
+	}
+
+	@Override
+	public void setTprType(PriceEnums.TprType tprType) {
+		this.tprType = tprType;
+	}
+
+	@Override
+	public PriceEnums.TprDescription getTprDescription() {
+		return tprDescription;
+	}
+
+	@Override
+	public void setTprDescription(PriceEnums.TprDescription tprDescription) {
+		this.tprDescription = tprDescription;
+	}
+
+	@Override
 	public boolean equals(Object o) {
 
 		if (this == o) return true;
@@ -126,6 +165,9 @@ public class LastRetailPrice extends Price {
 				.append(date, price.date)
 				.append(lastRetailPriceByCurrency, price.lastRetailPriceByCurrency)
 				.append(unitOfPrice, price.unitOfPrice)
+				.append(promotionDescription, price.promotionDescription)
+				.append(tprType, price.tprType)
+				.append(tprDescription, price.tprDescription)
 				.isEquals();
 	}
 
@@ -139,6 +181,9 @@ public class LastRetailPrice extends Price {
 				.append(lastRetailPriceByCurrency)
 				.append(unitOfPrice)
 				.append(markdownIndicator)
+				.append(promotionDescription)
+				.append(tprType)
+				.append(tprDescription)
 				.toHashCode();
 	}
 
@@ -152,6 +197,9 @@ public class LastRetailPrice extends Price {
 				.append("lastRetailPriceByCurrency", lastRetailPriceByCurrency)
 				.append("unitOfPrice", unitOfPrice)
 				.append("markdownIndicator", markdownIndicator)
+				.append("promotionDescription", promotionDescription)
+				.append("tprType", tprType)
+				.append("tprDescription", tprDescription)
 				.toString();
 	}
 }
