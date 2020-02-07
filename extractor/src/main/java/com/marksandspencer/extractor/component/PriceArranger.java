@@ -60,6 +60,7 @@ public class PriceArranger {
 			mergedActualLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(actualLowPriorityList, lowPriorityPriceInfoList, shouldKeepFutureTimeSlots);
 
 			mergedActualLowPriorityPriceInfoList.addAll(lowPriorityPriceInfoList);
+			Collections.sort(mergedActualLowPriorityPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 		} else {
 			actualHighPriorityList = highPriorityPriceInfoList;
 			mergedActualLowPriorityPriceInfoList = lowPriorityPriceInfoList;
