@@ -52,8 +52,8 @@
         "promotion" : "05100012",
         "averageAmount" : "150.00",
         "promotionDescription": "Christmas Discount",
-        "tprType": "TPR_0004",
-        "tprDescription": "REDUCED_TO_CLEAR"
+        "tprType": "0004",
+        "tprDescription": "ReducedtoClear"
       }]
     }]
   }]

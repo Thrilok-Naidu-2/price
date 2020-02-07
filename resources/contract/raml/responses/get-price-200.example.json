@@ -19,8 +19,8 @@
               "unitQty": 1,
               "unitOfPrice": "EA",
               "promotionDescription": "Christmas Discount",
-              "tprType": "TPR_0004",
-              "tprDescription": "REDUCED_TO_CLEAR"
+              "tprType": "0004",
+              "tprDescription": "ReducedtoClear"
             },
             {
               "validFrom": "2017-05-28",
@@ -100,8 +100,8 @@
               "unitQty": 1,
               "unitOfPrice": "EA",
               "promotionDescription": "Christmas Discount",
-              "tprType": "TPR_0004",
-              "tprDescription": "REDUCED_TO_CLEAR"
+              "tprType": "0004",
+              "tprDescription": "ReducedtoClear"
             }
           ]
         }
