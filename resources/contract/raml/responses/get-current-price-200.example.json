@@ -16,6 +16,6 @@
 	"markdownIndicator": false,
 	"promotion": "05000123",
 	"promotionDescription": "Christmas Discount",
-	"tprType": "TPR_0004",
-	"tprDescription": "REDUCED_TO_CLEAR"
+	"tprType": "0004",
+	"tprDescription": "ReducedtoClear"
 }
