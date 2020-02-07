@@ -35,6 +35,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .antMatchers("/login").permitAll()
                 .antMatchers(HttpMethod.GET, "/metrics").permitAll()
+                .antMatchers(HttpMethod.GET, "/health").permitAll()
                 .antMatchers(HttpMethod.GET, "/**").fullyAuthenticated()
                 .antMatchers(HttpMethod.POST, "/**").fullyAuthenticated()
                 .anyRequest().fullyAuthenticated()
