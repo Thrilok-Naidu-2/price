@@ -63,11 +63,6 @@ endpoints:
   effectiveFrom:
     maximumDays: 14
 
-management:
-  endpoint:
-    health:
-      show-details: always
-      enabled: true
 ---
 spring:
   profiles: dev
