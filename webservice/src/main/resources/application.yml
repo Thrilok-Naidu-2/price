@@ -7,6 +7,7 @@ price:
 security:
   azureConn: false
   ignored: /metrics
+  ignored: /actuator/health
 spring.profiles.include: 'credentials'
 #spring.profiles.active: 'dev'
 spring:
