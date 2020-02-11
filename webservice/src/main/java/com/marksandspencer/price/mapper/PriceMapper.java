@@ -47,10 +47,14 @@ public class PriceMapper {
 						priceByCurrency.setUnitQty(String.valueOf(priceInfo.getUnitQty()));
 						priceByCurrency.setAverageAmount(priceInfo.getAverageAmount());
 						priceByCurrencyList.add(priceByCurrency);
+
 					}
 					mappedPrice.setPriceByCurrency(priceByCurrencyList);
 					mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
 					mappedPrice.setPromotion(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getPromotion());
+					mappedPrice.setPromotionDescription(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getPromotionDescription());
+					mappedPrice.setTprDescription(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getTprDescription());
+					mappedPrice.setTprType(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getTprType());
 				} else {
 					return null;
 				}
@@ -149,6 +153,9 @@ public class PriceMapper {
 		mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
 		mappedPriceInfo.setPromotion(priceInfo.getPromotion());
 		mappedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
+		mappedPriceInfo.setTprDescription(priceInfo.getTprDescription());
+		mappedPriceInfo.setTprType(priceInfo.getTprType());
+		mappedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
 
 		return mappedPriceInfo;
 	}
@@ -176,6 +183,9 @@ public class PriceMapper {
 			mappedPriceInfo.setLastRetailPrice(null != priceInfo.getLastRetailPrice() ? priceInfo.getLastRetailPrice() : lastRetailPrice);
 			mappedPriceInfo.setPromotion(priceInfo.getPromotion());
 			mappedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
+			mappedPriceInfo.setTprDescription(priceInfo.getTprDescription());
+			mappedPriceInfo.setTprType(priceInfo.getTprType());
+			mappedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
 		} else {
 			mappedPriceInfo.setConditionType(priceInfo.getConditionType());
 			mappedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
@@ -187,6 +197,9 @@ public class PriceMapper {
 			mappedPriceInfo.setUnitQty(priceInfo.getUnitQty());
 			mappedPriceInfo.setPromotion(priceInfo.getPromotion());
 			mappedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
+			mappedPriceInfo.setTprDescription(priceInfo.getTprDescription());
+			mappedPriceInfo.setTprType(priceInfo.getTprType());
+			mappedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
 		}
 		return mappedPriceInfo;
 	}
@@ -228,6 +241,9 @@ public class PriceMapper {
 					mappedPrice.setLastRetailPriceByCurrency(lastRetailPriceByCurrencyList);
 					mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
 					mappedPrice.setPromotion(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getPromotion());
+					mappedPrice.setPromotionDescription(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getPromotionDescription());
+					mappedPrice.setTprDescription(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getTprDescription());
+					mappedPrice.setTprType(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getTprType());
 				}
 			}
 		}

@@ -1,6 +1,9 @@
 package com.marksandspencer.price.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.price.utility.PriceEnumMapping;
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
+import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
@@ -18,7 +21,13 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
+import org.springframework.data.convert.CustomConversions;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.mongodb.MongoDbFactory;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.client.RestTemplate;
@@ -30,6 +39,7 @@ import org.thymeleaf.spring5.SpringTemplateEngine;
 import org.thymeleaf.spring5.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
+import java.util.Arrays;
 import java.util.List;
 
 @Configuration
@@ -38,7 +48,7 @@ import java.util.List;
 @EnableSpringDataWebSupport
 @PropertySource(value = "classpath:/price.properties", ignoreResourceNotFound = true)
 @Order(0)
-@ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.kafkaeventhub" })
+@ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.kafkaeventhub", "com.marksandspencer.utils.enumconverters" })
 public class ApplicationConfig implements WebMvcConfigurer {
 
 	/**
@@ -151,6 +161,25 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		DefaultExports.initialize();
 		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
 	}
+
+	@Bean
+	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+									   EnumToStringConverter enumToStringConverter,
+									   EnumConverterFactory converterFactory, PriceEnumMapping enumMap) {
+
+		enumMap.initializeEnumValues();
+		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
+
+		mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, converterFactory)));
+
+		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
+		mappingMongoConverter.afterPropertiesSet();
+
+		return mongoTemplate;
+	}
+
+
+
 
 	public String getCollectionName() {
 		return collectionName;

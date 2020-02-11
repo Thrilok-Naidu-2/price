@@ -248,6 +248,12 @@ public class PriceHierarchyFactory {
 		return buildStorePriceHierarchy(hierarchyType, gln, lastUpdated, priceByUnitOfPrice);
 	}
 
+	public static PriceHierarchy buildTprStorePrice(final String hierarchyType, final String gln, final Instant lastUpdated, final PriceInfo priceInfo) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyForVkA0(priceInfo);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildStorePriceHierarchy(hierarchyType, gln, lastUpdated, priceByUnitOfPrice);
+	}
+
 	public static PriceHierarchy buildNonContiguousPriceHierarchy() {
 
 		final PriceInfo vka0PriceInfo1 = buildVka0PriceInfo(PriceValues.START_OF_2016, PriceValues.END_OF_2016);

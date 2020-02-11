@@ -26,6 +26,8 @@ public class PriceInfoBuilder {
 
 	private static final BigDecimal AMOUNT_13 = new BigDecimal("13.00");
 
+	private static final String NOT_DEFINED = "NotDefined";
+
 	private static final BigDecimal AMOUNT_2 = new BigDecimal("2.10");
 
 	private PriceEnums.ConditionType priceTypeCondition = PriceEnums.ConditionType.RETAIL;
@@ -42,9 +44,9 @@ public class PriceInfoBuilder {
 
 	private String promotionDescription = "Validate";
 
-	private PriceEnums.TprType tprType = PriceEnums.TprType.TPR_0001;
+	private String tprType = "0001";
 
-	private PriceEnums.TprDescription tprDescription = PriceEnums.TprDescription.EXTRA_FREE;
+	private String tprDescription = "ExtraFree";
 
 	private static final String PROMOTION_DEFAULT = "0500033780";
 
@@ -134,12 +136,12 @@ public class PriceInfoBuilder {
 		return this;
 	}
 
-	public PriceInfoBuilder tprType(final PriceEnums.TprType tprType) {
+	public PriceInfoBuilder tprType(final String tprType) {
 		this.tprType = tprType;
 		return this;
 	}
 
-	public PriceInfoBuilder tprDescription(final PriceEnums.TprDescription tprDescription) {
+	public PriceInfoBuilder tprDescription(final String tprDescription) {
 		this.tprDescription = tprDescription;
 		return this;
 	}
@@ -189,6 +191,9 @@ public class PriceInfoBuilder {
 		priceInfo.setMarkdownIndicator(markdownIndicator);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
+		//priceInfo.setPromotionDescription(null);
+	//	priceInfo.setTprType(PriceEnums.TprType.NOT_DEFINED);
+	//	priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
 		//priceInfo.setAverageAmount(averageAmount);
 		return priceInfo;
 	}
@@ -232,6 +237,9 @@ public class PriceInfoBuilder {
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
 		priceInfo.setAverageAmount(averageAmount);
+//		priceInfo.setPromotionDescription(null);
+//		priceInfo.setTprType(PriceEnums.TprType.NOT_DEFINED);
+//		priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
 		return priceInfo;
 	}
 
@@ -250,6 +258,9 @@ public class PriceInfoBuilder {
 		priceInfo.setUnitQty(unitQty);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
+		priceInfo.setPromotionDescription(null);
+		priceInfo.setTprType(NOT_DEFINED);
+		priceInfo.setTprDescription(NOT_DEFINED);
 
 		return priceInfo;
 	}
@@ -268,7 +279,9 @@ public class PriceInfoBuilder {
 		priceInfo.setUnitQty(unitQty);
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
-
+		priceInfo.setPromotionDescription(null);
+		priceInfo.setTprType(NOT_DEFINED);
+		priceInfo.setTprDescription(NOT_DEFINED);
 		return priceInfo;
 	}
 

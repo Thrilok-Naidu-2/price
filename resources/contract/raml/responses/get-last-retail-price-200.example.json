@@ -15,5 +15,8 @@
 	],
 	"unitOfPrice": "EA",
 	"markdownIndicator": false,
-	"promotion": "05000123"
+	"promotion": "05000123",
+	"promotionDescription": "Christmas Discount",
+	"tprType": "0004",
+	"tprDescription": "ReducedtoClear"
 }

@@ -46,11 +46,14 @@
         "unitOfPrice": "EA",
         "conditionType": "TPR",
         "markdownIndicator": false,
-        "conditionTypeSap": "VKP0",
+        "conditionTypeSap": "VKA0",
         "amount": "10090",
         "unitQty": 0,
         "promotion" : "05100012",
-        "averageAmount" : "150.00"
+        "averageAmount" : "150.00",
+        "promotionDescription": "Christmas Discount",
+        "tprType": "0004",
+        "tprDescription": "ReducedtoClear"
       }]
     }]
   }]

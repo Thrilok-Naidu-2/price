@@ -49,6 +49,23 @@ public class PriceInfoFactory {
         return priceInfo;
     }
 
+    public static PriceInfo createTprPriceInfo() {
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount("10000");
+        priceInfo.setUnitQty(1);
+        priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
+        priceInfo.setValidTo(LocalDate.parse("2025-05-08"));
+        priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
+        priceInfo.setMarkdownIndicator(false);
+        priceInfo.setPromotion("0500033780");
+        priceInfo.setAverageAmount("120.3");
+        priceInfo.setTprType(PriceEnums.TprType.TPR_0004);
+        priceInfo.setTprDescription(PriceEnums.TprDescription.EXTRA_FREE);
+        priceInfo.setPromotionDescription("PromotionDescription");
+        return priceInfo;
+    }
+
     public static PriceInfo createPriceInfoZmsp() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");

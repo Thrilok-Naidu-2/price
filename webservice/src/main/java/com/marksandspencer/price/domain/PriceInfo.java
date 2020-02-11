@@ -77,6 +77,15 @@ public class PriceInfo {
     @JsonProperty
     private String lastRetailPrice;
 
+    @JsonProperty
+    private String promotionDescription;
+
+    @JsonProperty
+    private PriceEnums.TprType tprType;
+
+    @JsonProperty
+    private PriceEnums.TprDescription tprDescription;
+
     public LocalDate getValidFrom() {
         return validFrom;
     }
@@ -165,6 +174,30 @@ public class PriceInfo {
         this.lastRetailPrice = lastRetailPrice;
     }
 
+    public String getPromotionDescription() {
+        return promotionDescription;
+    }
+
+    public void setPromotionDescription(String promotionDescription) {
+        this.promotionDescription = promotionDescription;
+    }
+
+    public PriceEnums.TprType getTprType() {
+        return tprType;
+    }
+
+    public void setTprType(PriceEnums.TprType tprType) {
+        this.tprType = tprType;
+    }
+
+    public PriceEnums.TprDescription getTprDescription() {
+        return tprDescription;
+    }
+
+    public void setTprDescription(PriceEnums.TprDescription tprDescription) {
+        this.tprDescription = tprDescription;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -184,6 +217,9 @@ public class PriceInfo {
                 .append(promotion, priceInfo.promotion)
                 .append(averageAmount, priceInfo.averageAmount)
                 .append(lastRetailPrice, priceInfo.lastRetailPrice)
+                .append(promotionDescription, priceInfo.promotionDescription)
+                .append(tprType, priceInfo.tprType)
+                .append(tprDescription, priceInfo.tprDescription)
                 .isEquals();
     }
 
@@ -200,6 +236,9 @@ public class PriceInfo {
                 .append(promotion)
                 .append(averageAmount)
                 .append(lastRetailPrice)
+                .append(tprDescription)
+                .append(tprType)
+                .append(promotionDescription)
                 .toHashCode();
     }
 
@@ -216,6 +255,9 @@ public class PriceInfo {
                 + ", promotion='" + promotion + '\''
                 + ", averageAmount='" + averageAmount + '\''
                 + ", lastRetailPrice='" + lastRetailPrice + '\''
+                + ", promotionDescription='" + promotionDescription + '\''
+                + ", tprType='" + tprType + '\''
+                + ", tprDescription='" + tprDescription + '\''
                 + '}';
     }
 }

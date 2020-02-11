@@ -56,8 +56,6 @@ public class PriceByCurrencyFactory {
 		return buildPriceByCurrencyForMergedPriceInfo(currency, mergedPriceInfo, Arrays.asList(priceInfos));
 	}
 
-
-
 	public static PriceByCurrency buildPriceByCurrencyForVkA0(final String currency, final List<PriceInfo> priceInfoList) {
 		final List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
 		final List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
@@ -72,6 +70,7 @@ public class PriceByCurrencyFactory {
 	public static PriceByCurrency buildPriceByCurrencyForVkA0(final String currency, final PriceInfo... priceInfos) {
 		return buildPriceByCurrencyForVkA0(currency, Arrays.asList(priceInfos));
 	}
+
 
 	public static PriceByCurrency buildPriceByCurrencyForVkA0(final PriceInfo... priceInfos) {
 		return buildPriceByCurrencyForVkA0(CURRENCY_DEFAULT, priceInfos);

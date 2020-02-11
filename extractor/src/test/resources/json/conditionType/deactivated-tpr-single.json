@@ -28,6 +28,9 @@
           "unitQty": "1",
           "markdownIndicator": "false",
           "promotion": "0500033780",
+          "promotionDescription": "Validate",
+          "tprType": "0001",
+          "tprDescription": "ExtraFree",
           "conditionType": "TPR"
         }
       },

@@ -31,6 +31,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static java.util.Optional.ofNullable;
+
 @Component
 public abstract class GenericPriceParser<T extends BasePriceMessage> implements  BaseGenericPriceParser<T> {
 
@@ -224,6 +226,9 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 						priceInfo.setReconciliationData(reconciliationData);
 						priceInfo.setMarkdownIndicator(markdownIndicator);
 						priceInfo.setPromotion(condition.getPromotion());
+						priceInfo.setPromotionDescription(condition.getPromotionDescription());
+						priceInfo.setTprType(ofNullable(condition.getTprType()).map(tprType -> tprType.toString()).orElse(null));
+						priceInfo.setTprDescription(ofNullable(condition.getTprDescription()).map(tprDescption -> tprDescption.toString()).orElse(null));
 						if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {
 							priceInfo = setAverageAmountForCatchweightProduct(uom, conditionValue, priceInfo);
 						}

@@ -182,6 +182,15 @@ public class I0165Message implements PriceMessage {
 		@XStreamAlias("PromoNo")
 		private String promoNo;
 
+		@XStreamAlias("PromotionDescription")
+		private String promotionDescription;
+
+		@XStreamAlias("TPRtype")
+		private String tprType;
+
+		@XStreamAlias("TPRtypeDescription")
+		private String tprDescription;
+
 		public String getConditionType() {
 			return conditionType;
 		}
@@ -233,6 +242,31 @@ public class I0165Message implements PriceMessage {
 		public void setPromotion(String promotion) {
 			this.promoNo = promotion;
 		}
+
+		public String getPromotionDescription() {
+			return promotionDescription;
+		}
+
+		public void setPromotionDescription(final String promotionDescription) {
+			this.promotionDescription = promotionDescription;
+		}
+
+		public String getTprType() {
+			return tprType;
+		}
+
+		public void setTprType(final String tprType) {
+			this.tprType = tprType;
+		}
+
+		public String getTprDescription() {
+			return tprDescription;
+		}
+
+		public void setTprDescription(final String tprDescription) {
+			this.tprDescription = tprDescription;
+		}
+
 	}
 
 	@XStreamAlias("Price")

@@ -30,6 +30,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static java.util.Optional.ofNullable;
+
 @Component
 @Qualifier("RetailPriceJson")
 public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGenericPriceParser<T> {
@@ -283,8 +285,8 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
 					priceInfo.setMarkdownIndicator(markdownIndicator);
 					priceInfo.setPromotion(priceInfoMsg.getPromotion());
 					priceInfo.setPromotionDescription(priceInfoMsg.getPromotionDescription());
-					priceInfo.setTprType(priceInfoMsg.getTprType());
-					priceInfo.setTprDescription(priceInfoMsg.getTprDescription());
+					priceInfo.setTprType(ofNullable(priceInfoMsg.getTprType()).map(PriceEnums.TprType::toString).orElse(null));
+					priceInfo.setTprDescription(ofNullable(priceInfoMsg.getTprDescription()).map(PriceEnums.TprDescription::toString).orElse(null));
 //                        if (isCatchweightProduct && priceInfoMsg.getUnitOfPrice().equals(PriceEnums.UnitOfPrice.KGM.value())) {
 //                            priceInfo.setAverageAmount(priceInfoMsg.getAverageAmount());
 //                        }

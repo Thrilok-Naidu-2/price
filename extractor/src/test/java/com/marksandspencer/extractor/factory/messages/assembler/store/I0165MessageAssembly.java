@@ -16,6 +16,8 @@ public class I0165MessageAssembly {
 
 	private static final String storeSiteNo = "0000002148";
 
+	private static final String PROMOTION_DESC = "Validate";
+
 	private static final PriceEnums.UnitOfPrice baseUom = PriceEnums.UnitOfPrice.EA;
 
 	I0165MessageCreation i0165MessageCreation = new I0165MessageCreation();
@@ -88,6 +90,11 @@ public class I0165MessageAssembly {
 		conditionData.put("currencyKey", PriceValues.CURRENCY);
 		conditionData.put("quantity", PriceValues.QUANTITY);
 		conditionData.put("promotion", PriceValues.PROMOTION);
+		conditionData.put("promotionDescription", PROMOTION_DESC);
+		conditionData.put("tprType", PriceValues.TPR_TYPE);
+		conditionData.put("tprDescription", PriceValues.TPR_DESC);
+
+
 
 		final List<Map<String, String>> conditionDataList = new ArrayList<>();
 		conditionDataList.add(conditionData);
