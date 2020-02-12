@@ -45,6 +45,9 @@ management:
     health:
       show-details: always
       enabled: true
+  endpoints:
+    web:
+      base-path: /
 
 kafka:
   bootstrap-server: localhost:9092
