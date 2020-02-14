@@ -39,6 +39,16 @@ cache:
     glntopricelist: Cache_GLN_PriceList
     glntosapsitecode: Cache_GLN_SAPSiteCode
     pricelisttoorganisation: Cache_PriceList_Organisation
+
+management:
+  endpoint:
+    health:
+      show-details: always
+      enabled: true
+  endpoints:
+    web:
+      base-path: /
+
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
@@ -63,10 +73,6 @@ endpoints:
   effectiveFrom:
     maximumDays: 14
 
-management:
-  endpoint:
-    health:
-      enabled: true
 ---
 spring:
   profiles: dev
