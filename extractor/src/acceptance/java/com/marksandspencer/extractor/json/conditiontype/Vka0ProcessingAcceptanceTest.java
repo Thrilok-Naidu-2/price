@@ -26,18 +26,18 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
 
     private static final String FILENAME_PRICES_VKA0_2018_AND_2020 = BASE_DIRECTORY + SUB_DIRECTORY + "/vka0-2018-and-2020.json";
 
-    private static final String FILENAME_PRICES_VKA0_2018_NEW_PROMOTION = BASE_DIRECTORY + "/vka0-2018-new-promotion.json";
+    private static final String FILENAME_PRICES_VKA0_2018_NEW_PROMOTION = BASE_DIRECTORY + SUB_DIRECTORY + "/vka0-2018-new-promotion.json";
 
-    private static final String FILENAME_PRICES_VKA0_2019_NEW_PROMOTION = BASE_DIRECTORY + "/vka0-2019-new-promotion.json";
+    private static final String FILENAME_PRICES_VKA0_2019_NEW_PROMOTION = BASE_DIRECTORY + SUB_DIRECTORY + "/vka0-2019-new-promotion.json";
 
-    private static final String FILENAME_PRICES_VKA0_2020_NEW_PROMOTION = BASE_DIRECTORY + "/vka0-2020-new-promotion.json";
+    private static final String FILENAME_PRICES_VKA0_2020_NEW_PROMOTION = BASE_DIRECTORY + SUB_DIRECTORY + "/vka0-2020-new-promotion.json";
 
     @Autowired
     private PriceRepository priceRepository;
 
     @Before
     public void setup() {
-        final Price price = ConditionTypePriceFactory.buildVka0Prices();
+        final Price price = ConditionTypePriceFactory.buildVka0PricesForTpr();
         priceRepository.save(price);
     }
 
@@ -56,7 +56,7 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_VKA0_2017_AND_2018_2019);
         processMessages();
 
-        expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And20182019());
+        expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And20182019ForTpr());
 
         assertActualIsExpected();
     }
@@ -65,7 +65,7 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     public void shouldDeleteFutureVka0sOnNonOverlappingUpdate() throws Exception {
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_VKA0_2018_AND_2020);
         processMessages();
-        expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And2018And2020());
+        expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And2018And2020ForTpr());
         assertActualIsExpected();
     }
 
@@ -73,7 +73,7 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     public void shouldAddVka0WithNewPromotionId() throws Exception {
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_VKA0_2020_NEW_PROMOTION);
         processMessages();
-        expect(ConditionTypePriceFactory.buildVka0PricesWithNewPromotionFor2020());
+        expect(ConditionTypePriceFactory.buildVka0PricesWithNewPromotionFor2020ForTpr());
         assertActualIsExpected();
     }
 
@@ -81,7 +81,7 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     public void shouldReplaceVka0WithNewPromotionId() throws Exception {
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_VKA0_2019_NEW_PROMOTION);
         processMessages();
-        expect(ConditionTypePriceFactory.buildVka0PricesWithNewPromotionFor2019());
+        expect(ConditionTypePriceFactory.buildVka0PricesWithNewPromotionFor2019ForTpr());
         assertActualIsExpected();
     }
 
@@ -89,7 +89,7 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     public void shouldReplaceIntermediateVka0WithNewPromotionId() throws Exception {
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_VKA0_2018_NEW_PROMOTION);
         processMessages();
-        expect(ConditionTypePriceFactory.buildVka0PricesWithNewPromotionFor2018());
+        expect(ConditionTypePriceFactory.buildVka0PricesWithNewPromotionFor2018ForTpr());
         assertActualIsExpected();
     }
 
@@ -98,7 +98,7 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_VKA0_2019_NEW_PROMOTION);
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_VKA0_2020);
         processMessages();
-        expect(ConditionTypePriceFactory.buildVka0PricesWithReusedPromotionIn2020());
+        expect(ConditionTypePriceFactory.buildVka0PricesWithReusedPromotionIn2020ForTpr());
         assertActualIsExpected();
     }
 
@@ -106,7 +106,7 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     public void shouldDeleteFutureVka0sWhenNoVka0sReceived() throws Exception {
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_VKA0_2018_AND_2020);
         processMessages();
-        expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And2018And2020());
+        expect(ConditionTypePriceFactory.buildVka0PriceFrom2017And2018And2020ForTpr());
         assertActualIsExpected();
     }
 
