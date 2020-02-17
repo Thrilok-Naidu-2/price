@@ -64,13 +64,18 @@ public final class PriceValues {
     public static final Instant CREATED_TIMESTAMP_MULTIPLE_CURRENCIES = InstantUtils.fromIsoDateTime("2017-05-15T07:01:13Z");
 
     public static final Instant CREATED_TIMESTAMP_DEACTIVATED_TPR_1 = InstantUtils.fromIsoDateTime("2019-04-24T13:59:34Z");
+
     public static final Instant CREATED_TIMESTAMP_DEACTIVATED_TPR_2 = InstantUtils.fromIsoDateTime("2019-05-07T13:51:14Z");
+
     public static final Instant CREATED_TIMESTAMP_DEACTIVATED_TPR_3 = InstantUtils.fromIsoDateTime("2019-06-19T10:43:08Z");
 
 
     public static final Instant CREATED_TIMESTAMP_DEACTIVATED_TPR_SC2_1 = InstantUtils.fromIsoDateTime("2019-03-27T13:59:55Z");
+
     public static final Instant CREATED_TIMESTAMP_DEACTIVATED_TPR_SC2_2 = InstantUtils.fromIsoDateTime("2019-06-18T11:07:56Z");
+
     public static final Instant CREATED_TIMESTAMP_DEACTIVATED_TPR_SC2_3 = InstantUtils.fromIsoDateTime("2019-03-28T16:06:14Z");
+
     public static final Instant CREATED_TIMESTAMP_DEACTIVATED_TPR_SC2_4 = InstantUtils.fromIsoDateTime("2019-04-15T11:00:58Z");
 
 
