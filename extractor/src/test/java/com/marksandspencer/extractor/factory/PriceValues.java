@@ -149,27 +149,39 @@ public final class PriceValues {
 
 
     public static final LocalDate VALID_FROM_DEACTIVATED_TPR1 = LocalDate.parse("2018-07-24");
+
     public static final LocalDate VALID_FROM_DEACTIVATED_TPR2 = LocalDate.parse("2019-05-01");
+
     public static final LocalDate VALID_FROM_DEACTIVATED_TPR3 = LocalDate.parse("2019-06-26");
+
     public static final LocalDate VALID_FROM_DEACTIVATED_TPR4 = LocalDate.parse("2019-05-07");
+
     public static final LocalDate VALID_FROM_DEACTIVATED_TPR5 = LocalDate.parse("2019-05-22");
+
     public static final LocalDate VALID_FROM_DEACTIVATED_TPR6 = LocalDate.parse("2019-07-31");
 
 
     public static final LocalDate VALID_FROM_DEACTIVATED_SC2_TPR1 = LocalDate.parse("2018-05-04");
+
     public static final LocalDate VALID_FROM_DEACTIVATED_SC2_TPR2 = LocalDate.parse("2019-04-02");
+
     public static final LocalDate VALID_FROM_DEACTIVATED_SC2_TPR3 = LocalDate.parse("2019-03-29");
+
     public static final LocalDate VALID_FROM_DEACTIVATED_SC2_TPR4 = LocalDate.parse("2019-04-16");
 
-
     public static final LocalDate VALID_TO_DEACTIVATED_SC2_TPR1 = LocalDate.parse("2019-03-28");
+
     public static final LocalDate VALID_TO_DEACTIVATED_SC2_TPR2 = LocalDate.parse("2019-04-15");
 
 
     public static final LocalDate VALID_TO_DEACTIVATED_TPR1 = LocalDate.parse("2019-04-30");
+
     public static final LocalDate VALID_TO_DEACTIVATED_TPR2 = LocalDate.parse("2019-06-25");
+
     public static final LocalDate VALID_TO_DEACTIVATED_TPR3 = LocalDate.parse("2019-05-21");
+
     public static final LocalDate VALID_TO_DEACTIVATED_TPR4 = LocalDate.parse("2019-07-30");
+    
     public static final LocalDate VALID_TO_DEACTIVATED_TPR5 = LocalDate.parse("2019-05-06");
 
 
