@@ -147,7 +147,7 @@
                     </UoMConditionValue>
                 </UoMCondition>
                 <UoMCondition>
-                    <CondType>VKP0</CondType>
+                    <CondType>VKA0</CondType>
                     <ValidFromDate>20190101</ValidFromDate>
                     <PriceActivTime>0000</PriceActivTime>
                     <ValidToDate>20191231</ValidToDate>
