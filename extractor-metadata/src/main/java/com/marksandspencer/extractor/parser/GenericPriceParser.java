@@ -10,6 +10,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
+
 
 @Component
 public abstract class GenericPriceParser<T extends BasePriceMessage> {
@@ -25,14 +27,14 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> {
 			logger.info(" Payload does not contain any price information.");
 		}
 		priceMetadata.setCreatedTimeStamp(i2789Message.getCreatedAt());
-		priceMetadata.setMessageId(i2789Message.getMessageId());
 		priceMetadata.setIdocNumber(i2789Message.getIdocNumber());
 		priceMetadata.setOffset(offset);
 		priceMetadata.setTopic(topic);
 		Assortment assortment = new Assortment();
+		assortment.setMessageId(i2789Message.getMessageId());
 		assortment.setArticleNo(payload.getPrice().getProductId());
 		assortment.setSiteNo(payload.getPrice().getNodeId());
-		priceMetadata.setAssortment(assortment);
+		priceMetadata.setAssortmentList(Arrays.asList(assortment));
 		logger.info("Successfully parsed message");
 		return priceMetadata;
 	}

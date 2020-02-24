@@ -11,6 +11,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
+import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 
@@ -24,9 +25,6 @@ public class PriceMetadata {
     private String idocNumber;
 
     @JsonProperty
-    private String messageId;
-
-    @JsonProperty
     private String topic;
 
     @JsonProperty
@@ -36,14 +34,14 @@ public class PriceMetadata {
     private Instant createdTimeStamp;
 
     @JsonProperty
-    private Assortment assortment;
+    private List<Assortment> assortmentList;
 
-    public Assortment getAssortment() {
-        return assortment;
+    public List<Assortment> getAssortmentList() {
+        return assortmentList;
     }
 
-    public void setAssortment(Assortment assortment) {
-        this.assortment = assortment;
+    public void setAssortmentList(List<Assortment> assortmentList) {
+        this.assortmentList = assortmentList;
     }
 
     public String getIdocNumber() {
@@ -54,13 +52,6 @@ public class PriceMetadata {
         this.idocNumber = idocNumber;
     }
 
-    public String getMessageId() {
-        return messageId;
-    }
-
-    public void setMessageId(String messageId) {
-        this.messageId = messageId;
-    }
 
     public Instant getCreatedTimeStamp() {
         return createdTimeStamp;
@@ -93,11 +84,10 @@ public class PriceMetadata {
         PriceMetadata priceMetadata = (PriceMetadata) o;
         return new EqualsBuilder()
                 .append(idocNumber, priceMetadata.idocNumber)
-                .append(messageId, priceMetadata.messageId)
                 .append(createdTimeStamp, priceMetadata.createdTimeStamp)
                 .append(topic, priceMetadata.topic)
                 .append(offset, priceMetadata.offset)
-                .append(assortment, priceMetadata.assortment)
+                .append(assortmentList, priceMetadata.assortmentList)
                 .isEquals();
     }
 
@@ -105,11 +95,10 @@ public class PriceMetadata {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(idocNumber)
-                .append(messageId)
                 .append(topic)
                 .append(offset)
                 .append(createdTimeStamp)
-                .append(assortment)
+                .append(assortmentList)
                 .toHashCode();
     }
 
@@ -117,11 +106,10 @@ public class PriceMetadata {
     public String toString() {
         return "PriceMetadata{"
                 + "idocNumber='" + idocNumber + '\''
-                + " messageId='" + messageId + '\''
                 + " topic='" + topic + '\''
                 + " offset='" + offset + '\''
                 + " createdTimeStamp=" + createdTimeStamp +  '\''
-                + " assortment=" + assortment + '\''
+                + " assortment=" + assortmentList + '\''
                 + '}';
     }
 }

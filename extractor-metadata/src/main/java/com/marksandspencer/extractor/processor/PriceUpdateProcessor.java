@@ -15,8 +15,13 @@ public class PriceUpdateProcessor {
 	private PriceDataIntegrityRepository priceDataIntegrityRepository;
 
 	public void saveMetadata(PriceMetadata priceMetadata) {
-		priceDataIntegrityRepository.save(priceMetadata);
-
+		PriceMetadata existingPriceMetadata = priceDataIntegrityRepository.findByIdocNumber(priceMetadata.getIdocNumber());
+		if (null != existingPriceMetadata) {
+			existingPriceMetadata.getAssortmentList().addAll(priceMetadata.getAssortmentList());
+			priceDataIntegrityRepository.save(existingPriceMetadata);
+		} else {
+			priceDataIntegrityRepository.save(priceMetadata);
+		}
 	}
 
 }

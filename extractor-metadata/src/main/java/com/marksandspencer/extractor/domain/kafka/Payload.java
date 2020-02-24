@@ -33,7 +33,7 @@ public class Payload {
         @NotNull
         private PriceEnums.Level level;
 
-        @JsonProperty("nodeId")
+        @JsonProperty("nodeID")
         @JsonPropertyDescription("Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I2789 payload/price/nodeID")
         @Size(max = 13)
         @NotNull
