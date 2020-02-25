@@ -717,7 +717,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildSingleVkp0PriceForJson() {
-		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder().messageId(PriceValues.MESSAGE_ID_2019).markdownIndicator(true).build();
+		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder().messageId(PriceValues.MESSAGE_ID_2019).markdownIndicator(PriceValues.MARKDOWN_INDICATOR_TRUE).build();
 
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
 		final List<PriceInfo> vka0PriceInfoList = Collections.emptyList();
@@ -963,6 +963,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder()
 				.validFrom(PriceValues.START_OF_2018)
 				.messageId(PriceValues.MESSAGE_ID_2019)
+				.markdownIndicator(PriceValues.MARKDOWN_INDICATOR_TRUE)
 				.build();
 
 		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);

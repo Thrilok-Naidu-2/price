@@ -256,6 +256,8 @@ public final class PriceValues {
 
     public static final Boolean MARKDOWN_INDICATOR = false;
 
+    public static final Boolean MARKDOWN_INDICATOR_TRUE = true;
+
 
 
 
