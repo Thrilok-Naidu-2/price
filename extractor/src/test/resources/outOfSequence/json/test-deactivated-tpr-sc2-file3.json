@@ -27,7 +27,7 @@
             "unitOfPrice": "EA",
             "amount": "30.00",
             "unitQty": "1",
-            "markdownIndicator": "false",
+            "markdownIndicator": false,
             "conditionType": "Retail"
           }
         },
@@ -39,7 +39,7 @@
             "unitOfPrice": "EA",
             "amount": "13.00",
             "unitQty": "1",
-            "markdownIndicator": "false",
+            "markdownIndicator": false,
             "conditionType": "TPR",
             "promotion": "0500033780"
           }
@@ -52,7 +52,7 @@
             "unitOfPrice": "EA",
             "amount": "30.00",
             "unitQty": "1",
-            "markdownIndicator": "false",
+            "markdownIndicator": false,
             "conditionType": "Retail"
           }
         },
@@ -64,7 +64,7 @@
             "unitOfPrice": "EA",
             "amount": "13.00",
             "unitQty": "1",
-            "markdownIndicator": "false",
+            "markdownIndicator": false,
             "conditionType": "TPR",
             "promotion": "0500033780"
           }
@@ -77,7 +77,7 @@
             "unitOfPrice": "EA",
             "amount": "20.00",
             "unitQty": "1",
-            "markdownIndicator": "false",
+            "markdownIndicator": false,
             "conditionType": "Retail"
           }
         }

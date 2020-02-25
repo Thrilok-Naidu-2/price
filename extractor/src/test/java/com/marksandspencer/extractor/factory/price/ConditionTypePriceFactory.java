@@ -716,6 +716,22 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
+	public static Price buildSingleVkp0PriceForJson() {
+		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder().messageId(PriceValues.MESSAGE_ID_2019).markdownIndicator(true).build();
+
+		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
+		final List<PriceInfo> vka0PriceInfoList = Collections.emptyList();
+		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vkp0PriceInfo);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+				vkp0PriceInfoList,
+				vka0PriceInfoList,
+				mergedPriceInfoList
+		);
+
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
 	public static Price buildVka0AndVkp0Price() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
 				.isTpr()

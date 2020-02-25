@@ -27,7 +27,7 @@
             "unitOfPrice": "EA",
             "amount": "13.00",
             "unitQty": "1",
-            "markdownIndicator": "false",
+            "markdownIndicator": false,
             "conditionType": "TPR",
             "promotion": "0500033780"
           }
@@ -40,7 +40,7 @@
             "unitOfPrice": "EA",
             "amount": "30.00",
             "unitQty": "1",
-            "markdownIndicator": "false",
+            "markdownIndicator": false,
             "conditionType": "Retail"
           }
         }

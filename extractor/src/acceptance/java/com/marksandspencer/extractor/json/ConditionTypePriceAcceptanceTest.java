@@ -79,7 +79,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_VKP0);
         processMessages();
 
-        expect(ConditionTypePriceFactory.buildSingleVkp0Price());
+        expect(ConditionTypePriceFactory.buildSingleVkp0PriceForJson());
 
         assertActualIsExpected();
     }

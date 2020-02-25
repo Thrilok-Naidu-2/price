@@ -71,17 +71,17 @@ public class Header {
 	private String interfaceName = "Retail Price";
 
 	@JsonProperty("securityClassification")
-	@JsonPropertyDescription("Classification of the data sensitivity for the content. If payload is scPurchaseOrder then 'Internal'. Else if payload is PurchaseOrder then 'Classified'")
+	@JsonPropertyDescription("Classification of the data sensitivity for the content. Note that the publishing system is responsible for encrypting or obfuscating the content in accordance to the security guidelines. For encrypted payloads add an element to integration extension as encrypted with value TRUE. For payload RetailPrice its 'Internal'.")
 	@NotNull
 	private String securityClassification;
 
 	@JsonProperty("payloadName")
-	@JsonPropertyDescription("Name of the payload present in the message. If payload is scPurchaseOrder then concatenate 'SC' and payload fields orderType, msgType. Else if payload is PurchaseOrder then concatenate payload fields orderType, msgType")
+	@JsonPropertyDescription("Name of the payload present in the message. This needs to align with the interface and should enable easy filtering for the consumer. If payload is RetailPricing then concatenate 'RetailPrice' and payload fields ProductID, level, NodeId and created Timestamp.")
 	@NotNull
 	private String payloadName;
 
 	@JsonProperty("payloadKey")
-	@JsonPropertyDescription("The business identifier or key for the message (say OrderId, productId etc). Leave blank if batch of messages. Map from E1EDK01/BELNR")
+	@JsonPropertyDescription("The business identifier or key for the message (say productId, level, nodeid etc). Leave blank if batch of messages.")
 	private String payloadKey;
 
 	@JsonProperty("payloadVersion")

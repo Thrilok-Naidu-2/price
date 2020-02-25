@@ -181,7 +181,7 @@ public final class PriceValues {
     public static final LocalDate VALID_TO_DEACTIVATED_TPR3 = LocalDate.parse("2019-05-21");
 
     public static final LocalDate VALID_TO_DEACTIVATED_TPR4 = LocalDate.parse("2019-07-30");
-    
+
     public static final LocalDate VALID_TO_DEACTIVATED_TPR5 = LocalDate.parse("2019-05-06");
 
 
