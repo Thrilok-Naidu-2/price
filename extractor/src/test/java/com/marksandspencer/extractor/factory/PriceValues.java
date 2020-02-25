@@ -254,6 +254,8 @@ public final class PriceValues {
 
     public static final String TPR_DESC = "ExtraFree";
 
+    public static final Boolean MARKDOWN_INDICATOR = false;
+
 
 
 
