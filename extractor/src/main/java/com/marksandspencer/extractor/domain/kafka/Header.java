@@ -71,7 +71,8 @@ public class Header {
 	private String interfaceName = "Retail Price";
 
 	@JsonProperty("securityClassification")
-	@JsonPropertyDescription("Classification of the data sensitivity for the content. Note that the publishing system is responsible for encrypting or obfuscating the content in accordance to the security guidelines. For encrypted payloads add an element to integration extension as encrypted with value TRUE. For payload RetailPrice its 'Internal'.")
+	@JsonPropertyDescription("Classification of the data sensitivity for the content. Note that the publishing system is responsible for encrypting " +
+			"or obfuscating the content in accordance to the security guidelines. For encrypted payloads add an element to integration extension as encrypted with value TRUE. For payload RetailPrice its 'Internal'.")
 	@NotNull
 	private String securityClassification;
 
