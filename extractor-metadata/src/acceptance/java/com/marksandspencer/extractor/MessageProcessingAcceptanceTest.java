@@ -36,9 +36,13 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRICE = "sample-I2789.json";
 
+    private static final String FILE_NAME_PRICE_SAME_IDOC = "sample-I2789_same_idoc.json";
+
     private static final String IDOC_NUM = "0000001688445951";
 
     private static final String MSG_ID = "bbdf526d558911e7b73900001a7602af";
+
+    private static final String MSG_ID_NEW = "bbdf526d558911e7b73900001a7602df";
 
     private PriceMetadata priceMetadata = new PriceMetadata();
 
@@ -91,15 +95,29 @@ public class MessageProcessingAcceptanceTest {
     public void shouldCreateMetadataFromInputForI2789() throws InterruptedException, ParseException {
         addMessageFromFile(FILE_NAME_PRICE);
         getMetadataResultSet();
+        assertPriceCreateData();
+    }
+
+    @Test
+    public void shouldUpdateMetadataFromInputForI2789() throws InterruptedException, ParseException {
+        addMessageFromFile(FILE_NAME_PRICE);
+        addMessageFromFile(FILE_NAME_PRICE_SAME_IDOC);
+        getMetadataResultSet();
         assertPriceUpdateData();
     }
+
 
     private void getMetadataResultSet() {
         priceMetadata  = priceDataIntegrityRepository.findByIdocNumber(IDOC_NUM);
     }
 
+    private void assertPriceCreateData() throws InterruptedException {
+        assertEquals(priceMetadata.getAssortmentList().get(0).getMessageId(), MSG_ID);
+    }
+
     private void assertPriceUpdateData() throws InterruptedException {
-        assertEquals(priceMetadata.getMessageId(), MSG_ID);
+        assertEquals(priceMetadata.getAssortmentList().get(0).getMessageId(), MSG_ID);
+        assertEquals(priceMetadata.getAssortmentList().get(1).getMessageId(), MSG_ID_NEW);
     }
 
 }

@@ -8,10 +8,21 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 public class Assortment {
 
     @JsonProperty
+    private String messageId;
+
+    @JsonProperty
     private String siteNo;
 
     @JsonProperty
     private String articleNo;
+
+    public String getMessageId() {
+        return messageId;
+    }
+
+    public void setMessageId(String messageId) {
+        this.messageId = messageId;
+    }
 
     public String getSiteNo() {
         return siteNo;
@@ -34,6 +45,7 @@ public class Assortment {
         return "Assortment{"
                 + "siteNo='" + siteNo + '\''
                 + "articleNo='" + articleNo + '\''
+                + "messageId='" + messageId + '\''
                 + '}';
     }
 
@@ -45,6 +57,7 @@ public class Assortment {
         return new EqualsBuilder()
                 .append(siteNo, assortment.siteNo)
                 .append(articleNo, assortment.articleNo)
+                .append(messageId, assortment.messageId)
                 .isEquals();
     }
 
@@ -53,6 +66,7 @@ public class Assortment {
         return new HashCodeBuilder(17, 37)
                 .append(siteNo)
                 .append(articleNo)
+                .append(messageId)
                 .toHashCode();
     }
 }
