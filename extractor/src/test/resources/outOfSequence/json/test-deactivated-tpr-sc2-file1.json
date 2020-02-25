@@ -27,7 +27,7 @@
             "unitOfPrice": "EA",
             "amount": "30.00",
             "unitQty": "1",
-            "markdownIndicator": "false",
+            "markdownIndicator": false,
             "conditionType": "Retail"
           }
         },
@@ -39,7 +39,7 @@
             "unitOfPrice": "EA",
             "amount": "20.00",
             "unitQty": "1",
-            "markdownIndicator": "false",
+            "markdownIndicator": false,
             "conditionType": "Retail"
           }
         }

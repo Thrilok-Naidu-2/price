@@ -273,16 +273,17 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
 
 					String conditionTypeSapJson = PriceEnums.ConditionTypeSapJson.valueOf(priceInfoMsg.getConditionType().toString()).toString();
 					priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(conditionTypeSapJson));
-					if (priceInfoMsg.getMarkdownIndicator() != null) {
-						markdownIndicator = priceInfoMsg.getMarkdownIndicator().equalsIgnoreCase("Y");
-					}
+//					if (priceInfoMsg.getMarkdownIndicator() != null) {
+//						markdownIndicator = priceInfoMsg.getMarkdownIndicator().equalsIgnoreCase("Y");
+//					}
+
 					priceInfo.setConditionType(priceInfoMsg.getConditionType());
 					priceInfo.setAmount(new BigDecimal(priceInfoMsg.getAmount()));
 					priceInfo.setUnitQty(Integer.parseInt(priceInfoMsg.getUnitQty()));
 					priceInfo.setValidFrom(parseDate(priceInfoMsg.getValidFrom()));
 					priceInfo.setValidTo(parseDate(priceInfoMsg.getValidTo()));
 					priceInfo.setReconciliationData(reconciliationData);
-					priceInfo.setMarkdownIndicator(markdownIndicator);
+					priceInfo.setMarkdownIndicator(priceInfoMsg.getMarkdownIndicator());
 					priceInfo.setPromotion(priceInfoMsg.getPromotion());
 					priceInfo.setPromotionDescription(priceInfoMsg.getPromotionDescription());
 					priceInfo.setTprType(ofNullable(priceInfoMsg.getTprType()).map(PriceEnums.TprType::toString).orElse(null));

@@ -181,7 +181,7 @@ public final class PriceValues {
     public static final LocalDate VALID_TO_DEACTIVATED_TPR3 = LocalDate.parse("2019-05-21");
 
     public static final LocalDate VALID_TO_DEACTIVATED_TPR4 = LocalDate.parse("2019-07-30");
-    
+
     public static final LocalDate VALID_TO_DEACTIVATED_TPR5 = LocalDate.parse("2019-05-06");
 
 
@@ -253,6 +253,10 @@ public final class PriceValues {
     public static final String TPR_TYPE = "0001";
 
     public static final String TPR_DESC = "ExtraFree";
+
+    public static final Boolean MARKDOWN_INDICATOR = false;
+
+    public static final Boolean MARKDOWN_INDICATOR_TRUE = true;
 
 
 

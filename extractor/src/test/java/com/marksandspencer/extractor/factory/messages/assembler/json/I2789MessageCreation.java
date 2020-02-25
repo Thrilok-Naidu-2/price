@@ -83,6 +83,7 @@ public class I2789MessageCreation {
 		priceInfo.setValidTo(validTo);
 		priceInfo.setUnitOfPrice(unitOfPrice);
 		priceInfo.setUnitQty(PriceValues.QUANTITY);
+		priceInfo.setMarkdownIndicator(PriceValues.MARKDOWN_INDICATOR);
 		return priceInfo;
 	}
 
@@ -95,6 +96,7 @@ public class I2789MessageCreation {
 		priceInfo.setUnitOfPrice(unitOfPrice);
 		priceInfo.setUnitQty(PriceValues.QUANTITY);
 		priceInfo.setAverageAmount(PriceValues.AVERAGE_AMOUNT);
+		priceInfo.setMarkdownIndicator(PriceValues.MARKDOWN_INDICATOR);
 		return priceInfo;
 	}
 

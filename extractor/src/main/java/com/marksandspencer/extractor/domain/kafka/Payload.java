@@ -209,7 +209,7 @@ public class Payload {
 		@JsonProperty("markdownIndicator")
 		@JsonPropertyDescription("Defines whether this is a markdown price used in clearance sales. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/markdownIndicator. True implies the price is a markdown")
 		@NotNull
-		private String markdownIndicator;
+		private Boolean markdownIndicator;
 
 		@JsonProperty("promotion")
 		@JsonPropertyDescription("ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/promotion")
@@ -281,11 +281,11 @@ public class Payload {
 			this.averageAmount = averageAmount;
 		}
 
-		public String getMarkdownIndicator() {
+		public Boolean getMarkdownIndicator() {
 			return markdownIndicator;
 		}
 
-		public void setMarkdownIndicator(String markdownIndicator) {
+		public void setMarkdownIndicator(Boolean markdownIndicator) {
 			this.markdownIndicator = markdownIndicator;
 		}
 
