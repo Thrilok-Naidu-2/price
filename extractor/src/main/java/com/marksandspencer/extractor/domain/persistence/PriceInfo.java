@@ -49,6 +49,9 @@ public class PriceInfo {
 	@JsonProperty
 	private String averageAmount;
 
+	@JsonProperty
+	private BigDecimal foodsLastRetailPrice;
+
 	public LocalDate getValidFrom() {
 		return validFrom;
 	}
@@ -153,6 +156,14 @@ public class PriceInfo {
 		this.tprDescription = tprDescription;
 	}
 
+	public BigDecimal getFoodsLastRetailPrice() {
+		return foodsLastRetailPrice;
+	}
+
+	public void setFoodsLastRetailPrice(final BigDecimal foodsLastRetailPrice) {
+		this.foodsLastRetailPrice = foodsLastRetailPrice;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceInfo{"
@@ -169,6 +180,7 @@ public class PriceInfo {
 				+ ", tprType='" + tprType + '\''
 				+ ", tprDescription='" + tprDescription + '\''
 				+ ", averageAmount='" + averageAmount + '\''
+				+ ", foodsLastRetailPrice='" + foodsLastRetailPrice + '\''
 				+ '}';
 	}
 
@@ -193,6 +205,7 @@ public class PriceInfo {
 				.append(tprType, priceInfo.tprType)
 				.append(tprDescription, priceInfo.tprDescription)
 				.append(averageAmount, priceInfo.averageAmount)
+				.append(foodsLastRetailPrice, priceInfo.foodsLastRetailPrice)
 				.isEquals();
 	}
 
@@ -208,6 +221,7 @@ public class PriceInfo {
 				.append(unitQty)
 				.append(promotion)
 				.append(averageAmount)
+				.append(foodsLastRetailPrice)
 				.toHashCode();
 	}
 }

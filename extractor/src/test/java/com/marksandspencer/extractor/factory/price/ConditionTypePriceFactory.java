@@ -1000,6 +1000,45 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 
 	}
 
+	public static Price buildOverLappingVkA0WithWasPrice() {
+		final PriceInfo vka0PriceInfo1 = new PriceInfoBuilder()
+				.isTpr()
+				.validFrom(PriceValues.START_OF_2018)
+				.validTo(PriceValues.START_OF_2018)
+				.foodsLastRetailPrice(new BigDecimal(PriceValues.FOODS_LAST_RETAIL_PRICE))
+				.build();
+
+		final PriceInfo vka0PriceInfo2 = new PriceInfoBuilder()
+				.isTpr()
+				.validFrom(PriceValues.START_OF_2018)
+				.validTo(PriceValues.END_OF_2018)
+				.foodsLastRetailPrice(new BigDecimal(PriceValues.FOODS_LAST_RETAIL_PRICE))
+				.build();
+
+		final PriceInfo vkp0PriceInfo = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2018)
+				.validTo(PriceValues.END_OF_TIME)
+				.build();
+
+
+		final PriceInfo mergedVkp0PriceInfo1 = new PriceInfoBuilder()
+				.validFrom(PriceValues.START_OF_2019)
+				.validTo(PriceValues.END_OF_TIME)
+				.build();
+
+		final List<PriceInfo> vkp0PriceInfoList = Arrays.asList(vkp0PriceInfo);
+		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo1, vka0PriceInfo2);
+		final List<PriceInfo> mergedPriceInfoList = Arrays.asList(vka0PriceInfo1, vka0PriceInfo2,  mergedVkp0PriceInfo1);
+
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+				vkp0PriceInfoList,
+				vka0PriceInfoList,
+				mergedPriceInfoList
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+
+	}
+
 	public static Price buildVkp0OverLappingVka0() {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
 				.isTpr()

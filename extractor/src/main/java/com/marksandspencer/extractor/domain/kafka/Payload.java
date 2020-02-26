@@ -228,6 +228,12 @@ public class Payload {
 		@JsonPropertyDescription("Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/promotionDescription")
 		private String promotionDescription;
 
+		@JsonProperty("foodsLastRetailPrice")
+		@JsonPropertyDescription("Monetary amount based on Retail PreviousPrice. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/foodsLastRetailPrice for the currency")
+		@Size(max = 12)
+		private String foodsLastRetailPrice;
+
+
 		@JsonProperty("conditionType")
 		@JsonPropertyDescription("Price condition type - Retail, TPR. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/conditionType")
 		@NotNull
@@ -319,6 +325,14 @@ public class Payload {
 
 		public void setPromotionDescription(String promotionDescription) {
 			this.promotionDescription = promotionDescription;
+		}
+
+		public String getFoodsLastRetailPrice() {
+			return foodsLastRetailPrice;
+		}
+
+		public void setFoodsLastRetailPrice(final String foodsLastRetailPrice) {
+			this.foodsLastRetailPrice = foodsLastRetailPrice;
 		}
 
 		public PriceEnums.ConditionType getConditionType() {

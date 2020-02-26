@@ -25,6 +25,7 @@
           "validTo": "2018-12-31",
           "unitOfPrice": "EA",
           "amount": "13.00",
+          "foodsLastRetailPrice": "10.00",
           "unitQty": "1",
           "markdownIndicator": false,
           "conditionType": "TPR",
