@@ -39,7 +39,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		final PriceInfo vka0PriceInfo = new PriceInfoBuilder()
 				.isTpr()
 				.validTo(PriceValues.END_OF_2018)
-				.buildForTpr();
+				.buildForTprWithWasPrice();
 
 		final List<PriceInfo> vkp0PriceInfoList = Collections.emptyList();
 		final List<PriceInfo> vka0PriceInfoList = Arrays.asList(vka0PriceInfo);

@@ -209,7 +209,7 @@ public class PriceInfoBuilder {
 		return priceInfo;
 	}
 
-	public PriceInfo buildForTpr() {
+	public PriceInfo buildForTprWithWasPrice() {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(validFrom);
 		priceInfo.setValidTo(validTo);
@@ -228,6 +228,28 @@ public class PriceInfoBuilder {
 		priceInfo.setTprType(tprType);
 		priceInfo.setTprDescription(tprDescription);
 		priceInfo.setFoodsLastRetailPrice(FOODS_LAST_RETAIL_PRICE);
+		//priceInfo.setAverageAmount(averageAmount);
+		return priceInfo;
+	}
+
+	public PriceInfo buildForTpr() {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(validFrom);
+		priceInfo.setValidTo(validTo);
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(messageId);
+		reconciliationData.setLastUpdated(lastUpdated);
+		reconciliationData.setIdocNumber(idocNumber);
+		priceInfo.setReconciliationData(reconciliationData);
+		priceInfo.setConditionType(priceTypeCondition);
+		priceInfo.setAmount(amount);
+		priceInfo.setUnitQty(unitQty);
+		priceInfo.setMarkdownIndicator(markdownIndicator);
+		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setPromotion(promotion);
+		priceInfo.setPromotionDescription(promotionDescription);
+		priceInfo.setTprType(tprType);
+		priceInfo.setTprDescription(tprDescription);
 		//priceInfo.setAverageAmount(averageAmount);
 		return priceInfo;
 	}
