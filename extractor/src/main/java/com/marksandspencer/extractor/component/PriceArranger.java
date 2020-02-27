@@ -49,13 +49,13 @@ public class PriceArranger {
 		return mergedPriceInfoList;
 	}
 
-	public List<PriceInfo> mergeVka0PriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final Instant createdTimeStamp, final boolean shouldKeepFutureTimeSlots) {
+	public List<PriceInfo> mergeVka0PriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final Instant createdTimeStamp, final boolean shouldKeepFutureTimeSlots, Instant existingTimeStamp) {
 		final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
 		List<PriceInfo> actualHighPriorityList;
 		List<PriceInfo> mergedActualLowPriorityPriceInfoList;
-		if (shouldKeepFutureTimeSlots && lowPriorityPriceInfoList.isEmpty()) {
+		if (shouldKeepFutureTimeSlots && lowPriorityPriceInfoList.isEmpty() && !highPriorityPriceInfoList.isEmpty()) {
+			actualHighPriorityList = highPriorityPriceInfoList.stream().filter(priceInfo -> !priceInfo.getReconciliationData().getLastUpdated().isBefore(existingTimeStamp)).collect(Collectors.toList());
 			mergedActualLowPriorityPriceInfoList = lowPriorityPriceInfoList;
-			actualHighPriorityList = new ArrayList<>();
 		} else if (shouldKeepFutureTimeSlots && !highPriorityPriceInfoList.isEmpty() && !lowPriorityPriceInfoList.isEmpty()) {
 			Instant lowPriorityCreatedTimestamp = lowPriorityPriceInfoList.get(0).getReconciliationData().getLastUpdated();
 			actualHighPriorityList = highPriorityPriceInfoList.stream().filter(priceInfo -> priceInfo.getReconciliationData().getLastUpdated().isAfter(lowPriorityCreatedTimestamp)).collect(Collectors.toList());

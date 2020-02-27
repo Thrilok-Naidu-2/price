@@ -342,7 +342,7 @@ public class PriceHelper {
 		return updatedPriceinfo;
 	}
 
-	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, Instant createdTimeStamp) {
+	public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, Instant createdTimeStamp, Instant existingTimeStamp) {
 		List<PriceByCurrency> mergedCurrenciesList = new ArrayList<>();
 		boolean isDifferentCurrencyType = true;
 		String currency = "";
@@ -358,7 +358,7 @@ public class PriceHelper {
 			final List<PriceByCurrency> newPricesWithoutExistingCurrencies = newPriceByCurrencyList.stream().filter(priceByCurrency1 ->  !isCurrencyInList(priceByCurrency1.getCurrency(), existingPriceByCurrencyList)).collect(Collectors.toList());
 			final List<PriceByCurrency> existingPricesWithoutNewCurrencies = existingPriceByCurrencyList.stream().filter(existingPriceByCurrency1 ->  !isCurrencyInList(existingPriceByCurrency1.getCurrency(), newPriceByCurrencyList)).collect(Collectors.toList());
 
-			mergedCurrenciesList = mergePriceByCurrencyLists(newPricesWithExistingCurrencies, existingPriceByCurrencyList, createdTimeStamp);
+			mergedCurrenciesList = mergePriceByCurrencyLists(newPricesWithExistingCurrencies, existingPriceByCurrencyList, createdTimeStamp, existingTimeStamp);
 			mergedCurrenciesList.addAll(newPricesWithoutExistingCurrencies);
 			mergedCurrenciesList.addAll(existingPricesWithoutNewCurrencies);
 
@@ -375,13 +375,13 @@ public class PriceHelper {
 		return mergedCurrenciesList;
 	}
 
-	private List<PriceByCurrency> mergePriceByCurrencyLists(List<PriceByCurrency> newPriceByCurrencyList, List<PriceByCurrency> existingPriceByCurrencyList, Instant createdTimeStamp) {
+	private List<PriceByCurrency> mergePriceByCurrencyLists(List<PriceByCurrency> newPriceByCurrencyList, List<PriceByCurrency> existingPriceByCurrencyList, Instant createdTimeStamp, Instant existingTimeStamp) {
 
 		List<PriceByCurrency> pricesByCurrencyList = new ArrayList<>();
 		for (PriceByCurrency newPriceByCurrency : newPriceByCurrencyList) {
 			PriceByCurrency existingPriceByCurrency = searchExistingPriceForNewCurrency(newPriceByCurrency.getCurrency(), existingPriceByCurrencyList);
 			List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
-			List<PriceInfo> updatedVka0Dates = priceArranger.mergeVka0PriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), createdTimeStamp,  false);
+			List<PriceInfo> updatedVka0Dates = priceArranger.mergeVka0PriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), createdTimeStamp,  false, existingTimeStamp);
 			newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
 			newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
 			pricesByCurrencyList.add(newPriceByCurrency);

@@ -79,7 +79,8 @@ public class OutOfSequencePriceProcessor {
         EnumSet.allOf(PriceEnums.UnitOfPrice.class).forEach(unitOfPrice -> {
             final Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(unitOfPrice, existingPricesByUnitOfPrice);
             final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(unitOfPrice, newPricesByUnitOfPrice);
-            PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, newPriceByUnitOfPrice, existingPriceByUnitOfPrice, reconciliationData, createdTimestamp);
+          //Interchange happens
+            PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, newPriceByUnitOfPrice, existingPriceByUnitOfPrice, reconciliationData, createdTimestamp, existingPriceHierarchy.getLastUpdated());
             if (null != updatedPriceByUnitOfPrice) {
                 updatedPricesByUnitOfPrice.add(updatedPriceByUnitOfPrice);
             }
@@ -93,7 +94,7 @@ public class OutOfSequencePriceProcessor {
         return updatedPrice;
     }
 
-    private PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice, ReconciliationData reconciliationData, Instant createdTimestamp) {
+    private PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice, ReconciliationData reconciliationData, Instant createdTimestamp, Instant existingTimeStamp) {
         PriceByUnitOfPrice updatedPriceByUnitOfPrice = null;
         if (existingPriceByUnitOfPrice.isPresent()) {
             PriceByUnitOfPrice existingPriceByUnitOfPriceInstance = existingPriceByUnitOfPrice.get();
@@ -101,7 +102,7 @@ public class OutOfSequencePriceProcessor {
                 existingPriceByUnitOfPriceInstance.setActive(existingPriceByUnitOfPriceInstance.getUnitOfPrice() == activeUoM);
             }
             if (newPriceByUnitOfPrice.isPresent()) {
-                List<PriceByCurrency> mergedPriceByCurrencyList = splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency(), reconciliationData, createdTimestamp);
+                List<PriceByCurrency> mergedPriceByCurrencyList = splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency(), reconciliationData, createdTimestamp, existingTimeStamp);
                 updatedPriceByUnitOfPrice = createPriceByUnitOfPrice(existingPriceByUnitOfPriceInstance, mergedPriceByCurrencyList);
             } else {
                 updatedPriceByUnitOfPrice = existingPriceByUnitOfPriceInstance;
@@ -112,7 +113,7 @@ public class OutOfSequencePriceProcessor {
         return updatedPriceByUnitOfPrice;
     }
 
-    public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, ReconciliationData reconciliationData, Instant createdTimestamp) {
+    public List<PriceByCurrency> splitAndMergePriceByCurrencyDates(final List<PriceByCurrency> existingPriceByCurrencyList, final List<PriceByCurrency> newPriceByCurrencyList, ReconciliationData reconciliationData, Instant createdTimestamp, Instant existingTimeStamp) {
         List<PriceByCurrency> mergedCurrenciesList = new ArrayList<>();
         boolean isDifferentCurrencyType = true;
         String currency = "";
@@ -128,7 +129,7 @@ public class OutOfSequencePriceProcessor {
             final List<PriceByCurrency> newPricesWithoutExistingCurrencies = newPriceByCurrencyList.stream().filter(priceByCurrency1 -> !isCurrencyInList(priceByCurrency1.getCurrency(), existingPriceByCurrencyList)).collect(Collectors.toList());
             final List<PriceByCurrency> existingPricesWithoutNewCurrencies = existingPriceByCurrencyList.stream().filter(existingPriceByCurrency1 -> !isCurrencyInList(existingPriceByCurrency1.getCurrency(), newPriceByCurrencyList)).collect(Collectors.toList());
 
-            mergedCurrenciesList = mergePriceByCurrencyLists(newPricesWithExistingCurrencies, existingPriceByCurrencyList, reconciliationData, createdTimestamp);
+            mergedCurrenciesList = mergePriceByCurrencyLists(newPricesWithExistingCurrencies, existingPriceByCurrencyList, reconciliationData, createdTimestamp, existingTimeStamp);
             mergedCurrenciesList.addAll(newPricesWithoutExistingCurrencies);
             mergedCurrenciesList.addAll(existingPricesWithoutNewCurrencies);
 
@@ -145,7 +146,7 @@ public class OutOfSequencePriceProcessor {
         return mergedCurrenciesList;
     }
 
-    private List<PriceByCurrency> mergePriceByCurrencyLists(List<PriceByCurrency> newPriceByCurrencyList, List<PriceByCurrency> existingPriceByCurrencyList, ReconciliationData reconciliationData, Instant createdTimestamp) {
+    private List<PriceByCurrency> mergePriceByCurrencyLists(List<PriceByCurrency> newPriceByCurrencyList, List<PriceByCurrency> existingPriceByCurrencyList, ReconciliationData reconciliationData, Instant createdTimestamp, Instant existingTimeStamp) {
 
         List<PriceByCurrency> pricesByCurrencyList = new ArrayList<>();
         for (PriceByCurrency newPriceByCurrency : newPriceByCurrencyList) {
@@ -164,7 +165,7 @@ public class OutOfSequencePriceProcessor {
 
             }
 
-            List<PriceInfo> updatedVka0Dates = priceArranger.mergeVka0PriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), createdTimestamp, true);
+            List<PriceInfo> updatedVka0Dates = priceArranger.mergeVka0PriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), createdTimestamp, true, existingTimeStamp);
 
             newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
             newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
