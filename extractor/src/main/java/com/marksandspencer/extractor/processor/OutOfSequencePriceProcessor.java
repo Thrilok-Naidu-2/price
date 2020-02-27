@@ -80,7 +80,7 @@ public class OutOfSequencePriceProcessor {
             final Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(unitOfPrice, existingPricesByUnitOfPrice);
             final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = priceAssembler.filterUnitOfPriceList(unitOfPrice, newPricesByUnitOfPrice);
           //Interchange happens
-            PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, newPriceByUnitOfPrice, existingPriceByUnitOfPrice, reconciliationData, createdTimestamp, existingPriceHierarchy.getLastUpdated());
+            PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, newPriceByUnitOfPrice, existingPriceByUnitOfPrice, reconciliationData, createdTimestamp, newPrice.getCreatedTimeStamp());
             if (null != updatedPriceByUnitOfPrice) {
                 updatedPricesByUnitOfPrice.add(updatedPriceByUnitOfPrice);
             }
