@@ -227,7 +227,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
         addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_MULTIPLE_VKA0S_AND_VKP0_WITH_SAME_START_DATE);
         processMessages();
 
-        expect(ConditionTypePriceFactory.buildOverLappingVkA0());
+        expect(ConditionTypePriceFactory.buildOverLappingVkA0WithWasPrice());
         assertActualIsExpected();
     }
 
