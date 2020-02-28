@@ -32,6 +32,7 @@ public class PriceInfoFactory {
         tempVkp0PriceInfo.setTprType(priceInfo.getTprType());
         tempVkp0PriceInfo.setTprDescription(priceInfo.getTprDescription());
         tempVkp0PriceInfo.setAverageAmount(priceInfo.getAverageAmount());
+        tempVkp0PriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
         return tempVkp0PriceInfo;
     }
 

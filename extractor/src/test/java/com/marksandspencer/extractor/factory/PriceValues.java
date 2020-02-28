@@ -190,6 +190,9 @@ public final class PriceValues {
 
     public static final String AMOUNT = "30.00";
 
+    public static final String FOODS_LAST_RETAIL_PRICE = "10.00";
+
+
     public static final String UOM_CONV_NUMERATOR = "12.00";
 
     public static final String UOM_CONV_DENOMINATOR = "1.00";

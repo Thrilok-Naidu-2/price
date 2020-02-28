@@ -87,7 +87,7 @@ public class PriceAssembler {
 		return createPriceByUnitOfPrice(priceByUnitOfPrice, arrangedPriceByCurrency);
 	}
 
-	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final PriceHierarchy existingPriceHierarchy) {
+	public Price returnPriceWithExistingAndNewDatesMerged(final Price newPrice, final PriceHierarchy existingPriceHierarchy, final Instant existingTimeStamp) {
 
 		final List<PriceByUnitOfPrice> newPricesByUnitOfPrice = newPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList();
 		List<PriceByUnitOfPrice> existingPricesByUnitOfPrice = existingPriceHierarchy.getPriceByUnitOfPriceList();
@@ -96,7 +96,7 @@ public class PriceAssembler {
 		EnumSet.allOf(PriceEnums.UnitOfPrice.class).forEach(unitOfPrice -> {
 			final Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice = filterUnitOfPriceList(unitOfPrice, existingPricesByUnitOfPrice);
 			final Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice = filterUnitOfPriceList(unitOfPrice, newPricesByUnitOfPrice);
-			PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, existingPriceByUnitOfPrice, newPriceByUnitOfPrice, newPrice.getCreatedTimeStamp());
+			PriceByUnitOfPrice updatedPriceByUnitOfPrice = updateMatchingUnitOfPrice(activeUnitOfPrice, existingPriceByUnitOfPrice, newPriceByUnitOfPrice, newPrice.getCreatedTimeStamp(), existingTimeStamp);
 			if (null != updatedPriceByUnitOfPrice) {
 				updatedPricesByUnitOfPrice.add(updatedPriceByUnitOfPrice);
 			}
@@ -106,7 +106,7 @@ public class PriceAssembler {
 		return updatedPrice;
 	}
 
-	private PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice, Instant createdTimeStamp) {
+	private PriceByUnitOfPrice updateMatchingUnitOfPrice(PriceEnums.UnitOfPrice activeUoM, Optional<PriceByUnitOfPrice> existingPriceByUnitOfPrice, Optional<PriceByUnitOfPrice> newPriceByUnitOfPrice, Instant createdTimeStamp, Instant existingTimeStamp) {
 		PriceByUnitOfPrice updatedPriceByUnitOfPrice = null;
 		if (existingPriceByUnitOfPrice.isPresent()) {
 			PriceByUnitOfPrice existingPriceByUnitOfPriceInstance = existingPriceByUnitOfPrice.get();
@@ -114,7 +114,7 @@ public class PriceAssembler {
 				existingPriceByUnitOfPriceInstance.setActive(existingPriceByUnitOfPriceInstance.getUnitOfPrice() == activeUoM);
 			}
 			if (newPriceByUnitOfPrice.isPresent()) {
-				List<PriceByCurrency> mergedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency(), createdTimeStamp);
+				List<PriceByCurrency> mergedPriceByCurrencyList = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByUnitOfPriceInstance.getPriceByCurrency(), newPriceByUnitOfPrice.get().getPriceByCurrency(), createdTimeStamp, existingTimeStamp);
 				updatedPriceByUnitOfPrice  = createPriceByUnitOfPrice(existingPriceByUnitOfPriceInstance, mergedPriceByCurrencyList);
 			} else {
 				updatedPriceByUnitOfPrice = existingPriceByUnitOfPriceInstance;

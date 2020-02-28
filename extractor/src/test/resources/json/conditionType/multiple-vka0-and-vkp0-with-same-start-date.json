@@ -28,7 +28,8 @@
           "unitQty": "1",
           "markdownIndicator": false,
           "conditionType": "TPR",
-          "promotion": "0500033780"
+          "promotion": "0500033780",
+          "foodsLastRetailPrice": "10.00"
         }
       },
       {
@@ -41,7 +42,8 @@
           "unitQty": "1",
           "markdownIndicator": false,
           "conditionType": "TPR",
-          "promotion": "0500033780"
+          "promotion": "0500033780",
+          "foodsLastRetailPrice": "10.00"
         }
       },
       {
