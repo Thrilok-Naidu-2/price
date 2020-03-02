@@ -2,4 +2,3 @@
  
 * triggering
 * triggering stage deployment
-* triggering new build
