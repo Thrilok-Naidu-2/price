@@ -604,6 +604,10 @@ public class I0882Message {
 		@XStreamAlias("WERKS")
 		private String site;
 
+
+		@XStreamImplicit(itemFieldName = "Z1MD_ARTICLES")
+		private List<MdArticle> mdArtticles;
+
 		@XStreamAlias("KUNNR")
 		private String customer;
 
@@ -723,6 +727,14 @@ public class I0882Message {
 
 		public void setMdArtVariants(final List<MdArtVariant> mdArtVariants) {
 			this.mdArtVariants = mdArtVariants;
+		}
+
+		public List<MdArticle> getMdArtticles() {
+			return mdArtticles;
+		}
+
+		public void setMdArtticles(List<MdArticle> mdArtticles) {
+			this.mdArtticles = mdArtticles;
 		}
 	}
 
@@ -884,6 +896,19 @@ public class I0882Message {
 
 		public void setVariantArticle(final String variantArticle) {
 			this.variantArticle = variantArticle;
+		}
+	}
+
+	public static class MdArticle {
+		@XStreamImplicit(itemFieldName = "ARTICLENUMBER")
+		private List<String> articleNumber;
+
+		public List<String> getArticleNumber() {
+			return articleNumber;
+		}
+
+		public void setArticleNumber(List<String> articleNumber) {
+			this.articleNumber = articleNumber;
 		}
 	}
 }

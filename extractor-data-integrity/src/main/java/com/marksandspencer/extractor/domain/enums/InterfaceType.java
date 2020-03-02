@@ -11,6 +11,7 @@ public enum InterfaceType {
 	I0020("I0020"),
 	I0036("I0036"),
 	I0165("I0165"),
+	I2789("I2789"),
 	NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 	private String value;

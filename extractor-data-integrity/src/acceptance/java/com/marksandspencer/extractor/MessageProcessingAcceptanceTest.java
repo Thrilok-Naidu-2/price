@@ -1,18 +1,14 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
-
+import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
-
-
 import org.junit.After;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
-
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,14 +16,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-
 import org.springframework.test.context.junit4.SpringRunner;
-
 
 import java.util.ArrayList;
 import java.util.List;
@@ -143,7 +136,7 @@ public class MessageProcessingAcceptanceTest {
 	private void assertPriceData() {
 		assertEquals(InterfaceType.I0020, dataIntegrityResults.get(0).getInterfaceType());
 		assertEquals("WBBDLD05_0000001261206889", dataIntegrityResults.get(0).getSourceTransactionId());
-		assertEquals(2, dataIntegrityResults.get(0).getMissingIdocsInEs().size());
+		assertEquals(8, dataIntegrityResults.get(0).getMissingMessagesInEs().size());
 	}
 
 

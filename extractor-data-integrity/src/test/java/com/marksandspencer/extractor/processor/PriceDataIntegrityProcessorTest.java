@@ -46,7 +46,7 @@ public class PriceDataIntegrityProcessorTest {
 
     @Before
     public void setup() {
-        ReflectionTestUtils.setField(priceDataIntegrityProcessor, "interfaceFilters", Arrays.asList("I0020,I0165,I0036"));
+        ReflectionTestUtils.setField(priceDataIntegrityProcessor, "interfaceFilters", Arrays.asList("I0020", "I0165", "I0036", "I2789"));
     }
 
 
@@ -56,8 +56,7 @@ public class PriceDataIntegrityProcessorTest {
         DataIntegrityResult dataIntegrityResult = priceDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
         assertEquals(0, dataIntegrityResult.getiDocCountInMongo());
         assertEquals(2, dataIntegrityResult.getiDocCountInSap());
-        assertEquals(0, dataIntegrityResult.getAdditionalIDocsInMongo().size());
-        assertEquals(2, dataIntegrityResult.getMissingIdocsInEs().size());
+        assertEquals(8, dataIntegrityResult.getMissingMessagesInEs().size());
         assertEquals(2, dataIntegrityResult.getPriceModifiedCountInSap());
         assertEquals(1, dataIntegrityResult.getSiteNumInSap().size());
         assertEquals(2, dataIntegrityResult.getChangeIndicatorInSap().size());

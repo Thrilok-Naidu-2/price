@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
 
-
 import java.util.ArrayList;
 import java.util.List;
 

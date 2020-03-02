@@ -5,7 +5,6 @@ import com.google.common.collect.PeekingIterator;
 import org.springframework.data.mongodb.core.aggregation.Aggregation;
 import org.springframework.data.mongodb.core.query.Criteria;
 
-
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -14,10 +13,10 @@ import java.time.temporal.TemporalAccessor;
 import java.util.Collection;
 import java.util.List;
 
+import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.newAggregation;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.project;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.unwind;
-import static org.springframework.data.mongodb.core.aggregation.Aggregation.match;
 
 
 
@@ -91,12 +90,10 @@ public class DataReconciliationHelper {
 		Instant endDate = resetToDateTimeToMax(dateTo);
 		Aggregation agg = newAggregation(
 				match(Criteria.where("_id").in(idocsListFromSap)),
-				match(Criteria.where("createdTimeStamp").gte(startDate).lt(endDate)),
 				project().and("$idocNumber").as("idocNumber")
 						.and("$createdTimeStamp").as("lastUpdated")
 						.and("$assortmentList.siteNo").as("nodeId")
 						.and("$assortmentList.articleNo").as("productId")
-						.and("$assortmentList.assortmentListChangeIndicator").as("CHG_ID")
 		);
 		return agg;
 	}

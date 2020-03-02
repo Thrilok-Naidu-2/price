@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
+import com.marksandspencer.extractor.domain.persistence.price.JsonMetaData;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -50,10 +51,10 @@ public class DataIntegrityResult {
 	private long iDocCountInSap;
 
 	@JsonProperty
-	private List<String> missingIdocsInEs;
+	private List<JsonMetaData> missingMessagesInEs;
 
 	@JsonProperty
-	private List<String> additionalIDocsInMongo;
+	private List<JsonMetaData> additionalIDocsInMongo;
 
 	@JsonProperty
 	private long prcDircCountInSap;
@@ -124,22 +125,21 @@ public class DataIntegrityResult {
 		this.interfaceType = interfaceType;
 	}
 
-	public List<String> getMissingIdocsInEs() {
-		return missingIdocsInEs;
-	}
-
-	public void setMissingIdocsInEs(List<String> missingIdocsInEs) {
-		this.missingIdocsInEs = missingIdocsInEs;
-	}
-
-	public List<String> getAdditionalIDocsInMongo() {
+	public List<JsonMetaData> getAdditionalIDocsInMongo() {
 		return additionalIDocsInMongo;
 	}
 
-	public void setAdditionalIDocsInMongo(final List<String> additionalIDocsInMongo) {
+	public void setAdditionalIDocsInMongo(List<JsonMetaData> additionalIDocsInMongo) {
 		this.additionalIDocsInMongo = additionalIDocsInMongo;
 	}
 
+	public List<JsonMetaData> getMissingMessagesInEs() {
+		return missingMessagesInEs;
+	}
+
+	public void setMissingMessagesInEs(List<JsonMetaData> missingMessagesInEs) {
+		this.missingMessagesInEs = missingMessagesInEs;
+	}
 
 	public Instant getLastUpdated() {
 		return lastUpdated;
@@ -257,7 +257,7 @@ public class DataIntegrityResult {
 				+ ", interfaceType=" + interfaceType
 				+ ", iDocCountInMongo='" + iDocCountInMongo + '\''
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
-				+ ", missingIdocsInEs=" + missingIdocsInEs
+				+ ", missingMessagesInEs=" + missingMessagesInEs
 				+ ", additionalIDocsInMongo=" + additionalIDocsInMongo
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource

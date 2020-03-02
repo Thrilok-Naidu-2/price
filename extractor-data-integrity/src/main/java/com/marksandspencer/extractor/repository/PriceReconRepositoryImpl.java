@@ -26,5 +26,4 @@ public class PriceReconRepositoryImpl implements PriceReconDistinct {
         return result;
     }
 
-
 }
