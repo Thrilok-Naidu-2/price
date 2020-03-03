@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-public class JsonMetaData implements Comparable<JsonMetaData> {
+public class JsonMetaData {
 
     @JsonProperty
     private String articleNumber;
@@ -76,13 +76,4 @@ public class JsonMetaData implements Comparable<JsonMetaData> {
                 .toHashCode();
     }
 
-    @Override
-    public int compareTo(JsonMetaData jsonMetaData) {
-        if (articleNumber.equals(jsonMetaData.articleNumber) && idocNumber.equals(jsonMetaData.idocNumber)) {
-            return 0;
-        } else {
-            return 1;
-        }
-
-    }
 }

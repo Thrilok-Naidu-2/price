@@ -59,17 +59,12 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         List<JsonMetaData> idocsListFromSap = new ArrayList<>();
         mdInterface.getMdInterfaceItems().stream().forEach(item -> putDataInidocsListFromSap(item, idocsListFromSap));
         mdInterface.getMdInterfaceItems().stream().forEach(item -> idocNumberPerSiteInSapMap.put(item.getiDocNum(), item.getSite()));
-        idocsListFromSap.sort(null);
         List<PriceQueryResultSet> priceQueryResultSetListRecon = new ArrayList<>();
         if ( interfaceFilters.contains(mdInterface.getInterfaceName())) {
             priceQueryResultSetListRecon = priceReconRepository.getPriceReconDataUpdatedBetweenDatesQuery(startTime, endTime, idocsListFromSap.stream().map(item -> item.getIdocNumber()).collect(Collectors.toList()));
         }
         if ( ! priceQueryResultSetListRecon.isEmpty()) {
             priceQueryResultSetListRecon.stream().forEach(item -> putDataInidocsListFromMongo(item, idocsListFromMongo));
-            if ( idocsListFromMongo.size() != 0 ) {
-                idocsListFromMongo.sort(null);
-            }
-
         }
         List<JsonMetaData> missingIdocsInMongo = new ArrayList<>(idocsListFromSap);
         missingIdocsInMongo.removeAll(idocsListFromMongo);
