@@ -120,7 +120,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		final List<PriceInfo> priceInfoListNew = new ArrayList<>();
 		for (final PriceInfo priceInfo : priceInfoList) {
 			priceInfoListNew.add(PriceInfoFactory.createPriceInfo(priceInfo, priceInfo.getValidFrom(), priceInfo.getValidTo()));
-
+			logger.info("was price "+ priceInfoListNew.get(0).getFoodsLastRetailPrice());
 		}
 		return priceInfoListNew;
 	}
