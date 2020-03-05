@@ -59,7 +59,7 @@
                   "type":"string",
                   "maxLength":12
                },
-               "foodsLastRetailPrice": {
+               "foodsLastRetailPrice":{
 		  "description": "Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I2789 payload/price/priceByCurrency/priceInfo/foodsLastRetailPrice for the currency",
 		  "type": "string",
 		  "maxLength": 12
