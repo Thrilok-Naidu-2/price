@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
-
 import com.marksandspencer.helper.price.ParserUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;

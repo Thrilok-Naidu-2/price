@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
-
 import com.marksandspencer.helper.price.DataReconciliationHelper;
 import com.marksandspencer.helper.price.ParserUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
@@ -90,7 +89,8 @@ public class I0882Parser {
 		DataIntegrityResult dataIntegrityResult = null;
 		String sourceTransactionId = getSourceTransactionId(message, mdInterface);
 		try {
-			if ((InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0165.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0036.value().equals(mdInterface.getInterfaceName())) ) {
+			if ((InterfaceType.I2789.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0020.value().equals(mdInterface.getInterfaceName()))
+                    || (InterfaceType.I0165.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0036.value().equals(mdInterface.getInterfaceName())) ) {
 				dataIntegrityResult = priceDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 				MDC.put(LOGGING_FIELD_START_TIME, startTime.toString());
 				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString().toString());

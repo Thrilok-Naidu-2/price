@@ -1,1 +1,53 @@
-<?xml version="1.0" encoding="UTF-8"?><mns:MnSDocument xmlns:mns="http://www.marksandspencer.com/common/envelope/v2"><mns:Header><EnvelopeVersion>2.0</EnvelopeVersion><Language>en-GB</Language><MessageId>119b0af785b611e89ad900001a80b5be</MessageId><CorrelationId>0000001261206889</CorrelationId><CreatedTimestamp>2018-07-12T08:36:03</CreatedTimestamp><SequenceId>0</SequenceId><SourceApplicationName>SAP</SourceApplicationName><InterfaceId>I0882</InterfaceId><InterfaceName>SAP Franchise</InterfaceName><PayloadName>SAP Franchise</PayloadName><BatchMessageCount>1</BatchMessageCount><BatchRecordCount>1</BatchRecordCount><mns:Filter><Level1>I0882</Level1><Level2>/FRANCHISE_MANIFEST/SAP/I0882/ES</Level2></mns:Filter></mns:Header><mns:Payload><mns:ZSDB_FDS><IDOC BEGIN="1"><EDI_DC40 SEGMENT="1"><TABNAM>EDI_DC40</TABNAM><MANDT>400</MANDT><DOCNUM>0000001261206889</DOCNUM><DOCREL>731</DOCREL><STATUS>30</STATUS><DIRECT>1</DIRECT><OUTMOD>4</OUTMOD><IDOCTYP>ZSDB_FDS</IDOCTYP><MESTYP>ZSD_FDS</MESTYP><SNDPOR>SAPFCJ</SNDPOR><SNDPRT>LS</SNDPRT><SNDPRN>FCJCLNT400</SNDPRN><RCVPOR>SAPFQP</RCVPOR><RCVPRT>LS</RCVPRT><RCVPRN>FXJCLNT470</RCVPRN><CREDAT>20180712</CREDAT><CRETIM>083603</CRETIM><SERIAL>20180712083603</SERIAL></EDI_DC40><Z1MD_HEADER_FP SEGMENT="1"><FP_SITE_CAT>ES</FP_SITE_CAT><STATIM>12.07.2018 08:27:59</STATIM><ENDTIM>12.07.2018 08:36:03</ENDTIM></Z1MD_HEADER_FP></IDOC></mns:ZSDB_FDS></mns:Payload></mns:MnSDocument>
+<?xml version="1.0" encoding="UTF-8"?>
+<mns:MnSDocument
+        xmlns:mns="http://www.marksandspencer.com/common/envelope/v2">
+    <mns:Header>
+        <EnvelopeVersion>2.0</EnvelopeVersion>
+        <Language>en-GB</Language>
+        <MessageId>119b0af785b611e89ad900001a80b5be</MessageId>
+        <CorrelationId>0000001261206889</CorrelationId>
+        <CreatedTimestamp>2018-07-12T08:36:03</CreatedTimestamp>
+        <SequenceId>0</SequenceId>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I0882</InterfaceId>
+        <InterfaceName>SAP Franchise</InterfaceName>
+        <PayloadName>SAP Franchise</PayloadName>
+        <BatchMessageCount>1</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+        <mns:Filter>
+            <Level1>I0882</Level1>
+            <Level2>/FRANCHISE_MANIFEST/SAP/I0882/ES</Level2>
+        </mns:Filter>
+    </mns:Header>
+    <mns:Payload>
+        <mns:ZSDB_FDS>
+            <IDOC BEGIN="1">
+                <EDI_DC40 SEGMENT="1">
+                    <TABNAM>EDI_DC40</TABNAM>
+                    <MANDT>400</MANDT>
+                    <DOCNUM>0000001261206889</DOCNUM>
+                    <DOCREL>731</DOCREL>
+                    <STATUS>30</STATUS>
+                    <DIRECT>1</DIRECT>
+                    <OUTMOD>4</OUTMOD>
+                    <IDOCTYP>ZSDB_FDS</IDOCTYP>
+                    <MESTYP>ZSD_FDS</MESTYP>
+                    <SNDPOR>SAPFCJ</SNDPOR>
+                    <SNDPRT>LS</SNDPRT>
+                    <SNDPRN>FCJCLNT400</SNDPRN>
+                    <RCVPOR>SAPFQP</RCVPOR>
+                    <RCVPRT>LS</RCVPRT>
+                    <RCVPRN>FXJCLNT470</RCVPRN>
+                    <CREDAT>20180712</CREDAT>
+                    <CRETIM>083603</CRETIM>
+                    <SERIAL>20180712083603</SERIAL>
+                </EDI_DC40>
+                <Z1MD_HEADER_FP SEGMENT="1">
+                    <FP_SITE_CAT>ES</FP_SITE_CAT>
+                    <STATIM>12.07.2018 08:27:59</STATIM>
+                    <ENDTIM>12.07.2018 08:36:03</ENDTIM>
+                </Z1MD_HEADER_FP>
+            </IDOC>
+        </mns:ZSDB_FDS>
+    </mns:Payload>
+</mns:MnSDocument>

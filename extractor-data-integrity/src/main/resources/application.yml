@@ -17,10 +17,11 @@ spring:
   data:
     mongodb:
       host: localhost
+      port: 27017
       database: regDB
       priceCollectionName: Price_v21
       wholeSalePriceCollectionName: Price_Wholesale_v2
-      priceDataIntegrityCollectionName: Price_Reconciliation
+      priceDataIntegrityCollectionName: Price_Reconciliation_v1
       priceDataIntegrityResultCollectionName: price-data-integrity-result
       maxConnectionIdleTimeInMs: 1740000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -37,7 +38,7 @@ logging:
 logging.level.com.marksandspencer: info
 #To disable set to OFF
 logging.level.extractor-dataintegrity-service-aop: TRACE
-interfaceFilters: I0020,I0165,I0036
+interfaceFilters: I0020,I0165,I0036,I2789
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000

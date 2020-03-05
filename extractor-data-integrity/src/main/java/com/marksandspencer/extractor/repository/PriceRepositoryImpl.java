@@ -1,13 +1,11 @@
 package com.marksandspencer.extractor.repository;
 
 
-
 import com.marksandspencer.extractor.domain.persistence.price.Price;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
-
 
 import java.time.Instant;
 import java.util.List;

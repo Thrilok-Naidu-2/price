@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.util;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-
 import com.marksandspencer.helper.price.ParserUtils;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
