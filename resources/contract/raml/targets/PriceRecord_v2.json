@@ -86,6 +86,11 @@
                                           "type":"string",
                                           "maxLength":12
                                        },
+                                      "foodsLastRetailPrice":{
+		                                    "description": "Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I2789 payload/price/priceByCurrency/priceInfo/foodsLastRetailPrice for the currency",
+		                                    "type": "string",
+		                                    "maxLength": 12
+                                       },
                                        "unitOfPrice":{  
                                           "description":"This is the units in which the item is priced in. If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I2789 payload/price/baseTradeItemFormat",
                                           "type":"string",
