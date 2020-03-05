@@ -16,9 +16,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
 import static java.util.Optional.ofNullable;
@@ -52,13 +50,8 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
     private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface , Instant startTime, Instant endTime, DataIntegrityResult dataIntegrityResult) {
         List<JsonMetaData> idocsListFromMongo = new ArrayList<>();
-        Map<String, String> idocNumberPerSiteInSapMap = new HashMap<>();
-        Map<String, String> idocNumberPerNodeIdInMongoMap = new HashMap<>();
-        Map<String, Map<String, String>> idocNumberPerUomPerSiteInMongoMap = new HashMap();
-
         List<JsonMetaData> idocsListFromSap = new ArrayList<>();
         mdInterface.getMdInterfaceItems().stream().forEach(item -> putDataInidocsListFromSap(item, idocsListFromSap));
-        mdInterface.getMdInterfaceItems().stream().forEach(item -> idocNumberPerSiteInSapMap.put(item.getiDocNum(), item.getSite()));
         List<PriceQueryResultSet> priceQueryResultSetListRecon = new ArrayList<>();
         if ( interfaceFilters.contains(mdInterface.getInterfaceName())) {
             priceQueryResultSetListRecon = priceReconRepository.getPriceReconDataUpdatedBetweenDatesQuery(startTime, endTime, idocsListFromSap.stream().map(item -> item.getIdocNumber()).collect(Collectors.toList()));
@@ -79,13 +72,6 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         dataIntegrityResult.setUomInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getUom()).distinct().collect(Collectors.toList()));
         dataIntegrityResult.setAdditionalIDocsInMongo(null);
         dataIntegrityResult.setMissingMessagesInEs(missingIdocsInMongo);
-        priceQueryResultSetListRecon.stream().forEach(result -> putDataIniDocNumberPerSiteNumInMongoMap(result, idocNumberPerNodeIdInMongoMap , idocNumberPerUomPerSiteInMongoMap));
-    }
-
-    private void putDataIniDocNumberPerSiteNumInMongoMap(PriceQueryResultSet result, Map<String, String> iDocNumberPerSiteInMongoMap, Map<String, Map<String, String>> iDocNumberPerUomPerSiteInMongoMap) {
-        if ( null != result.getIdocNumber() && ! (iDocNumberPerSiteInMongoMap.containsKey(result.getIdocNumber()))) {
-            iDocNumberPerSiteInMongoMap.put(result.getIdocNumber(), result.getNodeId().get(0));
-        }
     }
 
     private void putDataInidocsListFromSap(I0882Message.MdInterfaceItem mdInterfaceItem, List<JsonMetaData> idocsListFromSap) {
