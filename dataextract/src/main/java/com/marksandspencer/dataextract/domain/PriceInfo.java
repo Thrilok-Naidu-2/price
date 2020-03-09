@@ -39,6 +39,9 @@ public class PriceInfo {
     private PriceEnums.ConditionTypeSap conditionTypeSap;
 
     @JsonProperty
+    private String promotion;
+
+    @JsonProperty
     private String promotionDescription;
 
     @JsonProperty
@@ -135,6 +138,14 @@ public class PriceInfo {
         this.tprDescription = tprDescription;
     }
 
+    public String getPromotion() {
+        return promotion;
+    }
+
+    public void setPromotion(String promotion) {
+        this.promotion = promotion;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -151,6 +162,7 @@ public class PriceInfo {
                 .append(conditionTypeSap, priceInfo.conditionTypeSap)
                 .append(amount, priceInfo.amount)
                 .append(unitQty, priceInfo.unitQty)
+                .append(promotion, priceInfo.promotion)
                 .append(promotionDescription, priceInfo.promotionDescription)
                 .append(tprType, priceInfo.tprType)
                 .append(tprDescription, priceInfo.tprDescription)
@@ -167,6 +179,7 @@ public class PriceInfo {
                 .append(conditionTypeSap)
                 .append(amount)
                 .append(unitQty)
+                .append(promotion)
                 .append(tprDescription)
                 .append(tprType)
                 .append(promotionDescription)
@@ -183,6 +196,7 @@ public class PriceInfo {
                 + ", conditionTypeSap='" + conditionTypeSap + '\''
                 + ", amount='" + amount + '\''
                 + ", unitQty='" + unitQty + '\''
+                + ", promotion='" + promotion + '\''
                 + ", promotionDescription='" + promotionDescription + '\''
                 + ", tprType='" + tprType + '\''
                 + ", tprDescription='" + tprDescription + '\''
