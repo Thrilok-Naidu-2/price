@@ -17,6 +17,7 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
+import io.restassured.module.jsv.JsonSchemaValidator;
 import org.apache.http.HttpStatus;
 import org.json.JSONException;
 import org.junit.jupiter.api.BeforeEach;
@@ -98,6 +99,8 @@ public class AcceptanceTest {
 
 	private final String NODEID_01 = "01";
 
+	private final String NODEID_STORE = "5012068021434";
+
     private final String minPriceNodeId = "A9";
 
     private final LocalDate today = LocalDate.now();
@@ -109,6 +112,8 @@ public class AcceptanceTest {
 	private static final String message = "message";
 
     private static final String level = "PRICELIST";
+
+	private static final String LEVEL_STORE = "STORE";
 
     private static final String validFromDate = "2016-08-07";
 
@@ -248,7 +253,19 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListTprPrice(productId)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].tprType", equalTo("0004"));
+				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
+				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json")).body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].tprType", equalTo("0004"));
+		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
+	}
+
+	@Test
+	public void shouldGetStorePriceForPriceListWithTprDetails() {
+		final String path = baseUrl + port + priceServiceUri + "retailPrice/" + productId + slash + LEVEL_STORE + slash + NODEID_STORE;
+		when(mockPriceService.getPrice(productId, PriceEnums.Level.STORE, NODEID_STORE, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListTprPrice(productId)));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
+				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json")).body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].tprType", equalTo("0004"));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
