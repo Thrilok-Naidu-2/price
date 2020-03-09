@@ -1,0 +1,31 @@
+[
+   {
+      "productId": "0000220",
+      "priceHierarchies": [
+         {
+            "level": "STORE",
+            "nodeId": "1003",
+            "sapSiteCode": "1003",
+            "priceByCurrency": [
+               {
+                  "currency": "GBP",
+                  "priceInfoList": [
+                     {
+                        "unitOfPrice": "EA",
+                        "amount": "10090",
+                        "conditionType": "TPR",
+                        "conditionTypeSap": "VKA0",
+                        "validFrom": "2018-11-29",
+                        "validTo": "2018-09-03",
+                        "markdownIndicator": false,
+                        "unitQty": 0,
+                        "tprType": "0001",
+                        "tprDescription": "GenuineTPR"
+                     }
+                  ]
+               }
+            ]
+         }
+      ]
+   }
+]
