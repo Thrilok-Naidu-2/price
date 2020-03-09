@@ -38,6 +38,15 @@ public class PriceInfo {
     @JsonProperty
     private PriceEnums.ConditionTypeSap conditionTypeSap;
 
+    @JsonProperty
+    private String promotionDescription;
+
+    @JsonProperty
+    private String tprType;
+
+    @JsonProperty
+    private String tprDescription;
+
     public LocalDate getValidFrom() {
         return validFrom;
     }
@@ -102,6 +111,30 @@ public class PriceInfo {
         return unitQty;
     }
 
+    public String getPromotionDescription() {
+        return promotionDescription;
+    }
+
+    public void setPromotionDescription(String promotionDescription) {
+        this.promotionDescription = promotionDescription;
+    }
+
+    public String getTprType() {
+        return tprType;
+    }
+
+    public void setTprType(String tprType) {
+        this.tprType = tprType;
+    }
+
+    public String getTprDescription() {
+        return tprDescription;
+    }
+
+    public void setTprDescription(String tprDescription) {
+        this.tprDescription = tprDescription;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -118,6 +151,9 @@ public class PriceInfo {
                 .append(conditionTypeSap, priceInfo.conditionTypeSap)
                 .append(amount, priceInfo.amount)
                 .append(unitQty, priceInfo.unitQty)
+                .append(promotionDescription, priceInfo.promotionDescription)
+                .append(tprType, priceInfo.tprType)
+                .append(tprDescription, priceInfo.tprDescription)
                 .isEquals();
     }
 
@@ -131,6 +167,9 @@ public class PriceInfo {
                 .append(conditionTypeSap)
                 .append(amount)
                 .append(unitQty)
+                .append(tprDescription)
+                .append(tprType)
+                .append(promotionDescription)
                 .toHashCode();
     }
 
@@ -144,6 +183,9 @@ public class PriceInfo {
                 + ", conditionTypeSap='" + conditionTypeSap + '\''
                 + ", amount='" + amount + '\''
                 + ", unitQty='" + unitQty + '\''
+                + ", promotionDescription='" + promotionDescription + '\''
+                + ", tprType='" + tprType + '\''
+                + ", tprDescription='" + tprDescription + '\''
                 + '}';
     }
 }

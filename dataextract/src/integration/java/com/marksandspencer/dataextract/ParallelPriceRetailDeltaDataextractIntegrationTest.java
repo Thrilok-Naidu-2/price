@@ -124,6 +124,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
             RetailPrice price = PriceFactory.createPriceListPriceAndStorePrice(idBase + (index + 1), nodeId, storeId, dateAfter, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             retailPriceRepository.save(price);
         }
+        retailPriceRepository.save(PriceFactory.createTprStorePrice(idBase + 20, dateAfter, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKA0));
     }
 
     protected void createMultiUomTestPrices(final int number, final String idBase, String nodeId) {

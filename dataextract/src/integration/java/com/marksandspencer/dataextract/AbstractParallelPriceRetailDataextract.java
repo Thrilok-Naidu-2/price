@@ -5,6 +5,7 @@ import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.domain.RetailPrice;
+import com.marksandspencer.dataextract.helper.FileUtils;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToOrganisationCache;
@@ -20,6 +21,8 @@ import org.junit.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,6 +66,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
+
+    private static final String EXPECTED_JSON_TPR = "retailprice_tpr_extract.json";
 
     private List<RetailPrice> retailPrices = new ArrayList<>(NUM_OF_RETAIL_PRICES);
 
@@ -272,6 +277,25 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         assertContentValues(blobContent);
     }
 
+    @Test
+    public void shouldProvideValidZippedBlobUrlInCompletedMessageWithTprDetails() throws IOException {
+        deleteTestPrices(); //clearing up the price collection
+        buildAdditionalTestFixtureForStorePrice(nodeId, storeNodeId1);
+        String retailRequestUrlForTpr = baseUrl + port + "/api/prices/v1/dataextract/retail?nodeId=23&includeStorePrice=true";
+        parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
+        parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrlForTpr);
+        parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
+        final ValidatableResponse completedMessage = parallelPriceIntegrationTestHelper.sendExtractRequestAndAssertCompletedResponse(retailRequestUrlForTpr);
+        final String zippedSasUri = parallelPriceIntegrationTestHelper.getZippedSasUri(completedMessage);
+        final Response blobContentZipped =
+                when()
+                        .get(zippedSasUri)
+                        .then()
+                        .statusCode(HttpStatus.SC_OK).extract().response();
+        String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
+        assertTprContentValues(blobContent);
+    }
+
 
     protected abstract void assertContentValues(ValidatableResponse blobContent);
 
@@ -296,6 +320,10 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         glnToPriceListCache.setId("1001");
         glnToPriceListCache.setValue("21");
         glnToPriceListCacheRepository.save(glnToPriceListCache);
+        GlnToPriceListCache glnToPriceListCache1 = new GlnToPriceListCache();
+        glnToPriceListCache1.setId("1003");
+        glnToPriceListCache1.setValue("23");
+        glnToPriceListCacheRepository.save(glnToPriceListCache1);
     }
 
     private void populateGlnToOrganizationCache() {
@@ -310,5 +338,10 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         clearUpTestFixure();
         long numOfRetailPricesBeforeTest = retailPriceRepository.count();
         assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
+    }
+
+    protected void assertTprContentValues(String blobContent) throws IOException {
+        String expected = FileUtils.getJsonFromFile(EXPECTED_JSON_TPR).toString();
+        JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
     }
 }

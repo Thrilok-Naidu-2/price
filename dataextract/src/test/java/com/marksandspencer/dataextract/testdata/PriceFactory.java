@@ -31,6 +31,8 @@ public class PriceFactory {
 
 	private static final String STORE_NODE_ID = "1001";
 
+	private static final String STORE_NODE_ID_TPR = "1003";
+
 	private static final String STORE_NODE_ID1 = "1002";
 
 	private static final String CURRENCY_GBP = "GBP";
@@ -139,6 +141,20 @@ public class PriceFactory {
 		return priceByUnitOfPriceList;
 	}
 
+	private static List<PriceByUnitOfPrice> createPriceByUnitOfPriceListWithTprDetails(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+
+		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+		priceByUnitOfPrice.setActive(true);
+		priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+
+		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyListWithTprDetails(validToDate, startDate, ConditionType, conditionTypeSap);
+
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
 	private static List<PriceByUnitOfPrice> createMultiPriceByUnitOfPriceList(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 
@@ -177,6 +193,19 @@ public class PriceFactory {
 		return priceByCurrencyList;
 	}
 
+	private static List<PriceByCurrency> createPriceByCurrencyListWithTprDetails(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
+		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
+
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setCurrency(CURRENCY_GBP);
+		priceByCurrency.setVka0PriceInfoList(getPriceInfosWithTprDetails(validToDate, startDate, ConditionType, conditionTypeSap));
+		priceByCurrency.setVkp0PriceInfoList(getPriceInfos(validToDate, startDate, ConditionType, conditionTypeSap));
+		priceByCurrency.setPriceInfoList(getPriceInfosWithTprDetails(validToDate, startDate, ConditionType, conditionTypeSap));
+
+		priceByCurrencyList.add(priceByCurrency);
+		return priceByCurrencyList;
+	}
+
 	private static ArrayList<PriceInfo> getPriceInfos(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(startDate);
@@ -186,6 +215,22 @@ public class PriceFactory {
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setMarkdownIndicator(false);
 		priceInfo.setUnitQty(0);
+		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
+		priceInfoList.add(priceInfo);
+		return priceInfoList;
+	}
+
+	private static ArrayList<PriceInfo> getPriceInfosWithTprDetails(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(startDate);
+		priceInfo.setValidTo(validToDate);
+		priceInfo.setAmount("10090");
+		priceInfo.setConditionType(ConditionType);
+		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setMarkdownIndicator(false);
+		priceInfo.setUnitQty(0);
+		priceInfo.setTprDescription(PriceEnums.TprDescription.GENUINE_TPR.value());
+		priceInfo.setTprType(PriceEnums.TprType.TPR_0001.value());
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
 		priceInfoList.add(priceInfo);
 		return priceInfoList;
@@ -271,7 +316,7 @@ public class PriceFactory {
 			priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
 		} else if (nodeId.equalsIgnoreCase(MIN_SELLPRICE) || nodeId.equalsIgnoreCase(WHOLESALE_NODEID) || nodeId.equalsIgnoreCase(PRICELIST_NODEID)) {
 			priceHierarchy.setLevel(PriceEnums.Level.PRICELIST);
-		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID) || nodeId.equalsIgnoreCase(STORE_NODE_ID1)) {
+		} else if (nodeId.equalsIgnoreCase(STORE_NODE_ID) || nodeId.equalsIgnoreCase(STORE_NODE_ID1) || nodeId.equalsIgnoreCase(STORE_NODE_ID_TPR)) {
 			priceHierarchy.setLevel(PriceEnums.Level.STORE);
 			priceHierarchy.setSapSiteCode(nodeId);
 		}
@@ -283,7 +328,7 @@ public class PriceFactory {
 		return priceHierarchy;
 	}
 
-	public static RetailPrice createSalesOrgPriceListPrice(final String productId, LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
+	public static RetailPrice createTprStorePrice(final String productId, LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 
 		LocalDate startDate = LocalDate.of(2019, 03, 8);
 
@@ -294,15 +339,11 @@ public class PriceFactory {
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 
-		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceList(validToDate, startDate, ConditionType, conditionTypeSap);
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceListWithTprDetails(validToDate, startDate, ConditionType, conditionTypeSap);
 
-		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  BP_SALESORG, lastUpdated);
-		final PriceHierarchy priceListPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, BP_PRICELIST, lastUpdated);
-		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, STORE_NODE_ID, lastUpdated);
+		final PriceHierarchy storePriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList, STORE_NODE_ID_TPR, lastUpdated);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
-		priceHierarchies.add(salesOrgPriceHierarchy);
-		priceHierarchies.add(priceListPriceHierarchy);
 		priceHierarchies.add(storePriceHierarchy);
 
 		price.setPriceHierarchies(priceHierarchies);
