@@ -55,6 +55,7 @@ public class PriceArranger {
 		List<PriceInfo> mergedActualLowPriorityPriceInfoList;
 		if (shouldKeepFutureTimeSlots && lowPriorityPriceInfoList.isEmpty() && !highPriorityPriceInfoList.isEmpty()) {
 			actualHighPriorityList = highPriorityPriceInfoList.stream().filter(priceInfo -> !priceInfo.getReconciliationData().getLastUpdated().isBefore(existingTimeStamp)).collect(Collectors.toList());
+			logger.info("Retaining high priority promotions if there are no low priority promotions");
 			mergedActualLowPriorityPriceInfoList = lowPriorityPriceInfoList;
 		} else if (shouldKeepFutureTimeSlots && !highPriorityPriceInfoList.isEmpty() && !lowPriorityPriceInfoList.isEmpty()) {
 			Instant lowPriorityCreatedTimestamp = lowPriorityPriceInfoList.get(0).getReconciliationData().getLastUpdated();
@@ -63,8 +64,11 @@ public class PriceArranger {
 			mergedActualLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(actualLowPriorityList, lowPriorityPriceInfoList, shouldKeepFutureTimeSlots);
 
 			mergedActualLowPriorityPriceInfoList.addAll(lowPriorityPriceInfoList);
+			logger.info("Merging high and low priority promotions");
+
 			Collections.sort(mergedActualLowPriorityPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 		} else {
+			logger.info("No modifications to the list");
 			actualHighPriorityList = highPriorityPriceInfoList;
 			mergedActualLowPriorityPriceInfoList = lowPriorityPriceInfoList;
 		}
