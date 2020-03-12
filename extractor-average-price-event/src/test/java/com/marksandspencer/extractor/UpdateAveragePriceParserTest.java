@@ -104,9 +104,9 @@ public class UpdateAveragePriceParserTest {
 
     @Test(expected = NullPointerException.class)
     public void shouldThrowNullPointerException() {
-        when(priceServiceImpl.getPrice("000000000000000004")).thenReturn(price);
+        when(priceServiceImpl.getPrice("000000000000000005")).thenReturn(price);
         when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
-        averagePriceUpdateEventMessage.getEventMessages().get(0).setKey("000000000000000004");
+        averagePriceUpdateEventMessage.getEventMessages().get(0).setKey("000000000000000005");
         updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
     }
 
