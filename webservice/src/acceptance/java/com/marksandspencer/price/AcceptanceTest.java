@@ -159,7 +159,7 @@ public class AcceptanceTest {
 		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + slash + nodeId;
-		priceListPath = baseUrl + port + priceServiceUri + priceListUri + level + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
+		priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
 		priceListByLastUpdatedDatePath = baseUrl + port + priceServiceUri + priceListByLastUpdatedUri + "?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
 	}
@@ -184,8 +184,7 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body(PRODUCTID, equalTo(productId))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].promotion", equalTo("0500033780"));
-		verify(mockPriceService, times(1)).getPrice(anyString());
-	}
+		verify(mockPriceService, times(1)).getPrice(anyString());	}
 
 	@Test
 	public void shouldGetAverageAmount() {
@@ -198,8 +197,7 @@ public class AcceptanceTest {
 				.statusCode(HttpStatus.SC_OK)
 				.body("productId", equalTo(productId))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].averageAmount", equalTo(120.3));
-		verify(mockPriceService, times(1)).getPrice(anyString());
-	}
+		verify(mockPriceService, times(1)).getPrice(anyString());	}
 
 	@Test
 	public void shouldThrowExceptionIfOrganisationPriceNotFound() {
@@ -298,7 +296,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
-				.body(message, not(containsString(errorMessage)));
+				.body(message, not( containsString(errorMessage)));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
@@ -308,7 +306,7 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
-				.body(message, not(containsString(hiddenErrorMessage)))
+				.body(message, not( containsString(hiddenErrorMessage)))
 				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
@@ -370,15 +368,6 @@ public class AcceptanceTest {
 
 	}
 
-//	@Test
-//	public void shouldGetfoodsLastRetailPrice() {
-//		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeId), today));
-//
-//		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-//				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
-//		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
-//	}
-
 	@Test
 	public void shouldGetCurrentPriceWithfoodsLastRetailPriceDetails() {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getFoodsLastRetailPrice(DEFAULT_PRICE_ID, nodeId), today));
@@ -387,7 +376,6 @@ public class AcceptanceTest {
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("foodsLastRetailPrice", equalTo("20"));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
-
 
 }
 
