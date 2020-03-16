@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
@@ -18,6 +19,10 @@ public class PriceByCurrency {
 
     @JsonProperty
     private String averageAmount;
+
+    @JsonProperty
+    @Field("foodsLastRetailPrice")
+    private String foodsLastRetailPrice;
 
     public String getCurrency() {
         return currency;
@@ -51,6 +56,10 @@ public class PriceByCurrency {
         this.averageAmount = averageAmount;
     }
 
+    public String getFoodsLastRetailPrice() { return foodsLastRetailPrice; }
+
+    public void setFoodsLastRetailPrice(String foodsLastRetailPrice) { this.foodsLastRetailPrice = foodsLastRetailPrice; }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -64,6 +73,7 @@ public class PriceByCurrency {
                 .append(amount, that.amount)
                 .append(unitQty, that.unitQty)
                 .append(averageAmount, that.averageAmount)
+                .append(foodsLastRetailPrice, that.foodsLastRetailPrice)
                 .isEquals();
     }
 
@@ -74,7 +84,10 @@ public class PriceByCurrency {
                 .append(amount)
                 .append(unitQty)
                 .append(averageAmount)
+                .append(foodsLastRetailPrice)
                 .toHashCode();
+
+
     }
 
     @Override
@@ -84,6 +97,7 @@ public class PriceByCurrency {
                 .append("amount", amount)
                 .append("unitQty", unitQty)
                 .append("averageAmount", averageAmount)
+                .append("foodsLastRetailPrice", foodsLastRetailPrice)
                 .toString();
     }
 }

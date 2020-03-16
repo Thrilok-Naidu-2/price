@@ -12,6 +12,7 @@ public class PriceInfoFactory {
     public static PriceInfo createPriceInfo() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
+        priceInfo.setFoodsLastRetailPrice("20");
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
@@ -25,6 +26,7 @@ public class PriceInfoFactory {
     public static PriceInfo createPriceInfo2() {
         final PriceInfo priceInfo2 = new PriceInfo();
         priceInfo2.setAmount("10030");
+        priceInfo2.setFoodsLastRetailPrice("20");
         priceInfo2.setUnitQty(1);
         priceInfo2.setValidFrom(LocalDate.parse("2017-05-08"));
         priceInfo2.setValidTo(LocalDate.parse("2020-05-08"));
@@ -38,6 +40,7 @@ public class PriceInfoFactory {
     public static PriceInfo createPromotionalPriceInfo() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
+        priceInfo.setFoodsLastRetailPrice("20");
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
@@ -52,6 +55,7 @@ public class PriceInfoFactory {
     public static PriceInfo createTprPriceInfo() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
+        priceInfo.setFoodsLastRetailPrice("20");
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2025-05-08"));
@@ -69,6 +73,7 @@ public class PriceInfoFactory {
     public static PriceInfo createPriceInfoZmsp() {
         final PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10000");
+        priceInfo.setFoodsLastRetailPrice("20");
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));

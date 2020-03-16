@@ -13,7 +13,8 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
 		"currency",
-		"priceInfoList"
+		"priceInfoList",
+
         })
 public class PriceByCurrency {
 
@@ -61,6 +62,7 @@ public class PriceByCurrency {
 		return new EqualsBuilder()
 				.append(currency, priceByCurrency.currency)
 				.append(priceInfoList, priceByCurrency.priceInfoList)
+
 				.isEquals();
 	}
 

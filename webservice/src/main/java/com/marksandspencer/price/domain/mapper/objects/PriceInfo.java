@@ -8,6 +8,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.LocalDate;
 
@@ -21,6 +22,7 @@ import java.time.LocalDate;
 		"conditionType",
 		"conditionTypeSap",
 		"amount",
+		"foodsLastRetailPrice",
 		"unitQty",
 		"promotion",
 		"averageAmount",
@@ -51,6 +53,9 @@ public class PriceInfo {
 
 	@JsonProperty
 	private String amount;
+
+	@JsonProperty
+	private String foodsLastRetailPrice;
 
 	@JsonProperty
 	private Integer unitQty;
@@ -130,6 +135,10 @@ public class PriceInfo {
 		this.amount = amount;
 	}
 
+	public String getFoodsLastRetailPrice() { return foodsLastRetailPrice; }
+
+	public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {this.foodsLastRetailPrice = foodsLastRetailPrice; }
+
 	public void setUnitQty(Integer unitQty) {
 		this.unitQty = unitQty;
 	}
@@ -201,6 +210,7 @@ public class PriceInfo {
 				.append(markdownIndicator, priceInfo.markdownIndicator)
 				.append(conditionTypeSap, priceInfo.conditionTypeSap)
 				.append(amount, priceInfo.amount)
+				.append(foodsLastRetailPrice, priceInfo.foodsLastRetailPrice)
 				.append(unitQty, priceInfo.unitQty)
 				.append(promotion, priceInfo.promotion)
 				.append(averageAmount, priceInfo.averageAmount)
@@ -220,6 +230,7 @@ public class PriceInfo {
 				.append(markdownIndicator)
 				.append(conditionTypeSap)
 				.append(amount)
+				.append(foodsLastRetailPrice)
 				.append(unitQty)
 				.append(promotion)
 				.append(averageAmount)
@@ -239,6 +250,7 @@ public class PriceInfo {
 				+ ", markdownIndicator='" + markdownIndicator + '\''
 				+ ", conditionTypeSap='" + conditionTypeSap + '\''
 				+ ", amount='" + amount + '\''
+				+ ", foodsLastRetailPrice='" + foodsLastRetailPrice + '\''
 				+ ", unitQty='" + unitQty + '\''
 				+ ", promotion='" + promotion + '\''
 				+ ", averageAmount='" + averageAmount + '\''

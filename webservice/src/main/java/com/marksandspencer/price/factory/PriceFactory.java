@@ -39,6 +39,8 @@ public class PriceFactory {
 
     private static final String AMOUNT = "43";
 
+	private static final String FOODS_LAST_RETAIL_PRICE = "20";
+
     private static final String NODEID = "21";
 
     private static final String CURRENCY = "GBP";
@@ -585,4 +587,20 @@ public class PriceFactory {
         pagePriceListings = new PageImpl<>(priceListing);
         return pagePriceListings;
     }
+
+
+	public static RetailPrice getFoodsLastRetailPrice(final String productId, String store_node_id) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT);
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
 }
