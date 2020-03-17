@@ -57,12 +57,10 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     @Override
     public DataIntegrityResult getDataIntegrityJsonResult(I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime) {
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
-        System.out.println("************DATAINTEGRITYRESULT*******" + dataIntegrityResult.toString());
         if (InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())) {
             final I0882Message.MdArticleStats articleStatus = mdInterface.getMdArticleStatus();
             reconcileJsonIDocDetails(mdInterface, startTime, endTime, dataIntegrityResult);
         }
-        System.out.println("************DATAINTEGRITYRESULT1*******" + dataIntegrityResult.toString());
         return dataIntegrityResult;
     }
 
