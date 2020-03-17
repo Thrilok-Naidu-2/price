@@ -12,6 +12,7 @@ import org.junit.BeforeClass;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.ExpectedException;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
 import java.util.List;
@@ -59,6 +60,7 @@ public class I0882ParserTest {
 
 	@Test
 	public void testParseMessageToDataIntegrityResult() throws Exception {
+		ReflectionTestUtils.setField(i0882Parser, "shouldProcessXmlMessages", true);
 		when(priceDataIntegrityProcessor.getDataIntegrityResult(
 				any(I0882Message.MdInterface.class), any(Instant.class), any(Instant.class)
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
@@ -66,6 +68,18 @@ public class I0882ParserTest {
 		assertEquals(1, actualResults.size());
 		assertEquals("WBBDLD05_0000001261206889", actualResults.get(0).getSourceTransactionId());
 	}
+
+	@Test
+	public void testJsonParseMessageToDataIntegrityResult() throws Exception {
+		ReflectionTestUtils.setField(i0882Parser, "shouldProcessXmlMessages", false);
+		when(priceDataIntegrityProcessor.getDataIntegrityJsonResult(
+				any(I0882Message.MdInterface.class), any(Instant.class), any(Instant.class)
+		)).thenReturn(defaultDataIntegrityResultsList.get(0));
+		final List<DataIntegrityResult> actualResults = i0882Parser.parseMessageToDataIntegrityResult(message);
+		assertEquals(1, actualResults.size());
+		assertEquals("WBBDLD05_0000001261206889", actualResults.get(0).getSourceTransactionId());
+	}
+
 
 	@Test
 	public void testParseMessageToDataIntegrityResultWithoutMdHeader() throws Exception {

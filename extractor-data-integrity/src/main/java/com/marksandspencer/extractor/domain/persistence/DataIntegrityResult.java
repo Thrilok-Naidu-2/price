@@ -18,6 +18,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 @Document(collection = "#{@applicationConfig.getPriceDataIntegrityResultCollectionName()}")
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -51,10 +52,13 @@ public class DataIntegrityResult {
 	private long iDocCountInSap;
 
 	@JsonProperty
+	private List<String> missingIdocsInEs;
+
+	@JsonProperty
 	private List<JsonMetaData> missingMessagesInEs;
 
 	@JsonProperty
-	private List<JsonMetaData> additionalIDocsInMongo;
+	private List<String> additionalIDocsInMongo;
 
 	@JsonProperty
 	private long prcDircCountInSap;
@@ -79,6 +83,19 @@ public class DataIntegrityResult {
 
 	@JsonProperty
 	private List<PriceQueryResultSet> priceDataSavedInDb;
+
+	@JsonProperty
+	private Map<String, String> iDocNumberPerSiteInSap;
+
+	@JsonProperty
+	private Map<String, String> iDocNumberPerNodeIdInMongo;
+
+	@JsonProperty
+	Map<String, Map<String, String>> iDocCountPerUomPerSiteInSap;
+
+	@JsonProperty
+	Map<String, Map<String, Integer>> iDocCountPerUomPerNodeIdInMongo;
+
 
 	@JsonProperty
 	@Indexed(name = "lastUpdated_1")
@@ -125,11 +142,11 @@ public class DataIntegrityResult {
 		this.interfaceType = interfaceType;
 	}
 
-	public List<JsonMetaData> getAdditionalIDocsInMongo() {
+	public List<String> getAdditionalIDocsInMongo() {
 		return additionalIDocsInMongo;
 	}
 
-	public void setAdditionalIDocsInMongo(List<JsonMetaData> additionalIDocsInMongo) {
+	public void setAdditionalIDocsInMongo(List<String> additionalIDocsInMongo) {
 		this.additionalIDocsInMongo = additionalIDocsInMongo;
 	}
 
@@ -247,6 +264,46 @@ public class DataIntegrityResult {
 		this.priceListFromSiteNuminSap = priceListFromSiteNuminSap;
 	}
 
+	public List<String> getMissingIdocsInEs() {
+		return missingIdocsInEs;
+	}
+
+	public void setMissingIdocsInEs(List<String> missingIdocsInEs) {
+		this.missingIdocsInEs = missingIdocsInEs;
+	}
+
+	public Map<String, String> getiDocNumberPerSiteInSap() {
+		return iDocNumberPerSiteInSap;
+	}
+
+	public void setiDocNumberPerSiteInSap(Map<String, String> iDocNumberPerSiteInSap) {
+		this.iDocNumberPerSiteInSap = iDocNumberPerSiteInSap;
+	}
+
+	public Map<String, String> getiDocNumberPerNodeIdInMongo() {
+		return iDocNumberPerNodeIdInMongo;
+	}
+
+	public void setiDocNumberPerNodeIdInMongo(Map<String, String> iDocNumberPerNodeIdInMongo) {
+		this.iDocNumberPerNodeIdInMongo = iDocNumberPerNodeIdInMongo;
+	}
+
+	public Map<String, Map<String, String>> getiDocCountPerUomPerSiteInSap() {
+		return iDocCountPerUomPerSiteInSap;
+	}
+
+	public void setiDocCountPerUomPerSiteInSap(Map<String, Map<String, String>> iDocCountPerUomPerSiteInSap) {
+		this.iDocCountPerUomPerSiteInSap = iDocCountPerUomPerSiteInSap;
+	}
+
+	public Map<String, Map<String, Integer>> getiDocCountPerUomPerNodeIdInMongo() {
+		return iDocCountPerUomPerNodeIdInMongo;
+	}
+
+	public void setiDocCountPerUomPerNodeIdInMongo(Map<String, Map<String, Integer>> iDocCountPerUomPerNodeIdInMongo) {
+		this.iDocCountPerUomPerNodeIdInMongo = iDocCountPerUomPerNodeIdInMongo;
+	}
+
 	@Override
 	public String toString() {
 		return "DataIntegrityResult{"
@@ -257,6 +314,7 @@ public class DataIntegrityResult {
 				+ ", interfaceType=" + interfaceType
 				+ ", iDocCountInMongo='" + iDocCountInMongo + '\''
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
+				+ ", missingIdocsInEs='" + missingIdocsInEs + '\''
 				+ ", missingMessagesInEs=" + missingMessagesInEs
 				+ ", additionalIDocsInMongo=" + additionalIDocsInMongo
 				+ ", lastUpdated=" + lastUpdated

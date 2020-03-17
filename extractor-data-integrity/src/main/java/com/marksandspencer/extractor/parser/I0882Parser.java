@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
@@ -38,6 +39,8 @@ public class I0882Parser {
 	@Autowired
 	private CommonUtils commonUtils;
 
+	@Value("${price.manifest.shouldProcessXmlMessages}")
+	private boolean shouldProcessXmlMessages;
 
 	@Autowired
 	@Qualifier("PriceDataIntegrityProcessor")
@@ -89,9 +92,9 @@ public class I0882Parser {
 		DataIntegrityResult dataIntegrityResult = null;
 		String sourceTransactionId = getSourceTransactionId(message, mdInterface);
 		try {
-			if ((InterfaceType.I2789.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0020.value().equals(mdInterface.getInterfaceName()))
+			if (InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())
                     || (InterfaceType.I0165.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0036.value().equals(mdInterface.getInterfaceName())) ) {
-				dataIntegrityResult = priceDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
+				dataIntegrityResult = shouldProcessXmlMessages ? priceDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime) : priceDataIntegrityProcessor.getDataIntegrityJsonResult(mdInterface, startTime, endTime);
 				MDC.put(LOGGING_FIELD_START_TIME, startTime.toString());
 				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString().toString());
 				MDC.put(INTERFACE_TYPE, mdInterface.getInterfaceName());
