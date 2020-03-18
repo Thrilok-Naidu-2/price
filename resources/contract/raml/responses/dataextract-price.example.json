@@ -14,7 +14,8 @@
         "markdownIndicator": false,
         "conditionTypeSap": "VKP0",
         "amount": "10090",
-        "unitQty": 0
+        "unitQty": 0,
+        "foodsLastRetailPrice": "20.00"
       }]
     }]
   }, {
@@ -31,7 +32,8 @@
         "markdownIndicator": false,
         "conditionTypeSap": "VKP0",
         "amount": "10090",
-        "unitQty": 0
+        "unitQty": 0,
+        "foodsLastRetailPrice": "20.00"
       }]
     }]
   }, {
@@ -53,7 +55,8 @@
         "averageAmount" : "150.00",
         "promotionDescription": "Christmas Discount",
         "tprType": "0004",
-        "tprDescription": "ReducedtoClear"
+        "tprDescription": "ReducedtoClear",
+        "foodsLastRetailPrice": "20.00"
       }]
     }]
   }]
