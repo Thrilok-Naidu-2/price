@@ -100,6 +100,11 @@
                             "description": "ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion",
                             "type": "string"
                           },
+                          "foodsLastRetailPrice":{
+                            "description": "Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I2789 payload/price/priceByCurrency/priceInfo/foodsLastRetailPrice for the currency",
+                            "type": "string",
+                            "maxLength": 12
+                          },
                           "averageAmount": {
                             "description": "Only populated for a catchweight product. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator",
                             "type": "string"
