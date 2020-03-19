@@ -8,7 +8,7 @@ import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.mapping.Field;
+
 
 import java.time.LocalDate;
 
@@ -135,9 +135,11 @@ public class PriceInfo {
 		this.amount = amount;
 	}
 
-	public String getFoodsLastRetailPrice() { return foodsLastRetailPrice; }
+	public String getFoodsLastRetailPrice() {
+		return foodsLastRetailPrice; }
 
-	public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {this.foodsLastRetailPrice = foodsLastRetailPrice; }
+	public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+		this.foodsLastRetailPrice = foodsLastRetailPrice; }
 
 	public void setUnitQty(Integer unitQty) {
 		this.unitQty = unitQty;
