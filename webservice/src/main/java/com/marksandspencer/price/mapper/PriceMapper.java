@@ -240,8 +240,7 @@ public class PriceMapper {
 						lastRetailPriceByCurrency.setAverageAmount(priceInfo.getAverageAmount());
 						lastRetailPriceByCurrency.setFoodsLastRetailPrice((priceInfo.getFoodsLastRetailPrice()));
 						lastRetailPriceByCurrency.setLastRetailPrice(lastRetailPrice);
-						lastRetailPriceByCurrencyList.add(lastRetailPriceByCurrency);
-				}
+						lastRetailPriceByCurrencyList.add(lastRetailPriceByCurrency); }
 					mappedPrice.setLastRetailPriceByCurrency(lastRetailPriceByCurrencyList);
 					mappedPrice.setMarkdownIndicator(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).isMarkdownIndicator());
 					mappedPrice.setPromotion(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getPromotion());

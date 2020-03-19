@@ -66,9 +66,11 @@ public class LastRetailPriceByCurrency {
         this.averageAmount = averageAmount;
     }
 
-    public String getFoodsLastRetailPrice() { return foodsLastRetailPrice; }
+    public String getFoodsLastRetailPrice() {
+        return foodsLastRetailPrice; }
 
-    public void setFoodsLastRetailPrice(String foodsLastRetailPrice) { this.foodsLastRetailPrice = foodsLastRetailPrice; }
+    public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+        this.foodsLastRetailPrice = foodsLastRetailPrice; }
 
     @Override
     public boolean equals(Object o) {

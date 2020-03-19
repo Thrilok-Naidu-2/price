@@ -90,9 +90,11 @@ public class  Price {
 		this.sapSiteCode = sapSiteCode;
 	}
 
-	public String getFoodsLastRetailPrice() { return foodsLastRetailPrice; }
+	public String getFoodsLastRetailPrice() {
+		return foodsLastRetailPrice; }
 
-	public void setFoodsLastRetailPrice(String foodsLastRetailPrice) { this.foodsLastRetailPrice = foodsLastRetailPrice; }
+	public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+		this.foodsLastRetailPrice = foodsLastRetailPrice; }
 
 	public void setNodeId(String nodeId) {
 		this.nodeId = nodeId;
