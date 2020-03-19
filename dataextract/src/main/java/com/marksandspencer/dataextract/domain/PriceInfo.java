@@ -149,9 +149,11 @@ public class PriceInfo {
         this.promotion = promotion;
     }
 
-    public String getFoodsLastRetailPrice() { return foodsLastRetailPrice; }
+    public String getFoodsLastRetailPrice() {
+        return foodsLastRetailPrice; }
 
-    public void setFoodsLastRetailPrice(String foodsLastRetailPrice) { this.foodsLastRetailPrice = foodsLastRetailPrice; }
+    public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+        this.foodsLastRetailPrice = foodsLastRetailPrice; }
 
     @Override
     public boolean equals(final Object o) {
