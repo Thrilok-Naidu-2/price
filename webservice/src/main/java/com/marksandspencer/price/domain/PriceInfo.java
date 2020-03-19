@@ -1,13 +1,16 @@
 package com.marksandspencer.price.domain;
 
-import com.fasterxml.jackson.annotation.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import javax.validation.constraints.Size;
+
 import java.time.Instant;
 import java.time.LocalDate;
 
@@ -201,9 +204,11 @@ public class PriceInfo {
         this.tprDescription = tprDescription;
     }
 
-    public String getFoodsLastRetailPrice() { return foodsLastRetailPrice; }
+    public String getFoodsLastRetailPrice() {
+        return foodsLastRetailPrice; }
 
-    public void setFoodsLastRetailPrice(String foodsLastRetailPrice) { this.foodsLastRetailPrice = foodsLastRetailPrice; }
+    public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+        this.foodsLastRetailPrice = foodsLastRetailPrice; }
 
     @Override
     public boolean equals(final Object o) {
@@ -227,7 +232,7 @@ public class PriceInfo {
                 .append(promotionDescription, priceInfo.promotionDescription)
                 .append(tprType, priceInfo.tprType)
                 .append(tprDescription, priceInfo.tprDescription)
-                .append(foodsLastRetailPrice,priceInfo.foodsLastRetailPrice)
+                .append(foodsLastRetailPrice, priceInfo.foodsLastRetailPrice)
                 .isEquals();
     }
 
