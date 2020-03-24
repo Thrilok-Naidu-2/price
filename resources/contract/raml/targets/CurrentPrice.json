@@ -18,7 +18,7 @@
 			"maxLength": 13
 		},
 		"level": {
-			"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
+			"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
 			"type": "string",
 			"enum": [
 				"ORGANISATION",
@@ -45,12 +45,12 @@
 				"type": "object",
 				"properties": {
 					"currency": {
-						"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey or I0165 Pricing/UOM/Promotion/Price/CurrencyCode, where UoM refers to the values used in unitOfPrice",
+						"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey or I0165 Pricing/Article/UOM/Promotion/Price/CurrencyCode, where UoM refers to the values used in unitOfPrice",
 						"type": "string",
 						"maxLength": 3
 					},
 					"amount": {
-						"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/UOM/Promotion/Price/SellingPrice for the currency, and where UoM refers to the values used in unitOfPrice",
+						"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency, and where UoM refers to the values used in unitOfPrice",
 						"type": "string",
 						"maxLength": 12
 					},
@@ -60,11 +60,11 @@
 						"maxLength": 12
 					},
 					"averageAmount": {
-						"description": "Only populated for a catchweight product. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/UOM/OrderToBaseUnitDenom, to max 2 decimal places",
+						"description": "Only populated for a catchweight product. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/Article/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/Article/UOM/OrderToBaseUnitDenom, to max 2 decimal places",
 						"type": "string"
 					},
 					"unitQty": {
-						"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/UOM/ConditionPricingUnit for the currency, and where UoM refers to the values used in unitOfPrice",
+						"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/ConditionPricingUnit for the currency, and where UoM refers to the values used in unitOfPrice",
 						"type": "string",
 						"maxLength": 5
 					}
@@ -77,7 +77,7 @@
 			}
 		},
 		"unitOfPrice": {
-			"description": "This is the units in which the item is priced in.  If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM",
+			"description": "This is the units in which the item is priced in.  If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM",
 			"type": "string",
 			"enum": [
 				"KGM",
