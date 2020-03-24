@@ -377,6 +377,17 @@ public class AcceptanceTest {
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
+	@Test
+	public void shouldGetRetailPriceWithfoodsLastRetailPriceDetails() {
+		final String path = baseUrl + port + priceServiceUri + "retailPrice/" + productId + slash + level + slash + NODEID_01;
+		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListFoodsLastRetailPrice(productId)));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
+				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].foodsLastRetailPrice", equalTo(20));
+		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
+	}
+
 }
 
 

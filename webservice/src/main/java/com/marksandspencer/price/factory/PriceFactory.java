@@ -201,6 +201,22 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static RetailPrice getPriceListFoodsLastRetailPrice(final String productId) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createFoodsLastRetailPriceByUnitOfPriceForSingleCurrency();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, NODE_ID_01);
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
 	public static RetailPrice getStorePriceWithMultipleCurrencies(final String productId, PriceEnums.Level level, String store_node_id) {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 
