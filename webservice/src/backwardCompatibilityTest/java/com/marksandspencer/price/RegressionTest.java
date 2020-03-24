@@ -31,23 +31,23 @@ import static org.springframework.util.CollectionUtils.isEmpty;
 @ActiveProfiles("backwardcompatibility")
 public class RegressionTest {
 
-    private static final String GET_ADMIN_PRICE_BY_PRODUCT_ID = "/api/prices/v1/admin/{productId}";
+    private static final String GET_ADMIN_PRICE_BY_PRODUCT_ID = "/api/prices/v1/admin/000000060121084006";
 
-    private static final String GET_CURRENT_PRICE_BY_PRODUCT_ID = "/api/prices/v1/admin/{productId}";
+    private static final String GET_CURRENT_PRICE_BY_PRODUCT_ID = "/api/prices/v1/currentRetailPrice/000000000020001221/5012068029300?date=2019-10-25";
 
-    private static final String GET_MIN_PRICE_BY_PRODUCT_ID_AND_START_DATE_AND_END_DATE_AND_PRICE_HIERARCHY = "/api/prices/v1/minPrice/{productId}/{level}/{nodeId}";
+    private static final String GET_MIN_PRICE_BY_PRODUCT_ID_AND_START_DATE_AND_END_DATE_AND_PRICE_HIERARCHY = "/api/prices/v1/minPrice/000000000020001221/STORE/5012068029300";
 
     private static final String GET_PRICE_LIST_BY_LAST_UPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate";
 
-    private static final String GET_PRICE_LIST_BY_START_DATE = "/api/prices/v1/priceListByStartDate/{level}/{nodeId}";
+    private static final String GET_PRICE_LIST_BY_START_DATE = "/api/prices/v1/priceListByStartDate/STORE/5012068029300?startDate=2019-10-25&endDate=2019-10-26";
 
-    private static final String GET_PRICE_BY_PRODUCT_ID_AND_START_DATE_AND_END_DATE_AND_PRICE_HIERARCHY = "/api/prices/v1/retailPrice/{productId}/{level}/{nodeId}";
+    private static final String GET_PRICE_BY_PRODUCT_ID_AND_START_DATE_AND_END_DATE_AND_PRICE_HIERARCHY = "/api/prices/v1/retailPrice/000000000020001221/STORE/5012068029300";
 
-    private static final String GET_PRICE_BY_PRODUCT_ID = "/api/prices/v1/{productId}";
+    private static final String GET_PRICE_BY_PRODUCT_ID = "/api/prices/v1/000000000020001221";
 
-    private static final String GET_WHOLESALE_PRICE_BY_PRODUCT_ID_AND_NODE_ID = "/api/prices/v1/wholesalePrice/{productId}/{level}/{nodeId}";
+    private static final String GET_WHOLESALE_PRICE_BY_PRODUCT_ID_AND_NODE_ID = "/api/prices/v1/wholesalePrice/000000060186570001/PRICELIST/88";
 
-    private static final String POST_LABEL_TYPE_BY_PRODUCT_ID = "/api/prices/v1/admin/labelType/{productId}";
+    private static final String POST_LABEL_TYPE_BY_PRODUCT_ID = "/api/prices/v1/admin/labelType/000000000020001221";
 
     private static final String POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID = "/api/prices/v1/currentRetailPrice/{level}/{nodeId}";
 
