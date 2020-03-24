@@ -4,7 +4,7 @@
 	"type": "object",
 	"properties": {
 		"productId": {
-			"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo",
+			"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo",
 			"type": "string",
 			"maxLength": 18
 		},
@@ -18,7 +18,7 @@
 			"maxLength": 13
 		},
 		"level": {
-			"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
+			"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
 			"type": "string",
 			"enum": [
 				"ORGANISATION",
@@ -45,12 +45,12 @@
 				"type": "object",
 				"properties": {
 					"currency": {
-						"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey, where UoM refers to the values used in unitOfPrice",
+						"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey or I0165 Pricing/UOM/Promotion/Price/CurrencyCode, where UoM refers to the values used in unitOfPrice",
 						"type": "string",
 						"maxLength": 3
 					},
 					"amount": {
-						"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount for the currency, and where UoM refers to the values used in unitOfPrice",
+						"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/UOM/Promotion/Price/SellingPrice for the currency, and where UoM refers to the values used in unitOfPrice",
 						"type": "string",
 						"maxLength": 12
 					},
@@ -60,11 +60,11 @@
 						"maxLength": 12
 					},
 					"averageAmount": {
-						"description": "Only populated for a catchweight product. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator, to max 2 decimal places",
+						"description": "Only populated for a catchweight product. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/UOM/OrderToBaseUnitDenom, to max 2 decimal places",
 						"type": "string"
 					},
 					"unitQty": {
-						"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency, and where UoM refers to the values used in unitOfPrice",
+						"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/UOM/ConditionPricingUnit for the currency, and where UoM refers to the values used in unitOfPrice",
 						"type": "string",
 						"maxLength": 5
 					}
