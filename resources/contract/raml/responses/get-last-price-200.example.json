@@ -30,8 +30,7 @@
               "markdownIndicator": true,
               "unitQty": 1,
               "unitOfPrice": "EA",
-              "lastRetailPrice": "23.00",
-              "foodsLastRetailPrice": "20.00"
+              "lastRetailPrice": "23.00"
             },
             {
               "validFrom": "2017-06-28",
@@ -78,8 +77,7 @@
               "markdownIndicator": false,
               "unitQty": 1,
               "unitOfPrice": "KGM",
-              "lastRetailPrice": "23.00",
-              "foodsLastRetailPrice": "20.00"
+              "lastRetailPrice": "23.00"
             }
           ]
         }
