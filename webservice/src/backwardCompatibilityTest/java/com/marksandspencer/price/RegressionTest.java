@@ -7,6 +7,7 @@ import com.marksandspencer.utils.backwardcompatibility.model.ResponseDifference;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -43,7 +44,7 @@ public class RegressionTest {
 
     private static final String GET_PRICE_BY_PRODUCT_ID_AND_START_DATE_AND_END_DATE_AND_PRICE_HIERARCHY = "/api/prices/v1/retailPrice/000000000020001221/STORE/5012068029300";
 
-    private static final String GET_PRICE_BY_PRODUCT_ID = "/api/prices/v1/000000000020001221";
+    private static final String GET_PRICE_BY_PRODUCT_ID = "/api/prices/v1/000000000021002542";
 
     private static final String GET_WHOLESALE_PRICE_BY_PRODUCT_ID_AND_NODE_ID = "/api/prices/v1/wholesalePrice/000000060186570001/PRICELIST/88";
 
@@ -54,6 +55,8 @@ public class RegressionTest {
     private static final String POST_PRICES_BY_LEVEL_AND_NODE_ID = "/api/prices/v1/retailPrice/{level}/{nodeId}";
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
+    private static final String BODY_POST_LABEL_TYPE_JSON = "{\"labelType\":\"J\"}";
 
     @Autowired
     private PriceConfig priceConfig;
@@ -150,8 +153,8 @@ public class RegressionTest {
 
     @Test
     void shouldPostLabelTypeByProductIdBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_LABEL_TYPE_BY_PRODUCT_ID);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_LABEL_TYPE_BY_PRODUCT_ID);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_LABEL_TYPE_JSON).post(path + POST_LABEL_TYPE_BY_PRODUCT_ID);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_LABEL_TYPE_JSON).post(primaryHost + POST_LABEL_TYPE_BY_PRODUCT_ID);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
