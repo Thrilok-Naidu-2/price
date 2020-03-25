@@ -14,8 +14,7 @@
         "markdownIndicator": false,
         "conditionTypeSap": "VKP0",
         "amount": "10090",
-        "unitQty": 0,
-        "foodsLastRetailPrice": "20.00"
+        "unitQty": 0
       }]
     }]
   }, {
@@ -32,8 +31,7 @@
         "markdownIndicator": false,
         "conditionTypeSap": "VKP0",
         "amount": "10090",
-        "unitQty": 0,
-        "foodsLastRetailPrice": "20.00"
+        "unitQty": 0
       }]
     }]
   }, {
