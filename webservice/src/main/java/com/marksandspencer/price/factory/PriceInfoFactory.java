@@ -79,4 +79,22 @@ public class PriceInfoFactory {
         return priceInfo;
     }
 
+    public static PriceInfo createFoodsLastRetailPriceInfo() {
+        final PriceInfo priceInfo3 = new PriceInfo();
+        priceInfo3.setAmount("10030");
+        priceInfo3.setUnitQty(1);
+        priceInfo3.setValidFrom(LocalDate.parse("2018-04-08"));
+        priceInfo3.setValidTo(LocalDate.parse("2025-05-08"));
+        priceInfo3.setConditionType(PriceEnums.ConditionType.RETAIL);
+        priceInfo3.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKA0);
+        priceInfo3.setMarkdownIndicator(false);
+        priceInfo3.setPromotion("0500033780");
+        priceInfo3.setAverageAmount("120.3");
+        priceInfo3.setTprType(PriceEnums.TprType.TPR_0004);
+        priceInfo3.setTprDescription(PriceEnums.TprDescription.EXTRA_FREE);
+        priceInfo3.setFoodsLastRetailPrice("20");
+        priceInfo3.setPromotionDescription("PromotionDescription");
+        return priceInfo3;
+    }
+
 }

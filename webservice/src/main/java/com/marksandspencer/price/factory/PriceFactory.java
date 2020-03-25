@@ -39,6 +39,8 @@ public class PriceFactory {
 
     private static final String AMOUNT = "43";
 
+	private static final String FOODS_LAST_RETAIL_PRICE = "20";
+
     private static final String NODEID = "21";
 
     private static final String CURRENCY = "GBP";
@@ -188,6 +190,22 @@ public class PriceFactory {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT);
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static RetailPrice getPriceListFoodsLastRetailPrice(final String productId) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createFoodsLastRetailPriceByUnitOfPriceForSingleCurrency();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, NODE_ID_01);
+
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
@@ -380,6 +398,17 @@ public class PriceFactory {
 		return Arrays.asList(priceByCurrency);
 	}
 
+	public static List<PriceByCurrency> createFoodsLastRetailPriceByCurrencyList() {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+
+		final PriceInfo priceInfo = PriceInfoFactory.createFoodsLastRetailPriceInfo();
+
+		priceByCurrency.setPriceInfoList(Arrays.asList(priceInfo));
+		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
+
+		return Arrays.asList(priceByCurrency);
+	}
+
 	public static List<PriceByCurrency> createZmspPriceByCurrencyList() {
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 
@@ -443,6 +472,15 @@ public class PriceFactory {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceByCurrency> priceByCurrencyList = createZmspPriceByCurrencyList();
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
+	public static List<PriceByUnitOfPrice> createFoodsLastRetailPriceByUnitOfPriceForSingleCurrency() {
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, true);
+		List<PriceByCurrency> priceByCurrencyList = createFoodsLastRetailPriceByCurrencyList();
 		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
@@ -585,4 +623,23 @@ public class PriceFactory {
         pagePriceListings = new PageImpl<>(priceListing);
         return pagePriceListings;
     }
+
+
+	public static RetailPrice getFoodsLastRetailPrice(final String productId, String store_node_id) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createFoodsLastRetailPriceByUnitOfPriceForSingleCurrency();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+
+	}
 }

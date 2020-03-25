@@ -50,6 +50,9 @@ public class PriceInfo {
     @JsonProperty
     private String tprDescription;
 
+    @JsonProperty
+    private String foodsLastRetailPrice;
+
     public LocalDate getValidFrom() {
         return validFrom;
     }
@@ -146,6 +149,12 @@ public class PriceInfo {
         this.promotion = promotion;
     }
 
+    public String getFoodsLastRetailPrice() {
+        return foodsLastRetailPrice; }
+
+    public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+        this.foodsLastRetailPrice = foodsLastRetailPrice; }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -166,6 +175,7 @@ public class PriceInfo {
                 .append(promotionDescription, priceInfo.promotionDescription)
                 .append(tprType, priceInfo.tprType)
                 .append(tprDescription, priceInfo.tprDescription)
+                .append(foodsLastRetailPrice, priceInfo.foodsLastRetailPrice)
                 .isEquals();
     }
 
@@ -183,6 +193,7 @@ public class PriceInfo {
                 .append(tprDescription)
                 .append(tprType)
                 .append(promotionDescription)
+                .append(foodsLastRetailPrice)
                 .toHashCode();
     }
 
@@ -200,6 +211,7 @@ public class PriceInfo {
                 + ", promotionDescription='" + promotionDescription + '\''
                 + ", tprType='" + tprType + '\''
                 + ", tprDescription='" + tprDescription + '\''
+                + ", foodsLastRetailPrice='" + foodsLastRetailPrice + '\''
                 + '}';
     }
 }
