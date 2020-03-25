@@ -31,8 +31,7 @@
               "conditionTypeSap": "VKP0",
               "markdownIndicator": true,
               "unitQty": 1,
-              "unitOfPrice": "EA",
-              "foodsLastRetailPrice": "20.00"
+              "unitOfPrice": "EA"
             },
             {
               "validFrom": "2017-06-28",
@@ -80,8 +79,7 @@
               "unitQty": 1,
               "unitOfPrice": "KGM",
               "promotion": "05000123",
-              "averageAmount" : "150.00",
-              "foodsLastRetailPrice" : "20.00"
+              "averageAmount" : "150.00"
             }
           ]
         }
