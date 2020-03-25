@@ -3,8 +3,8 @@
 #
 # Previous tag:
 # 07-Mar-2019 Rohiini updating the api console to add average amount
-# 1.0.130
+# 1.0.140
 # Date   Name	Reason
-# 15-JAN-2020 Bibin Price API console has incorrect contract example for DE
+# 25-MAR-2020 Sara Price Api-console new version roll out
 # Deploy tag:
-1.0.140
+1.0.154
