@@ -231,6 +231,8 @@ public class PriceFactory {
 		priceInfo.setUnitQty(0);
 		priceInfo.setTprDescription(PriceEnums.TprDescription.GENUINE_TPR.value());
 		priceInfo.setTprType(PriceEnums.TprType.TPR_0001.value());
+		priceInfo.setFoodsLastRetailPrice("20");
+
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
 		priceInfoList.add(priceInfo);
 		return priceInfoList;

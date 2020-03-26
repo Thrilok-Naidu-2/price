@@ -20,6 +20,7 @@ import java.util.List;
 		"productId",
 		"nodeId",
 		"sapSiteCode",
+		"foodsLastRetailPrice",
 		"date",
 		"priceByCurrency",
 		"unitOfPrice",
@@ -37,6 +38,10 @@ public class LastRetailPrice extends Price {
 
 	@JsonProperty
 	private String sapSiteCode;
+
+	@JsonProperty
+	@Field(value = "foodsLastRetailPrice")
+	private String foodsLastRetailPrice;
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -81,6 +86,12 @@ public class LastRetailPrice extends Price {
 	public void setSapSiteCode(String sapSiteCode) {
 		this.sapSiteCode = sapSiteCode;
 	}
+
+	public String getFoodsLastRetailPrice() {
+		return foodsLastRetailPrice; }
+
+	public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+		this.foodsLastRetailPrice = foodsLastRetailPrice; }
 
 	public void setNodeId(String nodeId) {
 		this.nodeId = nodeId;
@@ -162,6 +173,7 @@ public class LastRetailPrice extends Price {
 				.append(productId, price.productId)
 				.append(nodeId, price.nodeId)
 				.append(sapSiteCode, price.sapSiteCode)
+				.append(foodsLastRetailPrice, price.foodsLastRetailPrice)
 				.append(date, price.date)
 				.append(lastRetailPriceByCurrency, price.lastRetailPriceByCurrency)
 				.append(unitOfPrice, price.unitOfPrice)
@@ -177,6 +189,7 @@ public class LastRetailPrice extends Price {
 				.append(productId)
 				.append(nodeId)
 				.append(sapSiteCode)
+				.append(foodsLastRetailPrice)
 				.append(date)
 				.append(lastRetailPriceByCurrency)
 				.append(unitOfPrice)
@@ -193,6 +206,7 @@ public class LastRetailPrice extends Price {
 				.append("productId", productId)
 				.append("nodeId", nodeId)
 				.append("sapSiteCode", sapSiteCode)
+				.append("foodsLastRetailPrice", foodsLastRetailPrice)
 				.append("date", date)
 				.append("lastRetailPriceByCurrency", lastRetailPriceByCurrency)
 				.append("unitOfPrice", unitOfPrice)

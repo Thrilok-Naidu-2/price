@@ -20,7 +20,8 @@
               "unitOfPrice": "EA",
               "promotionDescription": "Christmas Discount",
               "tprType": "0004",
-              "tprDescription": "ReducedtoClear"
+              "tprDescription": "ReducedtoClear",
+              "foodsLastRetailPrice": "20.00"
             },
             {
               "validFrom": "2017-05-28",
@@ -40,7 +41,8 @@
               "conditionTypeSap": "VKA0",
               "markdownIndicator": false,
               "unitQty": 1,
-              "unitOfPrice": "EA"
+              "unitOfPrice": "EA",
+              "foodsLastRetailPrice": "20.00"
             }
           ]
         }
@@ -64,7 +66,8 @@
               "unitQty": 1,
               "unitOfPrice": "KGM",
               "promotion": "05000123",
-              "averageAmount" : "150.00"
+              "averageAmount" : "150.00",
+              "foodsLastRetailPrice": "20.00"
             },
             {
               "validFrom": "2017-05-28",
@@ -101,7 +104,8 @@
               "unitOfPrice": "EA",
               "promotionDescription": "Christmas Discount",
               "tprType": "0004",
-              "tprDescription": "ReducedtoClear"
+              "tprDescription": "ReducedtoClear",
+              "foodsLastRetailPrice": "20.00"
             }
           ]
         }

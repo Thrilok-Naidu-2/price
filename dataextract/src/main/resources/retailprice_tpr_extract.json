@@ -20,7 +20,9 @@
                         "markdownIndicator": false,
                         "unitQty": 0,
                         "tprType": "0001",
-                        "tprDescription": "GenuineTPR"
+                        "tprDescription": "GenuineTPR",
+                        "foodsLastRetailPrice": "20"
+
                      }
                   ]
                }

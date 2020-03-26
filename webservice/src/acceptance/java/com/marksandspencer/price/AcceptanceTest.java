@@ -81,9 +81,9 @@ public class AcceptanceTest {
 
 	private String priceListPath = "";
 
-    private String priceListByLastUpdatedDatePath = "";
+	private String priceListByLastUpdatedDatePath = "";
 
-    @MockBean(name = "priceService")
+	@MockBean(name = "priceService")
 	private PriceService mockPriceService;
 
 	@MockBean(name = "adminPriceService")
@@ -95,15 +95,15 @@ public class AcceptanceTest {
 
 	private final String nodeId = "2002";
 
-    private final String NODEID_21 = "/21";
+	private final String NODEID_21 = "/21";
 
 	private final String NODEID_01 = "01";
 
 	private final String NODEID_STORE = "5012068021434";
 
-    private final String minPriceNodeId = "A9";
+	private final String minPriceNodeId = "A9";
 
-    private final LocalDate today = LocalDate.now();
+	private final LocalDate today = LocalDate.now();
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -111,39 +111,39 @@ public class AcceptanceTest {
 
 	private static final String message = "message";
 
-    private static final String level = "PRICELIST";
+	private static final String level = "PRICELIST";
 
 	private static final String LEVEL_STORE = "STORE";
 
-    private static final String validFromDate = "2016-08-07";
+	private static final String validFromDate = "2016-08-07";
 
-    private static final String priceListUri = "priceListByStartDate/";
+	private static final String priceListUri = "priceListByStartDate/";
 
-    private static final String priceListByLastUpdatedUri = "priceListByLastUpdatedDate";
+	private static final String priceListByLastUpdatedUri = "priceListByLastUpdatedDate";
 
-    private static final String errorMessage = "test error message that should be output in response body";
+	private static final String errorMessage = "test error message that should be output in response body";
 
 	private static final String hiddenErrorMessage = "test error message that should not be output in response body";
 
-    private static String expectedNodeId = "21";
+	private static String expectedNodeId = "21";
 
 	private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
 	private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
-    private static final LocalDate VALIDTODATE = LocalDate.parse("2017-08-07");
+	private static final LocalDate VALIDTODATE = LocalDate.parse("2017-08-07");
 
-    private static LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
+	private static LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
-    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
+	private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
-    PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
+	PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
-    private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
+	private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
 
-    private static final String LASTUPDATEDTODATE = "2017-11-10";
+	private static final String LASTUPDATEDTODATE = "2017-11-10";
 
-    @Autowired
+	@Autowired
 	private UserConfig userConfig;
 
 	static final String DEFAULT_PRICE_ID = "123400";
@@ -161,8 +161,8 @@ public class AcceptanceTest {
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + slash + nodeId;
 		priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
-        priceListByLastUpdatedDatePath = baseUrl + port + priceServiceUri + priceListByLastUpdatedUri + "?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
-    }
+		priceListByLastUpdatedDatePath = baseUrl + port + priceServiceUri + priceListByLastUpdatedUri + "?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
+	}
 
 	@Test
 	public void shouldGetPrice() {
@@ -276,7 +276,7 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_NOT_FOUND)
 				.body(message, containsString(errorMessage))
-		.and().body(message, containsString("Error Reference:"));
+				.and().body(message, containsString("Error Reference:"));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
@@ -320,7 +320,7 @@ public class AcceptanceTest {
 				.body(BODY_POST_INVALID_LABEL_TYPE_JSON)
 				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
 				.body(message, containsString(errorMessage))
-		.and().body(message, containsString("Error Reference:"));
+				.and().body(message, containsString("Error Reference:"));
 		verify(mockAdminPriceService, times(1)).updateLabelType(anyString(), anyString());
 	}
 
@@ -329,27 +329,27 @@ public class AcceptanceTest {
 	@Test
 	public void shouldGetPricelistByValidFromDate() throws JSONException, IOException {
 
-        PageRequest pageRequest = PageRequest.of(1, 2);
+		PageRequest pageRequest = PageRequest.of(1, 2);
 
-        when(mockPriceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
-        when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
+		when(mockPriceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
+		when(mockPriceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
 
-        int exp = (int) priceList.getTotalElements();
+		int exp = (int) priceList.getTotalElements();
 
-        given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(priceListPath).then().statusCode(HttpStatus.SC_OK)
-                .body("totalElements", equalTo(exp));
+				.body("totalElements", equalTo(exp));
 
-        verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest);
+		verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest);
 
-    }
+	}
 
- 	@Test
- 	public void shouldValidateRamlForApiConsole() {
- 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
- 		validationResults.forEach(validationResult -> System.out.println(validationResult));
- 		assertTrue(validationResults.isEmpty());
- 	}
+	@Test
+	public void shouldValidateRamlForApiConsole() {
+		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+		validationResults.forEach(validationResult -> System.out.println(validationResult));
+		assertTrue(validationResults.isEmpty());
+	}
 
 	@Test
 	public void shouldGetPricelistByLastUpdatedDate() throws JSONException, IOException {
@@ -366,6 +366,26 @@ public class AcceptanceTest {
 
 		verify(mockPriceService, times(1)).getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest);
 
+	}
+
+	@Test
+	public void shouldGetCurrentPriceWithfoodsLastRetailPriceDetails() {
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getFoodsLastRetailPrice(DEFAULT_PRICE_ID, nodeId), today));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("foodsLastRetailPrice", equalTo("20"));
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
+	}
+
+	@Test
+	public void shouldGetRetailPriceWithfoodsLastRetailPriceDetails() {
+		final String path = baseUrl + port + priceServiceUri + "retailPrice/" + productId + slash + level + slash + NODEID_01;
+		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListFoodsLastRetailPrice(productId)));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
+				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].foodsLastRetailPrice", equalTo(20));
+		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 }

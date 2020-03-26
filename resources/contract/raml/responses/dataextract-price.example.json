@@ -53,7 +53,8 @@
         "averageAmount" : "150.00",
         "promotionDescription": "Christmas Discount",
         "tprType": "0004",
-        "tprDescription": "ReducedtoClear"
+        "tprDescription": "ReducedtoClear",
+        "foodsLastRetailPrice": "20.00"
       }]
     }]
   }]
