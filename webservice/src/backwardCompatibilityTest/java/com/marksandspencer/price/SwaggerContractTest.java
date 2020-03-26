@@ -3,15 +3,10 @@ package com.marksandspencer.price;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
-import com.marksandspencer.utils.authenticationstub.jwttoken.JwtTokenGenerator;
-import com.marksandspencer.utils.authenticationstub.stub.StubService;
 import com.marksandspencer.utils.backwardcompatibility.model.SwaggerDifference;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
-import org.jose4j.jwt.NumericDate;
-import org.jose4j.lang.JoseException;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -54,37 +49,13 @@ public class SwaggerContractTest {
 
     private JsonNode newSpec;
 
-    private static final String AUTHORIZATION = "Authorization";
-
-    @Autowired
-    private StubService stubService;
-
-    private String token;
-
-    @Value("${azure.ad.tenantId}")
-    private String tenantId;
-
-    @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
-    private String issuerUri;
-
-    @BeforeAll
-    public static void setUpBeforeClass() {
-        System.setProperty("appender", "logstashConsoleAppender");
-    }
-
     @BeforeEach
-    public void doFirst() throws JoseException {
+    public void doFirst() {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
         path = priceConfig.getEndpoint() + ":" + port;
 
-        NumericDate numericDate = NumericDate.now();
-        numericDate.addSeconds(3600);
-
-        JwtTokenGenerator jwtTokenGenerator = new JwtTokenGenerator(stubService, tenantId, numericDate, issuerUri);
-        token = jwtTokenGenerator.generateJwtToken();
-
-        newSpec = given().header(AUTHORIZATION, "Bearer " + token).config(relaxedValidationConfig).get(path + SWAGGER_V2_APIDOCS_PATH).body().as(JsonNode.class);
+        newSpec = given().config(relaxedValidationConfig).get(path + SWAGGER_V2_APIDOCS_PATH).body().as(JsonNode.class);
         oldSpec = given().config(relaxedValidationConfig).get(primaryHost + SWAGGER_V2_APIDOCS_PATH).body().as(JsonNode.class);
     }
 
