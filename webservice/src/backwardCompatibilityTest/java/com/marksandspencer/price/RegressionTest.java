@@ -16,9 +16,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
-
 import java.io.IOException;
-
 import static com.marksandspencer.utils.backwardcompatibility.compare.ResponseDiffUtil.compareResponses;
 import static com.marksandspencer.utils.string.StringUtil.isNullOrEmpty;
 import static io.restassured.RestAssured.basic;
@@ -50,13 +48,16 @@ public class RegressionTest {
 
     private static final String POST_LABEL_TYPE_BY_PRODUCT_ID = "/api/prices/v1/admin/labelType/000000000020001221";
 
-    private static final String POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID = "/api/prices/v1/currentRetailPrice/{level}/{nodeId}";
+    private static final String POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID = "/api/prices/v1/currentRetailPrice/PRICELIST/02";
 
-    private static final String POST_PRICES_BY_LEVEL_AND_NODE_ID = "/api/prices/v1/retailPrice/{level}/{nodeId}";
+    private static final String POST_PRICES_BY_LEVEL_AND_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/02";
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     private static final String BODY_POST_LABEL_TYPE_JSON = "{\"labelType\":\"J\"}";
+
+    private static final String BODY_POST_PRODUCT_ID_JSON = "{\"productIds\": [\"000000000020001221\"]}";
+
 
     @Autowired
     private PriceConfig priceConfig;
@@ -110,7 +111,6 @@ public class RegressionTest {
     void shouldGetPriceListByLastUpdatedDateBeBackwardsCompatible() throws IOException {
         Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_PRICE_LIST_BY_LAST_UPDATED_DATE);
         Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_PRICE_LIST_BY_LAST_UPDATED_DATE);
-
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
     }
@@ -162,8 +162,8 @@ public class RegressionTest {
 
     @Test
     void shouldPostLastRetailPriceByProductIdBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_ID_JSON).post(path + POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_ID_JSON).post(primaryHost + POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
@@ -171,8 +171,8 @@ public class RegressionTest {
 
     @Test
     void shouldPostPricesByLevelAndNodeIdBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + POST_PRICES_BY_LEVEL_AND_NODE_ID);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + POST_PRICES_BY_LEVEL_AND_NODE_ID);
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_ID_JSON).post(path + POST_PRICES_BY_LEVEL_AND_NODE_ID);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_ID_JSON).post(primaryHost + POST_PRICES_BY_LEVEL_AND_NODE_ID);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
