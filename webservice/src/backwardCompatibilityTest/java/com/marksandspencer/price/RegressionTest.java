@@ -160,7 +160,7 @@ public class RegressionTest {
         assertBackwardsCompatibility(responseDifference);
     }
 
-    @Test
+   /* @Test
     void shouldPostLastRetailPriceByProductIdBeBackwardsCompatible() throws IOException {
         Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_ID_JSON).post(path + POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID);
         Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_ID_JSON).post(primaryHost + POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID);
@@ -176,7 +176,7 @@ public class RegressionTest {
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
-    }
+    }*/
 
     private void assertBackwardsCompatibility(final ResponseDifference responseDifference) {
         ResponseBodyDifference responseBodyDifference = responseDifference.getResponseBodyDiff();
