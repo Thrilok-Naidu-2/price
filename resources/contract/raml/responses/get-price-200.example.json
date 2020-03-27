@@ -31,7 +31,8 @@
               "conditionTypeSap": "VKP0",
               "markdownIndicator": true,
               "unitQty": 1,
-              "unitOfPrice": "EA"
+              "unitOfPrice": "EA",
+              "lastRetailPrice": "23.00"
             },
             {
               "validFrom": "2017-06-28",
