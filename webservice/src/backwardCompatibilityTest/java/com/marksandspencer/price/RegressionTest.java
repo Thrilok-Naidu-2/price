@@ -33,13 +33,13 @@ public class RegressionTest {
 
     private static final String GET_ADMIN_PRICE_BY_PRODUCT_ID = "/api/prices/v1/admin/000000060121084006";
 
-    private static final String GET_CURRENT_PRICE_BY_PRODUCT_ID = "/api/prices/v1/currentRetailPrice/000000000020001221/5012068029300?date=2019-10-25";
+    private static final String GET_CURRENT_PRICE_BY_PRODUCT_ID = "/api/prices/v1/currentRetailPrice/000000000020001221/5012068029300";
 
     private static final String GET_MIN_PRICE_BY_PRODUCT_ID_AND_START_DATE_AND_END_DATE_AND_PRICE_HIERARCHY = "/api/prices/v1/minPrice/000000000020001221/STORE/5012068029300";
 
     private static final String GET_PRICE_LIST_BY_LAST_UPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate";
 
-    private static final String GET_PRICE_LIST_BY_START_DATE = "/api/prices/v1/priceListByStartDate/STORE/5012068029300?startDate=2019-10-25&endDate=2019-10-26";
+    private static final String GET_PRICE_LIST_BY_START_DATE = "/api/prices/v1/priceListByStartDate/STORE/5012068029300";
 
     private static final String GET_PRICE_BY_PRODUCT_ID_AND_START_DATE_AND_END_DATE_AND_PRICE_HIERARCHY = "/api/prices/v1/retailPrice/000000000020001221/STORE/5012068029300";
 
@@ -88,8 +88,8 @@ public class RegressionTest {
 
     @Test
     void shouldGetCurrentPriceByProductIdBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_CURRENT_PRICE_BY_PRODUCT_ID);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_CURRENT_PRICE_BY_PRODUCT_ID);
+        Response candidateResponse = given().config(relaxedValidationConfig).queryParam("date", "2019-10-25").get(path + GET_CURRENT_PRICE_BY_PRODUCT_ID);
+        Response primaryResponse = given().config(relaxedValidationConfig).queryParam("date", "2019-10-25").get(path + GET_CURRENT_PRICE_BY_PRODUCT_ID);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
@@ -114,8 +114,8 @@ public class RegressionTest {
 
     @Test
     void shouldGetPriceListByStartDateBeBackwardsCompatible() throws IOException {
-        Response candidateResponse = given().config(relaxedValidationConfig).get(path + GET_PRICE_LIST_BY_START_DATE);
-        Response primaryResponse = given().config(relaxedValidationConfig).get(primaryHost + GET_PRICE_LIST_BY_START_DATE);
+        Response candidateResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(path + GET_PRICE_LIST_BY_START_DATE);
+        Response primaryResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(primaryHost + GET_PRICE_LIST_BY_START_DATE);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
