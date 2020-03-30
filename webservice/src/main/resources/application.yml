@@ -105,3 +105,18 @@ kafkaeventhub:
   scheduler:
     delay: 3600000
 ---
+spring:
+  profiles: backwardcompatibility
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: esuser
+      database: dev-es-0001
+      collectionName: Price_I2789_sit4
+      wholesalePriceCollectionName: Price_Wholesale_v20
+      authentication-database: admin
+      port: 27017
+primary:
+  endpoint: https://price-service.dev.platform.mnscorp.net
+---

@@ -1,3 +1,15 @@
+pluginManagement {
+    repositories {
+        maven {
+            credentials {
+                username nexusUsername
+                password nexusPassword
+            }
+            url "${nexusUrl}/repository/maven-public/"
+        }
+    }
+}
+
 include 'extractor'
 include 'webservice'
 include 'dataextract'
