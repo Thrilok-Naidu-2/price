@@ -7,4 +7,5 @@
 - triggering bridge
 - triggering jmsbridge again for test again 2
 - triggering jmsbridge for dev deployment
+- triggering jmsbridge
 
