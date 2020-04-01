@@ -4,7 +4,7 @@
 # Previous tag:
 # 1.0.576
 # Date		     Name		  Reason
-# 01-Apr-2020  Sara,Amal	  Moving MFS-3443, MFS-4017
+# 01-Apr-2020  Amal	  Moving MFS-4017
 # Deploy tag:
-1.0.583
+1.0.582
 
