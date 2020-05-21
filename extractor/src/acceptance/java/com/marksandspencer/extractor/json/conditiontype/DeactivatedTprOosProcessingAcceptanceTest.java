@@ -23,7 +23,7 @@ public class DeactivatedTprOosProcessingAcceptanceTest extends AbstractPriceAcce
 
     private static final String FILENAME_PRICES_INITIAL_TPR = BASE_DIRECTORY + SUB_DIRECTORY + "sample-price-out-of-sequence-initial-tpr.json";
 
-        private static final String FILENAME_PRICES_DEACTIVATED_TPR_1 = OOS_DIRECTORY + BASE_DIRECTORY + "test-deactivated-tpr-file1.json";
+    private static final String FILENAME_PRICES_DEACTIVATED_TPR_1 = OOS_DIRECTORY + BASE_DIRECTORY + "test-deactivated-tpr-file1.json";
 
     private static final String FILENAME_PRICES_DEACTIVATED_TPR_2 = OOS_DIRECTORY + BASE_DIRECTORY + "test-deactivated-tpr-file2.json";
 
