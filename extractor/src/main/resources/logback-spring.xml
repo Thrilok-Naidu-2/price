@@ -82,7 +82,7 @@
             <customFields>{"app": ${APP_NAME}}</customFields>
         </encoder>
         <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-            <!-- rollover daily and when the file reaches 10 MegaBytes -->
+            <!-- rollover daily and when the file reaches 20 MegaBytes -->
             <fileNamePattern>${LOGS}/archived/${APP_NAME}-log-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
             <maxFileSize>2MB</maxFileSize>
             <!-- keep 30 days' worth of history -->
