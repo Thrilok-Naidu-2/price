@@ -65,10 +65,10 @@
     </appender>
 
     <property name="LOG_FILE_LOCATION" value="./logs" />
-    <property name="APPLICATION_NAME" value="price-service-extractor-application" />
+    <property name="APP_NAME" value="price-service-extractor-app" />
 
     <appender name="rollingFileJsonAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>${LOG_FILE_LOCATION}/${APPLICATION_NAME}-log.log</file>
+        <file>${LOG_FILE_LOCATION}/${APP_NAME}-log.log</file>
         <append>true</append>
         <encoder class="net.logstash.logback.encoder.LogstashEncoder">
             <timeZone>UTC</timeZone>
@@ -79,11 +79,11 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>[ignore]</thread>
             </fieldNames>
-            <customFields>{"app": "${APPLICATION_NAME}"}</customFields>
+            <customFields>{"app": "${APP_NAME}"}</customFields>
         </encoder>
         <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
             <!-- rollover daily and when the file reaches 20 MegaBytes -->
-            <fileNamePattern>${FILE_LOCATION}/archived/${APPLICATION_NAME}-log-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <fileNamePattern>${LOG_FILE_LOCATION}/archived/${APP_NAME}-log-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
             <maxFileSize>2MB</maxFileSize>
             <!-- keep 30 days' worth of history -->
             <maxHistory>1</maxHistory>
