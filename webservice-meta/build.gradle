@@ -24,9 +24,9 @@ dependencies {
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "com.thoughtworks.xstream:xstream:1.4.9"
     compile "org.javers:javers-core:3.1.0"
-    compile "ch.qos.logback:logback-core:1.1.11"
+    compile "ch.qos.logback:logback-core:1.2.3"
     compile "ch.qos.logback:logback-access:1.2.3"
-    compile "net.logstash.logback:logstash-logback-encoder:4.8"
+    compile "net.logstash.logback:logstash-logback-encoder:6.1"
     compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.68'
     compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
     compile "com.marksandspencer:eventhub-framework:1.0"
