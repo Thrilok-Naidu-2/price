@@ -66,7 +66,6 @@
 
     <property name="LOG_FILE_LOCATION" value="./logs" />
     <property name="APP_NAME" value="price-service-extractor-app" />
-
     <appender name="rollingFileJsonAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_FILE_LOCATION}/${APP_NAME}-log.log</file>
         <append>true</append>
@@ -81,13 +80,11 @@
             </fieldNames>
             <customFields>{"app": "${APP_NAME}"}</customFields>
         </encoder>
-        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-            <!-- rollover daily and when the file reaches 20 MegaBytes -->
-            <fileNamePattern>${LOG_FILE_LOCATION}/archived/${APP_NAME}-log-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
-            <maxFileSize>1MB</maxFileSize>
-            <!-- keep 1 days' worth of history -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_FILE_LOCATION}/archived/${APP_NAME}-log-%d{yyyy-MM-dd-HH}.log</fileNamePattern>
+            <!-- It will store previous one hour log file in archived folder as history, if its size is less than 100MB -->
             <maxHistory>1</maxHistory>
-            <totalSizeCap>2GB</totalSizeCap>
+            <totalSizeCap>100MB</totalSizeCap>
         </rollingPolicy>
     </appender>
 
