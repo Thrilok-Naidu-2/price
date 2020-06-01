@@ -94,7 +94,8 @@
         <appender-ref ref = "rollingFileJsonAppender" />
     </logger>
    <root level= "INFO" >
-       <appender-ref ref = "${appender}"/> <!--  appender can be elasticSearchAppender or logstashConsoleAppender depending on the type of extractor run-->
+       <appender-ref ref = "${appender}"/>
+       <!--  appender can be elasticSearchAppender/rollingFileJsonAppender or logstashConsoleAppender depending on the type of extractor run-->
        <appender-ref ref = "rollingFileJsonAppender" />
    </root>
 </configuration>
