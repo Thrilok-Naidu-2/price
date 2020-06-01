@@ -27,9 +27,7 @@ dependencies {
     compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
     compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
     compile group: 'commons-collections', name: 'commons-collections', version: '3.2.1'
-    compile group: 'ch.qos.logback', name: 'logback-access', version: '1.2.3'
-    compile group: 'net.logstash.logback', name: 'logstash-logback-encoder', version: '4.8'
-    
+
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
     testCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
     testCompile group: 'org.javers', name: 'javers-core', version: '3.9.0'    
