@@ -82,7 +82,10 @@
         </encoder>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
             <fileNamePattern>${LOG_FILE_LOCATION}/archived/${APP_NAME}-log-%d{yyyy-MM-dd-HH}.log</fileNamePattern>
-            <!-- It will store previous one hour log file in archived folder as history, if its size is less than 100MB -->
+            <!-- Rolling policy is configured with hourly rolling.
+            It is handled in logback based on the filename pattern attribute yyyy-MM-dd-HH.
+            It will store previous one hour log file in archived folder as history, if its size is less than 100MB
+            ( Also logback supports Monthly(yyyy-MM), Daily(yyyy-MM-dd) ,Hourly and Minute(yyyy-MM-dd-HH-mm) based rolling) -->
             <maxHistory>1</maxHistory>
             <totalSizeCap>100MB</totalSizeCap>
         </rollingPolicy>
