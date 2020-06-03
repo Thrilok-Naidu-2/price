@@ -16,7 +16,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
-import net.logstash.logback.encoder.org.apache.commons.lang.StringUtils;
+import net.logstash.logback.encoder.org.apache.commons.lang3.StringUtils;
 import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
