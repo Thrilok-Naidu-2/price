@@ -27,8 +27,6 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private static final String LEVEL_STORE = "STORE";
-
     private final PriceServiceImpl priceServiceImpl;
 
     protected CacheLoader cacheLoader;
@@ -55,7 +53,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
         Price price =  priceServiceImpl.getPrice(productId);
 
         if (null != price) {
-            price.getPriceHierarchies().stream().filter(priceHierarchy -> LEVEL_STORE.equals(priceHierarchy.getLevel().value())).forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));
+            price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));
             logger.info("***********Price Update *********: {}", productId );
             price.setI0016IdocNumber(i0016IdocNumber);
             priceServiceImpl.savePrice(price);
@@ -74,12 +72,13 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
         List<BuomValuesCache> buomList = cacheLoader.getBuomValuesCacheList();
         String bUom = UomHelper.getUomBaseValue(buomList, productId);
         logger.info("setting correct buom");
-        if (StringUtils.isBlank(bUom)) {
-            throw new NullPointerException("Base Uom is null for ProductId " + productId);
-        }
         if ("KG".equals(bUom)) {
             bUom = "KGM";
         }
+        if (StringUtils.isBlank(bUom)) {
+            throw new NullPointerException("Base Uom is null for ProductId " + productId);
+        }
+
         if ("cw".equals(catchWeight)) {
             logger.info("catchweight change");
             if (PriceEnums.UnitOfPrice.KGM.equals(priceByUnitOfPrice.getUnitOfPrice())) {

@@ -32,7 +32,6 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -42,8 +41,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 public class UpdateAveragePriceAcceptanceTest {
 
     private static final String FILE_PRICE_UPDATE_EVENT = "sample-price-update-event.json";
-
-    private static final String FILE_PRICE_ORGANIZATION_UPDATE_EVENT = "sample-price-update-event-organization.json";
 
     private static final String FILE_PRICE_UPDATE_EVENT_LW_KGM = "sample-price-update-event_lw.json";
 
@@ -58,8 +55,6 @@ public class UpdateAveragePriceAcceptanceTest {
     private static final String PRODUCT_ID1 = "000000000000000002";
 
     private static final String PRODUCT_ID2 = "000000000000000003";
-
-    private static final String PRODUCT_ID3 = "000000000000000004";
 
     private static final String EVENT_TIME = "2018-09-05T08:42:21Z";
 
@@ -113,7 +108,6 @@ public class UpdateAveragePriceAcceptanceTest {
         priceRepository.deleteById(PRODUCT_ID);
         priceRepository.deleteById(PRODUCT_ID1);
         priceRepository.deleteById(PRODUCT_ID2);
-        priceRepository.deleteById(PRODUCT_ID3);
     }
 
     private void addMessageFromFile(final String fileName) throws InterruptedException, ParseException {
@@ -125,14 +119,6 @@ public class UpdateAveragePriceAcceptanceTest {
         template.send(topic, message);
         updateEventExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         updateEventExtractor.resetLatch();
-    }
-
-    @Test
-    public void shouldNotUpdateActiveUomForCatchWeightForNonStoreLevelPrices() throws InterruptedException, ParseException {
-        createTestPriceDataWithMultipleLevels();
-        addMessageFromFile(FILE_PRICE_ORGANIZATION_UPDATE_EVENT);
-        getUpdateEventResultSet(PRODUCT_ID3);
-        assertPriceNotUpdatedCatchWeight();
     }
 
     @Test
@@ -172,11 +158,6 @@ public class UpdateAveragePriceAcceptanceTest {
         priceRepository.save(testPrice);
     }
 
-    private void createTestPriceDataWithMultipleLevels() {
-        Price testPrice = PriceFactory.buildPricedataWithMultipleLevel(PRODUCT_ID3);
-        priceRepository.save(testPrice);
-    }
-
     private  void createTestPriceDataWithActiveUomKgm(String productId) {
         Price testPrice = PriceFactory.buildPricedataKgm(productId);
         priceRepository.save(testPrice);
@@ -194,17 +175,6 @@ public class UpdateAveragePriceAcceptanceTest {
     private void assertPriceUpdateDataCatchWeight() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
-    }
-
-    private void assertPriceNotUpdatedCatchWeight() throws InterruptedException {
-        assertEquals(price.getProductId(), PRODUCT_ID3);
-        assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
-        assertEquals(price.getPriceHierarchies().get(1).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
-        assertEquals(price.getPriceHierarchies().get(1).getPriceByUnitOfPriceList().get(1).isActive(), true);
-        assertNull(price.getPriceHierarchies().get(1).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount());
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
