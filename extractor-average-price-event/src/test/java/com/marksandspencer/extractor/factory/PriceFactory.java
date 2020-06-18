@@ -10,7 +10,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -70,16 +69,6 @@ public class PriceFactory {
         return price;
     }
 
-    public static Price buildPricedataWithMultipleLevel(String productId ) {
-        final Price price = new Price();
-        price.setProductId(productId);
-        PriceByCurrency priceByCurrency = buildPriceByCurrency(CURRENCY_EURO, "LW");
-        final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false, Arrays.asList(priceByCurrency));
-        final PriceByUnitOfPrice priceByUnitOfPriceEA = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true, Arrays.asList(priceByCurrency));
-        price.setPriceHierarchies(buildPriceHierarchies(priceByUnitOfPriceKgm, priceByUnitOfPriceEA));
-        return price;
-    }
-
     public static Price buildPricedataLtr(String productId ) {
         final Price price = new Price();
         price.setProductId(productId);
@@ -92,30 +81,10 @@ public class PriceFactory {
 
     public static PriceHierarchy buildPriceHierarchy(final PriceByUnitOfPrice... pricesByUnitOfPrice) {
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setNodeId("5012068029300");
-        priceHierarchy.setLevel(PriceEnums.Level.STORE);
+        priceHierarchy.setNodeId("1000");
+        priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
         priceHierarchy.setPriceByUnitOfPriceList(Arrays.asList(pricesByUnitOfPrice));
         return priceHierarchy;
-    }
-
-    public static List<PriceHierarchy> buildPriceHierarchies(final PriceByUnitOfPrice... pricesByUnitOfPrice) {
-        List<PriceHierarchy> priceHierarchies = new ArrayList<>();
-        final PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setNodeId("5012068029300");
-        priceHierarchy.setLevel(PriceEnums.Level.STORE);
-        priceHierarchy.setPriceByUnitOfPriceList(Arrays.asList(pricesByUnitOfPrice));
-        final PriceHierarchy priceHierarchyOrgaznization = new PriceHierarchy();
-        priceHierarchyOrgaznization.setNodeId("1000");
-        priceHierarchyOrgaznization.setLevel(PriceEnums.Level.ORGANISATION);
-        priceHierarchyOrgaznization.setPriceByUnitOfPriceList(Arrays.asList(pricesByUnitOfPrice));
-        final PriceHierarchy priceHierarchyPriceList = new PriceHierarchy();
-        priceHierarchyPriceList.setNodeId("21");
-        priceHierarchyPriceList.setLevel(PriceEnums.Level.PRICELIST);
-        priceHierarchyPriceList.setPriceByUnitOfPriceList(Arrays.asList(pricesByUnitOfPrice));
-        priceHierarchies.add(priceHierarchy);
-        priceHierarchies.add(priceHierarchyOrgaznization);
-        priceHierarchies.add(priceHierarchyPriceList);
-        return priceHierarchies;
     }
 
     public static PriceByUnitOfPrice buildPriceByUnitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice, final boolean active, final List<PriceByCurrency> priceByCurrencyList) {
