@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor;
 
-
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.CacheFactory;
@@ -11,12 +10,13 @@ import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.repository.BuomValuesCacheRepository;
 import org.json.simple.parser.ParseException;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -26,19 +26,20 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
+@DisplayName("Update Average Price Acceptance Test")
 public class UpdateAveragePriceAcceptanceTest {
 
     private static final String FILE_PRICE_UPDATE_EVENT = "sample-price-update-event.json";
@@ -88,10 +89,7 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private static KafkaTemplate<String, String> template;
 
-
-
-
-    @BeforeClass
+    @BeforeAll
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
@@ -101,14 +99,13 @@ public class UpdateAveragePriceAcceptanceTest {
         template = new KafkaTemplate<>(pf);
     }
 
-    @Before
+    @BeforeEach
     public void setUpBeforeTest() throws Exception {
         bumValuesCacheRepository.saveAll(CacheFactory.createBuomValuesCache());
         cacheLoader.refreshBumValuesCache();
     }
 
-
-    @After
+    @AfterEach
     public void tearDown() {
         priceRepository.deleteById(PRODUCT_ID);
         priceRepository.deleteById(PRODUCT_ID1);
@@ -128,6 +125,7 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
     @Test
+    @DisplayName("Should Not Update Active Uom For Catch Weight For Non Store Level Prices")
     public void shouldNotUpdateActiveUomForCatchWeightForNonStoreLevelPrices() throws InterruptedException, ParseException {
         createTestPriceDataWithMultipleLevels();
         addMessageFromFile(FILE_PRICE_ORGANIZATION_UPDATE_EVENT);
@@ -136,6 +134,7 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
     @Test
+    @DisplayName("Should Update Active Uom For Catch Weight")
     public void shouldUpdateActiveUomForCatchWeight() throws InterruptedException, ParseException {
         createTestPriceDataWithActiveUomEa();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
@@ -144,6 +143,7 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
     @Test
+    @DisplayName("Should Update Active Uom For Lose Weight Kgm")
     public void shouldUpdateActiveUomForLoseWeightKgm() throws InterruptedException, ParseException {
         createTestPriceDataWithActiveUomKgm();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT_LW_KGM);
@@ -152,6 +152,7 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
     @Test
+    @DisplayName("Should Update Active Uom For Lose Weight Ea")
     public void shouldUpdateActiveUomForLoseWeightEa() throws InterruptedException, ParseException {
         createTestPriceDataWithActiveUomKgm(PRODUCT_ID1);
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT_LW_EA);
@@ -160,6 +161,7 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
     @Test
+    @DisplayName("Should Update Active Uom For Lose Weight Ltr")
     public void shouldUpdateActiveUomForLoseWeightLtr() throws InterruptedException, ParseException {
         createTestPriceDataWithActiveUomKgm(PRODUCT_ID2);
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT_LW_LTR);
@@ -177,18 +179,18 @@ public class UpdateAveragePriceAcceptanceTest {
         priceRepository.save(testPrice);
     }
 
-    private  void createTestPriceDataWithActiveUomKgm(String productId) {
+    private void createTestPriceDataWithActiveUomKgm(String productId) {
         Price testPrice = PriceFactory.buildPricedataKgm(productId);
         priceRepository.save(testPrice);
     }
 
-    private  void createTestPriceDataWithActiveUomKgm() {
+    private void createTestPriceDataWithActiveUomKgm() {
         Price testPrice = PriceFactory.buildPricedataKgm(PRODUCT_ID);
         priceRepository.save(testPrice);
     }
 
     private void getUpdateEventResultSet(String ProductId) {
-        price  = priceRepository.findByProductId(ProductId);
+        price = priceRepository.findByProductId(ProductId);
     }
 
     private void assertPriceUpdateDataCatchWeight() throws InterruptedException {
@@ -209,7 +211,6 @@ public class UpdateAveragePriceAcceptanceTest {
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
     }
-
 
     private void assertPriceUpdateDataLoseWeightKgm() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
