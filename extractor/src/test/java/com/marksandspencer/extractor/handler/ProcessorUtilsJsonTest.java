@@ -5,21 +5,23 @@ import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.I2789Message;
 import com.marksandspencer.extractor.factory.messages.assembler.json.I2789MessageAssembly;
 import com.marksandspencer.extractor.processor.ProcessorUtils;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@DisplayName("Processor Utils Json Test")
 public class ProcessorUtilsJsonTest {
 
     @Mock
@@ -34,12 +36,13 @@ public class ProcessorUtilsJsonTest {
 
     private static final String PRICE_LIST_EXCLUDED = "Z200";
 
-    @Before
+    @BeforeEach
     public void setUp() {
         mockPriceListToExclude(PRICE_LIST_EXCLUDED);
     }
 
     @Test
+    @DisplayName("Should Not Process Excluded Price Lists")
     public void shouldNotProcessExcludedPriceLists() {
         final I2789Message message = i2789MessageAssembly.assembleDataForPriceList(PRICE_LIST_EXCLUDED);
         final boolean shouldProcessMessage = processorUtils.isPriceListToExclude(message);
@@ -47,6 +50,7 @@ public class ProcessorUtilsJsonTest {
     }
 
     @Test
+    @DisplayName("Should Process Other Random Price Lists")
     public void shouldProcessOtherRandomPriceLists() {
         final BasePriceMessage basePriceMessage = i2789MessageAssembly.assembleDataForPriceList(OTHER_RANDOM_PRICE_LIST);
         final boolean shouldProcessMessage = processorUtils.isPriceListToExclude(basePriceMessage);
@@ -57,5 +61,4 @@ public class ProcessorUtilsJsonTest {
         final List<String> priceListsToExclude = Arrays.asList(topic);
         when(configuration.getExcludedPriceLists()).thenReturn(priceListsToExclude);
     }
-
 }

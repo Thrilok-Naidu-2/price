@@ -1,8 +1,10 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I2789Message;
+import org.junit.jupiter.api.DisplayName;
 import org.mockito.InjectMocks;
 
+@DisplayName("Abstract Retail Price Json Parser Test")
 public abstract class AbstractRetailPriceJsonParserTest extends AbstractPriceParserTest {
 
     @InjectMocks
@@ -17,5 +19,4 @@ public abstract class AbstractRetailPriceJsonParserTest extends AbstractPricePar
     protected void parseMessage() {
         actual = parser.parse(message);
     }
-
 }
