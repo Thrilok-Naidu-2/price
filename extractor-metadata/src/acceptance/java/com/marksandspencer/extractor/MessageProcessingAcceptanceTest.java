@@ -1,16 +1,16 @@
 package com.marksandspencer.extractor;
 
-
 import com.marksandspencer.extractor.domain.persistence.PriceMetadata;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceDataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import org.json.simple.parser.ParseException;
-import org.junit.After;
-import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,18 +20,19 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
+@DisplayName("Message Processing Acceptance Test")
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRICE = "sample-I2789.json";
@@ -63,8 +64,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static KafkaTemplate<String, String> template;
 
-
-    @BeforeClass
+    @BeforeAll
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
@@ -72,10 +72,9 @@ public class MessageProcessingAcceptanceTest {
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<String, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
-
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         priceDataIntegrityRepository.deleteById(IDOC_NUM);
     }
@@ -92,6 +91,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
+    @DisplayName("Should Create Metadata From Input For I 2789")
     public void shouldCreateMetadataFromInputForI2789() throws InterruptedException, ParseException {
         addMessageFromFile(FILE_NAME_PRICE);
         getMetadataResultSet();
@@ -99,6 +99,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
+    @DisplayName("Should Update Metadata From Input For I 2789")
     public void shouldUpdateMetadataFromInputForI2789() throws InterruptedException, ParseException {
         addMessageFromFile(FILE_NAME_PRICE);
         addMessageFromFile(FILE_NAME_PRICE_SAME_IDOC);
@@ -106,9 +107,8 @@ public class MessageProcessingAcceptanceTest {
         assertPriceUpdateData();
     }
 
-
     private void getMetadataResultSet() {
-        priceMetadata  = priceDataIntegrityRepository.findByIdocNumber(IDOC_NUM);
+        priceMetadata = priceDataIntegrityRepository.findByIdocNumber(IDOC_NUM);
     }
 
     private void assertPriceCreateData() throws InterruptedException {
@@ -119,5 +119,4 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(priceMetadata.getAssortmentList().get(0).getMessageId(), MSG_ID);
         assertEquals(priceMetadata.getAssortmentList().get(1).getMessageId(), MSG_ID_NEW);
     }
-
 }
