@@ -13,8 +13,8 @@ import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -186,7 +186,7 @@ public class PriceControllerTest {
 
     PriceController priceController = new PriceController(priceService);
 
-    @Before
+    @BeforeEach
     public void setup() {
         priceController.setPostArticleRequestLimit(200);
         final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(priceController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());

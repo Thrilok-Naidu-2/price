@@ -32,7 +32,7 @@ dependencies {
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
     testCompile "io.rest-assured:json-schema-validator:3.1.0"
-    testCompile "junit:junit:4.12"
+    testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
 
     acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
