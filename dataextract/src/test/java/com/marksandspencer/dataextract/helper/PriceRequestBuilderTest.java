@@ -5,19 +5,20 @@ import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import com.marksandspencer.dataextract.service.PriceProcessorHelper;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Mockito.when;
-import static org.hamcrest.CoreMatchers.is;
 
-
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@DisplayName("Price Request Builder Test")
 public class PriceRequestBuilderTest {
 
     @InjectMocks
@@ -39,38 +40,35 @@ public class PriceRequestBuilderTest {
 
     private String costPriceUrl = "/api/v1/price/costPrice";
 
-    @Before
+    @BeforeEach
     public void setup() {
         priceRequest = new PriceRequest();
     }
 
     @Test
+    @DisplayName("Test Price Request For Retail")
     public void testPriceRequestForRetail() {
         when(parallelPriceQueryHelper.getQueryForPriceListId(nodeId)).thenReturn("test");
-        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).url(retailUrl).isStorePrice(false)
-                .build();
+        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).url(retailUrl).isStorePrice(false).build();
         PriceRequest expectedPriceRequest = createPriceRequest(false, PriceEnums.Group.RETAIL, "true", nodeId, retailUrl, PriceConstants.NODEID);
-
         assertPriceRequestIsAsExpected(expectedPriceRequest, actualPriceRequest);
     }
 
     @Test
+    @DisplayName("Test Price Request For Retail Including Store Price")
     public void testPriceRequestForRetailIncludingStorePrice() {
         when(priceProcessorHelper.getStoresForPriceListAndPriceList(nodeId)).thenReturn(nodeIds);
         when(parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(nodeIds)).thenReturn("test");
-        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).url("/api/v1/price/retail").isStorePrice(true)
-                .build();
+        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).url("/api/v1/price/retail").isStorePrice(true).build();
         PriceRequest expectedPriceRequest = createPriceRequest(true, PriceEnums.Group.RETAIL, "true", nodeId, "/api/v1/price/retail", PriceConstants.NODEID);
-
         assertPriceRequestIsAsExpected(expectedPriceRequest, actualPriceRequest);
     }
 
     @Test
+    @DisplayName("Test Price Request For Cost Price")
     public void testPriceRequestForCostPrice() {
         when(parallelPriceQueryHelper.getQueryForCostPrice()).thenReturn("test");
-        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.COSTPRICE).queryType(PriceConstants.COSTPRICE).url(costPriceUrl).isStorePrice(false)
-                .build();
-
+        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.COSTPRICE).queryType(PriceConstants.COSTPRICE).url(costPriceUrl).isStorePrice(false).build();
         PriceRequest expectedPriceRequest = createPriceRequest(false, PriceEnums.Group.COSTPRICE, "false", null, costPriceUrl, PriceConstants.COSTPRICE);
         assertPriceRequestIsAsExpected(expectedPriceRequest, actualPriceRequest);
     }
@@ -95,9 +93,5 @@ public class PriceRequestBuilderTest {
         priceRequest.setGroup(group);
         priceRequest.setNodeId(nodeId);
         return priceRequest;
-
     }
-
-
-
 }
