@@ -10,18 +10,19 @@ import com.marksandspencer.extractor.domain.persistence.price.ReconciliationData
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
-import org.junit.Before;
-import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -31,13 +32,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
+@DisplayName("Price Data Integrity Acceptance Test")
 public class PriceDataIntegrityAcceptanceTest {
 
     @Autowired
@@ -45,8 +47,6 @@ public class PriceDataIntegrityAcceptanceTest {
 
     @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
-
-
 
     public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.10.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
 
@@ -60,13 +60,12 @@ public class PriceDataIntegrityAcceptanceTest {
 
     public static final List<String> IDOCS_LIST_FROM_SAP = Arrays.asList(idocNumber);
 
-
-    @Before
+    @BeforeEach
     public void setup() throws Exception {
         priceRepository.save(populatePrice());
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         System.setProperty("appender", "logstashConsoleAppender");
@@ -74,6 +73,7 @@ public class PriceDataIntegrityAcceptanceTest {
     }
 
     @Test
+    @DisplayName("Test Price Data Integrity Result")
     public void testPriceDataIntegrityResult() {
         List<PriceQueryResultSet> priceQueryResultSetList = priceRepository.getPriceDataUpdatedBetweenDates(startTime, endTime, IDOCS_LIST_FROM_SAP);
         assertEquals(priceQueryResultSetList.get(0).getIdocNumber(), idocNumber);
@@ -101,7 +101,7 @@ public class PriceDataIntegrityAcceptanceTest {
 
     private static List<PriceByUnitOfPrice> createPriceByUnitOfPrice() {
         List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
-        PriceByUnitOfPrice priceByUnitOfPrice =  new PriceByUnitOfPrice();
+        PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
         priceByUnitOfPrice.setActive(true);
         priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
         priceByUnitOfPrice.setPriceByCurrency(createPriceByCurrencyList());
@@ -109,14 +109,12 @@ public class PriceDataIntegrityAcceptanceTest {
         return priceByUnitOfPriceList;
     }
 
-
     private static List<PriceByCurrency> createPriceByCurrencyList() {
         final PriceByCurrency priceByCurrency = new PriceByCurrency();
         priceByCurrency.setMergedPriceInfoList(Arrays.asList(createMergedPriceInfoList()));
         priceByCurrency.setCurrency("EUR");
         return Arrays.asList(priceByCurrency);
     }
-
 
     private static PriceInfo createMergedPriceInfoList() {
         final PriceInfo priceInfo = new PriceInfo();
@@ -136,9 +134,6 @@ public class PriceDataIntegrityAcceptanceTest {
         reconciliationData.setIdocNumber(idocNumber);
         reconciliationData.setLastUpdated(lastUpdated);
         reconciliationData.setMessageId(messageId);
-        return  reconciliationData;
+        return reconciliationData;
     }
-
-
-
 }
