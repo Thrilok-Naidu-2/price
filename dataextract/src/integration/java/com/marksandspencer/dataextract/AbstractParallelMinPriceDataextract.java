@@ -5,9 +5,8 @@ import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
-
 import org.apache.http.HttpStatus;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
 
@@ -16,7 +15,8 @@ import java.io.UnsupportedEncodingException;
 
 import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
+
 
 public abstract class AbstractParallelMinPriceDataextract extends AbstractParallelTest {
 
