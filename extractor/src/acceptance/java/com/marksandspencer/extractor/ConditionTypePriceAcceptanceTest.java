@@ -46,8 +46,12 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     private static final String FILENAME_PRICES_ZMSP_SHORTENED_TO_ONE_DAY = BASE_DIRECTORY + "/single-zmsp-shortened-to-one-day.xml";
 
     @Test
-    @DisplayName("Should Process Vka 0 Price")
-     // <-----VKA0----->
+    // 2018        2019
+    // <-----VKA0----->
+    //
+    //
+    // merged:
+    // <-----VKA0----->
     public void shouldProcessVka0Price() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0);
         processMessages();

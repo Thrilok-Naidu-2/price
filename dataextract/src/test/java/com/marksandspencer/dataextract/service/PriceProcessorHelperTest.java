@@ -13,9 +13,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.util.List;
 
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.when;
+import static org.hamcrest.MatcherAssert.assertThat;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("Price Processor Helper Test")
@@ -45,5 +45,6 @@ public class PriceProcessorHelperTest {
     public void getStoresForPriceListAndPriceList() {
         when(cacheLoader.getGlnToPriceListCacheList()).thenReturn(glnToPriceListCache);
         assertThat(priceProcessorHelper.getStoresForPriceListAndPriceList(PRICELIST), is(pricelistandstoreId));
+
     }
 }
