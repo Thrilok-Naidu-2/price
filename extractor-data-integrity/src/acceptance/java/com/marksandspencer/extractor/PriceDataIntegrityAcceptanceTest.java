@@ -10,7 +10,6 @@ import com.marksandspencer.extractor.domain.persistence.price.ReconciliationData
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -45,7 +44,6 @@ public class PriceDataIntegrityAcceptanceTest {
     @Autowired
     PriceRepository priceRepository;
 
-    @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
     public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.10.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");

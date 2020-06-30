@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractorevents.kafka.GenericListener;
 import com.marksandspencer.utils.files.FileUtils;
 import org.json.simple.parser.ParseException;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -58,7 +57,6 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private GenericListener updateEventExtractor;
 
-    @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
     private static KafkaTemplate<String, String> template;

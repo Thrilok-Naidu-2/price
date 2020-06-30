@@ -10,7 +10,6 @@ import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.repository.BuomValuesCacheRepository;
 import org.json.simple.parser.ParseException;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -84,7 +83,6 @@ public class UpdateAveragePriceAcceptanceTest {
     @Autowired
     private GenericListener updateEventExtractor;
 
-    @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
     private static KafkaTemplate<String, String> template;

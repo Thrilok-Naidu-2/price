@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -65,7 +64,6 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private DataIntegrityRepository dataIntegrityRepository;
 
-    @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
     private static KafkaTemplate<DataIntegrityResult, String> template;

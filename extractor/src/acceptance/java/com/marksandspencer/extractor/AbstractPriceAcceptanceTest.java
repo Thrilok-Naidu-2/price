@@ -20,7 +20,6 @@ import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -107,7 +106,7 @@ public abstract class AbstractPriceAcceptanceTest {
 
     private List<ProductCatchweightCache> productCatchweightCacheList = CacheLoaderFactory.getProductCatchweight();
 
-    @ClassRule
+
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
     private final String TEST_NODE_ID = PriceValues.GLN;

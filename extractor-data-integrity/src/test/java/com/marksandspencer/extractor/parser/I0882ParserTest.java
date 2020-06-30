@@ -8,7 +8,6 @@ import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
 import com.marksandspencer.extractor.processor.PriceDataIntegrityProcessor;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Rule;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -33,7 +32,6 @@ public class I0882ParserTest {
 
     private final I0882Parser i0882Parser = new I0882Parser(commonUtils, priceDataIntegrityProcessor);
 
-    @Rule
     public ExpectedException expectedEx = ExpectedException.none();
 
     final List<DataIntegrityResult> defaultDataIntegrityResultsList = DataIntegrityResultFactory.createDataIntegrityResultsListForI0020();
