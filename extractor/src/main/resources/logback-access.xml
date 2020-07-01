@@ -9,17 +9,17 @@
                 <timestamp>time</timestamp>
                 <message>[ignore]</message>
                 <version>[ignore]</version>
-                <fieldsRequestHeaders>[ignore]</fieldsRequestHeaders>
-                <fieldsResponseHeaders>response_headers</fieldsResponseHeaders>
-                <fieldsRequestedUrl>requested_url</fieldsRequestedUrl>
-                <fieldsStatusCode>status_code</fieldsStatusCode>
-                <fieldsMethod>[ignore]</fieldsMethod>
-                <fieldsRemoteHost>remote_host</fieldsRemoteHost>
-                <fieldsHostname>host</fieldsHostname>
-                <fieldsProtocol>[ignore]</fieldsProtocol>
-                <fieldsRequestedUri>[ignore]</fieldsRequestedUri>
-                <fieldsContentLength>[ignore]</fieldsContentLength>
-                <fieldsElapsedTime>duration</fieldsElapsedTime>
+                <requestHeaders>[ignore]</requestHeaders>
+                <responseHeaders>response_headers</responseHeaders>
+                <requestedUrl>requested_url</requestedUrl>
+                <statusCode>status_code</statusCode>
+                <method>[ignore]</method>
+                <remoteHost>remote_host</remoteHost>
+                <hostname>host</hostname>
+                <protocol>[ignore]</protocol>
+                <requestedUri>[ignore]</requestedUri>
+                <contentLength>[ignore]</contentLength>
+                <elapsedTime>duration</elapsedTime>
             </fieldNames>
             <customFields>{"app": "price-service-extractor-app"}</customFields>
         </encoder>
