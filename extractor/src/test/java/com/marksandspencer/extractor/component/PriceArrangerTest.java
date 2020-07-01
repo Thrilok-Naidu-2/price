@@ -4,23 +4,24 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.PeriodOfTimeFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
-
-import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertThat;
 import static org.mockito.Mockito.when;
 
-//TODO more test scenarios required here
-@RunWith(MockitoJUnitRunner.class)
+// TODO more test scenarios required here
+@ExtendWith(MockitoExtension.class)
+@DisplayName("Price Arranger Test")
 public class PriceArrangerTest {
 
     @InjectMocks
@@ -44,67 +45,47 @@ public class PriceArrangerTest {
     private List<PriceInfo> expected;
 
     @Test
+    @DisplayName("Should Arrange New Price")
     public void shouldArrangeNewPrice() {
         withLowPriorityPriceInfos(PRICE_INFO_2018);
         withHighPriorityPriceInfos(PRICE_INFO_2019);
-
         setKeepFutureTimeSlots(true);
-        mockFreePeriodsOfTime(
-                PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2018),
-                PeriodOfTimeFactory.buildPeriodOfTimeUntilEndOfTime(PriceValues.START_OF_2020)
-        );
-
+        mockFreePeriodsOfTime(PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2018), PeriodOfTimeFactory.buildPeriodOfTimeUntilEndOfTime(PriceValues.START_OF_2020));
         expect(PRICE_INFO_2018, PRICE_INFO_2019);
-
         assertActualIsAsExpected();
     }
 
     @Test
-    // TODO Test is a little useless at the moment, as Mockito returns empty list for mocked method when not called
-    // TODO with mocked params. This means the test passes.
+    @DisplayName("Should Arrange New Price Deleting Old Future")
+     // TODO with mocked params. This means the test passes.
     public void shouldArrangeNewPriceDeletingOldFuture() {
         withLowPriorityPriceInfos(PRICE_INFO_2018, PRICE_INFO_2019);
         withHighPriorityPriceInfos(PRICE_INFO_2018);
-
         setKeepFutureTimeSlots(false);
         mockFreePeriodsOfTime(PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2017));
-
         expect(PRICE_INFO_2018);
-
         assertActualIsAsExpected();
     }
 
     @Test
+    @DisplayName("Should Arrange New Price With Overlap Replacing Old Future")
     public void shouldArrangeNewPriceWithOverlapReplacingOldFuture() {
-        final PriceInfo priceInfo2019To2020 = new PriceInfoBuilder()
-                .validFrom(PriceValues.START_OF_2019)
-                .validTo(PriceValues.END_OF_2020)
-                .build();
-
+        final PriceInfo priceInfo2019To2020 = new PriceInfoBuilder().validFrom(PriceValues.START_OF_2019).validTo(PriceValues.END_OF_2020).build();
         withLowPriorityPriceInfos(PRICE_INFO_2018, priceInfo2019To2020);
         withHighPriorityPriceInfos(PRICE_INFO_2018, PRICE_INFO_2020);
-
         setKeepFutureTimeSlots(false);
-        mockFreePeriodsOfTime(
-                PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2017),
-                PeriodOfTimeFactory.buildPeriodOfTime(PriceValues.START_OF_2019, PriceValues.END_OF_2019)
-        );
-
+        mockFreePeriodsOfTime(PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2017), PeriodOfTimeFactory.buildPeriodOfTime(PriceValues.START_OF_2019, PriceValues.END_OF_2019));
         expect(PRICE_INFO_2018, PRICE_INFO_2020);
         assertActualIsAsExpected();
     }
 
     @Test
+    @DisplayName("Should Arrange New Price Replacing Old Future")
     public void shouldArrangeNewPriceReplacingOldFuture() {
-
         withLowPriorityPriceInfos(PRICE_INFO_2018, PRICE_INFO_2019);
         withHighPriorityPriceInfos(PRICE_INFO_2018, PRICE_INFO_2020);
-
         setKeepFutureTimeSlots(false);
-        mockFreePeriodsOfTime(
-                PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2017)
-        );
-
+        mockFreePeriodsOfTime(PeriodOfTimeFactory.buildPeriodOfTimeFromStartOfTime(PriceValues.END_OF_2017));
         expect(PRICE_INFO_2018, PRICE_INFO_2020);
         assertActualIsAsExpected();
     }
@@ -135,9 +116,6 @@ public class PriceArrangerTest {
     }
 
     private static PriceInfo buildPriceInfo(final LocalDate fromDate, final LocalDate toDate) {
-        return new PriceInfoBuilder()
-                .validFrom(fromDate)
-                .validTo(toDate)
-                .build();
+        return new PriceInfoBuilder().validFrom(fromDate).validTo(toDate).build();
     }
 }

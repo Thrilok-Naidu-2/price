@@ -11,8 +11,9 @@ import com.marksandspencer.price.service.WholesalePriceService;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import com.marksandspencer.price.service.impl.WholesalePriceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -28,6 +29,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+@DisplayName("Whole Sale Price Controller Test")
 public class WholeSalePriceControllerTest {
 
     private static final String PRODUCT_ID = "123400";
@@ -56,8 +58,7 @@ public class WholeSalePriceControllerTest {
 
     private static final String INVALID_NODE_ID = "12345";
 
-
-    @Before
+    @BeforeEach
     public void setup() {
         final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new WholesalePriceController(wholesalePriceService, priceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);
@@ -65,72 +66,40 @@ public class WholeSalePriceControllerTest {
     }
 
     @Test
+    @DisplayName("Should Get Wholesale Price By Product Id And Price Hierarchy")
     public void shouldGetWholesalePriceByProductIdAndPriceHierarchy() {
         when(wholesalePriceService.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null)).thenReturn(WHOLESALEPRICE);
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .when()
-                .get(WHOLESALE_PRICE_PATH)
-                .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+        given().accept(MediaType.APPLICATION_JSON_VALUE).when().get(WHOLESALE_PRICE_PATH).then().statusCode(HttpStatus.OK.value()).body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
     @Test
+    @DisplayName("Should Get Wholesale Price By Product Id And Startdate And Enddate Price Hierarchy")
     public void shouldGetWholesalePriceByProductIdAndStartdateAndEnddatePriceHierarchy() {
         when(wholesalePriceService.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, LocalDate.now())).thenReturn(WHOLESALEPRICE);
-
         given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
-                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
-                .when()
-                .get(WHOLESALE_PRICE_PATH)
-                .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+                .accept(MediaType.APPLICATION_JSON_VALUE).queryParam(PARAMETER_START_DATE, START_DATE.toString())
+                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString()).when().get(WHOLESALE_PRICE_PATH)
+                .then().statusCode(HttpStatus.OK.value()).body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
     @Test
+    @DisplayName("Should Get Wholesale Price By Product Id And Start Date And Price Hierarchy")
     public void shouldGetWholesalePriceByProductIdAndStartDateAndPriceHierarchy() {
         when(wholesalePriceService.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, null)).thenReturn(WHOLESALEPRICE);
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_START_DATE, START_DATE.toString())
-                .when()
-                .get(WHOLESALE_PRICE_PATH)
-                .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+        given().accept(MediaType.APPLICATION_JSON_VALUE).queryParam(PARAMETER_START_DATE, START_DATE.toString()).when().get(WHOLESALE_PRICE_PATH).then().statusCode(HttpStatus.OK.value()).body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
     @Test
+    @DisplayName("Should Get Wholesale Price By Product Id And End Date And Price Hierarchy")
     public void shouldGetWholesalePriceByProductIdAndEndDateAndPriceHierarchy() {
         when(wholesalePriceService.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, LocalDate.now())).thenReturn(WHOLESALEPRICE);
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .queryParam(PARAMETER_END_DATE, LocalDate.now().toString())
-                .when()
-                .get(WHOLESALE_PRICE_PATH)
-                .then()
-                .statusCode(HttpStatus.OK.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
+        given().accept(MediaType.APPLICATION_JSON_VALUE).queryParam(PARAMETER_END_DATE, LocalDate.now().toString()).when().get(WHOLESALE_PRICE_PATH).then().statusCode(HttpStatus.OK.value()).body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON));
     }
 
     @Test
+    @DisplayName("Should Get 400 For Whole Sale Invalid Node Id")
     public void shouldGet400ForWholeSaleInvalidNodeId() {
         when(priceService.isValidNodeId(INVALID_NODE_ID, PriceEnums.Level.PRICELIST, Constant.WHOLESALE_PRICE)).thenReturn(false);
-
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .when()
-                .get(WHOLESALE_PRICE_PATH_INVALID_NODE_ID)
-                .then()
-                .statusCode(HttpStatus.BAD_REQUEST.value())
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+        given().accept(MediaType.APPLICATION_JSON_VALUE).when().get(WHOLESALE_PRICE_PATH_INVALID_NODE_ID).then().statusCode(HttpStatus.BAD_REQUEST.value()).body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
     }
-
 }

@@ -50,8 +50,9 @@ public class ExceptionControllerTest {
 
     */
 /**
-     * Pre-test method to prepare the database for the tests.
-     *//*
+ * Pre-test method to prepare the database for the tests.
+ */
+/*
 
     @Before
     public void setup() {

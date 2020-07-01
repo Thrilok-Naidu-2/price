@@ -16,8 +16,8 @@ import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepo
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.http.HttpStatus;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
@@ -36,7 +36,7 @@ import java.util.concurrent.TimeUnit;
 
 import static io.restassured.RestAssured.when;
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 
@@ -252,7 +252,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         }
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         final String expectedWarning = "DataExtract pods is Running";
-        Assert.assertTrue(
+        Assertions.assertTrue(
                 captor.getAllValues().stream()
                         .filter(event -> Level.INFO.equals(event.getLevel()))
                         .map(ILoggingEvent::getFormattedMessage)

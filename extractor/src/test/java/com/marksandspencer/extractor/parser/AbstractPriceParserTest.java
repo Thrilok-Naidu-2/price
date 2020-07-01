@@ -7,11 +7,12 @@ import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import com.marksandspencer.utils.middleware.service.M032Service;
-import org.junit.Before;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
@@ -19,7 +20,8 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertThat;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.Silent.class)
+@ExtendWith(MockitoExtension.class)
+@DisplayName("Abstract Price Parser Test")
 public abstract class AbstractPriceParserTest {
 
     @Mock
@@ -37,15 +39,13 @@ public abstract class AbstractPriceParserTest {
 
     protected static List<GlnToSapSiteCodeCache> glnToSapSiteCodeCache;
 
-
-    @Before
+    @BeforeEach
     public void setup() throws Exception {
         MockitoAnnotations.initMocks(this);
         setupM032Service();
         setupM031Service();
-		glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
-		setupCacheLoader();
-
+        glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
+        setupCacheLoader();
     }
 
     private void setupM032Service() throws Exception {
@@ -60,9 +60,8 @@ public abstract class AbstractPriceParserTest {
 
     private void setupCacheLoader() throws Exception {
         when(cacheLoader.getProductCatchweightCacheList()).thenReturn(CacheLoaderFactory.getProductCatchweight());
-		when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
-
-	}
+        when(cacheLoader.getGlnToSapSiteCodeCacheList()).thenReturn(glnToSapSiteCodeCache);
+    }
 
     protected void expect(final Price expected) {
         this.expected = expected;
@@ -72,5 +71,4 @@ public abstract class AbstractPriceParserTest {
         assertThat(actual.size(), is(1));
         assertThat(actual.get(0), is(expected));
     }
-
 }

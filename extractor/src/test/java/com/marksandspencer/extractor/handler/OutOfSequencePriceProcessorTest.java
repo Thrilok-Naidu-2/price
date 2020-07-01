@@ -14,11 +14,12 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import com.mongodb.DBCollection;
 import com.mongodb.client.MongoCollection;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -28,16 +29,17 @@ import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.atLeastOnce;
-import static org.mockito.Mockito.when;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.times;
-
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 /**
  * Created by 897728 on 6/14/2018.
  */
-@RunWith(MockitoJUnitRunner.Silent.class)
+@ExtendWith(MockitoExtension.class)
+@DisplayName("Out Of Sequence Price Processor Test")
 public class OutOfSequencePriceProcessorTest {
+
     @Mock
     private PriceRepository priceRepository;
 
@@ -73,21 +75,24 @@ public class OutOfSequencePriceProcessorTest {
     private ReconciliationData reconciliationData;
 
     @Test
+    @DisplayName("Should Save Out Of Sequence Price With Price Hierarchy")
     public void shouldSaveOutOfSequencePriceWithPriceHierarchy() {
-        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
-                Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build()));
-
-        List<PriceHierarchy> priceHierarchyList  =  new ArrayList<PriceHierarchy>();
+        final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(
+                PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+                PriceValues.CURRENCY_EUR,
+                Arrays.asList(new PriceInfoBuilder().build()),
+                Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build())
+        );
+        List<PriceHierarchy> priceHierarchyList = new ArrayList<PriceHierarchy>();
         priceHierarchyList.add(priceHierarchy);
-
         when(priceHelper.filterExistingPriceByNodeId(existingPrice, updatedPrice)).thenReturn(priceHierarchyList);
         initializeOutOfSequencePriceProcessor();
-
         outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
         verify(mongoTemplate, atLeastOnce()).getCollection(collectionName);
     }
 
     @Test
+    @DisplayName("Should Save Out Of Sequence Price With Out Price Hierarchy")
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
         initializeOutOfSequencePriceProcessor();
         outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
@@ -99,14 +104,10 @@ public class OutOfSequencePriceProcessorTest {
         existingPrice = OutOfSequencePriceFactory.buildExistingPrice();
         updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
         reconciliationData = OutOfSequencePriceFactory.buildReconciliationData();
-
         when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
         when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
         when(mongoTemplate.getCollection(any())).thenReturn(mongoCollection);
-
         ReflectionTestUtils.setField(priceRepositoryImpl, "collectionName", collectionName);
         ReflectionTestUtils.setField(outOfSequencePriceProcessor, "priceRepositoryImpl", priceRepositoryImpl);
     }
-
-
 }
