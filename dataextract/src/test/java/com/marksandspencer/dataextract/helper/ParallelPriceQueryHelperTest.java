@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
+import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import com.marksandspencer.dataextract.testdata.QueryFactory;
@@ -60,11 +61,11 @@ public class ParallelPriceQueryHelperTest {
     }
 
     private String whenPriceListIdQueryMethodInvoked() {
-        return parallelPriceQueryHelper.getQueryForPriceListId(priceListId);
+        return parallelPriceQueryHelper.getQueryForPriceListId(priceListId, PriceEnums.PriceType.MERGED_PRICE);
     }
 
     private String whenPriceListIdAndStoreIdQueryMethodInvoked() {
-        return parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(priceListIdWithQuotes);
+        return parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(priceListIdWithQuotes, PriceEnums.PriceType.MERGED_PRICE);
     }
 
     private String whenCostPriceMethodInvoked() {

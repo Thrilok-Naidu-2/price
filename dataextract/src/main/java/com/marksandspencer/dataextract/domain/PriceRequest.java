@@ -13,6 +13,8 @@ public class PriceRequest {
 
     private String queryType;
 
+    private PriceEnums.PriceType priceType;
+
     private String allowDiskUse;
 
     private boolean isStorePrice;
@@ -75,6 +77,14 @@ public class PriceRequest {
 
     public void setQueryType(final String queryType) {
         this.queryType = queryType;
+    }
+
+    public PriceEnums.PriceType getPriceType() {
+        return priceType;
+    }
+
+    public void setPriceType(PriceEnums.PriceType priceType) {
+        this.priceType = priceType;
     }
 
     public String getAllowDiskUse() {

@@ -51,6 +51,24 @@ public class PriceEnums {
 		}
 	}
 
+	public enum PriceType {
+		SALE_PRICE("vkp0PriceInfoList"),         // Corresponds to VKP0 price
+		PROMOTIONAL_PRICE("vka0PriceInfoList"),  // Corresponds to VKA0 price
+		MERGED_PRICE("mergedPriceInfoList"),       // Corresponds to merged price
+		DEFINED_PRICE("");      // Corresponds to validity date sorted VKP0 + VKA0
+
+		/**
+		 * @fieldName Is the name of the array attribute for the type of price.
+		 */
+		private String fieldName;
+
+		PriceType(final String fieldName) { this.fieldName = fieldName; }
+
+		public String fieldName() {
+			return fieldName;
+		}
+	}
+
 	public enum Level {
 
 		ORGANISATION("ORGANISATION"),
