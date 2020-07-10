@@ -7,7 +7,6 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,7 +25,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@DisplayName("Exception Controller Test")
 public class ExceptionControllerTest {
 
     private static final String PRICE_META_API_URI = "/meta/v1/iDoc/count";
@@ -60,22 +58,34 @@ public class ExceptionControllerTest {
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
+
+
+
     @Test
-    @DisplayName("Test No Resource Found Json")
     public void testNoResourceFoundJson() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/wrong").then().statusCode(HttpStatus.NOT_FOUND.value()).body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + "/wrong")
+                .then()
+                .statusCode(HttpStatus.NOT_FOUND.value())
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
     }
 
+
     @Test
-    @DisplayName("Test No Method Type Json")
     public void testNoMethodTypeJson() {
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).patch(path + PRICE_META_API_URI).then().statusCode(HttpStatus.METHOD_NOT_ALLOWED.value()).header("Allow", containsString("GET"));
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).patch(path + PRICE_META_API_URI)
+                .then()
+                .statusCode(HttpStatus.METHOD_NOT_ALLOWED.value())
+                .header("Allow", containsString("GET"));
     }
 
-    @Test
-    @DisplayName("Throws Unauthorised Ui Json")
+    @Test()
     public void throwsUnauthorisedUiJson() {
         RestAssured.authentication = basic("wrong", "wrong");
-        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + META_SERVICE_PATH).then().statusCode(HttpStatus.UNAUTHORIZED.value()).body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+        given().config(relaxedValidationConfig).accept(MediaType.APPLICATION_JSON_VALUE).get(path + META_SERVICE_PATH)
+                .then()
+                .statusCode(HttpStatus.UNAUTHORIZED.value())
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
     }
+
+
 }

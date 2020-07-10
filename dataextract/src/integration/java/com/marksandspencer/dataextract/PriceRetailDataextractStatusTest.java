@@ -1,15 +1,15 @@
 package com.marksandspencer.dataextract;
 
+
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import io.restassured.response.ValidatableResponse;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.Assert;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
@@ -20,7 +20,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.concurrent.TimeUnit;
 
@@ -29,11 +29,11 @@ import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@ExtendWith(SpringExtension.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = { "security.basic.enabled = false" })
+@TestPropertySource(properties =
+        {"security.basic.enabled = false"})
 @ActiveProfiles("test")
-@DisplayName("Price Retail Dataextract Status Test")
 public class PriceRetailDataextractStatusTest {
 
     private String baseUrl = "http://localhost:";
@@ -65,7 +65,7 @@ public class PriceRetailDataextractStatusTest {
         return baseUrl + port + DATA_EXTRACT_PATH;
     }
 
-    @BeforeEach
+    @Before
     public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
@@ -78,17 +78,31 @@ public class PriceRetailDataextractStatusTest {
         parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
     }
 
+
     @Test
-    @DisplayName("Should Alert When Pod Fails")
     public void shouldAlertWhenPodFails() {
-        final ValidatableResponse body = when().get(retailRequestUrl).then().statusCode(HTTP_CODE_ACCEPTED);
+
+        final ValidatableResponse body =
+                when()
+                        .get(retailRequestUrl)
+                        .then()
+                        .statusCode(HTTP_CODE_ACCEPTED);
+
         try {
             TimeUnit.SECONDS.sleep(185);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         final String expectedWarning = "DataExtract pod is not responding Extract Url: " + DATA_EXTRACT_PATH;
-        Assertions.assertTrue(captor.getAllValues().stream().filter(event -> Level.ERROR.equals(event.getLevel())).map(ILoggingEvent::getFormattedMessage).anyMatch(expectedWarning::equals));
+
+        Assert.assertTrue(
+                captor.getAllValues().stream()
+                        .filter(event -> Level.ERROR.equals(event.getLevel()))
+                        .map(ILoggingEvent::getFormattedMessage)
+                        .anyMatch(expectedWarning::equals)
+        );
+
     }
 }

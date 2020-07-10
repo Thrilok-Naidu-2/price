@@ -8,19 +8,18 @@ import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
+import org.junit.After;
+import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit4.SpringRunner;
 
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -29,14 +28,13 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 
 import static java.util.concurrent.Executors.newFixedThreadPool;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@ExtendWith(SpringExtension.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
-@DisplayName("Parallel Write Acceptance Test")
 public class ParallelWriteAcceptanceTest {
 
     private static final int PRICE_LISTS = 100;
@@ -58,20 +56,19 @@ public class ParallelWriteAcceptanceTest {
     @Autowired
     private PriceUpdateProcessor priceUpdateProcessor;
 
-    @BeforeAll
+    @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         System.setProperty("appender", "logstashConsoleAppender");
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
     }
 
-    @AfterEach
+    @After
     public void tearDown() {
         priceRepository.deleteById(PRODUCT_ID);
     }
 
     @Test
-    @DisplayName("Should Save Price Lists In Parallel")
     public void shouldSavePriceListsInParallel() throws InterruptedException {
         final int recordsPerPriceList = 1;
         savePriceListsInParallel(recordsPerPriceList);
@@ -80,7 +77,6 @@ public class ParallelWriteAcceptanceTest {
     }
 
     @Test
-    @DisplayName("Should Update Price Lists In Parallel")
     public void shouldUpdatePriceListsInParallel() throws InterruptedException {
         final int recordsPerPriceList = 1;
         savePriceListsInParallel(recordsPerPriceList);
@@ -89,7 +85,7 @@ public class ParallelWriteAcceptanceTest {
     }
 
     private void savePriceListsInParallel(final int recordsPerPriceList) throws InterruptedException {
-        final ExecutorService executor = newFixedThreadPool(PRICE_LISTS);
+        final ExecutorService executor =  newFixedThreadPool(PRICE_LISTS);
         CountDownLatch latch = new CountDownLatch(PRICE_LISTS);
         for (int i = 0; i < PRICE_LISTS; i++) {
             final String priceList = (PRICE_LIST_DEFAULT + i) + "";
@@ -97,6 +93,7 @@ public class ParallelWriteAcceptanceTest {
                 processRecordsForPriceList(priceList, recordsPerPriceList);
                 latch.countDown();
             });
+
         }
         latch.await();
     }
@@ -116,13 +113,16 @@ public class ParallelWriteAcceptanceTest {
 
     private void assertPriceHasNumberOfRecords(final Price price, final int expectedNumberOfRecords) {
         int actualNumberOfRecords = 0;
-        for (final PriceHierarchy priceHierarchy : price.getPriceHierarchies()) {
+        for (final PriceHierarchy priceHierarchy :  price.getPriceHierarchies()) {
             for (final PriceByUnitOfPrice priceByUnitOfPrice : priceHierarchy.getPriceByUnitOfPriceList()) {
                 for (final PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
                     actualNumberOfRecords += priceByCurrency.getMergedPriceInfoList().size();
                 }
             }
         }
+
         assertEquals(expectedNumberOfRecords, actualNumberOfRecords);
     }
+
+
 }

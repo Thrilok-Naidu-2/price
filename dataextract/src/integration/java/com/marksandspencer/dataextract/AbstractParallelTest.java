@@ -1,34 +1,35 @@
 package com.marksandspencer.dataextract;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit4.SpringRunner;
 
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@ExtendWith(SpringExtension.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = { "security.basic.enabled = false" })
+@TestPropertySource(properties =
+        {"security.basic.enabled = false"})
 @ActiveProfiles("integration")
-@DisplayName("Abstract Parallel Test")
 public abstract class AbstractParallelTest {
 
     protected abstract void setupTests();
 
     protected abstract void clearUpTestFixure();
 
-    @BeforeEach
+    @Before
     public void setup() {
         setupTests();
     }
 
-    @AfterEach
+    @After
     public void teardown() {
         clearUpTestFixure();
     }
+
+
 }

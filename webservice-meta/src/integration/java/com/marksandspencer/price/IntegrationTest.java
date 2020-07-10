@@ -9,9 +9,8 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import org.apache.http.HttpStatus;
-import org.junit.jupiter.api.AfterEach;
+import org.junit.After;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +32,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("dev")
-@DisplayName("Integration Test")
 public class IntegrationTest {
 
     private static final String PRICE_META_URI_PREFIX = "/api/meta/";
@@ -72,25 +70,35 @@ public class IntegrationTest {
 
     @BeforeEach
     public void setup() {
+
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
         path = priceConfig.getEndpoint() + ":" + port + PRICE_META_URI_PREFIX;
+
         dataIntegrityResults = new ArrayList<>();
         initialData = priceMetaRepository.countByInterfaceType(INTERFACE_TYPE);
         priceMetaRepository.save(testData);
         dataIntegrityResults.add(testData);
     }
 
-    @AfterEach
+    @After
     public void tearDown() {
+
         if (dataIntegrityResults != null && dataIntegrityResults.size() > 0) {
             priceMetaRepository.deleteAll(dataIntegrityResults);
         }
+
     }
 
     @Test
-    @DisplayName("Get Locations Count")
     public void getLocationsCount() {
-        given().config(relaxedValidationConfig).when().get(path + V1 + COUNT_PATH + "?interfaceType=" + INTERFACE_TYPE).then().statusCode(HttpStatus.SC_OK);
+        given()
+                .config(relaxedValidationConfig)
+        .when()
+                .get(path + V1 + COUNT_PATH + "?interfaceType=" + INTERFACE_TYPE)
+        .then()
+                .statusCode(HttpStatus.SC_OK);
+
     }
+
 }

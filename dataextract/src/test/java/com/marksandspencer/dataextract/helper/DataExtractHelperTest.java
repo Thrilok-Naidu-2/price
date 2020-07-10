@@ -10,13 +10,12 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import org.hamcrest.collection.IsMapContaining;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.runners.MockitoJUnitRunner;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.HashMap;
@@ -26,8 +25,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
-@DisplayName("Data Extract Helper Test")
+@RunWith(MockitoJUnitRunner.class)
 public class DataExtractHelperTest {
 
     @Mock
@@ -98,11 +96,11 @@ public class DataExtractHelperTest {
 
     private DataExtractStatus dataExtractStatus;
 
-    @BeforeEach
+    @Before
     public void setUp() {
         priceRequest = new PriceRequest();
-        dataextractEnvironmentVariables = new HashMap<String, String>();
-        dataExtractStatus = new DataExtractStatus("parallelPriceList", null, null, null, null, transactionId);
+        dataextractEnvironmentVariables = new HashMap<String , String>();
+        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null, transactionId);
         setUpCollections();
     }
 
@@ -111,13 +109,17 @@ public class DataExtractHelperTest {
     }
 
     @Test
-    @DisplayName("Test Populating Aci Variables")
     public void testPopulatingAciVariables() {
         givenPriceRequest(priceRequest);
+
         givenEnvironmentVariables();
+
         whenPopulateAciVariables(priceRequest);
+
         thenAssertIfVariablesAreCorrectlyPopulated(dataextractEnvironmentVariables);
     }
+
+
 
     private PriceRequest givenPriceRequest(PriceRequest priceRequest) {
         priceRequest.setQueryType(PriceConstants.NODEID);
@@ -125,10 +127,11 @@ public class DataExtractHelperTest {
         priceRequest.setNodeId("1000");
         priceRequest.setGroup(PriceEnums.Group.RETAIL);
         return priceRequest;
+
     }
 
     private void givenEnvironmentVariables() {
-        ReflectionTestUtils.setField(dataExtractHelper, "collections", collections);
+        ReflectionTestUtils.setField(dataExtractHelper , "collections" , collections );
     }
 
     private void whenPopulateAciVariables(PriceRequest priceRequest) {
@@ -142,23 +145,28 @@ public class DataExtractHelperTest {
         when(blobAccountConfig.getDefaultEndPoint()).thenReturn(defaultEndPoint);
         when(blobAccountConfig.getStorageAccessPolicyName()).thenReturn(storageAccessPolicyName);
         when(blobAccountConfig.getEndPointSuffix()).thenReturn(endPointSuffix);
+
         when(parallelDataExtractUtils.getSharedAccessUrl(blobName)).thenReturn("https://" + blobName);
         when(parallelDataExtractUtils.getSharedAccessUrl(zippedBlobName)).thenReturn("https://" + blobName);
+
         when(eventHubConfig.getEventHubName()).thenReturn(eventHubName);
         when(eventHubConfig.getNameSpaceName()).thenReturn(namespaceName);
         when(eventHubConfig.getSasKey()).thenReturn(sasKey);
         when(eventHubConfig.getSasKeyName()).thenReturn(sasKeyName);
         when(eventHubConfig.getStorageAccountName()).thenReturn(storageAccountName);
         when(eventHubConfig.getCompletionEventConsumerGroup()).thenReturn(eventConsumerGroupName);
+
         when(databaseConfig.getDbUsername()).thenReturn(dbUsername);
         when(databaseConfig.getDbName()).thenReturn(dbName);
         when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
         when(databaseConfig.getDbPassword()).thenReturn(dbPassword);
         when(databaseConfig.getHost()).thenReturn(host);
-        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(priceRequest, "1001", transactionId);
+        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(priceRequest , "1001", transactionId);
     }
 
-    private void thenAssertIfVariablesAreCorrectlyPopulated(Map<String, String> map) {
+
+
+    private void thenAssertIfVariablesAreCorrectlyPopulated(Map<String , String> map) {
         assertThat(map, IsMapContaining.hasEntry("username", dbUsername));
         assertThat(map, IsMapContaining.hasEntry("password", dbPassword));
         assertThat(map, IsMapContaining.hasEntry("database", dbName));

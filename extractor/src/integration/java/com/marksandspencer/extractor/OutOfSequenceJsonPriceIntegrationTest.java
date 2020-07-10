@@ -16,13 +16,12 @@ import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -33,7 +32,7 @@ import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -44,14 +43,12 @@ import java.util.concurrent.TimeUnit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@ExtendWith(SpringExtension.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @ActiveProfiles("test")
-@TestPropertySource(properties = { "shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789" })
-@DisplayName("Out Of Sequence Json Price Integration Test")
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
 public class OutOfSequenceJsonPriceIntegrationTest {
-
     @Autowired
     private Listener listener;
 
@@ -78,6 +75,8 @@ public class OutOfSequenceJsonPriceIntegrationTest {
     @Value("#{'${kafka.topic.i2789}'.split(',')}")
     private List<String> i2789Topics;
 
+
+
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
@@ -85,18 +84,19 @@ public class OutOfSequenceJsonPriceIntegrationTest {
 
     final List<String> priceMessage = new ArrayList<>();
 
-    @BeforeAll
+    @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
+
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
     }
 
     // Use this when testing in embedded mongo to put values into the lookup collection
-    @BeforeEach
+    @Before
     public void setUpBeforeTest() {
         prepareM031Service();
         prepareM032Service();
@@ -107,6 +107,7 @@ public class OutOfSequenceJsonPriceIntegrationTest {
         final List<M031.M031Record> recordList = new ArrayList<>();
         recordList.add(M031RecordFactory.buildPriceListRecord());
         recordList.add(M031RecordFactory.buildOrganisationRecord());
+
         m031Service.save(new ArrayList<M031.M031Record>(recordList));
     }
 
@@ -114,6 +115,7 @@ public class OutOfSequenceJsonPriceIntegrationTest {
         M032.M032Record record = M032RecordFactory.buildRecord();
         final List<M032.M032Record> recordList = new ArrayList<>();
         recordList.add(record);
+
         m032Service.save(new ArrayList<M032.M032Record>(recordList));
     }
 
@@ -122,13 +124,12 @@ public class OutOfSequenceJsonPriceIntegrationTest {
         priceRepository.save(price);
     }
 
-    @AfterEach
+    @After
     public void teardown() {
         priceRepository.deleteById(articleNo);
     }
 
     @Test
-    @DisplayName("Should Save Out Of Sequence Price")
     public void shouldSaveOutOfSequencePrice() throws Exception {
         addMessageFromFile(priceListPriceMessage);
         processMessage(i2789Topics.get(0));
@@ -141,7 +142,7 @@ public class OutOfSequenceJsonPriceIntegrationTest {
     }
 
     private void processMessage(String topic) throws Exception {
-        for (String messageFromFile : priceMessage) {
+        for (String messageFromFile:priceMessage) {
             putMessageOnKafka(topic, messageFromFile);
             listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
             listener.resetLatch();
@@ -156,10 +157,13 @@ public class OutOfSequenceJsonPriceIntegrationTest {
     }
 
     private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
-        final Javers javers = JaversBuilder.javers().registerEntity(new EntityDefinition(PriceHierarchy.class, "level", Arrays.asList("lastUpdatedEs"))).build();
+        final Javers javers = 	JaversBuilder.javers()
+                .registerEntity(new EntityDefinition(PriceHierarchy.class, "level", Arrays.asList("lastUpdatedEs")))
+                .build();
         final Diff diff = javers.compare(expectedPrice, actualPrice);
         assertThat(diff.getChanges()).hasSize(0);
     }
+
 
     private Price findByArticleNo(final String productId) {
         return priceRepository.findByProductId(productId);
