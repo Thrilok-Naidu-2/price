@@ -10,24 +10,24 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.AciHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import org.hamcrest.collection.IsMapContaining;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.runners.MockitoJUnitRunner;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.HashMap;
 import java.util.Map;
 
+
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.when;
 
-@ExtendWith(MockitoExtension.class)
-@DisplayName("Aci Helper Test")
+
+@RunWith(MockitoJUnitRunner.class)
 public class AciHelperTest {
 
     @Mock
@@ -98,11 +98,11 @@ public class AciHelperTest {
 
     private final String transactionId = "1a32f58930o";
 
-    @BeforeEach
+    @Before
     public void setUp() {
         priceRequest = new PriceRequest();
-        aciEnvironmentVariable = new HashMap<String, String>();
-        dataExtractStatus = new DataExtractStatus("parallelPriceList", null, null, null, null, transactionId);
+        aciEnvironmentVariable = new HashMap<String , String>();
+        dataExtractStatus = new DataExtractStatus("parallelPriceList" , null , null  , null, null, transactionId);
         setUpCollections();
     }
 
@@ -111,13 +111,17 @@ public class AciHelperTest {
     }
 
     @Test
-    @DisplayName("Test Populating Aci Variables")
     public void testPopulatingAciVariables() {
         givenPriceRequest(priceRequest);
+
         givenEnvironmentVariables();
+
         whenPopulateAciVariables(priceRequest);
+
         thenAssertIfVariablesAreCorrectlyPopulated(aciEnvironmentVariable);
     }
+
+
 
     private PriceRequest givenPriceRequest(PriceRequest priceRequest) {
         priceRequest.setQueryType(PriceConstants.NODEID);
@@ -125,10 +129,11 @@ public class AciHelperTest {
         priceRequest.setNodeId("1000");
         priceRequest.setGroup(PriceEnums.Group.RETAIL);
         return priceRequest;
+
     }
 
     private void givenEnvironmentVariables() {
-        ReflectionTestUtils.setField(aciHelper, "collections", collections);
+        ReflectionTestUtils.setField(aciHelper , "collections" , collections );
     }
 
     private void whenPopulateAciVariables(PriceRequest priceRequest) {
@@ -142,23 +147,29 @@ public class AciHelperTest {
         when(blobAccountConfig.getDefaultEndPoint()).thenReturn(defaultEndPoint);
         when(blobAccountConfig.getStorageAccessPolicyName()).thenReturn(storageAccessPolicyName);
         when(blobAccountConfig.getEndPointSuffix()).thenReturn(endPointSuffix);
+
         when(parallelDataExtractUtils.getSharedAccessUrl(blobName)).thenReturn("https://" + blobName);
         when(parallelDataExtractUtils.getSharedAccessUrl(zippedBlobName)).thenReturn("https://" + blobName);
+
         when(eventHubConfig.getEventHubName()).thenReturn(eventHubName);
         when(eventHubConfig.getNameSpaceName()).thenReturn(namespaceName);
         when(eventHubConfig.getSasKey()).thenReturn(sasKey);
         when(eventHubConfig.getSasKeyName()).thenReturn(sasKeyName);
         when(eventHubConfig.getStorageAccountName()).thenReturn(storageAccountName);
         when(eventHubConfig.getCompletionEventConsumerGroup()).thenReturn(eventConsumerGroupName);
+
         when(databaseConfig.getDbUsername()).thenReturn(dbUsername);
         when(databaseConfig.getDbName()).thenReturn(dbName);
         when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
         when(databaseConfig.getDbPassword()).thenReturn(dbPassword);
         when(databaseConfig.getHost()).thenReturn(host);
-        aciEnvironmentVariable = aciHelper.populateAciEnvironmentVariables(priceRequest, "1001", "010101");
+
+        aciEnvironmentVariable = aciHelper.populateAciEnvironmentVariables(priceRequest , "1001", "010101");
     }
 
-    private void thenAssertIfVariablesAreCorrectlyPopulated(Map<String, String> map) {
+
+
+    private void thenAssertIfVariablesAreCorrectlyPopulated(Map<String , String> map) {
         assertThat(map, IsMapContaining.hasEntry("username", dbUsername));
         assertThat(map, IsMapContaining.hasEntry("password", dbPassword));
         assertThat(map, IsMapContaining.hasEntry("database", dbName));
@@ -170,4 +181,7 @@ public class AciHelperTest {
         assertThat(map, IsMapContaining.hasEntry("blobName", dataExtractStatus.getBlobName()));
         assertThat(map, IsMapContaining.hasEntry("containerName", containerName));
     }
+
+
 }
+

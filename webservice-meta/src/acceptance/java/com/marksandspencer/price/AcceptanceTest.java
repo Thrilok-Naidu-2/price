@@ -10,9 +10,8 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-import org.junit.jupiter.api.AfterEach;
+import org.junit.After;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,11 +35,11 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  * Acceptance test spins up an application server, with mocked out downstream calls, and tests via
  * REST calls. This wil be for checking the data itself is as expected.
  */
+
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
-@DisplayName("Acceptance Test")
 public class AcceptanceTest {
 
     private static final String PRICE_META_URI = "/api/meta/v1/";
@@ -80,29 +79,42 @@ public class AcceptanceTest {
      */
     @BeforeEach
     public void setup() {
+
         path = priceConfig.getEndpoint() + ":" + port + PRICE_META_URI + COUNT_URI;
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
+
         dataIntegrityResults = new ArrayList<>();
         initialData = (int) priceMetaRepository.count();
         dataIntegrityResults.add(testData);
         priceMetaRepository.save(testData);
+
     }
 
-    @AfterEach
+    @After
     public void tearDown() {
+
         if (dataIntegrityResults != null && dataIntegrityResults.size() > 0) {
+
             priceMetaRepository.deleteAll(dataIntegrityResults);
         }
+
     }
 
     @Test
-    @DisplayName("Should Get Price For Content Type Json")
     public void shouldGetPriceForContentTypeJson() {
+
         given()
                 .accept(MediaType.APPLICATION_JSON_VALUE)
-                .config(relaxedValidationConfig).contentType(ContentType.JSON).queryParam("interfaceType", INTERFACE_TYPE)
-                .when().get(path).then().statusCode(HttpStatus.SC_OK).body("count", equalTo(initialData + dataIntegrityResults.size()))
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .queryParam("interfaceType", INTERFACE_TYPE)
+        .when()
+                .get(path)
+        .then()
+                .statusCode(HttpStatus.SC_OK)
+                .body("count", equalTo(initialData + dataIntegrityResults.size()))
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/webservice-meta-200.schema.json"));
     }
+
 }
