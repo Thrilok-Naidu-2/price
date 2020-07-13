@@ -1,16 +1,18 @@
 package com.marksandspencer.extractor;
 
+
 import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
 import com.marksandspencer.extractor.factory.PriceReconciliationDataFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.PriceDataIntegrityRepository;
 import com.marksandspencer.utils.files.FileUtils;
+
 import org.json.simple.parser.ParseException;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.After;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,19 +22,19 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import static org.junit.Assert.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@ExtendWith(SpringExtension.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
-@DisplayName("Message Processing Acceptance Test")
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRICE = "sample-I0020.xml";
@@ -59,11 +61,13 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private Listener listener;
 
+    @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
     private static KafkaTemplate<String, String> template;
 
-    @BeforeAll
+
+    @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
@@ -71,12 +75,14 @@ public class MessageProcessingAcceptanceTest {
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<String, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
+
     }
 
-    @AfterEach
+    @After
     public void tearDown() {
         priceDataIntegrityRepository.deleteById(IDOC_NUM);
     }
+
 
     private void addMessageFromFile(final String fileName) throws InterruptedException, ParseException {
         final String fileContents = FileUtils.readFile(fileName);
@@ -90,7 +96,6 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    @DisplayName("Should Create Recon Data From Input For I 200")
     public void shouldCreateReconDataFromInputForI200() throws InterruptedException, ParseException {
         createTestPriceReconciliationData();
         addMessageFromFile(FILE_NAME_PRICE);
@@ -99,7 +104,6 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    @DisplayName("Should Create Recon Data From Input For I 165")
     public void shouldCreateReconDataFromInputForI165() throws InterruptedException, ParseException {
         createTestPriceReconciliationData();
         addMessageFromFile(FILE_NAME_STORE);
@@ -107,8 +111,8 @@ public class MessageProcessingAcceptanceTest {
         assertPriceUpdateData();
     }
 
+
     @Test
-    @DisplayName("Should Create Recon Data From Input For I 036")
     public void shouldCreateReconDataFromInputForI036() throws InterruptedException, ParseException {
         createTestPriceReconciliationData();
         addMessageFromFile(FILE_NAME_WHOLESALE);
@@ -116,16 +120,23 @@ public class MessageProcessingAcceptanceTest {
         assertPriceUpdateData();
     }
 
-    private void createTestPriceReconciliationData() {
+
+
+    private  void createTestPriceReconciliationData() {
         PriceReconciliationData testPrice = PriceReconciliationDataFactory.createReconciliationData(IDOC_NUM);
         priceDataIntegrityRepository.save(testPrice);
+
     }
 
+
     private void getUpdateEventResultSet() {
-        priceReconciliationData = priceDataIntegrityRepository.findByIdocNumber(IDOC_NUM);
+        priceReconciliationData  = priceDataIntegrityRepository.findByIdocNumber(IDOC_NUM);
     }
 
     private void assertPriceUpdateData() throws InterruptedException {
         assertEquals(priceReconciliationData.getMessageId(), MSG_ID);
     }
+
+
+
 }

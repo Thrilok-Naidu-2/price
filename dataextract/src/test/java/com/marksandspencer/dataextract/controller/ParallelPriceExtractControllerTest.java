@@ -10,16 +10,19 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
-import org.junit.jupiter.api.BeforeEach;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
+
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -33,15 +36,16 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+
 @ExtendWith(SpringExtension.class)
 @ActiveProfiles("test")
 @DirtiesContext
-@DisplayName("Parallel Price Extract Controller Test")
-public class ParallelPriceExtractControllerTest {
+public class ParallelPriceExtractControllerTest  {
 
     public static final String ERROR_MESSAGE_HEAD = "Internal Server Error. Reference: ";
 
@@ -93,6 +97,7 @@ public class ParallelPriceExtractControllerTest {
     @Mock
     protected ResponseBuilder responseBuilder;
 
+
     private DataExtractStatus dataExtractStatus;
 
     @Mock
@@ -109,7 +114,7 @@ public class ParallelPriceExtractControllerTest {
     @BeforeEach
     public void setup() {
         mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
-        dataExtractStatus = new DataExtractStatus(null, null, null, null, null, null);
+        dataExtractStatus = new DataExtractStatus( null , null , null , null, null, null);
         priceRequest = new PriceRequest();
     }
 
@@ -135,16 +140,16 @@ public class ParallelPriceExtractControllerTest {
     }
 
     @Test
-    @DisplayName("Should Return Response Based On Status For Wholesale Delta")
     public void shouldReturnResponseBasedOnStatusForWholesaleDelta() throws Exception {
         givenPriceDeltaRequestAndSuccessInput();
+
         assertExpectedSuccessResponseForWholesaleDeltaRequest();
     }
 
     @Test
-    @DisplayName("Should Return Response Based On Status For Min Price Delta")
     public void shouldReturnResponseBasedOnStatusForMinPriceDelta() throws Exception {
         givenPriceDeltaRequestAndSuccessInput();
+
         assertExpectedSuccessResponseForMinPriceDeltaRequest();
     }
 
@@ -163,14 +168,12 @@ public class ParallelPriceExtractControllerTest {
     }
 
     @Test
-    @DisplayName("Should Return 400 For Invalid Node Id For Wholesale")
     public void shouldReturn400ForInvalidNodeIdForWholesale() throws Exception {
         setPriceRequestValidity(false);
         assertInvalidArguments(REST_URL_WHOLESALE);
     }
 
     @Test
-    @DisplayName("Should Return 400 For Invalid Node Id For Min Price")
     public void shouldReturn400ForInvalidNodeIdForMinPrice() throws Exception {
         setPriceRequestValidity(false);
         assertInvalidArguments(REST_URL_MIN_PRICE);
@@ -184,23 +187,21 @@ public class ParallelPriceExtractControllerTest {
     }
 
     @Test
-    @DisplayName("Should Return 400 For Invalid Node Id For Wholesale Delta")
     public void shouldReturn400ForInvalidNodeIdForWholesaleDelta() throws Exception {
         setPriceRequestDeltaValidity(false);
         assertInvalidArguments(REST_URL_WHOLESALE_DELTA);
     }
 
     @Test
-    @DisplayName("Should Return 400 For Invalid Node Id For Min Price Delta")
     public void shouldReturn400ForInvalidNodeIdForMinPriceDelta() throws Exception {
         setPriceRequestDeltaValidity(false);
         assertInvalidArguments(REST_URL_MIN_PRICE_DELTA);
     }
 
     @Test
-    @DisplayName("Should Return Error Message For Exception")
     public void shouldReturnErrorMessageForException() throws Exception {
         givenErrorScenario();
+
         assertErrorResponse();
     }
 
@@ -215,15 +216,17 @@ public class ParallelPriceExtractControllerTest {
     @DisplayName("Should Return Response Based On Status For Cost Price")
     public void shouldReturnResponseBasedOnStatusForCostPrice() throws Exception {
         givenPriceRequestAndSuccessInput();
+
         assertExpectedSuccessResponseforCostPriceRequest();
     }
 
     @Test
-    @DisplayName("Should Return Error Message For Exception For Cost Price")
     public void shouldReturnErrorMessageForExceptionForCostPrice() throws Exception {
         givenErrorScenario();
+
         assertErrorResponseForCostPrice();
     }
+
 
     private void givenPriceRequestAndSuccessInput() {
         buildPriceRequest();
@@ -254,15 +257,24 @@ public class ParallelPriceExtractControllerTest {
     }
 
     private void assertExpectedSuccessResponseForWholesaleDeltaRequest() throws Exception {
-        mockMvc.perform(get(REST_URL_WHOLESALE_DELTA)).andExpect(status().is(ANY_STATUS_CODE.value())).andExpect(content().json(asJson(DUMMY_RESPONSE)));
+        mockMvc
+                .perform(get(REST_URL_WHOLESALE_DELTA))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
 
     private void assertExpectedSuccessResponseForMinPriceDeltaRequest() throws Exception {
-        mockMvc.perform(get(REST_URL_MIN_PRICE_DELTA)).andExpect(status().is(ANY_STATUS_CODE.value())).andExpect(content().json(asJson(DUMMY_RESPONSE)));
+        mockMvc
+                .perform(get(REST_URL_MIN_PRICE_DELTA))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
 
     private void assertExpectedSuccessResponseforCostPriceRequest() throws Exception {
-        mockMvc.perform(get(REST_URL_COST_PRICE)).andExpect(status().is(ANY_STATUS_CODE.value())).andExpect(content().json(asJson(DUMMY_RESPONSE)));
+        mockMvc
+                .perform(get(REST_URL_COST_PRICE))
+                .andExpect(status().is(ANY_STATUS_CODE.value()))
+                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
 
     private void givenErrorScenario() {
@@ -289,7 +301,11 @@ public class ParallelPriceExtractControllerTest {
     }
 
     private void assertErrorResponseForCostPrice() throws Exception {
-        mockMvc.perform(get(REST_URL_COST_PRICE)).andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR)).andExpect(content().json(asJson(ERROR_RESPONSE)));
+        mockMvc
+                .perform(get(REST_URL_COST_PRICE))
+                .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
+                .andExpect(content().json(asJson(ERROR_RESPONSE)));
+
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         verify(responseBuilder).createErrorResponse(argument.capture());
         String message = argument.getValue();
@@ -297,7 +313,9 @@ public class ParallelPriceExtractControllerTest {
     }
 
     private void assertInvalidArguments(final String url) throws Exception {
-        mockMvc.perform(get(url)).andExpect(status().is(HTTP_CODE_INVALID_ARGUMENTS));
+        mockMvc
+                .perform(get(url))
+                .andExpect(status().is(HTTP_CODE_INVALID_ARGUMENTS));
     }
 
     private String asJson(DataExtractResponse response) throws JsonProcessingException {
@@ -322,6 +340,8 @@ public class ParallelPriceExtractControllerTest {
         when(priceRequestBuilder.url(anyString())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.isStorePrice(false)).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.updatedSince(any())).thenReturn(priceRequestBuilder);
+
         when(priceRequestBuilder.build()).thenReturn(priceRequest);
     }
+
 }

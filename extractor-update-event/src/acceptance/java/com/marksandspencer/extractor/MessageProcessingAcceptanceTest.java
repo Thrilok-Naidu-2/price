@@ -1,16 +1,19 @@
 package com.marksandspencer.extractor;
 
+
 import com.marksandspencer.extractor.domain.persistence.Price;
+
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
+
 import com.marksandspencer.extractorevents.kafka.GenericListener;
 import com.marksandspencer.utils.files.FileUtils;
 import org.json.simple.parser.ParseException;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.After;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,21 +23,22 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit4.SpringRunner;
+
 
 import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@ExtendWith(SpringExtension.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("acceptanceTest")
 @DirtiesContext
-@DisplayName("Message Processing Acceptance Test")
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_PRICE_UPDATE_EVENT = "sample-price-update-event.json";
@@ -57,11 +61,13 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private GenericListener updateEventExtractor;
 
+    @ClassRule
     public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
     private static KafkaTemplate<String, String> template;
 
-    @BeforeAll
+
+    @BeforeClass
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
@@ -69,12 +75,15 @@ public class MessageProcessingAcceptanceTest {
         final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<String, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
+
     }
 
-    @AfterEach
+
+    @After
     public void tearDown() {
         priceRepository.deleteById(PRODUCT_ID);
     }
+
 
     private void addMessageFromFile(final String fileName) throws InterruptedException, ParseException {
         final String fileContents = FileUtils.readFile(fileName);
@@ -88,34 +97,35 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    @DisplayName("Should Update Admin From Kafka Message")
     public void shouldUpdateAdminFromKafkaMessage() throws InterruptedException, ParseException {
         createTestPriceDataWithAdmin();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
         getUpdateEventResultSet();
         assertPriceUpdateData();
+
     }
 
     @Test
-    @DisplayName("Should Not Update Admin Price When No Product Exists")
     public void shouldNotUpdateAdminPriceWhenNoProductExists() throws InterruptedException, ParseException {
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
         getUpdateEventResultSet();
-        assertNull(price);
+		assertNull(price);
+
     }
 
     @Test
-    @DisplayName("Should Create Admin From Kafka Message")
     public void shouldCreateAdminFromKafkaMessage() throws InterruptedException, ParseException {
         createTestPriceDataWithoutAdmin();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
         getUpdateEventResultSet();
         assertPriceUpdateData();
+
     }
 
-    private void createTestPriceDataWithAdmin() {
+    private  void createTestPriceDataWithAdmin() {
         Price testPrice = PriceFactory.createPriceWithAdmin(PRODUCT_ID);
         priceRepository.save(testPrice);
+
     }
 
     private void createTestPriceDataWithoutAdmin() {
@@ -123,8 +133,9 @@ public class MessageProcessingAcceptanceTest {
         priceRepository.save(testPrice);
     }
 
+
     private void getUpdateEventResultSet() {
-        price = priceRepository.findByProductId(PRODUCT_ID);
+        price  = priceRepository.findByProductId(PRODUCT_ID);
     }
 
     private void assertPriceUpdateData() throws InterruptedException {
@@ -132,4 +143,7 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(price.getAdminPrice().getLabelType(), "N");
         assertEquals(price.getAdminPrice().getLastUpdatedTimeStamp(), Instant.parse(EVENT_TIME));
     }
+
+
+
 }

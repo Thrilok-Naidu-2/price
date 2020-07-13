@@ -23,11 +23,11 @@ import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.ClassRule;
+import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -37,7 +37,7 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit4.SpringRunner;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -48,136 +48,139 @@ import java.util.concurrent.TimeUnit;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@ExtendWith(SpringExtension.class)
+@RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
-@DisplayName("Abstract Price Integration Test")
 public abstract class AbstractPriceIntegrationTest {
+	@Autowired
+	private Listener listener;
 
-    @Autowired
-    private Listener listener;
-
-    @Autowired
-    private PriceRepository priceRepository;
+	@Autowired
+	private PriceRepository priceRepository;
 
     @Autowired
     private M031Service m031Service;
 
-    @Autowired
-    private M032Service m032Service;
+	@Autowired
+	private M032Service m032Service;
 
-    @Autowired
-    private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
+	@Autowired
+	private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
 
-    @Autowired
-    private CacheLoader cacheLoader;
+	@Autowired
+	private CacheLoader cacheLoader;
 
-    private static String articleNo = "000000060121084006";
+	private static String articleNo = "000000060121084006";
 
     private static String articleNoDIRC = "000000000022335090";
 
-    private final String TEST_NODE_ID = "001001001";
+	private final String TEST_NODE_ID = "001001001";
 
-    private final String TEST_SAP_SITE_CODE = "2148";
+	private final String TEST_SAP_SITE_CODE = "2148";
 
-    private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
+	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+	@ClassRule
+	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
-    @Value("#{'${kafka.topic.i0020}'.split(',')}")
-    protected List<String> i0020Topics;
+	@Value("#{'${kafka.topic.i0020}'.split(',')}")
+	protected List<String> i0020Topics;
 
-    @Value("#{'${kafka.topic.i2789}'.split(',')}")
-    protected List<String> i2789Topics;
+	@Value("#{'${kafka.topic.i2789}'.split(',')}")
+	protected List<String> i2789Topics;
 
-    @Value("#{'${kafka.topic.i0165}'.split(',')}")
-    protected List<String> i0165Topics;
+	@Value("#{'${kafka.topic.i0165}'.split(',')}")
+	protected List<String> i0165Topics;
 
-    @Value("#{'${kafka.topic.i0036}'.split(',')}")
-    protected List<String> i0036Topics;
+	@Value("#{'${kafka.topic.i0036}'.split(',')}")
+	protected List<String> i0036Topics;
 
-    @Value("${kafka.timeout}")
-    private int kafkaTimeout;
+	@Value("${kafka.timeout}")
+	private int kafkaTimeout;
 
-    private static KafkaTemplate<Price, String> template;
+	private static KafkaTemplate<Price, String> template;
 
-    final List<String> priceMessage = new ArrayList<>();
+	final List<String> priceMessage = new ArrayList<>();
 
-    @BeforeAll
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
-    }
+	@BeforeClass
+	public static void setUpBeforeClass() throws Exception {
+		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+		System.setProperty("appender", "logstashConsoleAppender");
+		System.setProperty("elasticSearchUrl", "");
 
-    // Use this when testing in embedded mongo to put values into the lookup collection
-    @BeforeEach
-    public void setUpBeforeTest() {
-        prepareM031Service();
-        prepareM032Service();
-        glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
-        cacheLoader.refreshSapSiteCodeToGlnCache();
-    }
 
-    private void prepareM031Service() {
-        final List<M031.M031Record> recordList = new ArrayList<>();
-        recordList.add(M031RecordFactory.buildPriceListRecord());
-        recordList.add(M031RecordFactory.buildOrganisationRecord());
-        m031Service.save(new ArrayList<M031.M031Record>(recordList));
-    }
+		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+		template = new KafkaTemplate<>(pf);
+	}
 
-    private void prepareM032Service() {
-        M032.M032Record record = M032RecordFactory.buildRecord();
-        final List<M032.M032Record> recordList = new ArrayList<>();
-        recordList.add(record);
-        m032Service.save(new ArrayList<M032.M032Record>(recordList));
-    }
+	// Use this when testing in embedded mongo to put values into the lookup collection
+	@Before
+	public void setUpBeforeTest() {
+		prepareM031Service();
+		prepareM032Service();
+		glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+		cacheLoader.refreshSapSiteCodeToGlnCache();
+	}
 
-    @AfterEach
-    public void teardown() {
-        priceRepository.deleteById(articleNo);
+	private void prepareM031Service() {
+		final List<M031.M031Record> recordList = new ArrayList<>();
+		recordList.add(M031RecordFactory.buildPriceListRecord());
+		recordList.add(M031RecordFactory.buildOrganisationRecord());
+
+		m031Service.save(new ArrayList<M031.M031Record>(recordList));
+	}
+
+	private void prepareM032Service() {
+		M032.M032Record record = M032RecordFactory.buildRecord();
+		final List<M032.M032Record> recordList = new ArrayList<>();
+		recordList.add(record);
+
+		m032Service.save(new ArrayList<M032.M032Record>(recordList));
+	}
+
+	@After
+	public void teardown() {
+		priceRepository.deleteById(articleNo);
         priceRepository.deleteById(articleNoDIRC);
-        glnToSapSiteCodeCacheRepository.deleteById(glnToSapSiteCodeCache.getId());
-        cacheLoader.refreshSapSiteCodeToGlnCache();
-    }
+		glnToSapSiteCodeCacheRepository.deleteById(glnToSapSiteCodeCache.getId());
+		cacheLoader.refreshSapSiteCodeToGlnCache();
+	}
 
     protected void addMessageFromFile(final String message) throws Exception {
-        final String messageFromFile = FileUtils.readFile(message);
-        priceMessage.add(messageFromFile);
-    }
+		final String messageFromFile = FileUtils.readFile(message);
+		priceMessage.add(messageFromFile);
+	}
 
-    protected void processMessage(String topic) throws Exception {
-        for (String messageFromFile : priceMessage) {
-            putMessageOnKafka(topic, messageFromFile);
-            listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-            listener.resetLatch();
-            Thread.sleep(5000);
-        }
-    }
+	protected void processMessage(String topic) throws Exception {
+		for (String messageFromFile:priceMessage) {
+			putMessageOnKafka(topic, messageFromFile);
+			listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+			listener.resetLatch();
+			Thread.sleep(5000);
+		}
+	}
 
-    protected void assertResponseForPriceListPrice() {
-        final Price expectedPrice = PriceListPriceFactory.buildPrice();
-        final Price actualPrice = findByArticleNo(articleNo);
-        assertObjectsHaveSameData(expectedPrice, actualPrice);
-    }
+	protected void assertResponseForPriceListPrice() {
+		final Price expectedPrice = PriceListPriceFactory.buildPrice();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
 
-    protected void assertResponseForOrganisationPrice() {
-        final Price expectedPrice = OrganisationPriceFactory.buildPrice();
-        final Price actualPrice = findByArticleNo(articleNo);
-        assertObjectsHaveSameData(expectedPrice, actualPrice);
-    }
+	protected void assertResponseForOrganisationPrice() {
+		final Price expectedPrice = OrganisationPriceFactory.buildPrice();
+		final Price actualPrice = findByArticleNo(articleNo);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
 
-    protected void assertResponseForStorePrice() {
-        final Price expectedPrice = StorePriceFactory.buildPrice();
-        final Price actualPrice = findByArticleNo(articleNo);
-        System.out.println(expectedPrice);
-        System.out.println(actualPrice);
-        assertObjectsHaveSameData(expectedPrice, actualPrice);
-    }
+	protected void assertResponseForStorePrice() {
+		final Price expectedPrice = StorePriceFactory.buildPrice();
+		final Price actualPrice = findByArticleNo(articleNo);
+		System.out.println(expectedPrice);
+		System.out.println(actualPrice);
+		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	}
 
     private void assertResponseForDirc() {
         final Price expectedPrice = PriceFactory.getPriceWithDirc();
@@ -186,21 +189,24 @@ public abstract class AbstractPriceIntegrationTest {
     }
 
     private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
-        final Javers javers = JaversBuilder.javers().registerEntity(new EntityDefinition(PriceHierarchy.class, "level", Arrays.asList("lastUpdatedEs"))).build();
-        final Diff diff = javers.compare(expectedPrice, actualPrice);
-        assertThat(diff.getChanges()).hasSize(0);
-    }
+		final Javers javers = 	JaversBuilder.javers()
+				.registerEntity(new EntityDefinition(PriceHierarchy.class, "level", Arrays.asList("lastUpdatedEs")))
+				.build();
+		final Diff diff = javers.compare(expectedPrice, actualPrice);
+		assertThat(diff.getChanges()).hasSize(0);
+	}
 
-    private Price findByArticleNo(final String productId) {
-        return priceRepository.findByProductId(productId);
-    }
+	private Price findByArticleNo(final String productId) {
+		return priceRepository.findByProductId(productId);
+	}
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        Thread.sleep(2000);
-        template.send(topic, message);
-    }
+	private void putMessageOnKafka(final String topic, final String message) throws Exception {
+		Thread.sleep(2000);
+		template.send(topic, message);
+	}
 
-    private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
-        return PriceFactory.getGlnToSapSiteCodeCache(PriceValues.GLN, PriceValues.STORE_ID);
-    }
+	private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
+		return PriceFactory.getGlnToSapSiteCodeCache(PriceValues.GLN, PriceValues.STORE_ID);
+	}
+
 }

@@ -12,17 +12,16 @@ import com.marksandspencer.stacktest.repository.PriceRepository;
 import com.marksandspencer.stacktest.repository.WholesalePriceRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit4.SpringRunner;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
@@ -36,16 +35,16 @@ import static com.marksandspencer.stacktest.helper.FileUtils.getDocumentFromFile
 import static com.marksandspencer.stacktest.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stacktest.helper.FileUtils.serialize;
 import static com.marksandspencer.stacktest.helper.JsonUtil.getJsonFromHttpResponse;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
 
 /**
  * Tests for the MQ -> Webservice API connection.
  */
-@ExtendWith(SpringExtension.class)
-@SpringBootTest(classes = { ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class })
-@DisplayName("Stack Test")
+@RunWith(SpringRunner.class)
+@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -100,37 +99,41 @@ public class StackTest {
 
     private HttpResponse response;
 
-    @BeforeEach
+    @Before
     public void setup() {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    @AfterEach
+    @After
     public void tearDown() {
         priceRepository.deleteById(expectedId);
         wholesaleRepository.deleteById(expectedId);
     }
 
     @Test
-    @DisplayName("Should Get Price When Message Is Pushed To Mq")
     public void shouldGetPriceWhenMessageIsPushedToMq() throws Exception {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_RESULT_JSON_FILENAME);
+
         assertExpectedNotInDatabase();
+
         sendToMq();
         pollRequests(PATH_ID + expectedId);
+
         assertResponseAsExpected();
     }
 
     @Test
-    @DisplayName("Should Get Whole Sale Price When Message Is Pushed To Mq")
     public void shouldGetWholeSalePriceWhenMessageIsPushedToMq() throws Exception {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE_WHOLESALE;
         useXmlFromFile(WHOLESALE_MESSAGE_XML_FILENAME);
         expectFromFile(EXPECTED_WHOLESALE_RESULT_JSON_FILENAME);
+
         assertExpectedNotInWholesaleDatabase();
+
         sendToWholeSaleMq();
         pollRequests(PATH_ID + expectedId + "/PRICELIST/88");
+
         assertResponseAsExpected();
     }
 
@@ -158,6 +161,7 @@ public class StackTest {
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
         Instant start = getCurrentTime();
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
+
         System.out.println("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             sendRequest(path);
@@ -209,4 +213,5 @@ public class StackTest {
     private boolean isResponseStatusSuccess() {
         return response.getStatusLine().getStatusCode() == HttpStatus.OK.value();
     }
+
 }
