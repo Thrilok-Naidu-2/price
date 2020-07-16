@@ -34,6 +34,8 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
 
     private static final String DATA_EXTRACT_PATH_STORE_ORGANIZATION_PRICE = "/api/prices/v1/dataextract/retail/deltas?nodeId=1000&includeStorePrice=true&updatedSince=2018-09-02T00:00:00.000Z";
 
+    private static final String DATA_EXTRACT_PATH_SALES_PRICE = "/api/prices/v1/dataextract/retail/salePrices?nodeId=1000";
+
     private static final String EXPECTED_JSON = "retailDelta_extract.json";
 
     private final org.slf4j.Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -57,6 +59,11 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
     }
 
     @Override
+    protected String getDataExtractSalesPricePath() {
+        return DATA_EXTRACT_PATH_SALES_PRICE;
+    }
+
+    @Override
     protected String getExpectedJsonPath() {
         return EXPECTED_JSON;
     }
@@ -71,7 +78,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
         assertThat(prices.length, equalTo(1));
 
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
-        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2));
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2), PriceEnums.PriceType.MERGED_PRICE);
         assertTrue((asList(prices).contains(mappedPrice)));
     }
 
@@ -84,7 +91,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
 
         assertThat(prices.length, equalTo(1));
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
-        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2));
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2), PriceEnums.PriceType.MERGED_PRICE);
         assertTrue((asList(prices).contains(mappedPrice)));
         String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
         JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
@@ -99,7 +106,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
         assertThat(prices.length, equalTo(1));
 
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
-        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2));
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2), PriceEnums.PriceType.MERGED_PRICE);
         logger.info("prices" + prices[0].getPriceHierarchies().toString());
         logger.info("price" + mappedPrice.getPriceHierarchies().get(1).toString());
         assertTrue(prices[0].getPriceHierarchies().contains(mappedPrice.getPriceHierarchies().get(1)));
@@ -113,6 +120,20 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
             dateAfter = dateAfter.plusDays(index);
             instantUpdated = dateAfter.atStartOfDay().atZone(ZoneOffset.UTC).toInstant();
             price.getPriceHierarchies().get(0).setLastUpdatedEs(instantUpdated);
+            retailPriceRepository.save(price);
+        }
+    }
+
+    @Override
+    protected void createTestPricesForSalePrice(int number, String idBase, String nodeId) {
+        String originalNodeId = nodeId;
+        for (int index = 0; index < number; index++) {
+            if (index == 0 || index == 1) {
+                nodeId = "01";
+            } else {
+                nodeId = originalNodeId;
+            }
+            RetailPrice price = PriceFactory.createSinglePriceListPriceWithTprMergedPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0, index % 2 == 0);
             retailPriceRepository.save(price);
         }
     }

@@ -33,6 +33,7 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
                 + filterPriceHierarchyUsingNodeId(filterCondition)
                 + project(priceType)
                 + exclusionProject();
+        System.err.println("-----------------------------QUERY-------------------------------------------Queries are " + dbQuery);
         return dbQuery;
     }
 
@@ -44,6 +45,7 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
                 + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
                 + project(priceType)
                 + exclusionProject();
+        System.err.println("-----------------------------QUERY-------------------------------------------Queries are " + dbQuery);
         return dbQuery;
     }
 

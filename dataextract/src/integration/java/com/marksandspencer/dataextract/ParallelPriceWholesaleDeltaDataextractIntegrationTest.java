@@ -67,7 +67,7 @@ public class ParallelPriceWholesaleDeltaDataextractIntegrationTest extends Abstr
         assertThat(prices.length, equalTo(1));
 
         List<WholesalePrice> wholesalePrices = wholesalePriceRepository.findAll();
-        com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice mappedPrice = PriceMapper.mapWholesalePrice(wholesalePrices.get(2));
+        com.marksandspencer.dataextract.domain.mapper.objects.WholesalePrice mappedPrice = PriceMapper.mapWholesalePrice(wholesalePrices.get(2), PriceEnums.PriceType.MERGED_PRICE);
         assertTrue((asList(prices).contains(mappedPrice)));
     }
 

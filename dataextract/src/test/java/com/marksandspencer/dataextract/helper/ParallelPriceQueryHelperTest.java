@@ -32,14 +32,21 @@ public class ParallelPriceQueryHelperTest {
     }
 
     @Test
-    public void testQueryForPriceListId() {
-        String actualQuery = whenPriceListIdQueryMethodInvoked();
-        String expectedQuery = QueryFactory.getQueryForPriceListId(priceListId);
+    public void testQueryForMergedPricePriceListId() {
+        String actualQuery = whenMergedPricePriceListIdQueryMethodInvoked();
+        String expectedQuery = QueryFactory.getQueryForPriceListId(priceListId, PriceEnums.PriceType.MERGED_PRICE);
         thenAsserDbQueryIsAsExpected(expectedQuery, actualQuery);
     }
 
     @Test
-    public void testQueryForPriceListIdAndStoreId() {
+    public void testQueryForSalePricePriceListId() {
+        String actualQuery = whenSalePricePriceListIdQueryMethodInvoked();
+        String expectedQuery = QueryFactory.getQueryForPriceListId(priceListId, PriceEnums.PriceType.SALE_PRICE);
+        thenAsserDbQueryIsAsExpected(expectedQuery, actualQuery);
+    }
+
+    @Test
+    public void testQueryForRetailMergedPricePriceListIdAndStoreId() {
         String actualQuery = whenPriceListIdAndStoreIdQueryMethodInvoked();
         String expectedQuery = QueryFactory.getQueryForPriceListIdAndStoreId(priceListIdWithQuotes);
         thenAsserDbQueryIsAsExpected(expectedQuery , actualQuery);
@@ -56,8 +63,12 @@ public class ParallelPriceQueryHelperTest {
         assertThat(actualQuery, is(expectedQuery));
     }
 
-    private String whenPriceListIdQueryMethodInvoked() {
+    private String whenMergedPricePriceListIdQueryMethodInvoked() {
         return parallelPriceQueryHelper.getQueryForPriceListId(priceListId, PriceEnums.PriceType.MERGED_PRICE);
+    }
+
+    private String whenSalePricePriceListIdQueryMethodInvoked() {
+        return parallelPriceQueryHelper.getQueryForPriceListId(priceListId, PriceEnums.PriceType.SALE_PRICE);
     }
 
     private String whenPriceListIdAndStoreIdQueryMethodInvoked() {

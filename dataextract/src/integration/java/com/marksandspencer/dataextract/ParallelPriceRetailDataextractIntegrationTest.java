@@ -32,6 +32,8 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
 
     private static final String DATA_EXTRACT_PATH_STORE_ORGANIZATION_PRICE = "/api/prices/v1/dataextract/retail?nodeId=1000&includeStorePrice=true";
 
+    private static final String DATA_EXTRACT_PATH_SALES_PRICE = "/api/prices/v1/dataextract/retail/salePrices?nodeId=1000";
+
     private static final String EXPECTED_JSON = "retailprice_extract.json";
 
     @Autowired
@@ -53,6 +55,11 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
     }
 
     @Override
+    protected String getDataExtractSalesPricePath() {
+        return DATA_EXTRACT_PATH_SALES_PRICE;
+    }
+
+    @Override
     protected String getExpectedJsonPath() {
         return EXPECTED_JSON;
     }
@@ -64,7 +71,7 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
                         .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
         assertThat(prices.length, equalTo(3));
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
-        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0));
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0), PriceEnums.PriceType.MERGED_PRICE);
         assertTrue((asList(prices).contains(mappedPrice)));
 
     }
@@ -77,7 +84,7 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
                 mapper.readValue(blobContent, com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
         assertThat(prices.length, equalTo(3));
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
-        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0));
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0), PriceEnums.PriceType.MERGED_PRICE);
         assertTrue((asList(prices).contains(mappedPrice)));
         String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
         JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
@@ -91,6 +98,20 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
         for (int index = 0; index < number; index++) {
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+            retailPriceRepository.save(price);
+        }
+    }
+
+    @Override
+    protected void createTestPricesForSalePrice(int number, String idBase, String nodeId) {
+        String originalNodeId = nodeId;
+        for (int index = 0; index < number; index++) {
+            if (index == 0 || index == 1) {
+                nodeId = "01";
+            } else {
+                nodeId = originalNodeId;
+            }
+            RetailPrice price = PriceFactory.createSinglePriceListPriceWithTprMergedPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0, index % 2 == 0);
             retailPriceRepository.save(price);
         }
     }

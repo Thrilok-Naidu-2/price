@@ -116,7 +116,7 @@ public class ParallelPriceDataExtractController {
         }
     }
 
-    @RequestMapping(value = "dataextract/retail/salesPrices", method = RequestMethod.GET)
+    @RequestMapping(value = "dataextract/retail/salePrices", method = RequestMethod.GET)
     public ResponseEntity getRetailVkp0PriceDataExtract(@RequestParam(value = "nodeId") final String nodeId,
                                                final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.RETAIL, PriceConstants.NODEID, false, PriceEnums.PriceType.SALE_PRICE, request);

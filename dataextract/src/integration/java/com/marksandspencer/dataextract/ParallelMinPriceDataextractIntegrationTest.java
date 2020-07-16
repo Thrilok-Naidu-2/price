@@ -54,7 +54,7 @@ public class ParallelMinPriceDataextractIntegrationTest extends AbstractParallel
         assertThat(prices.length, equalTo(4));
 
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
-        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0));
+        com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(0), PriceEnums.PriceType.MERGED_PRICE);
         assertTrue((asList(prices).contains(mappedPrice)));
     }
 

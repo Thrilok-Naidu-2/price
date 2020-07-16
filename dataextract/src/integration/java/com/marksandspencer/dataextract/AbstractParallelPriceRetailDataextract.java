@@ -4,8 +4,11 @@ package com.marksandspencer.dataextract;
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
+import com.marksandspencer.dataextract.domain.PriceEnums;
+import com.marksandspencer.dataextract.domain.PriceHierarchy;
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.helper.FileUtils;
+import com.marksandspencer.dataextract.mapper.PriceMapper;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToOrganisationCache;
@@ -13,8 +16,10 @@ import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.repository.GlnToOrganisationCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
+import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
 import org.junit.Assert;
 import org.junit.Test;
@@ -31,12 +36,16 @@ import org.springframework.boot.web.server.LocalServerPort;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static io.restassured.RestAssured.when;
+import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 
@@ -79,11 +88,15 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     private String storeOrganizationPriceRequestUrl;
 
+    private String salePriceUrl;
+
     protected abstract String getDataExtractPath();
 
     protected abstract String getDataExtractStorePath();
 
     protected abstract String getDataExtractStoreOrganizationPath();
+
+    protected abstract String getDataExtractSalesPricePath();
 
     protected abstract String getExpectedJsonPath();
 
@@ -124,6 +137,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         retailRequestUrl = getPath();
         storePriceRequestUrl = getStorePricePath();
         storeOrganizationPriceRequestUrl = getStoreOrganizationPriceRequestUrlPricePath();
+        salePriceUrl = getSalesPricePath();
         parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture(nodeId);
         populateCacheCollection();
@@ -138,6 +152,10 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     protected String getStorePricePath() {
         return baseUrl + port + getDataExtractStorePath();
+    }
+
+    protected String getSalesPricePath() {
+        return baseUrl + port + getDataExtractSalesPricePath();
     }
 
     @Override
@@ -158,6 +176,10 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     protected void buildTestFixtureForMultiUomPrice(String nodeId, String storeNodeId) {
         createMultiUomTestPrices(NUM_OF_RETAIL_PRICES, RETAIL_ID_BASE, nodeId);
+    }
+
+    protected void buildTestPricesForSalePrice(String nodeId) {
+        createTestPricesForSalePrice(NUM_OF_RETAIL_PRICES + 1, RETAIL_ID_BASE, nodeId);
     }
 
     private void deleteTestPrices() {
@@ -211,6 +233,14 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, retailRequestUrl);
         assertContentValues(blobContent);
+    }
+
+    @Test //need to fix the bug
+    public void shouldProvideValidBlobUrlInCompletedMessageForSalePrice() throws UnsupportedEncodingException {
+        deleteTestPrices(); //clearing up the price collection
+        buildTestPricesForSalePrice(nodeId);
+        ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedMessage(extractName, salePriceUrl);
+        assertContentValuesForSalePrice(blobContent, nodeId);
     }
 
     @Test //need to fix the bug
@@ -305,6 +335,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     protected abstract void createTestPrices(final int number, final String idBase, String nodeId);
 
+    protected abstract void createTestPricesForSalePrice(final int number, final String idBase, String nodeId);
+
     protected abstract void createTestStorePricesAndRetailPrice(final int number, final String idBase, final String nodeId, final String storeId);
 
     protected abstract void createMultiUomTestPrices(final int number, final String idBase, final String nodeId);
@@ -343,5 +375,32 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     protected void assertTprContentValues(String blobContent) throws IOException {
         String expected = FileUtils.getJsonFromFile(EXPECTED_JSON_TPR).toString();
         JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
+    }
+
+    protected void assertContentValuesForSalePrice(ValidatableResponse blobContent, String nodeId) {
+        com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
+                blobContent
+                        .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
+                        .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
+        List<RetailPrice> retailPrices = retailPriceRepository.findAll();
+        for (Iterator<RetailPrice> retailPriceIterator = retailPrices.iterator(); retailPriceIterator.hasNext();) {
+            RetailPrice retailPrice = retailPriceIterator.next();
+            boolean isExpectedNodeIdExists = false;
+            for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
+                if (StringUtils.equals(nodeId, priceHierarchy.getNodeId())) {
+                    isExpectedNodeIdExists = true;
+                }
+            }
+            if (!isExpectedNodeIdExists) {
+                retailPriceIterator.remove();
+            }
+        }
+        assertThat(prices.length, equalTo(retailPrices.size()));
+        for (RetailPrice retailPrice : retailPrices) {
+            com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrice, PriceEnums.PriceType.SALE_PRICE);
+            assertTrue((asList(prices).contains(mappedPrice)));
+        }
+
+
     }
 }
