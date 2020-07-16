@@ -39,6 +39,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import static io.restassured.RestAssured.when;
 import static java.util.Arrays.asList;
@@ -383,19 +384,8 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                         .defaultParser(Parser.JSON) //need to specify the parser explicitly because the response comes back as application/octet-stream
                         .extract().as(com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice[].class);
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
-        for (Iterator<RetailPrice> retailPriceIterator = retailPrices.iterator(); retailPriceIterator.hasNext();) {
-            RetailPrice retailPrice = retailPriceIterator.next();
-            boolean isExpectedNodeIdExists = false;
-            for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
-                if (StringUtils.equals(nodeId, priceHierarchy.getNodeId())) {
-                    isExpectedNodeIdExists = true;
-                }
-            }
-            if (!isExpectedNodeIdExists) {
-                retailPriceIterator.remove();
-            }
-        }
-        assertThat(prices.length, equalTo(retailPrices.size()));
+        retailPrices = retailPrices.stream().filter(retailPrice -> retailPrice.getPriceHierarchies().stream().filter(priceHierarchy -> StringUtils.equals(nodeId, priceHierarchy.getNodeId())).count() > 0).collect(Collectors.toList());
+        assertThat(retailPrices.size(), equalTo(prices.length));
         for (RetailPrice retailPrice : retailPrices) {
             com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrice, PriceEnums.PriceType.SALE_PRICE);
             assertTrue((asList(prices).contains(mappedPrice)));

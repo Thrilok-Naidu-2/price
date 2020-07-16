@@ -104,14 +104,14 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
 
     @Override
     protected void createTestPricesForSalePrice(int number, String idBase, String nodeId) {
-        String originalNodeId = nodeId;
+        String nodeIdForProduct;
         for (int index = 0; index < number; index++) {
-            if (index == 0 || index == 1) {
-                nodeId = "01";
+            if (index < 2) {
+                nodeIdForProduct = "01";
             } else {
-                nodeId = originalNodeId;
+                nodeIdForProduct = nodeId;
             }
-            RetailPrice price = PriceFactory.createSinglePriceListPriceWithTprMergedPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0, index % 2 == 0);
+            RetailPrice price = PriceFactory.createSinglePriceListPriceWithTprMergedPrice(idBase + (index + 1), nodeIdForProduct, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0, index % 2 == 0);
             retailPriceRepository.save(price);
         }
     }
