@@ -1,49 +1,52 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.dataextract.domain.PriceEnums;
+
 /**
- * this class is used to store all the common aggregation stages being used in prie aggregation query.
+ * This class is used to store all the common aggregation stages being used in price aggregation query.
  */
 public class BasePriceQueryHelper {
 
     /**
-     * this method return the match stage of aggretaion fpr priceByUnitOfPriceList field.
+     * This method return the match stage of aggretaion fpr priceByUnitOfPriceList field.
      * @return  String.
      */
     public String matchStageForPriceByUnitOfPriceList() {
         return "{'$match':{'priceHierarchies.priceByUnitOfPriceList.active':true}}#";
     }
 
-    public String mapPriceInfoList() {
+    public String mapPriceInfoList(PriceEnums.PriceType priceType) {
+        String collectionFieldName = priceType.fieldName();
         return  "'priceInfoList': {"
                 + "'$map': {"
-                + "'input':'$$$this.mergedPriceInfoList',"
-                + "'as':'mergedPriceInfoList',"
+                + "'input':'$$$this." + collectionFieldName + "',"
+                + "'as':'" + collectionFieldName + "',"
                 + "'in': {"
                 + "'unitOfPrice': '$$$priceByUnitOfPriceList.unitOfPrice',"
-                + "'amount': '$$$mergedPriceInfoList.amount',"
-                + "'conditionType': '$$$mergedPriceInfoList.conditionType',"
-                + "'conditionTypeSap': '$$$mergedPriceInfoList.conditionTypeSap',"
+                + "'amount': '$$$" + collectionFieldName + ".amount',"
+                + "'conditionType': '$$$" + collectionFieldName + ".conditionType',"
+                + "'conditionTypeSap': '$$$" + collectionFieldName + ".conditionTypeSap',"
 
                 + "'validFrom': {"
                 + "'$dateToString': {"
                 + "'format': '%Y-%m-%d',"
-                + "'date': {'$add': ['$$$$mergedPriceInfoList.validFrom', 3600000]}"
+                + "'date': {'$add': ['$$$$" + collectionFieldName + ".validFrom', 3600000]}"
                 + "}},"
 
                 + "'validTo': {"
                 + "'$dateToString': {"
                 + "'format': '%Y-%m-%d',"
-                + "'date': {'$add': ['$$$$mergedPriceInfoList.validTo', 3600000]}"
+                + "'date': {'$add': ['$$$$" + collectionFieldName + ".validTo', 3600000]}"
                 + "}},"
 
-                + "'markdownIndicator': '$$$mergedPriceInfoList.markdownIndicator',"
-                + "'unitQty': '$$$mergedPriceInfoList.unitQty',"
-                + "'promotion': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotion',null]},'$$$mergedPriceInfoList.promotion','$$REMOVE']},"
-                + "'averageAmount': {'$cond':[{'$ne':['$$$mergedPriceInfoList.averageAmount',null]},'$$$mergedPriceInfoList.averageAmount','$$REMOVE']},"
-                + "'promotionDescription': {'$cond':[{'$ne':['$$$mergedPriceInfoList.promotionDescription',null]},'$$$mergedPriceInfoList.promotionDescription','$$REMOVE']},"
-                + "'tprType': {'$cond':[{'$ne':['$$$mergedPriceInfoList.tprType',null]},'$$$mergedPriceInfoList.tprType','$$REMOVE']},"
-                + "'tprDescription': {'$cond':[{'$ne':['$$$mergedPriceInfoList.tprDescription',null]},'$$$mergedPriceInfoList.tprDescription','$$REMOVE']},"
-                + "'foodsLastRetailPrice': {'$cond':[{'$ne':['$$$mergedPriceInfoList.foodsLastRetailPrice',null]},'$$$mergedPriceInfoList.foodsLastRetailPrice','$$REMOVE']}"
+                + "'markdownIndicator': '$$$" + collectionFieldName + ".markdownIndicator',"
+                + "'unitQty': '$$$" + collectionFieldName + ".unitQty',"
+                + "'promotion': {'$cond':[{'$ne':['$$$" + collectionFieldName + ".promotion',null]},'$$$" + collectionFieldName + ".promotion','$$REMOVE']},"
+                + "'averageAmount': {'$cond':[{'$ne':['$$$" + collectionFieldName + ".averageAmount',null]},'$$$" + collectionFieldName + ".averageAmount','$$REMOVE']},"
+                + "'promotionDescription': {'$cond':[{'$ne':['$$$" + collectionFieldName + ".promotionDescription',null]},'$$$" + collectionFieldName + ".promotionDescription','$$REMOVE']},"
+                + "'tprType': {'$cond':[{'$ne':['$$$" + collectionFieldName + ".tprType',null]},'$$$" + collectionFieldName + ".tprType','$$REMOVE']},"
+                + "'tprDescription': {'$cond':[{'$ne':['$$$" + collectionFieldName + ".tprDescription',null]},'$$$" + collectionFieldName + ".tprDescription','$$REMOVE']},"
+                + "'foodsLastRetailPrice': {'$cond':[{'$ne':['$$$" + collectionFieldName + ".foodsLastRetailPrice',null]},'$$$" + collectionFieldName + ".foodsLastRetailPrice','$$REMOVE']}"
                 + "}}}";
     }
 
@@ -101,7 +104,7 @@ public class BasePriceQueryHelper {
     }
 
 
-    public String mapPriceByCurrency() {
+    public String mapPriceByCurrency(PriceEnums.PriceType priceType) {
         return  "'priceByCurrency': {"
                 + "'$arrayElemAt': [{"
                 + "'$map': {"
@@ -112,11 +115,11 @@ public class BasePriceQueryHelper {
                 + "'input': '$$$priceByUnitOfPriceList.priceByCurrency',"
                 + "'in': {"
                 + "'currency':'$$$this.currency',"
-                + mapPriceInfoList()
+                + mapPriceInfoList(priceType)
                 + "}}}}},0]}";
     }
 
-    public String mapPriceHierarchy() {
+    public String mapPriceHierarchy(PriceEnums.PriceType priceType) {
         return  "'priceHierarchies': {"
                 + "'$map': {"
                 + "'input': '$priceHierarchies',"
@@ -125,14 +128,14 @@ public class BasePriceQueryHelper {
                 + "'level': '$$$priceHierarchies.level',"
                 + "'nodeId': '$$$priceHierarchies.nodeId',"
                 + "'sapSiteCode': {'$cond':[{'$eq':['$$$priceHierarchies.level','STORE']},'$$$priceHierarchies.sapSiteCode','$$REMOVE']},"
-                + mapPriceByCurrency()
+                + mapPriceByCurrency(priceType)
                 + "}}}";
     }
 
-    public String project() {
+    public String project(PriceEnums.PriceType priceType) {
         return  "{'$project': {"
                 + "'productId': '$_id',"
-                + mapPriceHierarchy()
+                + mapPriceHierarchy(priceType)
                 + "}}#";
     }
 

@@ -11,6 +11,7 @@ import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -60,7 +61,9 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final HttpStatus ANY_STATUS_CODE = HttpStatus.ACCEPTED;
 
-    private static final String REST_URL_RETAIL = "/api/prices/v1/dataextract/retail?nodeId=1000";
+    private static final String REST_URL_RETAIL_MERGED_PRICE = "/api/prices/v1/dataextract/retail?nodeId=1000";
+
+    private static final String REST_URL_RETAIL_SALE_PRICE = "/api/prices/v1/dataextract/retail/salePrices?nodeId=1000";
 
     private static final String REST_URL_WHOLESALE = "/api/prices/v1/dataextract/wholesale?nodeId=88";
 
@@ -68,11 +71,11 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final String REST_URL_COST_PRICE = "/api/prices/v1/dataextract/costPrice";
 
-    private static final String REST_URL_RETAIL_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
+    private static final String REST_URL_RETAIL_MERGED_PRICE_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
 
-    private static final String REST_URL_WHOLESALE_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
+    private static final String REST_URL_WHOLESALE_DELTA = "/api/prices/v1/dataextract/wholesale/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
 
-    private static final String REST_URL_MIN_PRICE_DELTA = "/api/prices/v1/dataextract/retail/deltas?nodeId=21&includeStorePrice=false&updatedSince=2017-10-23T00:00:00.000Z";
+    private static final String REST_URL_MIN_PRICE_DELTA = "/api/prices/v1/dataextract/minPrice/deltas?nodeId=21&updatedSince=2017-10-23T00:00:00.000Z";
 
     protected static final int HTTP_CODE_INVALID_ARGUMENTS = 400;
 
@@ -116,17 +119,24 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     @Test
-    public void shouldReturnResponseBasedOnStatus() throws Exception {
+    @DisplayName("Should Return Response Based On Status For Retail Merged price")
+    public void shouldReturnResponseBasedOnStatusForRetailMergedPrice() throws Exception {
         givenPriceRequestAndSuccessInput();
-
         assertExpectedSuccessResponse();
     }
 
     @Test
+    @DisplayName("Should Return Response Based On Status For Retail Sale price")
+    public void shouldReturnResponseBasedOnStatusForRetailSalePrice() throws Exception {
+        givenPriceRequestAndSuccessInput();
+        assertExpectedSuccessResponseForSalePrice();
+    }
+
+    @Test
+    @DisplayName("Should Return Response Based On Status For Retail Merged price Delta")
     public void shouldReturnResponseBasedOnStatusForRetailDelta() throws Exception {
         givenPriceDeltaRequestAndSuccessInput();
-
-        assertExpectedSuccessResponseForRetailDeltaRequest();
+        assertExpectedSuccessResponseForRetailMergedPriceDeltaRequest();
     }
 
     @Test
@@ -144,9 +154,17 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     @Test
-    public void shouldReturn400ForInvalidNodeIdForRetail() throws Exception {
+    @DisplayName("Should Return 400 For Invalid Node Id For Retail Merged Price")
+    public void shouldReturn400ForInvalidNodeIdForRetailMergedPrice() throws Exception {
         setPriceRequestValidity(false);
-        assertInvalidArguments(REST_URL_RETAIL);
+        assertInvalidArguments(REST_URL_RETAIL_MERGED_PRICE);
+    }
+
+    @Test
+    @DisplayName("Should Return 400 For Invalid Node Id For Retail Sale Price")
+    public void shouldReturn400ForInvalidNodeIdForRetailSalePrice() throws Exception {
+        setPriceRequestValidity(false);
+        assertInvalidArguments(REST_URL_RETAIL_SALE_PRICE);
     }
 
     @Test
@@ -162,9 +180,10 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     @Test
+    @DisplayName("Should Return 400 For Invalid Node Id For Retail Merged Price Delta")
     public void shouldReturn400ForInvalidNodeIdForRetailDelta() throws Exception {
         setPriceRequestDeltaValidity(false);
-        assertInvalidArguments(REST_URL_RETAIL_DELTA);
+        assertInvalidArguments(REST_URL_RETAIL_MERGED_PRICE_DELTA);
     }
 
     @Test
@@ -187,6 +206,14 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     @Test
+    @DisplayName("Should Return Error Message For Exception for Retail Sale Price")
+    public void shouldReturnErrorMessageForExceptionForRetailSalePrice() throws Exception {
+        givenErrorScenario();
+        assertErrorResponseForRetailSalePrice();
+    }
+
+    @Test
+    @DisplayName("Should Return Response Based On Status For Cost Price")
     public void shouldReturnResponseBasedOnStatusForCostPrice() throws Exception {
         givenPriceRequestAndSuccessInput();
 
@@ -218,17 +245,15 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     private void assertExpectedSuccessResponse() throws Exception {
-        mockMvc
-                .perform(get(REST_URL_RETAIL))
-                .andExpect(status().is(ANY_STATUS_CODE.value()))
-                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+        mockMvc.perform(get(REST_URL_RETAIL_MERGED_PRICE)).andExpect(status().is(ANY_STATUS_CODE.value())).andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
 
-    private void assertExpectedSuccessResponseForRetailDeltaRequest() throws Exception {
-        mockMvc
-                .perform(get(REST_URL_RETAIL_DELTA))
-                .andExpect(status().is(ANY_STATUS_CODE.value()))
-                .andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    private void assertExpectedSuccessResponseForSalePrice() throws Exception {
+        mockMvc.perform(get(REST_URL_RETAIL_SALE_PRICE)).andExpect(status().is(ANY_STATUS_CODE.value())).andExpect(content().json(asJson(DUMMY_RESPONSE)));
+    }
+
+    private void assertExpectedSuccessResponseForRetailMergedPriceDeltaRequest() throws Exception {
+        mockMvc.perform(get(REST_URL_RETAIL_MERGED_PRICE_DELTA)).andExpect(status().is(ANY_STATUS_CODE.value())).andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
 
     private void assertExpectedSuccessResponseForWholesaleDeltaRequest() throws Exception {
@@ -260,11 +285,15 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     private void assertErrorResponse() throws Exception {
-        mockMvc
-                .perform(get(REST_URL_RETAIL))
-                .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
-                .andExpect(content().json(asJson(ERROR_RESPONSE)));
+        mockMvc.perform(get(REST_URL_RETAIL_MERGED_PRICE)).andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR)).andExpect(content().json(asJson(ERROR_RESPONSE)));
+        ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
+        verify(responseBuilder).createErrorResponse(argument.capture());
+        String message = argument.getValue();
+        assertThat(message, startsWith(ERROR_MESSAGE_HEAD));
+    }
 
+    private void assertErrorResponseForRetailSalePrice() throws Exception {
+        mockMvc.perform(get(REST_URL_RETAIL_SALE_PRICE)).andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR)).andExpect(content().json(asJson(ERROR_RESPONSE)));
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         verify(responseBuilder).createErrorResponse(argument.capture());
         String message = argument.getValue();
@@ -306,6 +335,7 @@ public class ParallelPriceExtractControllerTest  {
     private void buildPriceRequest() {
         when(priceRequestBuilder.group(any())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.queryType(anyString())).thenReturn(priceRequestBuilder);
+        when(priceRequestBuilder.priceType(any())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.nodeId(anyString())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.url(anyString())).thenReturn(priceRequestBuilder);
         when(priceRequestBuilder.isStorePrice(false)).thenReturn(priceRequestBuilder);

@@ -141,6 +141,20 @@ public class PriceFactory {
 		return priceByUnitOfPriceList;
 	}
 
+	private static List<PriceByUnitOfPrice> createPriceByUnitOfPriceListWithMergedTprPrice(final LocalDate validFromDate, final LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap, LocalDate tprStarDate, LocalDate tprEndDate) {
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+
+		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+		priceByUnitOfPrice.setActive(true);
+		priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+
+		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyListWithTprMergedPrice(validFromDate, validToDate, ConditionType, conditionTypeSap, tprStarDate, tprEndDate);
+
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
 	private static List<PriceByUnitOfPrice> createPriceByUnitOfPriceListWithTprDetails(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
 		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 
@@ -193,6 +207,46 @@ public class PriceFactory {
 		return priceByCurrencyList;
 	}
 
+	private static List<PriceByCurrency> createPriceByCurrencyListWithTprMergedPrice(final LocalDate salePriceStartDate, final LocalDate salePriceEndDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap, final LocalDate tprStartDate, final LocalDate tprEndDate) {
+		boolean isTprRequired;
+		if (tprStartDate != null && tprEndDate != null) {
+			isTprRequired = true;
+		} else {
+			isTprRequired = false;
+		}
+		if (isTprRequired && (salePriceStartDate.equals(tprStartDate) || salePriceStartDate.isAfter(tprStartDate) || salePriceEndDate.equals(tprEndDate) || salePriceEndDate.isBefore(tprEndDate))) {
+			throw new IllegalArgumentException("TPR start and end dates should be within sale start and end date");
+		}
+		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>(1);
+
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setCurrency(CURRENCY_GBP);
+		List<PriceInfo> vkpoPriceInfoList = new ArrayList(1);
+		vkpoPriceInfoList.add(getPriceInfo(salePriceStartDate, salePriceEndDate, ConditionType, conditionTypeSap, "70"));
+		priceByCurrency.setVkp0PriceInfoList(vkpoPriceInfoList);
+		if (isTprRequired) {
+			List<PriceInfo> vka0PriceInfoList = new ArrayList<>(1);
+			PriceInfo vka0PriceInfo = getPriceInfo(tprStartDate, tprEndDate, ConditionType, conditionTypeSap, "65");
+			vka0PriceInfoList.add(vka0PriceInfo);
+			priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+
+			LocalDate adjustedFirstSalePriceEndDate = tprStartDate.minusDays(1);
+			LocalDate adjustedSecondSalePriceStartDate = tprEndDate.plusDays(1);
+
+			List<PriceInfo> mergedPriceInfoList = new ArrayList<>(3);
+			mergedPriceInfoList.add(getPriceInfo(salePriceStartDate, adjustedFirstSalePriceEndDate, ConditionType, conditionTypeSap, "70"));
+			mergedPriceInfoList.add(vka0PriceInfo);
+			mergedPriceInfoList.add(getPriceInfo(adjustedSecondSalePriceStartDate, salePriceEndDate, ConditionType, conditionTypeSap, "70"));
+			priceByCurrency.setPriceInfoList(mergedPriceInfoList);
+		} else {
+			priceByCurrency.setPriceInfoList(vkpoPriceInfoList);
+		}
+
+
+		priceByCurrencyList.add(priceByCurrency);
+		return priceByCurrencyList;
+	}
+
 	private static List<PriceByCurrency> createPriceByCurrencyListWithTprDetails(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
 		final List<PriceByCurrency> priceByCurrencyList = new ArrayList<>();
 
@@ -218,6 +272,18 @@ public class PriceFactory {
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
 		priceInfoList.add(priceInfo);
 		return priceInfoList;
+	}
+
+	private static PriceInfo getPriceInfo(final LocalDate validFromDate, final LocalDate validToDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap, String amount) {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(validFromDate);
+		priceInfo.setValidTo(validToDate);
+		priceInfo.setAmount(amount);
+		priceInfo.setConditionType(ConditionType);
+		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setMarkdownIndicator(false);
+		priceInfo.setUnitQty(0);
+		return priceInfo;
 	}
 
 	private static ArrayList<PriceInfo> getPriceInfosWithTprDetails(final LocalDate validToDate, final LocalDate startDate, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap ) {
@@ -288,6 +354,34 @@ public class PriceFactory {
 
 		return price;
 	}
+
+	public static RetailPrice createSinglePriceListPriceWithTprMergedPrice(final String productId, String nodeId, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean shouldIncludeTpr) {
+
+		LocalDate validFromDate = LocalDate.of(2019, 03, 15);
+		LocalDate validToDate = LocalDate.of(2019, 04, 15);
+		LocalDate tprFromDate = null;
+		LocalDate tprToDate = null;
+		if (shouldIncludeTpr) {
+			tprFromDate = LocalDate.of(2019, 03, 25);
+			tprToDate = LocalDate.of(2019, 04, 5);
+		}
+		LocalDate lastUpdated = LocalDate.of(2019, 03, 15);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+
+		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceListWithMergedTprPrice(validFromDate, validToDate, ConditionType, conditionTypeSap, tprFromDate, tprToDate);
+
+		final PriceHierarchy salesOrgPriceHierarchy = createPriceHierarchy(priceByUnitOfPriceList,  nodeId, lastUpdated);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(salesOrgPriceHierarchy);
+		price.setPriceHierarchies(priceHierarchies);
+		price.setCreatedTimeStamp(Instant.now());
+
+		return price;
+	}
+
 
 	public static RetailPrice createSinglePriceListMultiUomPrice(final String productId, String nodeId, final LocalDate lastUpdated, PriceEnums.ConditionType ConditionType, PriceEnums.ConditionTypeSap conditionTypeSap) {
 

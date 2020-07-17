@@ -46,9 +46,8 @@ public class PriceRequestBuilderTest {
 
     @Test
     public void testPriceRequestForRetail() {
-        when(parallelPriceQueryHelper.getQueryForPriceListId(nodeId)).thenReturn("test");
-        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).url(retailUrl).isStorePrice(false)
-                .build();
+        when(parallelPriceQueryHelper.getQueryForPriceListId(nodeId, PriceEnums.PriceType.MERGED_PRICE)).thenReturn("test");
+        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).priceType(PriceEnums.PriceType.MERGED_PRICE).url(retailUrl).isStorePrice(false).build();
         PriceRequest expectedPriceRequest = createPriceRequest(false, PriceEnums.Group.RETAIL, "true", nodeId, retailUrl, PriceConstants.NODEID);
 
         assertPriceRequestIsAsExpected(expectedPriceRequest, actualPriceRequest);
@@ -57,9 +56,8 @@ public class PriceRequestBuilderTest {
     @Test
     public void testPriceRequestForRetailIncludingStorePrice() {
         when(priceProcessorHelper.getStoresForPriceListAndPriceList(nodeId)).thenReturn(nodeIds);
-        when(parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(nodeIds)).thenReturn("test");
-        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).url("/api/v1/price/retail").isStorePrice(true)
-                .build();
+        when(parallelPriceQueryHelper.getQueryForPriceListIdAndStoreIds(nodeIds, PriceEnums.PriceType.MERGED_PRICE)).thenReturn("test");
+        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).nodeId(nodeId).queryType(PriceConstants.NODEID).priceType(PriceEnums.PriceType.MERGED_PRICE).url("/api/v1/price/retail").isStorePrice(true).build();
         PriceRequest expectedPriceRequest = createPriceRequest(true, PriceEnums.Group.RETAIL, "true", nodeId, "/api/v1/price/retail", PriceConstants.NODEID);
 
         assertPriceRequestIsAsExpected(expectedPriceRequest, actualPriceRequest);
@@ -68,7 +66,7 @@ public class PriceRequestBuilderTest {
     @Test
     public void testPriceRequestForCostPrice() {
         when(parallelPriceQueryHelper.getQueryForCostPrice()).thenReturn("test");
-        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.COSTPRICE).queryType(PriceConstants.COSTPRICE).url(costPriceUrl).isStorePrice(false)
+        PriceRequest actualPriceRequest = priceRequestBuilder.group(PriceEnums.Group.COSTPRICE).queryType(PriceConstants.COSTPRICE).url(costPriceUrl).isStorePrice(false).priceType(PriceEnums.PriceType.MERGED_PRICE)
                 .build();
 
         PriceRequest expectedPriceRequest = createPriceRequest(false, PriceEnums.Group.COSTPRICE, "false", null, costPriceUrl, PriceConstants.COSTPRICE);

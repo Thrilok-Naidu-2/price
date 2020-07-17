@@ -1,46 +1,48 @@
 package com.marksandspencer.dataextract.service;
 
+import com.marksandspencer.dataextract.domain.PriceEnums;
+
 public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
 
-    public String getQueryForPriceListIdAndStoreIds(final String nodeIds) {
+    public String getQueryForPriceListIdAndStoreIds(final String nodeIds, PriceEnums.PriceType priceType) {
         String filterCondition = filterConditionForPriceListIdAndStoreIds(nodeIds);
         String dbQuery = matchStageForPriceListIdAndStoreIds(nodeIds)
                 + matchStageForPriceByUnitOfPriceList()
                 + filterPriceHierarchyUsingNodeId(filterCondition)
-                + project()
+                + project(priceType)
                 + exclusionProject();
 
         return dbQuery;
     }
 
-    public String getQueryForDeltaPriceListIdAndStoreIds(final String nodeIds, final String updatedSince) {
+    public String getQueryForDeltaPriceListIdAndStoreIds(final String nodeIds, final String updatedSince, PriceEnums.PriceType priceType) {
         String filterCondition = filterConditionForPriceListIdAndStoreIds(nodeIds);
         String dbQuery = matchStageForPriceListIdAndStoreIds(nodeIds)
                 + deltaSinceUpdatedDate(updatedSince)
                 + matchStageForPriceByUnitOfPriceList()
                 + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
-                + project()
+                + project(priceType)
                 + exclusionProject();
         return dbQuery;
     }
 
-    public String getQueryForPriceListId(final String nodeId) {
+    public String getQueryForPriceListId(final String nodeId, PriceEnums.PriceType priceType) {
         String filterCondition = filterConditionForPriceListId(nodeId);
         String dbQuery = matchStageForNodeId(nodeId)
                 + matchStageForPriceByUnitOfPriceList()
                 + filterPriceHierarchyUsingNodeId(filterCondition)
-                + project()
+                + project(priceType)
                 + exclusionProject();
         return dbQuery;
     }
 
-    public String getDeltaQueryForPriceListId(final String nodeId, final String updatedSince) {
+    public String getDeltaQueryForPriceListId(final String nodeId, final String updatedSince, PriceEnums.PriceType priceType) {
         String filterCondition = filterConditionForPriceListId(nodeId);
         String dbQuery = matchStageForNodeId(nodeId)
                 + deltaSinceUpdatedDate(updatedSince)
                 + matchStageForPriceByUnitOfPriceList()
                 + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
-                + project()
+                + project(priceType)
                 + exclusionProject();
         return dbQuery;
     }

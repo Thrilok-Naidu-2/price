@@ -65,35 +65,35 @@ public class ParallelPriceDataExtractController {
     @RequestMapping(value = "dataextract/retail", method = RequestMethod.GET)
     public ResponseEntity getRetailDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
                                                        final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, request);
+        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/wholesale", method = RequestMethod.GET)
     public ResponseEntity getWholesaleDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, request);
+        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/minPrice", method = RequestMethod.GET)
     public ResponseEntity getMinimumSellingPriceDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, request);
+        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/retail/deltas", method = RequestMethod.GET)
     public ResponseEntity getRetailDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
                                                @RequestParam(value = "updatedSince") final String updatedSince, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, request);
+        return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/wholesale/deltas", method = RequestMethod.GET)
     public ResponseEntity getWholeSaleDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId,
                                                      @RequestParam(value = "updatedSince") final String updatedSince, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, request);
+        return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/minPrice/deltas", method = RequestMethod.GET)
     public ResponseEntity getMinPriceDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId,
                                                      @RequestParam(value = "updatedSince") final String updatedSince, final HttpServletRequest request) {
-        return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, request);
+        return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/costPrice", method = RequestMethod.GET)
@@ -116,6 +116,12 @@ public class ParallelPriceDataExtractController {
         }
     }
 
+    @RequestMapping(value = "dataextract/retail/salePrices", method = RequestMethod.GET)
+    public ResponseEntity getRetailVkp0PriceDataExtract(@RequestParam(value = "nodeId") final String nodeId,
+                                               final HttpServletRequest request) {
+        return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.RETAIL, PriceConstants.NODEID, false, PriceEnums.PriceType.SALE_PRICE, request);
+    }
+
     private ResponseEntity getDataExtractWithoutNodeValidation(PriceEnums.Group group, String queryType, HttpServletRequest request) {
         final PriceRequest costpriceRequest =  priceRequestBuilder.group(group)
                 .queryType(queryType)
@@ -124,13 +130,13 @@ public class ParallelPriceDataExtractController {
         return getDataExtract(costpriceRequest);
     }
 
-    private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final String updatedSince, final PriceEnums.Group group, final String queryType, final boolean isStorePrice, final HttpServletRequest request) {
-        final PriceRequest priceRequest = priceRequestBuilder.group(group).queryType(queryType)
-                .nodeId(nodeId).url(getRequestUrl(request)).updatedSince(updatedSince).isStorePrice(isStorePrice)
-                .build();
+    private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final String updatedSince, final PriceEnums.Group group, final String queryType, final boolean isStorePrice,  final PriceEnums.PriceType priceType, final HttpServletRequest request) {
         if ( null != updatedSince && !DataExtractTimeUtils.isValidDate(updatedSince)) {
             return new ResponseEntity(new MessageResponse(updatedSince + " is an unsupported Date/DateTime Format. Only following ISO Format is supported [yyyy-MM-dd'T'HH:mm:ss.SSSZ]."), HttpStatus.BAD_REQUEST);
         }
+        final PriceRequest priceRequest = priceRequestBuilder.group(group).queryType(queryType).priceType(priceType)
+                .nodeId(nodeId).url(getRequestUrl(request)).updatedSince(updatedSince).isStorePrice(isStorePrice)
+                .build();
         if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
             return getDataExtract(priceRequest);
         } else {
