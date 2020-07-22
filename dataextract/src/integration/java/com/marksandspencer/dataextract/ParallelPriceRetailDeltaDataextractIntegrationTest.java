@@ -34,7 +34,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
 
     private static final String DATA_EXTRACT_PATH_STORE_ORGANIZATION_PRICE = "/api/prices/v1/dataextract/retail/deltas?nodeId=1000&includeStorePrice=true&updatedSince=2018-09-02T00:00:00.000Z";
 
-    private static final String DATA_EXTRACT_PATH_SALES_PRICE = "/api/prices/v1/dataextract/retail/salePrices?nodeId=1000";
+    private static final String DATA_EXTRACT_PATH_BASE_PRICE = "/api/prices/v1/dataextract/retail/basePrices?nodeId=1000";
 
     private static final String EXPECTED_JSON = "retailDelta_extract.json";
 
@@ -59,8 +59,8 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
     }
 
     @Override
-    protected String getDataExtractSalesPricePath() {
-        return DATA_EXTRACT_PATH_SALES_PRICE;
+    protected String getDataExtractBasePricePath() {
+        return DATA_EXTRACT_PATH_BASE_PRICE;
     }
 
     @Override
@@ -125,7 +125,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
     }
 
     @Override
-    protected void createTestPricesForSalePrice(int number, String idBase, String nodeId) {
+    protected void createTestPricesForBasePrice(int number, String idBase, String nodeId) {
         String originalNodeId = nodeId;
         for (int index = 0; index < number; index++) {
             if (index == 0 || index == 1) {

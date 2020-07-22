@@ -41,7 +41,7 @@ public class ParallelPriceQueryHelperTest {
     @Test
     public void testQueryForSalePricePriceListId() {
         String actualQuery = whenSalePricePriceListIdQueryMethodInvoked();
-        String expectedQuery = QueryFactory.getQueryForPriceListId(priceListId, PriceEnums.PriceType.SALE_PRICE);
+        String expectedQuery = QueryFactory.getQueryForPriceListId(priceListId, PriceEnums.PriceType.BASE_PRICE);
         thenAsserDbQueryIsAsExpected(expectedQuery, actualQuery);
     }
 
@@ -68,7 +68,7 @@ public class ParallelPriceQueryHelperTest {
     }
 
     private String whenSalePricePriceListIdQueryMethodInvoked() {
-        return parallelPriceQueryHelper.getQueryForPriceListId(priceListId, PriceEnums.PriceType.SALE_PRICE);
+        return parallelPriceQueryHelper.getQueryForPriceListId(priceListId, PriceEnums.PriceType.BASE_PRICE);
     }
 
     private String whenPriceListIdAndStoreIdQueryMethodInvoked() {

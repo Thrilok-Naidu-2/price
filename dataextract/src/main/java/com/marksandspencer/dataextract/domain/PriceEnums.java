@@ -52,7 +52,7 @@ public class PriceEnums {
 	}
 
 	public enum PriceType {
-		SALE_PRICE("vkp0PriceInfoList"),         // Corresponds to VKP0 price
+		BASE_PRICE("vkp0PriceInfoList"),         // Corresponds to VKP0 price
 		PROMOTIONAL_PRICE("vka0PriceInfoList"),  // Corresponds to VKA0 price
 		MERGED_PRICE("mergedPriceInfoList"),       // Corresponds to merged price
 		DEFINED_PRICE("");      // Corresponds to validity date sorted VKP0 + VKA0
