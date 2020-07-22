@@ -32,7 +32,7 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
 
     private static final String DATA_EXTRACT_PATH_STORE_ORGANIZATION_PRICE = "/api/prices/v1/dataextract/retail?nodeId=1000&includeStorePrice=true";
 
-    private static final String DATA_EXTRACT_PATH_SALES_PRICE = "/api/prices/v1/dataextract/retail/salePrices?nodeId=1000";
+    private static final String DATA_EXTRACT_PATH_BASE_PRICE = "/api/prices/v1/dataextract/retail/basePrices?nodeId=1000";
 
     private static final String EXPECTED_JSON = "retailprice_extract.json";
 
@@ -55,8 +55,8 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
     }
 
     @Override
-    protected String getDataExtractSalesPricePath() {
-        return DATA_EXTRACT_PATH_SALES_PRICE;
+    protected String getDataExtractBasePricePath() {
+        return DATA_EXTRACT_PATH_BASE_PRICE;
     }
 
     @Override
@@ -103,7 +103,7 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
     }
 
     @Override
-    protected void createTestPricesForSalePrice(int number, String idBase, String nodeId) {
+    protected void createTestPricesForBasePrice(int number, String idBase, String nodeId) {
         String nodeIdForProduct;
         for (int index = 0; index < number; index++) {
             if (index < 2) {

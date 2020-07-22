@@ -83,22 +83,13 @@ public class PriceMapper {
 		List<PriceInfo> priceInfoList;
 		if (priceType == PriceEnums.PriceType.MERGED_PRICE) {
 			priceInfoList = priceByCurrency.getPriceInfoList();
-		} else if (priceType == PriceEnums.PriceType.SALE_PRICE) {
+		} else if (priceType == PriceEnums.PriceType.BASE_PRICE) {
 			priceInfoList = priceByCurrency.getVkp0PriceInfoList();
 		} else {
-			throw new IllegalArgumentException("Currently no implementation is present for Price types other than 'MERGED_PRICE' and 'SALE_PRICE'"); //TODO: to be changed when other price type implementations are done.
+			throw new IllegalArgumentException("Currently no implementation is present for Price types other than 'MERGED_PRICE' and 'BASE_PRICE'"); //TODO: to be changed when other price type implementations are done.
 		}
 
 		final List<com.marksandspencer.dataextract.domain.mapper.objects.PriceInfo> mappedPriceInfoList = priceInfoList.stream().map(priceInfo -> mapPriceInfo(priceInfo, unitOfPrice)).collect(Collectors.toList());
-		mappedPriceByCurrency.setPriceInfoList(mappedPriceInfoList);
-		return mappedPriceByCurrency;
-	}
-
-	private static com.marksandspencer.dataextract.domain.mapper.objects.PriceByCurrency mapPriceByCurrencyForSalePrice(com.marksandspencer.dataextract.domain.PriceByCurrency priceByCurrency, PriceEnums.UnitOfPrice unitOfPrice) {
-		final PriceByCurrency mappedPriceByCurrency = new PriceByCurrency();
-		mappedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
-
-		final List<com.marksandspencer.dataextract.domain.mapper.objects.PriceInfo> mappedPriceInfoList = priceByCurrency.getVkp0PriceInfoList().stream().map(priceInfo -> mapPriceInfo(priceInfo, unitOfPrice)).collect(Collectors.toList());
 		mappedPriceByCurrency.setPriceInfoList(mappedPriceInfoList);
 		return mappedPriceByCurrency;
 	}

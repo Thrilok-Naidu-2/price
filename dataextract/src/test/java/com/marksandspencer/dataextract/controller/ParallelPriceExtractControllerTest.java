@@ -63,7 +63,7 @@ public class ParallelPriceExtractControllerTest  {
 
     private static final String REST_URL_RETAIL_MERGED_PRICE = "/api/prices/v1/dataextract/retail?nodeId=1000";
 
-    private static final String REST_URL_RETAIL_SALE_PRICE = "/api/prices/v1/dataextract/retail/salePrices?nodeId=1000";
+    private static final String REST_URL_RETAIL_SALE_PRICE = "/api/prices/v1/dataextract/retail/basePrices?nodeId=1000";
 
     private static final String REST_URL_WHOLESALE = "/api/prices/v1/dataextract/wholesale?nodeId=88";
 
