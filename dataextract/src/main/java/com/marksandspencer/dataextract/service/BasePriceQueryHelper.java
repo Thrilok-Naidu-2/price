@@ -160,6 +160,10 @@ public class BasePriceQueryHelper {
                 + "]}}}}}#";
     }
 
+    public String filterEmptyPricedProducts() {
+        return "{'$match': {'priceHierarchies': {'$ne' : []}}}#";
+    }
+
     public String exclusionProject() {
         return "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#{"
                 + "'$project': {"

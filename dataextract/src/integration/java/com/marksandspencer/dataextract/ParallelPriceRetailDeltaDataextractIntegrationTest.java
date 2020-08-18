@@ -114,7 +114,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
 
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
         LocalDate dateAfter = LocalDate.parse("2018-08-31");
-        Instant instantUpdated;
+        Instant instantUpdated = null;
         for (int index = 0; index < number; index++) {
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             dateAfter = dateAfter.plusDays(index);
@@ -122,6 +122,14 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
             price.getPriceHierarchies().get(0).setLastUpdatedEs(instantUpdated);
             retailPriceRepository.save(price);
         }
+        RetailPrice extraProductPrice = PriceFactory.createSinglePriceListPrice(idBase + (number + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+        LocalDate earlierDate = LocalDate.parse("2018-08-15");
+        extraProductPrice.getPriceHierarchies().get(0).setLastUpdatedEs(earlierDate.atStartOfDay().atZone(ZoneOffset.UTC).toInstant());
+        RetailPrice dummyProductPrice = PriceFactory.createSinglePriceListPrice(null, "09", PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+        dummyProductPrice.getPriceHierarchies().get(0).setLastUpdatedEs(instantUpdated);
+        extraProductPrice.getPriceHierarchies().addAll(dummyProductPrice.getPriceHierarchies());
+        retailPriceRepository.save(extraProductPrice);
+
     }
 
     @Override
@@ -146,6 +154,12 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
             retailPriceRepository.save(price);
         }
         retailPriceRepository.save(PriceFactory.createTprStorePrice(idBase + 20, dateAfter, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKA0));
+        LocalDate earlierDate = LocalDate.parse("2018-08-15");
+        RetailPrice twoHierarchyProductPrice = PriceFactory.createPriceListPriceAndStorePrice(idBase + 25, nodeId, storeId, earlierDate, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+        RetailPrice dummyProductPrice = PriceFactory.createTprStorePrice(null, dateAfter, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+        dummyProductPrice.getPriceHierarchies().get(0).setNodeId("1004");
+        twoHierarchyProductPrice.getPriceHierarchies().add(dummyProductPrice.getPriceHierarchies().get(0));
+        retailPriceRepository.save(twoHierarchyProductPrice);
     }
 
     protected void createMultiUomTestPrices(final int number, final String idBase, String nodeId) {
@@ -155,6 +169,10 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
             RetailPrice price = PriceFactory.createSinglePriceListMultiUomPrice(idBase + (index + 1), nodeId, dateAfter, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             retailPriceRepository.save(price);
         }
+        RetailPrice extraProductPrice = PriceFactory.createSinglePriceListPrice(idBase + (number + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+        LocalDate earlierDate = LocalDate.parse("2018-08-15");
+        extraProductPrice.getPriceHierarchies().get(0).setLastUpdatedEs(earlierDate.atStartOfDay().atZone(ZoneOffset.UTC).toInstant());
+        retailPriceRepository.save(extraProductPrice);
     }
 
     protected void assertActualIsExpected(String blobContent) throws IOException {

@@ -21,6 +21,7 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
                 + deltaSinceUpdatedDate(updatedSince)
                 + matchStageForPriceByUnitOfPriceList()
                 + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
+                + filterEmptyPricedProducts()
                 + project(priceType)
                 + exclusionProject();
         return dbQuery;
@@ -42,6 +43,7 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
                 + deltaSinceUpdatedDate(updatedSince)
                 + matchStageForPriceByUnitOfPriceList()
                 + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
+                + filterEmptyPricedProducts()
                 + project(priceType)
                 + exclusionProject();
         return dbQuery;
