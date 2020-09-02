@@ -53,6 +53,15 @@ kafka:
 server:
   port: 8080
 
+management:
+  endpoint:
+    health:
+      show-details: always
+      enabled: true
+  endpoints:
+    web:
+      base-path: /
+
 ---
 spring:
   profiles: test
