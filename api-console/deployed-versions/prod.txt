@@ -3,8 +3,8 @@
 #
 # Previous tag:
 # 25-MAR-2020 Sara Price Api-console new version roll out
-# 1.0.154
+# 1.0.160
 # Date   Name	Reason
-# 01-APR-2020 Amal Price Api-console updating with Foods Last Retail price
+# 03-SEPT-2020 Sara Price Api-console updated for new dataextract endpoint for Retail Price to exclude TPRs
 # Deploy tag:
-1.0.160
+1.0.162
