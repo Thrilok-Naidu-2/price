@@ -29,6 +29,15 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 
+management:
+  endpoint:
+    health:
+      show-details: always
+      enabled: true
+  endpoints:
+    web:
+      base-path: /
+
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
