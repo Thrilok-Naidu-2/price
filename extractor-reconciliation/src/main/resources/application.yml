@@ -61,6 +61,16 @@ messageFilters:
 cache:
   collectionName:
     productcatchweight: Cache_Product_Catchweight
+
+management:
+  endpoint:
+    health:
+      show-details: always
+      enabled: true
+  endpoints:
+    web:
+      base-path: /
+
 ---
 spring:
   profiles: dev

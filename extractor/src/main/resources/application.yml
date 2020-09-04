@@ -42,6 +42,15 @@ logging.level.com.marksandspencer: DEBUG
 #To disable set to OFF
 logging.level.price-service-extractor-aop: TRACE
 
+management:
+  endpoint:
+    health:
+      show-details: always
+      enabled: true
+  endpoints:
+    web:
+      base-path: /
+
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
