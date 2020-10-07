@@ -4,6 +4,7 @@ import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
@@ -12,6 +13,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
 
 import static junit.framework.TestCase.assertTrue;
@@ -49,9 +51,19 @@ public class WholesalePriceServiceTest {
 
     private static final String OUTLET_NODE_ID = "05";
 
+    private static final String PRODUCT_ID_2 = "5678";
+
+    private final List<String> productIds =  Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+
+    private static WholesalePrice WHOLESALE_PRICE_1;
+
+    private static WholesalePrice WHOLESALE_PRICE_2;
+
     @Before
     public void setup() {
         WHOLESALEPRICE = PriceFactory.getWholesalePrice();
+        WHOLESALE_PRICE_1 = PriceFactory.getWholesalePrice();
+        WHOLESALE_PRICE_2 = PriceFactory.getWholesalePrice(PRODUCT_ID_2);
         START_DATE = WHOLESALEPRICE.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidFrom();
         END_DATE = WHOLESALEPRICE.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidTo();
 
@@ -117,6 +129,52 @@ public class WholesalePriceServiceTest {
     public void shouldGetPriceNotFoundForUnavailablePriceByProductIdAndPriceHierarchy() {
         mockPriceRetrieverResponseForNoPrice();
         wholesalePrice.getWholesalePrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
+    }
+
+    @Test
+    public void shouldGetWholesalePricesByProductIdsAndPriceHierarchyAndNoDates() {
+        mockPriceRetrieverResponseForPrices();
+
+        final List<com.marksandspencer.price.domain.mapper.objects.Price> prices = wholesalePrice.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
+
+        assertNotNull(prices);
+        assertThat(prices.size() , is(2));
+    }
+
+    @Test
+    public void shouldGetPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy() {
+        mockPriceRetrieverResponseForPrices();
+
+        final List<com.marksandspencer.price.domain.mapper.objects.Price> prices = wholesalePrice.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
+
+        assertNotNull(prices);
+        assertThat(prices.size() , is(2));
+    }
+
+    @Test
+    public void shouldGetPricesByProductIdsAndPriceHierarchyAndStartDate() {
+        mockPriceRetrieverResponseForPrices();
+
+        final List<com.marksandspencer.price.domain.mapper.objects.Price> prices = wholesalePrice.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, null);
+
+        assertNotNull(prices);
+        assertThat(prices.size(), is(2));
+    }
+
+    @Test
+    public void shouldGetPricesByProductIdsAndPriceHierarchyAndEndDate() {
+        mockPriceRetrieverResponseForPrices();
+
+        final List<com.marksandspencer.price.domain.mapper.objects.Price> prices = wholesalePrice.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, END_DATE);
+
+
+        assertNotNull(prices);
+        assertThat(prices.size(), is(2));
+    }
+
+    private void mockPriceRetrieverResponseForPrices() {
+        mockPriceRetrieverFactory();
+        when(priceRetriever.getWholesalePrices(productIds, OUTLET_NODE_ID)).thenReturn(Arrays.asList(WHOLESALE_PRICE_1, WHOLESALE_PRICE_2));
     }
 
     private void mockPriceRetrieverFactory() {

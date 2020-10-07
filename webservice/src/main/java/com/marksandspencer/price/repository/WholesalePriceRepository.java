@@ -6,6 +6,8 @@ import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface WholesalePriceRepository extends PagingAndSortingRepository<WholesalePrice, String> {
 
@@ -17,6 +19,9 @@ public interface WholesalePriceRepository extends PagingAndSortingRepository<Who
 
     @Query(value = "{ productId : { $eq: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
     WholesalePrice findByProductIdAndNodeId(String productId, String nodeId);
+
+    @Query("{ productId : { $in: ?0 }, priceHierarchies : { $elemMatch : { nodeId : ?1 } } }")
+    List<WholesalePrice> findByProductIdsAndNodeId(List<String> productIds, String nodeId);
 
 }
 

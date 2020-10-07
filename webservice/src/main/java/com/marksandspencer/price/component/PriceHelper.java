@@ -133,4 +133,7 @@ public class PriceHelper {
 		return wholesaleprice;
 	}
 
+	public List<WholesalePrice> filterWholesalePricesByNodeId(final List<WholesalePrice> priceList, final String nodeId) {
+		return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterWholesalePriceByNodeId(price, nodeId)).collect(Collectors.toList());
+	}
 }

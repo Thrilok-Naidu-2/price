@@ -114,7 +114,7 @@ spring:
       username: esuser
       database: dev-es-0001
       collectionName: Price_I2789_sit4
-      wholesalePriceCollectionName: Price_Wholesale_v20
+      wholesalePriceCollectionName: Price_AveragePrice_Wholesale_v2
       authentication-database: admin
       port: 27017
 primary:

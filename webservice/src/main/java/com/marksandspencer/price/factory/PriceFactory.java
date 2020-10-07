@@ -535,6 +535,16 @@ public class PriceFactory {
         return wholesalePrice;
     }
 
+	public static List<com.marksandspencer.price.domain.mapper.objects.Price> getWholesalePrices() {
+		List<WholesalePrice> wholesalePrices = new ArrayList<>();
+		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+
+		wholesalePrices.add(PriceFactory.getWholesalePrice(PRODUCT1));
+		wholesalePrices.add(PriceFactory.getWholesalePrice(PRODUCT2));
+		wholesalePrices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
+		return mappedPrices;
+	}
+
     public static WholesalePrice getWholeSaleBasicPrice(final String priceId) {
 
         List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();

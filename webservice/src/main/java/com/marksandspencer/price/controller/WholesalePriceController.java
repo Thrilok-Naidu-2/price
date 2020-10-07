@@ -2,10 +2,12 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.service.WholesalePriceService;
 import com.marksandspencer.price.utility.DateUtility;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
 
 
 import java.time.LocalDate;
@@ -25,6 +28,17 @@ public class WholesalePriceController {
     private final WholesalePriceService wholesalePriceService;
 
     private final PriceService priceService;
+
+    @Value("${price.postArticleRequestLimit}")
+    private int postArticleRequestLimit;
+
+    public int getPostArticleRequestLimit() {
+        return postArticleRequestLimit;
+    }
+
+    public void setPostArticleRequestLimit(int postArticleRequestLimit) {
+        this.postArticleRequestLimit = postArticleRequestLimit;
+    }
 
     public WholesalePriceController(WholesalePriceService wholesalePriceService, PriceService priceService) {
         this.wholesalePriceService = wholesalePriceService;
@@ -42,5 +56,24 @@ public class WholesalePriceController {
         }
         DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
         return new ResponseEntity<>(wholesalePriceService.getWholesalePrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
+    }
+
+    @RequestMapping(value = "/v1/wholesalePrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
+    public ResponseEntity getWholesalePriceByProductIdsAndNodeId(@PathVariable  final PriceEnums.Level level,
+                                                                                       @PathVariable final String nodeId,
+                                                                                       @RequestBody final ProductIds productIds,
+                                                                                       @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+                                                                                       @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
+        if (!priceService.isValidNodeId(nodeId, level, Constant.WHOLESALE_PRICE)) {
+            return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid wholesale node ID"), HttpStatus.BAD_REQUEST);
+        }
+
+        if (productIds.getProductIds().size() > getPostArticleRequestLimit()) {
+            return new ResponseEntity<>(new MessageResponse("Number of products in the request exceeds " + getPostArticleRequestLimit()), HttpStatus.BAD_REQUEST);
+        }
+
+        DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
+
+        return new ResponseEntity<>(wholesalePriceService.getWholesalePrices(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
     }
 }

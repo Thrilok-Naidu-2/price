@@ -113,6 +113,12 @@ public abstract class PriceRetriever {
         return wholesalePrice;
     }
 
+    public List<WholesalePrice> getWholesalePrices(final List<String> productIds, final String nodeId) {
+        final List<WholesalePrice> wholesalePriceList = wholesalePriceRepository.findByProductIdsAndNodeId(productIds, nodeId);
+        final List<WholesalePrice> filteredWholesalePriceList = priceHelper.filterWholesalePricesByNodeId(wholesalePriceList, nodeId);
+        return filteredWholesalePriceList;
+    }
+
 
     // new endpoint for Price listing by validfrom date
 
