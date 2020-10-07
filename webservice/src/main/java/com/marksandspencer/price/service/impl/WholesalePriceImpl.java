@@ -72,8 +72,6 @@ public class WholesalePriceImpl implements WholesalePriceService {
             prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
         }
 
-        //handleNullOrEmptyRetailPriceList(prices, nodeId);
-
         prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
 
         return mappedPrices;
@@ -123,6 +121,7 @@ public class WholesalePriceImpl implements WholesalePriceService {
     public WholesalePrice filterPriceByActiveUnitofPrice(final WholesalePrice wholesalePrice) {
         if ( wholesalePrice != null ) {
             final List<PriceHierarchy> priceHierarchies = wholesalePrice.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByActiveStatus(priceHierarchy)).collect(Collectors.toList());
+
             wholesalePrice.setPriceHierarchies(priceHierarchies);
         }
         return wholesalePrice;
