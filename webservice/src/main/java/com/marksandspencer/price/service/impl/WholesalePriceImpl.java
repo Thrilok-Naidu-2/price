@@ -20,6 +20,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -55,6 +56,58 @@ public class WholesalePriceImpl implements WholesalePriceService {
         com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
 
         return mappedPrice;
+    }
+
+    @Override
+    public List<com.marksandspencer.price.domain.mapper.objects.Price> getWholesalePrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
+        final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
+        final List<WholesalePrice> nodePrices = priceRetriever.getWholesalePrices(productIds, nodeId);
+        nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
+        List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+        List<WholesalePrice> prices;
+        if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
+            prices = nodePrices;
+
+        } else {
+            prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+        }
+
+        prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
+
+        return mappedPrices;
+    }
+
+    private boolean hasValidPriceHierarchyByDate(final WholesalePrice price, final LocalDate startDate, final LocalDate endDate) {
+        if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
+            for (PriceHierarchy priceHierarchy : price.getPriceHierarchies()) {
+                return hasValidPriceByUnitOfPrice(startDate, endDate, priceHierarchy);
+            }
+
+        }
+        return true;
+    }
+
+    private boolean hasValidPriceByUnitOfPrice(LocalDate startDate, LocalDate endDate, PriceHierarchy priceHierarchy) {
+        for (PriceByUnitOfPrice priceByUnitOfPrice : priceHierarchy.getPriceByUnitOfPriceList()) {
+            if (hasValidPriceByCurrency(startDate, endDate, priceByUnitOfPrice)) return true;
+        }
+        return false;
+    }
+
+    private boolean hasValidPriceByCurrency(LocalDate startDate, LocalDate endDate, PriceByUnitOfPrice priceByUnitOfPrice) {
+        for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
+            if (hasValidPriceInfo(startDate, endDate, priceByCurrency)) return true;
+        }
+        return false;
+    }
+
+    private boolean hasValidPriceInfo(LocalDate startDate, LocalDate endDate, PriceByCurrency priceByCurrency) {
+        for (PriceInfo priceInfo : priceByCurrency.getPriceInfoList()) {
+            if (isPriceDatingValid(priceInfo, startDate, endDate)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public WholesalePrice filterPriceListByDate(final WholesalePrice wholesalePrice, final LocalDate startDate, final LocalDate endDate) {

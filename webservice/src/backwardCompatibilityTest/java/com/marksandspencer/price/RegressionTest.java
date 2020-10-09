@@ -45,16 +45,19 @@ public class RegressionTest {
 
     private static final String GET_PRICE_BY_PRODUCT_ID = "/api/prices/v1/000000000021002542";
 
-    private static final String GET_WHOLESALE_PRICE_BY_PRODUCT_ID_AND_NODE_ID = "/api/prices/v1/wholesalePrice/000000060186570001/PRICELIST/88";
+    private static final String GET_WHOLESALE_PRICE_BY_PRODUCT_ID_AND_NODE_ID = "/api/prices/v1/wholesalePrice/000000060186570001/PRICELIST/44";
 
     private static final String POST_LAST_RETAIL_PRICE_BY_PRODUCT_ID = "/api/prices/v1/currentRetailPrice/PRICELIST/02";
 
     private static final String POST_PRICES_BY_LEVEL_AND_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/02";
 
+    private static final String POST_WHOLESALE_PRICES_BY_LEVEL_AND_NODE_ID = "/api/prices/v1/wholesalePrice/PRICELIST/44";
+
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     private static final String BODY_POST_PRODUCT_ID_JSON = "{\"productIds\": [\"000000000020001221\",\"000000000020001222\"]}";
 
+    private static final String BODY_POST_PRODUCT_IDS_JSON = "{\"productIds\": [\"000000060186570001\",\"000000060273133001\"]}";
 
     @Autowired
     private PriceConfig priceConfig;
@@ -161,6 +164,15 @@ public class RegressionTest {
     void shouldPostPricesByLevelAndNodeIdBeBackwardsCompatible() throws IOException {
         Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_ID_JSON).post(path + POST_PRICES_BY_LEVEL_AND_NODE_ID);
         Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_ID_JSON).post(primaryHost + POST_PRICES_BY_LEVEL_AND_NODE_ID);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+
+    @Test
+    void shouldPostWholesalePricesByLevelAndNodeIdBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_IDS_JSON).post(path + POST_WHOLESALE_PRICES_BY_LEVEL_AND_NODE_ID);
+        Response primaryResponse = given().config(relaxedValidationConfig).contentType(ContentType.JSON).body(BODY_POST_PRODUCT_IDS_JSON).post(primaryHost + POST_WHOLESALE_PRICES_BY_LEVEL_AND_NODE_ID);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);
