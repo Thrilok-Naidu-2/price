@@ -130,6 +130,10 @@ public class DownstreamIntegrationTest {
 
 	private final String minPriceNodeId = "A9";
 
+	private final String PRODUCT_ID_1 = "123400";
+
+	private final String NODE_ID = Constant.whiteListPriceLists[0];
+
 	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
 	}
@@ -141,7 +145,6 @@ public class DownstreamIntegrationTest {
     private WholesalePrice buildWholeSalePrice() {
         return PriceFactory.getWholesalePrice();
     }
-
 
     private RetailPrice buildStorePrice() {
 		return PriceFactory.getStorePrice(PRODUCT_ID, TEST_NODE_ID);
@@ -204,7 +207,7 @@ public class DownstreamIntegrationTest {
 	public void tearDown() {
 		if (newlyCreatedPrices != null && newlyCreatedPrices.size() > 0) {
 			priceRepository.deleteAll(newlyCreatedPrices);
-            wholesalePriceRepository.delete(wholeSalePrice);
+			wholesalePriceRepository.delete(wholeSalePrice);
 			glnToSapSiteCodeCacheRepository.deleteById(glnToSapSiteCodeCache.getId());
 			cacheLoader.refreshSapSiteCodeToGlnCache();
 		}
@@ -294,6 +297,22 @@ public class DownstreamIntegrationTest {
 		String nodeId = jsonPathEvaluator.get("priceHierarchies[0].nodeId");
 		Assert.assertTrue(nodeId.length() == 13);
 
+	}
+
+	@Test
+	public void postWholesalePrices() {
+		wholeSalePrice.getPriceHierarchies().get(0).setNodeId(NODE_ID);
+		wholesalePriceRepository.save(wholeSalePrice);
+		final String BODY_POST_WHOLESALE_PRICE = "{\"productIds\": [ \"" + PRODUCT_ID_1 + "\" ]}";
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(BODY_POST_WHOLESALE_PRICE)
+				.when()
+				.post(path + V1 + wholesalePriceUri + "PRICELIST/" + NODE_ID)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/post-wholesale-prices.schema.json"));
 	}
 
 }
