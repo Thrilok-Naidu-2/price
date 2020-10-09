@@ -26,6 +26,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import static io.restassured.RestAssured.basic;
@@ -85,13 +86,13 @@ public class WholeSalePriceAcceptanceTest {
 
     private static final String errorMessage = "test error message that should be output in response body";
 
-    private static final String slash = "/";
+    private static final String SLASH = "/";
 
     private static final String PRODUCT_1 = "000000022492447002";
 
     private static final String PRODUCT_2 = "000000000060059727";
 
-    private final List<String> productIds = Arrays.asList(PRODUCT_1, PRODUCT_2);
+    private final List<String> productIds = Collections.unmodifiableList(Arrays.asList(PRODUCT_1, PRODUCT_2));
 
     private static final String POST_PRODUCT_IDS = "{ \"productIds\": [\"" + PRODUCT_1 + "\", \"" + PRODUCT_2 + "\"]}";
 
@@ -117,7 +118,7 @@ public class WholeSalePriceAcceptanceTest {
     public void setup() {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
-        wholeSalePricePath = baseUrl + port + priceServiceUri + wholesaleServiceUri + productId + slash + level + slash + nodeId;
+        wholeSalePricePath = baseUrl + port + priceServiceUri + wholesaleServiceUri + productId + SLASH + level + SLASH + nodeId;
         when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }
 
@@ -132,7 +133,7 @@ public class WholeSalePriceAcceptanceTest {
 
     @Test
     public void shouldThrowNoPriceFoundExceptionForWholesale() {
-        wholeSalePricePath1 = baseUrl + port + priceServiceUri + wholesaleServiceUri + InvalidProductId + slash + level + slash + nodeId;
+        wholeSalePricePath1 = baseUrl + port + priceServiceUri + wholesaleServiceUri + InvalidProductId + SLASH + level + SLASH + nodeId;
         when(mockWholesalePriceService.getWholesalePrice(InvalidProductId, PriceEnums.Level.PRICELIST, nodeId, null, null)).thenThrow(new NoPriceFoundException(errorMessage));
 
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
@@ -143,7 +144,7 @@ public class WholeSalePriceAcceptanceTest {
 
     @Test
     public void shouldGetWholesalePrices() {
-        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + slash + nodeId;
+        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + SLASH + nodeId;
         when(mockWholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, null))
                 .thenReturn(PriceFactory.getWholesalePrices());
         given().config(relaxedValidationConfig)
@@ -159,7 +160,7 @@ public class WholeSalePriceAcceptanceTest {
 
     @Test
     public void shouldGetWholesalePricesByStartDateAndEndDate() {
-        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + slash + nodeId + "?startDate=" + START_DATE + "&endDate=" + END_DATE;
+        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + SLASH + nodeId + "?startDate=" + START_DATE + "&endDate=" + END_DATE;
         when(mockWholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, END_DATE))
                 .thenReturn(PriceFactory.getWholesalePrices());
         given().config(relaxedValidationConfig)
@@ -177,7 +178,7 @@ public class WholeSalePriceAcceptanceTest {
 
     @Test
     public void shouldGetWholesalePricesByStartDate() {
-        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + slash + nodeId + "?startDate=" + START_DATE;
+        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + SLASH + nodeId + "?startDate=" + START_DATE;
         when(mockWholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, START_DATE, null))
                 .thenReturn(PriceFactory.getWholesalePrices());
         given().config(relaxedValidationConfig)
@@ -194,7 +195,7 @@ public class WholeSalePriceAcceptanceTest {
 
     @Test
     public void shouldGetWholesalePricesByEndDate() {
-        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + slash + nodeId + "?endDate=" + END_DATE;
+        final String path = baseUrl + port + priceServiceUri + wholesaleServiceUri + level + SLASH + nodeId + "?endDate=" + END_DATE;
         when(mockWholesalePriceService.getWholesalePrices(productIds, PriceEnums.Level.PRICELIST, nodeId, null, END_DATE))
                 .thenReturn(PriceFactory.getWholesalePrices());
         given().config(relaxedValidationConfig)
