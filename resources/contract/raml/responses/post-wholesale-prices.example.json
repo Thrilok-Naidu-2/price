@@ -1,0 +1,74 @@
+[
+  {
+    "productId": "000000000010008565",
+    "priceHierarchies": [
+      {
+        "level": "PRICELIST",
+        "nodeId": "88",
+        "priceByCurrency": [
+          {
+            "currency": "GBP",
+            "priceInfoList": [
+              {
+                "validFrom": "2015-03-10",
+                "validTo": "2020-03-10",
+                "unitOfPrice": "EA",
+                "markdownIndicator": false,
+                "conditionType": "Retail",
+                "conditionTypeSap": "VKP0",
+                "amount": "60.00",
+                "unitQty": 1
+              },
+              {
+                "validFrom": "2020-03-11",
+                "validTo": "9999-12-31",
+                "unitOfPrice": "EA",
+                "markdownIndicator": false,
+                "conditionType": "Retail",
+                "conditionTypeSap": "VKP0",
+                "amount": "65.00",
+                "unitQty": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "productId": "000000000010009125",
+    "priceHierarchies": [
+      {
+        "level": "PRICELIST",
+        "nodeId": "88",
+        "priceByCurrency": [
+          {
+            "currency": "GBP",
+            "priceInfoList": [
+              {
+                "validFrom": "2015-05-14",
+                "validTo": "2020-05-13",
+                "unitOfPrice": "EA",
+                "markdownIndicator": false,
+                "conditionType": "Retail",
+                "conditionTypeSap": "VKP0",
+                "amount": "21.67",
+                "unitQty": 1
+              },
+              {
+                "validFrom": "2020-05-14",
+                "validTo": "9999-12-31",
+                "unitOfPrice": "EA",
+                "markdownIndicator": false,
+                "conditionType": "Retail",
+                "conditionTypeSap": "VKP0",
+                "amount": "12.48",
+                "unitQty": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
