@@ -91,23 +91,23 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     }
 
     private void putDataInidocsListFromSap(I0882Message.MdInterfaceItem mdInterfaceItem, List<JsonMetaData> idocsListFromSap) {
-
-        mdInterfaceItem.getMdArtticles().stream().forEach( item -> {
-            JsonMetaData jsonMetaData = new JsonMetaData();
-            jsonMetaData.setIdocNumber(mdInterfaceItem.getiDocNum());
-            jsonMetaData.setArticleNumber(ofNullable(item.getArticleNumber()).map(articleNumber -> articleNumber.get(0)).orElse(null));
-            idocsListFromSap.add(jsonMetaData); } );
-
+        if ( mdInterfaceItem.getMdArtticles() != null) {
+            mdInterfaceItem.getMdArtticles().stream().forEach( item -> {
+                JsonMetaData jsonMetaData = new JsonMetaData();
+                jsonMetaData.setIdocNumber(mdInterfaceItem.getiDocNum());
+                jsonMetaData.setArticleNumber(ofNullable(item.getArticleNumber()).map(articleNumber -> articleNumber.get(0)).orElse(null));
+                idocsListFromSap.add(jsonMetaData); } );
+        }
     }
 
     private void putDataInidocsListFromMongo(PriceQueryResultSet priceQueryResultSet, List<JsonMetaData> idocsListFromMongo) {
-
-        priceQueryResultSet.getProductId().stream().forEach( item -> {
-            JsonMetaData jsonMetaData = new JsonMetaData();
-            jsonMetaData.setIdocNumber(priceQueryResultSet.getIdocNumber());
-            jsonMetaData.setArticleNumber(item);
-            idocsListFromMongo.add(jsonMetaData); } );
-
+        if ( priceQueryResultSet.getProductId() != null) {
+            priceQueryResultSet.getProductId().stream().forEach( item -> {
+                JsonMetaData jsonMetaData = new JsonMetaData();
+                jsonMetaData.setIdocNumber(priceQueryResultSet.getIdocNumber());
+                jsonMetaData.setArticleNumber(item);
+                idocsListFromMongo.add(jsonMetaData); } );
+        }
     }
 
     private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface , Instant startTime, Instant endTime, DataIntegrityResult dataIntegrityResult) {
