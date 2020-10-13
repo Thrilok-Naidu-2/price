@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, if where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM. Note changing to a date range, is a breaking change. This derived UoM value is used to selectthe records in case multiple UoMs are present.",
+	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, if where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM. Note changing to a date range, is a breaking change. This derived UoM value is used to selectthe records in case multiple UoMs are present. 13/10/2020 Included TPR type TPR Type Description and was price",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -59,6 +59,11 @@
 						"type": "string",
 						"maxLength": 12
 					},
+					"foodsLastRetailPrice":{
+		  "description": "Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I0020 payload/price/priceByCurrency/priceInfo/foodsLastRetailPrice for the currency",
+		  "type": "string",
+		  "maxLength": 12
+               },
 					"averageAmount": {
 						"description": "Only populated for a catchweight product. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/Article/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/Article/UOM/OrderToBaseUnitDenom, to max 2 decimal places",
 						"type": "string"
@@ -94,7 +99,35 @@
 		"promotion": {
 			"description": "ID of a promotion if the current price is set by a promotional TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion",
 			"type": "string"
-		}
+		},
+		 "promotionDescription":{  
+         "description":"Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 payload/price/priceByCurrency/priceInfoList/promotionDescription",
+         "type":"string"
+      },
+      "tprType":{  
+         "description":"Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I0020 payload/price/priceByCurrency/priceInfoList/tprType",
+         "type":"string",
+         "enum":[  
+            "0001",
+            "0002",
+            "0003",
+            "0004",
+            "NotDefined"
+
+         ]
+      },
+      "tprDescription":{  
+         "description":"Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by I0020 payload/price/priceByCurrency/priceInfoList/tprDescription",
+         "type":"string",
+         "enum":[  
+            "ExtraFree",
+            "GenuineTPR",
+            "FixedPrice",
+            "ReducedtoClear",
+            "NotDefined"
+
+         ]
+      }
 	},
 	"required": [
 		"productId",
