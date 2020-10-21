@@ -3,8 +3,8 @@
 #
 # Previous tag:
 # 25-MAR-2020 Sara Price Api-console new version roll out
-# 1.0.160
+# 1.0.162
 # Date   Name	Reason
-# 03-SEPT-2020 Sara Price Api-console updated for new dataextract endpoint for Retail Price to exclude TPRs
+# 21-OCT-2020 Sara    Moving ESS-1260: New endpoint for Wholesale price service allowing Multiple products
 # Deploy tag:
-1.0.162
+1.0.163
