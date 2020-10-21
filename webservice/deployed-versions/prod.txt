@@ -2,9 +2,9 @@
 ## Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 #
 # Previous tag:
-# 1.0.582
+# 1.0.587
 # Date		     Name		  Reason
-# 08-Apr-2020  Nithin	  Moving MFS-3900,MFS-4373,MFS-3443
+# 21-Oct-2020  Sara	  Moving ESS-1260: New endpoint for Wholesale price service allowing Multiple products
 # Deploy tag:
-1.0.587
+1.0.594
 
