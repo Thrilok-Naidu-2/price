@@ -72,6 +72,7 @@ public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTes
     // <-----VKA0----->
     public void shouldProcessVka0PriceForTprWithWasPrice() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_VKA0_TPR);
+
         processMessages();
 
         expect(ConditionTypePriceFactory.buildSingleVka0PriceForTprWithWasPrice());
