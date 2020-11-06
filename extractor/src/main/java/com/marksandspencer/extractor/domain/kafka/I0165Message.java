@@ -309,6 +309,10 @@ public class I0165Message implements PriceMessage {
 			return conditionPricingUnit;
 		}
 
+		public String getFoodsLastRetailPrice() {
+			return null;
+		}
+
 		public String getCurrencyKey() {
 			return currencyCode;
 		}

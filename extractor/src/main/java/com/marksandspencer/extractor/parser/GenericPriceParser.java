@@ -232,6 +232,10 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 						if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {
 							priceInfo = setAverageAmountForCatchweightProduct(uom, conditionValue, priceInfo);
 						}
+						String foodsLastRetailPriceStr = conditionValue.getFoodsLastRetailPrice();
+						if (foodsLastRetailPriceStr != null ) {
+							priceInfo.setFoodsLastRetailPrice(new BigDecimal(foodsLastRetailPriceStr));
+						}
 						priceInfoList.add(priceInfo);
 					}
 				}

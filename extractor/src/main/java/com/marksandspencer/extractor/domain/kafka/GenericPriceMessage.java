@@ -159,10 +159,10 @@ public class GenericPriceMessage implements PriceMessage {
         @XStreamAlias("PromotionDescription")
         private String promotionDescription;
 
-        @XStreamAlias("TprDescription")
+        @XStreamAlias("TPRTypeDescription")
         private String tprDescription;
 
-        @XStreamAlias("TprType")
+        @XStreamAlias("TPRTypeCode")
         private String tprType;
 
         public String getConditionType() {
@@ -263,6 +263,9 @@ public class GenericPriceMessage implements PriceMessage {
         @XStreamAlias("Quantity")
         private String quantity;
 
+        @XStreamAlias("FoodsLastRetailPrice")
+        private String foodsLastRetailPrice;
+
         public String getAmount() {
             return amount;
         }
@@ -287,6 +290,13 @@ public class GenericPriceMessage implements PriceMessage {
             this.quantity = quantity;
         }
 
+        public String getFoodsLastRetailPrice() {
+            return foodsLastRetailPrice;
+        }
+
+        public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+            this.foodsLastRetailPrice = foodsLastRetailPrice;
+        }
     }
 
     public static class Payload {
