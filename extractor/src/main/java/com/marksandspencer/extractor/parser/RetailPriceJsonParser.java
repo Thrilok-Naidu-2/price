@@ -30,8 +30,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static java.util.Optional.ofNullable;
-
 @Component
 @Qualifier("RetailPriceJson")
 public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGenericPriceParser<T> {
