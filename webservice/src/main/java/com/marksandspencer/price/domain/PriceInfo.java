@@ -83,10 +83,10 @@ public class PriceInfo {
     private String promotionDescription;
 
     @JsonProperty
-    private PriceEnums.TprType tprType;
+    private String tprType;
 
     @JsonProperty
-    private PriceEnums.TprDescription tprDescription;
+    private String tprDescription;
 
     @JsonProperty
     @Field(value = "foodsLastRetailPrice")
@@ -188,19 +188,19 @@ public class PriceInfo {
         this.promotionDescription = promotionDescription;
     }
 
-    public PriceEnums.TprType getTprType() {
+    public String getTprType() {
         return tprType;
     }
 
-    public void setTprType(PriceEnums.TprType tprType) {
+    public void setTprType(String tprType) {
         this.tprType = tprType;
     }
 
-    public PriceEnums.TprDescription getTprDescription() {
+    public String getTprDescription() {
         return tprDescription;
     }
 
-    public void setTprDescription(PriceEnums.TprDescription tprDescription) {
+    public void setTprDescription(String tprDescription) {
         this.tprDescription = tprDescription;
     }
 

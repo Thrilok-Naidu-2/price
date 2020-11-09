@@ -8,4 +8,6 @@ public interface PriceConditionValue {
 
     String getQuantity();
 
+    String getFoodsLastRetailPrice();
+
 }

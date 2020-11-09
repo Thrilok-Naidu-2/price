@@ -295,8 +295,8 @@ public class PriceFactory {
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setMarkdownIndicator(false);
 		priceInfo.setUnitQty(0);
-		priceInfo.setTprDescription(PriceEnums.TprDescription.GENUINE_TPR.value());
-		priceInfo.setTprType(PriceEnums.TprType.TPR_0001.value());
+		priceInfo.setTprDescription("GenuineTPR");
+		priceInfo.setTprType("0001");
 		priceInfo.setFoodsLastRetailPrice("20");
 
 		final ArrayList<PriceInfo> priceInfoList = new ArrayList();
