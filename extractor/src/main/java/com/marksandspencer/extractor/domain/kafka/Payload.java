@@ -218,11 +218,11 @@ public class Payload {
 
 		@JsonProperty("tprType")
 		@JsonPropertyDescription("Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprType")
-		private PriceEnums.TprType tprType;
+		private String tprType;
 
 		@JsonProperty("tprDescription")
 		@JsonPropertyDescription("Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/tprDescription")
-		private PriceEnums.TprDescription tprDescription;
+		private String tprDescription;
 
 		@JsonProperty("promotionDescription")
 		@JsonPropertyDescription("Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/promotionDescription")
@@ -303,19 +303,19 @@ public class Payload {
 			this.promotion = promotion;
 		}
 
-		public PriceEnums.TprType getTprType() {
+		public String getTprType() {
 			return tprType;
 		}
 
-		public void setTprType(PriceEnums.TprType tprType) {
+		public void setTprType(String tprType) {
 			this.tprType = tprType;
 		}
 
-		public PriceEnums.TprDescription getTprDescription() {
+		public String getTprDescription() {
 			return tprDescription;
 		}
 
-		public void setTprDescription(PriceEnums.TprDescription tprDescription) {
+		public void setTprDescription(String tprDescription) {
 			this.tprDescription = tprDescription;
 		}
 

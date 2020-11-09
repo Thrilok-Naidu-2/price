@@ -62,10 +62,10 @@ public class LastRetailPrice extends Price {
 	private String promotionDescription;
 
 	@JsonProperty
-	private PriceEnums.TprType tprType;
+	private String tprType;
 
 	@JsonProperty
-	private PriceEnums.TprDescription tprDescription;
+	private String tprDescription;
 
 	public String getProductId() {
 		return productId;
@@ -140,22 +140,22 @@ public class LastRetailPrice extends Price {
 	}
 
 	@Override
-	public PriceEnums.TprType getTprType() {
+	public String getTprType() {
 		return tprType;
 	}
 
 	@Override
-	public void setTprType(PriceEnums.TprType tprType) {
+	public void setTprType(String tprType) {
 		this.tprType = tprType;
 	}
 
 	@Override
-	public PriceEnums.TprDescription getTprDescription() {
+	public String getTprDescription() {
 		return tprDescription;
 	}
 
 	@Override
-	public void setTprDescription(PriceEnums.TprDescription tprDescription) {
+	public void setTprDescription(String tprDescription) {
 		this.tprDescription = tprDescription;
 	}
 

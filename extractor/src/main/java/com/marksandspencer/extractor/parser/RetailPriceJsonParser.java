@@ -291,8 +291,8 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
 						priceInfo.setFoodsLastRetailPrice(new BigDecimal(foodsLastRetailPriceStr));
 
 					}
-					priceInfo.setTprType(ofNullable(priceInfoMsg.getTprType()).map(PriceEnums.TprType::toString).orElse(null));
-					priceInfo.setTprDescription(ofNullable(priceInfoMsg.getTprDescription()).map(PriceEnums.TprDescription::toString).orElse(null));
+					priceInfo.setTprType(priceInfoMsg.getTprType());
+					priceInfo.setTprDescription(priceInfoMsg.getTprDescription());
 //                        if (isCatchweightProduct && priceInfoMsg.getUnitOfPrice().equals(PriceEnums.UnitOfPrice.KGM.value())) {
 //                            priceInfo.setAverageAmount(priceInfoMsg.getAverageAmount());
 //                        }

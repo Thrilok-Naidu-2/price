@@ -60,8 +60,8 @@ public class PriceInfoFactory {
         priceInfo.setMarkdownIndicator(false);
         priceInfo.setPromotion("0500033780");
         priceInfo.setAverageAmount("120.3");
-        priceInfo.setTprType(PriceEnums.TprType.TPR_0004);
-        priceInfo.setTprDescription(PriceEnums.TprDescription.EXTRA_FREE);
+        priceInfo.setTprType("0004");
+        priceInfo.setTprDescription("ExtraFree");
         priceInfo.setPromotionDescription("PromotionDescription");
         return priceInfo;
     }
@@ -90,8 +90,8 @@ public class PriceInfoFactory {
         priceInfo3.setMarkdownIndicator(false);
         priceInfo3.setPromotion("0500033780");
         priceInfo3.setAverageAmount("120.3");
-        priceInfo3.setTprType(PriceEnums.TprType.TPR_0004);
-        priceInfo3.setTprDescription(PriceEnums.TprDescription.EXTRA_FREE);
+        priceInfo3.setTprType("0004");
+        priceInfo3.setTprDescription("ExtraFree");
         priceInfo3.setFoodsLastRetailPrice("20");
         priceInfo3.setPromotionDescription("PromotionDescription");
         return priceInfo3;
