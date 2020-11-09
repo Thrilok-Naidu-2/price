@@ -58,9 +58,9 @@ class WebTests(TaskSet):
             retailPriceListNodelds), data=json.dumps({"productIds": retailPriceListproductIds}), name="/api/prices/v1/retailPrice/[level]/[nodeId]")
 
     @task(5)
-        def get_wholesale_price_details_post_ids(self):
-            lib.post_http_request(self.client, url="/api/prices/v1/wholesalePrice/PRICELIST/" + random.choice(
-                wholesalePriceListNodeIds), data=json.dumps({"productIds": retailPriceListproductIds}), name="/api/prices/v1/wholesalePrice/[level]/[nodeId]")
+    def get_wholesale_price_details_post_ids(self):
+        lib.post_http_request(self.client, url="/api/prices/v1/wholesalePrice/PRICELIST/" + random.choice(
+            wholesalePriceListNodeIds), data=json.dumps({"productIds": retailPriceListproductIds}), name="/api/prices/v1/wholesalePrice/[level]/[nodeId]")
 
     @task(10)
     def admin_label_get_ids(self):
