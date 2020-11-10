@@ -38,7 +38,19 @@ public class PriceInfo {
 	private String promotion;
 
 	@JsonProperty
+	private String promotionDescription;
+
+	@JsonProperty
+	private String tprType;
+
+	@JsonProperty
+	private String tprDescription;
+
+	@JsonProperty
 	private String averageAmount;
+
+	@JsonProperty
+	private BigDecimal foodsLastRetailPrice;
 
 	public LocalDate getValidFrom() {
 		return validFrom;
@@ -120,6 +132,38 @@ public class PriceInfo {
 		this.averageAmount = averageAmount;
 	}
 
+	public String getPromotionDescription() {
+		return promotionDescription;
+	}
+
+	public void setPromotionDescription(final String promotionDescription) {
+		this.promotionDescription = promotionDescription;
+	}
+
+	public String getTprType() {
+		return tprType;
+	}
+
+	public void setTprType(final String tprType) {
+		this.tprType = tprType;
+	}
+
+	public String getTprDescription() {
+		return tprDescription;
+	}
+
+	public void setTprDescription(final String tprDescription) {
+		this.tprDescription = tprDescription;
+	}
+
+	public BigDecimal getFoodsLastRetailPrice() {
+		return foodsLastRetailPrice;
+	}
+
+	public void setFoodsLastRetailPrice(final BigDecimal foodsLastRetailPrice) {
+		this.foodsLastRetailPrice = foodsLastRetailPrice;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceInfo{"
@@ -132,7 +176,11 @@ public class PriceInfo {
 				+ ", amount='" + amount.toString() + '\''
 				+ ", unitQty='" + unitQty + '\''
 				+ ", promotion='" + promotion + '\''
+				+ ", promotionDescription='" + promotionDescription + '\''
+				+ ", tprType='" + tprType + '\''
+				+ ", tprDescription='" + tprDescription + '\''
 				+ ", averageAmount='" + averageAmount + '\''
+				+ ", foodsLastRetailPrice='" + foodsLastRetailPrice + '\''
 				+ '}';
 	}
 
@@ -153,7 +201,11 @@ public class PriceInfo {
 				.append(amount, priceInfo.amount)
 				.append(unitQty, priceInfo.unitQty)
 				.append(promotion, priceInfo.promotion)
+				.append(promotionDescription, priceInfo.promotionDescription)
+				.append(tprType, priceInfo.tprType)
+				.append(tprDescription, priceInfo.tprDescription)
 				.append(averageAmount, priceInfo.averageAmount)
+				.append(foodsLastRetailPrice, priceInfo.foodsLastRetailPrice)
 				.isEquals();
 	}
 
@@ -168,7 +220,11 @@ public class PriceInfo {
 				.append(amount)
 				.append(unitQty)
 				.append(promotion)
+				.append(promotionDescription)
+				.append(tprType)
+				.append(tprDescription)
 				.append(averageAmount)
+				.append(foodsLastRetailPrice)
 				.toHashCode();
 	}
 }
