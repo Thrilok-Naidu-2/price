@@ -220,6 +220,9 @@ public class PriceInfo {
 				.append(amount)
 				.append(unitQty)
 				.append(promotion)
+				.append(promotionDescription)
+				.append(tprType)
+				.append(tprDescription)
 				.append(averageAmount)
 				.append(foodsLastRetailPrice)
 				.toHashCode();
