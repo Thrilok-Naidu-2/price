@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, if where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM. Note changing to a date range, is a breaking change. This derived UoM value is used to select the records in case multiple UoMs are present.13/10/2020 Included TPR type TPR Type Description and was price 02/11/2020 : As part of ECS Project , Included WAS Price at UOMCondition Value level, TPR type , TPR Type Description and Promotion description at Promotion ID level, Removed enum values of TPR type , TPR Type Description",
+	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, if where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM. Note changing to a date range, is a breaking change. This derived UoM value is used to select the records in case multiple UoMs are present.13/10/2020 Included TPR type TPR Type Description and was price 02/11/2020 : As part of ECS Project , Included WAS Price at UOMCondition Value level, TPR type , TPR Type Description and Promotion description at Promotion ID level, Removed enum values of TPR type , TPR Type Description 12/11/2020 : Max Lengths of UnitQty , Amount , FoodsLastRetailPrice ",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -52,7 +52,7 @@
 					"amount": {
 						"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency, and where UoM refers to the values used in unitOfPrice",
 						"type": "string",
-						"maxLength": 12
+						"maxLength": 20
 					},
 					"lastFullPrice": {
 						"description": "Only set if the markdownIndicator is true. This is the last VKP0 price previous to the markdown flag being set. Note 1) price change occur whilst in markdown, so it is not always the previous price. 2) limited to VKP0 3) gets reset if the markdown indicator is removed, as this will be required for outlets",
@@ -62,7 +62,7 @@
 					"foodsLastRetailPrice": {
 						"description": "Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I0020 payload/price/priceByCurrency/priceInfo/foodsLastRetailPrice for the currency",
 						"type": "string",
-						"maxLength": 12
+						"maxLength": 13
 					},
 					"averageAmount": {
 						"description": "Only populated for a catchweight product. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/Article/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/Article/UOM/OrderToBaseUnitDenom, to max 2 decimal places",
@@ -71,7 +71,7 @@
 					"unitQty": {
 						"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/ConditionPricingUnit for the currency, and where UoM refers to the values used in unitOfPrice",
 						"type": "string",
-						"maxLength": 5
+						"maxLength": 10
 					}
 				},
 				"required": [
