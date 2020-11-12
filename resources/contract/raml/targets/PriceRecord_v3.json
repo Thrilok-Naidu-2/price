@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Target Price contract V1.1 09/11/2020 Addition of 4 new fields FoodsLastRetailPrice,TPRType , TPRTypeDescription , Promotion Description ",
+	"description": "Target Price contract V1.1 09/11/2020 Addition of 4 new fields FoodsLastRetailPrice,TPRType , TPRTypeDescription , Promotion Description 12/112020 V1.1 Max Length for Amount , FoodsLastRetailPrice and UNitQuantity is changed in line with CDF MnS_AssortmentList_1.3.xsd ",
 	"type": "object",
 	"properties": {
 		"price": {
@@ -71,12 +71,12 @@
 													"amount": {
 														"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency",
 														"type": "string",
-														"maxLength": 12
+														"maxLength": 20
 													},
 													"unitQty": {
 														"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit for the currency",
 														"type": "string",
-														"maxLength": 5
+														"maxLength": 10
 													},
 													"averageAmount": {
 														"description": "Only populated for a catchweight product (where the productID in the product service cache defines catchweightType = Catchweight) and where unitOfPrice = KGM. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/Article/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/Article/UOM/OrderToBaseUnitDenom, to max 2 decimal places",
