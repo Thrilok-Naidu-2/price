@@ -2,10 +2,11 @@ package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class PriceTypeValidatorTest {
 
@@ -71,10 +72,14 @@ public class PriceTypeValidatorTest {
         assertFalse(priceTypeValidator.isValidPriceRequest(priceRequest));
     }
 
-    @Test(expected = RuntimeException.class)
+    @Test
     public void shouldThrowExceptionWhenValidatingInvalidGroup() {
-        final PriceRequest priceRequest = buildPriceRequest(NODE_ID_RETAIL, null);
-        priceTypeValidator.isValidPriceRequest(priceRequest);
+
+        Assertions.assertThrows(RuntimeException.class, () -> {
+            final PriceRequest priceRequest = buildPriceRequest(NODE_ID_RETAIL, null);
+            priceTypeValidator.isValidPriceRequest(priceRequest);
+        });
+
     }
 
     private PriceRequest buildPriceRequest(final String nodeId, final PriceEnums.Group group) {

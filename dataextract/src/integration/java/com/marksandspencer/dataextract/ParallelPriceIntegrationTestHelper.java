@@ -31,8 +31,8 @@ import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static org.hamcrest.CoreMatchers.is;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 @Component
 public class ParallelPriceIntegrationTestHelper {
@@ -234,7 +234,7 @@ public class ParallelPriceIntegrationTestHelper {
 
         JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON);
 
-        assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+        assertTrue(jsonSchemaValidator.matches(content), "Expected schema to validate json");
 
         return content;
     }
@@ -257,7 +257,7 @@ public class ParallelPriceIntegrationTestHelper {
 
         JsonSchemaValidator jsonSchemaValidator = JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_PRICELISTBYSTARTDATE_CONTENT_SCHEMA_JSON);
 
-        assertTrue("Expected schema to validate json", jsonSchemaValidator.matches(content));
+        assertTrue(jsonSchemaValidator.matches(content), "Expected schema to validate json");
 
         return content;
     }

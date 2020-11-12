@@ -4,11 +4,11 @@ import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingCo
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -17,16 +17,16 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class DataExtractStatusHelperTest {
 
     private static final Instant EXTRACT_TIME = Instant.now().truncatedTo(ChronoUnit.MILLIS);
@@ -55,7 +55,7 @@ public class DataExtractStatusHelperTest {
 
     private String transactionId = "ee234847m89f";
 
-    @Before
+    @BeforeEach
     public void setup() {
         dataExtractStatusHelper = new DataExtractStatusHelper(dataExtractStatusRepository, extractTimeUtils, EXTRACT_NAME, parallelExtractProcessingConfig);
     }

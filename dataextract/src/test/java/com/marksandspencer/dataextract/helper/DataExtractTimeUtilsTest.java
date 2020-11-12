@@ -2,12 +2,12 @@ package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -17,7 +17,7 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class DataExtractTimeUtilsTest {
 
     private static final int EXTRACT_INTERVAL = 5;
@@ -40,7 +40,7 @@ public class DataExtractTimeUtilsTest {
     @InjectMocks
     private DataExtractTimeUtils dataExtractTimeUtils;
 
-    @Before
+    @BeforeEach
     public void setup() {
         when(processingConfig.getExtractInterval()).thenReturn(EXTRACT_INTERVAL);
         when(processingConfig.getEstimatedTimeToCreateInSec()).thenReturn(TIME_TO_CREATE_SEC);

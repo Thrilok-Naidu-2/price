@@ -10,12 +10,12 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.AciHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import org.hamcrest.collection.IsMapContaining;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.HashMap;
@@ -27,7 +27,7 @@ import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.when;
 
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class AciHelperTest {
 
     @Mock
@@ -98,7 +98,7 @@ public class AciHelperTest {
 
     private final String transactionId = "1a32f58930o";
 
-    @Before
+    @BeforeEach
     public void setUp() {
         priceRequest = new PriceRequest();
         aciEnvironmentVariable = new HashMap<String , String>();

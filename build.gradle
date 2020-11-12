@@ -189,6 +189,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         testCompile 'org.junit.jupiter:junit-jupiter-api:5.2.0'
         testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
         testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
+        testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '3.3.3'
     }
 
         // not stack
