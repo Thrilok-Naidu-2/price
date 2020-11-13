@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.json.conditiontype;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.TestPropertySource;
 

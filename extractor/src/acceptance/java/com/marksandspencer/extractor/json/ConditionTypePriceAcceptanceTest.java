@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.json;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
 
 @TestPropertySource(properties = {

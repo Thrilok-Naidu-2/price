@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.factory.messages.assembler.store.I0165MessageAssembly;
 import com.marksandspencer.extractor.factory.price.StorePriceFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 
 

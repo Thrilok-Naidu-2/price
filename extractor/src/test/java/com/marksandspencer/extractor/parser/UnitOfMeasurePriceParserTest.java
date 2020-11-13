@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest {
 

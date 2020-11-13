@@ -20,11 +20,11 @@ import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -35,7 +35,7 @@ import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,7 +49,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
@@ -112,7 +112,7 @@ public abstract class AbstractPriceAcceptanceTest {
 
 	private final String TEST_SAP_SITE_CODE = PriceValues.STORE_ID;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchUrl", "");
@@ -124,7 +124,7 @@ public abstract class AbstractPriceAcceptanceTest {
 	}
 
 	// Use this when testing in embedded mongo to put values into the lookup collection
-	@Before
+	@BeforeEach
 	public void setUpBeforeTest() throws Exception {
 		mockReferenceData();
 		glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
@@ -135,7 +135,7 @@ public abstract class AbstractPriceAcceptanceTest {
 		cacheLoader.refreshProductCatchweightCache();
 	}
 
-	@After
+	@AfterEach
 	public void teardown() {
 		priceRepository.deleteById(articleNo);
 		priceRepository.deleteById(PriceValues.ARTICLE_NUMBER1);

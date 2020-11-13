@@ -12,8 +12,8 @@ import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import com.marksandspencer.price.service.impl.WholesalePriceImpl;
 import io.restassured.http.ContentType;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -77,7 +77,7 @@ public class WholeSalePriceControllerTest {
 
     WholesalePriceController wholesalePriceController = new WholesalePriceController(wholesalePriceService, priceService);
 
-    @Before
+    @BeforeEach
     public void setup() {
         wholesalePriceController.setPostArticleRequestLimit(200);
         final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(wholesalePriceController).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());

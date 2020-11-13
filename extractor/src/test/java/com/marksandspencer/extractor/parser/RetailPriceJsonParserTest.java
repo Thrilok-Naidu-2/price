@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class RetailPriceJsonParserTest extends AbstractRetailPriceParserTest {
 

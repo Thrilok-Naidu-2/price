@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.json.conditiontype;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
 
 @TestPropertySource(properties = {
@@ -21,7 +21,7 @@ public class DeactivatedTprProcessingAcceptanceTest extends AbstractPriceAccepta
     private static final String FILENAME_PRICES_SECOND_DEACTIVATED_TPR = BASE_DIRECTORY + SUB_DIRECTORY + "/second-deactivated-tpr.json";
 
 
-    @Before
+    @BeforeEach
     public void setup() {
         final Price price = ConditionTypePriceFactory.buildPricesForDeactivatedTpr();
         priceRepository.save(price);

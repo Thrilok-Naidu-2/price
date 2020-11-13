@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class ConditionTypePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 

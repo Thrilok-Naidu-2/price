@@ -9,8 +9,8 @@ import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;
 import com.marksandspencer.price.service.AdminPriceService;
 import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -74,7 +74,7 @@ public class AdminPriceControllerTest {
     private static final String EVENT_UPDATE_ERROR_MESSAGE = "Error occurred while processing the admin price label update request";
 
 
-    @Before
+    @BeforeEach
     public void setup() {
         final MockMvcBuilder mocMvcBuilder = MockMvcBuilders.standaloneSetup(new AdminPriceController(adminPriceService)).setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mocMvcBuilder);

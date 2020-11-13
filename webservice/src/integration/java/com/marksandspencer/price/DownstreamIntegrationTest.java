@@ -24,9 +24,9 @@ import io.restassured.response.Response;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.ClassRule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -163,7 +163,7 @@ public class DownstreamIntegrationTest {
 	private static final String TEST_LEVEL = "STORE";
 
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
 		Map<String, Object> props = new HashMap<>();
@@ -203,7 +203,7 @@ public class DownstreamIntegrationTest {
         cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 
-	@After
+	@AfterEach
 	public void tearDown() {
 		if (newlyCreatedPrices != null && newlyCreatedPrices.size() > 0) {
 			priceRepository.deleteAll(newlyCreatedPrices);
@@ -295,7 +295,7 @@ public class DownstreamIntegrationTest {
 				.get(path + V1 + PRODUCT_ID);
 		JsonPath jsonPathEvaluator = response.jsonPath();
 		String nodeId = jsonPathEvaluator.get("priceHierarchies[0].nodeId");
-		Assert.assertTrue(nodeId.length() == 13);
+		Assertions.assertTrue(nodeId.length() == 13);
 
 	}
 

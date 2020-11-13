@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.outofsequence;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
 
 /* This class includes test scenarios which involve receiving messages with price history and one without history interchangeably.
@@ -37,7 +37,7 @@ public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPrice
 	£28 08 - 09 Mar
 	£38 10 - EOT
 	*/
-	@Before
+	@BeforeEach
 	public void setup() throws Exception {
 		mockPriceData();
 	}
