@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.processor;
 
 
-import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.price.JsonMetaData;
@@ -25,7 +24,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static java.util.Optional.ofNullable;
 
 @Component
 @Qualifier("PriceDataIntegrityProcessor")
@@ -57,10 +55,8 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     @Override
     public DataIntegrityResult getDataIntegrityJsonResult(I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime) {
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
-        if (InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())) {
-            final I0882Message.MdArticleStats articleStatus = mdInterface.getMdArticleStatus();
-            reconcileJsonIDocDetails(mdInterface, startTime, endTime, dataIntegrityResult);
-        }
+        final I0882Message.MdArticleStats articleStatus = mdInterface.getMdArticleStatus();
+        reconcileJsonIDocDetails(mdInterface, startTime, endTime, dataIntegrityResult);
         return dataIntegrityResult;
     }
 
@@ -87,26 +83,23 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         dataIntegrityResult.setConditionTypeInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getConditionType()).distinct().collect(Collectors.toList()));
         dataIntegrityResult.setUomInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getUom()).distinct().collect(Collectors.toList()));
         dataIntegrityResult.setAdditionalIDocsInMongo(null);
-        dataIntegrityResult.setMissingMessagesInEs(missingIdocsInMongo);
+        dataIntegrityResult.setMissingMessagesInEs(missingIdocsInMongo.stream().map(item -> item.getIdocNumber()).collect(Collectors.toList()));
     }
 
     private void putDataInidocsListFromSap(I0882Message.MdInterfaceItem mdInterfaceItem, List<JsonMetaData> idocsListFromSap) {
-        if ( mdInterfaceItem.getMdArtticles() != null) {
-            mdInterfaceItem.getMdArtticles().stream().forEach( item -> {
-                JsonMetaData jsonMetaData = new JsonMetaData();
-                jsonMetaData.setIdocNumber(mdInterfaceItem.getiDocNum());
-                jsonMetaData.setArticleNumber(ofNullable(item.getArticleNumber()).map(articleNumber -> articleNumber.get(0)).orElse(null));
-                idocsListFromSap.add(jsonMetaData); } );
+        if ( mdInterfaceItem != null) {
+            JsonMetaData jsonMetaData = new JsonMetaData();
+            jsonMetaData.setIdocNumber(mdInterfaceItem.getiDocNum());
+            jsonMetaData.setArticleNumber(mdInterfaceItem.getArticleNumber());
+            idocsListFromSap.add(jsonMetaData);
         }
     }
 
     private void putDataInidocsListFromMongo(PriceQueryResultSet priceQueryResultSet, List<JsonMetaData> idocsListFromMongo) {
-        if ( priceQueryResultSet.getProductId() != null) {
-            priceQueryResultSet.getProductId().stream().forEach( item -> {
-                JsonMetaData jsonMetaData = new JsonMetaData();
-                jsonMetaData.setIdocNumber(priceQueryResultSet.getIdocNumber());
-                jsonMetaData.setArticleNumber(item);
-                idocsListFromMongo.add(jsonMetaData); } );
+        if ( priceQueryResultSet != null) {
+            JsonMetaData jsonMetaData = new JsonMetaData();
+            jsonMetaData.setIdocNumber(priceQueryResultSet.getIdocNumber());
+            idocsListFromMongo.add(jsonMetaData);
         }
     }
 

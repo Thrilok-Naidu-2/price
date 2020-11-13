@@ -55,7 +55,7 @@ public class DataIntegrityResult {
 	private List<String> missingIdocsInEs;
 
 	@JsonProperty
-	private List<JsonMetaData> missingMessagesInEs;
+	private List<String> missingMessagesInEs;
 
 	@JsonProperty
 	private List<String> additionalIDocsInMongo;
@@ -150,11 +150,11 @@ public class DataIntegrityResult {
 		this.additionalIDocsInMongo = additionalIDocsInMongo;
 	}
 
-	public List<JsonMetaData> getMissingMessagesInEs() {
+	public List<String> getMissingMessagesInEs() {
 		return missingMessagesInEs;
 	}
 
-	public void setMissingMessagesInEs(List<JsonMetaData> missingMessagesInEs) {
+	public void setMissingMessagesInEs(List<String> missingMessagesInEs) {
 		this.missingMessagesInEs = missingMessagesInEs;
 	}
 
