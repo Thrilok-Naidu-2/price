@@ -10,18 +10,18 @@ import com.marksandspencer.extractor.domain.persistence.price.ReconciliationData
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
-import org.junit.Before;
-import org.junit.BeforeClass;
 import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.test.rule.KafkaEmbedded;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -31,10 +31,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
 @DirtiesContext
@@ -61,12 +61,12 @@ public class PriceDataIntegrityAcceptanceTest {
     public static final List<String> IDOCS_LIST_FROM_SAP = Arrays.asList(idocNumber);
 
 
-    @Before
+    @BeforeEach
     public void setup() throws Exception {
         priceRepository.save(populatePrice());
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         System.setProperty("appender", "logstashConsoleAppender");

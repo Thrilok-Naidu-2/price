@@ -1,6 +1,7 @@
 package com.marksandspencer.helper.price;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.text.ParseException;
@@ -11,7 +12,7 @@ import java.util.List;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.core.Is.is;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class DataReconciliationHelperTest {
 
@@ -98,9 +99,11 @@ public class DataReconciliationHelperTest {
 		assertEquals(DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString(), TIMESTAMP);
 	}
 
-	@Test(expected = DateTimeParseException.class)
+	@Test
 	public void testGetInstantForDateTimeIThrowExceptionForWrongDate() {
-		assertEquals(DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString(), TIMESTAMP);
+		Assertions.assertThrows(DateTimeParseException.class, () -> {
+			assertEquals(DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString(), TIMESTAMP);
+		});
 	}
 
 	@Test
