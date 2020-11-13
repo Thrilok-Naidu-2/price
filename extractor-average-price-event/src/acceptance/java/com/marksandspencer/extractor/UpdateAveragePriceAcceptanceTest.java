@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor;
 
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.CacheFactory;
@@ -11,24 +13,19 @@ import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.repository.BuomValuesCacheRepository;
 import org.json.simple.parser.ParseException;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -36,7 +33,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("acceptanceTest")
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class UpdateAveragePriceAcceptanceTest {
 
@@ -78,11 +75,11 @@ public class UpdateAveragePriceAcceptanceTest {
     @Autowired
     private GenericListener updateEventExtractor;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
-    private static KafkaTemplate<String, String> template;
-
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_EXTENSION = new MongoContainerExtension();
 
 
 
@@ -90,10 +87,8 @@ public class UpdateAveragePriceAcceptanceTest {
     public static void setUpBeforeClass() throws Exception {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<String, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
     }
 
     @BeforeEach
@@ -116,7 +111,7 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
-        template.send(topic, message);
+        KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
         updateEventExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         updateEventExtractor.resetLatch();
     }
