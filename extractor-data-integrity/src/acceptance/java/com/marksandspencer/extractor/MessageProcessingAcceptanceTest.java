@@ -136,7 +136,7 @@ public class MessageProcessingAcceptanceTest {
 	private void assertPriceData() {
 		assertEquals(InterfaceType.I0020, dataIntegrityResults.get(0).getInterfaceType());
 		assertEquals("WBBDLD05_0000001261206889", dataIntegrityResults.get(0).getSourceTransactionId());
-		assertEquals(8, dataIntegrityResults.get(0).getMissingMessagesInEs().size());
+		assertEquals(2, dataIntegrityResults.get(0).getMissingMessagesInEs().size());
 	}
 
 
