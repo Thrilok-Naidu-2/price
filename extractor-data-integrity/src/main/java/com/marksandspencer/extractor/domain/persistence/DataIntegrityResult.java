@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
-import com.marksandspencer.extractor.domain.persistence.price.JsonMetaData;
+
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -55,7 +55,7 @@ public class DataIntegrityResult {
 	private List<String> missingIdocsInEs;
 
 	@JsonProperty
-	private List<JsonMetaData> missingMessagesInEs;
+	private List<String> missingMessagesInEs;
 
 	@JsonProperty
 	private List<String> additionalIDocsInMongo;
@@ -150,11 +150,11 @@ public class DataIntegrityResult {
 		this.additionalIDocsInMongo = additionalIDocsInMongo;
 	}
 
-	public List<JsonMetaData> getMissingMessagesInEs() {
+	public List<String> getMissingMessagesInEs() {
 		return missingMessagesInEs;
 	}
 
-	public void setMissingMessagesInEs(List<JsonMetaData> missingMessagesInEs) {
+	public void setMissingMessagesInEs(List<String> missingMessagesInEs) {
 		this.missingMessagesInEs = missingMessagesInEs;
 	}
 
