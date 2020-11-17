@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
@@ -10,20 +12,17 @@ import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.LocalDate;
 import java.util.Arrays;
-import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 
@@ -33,7 +32,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class ParallelWriteAcceptanceTest {
 
@@ -47,8 +46,11 @@ public class ParallelWriteAcceptanceTest {
 
     private static final String IDOC_NUMBER = PriceValues.IDOC_NUMBER;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
     @Autowired
     private PriceRepository priceRepository;
@@ -58,9 +60,10 @@ public class ParallelWriteAcceptanceTest {
 
     @BeforeAll
     public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+
         System.setProperty("appender", "logstashConsoleAppender");
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @AfterEach

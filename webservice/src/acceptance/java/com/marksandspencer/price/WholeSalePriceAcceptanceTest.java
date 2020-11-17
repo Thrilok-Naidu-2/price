@@ -1,6 +1,7 @@
 
 package com.marksandspencer.price;
 
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.exception.NoPriceFoundException;
@@ -13,9 +14,11 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -49,12 +52,15 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"security.basic.enabled = false"})
+@TestPropertySource(properties = {"security.basic.enabled = false", "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class WholeSalePriceAcceptanceTest {
 
     @LocalServerPort
     private int port;
+
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
     private String baseUrl = "http://localhost:";
 
@@ -112,6 +118,11 @@ public class WholeSalePriceAcceptanceTest {
 /**
      * Pre-test method to prepare the database for the tests.
      */
+
+    @BeforeAll
+    public static void setUpEnvVars() throws Exception {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+    }
 
 
     @BeforeEach

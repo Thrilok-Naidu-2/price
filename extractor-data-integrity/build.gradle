@@ -8,6 +8,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 
 jar {
     enabled = true
@@ -30,7 +37,8 @@ dependencies {
 
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
     testCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
-    testCompile group: 'org.javers', name: 'javers-core', version: '3.9.0'    
+    testCompile group: 'org.javers', name: 'javers-core', version: '3.9.0'
+    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
 }
 
 bootRun {
