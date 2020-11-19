@@ -8,4 +8,4 @@
 - triggering jmsbridge again for test again 2
 - triggering jmsbridge for dev deployment
 - triggering jmsbridge
-
+* ESS-1354 Verifying dev deployment
