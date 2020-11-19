@@ -1,5 +1,6 @@
 package com.marksandspencer.price;
 
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.DataIntegrityResult;
@@ -10,16 +11,18 @@ import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
-import org.junit.After;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
@@ -38,7 +41,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class AcceptanceTest {
 
@@ -64,6 +67,9 @@ public class AcceptanceTest {
     @LocalServerPort
     private int port;
 
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
     private String path;
 
     private int initialData;
@@ -72,6 +78,11 @@ public class AcceptanceTest {
 
     private DataIntegrityResult buildTestDataIntegrityResult() {
         return PriceMetaFactory.getDataIntegrityResult();
+    }
+
+    @BeforeAll
+    public static void setUpEnvVars() throws Exception {
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
     }
 
     /**
@@ -91,7 +102,7 @@ public class AcceptanceTest {
 
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
 
         if (dataIntegrityResults != null && dataIntegrityResults.size() > 0) {

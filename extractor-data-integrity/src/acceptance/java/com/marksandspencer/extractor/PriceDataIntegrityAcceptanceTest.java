@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.price.Price;
 import com.marksandspencer.extractor.domain.persistence.price.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.price.PriceByUnitOfPrice;
@@ -10,18 +12,16 @@ import com.marksandspencer.extractor.domain.persistence.price.ReconciliationData
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -29,24 +29,24 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class PriceDataIntegrityAcceptanceTest {
 
     @Autowired
     PriceRepository priceRepository;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
-
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_EXTENSION = new MongoContainerExtension();
 
     public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.10.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
 
@@ -61,16 +61,16 @@ public class PriceDataIntegrityAcceptanceTest {
     public static final List<String> IDOCS_LIST_FROM_SAP = Arrays.asList(idocNumber);
 
 
-    @Before
+    @BeforeEach
     public void setup() throws Exception {
         priceRepository.save(populatePrice());
     }
 
-    @BeforeClass
+    @BeforeAll
     public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         System.setProperty("appender", "logstashConsoleAppender");
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
     }
 
     @Test

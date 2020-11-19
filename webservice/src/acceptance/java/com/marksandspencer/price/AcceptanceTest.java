@@ -2,6 +2,7 @@
 
 package com.marksandspencer.price;
 
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
@@ -20,9 +21,11 @@ import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import org.apache.http.HttpStatus;
 import org.json.JSONException;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
@@ -43,7 +46,7 @@ import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
@@ -58,7 +61,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"security.basic.enabled = false"})
+@TestPropertySource(properties = {"security.basic.enabled = false", "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class AcceptanceTest {
 
@@ -66,6 +69,9 @@ public class AcceptanceTest {
 
 	@LocalServerPort
 	private int port;
+
+	@RegisterExtension
+	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 	private String baseUrl = "http://localhost:";
 
@@ -151,6 +157,11 @@ public class AcceptanceTest {
 	/**
 	 * Pre-test method to prepare the database for the tests.
 	 */
+
+	@BeforeAll
+	public static void setUpEnvVars() throws Exception {
+		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+	}
 
 
 	@BeforeEach

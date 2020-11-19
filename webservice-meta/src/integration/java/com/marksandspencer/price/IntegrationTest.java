@@ -9,7 +9,7 @@ import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import org.apache.http.HttpStatus;
-import org.junit.After;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -81,7 +81,7 @@ public class IntegrationTest {
         dataIntegrityResults.add(testData);
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
 
         if (dataIntegrityResults != null && dataIntegrityResults.size() > 0) {

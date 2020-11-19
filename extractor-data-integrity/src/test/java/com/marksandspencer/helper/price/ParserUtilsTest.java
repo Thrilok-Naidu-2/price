@@ -2,18 +2,18 @@ package com.marksandspencer.helper.price;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class ParserUtilsTest {
 
 	public I0882Message message;
 
-	@Before
+	@BeforeEach
 	public void getMessage() {
 		message = I0882MessageCreator.createBareMinimumI0882MessageForI0020();
 	}

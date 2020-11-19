@@ -4,8 +4,8 @@ import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
-import org.junit.Test;
-import org.junit.Ignore;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
 import org.springframework.test.context.TestPropertySource;
 
 import java.time.Instant;
@@ -112,7 +112,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 	}
 
 	//tODO
-	@Ignore
+	@Disabled
 	@Test
 	public void shouldSavePriceWithEmptyActiveEaUomAndPricedInactiveKgmUom() throws Exception {
 		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_EMPTY_ACTIVE_UOM_AND_PRICED_INACTIVE_UOM);

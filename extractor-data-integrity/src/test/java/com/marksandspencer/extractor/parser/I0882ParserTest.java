@@ -8,17 +8,17 @@ import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
 import com.marksandspencer.extractor.processor.PriceDataIntegrityProcessor;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.BeforeClass;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.ExpectedException;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -49,7 +49,7 @@ public class I0882ParserTest {
 	public static I0882Message messageWithDateRangeExceedsMaximum;
 
 
-	@BeforeClass
+	@BeforeAll
 	public static void getMessage() {
 		message = I0882MessageCreator.createBareMinimumI0882MessageForI0020();
 		messageWithoutMdInterface = I0882MessageCreator.createI0882MessageWithoutMdInterface();

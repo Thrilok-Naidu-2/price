@@ -5,6 +5,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.price.WebserviceApplicationMeta"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'price-service-webservice-meta'
@@ -28,6 +35,7 @@ dependencies {
     compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
     compile "com.marksandspencer:eventhub-framework:1.0"
 
+    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
     testCompile "io.rest-assured:json-schema-validator:3.1.0"

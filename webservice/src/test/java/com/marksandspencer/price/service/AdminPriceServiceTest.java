@@ -9,19 +9,20 @@ import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHubHandler;
 import com.marksandspencer.price.repository.AdminPriceRepositoryImpl;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -29,7 +30,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class AdminPriceServiceTest {
 	
     private static final String productId = "87654321";
@@ -60,7 +61,7 @@ public class AdminPriceServiceTest {
     private static final RetailPrice basicPrice = PriceFactory.getBasicPrice();
 
 
-    @Before
+    @BeforeEach
     public void setup() {
 
         adminPriceService = new AdminPriceServiceImpl(priceRepository, adminPriceRepositoryImpl, adminPriceLabelUpdateEventHandler, adminPriceLabelUpdateEventHubHandler);
@@ -137,18 +138,22 @@ public class AdminPriceServiceTest {
 
     }
 
-    @Test(expected = NoPriceFoundException.class)
+    @Test
     public void shouldThrowExceptionWhenUpdatingLabelTypeForUnavailablePrice() {
-        when(priceRepository.findByProductId(productId)).thenReturn(null);
-        adminPriceService.updateLabelType(productId, labelType);
+        Assertions.assertThrows(NoPriceFoundException.class, () -> {
+            when(priceRepository.findByProductId(productId)).thenReturn(null);
+            adminPriceService.updateLabelType(productId, labelType);
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void shouldThrowExceptionWhenUpdatingLabelTypeWithUnsupportedValue() {
-        when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
-        adminPriceService.updateLabelType(productId, UNSUPPORTED_LABEL_TYPE);
-        verify(adminPriceLabelUpdateEventHandler, times(0)).sendEventMessage(any());
-        verify(adminPriceLabelUpdateEventHubHandler, times(0)).process(any(), any());
+        Assertions.assertThrows(IllegalArgumentException.class, () -> {
+            when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
+            adminPriceService.updateLabelType(productId, UNSUPPORTED_LABEL_TYPE);
+            verify(adminPriceLabelUpdateEventHandler, times(0)).sendEventMessage(any());
+            verify(adminPriceLabelUpdateEventHubHandler, times(0)).process(any(), any());
+        });
 
     }
 

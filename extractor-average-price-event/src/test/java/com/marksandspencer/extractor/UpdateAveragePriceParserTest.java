@@ -13,11 +13,12 @@ import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.service.PriceServiceImpl;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.time.Instant;
@@ -25,10 +26,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class UpdateAveragePriceParserTest {
 
     public static final String START_OF_2018_STRING = "20180101";
@@ -102,12 +103,14 @@ public class UpdateAveragePriceParserTest {
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
     }
 
-    @Test(expected = NullPointerException.class)
+    @Test
     public void shouldThrowNullPointerException() {
-        when(priceServiceImpl.getPrice("000000000000000004")).thenReturn(price);
-        when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
-        averagePriceUpdateEventMessage.getEventMessages().get(0).setKey("000000000000000004");
-        updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
+        Assertions.assertThrows(NullPointerException.class, () -> {
+            when(priceServiceImpl.getPrice("000000000000000004")).thenReturn(price);
+            when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
+            averagePriceUpdateEventMessage.getEventMessages().get(0).setKey("000000000000000004");
+            updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
+        });
     }
 
 }

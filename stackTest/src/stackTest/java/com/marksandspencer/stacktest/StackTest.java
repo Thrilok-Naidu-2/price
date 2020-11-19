@@ -12,16 +12,16 @@ import com.marksandspencer.stacktest.repository.PriceRepository;
 import com.marksandspencer.stacktest.repository.WholesalePriceRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
@@ -35,15 +35,15 @@ import static com.marksandspencer.stacktest.helper.FileUtils.getDocumentFromFile
 import static com.marksandspencer.stacktest.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stacktest.helper.FileUtils.serialize;
 import static com.marksandspencer.stacktest.helper.JsonUtil.getJsonFromHttpResponse;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 /**
  * Tests for the MQ -> Webservice API connection.
  */
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
 public class StackTest {
 
@@ -99,12 +99,12 @@ public class StackTest {
 
     private HttpResponse response;
 
-    @Before
+    @BeforeEach
     public void setup() {
         baseApiPath = applicationConfig.getEndpoint() + PATH_BASE;
     }
 
-    @After
+    @AfterEach
     public void tearDown() {
         priceRepository.deleteById(expectedId);
         wholesaleRepository.deleteById(expectedId);

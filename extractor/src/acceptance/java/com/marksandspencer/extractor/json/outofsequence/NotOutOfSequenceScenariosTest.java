@@ -4,8 +4,8 @@ import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.processor.OutOfSequencePriceUpdateProcessor;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.springframework.test.context.TestPropertySource;
 
@@ -39,7 +39,7 @@ public class NotOutOfSequenceScenariosTest extends AbstractPriceAcceptanceTest {
 	private final Map<String, List<String>> messages = new HashMap<>();
 
 
-	@Before
+	@BeforeEach
 	public void setup() throws Exception {
 		mockPriceData();
 	}

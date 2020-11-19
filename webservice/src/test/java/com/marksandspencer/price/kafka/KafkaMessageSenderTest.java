@@ -3,12 +3,13 @@ package com.marksandspencer.price.kafka;
 import com.marksandspencer.price.domain.event.AdminPriceLabelUpdateEvent;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerRecord;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
 
@@ -17,7 +18,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.any;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class KafkaMessageSenderTest {
 
 	@Mock
@@ -38,17 +39,19 @@ public class KafkaMessageSenderTest {
 
 	private static final String TOPIC_VALUE = "AdminLabelTypeUpdate";
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		ReflectionTestUtils.setField(kafkaMessageSender, TOPIC, TOPIC_VALUE);
 		ReflectionTestUtils.setField(kafkaMessageSender, RETRIES, RETRIES_NO);
 		ReflectionTestUtils.setField(kafkaMessageSender, WAITTIME, WAIT_TIME);
 	}
 
-	@Test(expected = NullPointerException.class)
+	@Test
 	public void shouldThrowExceptionAfterMaxRetriesKafkaAsync() throws Exception {
-		when(kafkaProducer.send(any(ProducerRecord.class))).thenReturn(null);
-		kafkaMessageSender.sendMessage(new AdminPriceLabelUpdateEvent());
+		Assertions.assertThrows(NullPointerException.class, () -> {
+			when(kafkaProducer.send(any(ProducerRecord.class))).thenReturn(null);
+			kafkaMessageSender.sendMessage(new AdminPriceLabelUpdateEvent());
+		});
 	}
 
 	@Test

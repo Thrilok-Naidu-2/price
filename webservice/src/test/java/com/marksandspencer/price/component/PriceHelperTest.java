@@ -12,8 +12,8 @@ import com.marksandspencer.price.factory.CacheLoaderFactory;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.utils.middleware.domain.GlnToOrganisationCache;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
 import java.util.List;
@@ -49,7 +49,7 @@ public class PriceHelperTest {
 
 	private static List<GlnToOrganisationCache> glnToOrganisationCache;
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		PRICE_1 = PriceFactory.getPrice();
 		PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);

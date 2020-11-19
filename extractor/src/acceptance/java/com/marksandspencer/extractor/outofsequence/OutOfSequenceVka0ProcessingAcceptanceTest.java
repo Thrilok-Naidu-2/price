@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.outofsequence;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
 
 @TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true"})
@@ -33,7 +33,7 @@ public class OutOfSequenceVka0ProcessingAcceptanceTest extends AbstractPriceAcce
 	CREATED_TIMESTAMP_START_OF_2021
 	START_OF_2021 END_OF_2021*/
 
-    @Before
+    @BeforeEach
     public void setup() {
         mockPriceData();
     }

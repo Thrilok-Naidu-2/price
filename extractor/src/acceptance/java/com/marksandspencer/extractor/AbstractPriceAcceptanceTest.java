@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.factory.CacheLoaderFactory;
@@ -20,22 +22,18 @@ import org.javers.core.Javers;
 import org.javers.core.JaversBuilder;
 import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,9 +47,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public abstract class AbstractPriceAcceptanceTest {
 
@@ -95,8 +93,6 @@ public abstract class AbstractPriceAcceptanceTest {
 
 	private static String articleNoDIRC = "000000000022335090";
 
-	protected static KafkaTemplate<Price, String> template;
-
 	private final Map<String, List<String>> messages = new HashMap<>();
 
 	private Price expected;
@@ -105,26 +101,27 @@ public abstract class AbstractPriceAcceptanceTest {
 
 	private List<ProductCatchweightCache> productCatchweightCacheList = CacheLoaderFactory.getProductCatchweight();
 
-	@ClassRule
-	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+	@RegisterExtension
+	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+	@RegisterExtension
+	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
 	private final String TEST_NODE_ID = PriceValues.GLN;
 
 	private final String TEST_SAP_SITE_CODE = PriceValues.STORE_ID;
 
-	@BeforeClass
+	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchUrl", "");
 
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
+		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
 	// Use this when testing in embedded mongo to put values into the lookup collection
-	@Before
+	@BeforeEach
 	public void setUpBeforeTest() throws Exception {
 		mockReferenceData();
 		glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
@@ -135,7 +132,7 @@ public abstract class AbstractPriceAcceptanceTest {
 		cacheLoader.refreshProductCatchweightCache();
 	}
 
-	@After
+	@AfterEach
 	public void teardown() {
 		priceRepository.deleteById(articleNo);
 		priceRepository.deleteById(PriceValues.ARTICLE_NUMBER1);
@@ -183,7 +180,7 @@ public abstract class AbstractPriceAcceptanceTest {
 
 	private void putMessageOnKafka(final String topic, final String message) throws Exception {
 		Thread.sleep(2000);
-		template.send(topic, message);
+		KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
 	}
 
 	private void mockReferenceData() throws Exception {

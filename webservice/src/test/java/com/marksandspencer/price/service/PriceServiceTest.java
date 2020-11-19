@@ -15,9 +15,10 @@ import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.PriceRepositoryImpl;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import com.marksandspencer.price.utility.DateUtility;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -29,14 +30,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import static junit.framework.TestCase.assertTrue;
-import static junit.framework.TestCase.fail;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.isOneOf;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.mock;
@@ -122,7 +123,7 @@ public class PriceServiceTest {
     private static final LocalDate DATE_JAN_16 = LocalDate.parse("2018-01-16");
 
 
-    @Before
+    @BeforeEach
     public void setup() {
         PRICE_1 = PriceFactory.getPrice();
         PRICE_2 = PriceFactory.getPrice(PRODUCT_ID_2);
@@ -208,7 +209,7 @@ public class PriceServiceTest {
         final List<PriceInfo> ORIG_PRICE = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
 
         // need to expect certain number of price lists
-        assertTrue("Test is not good enough since not filtering multiple lists", ORIG_PRICE.size() > 1);
+        assertTrue(ORIG_PRICE.size() > 1, "Test is not good enough since not filtering multiple lists");
 
         final com.marksandspencer.price.domain.mapper.objects.Price price = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, START_DATE, END_DATE);
 
@@ -217,8 +218,8 @@ public class PriceServiceTest {
 		assertNotNull(price);
 		assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.PRICELIST));
 		assertThat(price.getPriceHierarchies().get(0).getNodeId(), is(OUTLET_NODE_ID));
-		assertNotEquals("Filtering the list so expect a different number of prices than original product", ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
-		assertEquals("We know how many price lists we are expecting", 1, price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
+		assertNotEquals(ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "Filtering the list so expect a different number of prices than original product");
+		assertEquals(1, price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "We know how many price lists we are expecting");
 		assertThat(priceInfo.getAmount(), is(ORIG_PRICE.get(1).getAmount()));
 		assertThat(priceInfo.getValidFrom(), is(ORIG_PRICE.get(1).getValidFrom()));
 		assertThat(priceInfo.getValidTo(), is(ORIG_PRICE.get(1).getValidTo()));
@@ -234,7 +235,7 @@ public class PriceServiceTest {
         final List<PriceInfo> ORIG_PRICE = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
 
         // need to expect certain number of price lists
-        assertTrue("Test is not good enough since not filtering multiple lists", ORIG_PRICE.size() > 1);
+        assertTrue(ORIG_PRICE.size() > 1, "Test is not good enough since not filtering multiple lists");
 
         final com.marksandspencer.price.domain.mapper.objects.Price price = priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, earlierStartDate, laterEndDate);
 
@@ -243,8 +244,8 @@ public class PriceServiceTest {
 		assertNotNull(price);
 		assertThat(price.getPriceHierarchies().get(0).getLevel(), is(PriceEnums.Level.PRICELIST));
 		assertThat(price.getPriceHierarchies().get(0).getNodeId(), is(OUTLET_NODE_ID));
-		assertEquals("Not filtering the list so expect the same number of prices to the original product", ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
-		assertEquals("We know how many price lists we are expecting", 2, price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
+		assertEquals(ORIG_PRICE.size(), price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "Not filtering the list so expect the same number of prices to the original product");
+		assertEquals(2, price.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().size(), "We know how many price lists we are expecting");
 		assertThat(priceInfo.getAmount(), is(ORIG_PRICE.get(0).getAmount()));
 		assertThat(priceInfo.getValidFrom(), is(ORIG_PRICE.get(0).getValidFrom()));
 		assertThat(priceInfo.getValidTo(), is(ORIG_PRICE.get(0).getValidTo()));
@@ -325,13 +326,15 @@ public class PriceServiceTest {
         }
     }
 
-    @Test(expected = NoPriceFoundException.class)
+    @Test
     public void shouldGetPriceNotFoundForUnavailablePriceByProductIdAndPriceHierarchy() {
-        mockPriceRetrieverResponseForNoPrice();
-        priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
+        Assertions.assertThrows(NoPriceFoundException.class, () -> {
+            mockPriceRetrieverResponseForNoPrice();
+            priceService.getPrice(PRODUCT_ID, PriceEnums.Level.PRICELIST, OUTLET_NODE_ID, null, null);
+        });
     }
 
-    @Ignore //to be done in pricehelper
+    @Disabled //to be done in pricehelper
     public void shouldGetPriceNotFoundForUnavailablePrice() {
 
         when(priceRepository.findByProductIdAndPriceHierarchyAndStartDateAndEndDate(PRODUCT_ID, OUTLET_NODE_ID, START_DATE, END_DATE)).thenReturn(null);
@@ -424,20 +427,24 @@ public class PriceServiceTest {
 
     }
 
-    @Test (expected = NoPriceFoundException.class)
+    @Test
     public void shouldNotGetCurrentPriceIfNoPriceInfo() {
-        LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
-        PriceInfo[] priceInfo = {};
-        PRICE_3.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).setPriceInfoList(Arrays.asList(priceInfo));
-        when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_3);
-        priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today);
+        Assertions.assertThrows(NoPriceFoundException.class, () -> {
+            LocalDate today = LocalDate.now().minus(1, ChronoUnit.MONTHS);
+            PriceInfo[] priceInfo = {};
+            PRICE_3.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).setPriceInfoList(Arrays.asList(priceInfo));
+            when(priceRetriever.getPrice(PRODUCT_ID, OUTLET_NODE_ID)).thenReturn(PRICE_3);
+            priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today);
+        });
     }
 
-    @Test (expected = NoPriceFoundException.class)
-    @Ignore
+    @Test
+    @Disabled
     public void shouldGetNoPriceFoundExceptionWhenNoPriceFound() {
-        mockPriceRetrieverResponseForNoPrice();
-        priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, START_DATE);
+        Assertions.assertThrows(NoPriceFoundException.class, () -> {
+            mockPriceRetrieverResponseForNoPrice();
+            priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, START_DATE);
+        });
     }
 
 

@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.hierarchies;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.price.MultipleHierarchyPriceFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 

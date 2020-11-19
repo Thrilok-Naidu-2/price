@@ -26,7 +26,8 @@ configurations {
 dependencies {
     stackTestCompile "org.apache.httpcomponents:httpclient:4.5.2"
     stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
-    stackTestCompile "junit:junit:4.12"
+    stackTestCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+    stackTestCompile "org.junit.jupiter:junit-jupiter-api:5.2.0"
     stackTestCompile "javax.jms:jms-api:1.1-rev-1"
     stackTestCompile "com.ibm:com.ibm.mqjms"
     stackTestCompile "com.ibm:com.ibm.mq"

@@ -12,12 +12,12 @@ import com.marksandspencer.extractor.processor.OutOfSequencePriceUpdateProcessor
 import com.marksandspencer.extractor.processor.PriceUpdateProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Arrays;
 import java.util.List;
@@ -29,7 +29,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 
-@RunWith(MockitoJUnitRunner.Silent.class)
+@ExtendWith(MockitoExtension.class)
 public class PriceUpdateProcessorTest {
 
 	@Mock
@@ -162,7 +162,7 @@ public class PriceUpdateProcessorTest {
 
 
 	@Test
-	@Ignore
+	@Disabled
 	public void shouldInvokeOosProcessorForOutOfSequenceMessage() {
 		final Price existingPrice = PriceListPriceFactory.buildPrice();
 		final Price newPrice = PriceListPriceFactory.buildPriceWithTprWithoutMergedPriceInfo();

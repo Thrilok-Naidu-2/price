@@ -3,8 +3,8 @@ package com.marksandspencer.extractor.hierarchies;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 
 public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
@@ -90,7 +90,7 @@ public class PriceListPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
     }
 
     @Test
-    @Ignore
+    @Disabled
     public void shouldSavePrices_PriceList_UpdatePriceStartDateWithCurrentTimestamp() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_VALID_FROM_DATE_BEFORE_MESSAGE_TIMESTAMP);
         processMessages();

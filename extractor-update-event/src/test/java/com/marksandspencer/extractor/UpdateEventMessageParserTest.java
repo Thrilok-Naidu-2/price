@@ -8,7 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.parser.UpdateEventMessageParser;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.mongodb.client.MongoCollection;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.mongodb.core.MongoTemplate;
 

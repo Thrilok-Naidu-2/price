@@ -4,8 +4,8 @@ import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.TestPropertySource;
 
@@ -35,7 +35,7 @@ public class Vka0ProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     @Autowired
     private PriceRepository priceRepository;
 
-    @Before
+    @BeforeEach
     public void setup() {
         final Price price = ConditionTypePriceFactory.buildVka0PricesForTpr();
         priceRepository.save(price);
