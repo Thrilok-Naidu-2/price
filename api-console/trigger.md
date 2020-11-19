@@ -23,3 +23,4 @@
 * trigger
 * trigger for MFS-3833 deploy
 * Triggering API console
+* ESS-1354 Verifying dev deployment
