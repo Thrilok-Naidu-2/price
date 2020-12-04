@@ -270,7 +270,7 @@
             <con:parameters>
   <con:entry key="productId" value="000000000021107263"/>
   <con:entry key="level" value="PRICELIST"/>
-  <con:entry key="nodeId" value="12"/>
+  <con:entry key="nodeId" value="22"/>
 </con:parameters>
           <con:parameterOrder><con:entry>level</con:entry><con:entry>nodeId</con:entry><con:entry>productId</con:entry></con:parameterOrder></con:restRequest>
         </con:config>
