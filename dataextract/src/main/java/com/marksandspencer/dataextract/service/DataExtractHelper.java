@@ -3,11 +3,14 @@ package com.marksandspencer.dataextract.service;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.configuration.EventHubConfig;
+import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import javax.annotation.Resource;
 import java.util.HashMap;
@@ -28,13 +31,18 @@ public class DataExtractHelper {
     @Resource(name = "collections")
     private Map<PriceEnums.Group, String> collections;
 
+    private KafkaConfig kafkaConfig;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
-                     final ParallelDataExtractUtils parallelDataExtractUtils) {
+                     final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
         this.statusHelper = statusHelper ;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
         this.eventHubConfig = eventHubConfig;
         this.parallelDataExtractUtils = parallelDataExtractUtils;
+        this.kafkaConfig = kafkaConfig;
     }
 
     /** Creates AciVariables and populates environment variable to be passed to aci.
@@ -62,7 +70,7 @@ public class DataExtractHelper {
         aciEnvironmentVariable.put("database", databaseConfig.getDbName());
         aciEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
         aciEnvironmentVariable.put("collection", collectionName);
-
+        aciEnvironmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
         aciEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
         aciEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
         aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
@@ -85,8 +93,16 @@ public class DataExtractHelper {
 
         aciEnvironmentVariable.put("statusId", statusId);
         aciEnvironmentVariable.put("transactionId", transactionId);
+        logger.info("dex_transactionId : {}", transactionId);
         aciEnvironmentVariable.put("query", priceRequest.getDbQuery());
         aciEnvironmentVariable.put("allowDiskUse", priceRequest.getAllowDiskUse());
+
+        aciEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServer());
+        aciEnvironmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
+        aciEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
+        aciEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());
+        aciEnvironmentVariable.put("topic", kafkaConfig.getEventsTopic());
+
         return aciEnvironmentVariable;
     }
 
