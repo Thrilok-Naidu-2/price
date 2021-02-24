@@ -2,9 +2,13 @@
 ## Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 #
 # Previous tag:
-# 1.0.587
-# Date		     Name		  Reason
-# 21-Oct-2020  Sara	  Moving ESS-1260: New endpoint for Wholesale price service allowing Multiple products
-# Deploy tag:
-1.0.594
+# 1.0.594
+# Date		      Name		  Reason
+# 23-02-21        Naijith	  ESS-1589:Whitelist new Franchise/Wholesale price list(s)
+#                             ESS-1286:ECS - Price Service new attributes
+#                             ESS-1203:Log userId of consumer for all webservice and dataextract apps.
+#                             ESS-953:Price - Container Based Testing
+#
+#Deploy tag:
+1.0.603
 
