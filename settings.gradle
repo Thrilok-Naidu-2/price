@@ -20,6 +20,7 @@ include 'extractor-update-event'
 include 'extractor-average-price-event'
 include 'extractor-reconciliation'
 include 'extractor-metadata'
+include 'event-generator-all'
 rootProject.name = 'price-service'
 
 
