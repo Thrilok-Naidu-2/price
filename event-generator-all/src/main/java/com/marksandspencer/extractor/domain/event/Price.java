@@ -7,14 +7,12 @@ import com.marksandspencer.extractor.domain.PriceHierarchy;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public abstract class Price {
+public  class Price {
 
     @JsonProperty
     private String productId;

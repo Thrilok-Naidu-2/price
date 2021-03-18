@@ -22,14 +22,14 @@ public class EventCreationHandler {
 
     private static final String CONTENT_TYPE = "application/json";
 
-    private static final String SOURCE = "/api/products/v1";
+    private static final String SOURCE = "/api/prices/v1";
 
-    private static final String SUBJECT = "/api/products/v1/id/";
+    private static final String SUBJECT = "/api/prices/v1/id/";
 
 
     private static final String SPEC_VERSION = "1.0";
 
-    private static final String TYPE = "enterpriseservices.product.all";
+    private static final String TYPE = "enterpriseservices.price.all";
 
     @Autowired
     public EventCreationHandler(final KafkaMessageSender kafkaMessageSender) {
@@ -74,7 +74,7 @@ public class EventCreationHandler {
         RawPriceEvent.ClusterTime clusterTime = rawPriceEvent.getClusterTime();
         Instant time = Instant.ofEpochMilli(clusterTime.getClusterTimeStamp().getT() * 1000);
         priceEvent.setTime(time);
-        com.marksandspencer.extractor.domain.event.Price fullPrice = mapProduct(rawPriceEvent, priceEvent);
+        com.marksandspencer.extractor.domain.event.Price fullPrice = mapPrice(rawPriceEvent, priceEvent);
 
         PriceEvent.Data data = new PriceEvent.Data();
         data.setPrice(fullPrice);
@@ -83,51 +83,12 @@ public class EventCreationHandler {
         return priceEvent;
     }
 
-    private com.marksandspencer.extractor.domain.event.Price mapProduct(final RawPriceEvent rawProductEvent, final PriceEvent priceEvent) {
-        Price price = rawProductEvent.getFullDocument();
-        priceEvent.setIdoc(price.getSourceTransactionId());
+    private com.marksandspencer.extractor.domain.event.Price mapPrice(final RawPriceEvent rawPriceEvent, final PriceEvent priceEvent) {
+        Price price = rawPriceEvent.getFullDocument();
         com.marksandspencer.extractor.domain.event.Price fullPrice = new com.marksandspencer.extractor.domain.event.Price();
         fullPrice.setProductId(price.getId());
-        fullPrice.setParentProductId(price.getParentProductId());
-        fullPrice.setLegacyProductId(price.getLegacyProductId());
-        fullPrice.setProductType(price.getProductType());
-        fullPrice.setMerchandiseCat(price.getMerchandiseCat());
-        fullPrice.setBarcodes(price.getBarcodes());
-        fullPrice.setStatus(price.getStatus());
-        fullPrice.setBrandId(price.getBrandId());
-        fullPrice.setBrandDesc(price.getBrandDesc());
-        fullPrice.setAssortmentListType(price.getAssortmentListType());
-        fullPrice.setStrokeNumber(price.getStrokeNumber());
-        fullPrice.setHierarchyLevel8(price.getHierarchyLevel8());
-        fullPrice.setColourCode(price.getColourCode());
-        fullPrice.setBarcodeIndicator(price.isBarcodeIndicator());
-        fullPrice.setColourDesc(price.getColourDesc());
-        fullPrice.setCustoms(price.getCustoms());
-        fullPrice.setProductDescriptions(price.getProductDescriptions());
-        fullPrice.setConsumerInformation(price.getConsumerInformation());
-        fullPrice.setProductRestrictions(price.getProductRestrictions());
-        fullPrice.setSize(price.getSize());
-        fullPrice.setLegacySize(price.getLegacySize());
-        fullPrice.setColours(price.getColours());
-        fullPrice.setSeason(price.getSeason());
-        fullPrice.setEcomExclusive(price.isEcomExclusive());
-        fullPrice.setProductLife(price.getProductLife());
-        fullPrice.setBaseTradeItemFormat(price.getBaseTradeItemFormat());
-        fullPrice.setDemandPlanning(price.getDemandPlanning());
-        fullPrice.setVersion(price.getVersion());
-        fullPrice.setGroups(price.getGroups());
-        fullPrice.setTax(price.getTax());
-        fullPrice.setStrokeDesc(price.getStrokeDesc());
-        fullPrice.setStoreDisplaySales(price.getStoreDisplaySales());
-        LocalDate suspendedDate = Instant.ofEpochMilli(price.getSuspendedDate()).atZone(ZoneOffset.UTC).toLocalDate();
-        fullPrice.setSuspendedDate(suspendedDate);
-        fullPrice.setSuppliers(price.getSuppliers());
-        fullPrice.setPack(price.getPack());
-        fullPrice.setProperties(price.getProperties());
-        fullPrice.setProperties(price.getProperties());
-        fullPrice.setHierarchies(price.getHierarchies());
-        fullPrice.setBoms(price.getBoms());
-        fullPrice.setProductHierarchies(price.getProductHierarchies());
+        fullPrice.setCreatedTimeStamp(price.getCreatedTimeStamp());
+        fullPrice.setPriceHierarchies(price.getPriceHierarchies());
         return fullPrice;
     }
 

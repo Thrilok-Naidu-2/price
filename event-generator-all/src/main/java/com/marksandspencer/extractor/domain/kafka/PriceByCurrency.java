@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.domain.PriceInfo;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.List;
 
@@ -15,15 +14,12 @@ public class PriceByCurrency {
 	private String currency;
 
 	@JsonProperty
-	@Field("vkp0PriceInfoList")
 	private List<PriceInfo> vkp0PriceInfoList;
 
 	@JsonProperty
-	@Field("vka0PriceInfoList")
 	private List<PriceInfo> vka0PriceInfoList;
 
 	@JsonProperty
-	@Field("mergedPriceInfoList")
 	private List<PriceInfo> priceInfoList;
 
 	public String getCurrency() {

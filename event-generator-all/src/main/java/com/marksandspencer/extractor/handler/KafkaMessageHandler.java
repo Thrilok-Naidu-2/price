@@ -46,14 +46,16 @@ public class KafkaMessageHandler {
     }
 
     private void logWithMessageId(final Price price) {
-        String messageId = price.getMessageId();
-        MDC.put("messageId", messageId);
+        //TODO
+//        String messageId = price.get();
+//        MDC.put("messageId", messageId);
 
     }
 
     private void logWithIDocNumber(final Price price) {
-        String iDocNum = price.getSourceTransactionId();
-        MDC.put("idocNumber", iDocNum);
+        //TODO
+//        String iDocNum = price.getSourceTransactionId();
+//        MDC.put("idocNumber", iDocNum);
 
     }
 }

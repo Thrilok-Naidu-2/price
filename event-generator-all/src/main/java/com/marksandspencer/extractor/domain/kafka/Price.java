@@ -6,12 +6,6 @@ import com.google.gson.annotations.SerializedName;
 import com.marksandspencer.extractor.domain.PriceHierarchy;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.CompoundIndex;
-import org.springframework.data.mongodb.core.index.CompoundIndexes;
-import org.springframework.data.mongodb.core.mapping.Document;
-import org.springframework.data.mongodb.core.mapping.Field;
-
 import java.time.Instant;
 import java.util.List;
 
@@ -22,7 +16,6 @@ import java.util.List;
 public class Price {
 
     @JsonProperty("_id")
-    @Id
     private String id;
 
     @JsonProperty

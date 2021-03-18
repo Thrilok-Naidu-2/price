@@ -93,7 +93,7 @@ public class PriceEnums {
 
 	public enum ConditionType {
 
-		RETAIL("Retail"),
+		RETAIL("RETAIL"),
 		TPR("TPR"),
 		MinPrice("MinPrice"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);

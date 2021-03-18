@@ -24,19 +24,19 @@ logging:
   level:
     root: ERROR
     com.marksandspencer: info
-    product-service-extractor-event-aop: off
+    price-service-extractor-event-aop: off
 
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  source-event-topic: es_raw_events_product_all_v1x00
-  group: local_prodex_04
-  dest-event-topic: es_events_product_all_v1x00
+  source-event-topic: es_raw_events_price_all_v1x00
+  group: local_eventgen_02
+  dest-event-topic: es_events_price_all_v1x00
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
   handler:
-    baseProductUrl: product-service-local.dev.platform.mnscorp.net
+    baseProductUrl: price-service-local.dev.platform.mnscorp.net
 
 
 server:
@@ -90,6 +90,6 @@ kafka:
   group: dev_product_extractor_data_integrity
   concurrency: 2
   handler:
-     baseProductUrl: product-service.dev.platform.mnscorp.net
+     baseProductUrl: price-service.dev.platform.mnscorp.net
 
 ---

@@ -2,7 +2,9 @@ package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -13,10 +15,12 @@ import java.time.LocalDate;
 public class PriceInfo {
 
     @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate validFrom;
 
     @JsonProperty
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     private LocalDate validTo;
 
