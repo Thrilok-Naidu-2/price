@@ -195,7 +195,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         // not stack
         group = "services"
         project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-        def registry = lookupESRegistryHost();
+        def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
 
         // not stack
         docker {
@@ -208,7 +208,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
             }
 
             javaApplication {
-                baseImage = "registry-mainframeservices.platform.mnscorp.net/build-infra/openjdk-11.0.3:latest"
+                baseImage = "${registry}/build-infra/openjdk-11.0.3:latest"
                 maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
                 ports = [8080]
                 tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
