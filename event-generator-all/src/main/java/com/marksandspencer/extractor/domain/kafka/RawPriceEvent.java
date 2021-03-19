@@ -99,7 +99,7 @@ public class RawPriceEvent {
 
 	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	public static class DocumentKey {
-		@JsonProperty("id")
+		@JsonProperty("_id")
 		private String id;
 
 		public String getId() {

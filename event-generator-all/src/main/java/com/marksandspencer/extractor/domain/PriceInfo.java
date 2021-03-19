@@ -1,46 +1,87 @@
 package com.marksandspencer.extractor.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
-import java.time.Instant;
+
 import java.time.LocalDate;
+
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder({
+        "validFrom",
+        "validTo",
+        "unitOfPrice",
+        "markdownIndicator",
+        "conditionType",
+        "conditionTypeSap",
+        "amount",
+        "foodsLastRetailPrice",
+        "unitQty",
+        "promotion",
+        "averageAmount",
+        "lastRetailPrice"
+})
 
 public class PriceInfo {
 
     @JsonProperty
-    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     private LocalDate validFrom;
 
     @JsonProperty
-    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     private LocalDate validTo;
 
-    @JsonIgnore
-    private Instant lastUpdated;
+    @JsonProperty
+    private PriceEnums.UnitOfPrice unitOfPrice;
 
     @JsonProperty
     private PriceEnums.ConditionType conditionType;
-
-    @JsonProperty
-    private Integer unitQty;
-
-    @JsonProperty
-    private String amount;
 
     @JsonProperty
     private Boolean markdownIndicator;
 
     @JsonProperty
     private PriceEnums.ConditionTypeSap conditionTypeSap;
+
+    @JsonProperty
+    private String amount;
+
+    @JsonProperty
+    private String foodsLastRetailPrice;
+
+    @JsonProperty
+    private Integer unitQty;
+
+    @JsonProperty
+    private String promotion;
+
+    @JsonProperty
+    private String averageAmount;
+
+    @JsonProperty
+    private String lastRetailPrice;
+
+    @JsonProperty
+    private String promotionDescription;
+
+    @JsonProperty
+    private String tprType;
+
+    @JsonProperty
+    private String tprDescription;
+
 
     public LocalDate getValidFrom() {
         return validFrom;
@@ -56,6 +97,14 @@ public class PriceInfo {
 
     public void setValidTo(final LocalDate validTo) {
         this.validTo = validTo;
+    }
+
+    public PriceEnums.UnitOfPrice getUnitOfPrice() {
+        return unitOfPrice;
+    }
+
+    public void setUnitOfPrice(final PriceEnums.UnitOfPrice unitOfPrice) {
+        this.unitOfPrice = unitOfPrice;
     }
 
     public PriceEnums.ConditionType getConditionType() {
@@ -82,14 +131,6 @@ public class PriceInfo {
         this.conditionTypeSap = conditionTypeSap;
     }
 
-    public Instant getLastUpdated() {
-        return lastUpdated;
-    }
-
-    public void setLastUpdated(Instant lastUpdated) {
-        this.lastUpdated = lastUpdated;
-    }
-
     public String getAmount() {
         return amount;
     }
@@ -98,12 +139,66 @@ public class PriceInfo {
         this.amount = amount;
     }
 
+    public String getFoodsLastRetailPrice() {
+        return foodsLastRetailPrice; }
+
+    public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+        this.foodsLastRetailPrice = foodsLastRetailPrice; }
+
     public void setUnitQty(Integer unitQty) {
         this.unitQty = unitQty;
     }
 
     public Integer getUnitQty() {
         return unitQty;
+    }
+
+    public String getPromotion() {
+        return promotion;
+    }
+
+    public void setPromotion(String promotion) {
+        this.promotion = promotion;
+    }
+
+    public String getAverageAmount() {
+        return averageAmount;
+    }
+
+    public void setAverageAmount(String averageAmount) {
+        this.averageAmount = averageAmount;
+    }
+
+    public String getLastRetailPrice() {
+        return lastRetailPrice;
+    }
+
+    public void setLastRetailPrice(final String lastRetailPrice) {
+        this.lastRetailPrice = lastRetailPrice;
+    }
+
+    public String getPromotionDescription() {
+        return promotionDescription;
+    }
+
+    public void setPromotionDescription(String promotionDescription) {
+        this.promotionDescription = promotionDescription;
+    }
+
+    public String getTprType() {
+        return tprType;
+    }
+
+    public void setTprType(String tprType) {
+        this.tprType = tprType;
+    }
+
+    public String getTprDescription() {
+        return tprDescription;
+    }
+
+    public void setTprDescription(String tprDescription) {
+        this.tprDescription = tprDescription;
     }
 
     @Override
@@ -121,7 +216,14 @@ public class PriceInfo {
                 .append(markdownIndicator, priceInfo.markdownIndicator)
                 .append(conditionTypeSap, priceInfo.conditionTypeSap)
                 .append(amount, priceInfo.amount)
+                .append(foodsLastRetailPrice, priceInfo.foodsLastRetailPrice)
                 .append(unitQty, priceInfo.unitQty)
+                .append(promotion, priceInfo.promotion)
+                .append(averageAmount, priceInfo.averageAmount)
+                .append(lastRetailPrice, priceInfo.lastRetailPrice)
+                .append(promotionDescription, priceInfo.promotionDescription)
+                .append(tprType, priceInfo.tprType)
+                .append(tprDescription, priceInfo.tprDescription)
                 .isEquals();
     }
 
@@ -134,7 +236,14 @@ public class PriceInfo {
                 .append(markdownIndicator)
                 .append(conditionTypeSap)
                 .append(amount)
+                .append(foodsLastRetailPrice)
                 .append(unitQty)
+                .append(promotion)
+                .append(averageAmount)
+                .append(lastRetailPrice)
+                .append(promotionDescription)
+                .append(tprType)
+                .append(tprDescription)
                 .toHashCode();
     }
 
@@ -147,7 +256,14 @@ public class PriceInfo {
                 + ", markdownIndicator='" + markdownIndicator + '\''
                 + ", conditionTypeSap='" + conditionTypeSap + '\''
                 + ", amount='" + amount + '\''
+                + ", foodsLastRetailPrice='" + foodsLastRetailPrice + '\''
                 + ", unitQty='" + unitQty + '\''
+                + ", promotion='" + promotion + '\''
+                + ", averageAmount='" + averageAmount + '\''
+                + ", lastRetailPrice='" + lastRetailPrice + '\''
+                + ", promotionDescription='" + promotionDescription + '\''
+                + ", tprType='" + tprType + '\''
+                + ", tprDescription='" + tprDescription + '\''
                 + '}';
     }
 }

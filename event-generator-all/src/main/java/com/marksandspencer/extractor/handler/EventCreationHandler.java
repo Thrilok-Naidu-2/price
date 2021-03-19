@@ -1,7 +1,10 @@
 package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.event.PriceEvent;
+import com.marksandspencer.extractor.domain.event.PriceHierarchy;
 import com.marksandspencer.extractor.domain.kafka.Price;
+import com.marksandspencer.extractor.domain.kafka.PriceByCurrency;
+import com.marksandspencer.extractor.domain.kafka.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.slf4j.Logger;
@@ -12,6 +15,8 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class EventCreationHandler {
@@ -24,7 +29,8 @@ public class EventCreationHandler {
 
     private static final String SOURCE = "/api/prices/v1";
 
-    private static final String SUBJECT = "/api/prices/v1/id/";
+    //"/v1/retailPrice/{productId}/{level}/{nodeId}"
+    private static final String SUBJECT = "/api/prices/v1/retailPrice/";
 
 
     private static final String SPEC_VERSION = "1.0";
@@ -36,13 +42,13 @@ public class EventCreationHandler {
         this.kafkaMessageSender = kafkaMessageSender;
     }
 
-    public void process(final RawPriceEvent rawPriceEvent) {
+    public void process(final RawPriceEvent rawPriceEvent, String nodeId, String level) {
 
-        Price price = rawPriceEvent.getFullDocument();
+//        Price price = rawPriceEvent.getFullDocument();
 
 //        if (price.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
 
-            final PriceEvent priceEvent = buildEvent(rawPriceEvent);
+            final PriceEvent priceEvent = buildEvent(rawPriceEvent, nodeId, level);
             try {
                 logger.info("Sending Price Event to Kafka :" + priceEvent.toString());
                 kafkaMessageSender.sendMessage(priceEvent);
@@ -56,13 +62,14 @@ public class EventCreationHandler {
 
     }
 
-    public PriceEvent buildEvent(RawPriceEvent rawPriceEvent) {
+    public PriceEvent buildEvent(RawPriceEvent rawPriceEvent, String nodeId, String level) {
         PriceEvent priceEvent = new PriceEvent();
         RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
+        //"/v1/retailPrice/{productId}/{level}/{nodeId}"
 
         if (documentKey != null) {
             String articleId = documentKey.getId();
-            priceEvent.setSubject(SUBJECT + articleId);
+            priceEvent.setSubject(SUBJECT + articleId + "/" + level + "/" + nodeId);
         }
         priceEvent.setDatacontenttype(CONTENT_TYPE);
         priceEvent.setSource(SOURCE);
@@ -74,7 +81,7 @@ public class EventCreationHandler {
         RawPriceEvent.ClusterTime clusterTime = rawPriceEvent.getClusterTime();
         Instant time = Instant.ofEpochMilli(clusterTime.getClusterTimeStamp().getT() * 1000);
         priceEvent.setTime(time);
-        com.marksandspencer.extractor.domain.event.Price fullPrice = mapPrice(rawPriceEvent, priceEvent);
+        com.marksandspencer.extractor.domain.event.Price fullPrice = mapPrice(rawPriceEvent, priceEvent, nodeId);
 
         PriceEvent.Data data = new PriceEvent.Data();
         data.setPrice(fullPrice);
@@ -83,12 +90,26 @@ public class EventCreationHandler {
         return priceEvent;
     }
 
-    private com.marksandspencer.extractor.domain.event.Price mapPrice(final RawPriceEvent rawPriceEvent, final PriceEvent priceEvent) {
+    private com.marksandspencer.extractor.domain.event.Price mapPrice(final RawPriceEvent rawPriceEvent, final PriceEvent priceEvent, final String nodeId) {
         Price price = rawPriceEvent.getFullDocument();
         com.marksandspencer.extractor.domain.event.Price fullPrice = new com.marksandspencer.extractor.domain.event.Price();
         fullPrice.setProductId(price.getId());
-        fullPrice.setCreatedTimeStamp(price.getCreatedTimeStamp());
-        fullPrice.setPriceHierarchies(price.getPriceHierarchies());
+        PriceHierarchy priceHierarchy = new PriceHierarchy();
+        com.marksandspencer.extractor.domain.kafka.PriceHierarchy filteredHierarchy = new com.marksandspencer.extractor.domain.kafka.PriceHierarchy();
+        for(com.marksandspencer.extractor.domain.kafka.PriceHierarchy priceHierarchy1 : price.getPriceHierarchies()) {
+            if(priceHierarchy1.getNodeId().equals(nodeId)) {
+                filteredHierarchy = priceHierarchy1;
+            }
+        }
+        priceHierarchy.setLevel(filteredHierarchy.getLevel());
+        priceHierarchy.setNodeId(filteredHierarchy.getNodeId());
+        priceHierarchy.setSapSiteCode(filteredHierarchy.getSapSiteCode());
+        final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  filteredHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+        List<PriceByCurrency> priceByCurrency = filteredUnitOfPriceList.get(0).getPriceByCurrency();
+        com.marksandspencer.extractor.domain.event.PriceByCurrency priceByCurrency1 = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
+        priceByCurrency1.setCurrency(priceByCurrency.);
+        priceHierarchy.setPriceByCurrency(filteredUnitOfPriceList.get(0).getPriceByCurrency());
+        fullPrice.setPriceHierarchy(price.getPriceHierarchies().get(0));
         return fullPrice;
     }
 

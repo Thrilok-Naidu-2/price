@@ -3,13 +3,12 @@ package com.marksandspencer.extractor.domain.event;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.PriceHierarchy;
+import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.time.Instant;
-import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public  class Price {
@@ -18,11 +17,7 @@ public  class Price {
     private String productId;
 
     @JsonProperty
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    private Instant createdTimeStamp;
-
-    @JsonProperty
-    private List<PriceHierarchy> priceHierarchies;
+    private PriceHierarchy priceHierarchy;
 
     public String getProductId() {
         return productId;
@@ -32,28 +27,20 @@ public  class Price {
         this.productId = productId;
     }
 
-    public List<PriceHierarchy> getPriceHierarchies() {
-        return priceHierarchies;
+    public PriceHierarchy getPriceHierarchy() {
+        return priceHierarchy;
     }
 
-    public void setPriceHierarchies(final List<PriceHierarchy> priceHierarchies) {
-        this.priceHierarchies = priceHierarchies;
+    public void setPriceHierarchy(PriceHierarchy priceHierarchy) {
+        this.priceHierarchy = priceHierarchy;
     }
 
-    public Instant getCreatedTimeStamp() {
-        return createdTimeStamp;
-    }
-
-    public void setCreatedTimeStamp(final Instant createdTimeStamp) {
-        this.createdTimeStamp = createdTimeStamp;
-    }
 
     @Override
     public String toString() {
         return "Price{"
                 + "productId='" + productId + '\''
-                + "createdTimeStamp='" + createdTimeStamp + '\''
-                + ", priceHierarchies='" + priceHierarchies.toString() + '\''
+                + ", priceHierarchy='" + priceHierarchy.toString() + '\''
                 + '}';
     }
 
@@ -67,8 +54,7 @@ public  class Price {
 
         return new EqualsBuilder()
                 .append(productId, price.productId)
-                .append(createdTimeStamp, price.createdTimeStamp)
-                .append(priceHierarchies, price.priceHierarchies)
+                .append(priceHierarchy, price.priceHierarchy)
                 .isEquals();
     }
 
@@ -76,8 +62,7 @@ public  class Price {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
-                .append(priceHierarchies)
-                .append(createdTimeStamp	)
+                .append(priceHierarchy)
                 .toHashCode();
     }
 }

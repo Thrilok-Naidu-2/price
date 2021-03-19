@@ -1,8 +1,10 @@
-package com.marksandspencer.extractor.domain;
+package com.marksandspencer.extractor.domain.event;
 
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.marksandspencer.extractor.domain.kafka.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.PriceEnums;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -18,18 +20,10 @@ public class PriceHierarchy {
 	private String nodeId;
 
 	@JsonProperty
-	@JsonIgnore
-	private Instant lastUpdated;
-
-	@JsonProperty
-	@JsonIgnore
-	private Instant lastUpdatedEs;
-
-	@JsonProperty
 	private String sapSiteCode;
 
 	@JsonProperty
-	private List<PriceByUnitOfPrice> priceByUnitOfPriceList;
+	private List<PriceByCurrency> priceByCurrency;
 
 	public PriceEnums.Level getLevel() {
 		return level;
@@ -47,30 +41,6 @@ public class PriceHierarchy {
 		this.nodeId = nodeId;
 	}
 
-	public List<PriceByUnitOfPrice> getPriceByUnitOfPriceList() {
-		return priceByUnitOfPriceList;
-	}
-
-	public void setPriceByUnitOfPriceList(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
-		this.priceByUnitOfPriceList = priceByUnitOfPriceList;
-	}
-
-	public Instant getLastUpdated() {
-		return lastUpdated;
-	}
-
-	public void setLastUpdated(Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
-	}
-
-	public Instant getLastUpdatedEs() {
-		return lastUpdatedEs;
-	}
-
-	public void setLastUpdatedEs(final Instant lastUpdatedEs) {
-		this.lastUpdatedEs = lastUpdatedEs;
-	}
-
 	public String getSapSiteCode() {
 		return sapSiteCode;
 	}
@@ -79,13 +49,21 @@ public class PriceHierarchy {
 		this.sapSiteCode = sapSiteCode;
 	}
 
+	public List<PriceByCurrency> getPriceByCurrency() {
+		return priceByCurrency;
+	}
+
+	public void setPriceByCurrency(List<PriceByCurrency> priceByCurrency) {
+		this.priceByCurrency = priceByCurrency;
+	}
+
 	@Override
 	public String toString() {
 		return "PriceHierarchy{"
 				+ "level='" + level + '\''
 				+ "nodeId='" + nodeId + '\''
 				+ "sapSiteCode='" + sapSiteCode + '\''
-				+ ", priceByUnitOfPriceList='" + priceByUnitOfPriceList.toString() + '\''
+				+ "priceByCurrency='" + priceByCurrency + '\''
 				+ '}';
 	}
 
@@ -101,7 +79,7 @@ public class PriceHierarchy {
 				.append(level, price.level)
 				.append(nodeId, price.nodeId)
 				.append(sapSiteCode, price.sapSiteCode)
-				.append(priceByUnitOfPriceList, price.priceByUnitOfPriceList)
+				.append(priceByCurrency, price.getPriceByCurrency())
 				.isEquals();
 	}
 
@@ -111,7 +89,7 @@ public class PriceHierarchy {
 				.append(level)
 				.append(nodeId)
 				.append(sapSiteCode)
-				.append(priceByUnitOfPriceList)
+				.append(priceByCurrency)
 				.toHashCode();
 	}
 

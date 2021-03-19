@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -18,6 +19,13 @@ public class KafkaMessageHandler {
 
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Value("${kafka.nodeId}")
+    private String nodeId;
+
+    @Value("${kafka.level}")
+    private String level;
+
 
     @Autowired
     public KafkaMessageHandler(final KafkaMessageParser kafkaMessageParser, EventCreationHandler eventCreationHandler) {
@@ -38,24 +46,7 @@ public class KafkaMessageHandler {
     }
 
     public void process(final RawPriceEvent message) {
-        Price price = message.getFullDocument();
-        logWithMessageId(price);
-        logWithIDocNumber(price);
         logger.info("Processing message.");
-        eventCreationHandler.process(message);
-    }
-
-    private void logWithMessageId(final Price price) {
-        //TODO
-//        String messageId = price.get();
-//        MDC.put("messageId", messageId);
-
-    }
-
-    private void logWithIDocNumber(final Price price) {
-        //TODO
-//        String iDocNum = price.getSourceTransactionId();
-//        MDC.put("idocNumber", iDocNum);
-
+        eventCreationHandler.process(message, nodeId, level);
     }
 }
