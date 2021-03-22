@@ -19,7 +19,7 @@ public class PriceByCurrency {
 	@JsonProperty
 	private List<PriceInfo> vka0PriceInfoList;
 
-	@JsonProperty
+	@JsonProperty("mergedPriceInfoList")
 	private List<PriceInfo> priceInfoList;
 
 	public String getCurrency() {

@@ -15,7 +15,11 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
+import java.util.ListIterator;
 import java.util.stream.Collectors;
 
 @Component
@@ -105,11 +109,19 @@ public class EventCreationHandler {
         priceHierarchy.setNodeId(filteredHierarchy.getNodeId());
         priceHierarchy.setSapSiteCode(filteredHierarchy.getSapSiteCode());
         final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  filteredHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
-        List<PriceByCurrency> priceByCurrency = filteredUnitOfPriceList.get(0).getPriceByCurrency();
-        com.marksandspencer.extractor.domain.event.PriceByCurrency priceByCurrency1 = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
-        priceByCurrency1.setCurrency(priceByCurrency.);
-        priceHierarchy.setPriceByCurrency(filteredUnitOfPriceList.get(0).getPriceByCurrency());
-        fullPrice.setPriceHierarchy(price.getPriceHierarchies().get(0));
+        List<PriceByCurrency> priceByCurrencyList = filteredUnitOfPriceList.get(0).getPriceByCurrency();
+        List<com.marksandspencer.extractor.domain.event.PriceByCurrency> priceByCurrencies = new ArrayList<>();
+
+
+        for (PriceByCurrency priceByCurrency : priceByCurrencyList) {
+            com.marksandspencer.extractor.domain.event.PriceByCurrency priceByCurrency1 = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
+            priceByCurrency1.setCurrency(priceByCurrency.getCurrency());
+            priceByCurrency1.setPriceInfoList(priceByCurrency.getPriceInfoList());
+            priceByCurrencies.add(priceByCurrency1);
+        }
+
+        priceHierarchy.setPriceByCurrency(priceByCurrencies);
+        fullPrice.setPriceHierarchy(priceHierarchy);
         return fullPrice;
     }
 
