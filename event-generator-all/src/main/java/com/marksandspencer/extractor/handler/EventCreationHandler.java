@@ -13,13 +13,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
-import java.time.LocalDate;
-import java.time.ZoneOffset;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
 import java.util.stream.Collectors;
 
 @Component
@@ -48,28 +43,20 @@ public class EventCreationHandler {
 
     public void process(final RawPriceEvent rawPriceEvent, String nodeId, String level) {
 
-//        Price price = rawPriceEvent.getFullDocument();
 
-//        if (price.getAssortmentListType().equals(ProductEnums.AssortmentListType.FOODS)) {
-
-            final PriceEvent priceEvent = buildEvent(rawPriceEvent, nodeId, level);
-            try {
-                logger.info("Sending Price Event to Kafka :" + priceEvent.toString());
-                kafkaMessageSender.sendMessage(priceEvent);
-            } catch (Exception e) {
-                logger.error("Error occurred while sending Price Status Event.");
-            }
-//        } else {
-//            logger.info("Not generating event as it is not a foods price");
-//
-//        }
+        final PriceEvent priceEvent = buildEvent(rawPriceEvent, nodeId, level);
+        try {
+            logger.info("Sending Price Event to Kafka :" + priceEvent.toString());
+            kafkaMessageSender.sendMessage(priceEvent);
+        } catch (Exception e) {
+            logger.error("Error occurred while sending Price Status Event.");
+        }
 
     }
 
     public PriceEvent buildEvent(RawPriceEvent rawPriceEvent, String nodeId, String level) {
         PriceEvent priceEvent = new PriceEvent();
         RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
-        //"/v1/retailPrice/{productId}/{level}/{nodeId}"
 
         if (documentKey != null) {
             String articleId = documentKey.getId();
@@ -100,16 +87,20 @@ public class EventCreationHandler {
         fullPrice.setProductId(price.getId());
         PriceHierarchy priceHierarchy = new PriceHierarchy();
         com.marksandspencer.extractor.domain.kafka.PriceHierarchy filteredHierarchy = new com.marksandspencer.extractor.domain.kafka.PriceHierarchy();
-        for(com.marksandspencer.extractor.domain.kafka.PriceHierarchy priceHierarchy1 : price.getPriceHierarchies()) {
-            if(priceHierarchy1.getNodeId().equals(nodeId)) {
-                filteredHierarchy = priceHierarchy1;
-            }
+
+        List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getNodeId().equals(nodeId)).collect(Collectors.toList());
+        if (!filteredHierarchies.isEmpty()) {
+            filteredHierarchy = filteredHierarchies.get(0);
         }
         priceHierarchy.setLevel(filteredHierarchy.getLevel());
         priceHierarchy.setNodeId(filteredHierarchy.getNodeId());
         priceHierarchy.setSapSiteCode(filteredHierarchy.getSapSiteCode());
-        final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  filteredHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
-        List<PriceByCurrency> priceByCurrencyList = filteredUnitOfPriceList.get(0).getPriceByCurrency();
+        final List<PriceByUnitOfPrice> filteredUnitOfPriceList = filteredHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+        PriceByUnitOfPrice filteredUnitOfPrice = new PriceByUnitOfPrice();
+        if (!filteredUnitOfPriceList.isEmpty()) {
+            filteredUnitOfPrice = filteredUnitOfPriceList.get(0);
+        }
+        List<PriceByCurrency> priceByCurrencyList = filteredUnitOfPrice.getPriceByCurrency();
         List<com.marksandspencer.extractor.domain.event.PriceByCurrency> priceByCurrencies = new ArrayList<>();
 
 

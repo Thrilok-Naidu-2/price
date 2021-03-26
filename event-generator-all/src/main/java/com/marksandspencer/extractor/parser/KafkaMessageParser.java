@@ -25,18 +25,18 @@ public class KafkaMessageParser {
 	}
 
 	public RawPriceEvent unmarshalProductMessage(final ConsumerRecord<?, ?> record) {
-		RawPriceEvent rawProductEvent = null;
+		RawPriceEvent rawPriceEvent = null;
 		try {
 			MDC.put("transactionId", UUID.randomUUID().toString());
 			MDC.put("offset", Objects.toString(record.offset()));
 			//logger.info("Reading message from Kafka");
-			rawProductEvent = objectMapper.readValue(record.value().toString(), RawPriceEvent.class);
+			rawPriceEvent = objectMapper.readValue(record.value().toString(), RawPriceEvent.class);
 
 			//logger.info("Message successfully read from Kafka");
 		} catch (Exception e) {
 			logger.error("Message unsuccessfully read from Kafka due to invalid json.", e);
 		}
-		return rawProductEvent;
+		return rawPriceEvent;
 
 	}
 }

@@ -5,7 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -29,7 +28,7 @@ import java.time.LocalDate;
         "promotion",
         "averageAmount",
         "lastRetailPrice"
-})
+        })
 
 public class PriceInfo {
 
@@ -140,10 +139,12 @@ public class PriceInfo {
     }
 
     public String getFoodsLastRetailPrice() {
-        return foodsLastRetailPrice; }
+        return foodsLastRetailPrice;
+    }
 
     public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
-        this.foodsLastRetailPrice = foodsLastRetailPrice; }
+        this.foodsLastRetailPrice = foodsLastRetailPrice;
+    }
 
     public void setUnitQty(Integer unitQty) {
         this.unitQty = unitQty;
