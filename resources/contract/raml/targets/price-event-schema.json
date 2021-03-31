@@ -1,0 +1,221 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Universally unique id.",
+      "type": "string"
+    },
+    "datacontenttype": {
+      "description": "Content type of the data attribute.",
+      "type": "string",
+      "default": "application/json"
+    },
+    "source": {
+      "description": "Source API and its version",
+      "type": "string"
+    },
+    "specversion": {
+      "description": "The version of the CloudEvents specification which the event uses.",
+      "type": "string"
+    },
+    "subject": {
+      "description": "URI to the original data for which the event is generated.",
+      "type": "string"
+    },
+    "time": {
+      "description": "Timestamp of when the occurrence happened.",
+      "type": "date-time"
+    },
+    "type": {
+      "description": "Describes the type of event",
+      "type": "string"
+    },
+    "idoc": {
+      "description": "SAP Idoc number which causes the event.",
+      "type": "string"
+    }
+    "data": {
+      "type": "object",
+      "description": "The event payload.",
+      "properties": {
+        "price": {
+          "type": "object",
+          "properties": {
+            "productId": {
+              "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo",
+              "type": "string",
+              "maxLength": 18
+            },
+            "priceHierarchy": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
+                  "type": "string",
+                  "enum": [
+                    "ORGANISATION",
+                    "PRICELIST",
+                    "STORE",
+                    "NotDefined"
+                  ]
+                },
+                "nodeID": {
+                  "description": "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table and defined the appropriate ID. With no Z prefix then the siteNo is used to calculate the GLN",
+                  "type": "string",
+                  "maxLength": 13
+                },
+                "sapSiteCode": {
+                  "description": "legacy site ID from SAP for applications not able to build GLN. Mapping of I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo, populated only when the string does NOT start with 'Z'",
+                  "type": "string",
+                  "minLength": 4,
+                  "maxLength": 4
+                },
+                "priceByCurrency": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "currency": {
+                        "description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey or I0165 Pricing/Article/UOM/Promotion/Price/CurrencyCode",
+                        "type": "string",
+                        "maxLength": 3
+                      },
+                      "priceInfoList": {
+                        "description": "Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price. The UoM of the records to be considered is defined by where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM. This derived UoM value is used to selectthe records in case multiple UoMs are present",
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "validFrom": {
+                              "description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate or I0165 Pricing/Article/UOM/Promotion/ValidFromDate",
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "validTo": {
+                              "description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate or I0165 Pricing/Article/UOM/Promotion/ValidToDate",
+                              "type": "string",
+                              "format": "date-time"
+                            },
+                            "amount": {
+                              "description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency",
+                              "type": "string",
+                              "maxLength": 20
+                            },
+                            "unitQty": {
+                              "description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit for the currency",
+                              "type": "string",
+                              "maxLength": 10
+                            },
+                            "averageAmount": {
+                              "description": "Only populated for a catchweight product (where the productID in the product service cache defines catchweightType = Catchweight) and where unitOfPrice = KGM. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/Article/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/Article/UOM/OrderToBaseUnitDenom, to max 2 decimal places",
+                              "type": "string"
+                            },
+                            "lastFullPrice": {
+                              "description": "Only set if the markdownIndicator is true. This is the last VKP0 price previous to the markdown flag being set. Note 1) price change occur whilst in markdown, so it is not always the provious price. 2) limited to VKP0 3) gets reset if the markdown indicator is removed, as this will be required for outlets",
+                              "type": "string",
+                              "maxLength": 12
+                            },
+                            "foodsLastRetailPrice": {
+                              "description": "WAS Price (Previous Price) Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I0020 Payload/AssortmentList/UoM/UoMCondition/UoMConditionValue/FoodsLastRetailPrice for the currency",
+                              "type": "string",
+                              "maxLength": 13
+                            },
+                            "unitOfPrice": {
+                              "description": "If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM",
+                              "type": "string",
+                              "enum": [
+                                "KGM",
+                                "EA",
+                                "UNKNOWN",
+                                "LTR"
+                              ]
+                            },
+                            "markdownIndicator": {
+                              "description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd. True implies the price is a markown",
+                              "type": "boolean"
+                            },
+                            "promotion": {
+                              "description": "ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion or I0165 Pricing/Article/UOM/Promotion/PromoNo",
+                              "type": "string"
+                            },
+                            "promotionDescription": {
+                              "description": "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 AssortmentList/UoM/UoMCondition/promotionDescription",
+                              "type": "string"
+                            },
+                            "tprType": {
+                              "description": "Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I0020 AssortmentList/UoM/UoMCondition/tprTypeCode . Values for eg : 0001 -ExtraFree , 0002 -GenuineTPR",
+                              "type": "string"
+                            },
+                            "tprDescription": {
+                              "description": "Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by  I0020 AssortmentList/UoM/UoMCondition/tprDescription",
+                              "type": "string"
+                            },
+                            "conditionType": {
+                              "description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType or I0165 Pricing/Article/UOM/Promotion/ConditionType and mapped to VKA0 is TPR, ZMSP is MinPrice and VKP0 is Retail",
+                              "type": "string",
+                              "enum": [
+                                "Retail",
+                                "TPR",
+                                "MinPrice",
+                                "NotDefined"
+                              ]
+                            },
+                            "conditionTypeSap": {
+                              "description": "Price condition type - to support leagcy. To be removed in next major version. VKP0, VKA0, ZMSP. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType or I0165 Pricing/Article/UOM/Promotion/ConditionType",
+                              "type": "string",
+                              "enum": [
+                                "VKP0",
+                                "VKA0",
+                                "ZMSP",
+                                "NotDefined"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "validFrom",
+                            "validTo",
+                            "amount",
+                            "unitQty",
+                            "unitOfPrice",
+                            "markdownIndicator",
+                            "conditionType"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "currency",
+                      "priceInfoList"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "level",
+                "nodeID",
+                "priceByCurrency"
+              ]
+            }
+          }
+        },
+        "required": [
+          "productId",
+          "priceHierarchy"
+        ],
+        "additionalProperties": false
+      },
+      "required": [
+        "price"
+      ],
+      "additionalProperties": false
+    },
+    "required": [
+      "id",
+      "source",
+      "specversion",
+      "type"
+    ]
+  }
+}
+  
