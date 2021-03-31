@@ -207,6 +207,7 @@ public class PriceInfo {
         this.tprDescription = tprDescription;
     }
 
+    @JsonIgnore
     public ReconciliationData getReconciliationData() {
         return reconciliationData;
     }

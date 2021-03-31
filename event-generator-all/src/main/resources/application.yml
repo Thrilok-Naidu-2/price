@@ -37,7 +37,7 @@ kafka:
   maxrequest-size: "25000000"
   handler:
     baseProductUrl: price-service-local.dev.platform.mnscorp.net
-  nodeId: 1000
+  nodeId: "1000"
   level: ORGANISATION
   priceType: retailPrice
 

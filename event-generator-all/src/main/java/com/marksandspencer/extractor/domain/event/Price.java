@@ -35,6 +35,7 @@ public  class Price {
         this.priceHierarchy = priceHierarchy;
     }
 
+    @JsonIgnore
     public String getIdoc() {
         return idoc;
     }

@@ -48,7 +48,6 @@ public class EventCreationHandler {
     private String priceType;
 
 
-
     @Autowired
     public EventCreationHandler(final KafkaMessageSender kafkaMessageSender) {
         this.kafkaMessageSender = kafkaMessageSender;
@@ -58,15 +57,14 @@ public class EventCreationHandler {
 
 
         final PriceEvent priceEvent = buildEvent(rawPriceEvent);
-        if (priceEvent != null ) {
+        if (priceEvent != null) {
             try {
                 logger.info("Sending Price Event to Kafka :" + priceEvent.toString());
                 kafkaMessageSender.sendMessage(priceEvent);
             } catch (Exception e) {
                 logger.error("Error occurred while sending Price Status Event.");
             }
-        }
-        else {
+        } else {
             logger.info("No event generated as the node does not have any updates");
         }
 
@@ -92,14 +90,13 @@ public class EventCreationHandler {
         priceEvent.setTime(time);
         com.marksandspencer.extractor.domain.event.Price fullPrice = mapPrice(rawPriceEvent, priceEvent, nodeId);
 
-        if(fullPrice != null ) {
+        if (fullPrice != null) {
             PriceEvent.Data data = new PriceEvent.Data();
             data.setPrice(fullPrice);
             priceEvent.setData(data);
             priceEvent.setIdoc(fullPrice.getIdoc());
             return priceEvent;
-        }
-        else {
+        } else {
             return null;
         }
     }
@@ -111,13 +108,12 @@ public class EventCreationHandler {
         PriceHierarchy priceHierarchy = new PriceHierarchy();
         com.marksandspencer.extractor.domain.kafka.PriceHierarchy filteredHierarchy = new com.marksandspencer.extractor.domain.kafka.PriceHierarchy();
         String triggeredIdoc = "";
-        //Checking if the update is for the required node
         List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getNodeId().equals(nodeId)).collect(Collectors.toList());
-        if (price.getCreatedTimeStamp().equals(filteredHierarchy.getLastUpdated()) ) {
-
-            if (!filteredHierarchies.isEmpty()) {
-                filteredHierarchy = filteredHierarchies.get(0);
-            }
+        if (!filteredHierarchies.isEmpty()) {
+            filteredHierarchy = filteredHierarchies.get(0);
+        }
+        //Checking if the update is for the required node
+        if (price.getCreatedTimeStamp().equals(filteredHierarchy.getLastUpdated())) {
             priceHierarchy.setLevel(filteredHierarchy.getLevel());
             priceHierarchy.setNodeId(filteredHierarchy.getNodeId());
             priceHierarchy.setSapSiteCode(filteredHierarchy.getSapSiteCode());
@@ -135,9 +131,9 @@ public class EventCreationHandler {
                 priceByCurrency1.setCurrency(priceByCurrency.getCurrency());
                 List<PriceInfo> priceInfos = priceByCurrency.getPriceInfoList();
                 priceByCurrency1.setPriceInfoList(priceInfos);
-                if( !priceInfos.isEmpty() ){
+                if (!priceInfos.isEmpty()) {
                     triggeredIdoc = priceInfos.get(0).getReconciliationData().getIdocNumber();
-                    logger.info("Triggered idoc" +  triggeredIdoc + "is for the hierarchy "+nodeId);
+                    logger.info("Triggered idoc" + triggeredIdoc + "is for the hierarchy " + nodeId);
 
                 }
                 priceByCurrencies.add(priceByCurrency1);
@@ -147,14 +143,12 @@ public class EventCreationHandler {
             fullPrice.setPriceHierarchy(priceHierarchy);
             fullPrice.setIdoc(triggeredIdoc);
             return fullPrice;
-        }
-        else {
+        } else {
             logger.info("Raw event not generated for the required node");
             return null;
         }
 
     }
-
 
 
 }
