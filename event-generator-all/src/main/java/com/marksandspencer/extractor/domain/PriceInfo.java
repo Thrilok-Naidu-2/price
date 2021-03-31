@@ -1,10 +1,12 @@
 package com.marksandspencer.extractor.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.kafka.ReconciliationData;
 import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -81,6 +83,9 @@ public class PriceInfo {
     @JsonProperty
     private String tprDescription;
 
+    @JsonProperty
+    @JsonIgnore
+    private ReconciliationData reconciliationData;
 
     public LocalDate getValidFrom() {
         return validFrom;
@@ -200,6 +205,14 @@ public class PriceInfo {
 
     public void setTprDescription(String tprDescription) {
         this.tprDescription = tprDescription;
+    }
+
+    public ReconciliationData getReconciliationData() {
+        return reconciliationData;
+    }
+
+    public void setReconciliationData(ReconciliationData reconciliationData) {
+        this.reconciliationData = reconciliationData;
     }
 
     @Override

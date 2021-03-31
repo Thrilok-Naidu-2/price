@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.domain.event;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -13,6 +14,10 @@ public  class Price {
 
     @JsonProperty
     private PriceHierarchy priceHierarchy;
+
+    @JsonProperty
+    @JsonIgnore
+    private String idoc;
 
     public String getProductId() {
         return productId;
@@ -30,6 +35,13 @@ public  class Price {
         this.priceHierarchy = priceHierarchy;
     }
 
+    public String getIdoc() {
+        return idoc;
+    }
+
+    public void setIdoc(String idoc) {
+        this.idoc = idoc;
+    }
 
     @Override
     public String toString() {

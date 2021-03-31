@@ -19,13 +19,6 @@ public class KafkaMessageHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @Value("${kafka.nodeId}")
-    private String nodeId;
-
-    @Value("${kafka.level}")
-    private String level;
-
-
     @Autowired
     public KafkaMessageHandler(final KafkaMessageParser kafkaMessageParser, EventCreationHandler eventCreationHandler) {
         this.kafkaMessageParser = kafkaMessageParser;
@@ -46,6 +39,6 @@ public class KafkaMessageHandler {
 
     public void process(final RawPriceEvent message) {
         logger.info("Processing message.");
-        eventCreationHandler.process(message, nodeId, level);
+        eventCreationHandler.process(message);
     }
 }

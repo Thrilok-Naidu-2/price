@@ -39,6 +39,7 @@ kafka:
     baseProductUrl: price-service-local.dev.platform.mnscorp.net
   nodeId: 1000
   level: ORGANISATION
+  priceType: retailPrice
 
 
 server:
