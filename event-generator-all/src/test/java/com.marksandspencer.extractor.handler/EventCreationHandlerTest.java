@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
-import factory.ProductFactory;
+import factory.PriceFactory;
 import org.junit.Test;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -16,9 +16,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class EventCreationHandlerTest {
 
-    private static final RawPriceEvent RAW_PRODUCT_EVENT = ProductFactory.buildRawProductEvent();
+    private static final RawPriceEvent RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
 
-    private static final PriceEvent PRODUCT_EVENT = ProductFactory.buildProductEvent();
+    private static final PriceEvent PRICE_EVENT = PriceFactory.buildPriceEvent();
 
     private static final String DEFAULT_PRODUCT_ID = "000000000060194916";
 
@@ -33,14 +33,14 @@ public class EventCreationHandlerTest {
 
     @Test
     public void testIfProductEventIsBuiltFromRawEvent() throws Exception {
-        eventCreationHandler.process(RAW_PRODUCT_EVENT);
+        eventCreationHandler.process(RAW_PRICE_EVENT);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
 
     @Test
     public void testIfEventAttributesAreValid() throws Exception {
 
-        final PriceEvent priceEvent = eventCreationHandler.buildEvent(RAW_PRODUCT_EVENT);
+        final PriceEvent priceEvent = eventCreationHandler.buildEvent(RAW_PRICE_EVENT);
         assertEquals(ID, priceEvent.getId());
         assertNotNull(priceEvent.getData());
         assertEquals(DEFAULT_PRODUCT_ID, priceEvent.getData().getPrice().getProductId());

@@ -3,7 +3,7 @@ package com.marksandspencer.extractor.handler;
 
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
-import factory.ProductFactory;
+import factory.PriceFactory;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +18,7 @@ public class KafkaMessageHandlerTest {
 
     private final KafkaMessageParser kafkaMessageParser = mock(KafkaMessageParser.class);
 
-    private static final RawPriceEvent RAW_PRODUCT_EVENT = ProductFactory.buildRawProductEvent();
+    private static final RawPriceEvent RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
 
     private final EventCreationHandler eventCreationHandler = mock(EventCreationHandler.class);
 
@@ -28,10 +28,10 @@ public class KafkaMessageHandlerTest {
     @Test
     public void testIfEventHandlerIsInvoked() throws Exception {
 
-        when(kafkaMessageParser.unmarshalProductMessage(any())).thenReturn(RAW_PRODUCT_EVENT);
+        when(kafkaMessageParser.unmarshalProductMessage(any())).thenReturn(RAW_PRICE_EVENT);
         ConsumerRecord<String, String> record = new ConsumerRecord<>("topic", 0, 123L, "key", "value");
         kafkaMessageHandler.process(record);
 
-        verify(eventCreationHandler, times(1)).process(RAW_PRODUCT_EVENT);
+        verify(eventCreationHandler, times(1)).process(RAW_PRICE_EVENT);
     }
 }

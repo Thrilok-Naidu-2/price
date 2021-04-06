@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
 
-import java.time.Instant;
+
 
 
 import com.marksandspencer.extractor.domain.event.Price;
@@ -22,7 +22,7 @@ public class PriceEventFactory {
 
 	public static PriceEvent buildPriceEvent() {
 
-//		Price price = PriceFactory.getDefaultProduct();
+		Price price = PriceFactory.getDefaultPrice();
 		PriceEvent.Data data = new PriceEvent.Data();
 //		data.setPrice(price);
 		PriceEvent priceEvent = new PriceEvent();
