@@ -40,8 +40,9 @@ public class EventCreationHandlerTest {
         logger.info("here..");
         logger.info("rawpriceevent " + RAW_PRICE_EVENT);
         logger.info("pricefactory" + PriceFactory.class);
+        logger.info("priceevent " + PRICE_EVENT);
         RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
-        logger.info("rawpriceevent " + RAW_PRICE_EVENT.toString());
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT);
         eventCreationHandler.process(RAW_PRICE_EVENT);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
