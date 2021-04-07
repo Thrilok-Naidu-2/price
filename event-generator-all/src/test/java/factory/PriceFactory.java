@@ -32,10 +32,8 @@ public class PriceFactory {
 
     private static final String TYPE = "enterpriseservices.price.all";
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public static RawPriceEvent buildRawPriceEvent() {
-        logger.info("building raw price event");
         RawPriceEvent rawPriceEvent = new RawPriceEvent();
         RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
         RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
@@ -53,7 +51,6 @@ public class PriceFactory {
         idData.setData(DATA);
         rawPriceEvent.setId(idData);
         rawPriceEvent.setOperationType(OPERATION_TYPE);
-        logger.info("Rawpriceevent "+rawPriceEvent);
         return rawPriceEvent;
     }
 
