@@ -5,6 +5,8 @@ import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import factory.PriceFactory;
 import org.junit.Test;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -31,15 +33,20 @@ public class EventCreationHandlerTest {
 
     private final EventCreationHandler eventCreationHandler = new EventCreationHandler(kafkaMessageSender);
 
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     @Test
     public void testIfProductEventIsBuiltFromRawEvent() throws Exception {
+        logger.info("rawpriceevent "+RAW_PRICE_EVENT);
+        logger.info("rawpriceevent "+RAW_PRICE_EVENT.toString());
         eventCreationHandler.process(RAW_PRICE_EVENT);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
 
     @Test
     public void testIfEventAttributesAreValid() throws Exception {
-
+        logger.info("rawpriceevent "+RAW_PRICE_EVENT);
+        logger.info("rawpriceevent "+RAW_PRICE_EVENT.toString());
         final PriceEvent priceEvent = eventCreationHandler.buildEvent(RAW_PRICE_EVENT);
         assertEquals(ID, priceEvent.getId());
         assertNotNull(priceEvent.getData());
