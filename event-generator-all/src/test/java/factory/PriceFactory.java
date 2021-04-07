@@ -2,12 +2,21 @@ package factory;
 
 
 
+import com.marksandspencer.extractor.domain.PriceEnums;
+import com.marksandspencer.extractor.domain.PriceInfo;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.Price;
+import com.marksandspencer.extractor.domain.kafka.PriceByCurrency;
+import com.marksandspencer.extractor.domain.kafka.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
 
 import java.time.Instant;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class PriceFactory {
@@ -34,28 +43,59 @@ public class PriceFactory {
 
     public static RawPriceEvent buildRawPriceEvent() {
         RawPriceEvent rawPriceEvent = new RawPriceEvent();
-//        RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
-//        RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
-//        clusterTimeStamp.setT(1612447509L);
-//        clusterTime.setClusterTimeStamp(clusterTimeStamp);
-//        rawPriceEvent.setClusterTime(clusterTime);
-//        RawPriceEvent.DocumentKey documentKey = new RawPriceEvent.DocumentKey();
-//        documentKey.setId(DEFAULT_PRODUCT_ID);
-//        rawPriceEvent.setDocumentKey(documentKey);
-//
-//        Price fullDocument = buildFullDocument();
-//        rawPriceEvent.setFullDocument(fullDocument);
-//
-//        RawPriceEvent.IdData idData = new RawPriceEvent.IdData();
-//        idData.setData(DATA);
-//        rawPriceEvent.setId(idData);
-//        rawPriceEvent.setOperationType(OPERATION_TYPE);
+        RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
+        RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
+        clusterTimeStamp.setT(1612447509L);
+        clusterTime.setClusterTimeStamp(clusterTimeStamp);
+        rawPriceEvent.setClusterTime(clusterTime);
+        RawPriceEvent.DocumentKey documentKey = new RawPriceEvent.DocumentKey();
+        documentKey.setId(DEFAULT_PRODUCT_ID);
+        rawPriceEvent.setDocumentKey(documentKey);
+
+        Price fullDocument = buildFullDocument();
+        rawPriceEvent.setFullDocument(fullDocument);
+
+        RawPriceEvent.IdData idData = new RawPriceEvent.IdData();
+        idData.setData(DATA);
+        rawPriceEvent.setId(idData);
+        rawPriceEvent.setOperationType(OPERATION_TYPE);
         return rawPriceEvent;
     }
 
     private static Price buildFullDocument() {
         final Price price = new Price();
+        price.setCreatedTimeStamp(InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z"));
         price.setId(DEFAULT_PRODUCT_ID);
+        List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        PriceHierarchy priceHierarchy = new PriceHierarchy();
+        priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
+        priceHierarchy.setNodeId("1000");
+        List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
+        PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+        priceByUnitOfPrice.setActive(true);
+        priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+        List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
+        PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setCurrency("GBP");
+        PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount("10.00");
+        priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo.setUnitQty(1);
+        priceInfo.setValidFrom(LocalDate.parse("2020-04-01"));
+        priceInfo.setValidTo(LocalDate.parse("9999-12-31"));
+
+        List<PriceInfo> priceInfos = new ArrayList<>();
+        priceInfos.add(priceInfo);
+        priceByCurrency.setVkp0PriceInfoList(priceInfos);
+        priceByCurrency.setPriceInfoList(priceInfos);
+        priceByCurrencies.add(priceByCurrency);
+
+        priceByUnitOfPrice.setPriceByCurrency(priceByCurrencies);
+        priceByUnitOfPrices.add(priceByUnitOfPrice);
+        priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPrices);
+        priceHierarchies.add(priceHierarchy);
+        price.setPriceHierarchies(priceHierarchies);
         return price;
     }
 

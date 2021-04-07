@@ -1,13 +1,16 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.Price;
+import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import factory.PriceFactory;
 import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.test.context.TestPropertySource;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -17,6 +20,7 @@ import static org.mockito.Mockito.verify;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
+@TestPropertySource(properties = {"kafka.nodeId=1000"})
 public class EventCreationHandlerTest {
 
     private static  RawPriceEvent RAW_PRICE_EVENT =  new RawPriceEvent();
@@ -47,37 +51,10 @@ public class EventCreationHandlerTest {
         logger.info("here..");
         logger.info("rawpriceevent " + RAW_PRICE_EVENT);
         logger.info("pricefactory" + PriceFactory.class);
-        RAW_PRICE_EVENT = buildRawPriceEvent();
+        RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
         logger.info("rawpriceevent " + RAW_PRICE_EVENT);
         eventCreationHandler.process(RAW_PRICE_EVENT);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
-    }
-
-    private  RawPriceEvent buildRawPriceEvent() {
-        RawPriceEvent rawPriceEvent = new RawPriceEvent();
-        RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
-        RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
-        clusterTimeStamp.setT(1612447509L);
-        clusterTime.setClusterTimeStamp(clusterTimeStamp);
-        rawPriceEvent.setClusterTime(clusterTime);
-        RawPriceEvent.DocumentKey documentKey = new RawPriceEvent.DocumentKey();
-        documentKey.setId(DEFAULT_PRODUCT_ID);
-        rawPriceEvent.setDocumentKey(documentKey);
-
-        Price fullDocument = buildFullDocument();
-        rawPriceEvent.setFullDocument(fullDocument);
-
-        RawPriceEvent.IdData idData = new RawPriceEvent.IdData();
-        idData.setData(DATA);
-        rawPriceEvent.setId(idData);
-        rawPriceEvent.setOperationType(OPERATION_TYPE);
-        return rawPriceEvent;
-    }
-
-    private static Price buildFullDocument() {
-        final Price price = new Price();
-        price.setId(DEFAULT_PRODUCT_ID);
-        return price;
     }
 
     @Test
