@@ -34,22 +34,22 @@ public class PriceFactory {
 
     public static RawPriceEvent buildRawPriceEvent() {
         RawPriceEvent rawPriceEvent = new RawPriceEvent();
-        RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
-        RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
-        clusterTimeStamp.setT(1612447509L);
-        clusterTime.setClusterTimeStamp(clusterTimeStamp);
-        rawPriceEvent.setClusterTime(clusterTime);
-        RawPriceEvent.DocumentKey documentKey = new RawPriceEvent.DocumentKey();
-        documentKey.setId(DEFAULT_PRODUCT_ID);
-        rawPriceEvent.setDocumentKey(documentKey);
-
-        Price fullDocument = buildFullDocument();
-        rawPriceEvent.setFullDocument(fullDocument);
-
-        RawPriceEvent.IdData idData = new RawPriceEvent.IdData();
-        idData.setData(DATA);
-        rawPriceEvent.setId(idData);
-        rawPriceEvent.setOperationType(OPERATION_TYPE);
+//        RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
+//        RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
+//        clusterTimeStamp.setT(1612447509L);
+//        clusterTime.setClusterTimeStamp(clusterTimeStamp);
+//        rawPriceEvent.setClusterTime(clusterTime);
+//        RawPriceEvent.DocumentKey documentKey = new RawPriceEvent.DocumentKey();
+//        documentKey.setId(DEFAULT_PRODUCT_ID);
+//        rawPriceEvent.setDocumentKey(documentKey);
+//
+//        Price fullDocument = buildFullDocument();
+//        rawPriceEvent.setFullDocument(fullDocument);
+//
+//        RawPriceEvent.IdData idData = new RawPriceEvent.IdData();
+//        idData.setData(DATA);
+//        rawPriceEvent.setId(idData);
+//        rawPriceEvent.setOperationType(OPERATION_TYPE);
         return rawPriceEvent;
     }
 
