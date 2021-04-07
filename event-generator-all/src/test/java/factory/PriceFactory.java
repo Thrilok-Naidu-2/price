@@ -5,6 +5,8 @@ package factory;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.Price;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 
@@ -30,8 +32,10 @@ public class PriceFactory {
 
     private static final String TYPE = "enterpriseservices.price.all";
 
-    public static RawPriceEvent buildRawPriceEvent() {
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    public static RawPriceEvent buildRawPriceEvent() {
+        logger.info("building raw price event");
         RawPriceEvent rawPriceEvent = new RawPriceEvent();
         RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
         RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
@@ -49,6 +53,7 @@ public class PriceFactory {
         idData.setData(DATA);
         rawPriceEvent.setId(idData);
         rawPriceEvent.setOperationType(OPERATION_TYPE);
+        logger.info("Rawpriceevent "+rawPriceEvent);
         return rawPriceEvent;
     }
 

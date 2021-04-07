@@ -37,6 +37,7 @@ public class EventCreationHandlerTest {
 
     @Test
     public void testIfProductEventIsBuiltFromRawEvent() throws Exception {
+        logger.info("here..");
         logger.info("rawpriceevent " + RAW_PRICE_EVENT);
         logger.info("rawpriceevent " + RAW_PRICE_EVENT.toString());
         eventCreationHandler.process(RAW_PRICE_EVENT);
