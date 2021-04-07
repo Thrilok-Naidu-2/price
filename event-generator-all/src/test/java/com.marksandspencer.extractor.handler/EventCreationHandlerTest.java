@@ -37,16 +37,16 @@ public class EventCreationHandlerTest {
 
     @Test
     public void testIfProductEventIsBuiltFromRawEvent() throws Exception {
-        logger.info("rawpriceevent "+RAW_PRICE_EVENT);
-        logger.info("rawpriceevent "+RAW_PRICE_EVENT.toString());
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT);
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT.toString());
         eventCreationHandler.process(RAW_PRICE_EVENT);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
 
     @Test
     public void testIfEventAttributesAreValid() throws Exception {
-        logger.info("rawpriceevent "+RAW_PRICE_EVENT);
-        logger.info("rawpriceevent "+RAW_PRICE_EVENT.toString());
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT);
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT.toString());
         final PriceEvent priceEvent = eventCreationHandler.buildEvent(RAW_PRICE_EVENT);
         assertEquals(ID, priceEvent.getId());
         assertNotNull(priceEvent.getData());
