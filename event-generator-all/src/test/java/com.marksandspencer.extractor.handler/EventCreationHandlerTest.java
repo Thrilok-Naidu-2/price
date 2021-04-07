@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 public class EventCreationHandlerTest {
 
-    private static final RawPriceEvent RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
+    private static  RawPriceEvent RAW_PRICE_EVENT =  new RawPriceEvent();
 
     private static final PriceEvent PRICE_EVENT = PriceFactory.buildPriceEvent();
 
@@ -39,6 +39,8 @@ public class EventCreationHandlerTest {
     public void testIfProductEventIsBuiltFromRawEvent() throws Exception {
         logger.info("here..");
         logger.info("rawpriceevent " + RAW_PRICE_EVENT);
+        logger.info("pricefactory"+ PriceFactory.class);
+        RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
         logger.info("rawpriceevent " + RAW_PRICE_EVENT.toString());
         eventCreationHandler.process(RAW_PRICE_EVENT);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
