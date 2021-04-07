@@ -47,7 +47,6 @@ public class EventCreationHandlerTest {
         logger.info("here..");
         logger.info("rawpriceevent " + RAW_PRICE_EVENT);
         logger.info("pricefactory" + PriceFactory.class);
-        logger.info("priceevent " + PRICE_EVENT);
         RAW_PRICE_EVENT = buildRawPriceEvent();
         logger.info("rawpriceevent " + RAW_PRICE_EVENT);
         eventCreationHandler.process(RAW_PRICE_EVENT);
