@@ -5,8 +5,7 @@ package factory;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.Price;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+
 
 import java.time.Instant;
 
