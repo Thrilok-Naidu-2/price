@@ -56,6 +56,8 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
 
+    private static final String SAMPLE_INPUT_EVENT_DIFF_HIER = "raw-event-sample-diff-hier.json";
+
     private static final String ID = "82604F0F27000000012B022C0100296E5A10046EF126FD660C4D5E97790860CA6B99A5463C5F6964003C303030303030303230303236303538303031000004";
 
     private static final String EXPECTED_PRODUCT_ID = "000000020026058001";
@@ -135,6 +137,43 @@ public class MessageProcessingAcceptanceTest  {
             }
 
             assertEquals(receivedPriceEvent.isEmpty() , false);
+            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+
+            consumer.commitAsync();
+
+        }
+
+        consumer.close();
+    }
+
+    @Test
+    public void shouldNotSendPriceEventForDifferentNode() throws Exception {
+
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(priceEventTopic));
+
+        final String priceEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_DIFF_HIER);
+        putMessageOnKafka(topic, priceEvent);
+        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
+
+
+
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+
+            if (receivedPriceEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
+                }
+            }
+
+            assertEquals(receivedPriceEvent.isEmpty() , true);
             pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
             consumer.commitAsync();

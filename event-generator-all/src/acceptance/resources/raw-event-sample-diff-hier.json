@@ -1,0 +1,84 @@
+{
+  "operationType": "replace",
+  "fullDocument": {
+
+    "_id" : "000000000021124538",
+    "createdTimeStamp" : 1605087184000,
+    "priceHierarchies" : [
+      {
+        "level" : "PRICELIST",
+        "nodeId" : "09",
+        "lastUpdated" : 1605087184000,
+        "lastUpdatedEs" : 1605087184000,
+        "sapSiteCode" : null,
+        "priceByUnitOfPriceList" : [
+          {
+            "active" : true,
+            "unitOfPrice" : "EA",
+            "priceByCurrency" : [
+              {
+                "currency" : "GBP",
+                "vkp0PriceInfoList" : [
+                  {
+                    "validFrom" : 1512604800000,
+                    "validTo" : 253402214400000,
+                    "reconciliationData" : {
+                      "lastUpdated" : 1605087184000,
+                      "messageId" : "491f41fec5ab11e9c2ed00001a80b5be",
+                      "idocNumber" : "0000001971978014"
+                    },
+                    "conditionType" : "RETAIL",
+                    "markdownIndicator" : false,
+                    "conditionTypeSap" : "VKP0",
+                    "unitQty" : 1,
+                    "amount" : "20.00",
+                    "promotion" : null,
+                    "averageAmount" : null
+                  }
+                ],
+                "vka0PriceInfoList" : [],
+                "mergedPriceInfoList" : [
+                  {
+                    "validFrom" : 1512604800000,
+                    "validTo" : 253402214400000,
+                    "reconciliationData" : {
+                      "lastUpdated" : 1605087184000,
+                      "messageId" : "491f41fec5ab11e9c2ed00001a80b5be",
+                      "idocNumber" : "0000001971978014"
+                    },
+                    "conditionType" : "RETAIL",
+                    "markdownIndicator" : false,
+                    "conditionTypeSap" : "VKP0",
+                    "unitQty" : 1,
+                    "amount" : "20.00",
+                    "promotion" : null,
+                    "averageAmount" : null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+
+
+  },
+  "ns": {
+    "db": "prod-es-0001",
+    "coll": "price-v19"
+  },
+  "documentKey": {
+    "_id": "000000020026058001"
+  },
+  "clusterTime": {
+    "$timestamp": {
+      "t": 1615793959,
+      "i": 0
+    }
+  },
+  "_id": {
+    "_data": "BsonString{value='82604F0F27000000012B022C0100296E5A10046EF126FD660C4D5E97790860CA6B99A5463C5F6964003C303030303030303230303236303538303031000004'}",
+  }
+}
+
