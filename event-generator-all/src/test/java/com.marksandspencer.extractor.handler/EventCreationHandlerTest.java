@@ -16,7 +16,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"kafka.nodeId=1000","kafka.level = ORGANISATION"})
+@TestPropertySource(properties = {"kafka.nodeId=1000", "kafka.level = ORGANISATION"})
 public class EventCreationHandlerTest {
 
     private static  RawPriceEvent RAW_PRICE_EVENT =  new RawPriceEvent();
