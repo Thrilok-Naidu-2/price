@@ -6,8 +6,8 @@
     "createdTimeStamp" : 1605087184000,
     "priceHierarchies" : [
       {
-        "level" : "PRICELIST",
-        "nodeId" : "09",
+        "level" : "ORGANISATION",
+        "nodeId" : "1000",
         "lastUpdated" : 1605087184000,
         "lastUpdatedEs" : 1605087184000,
         "sapSiteCode" : null,
