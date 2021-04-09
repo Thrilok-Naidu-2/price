@@ -147,7 +147,7 @@ public class MessageProcessingAcceptanceTest  {
 
 
             assertEquals(receivedPriceEvent.isEmpty() , false);
-            assertEquals(priceEventObj.getId() , "82604F0F27000000012B022C0100296E5A10046EF126FD660C4D5E97790860CA6B99A5463C5F6964003C303030303030303230303236303538303031000004");
+            assertEquals(priceEventObj.getId() , "ABS");
 
             pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
