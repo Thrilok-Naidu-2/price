@@ -3,6 +3,7 @@ package com.marksandspencer.extractor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.kafka.Price;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.factory.PriceEventFactory;
@@ -11,6 +12,7 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
@@ -37,6 +39,7 @@ import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -92,6 +95,9 @@ public class MessageProcessingAcceptanceTest  {
     @Autowired
     private KafkaMessageParser messageParser;
 
+    @Autowired
+    ObjectMapper objectMapper;
+
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -135,8 +141,13 @@ public class MessageProcessingAcceptanceTest  {
                     continue;
                 }
             }
+            Iterator<ConsumerRecord<String, String>> iterator = receivedPriceEvent.iterator();
+            ConsumerRecord<String, String> consumerRecord = iterator.next();
+            PriceEvent priceEventObj = objectMapper.readValue(consumerRecord.toString(), PriceEvent.class);
+
 
             assertEquals(receivedPriceEvent.isEmpty() , false);
+            assertEquals(priceEventObj.getId() , "82604F0F27000000012B022C0100296E5A10046EF126FD660C4D5E97790860CA6B99A5463C5F6964003C303030303030303230303236303538303031000004");
 
             pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 

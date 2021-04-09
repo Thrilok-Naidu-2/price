@@ -4,18 +4,27 @@ import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import factory.PriceFactory;
+import org.junit.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
+@DirtiesContext
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@ActiveProfiles("test")
 @TestPropertySource(properties = {"kafka.nodeId=1000", "kafka.level = ORGANISATION"})
 public class EventCreationHandlerTest {
 
@@ -40,18 +49,22 @@ public class EventCreationHandlerTest {
 
     private static final String OPERATION_TYPE = "replace";
 
+    @Value("${kafka.nodeId}")
+    private String nodeId;
 
 
-//    @Test
-//    public void testIfProductEventIsBuiltFromRawEvent() throws Exception {
-//        logger.info("here..");
-//        logger.info("rawpriceevent " + RAW_PRICE_EVENT);
-//        logger.info("pricefactory" + PriceFactory.class);
-//        RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
-//        logger.info("rawpriceevent " + RAW_PRICE_EVENT);
-//        eventCreationHandler.process(RAW_PRICE_EVENT);
-//        verify(kafkaMessageSender, times(1)).sendMessage(any());
-//    }
+    @Test
+    public void testIfProductEventIsBuiltFromRawEvent() throws Exception {
+
+
+        logger.info("here.."+nodeId);
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT);
+        logger.info("pricefactory" + PriceFactory.class);
+        RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT);
+        eventCreationHandler.process(RAW_PRICE_EVENT);
+        verify(kafkaMessageSender, times(1)).sendMessage(any());
+    }
 //
 //    @Test
 //    public void testIfEventAttributesAreValid() throws Exception {

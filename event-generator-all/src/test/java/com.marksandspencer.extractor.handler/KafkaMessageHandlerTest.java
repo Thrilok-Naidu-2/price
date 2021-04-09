@@ -28,7 +28,7 @@ public class KafkaMessageHandlerTest {
     @Test
     public void testIfEventHandlerIsInvoked() throws Exception {
 
-        when(kafkaMessageParser.unmarshalProductMessage(any())).thenReturn(RAW_PRICE_EVENT);
+        when(kafkaMessageParser.unmarshalPriceMessage(any())).thenReturn(RAW_PRICE_EVENT);
         ConsumerRecord<String, String> record = new ConsumerRecord<>("topic", 0, 123L, "key", "value");
         kafkaMessageHandler.process(record);
 
