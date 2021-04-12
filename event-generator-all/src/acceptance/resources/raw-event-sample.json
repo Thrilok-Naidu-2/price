@@ -1,747 +1,84 @@
 {
-  "_id": {
-    "_data": "BsonString{value='826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004'}"
-  },
   "operationType": "replace",
   "fullDocument": {
-    "_id": "000000020026058001",
-    "messageId": "052c07a7f9a611e9947600001a80b5bf",
-    "sourceTransactionId": "0000001972249061",
-    "offset": "021",
-    "lastUpdated": 1585046029170,
-    "lastUpdatedSource": 1572282612000,
-    "createdOn": 1522195200000,
-    "parentProductId": "000000000060194664",
-    "legacyProductId": "06250904",
-    "productType": "Fashion",
-    "merchandiseCat": "A21020201",
-    "productCategory": "VariantArticle",
-    "barcodes": {
-      "UPC": "06250904"
-    },
-    "status": "05",
-    "assortmentListType": "ClothingAndHome",
-    "barcodeIndicator": false,
-    "strokeNumber": "8375T",
-    "hierarchyLevel8": "G8-T5775C",
-    "colourDesc": "BLUE/BLACK",
-    "colourCode": "EY",
-    "outletProduct": "N",
-    "customs": {
-      "commodityCode": "6104620000",
-      "tariffs":
-        [
+
+    "_id" : "000000000021124538",
+    "createdTimeStamp" : 1605087184000,
+    "priceHierarchies" : [
+      {
+        "level" : "ORGANISATION",
+        "nodeId" : "1000",
+        "lastUpdated" : 1605087184000,
+        "lastUpdatedEs" : 1605087184000,
+        "sapSiteCode" : null,
+        "priceByUnitOfPriceList" : [
           {
-            "tariff": [
+            "active" : true,
+            "unitOfPrice" : "EA",
+            "priceByCurrency" : [
               {
-                "endDate" : 1585046028425
+                "currency" : "GBP",
+                "vkp0PriceInfoList" : [
+                  {
+                    "validFrom" : 1512604800000,
+                    "validTo" : 253402214400000,
+                    "reconciliationData" : {
+                      "lastUpdated" : 1605087184000,
+                      "messageId" : "491f41fec5ab11e9c2ed00001a80b5be",
+                      "idocNumber" : "0000001971978014"
+                    },
+                    "conditionType" : "RETAIL",
+                    "markdownIndicator" : false,
+                    "conditionTypeSap" : "VKP0",
+                    "unitQty" : 1,
+                    "amount" : "20.00",
+                    "promotion" : null,
+                    "averageAmount" : null
+                  }
+                ],
+                "vka0PriceInfoList" : [],
+                "mergedPriceInfoList" : [
+                  {
+                    "validFrom" : 1512604800000,
+                    "validTo" : 253402214400000,
+                    "reconciliationData" : {
+                      "lastUpdated" : 1605087184000,
+                      "messageId" : "491f41fec5ab11e9c2ed00001a80b5be",
+                      "idocNumber" : "0000001971978014"
+                    },
+                    "conditionType" : "RETAIL",
+                    "markdownIndicator" : false,
+                    "conditionTypeSap" : "VKP0",
+                    "unitQty" : 1,
+                    "amount" : "20.00",
+                    "promotion" : null,
+                    "averageAmount" : null
+                  }
+                ]
               }
             ]
           }
         ]
+      }
+    ]
 
-    },
-    "productDescriptions": [
-      {
-        "textDescType": "LONG",
-        "textDesc": "8375T 2PK Legging EY, 18, LNG",
-        "textLanguage": "EN"
-      },
-      {
-        "textDescType": "TILL",
-        "textDesc": "2PK Legging",
-        "textLanguage": "EN"
-      }
-    ],
-    "consumerInformation": {
-      "alcoholPercentage": 0.0
-    },
-    "size": {
-      "primarySizeDesc": "18",
-      "primarySizePosition": 13,
-      "secondarySizeDesc": "LNG",
-      "secondarySizePosition": 13
-    },
-    "legacySize": {
-      "primarySizeRange": "ZH",
-      "primarySizeIndex": 8,
-      "secondarySizeRange": "90",
-      "secondarySizeIndex": 12
-    },
-    "colours": [
-      {
-        "chart": "MandS",
-        "code": "EY",
-        "descriptions": [
-          {
-            "description": "BLUE/BLACK",
-            "language": "EN"
-          }
-        ]
-      }
-    ],
-    "isEcomExclusive": false,
-    "season": {
-      "season": "Spring",
-      "year": "2018"
-    },
-    "baseTradeItemFormat": "EA",
-    "version": [
-      {
-        "version": 0,
-        "depth": "0.000",
-        "height": "0.000",
-        "width": "0.000",
-        "unitsOfDimension": "MMT",
-        "volume": "0.000",
-        "grossWeight": "0.000",
-        "unitsOfWeight": "KGM",
-        "barcodes": {
-          "shortCode": [],
-          "ean13": [],
-          "ean8": [],
-          "upc": [
-            "06250904"
-          ],
-          "upcA": []
-        },
-        "comparativePricing": {
-          "value": 0.0
-        }
-      }
-    ],
-    "demandPlanning": [
-      {
-        "country": "ND",
-        "demandPlanningStatus": "NotPlanned"
-      },
-      {
-        "country": "GB",
-        "demandPlanningStatus": "NotPlanned"
-      }
-    ],
-    "productLife": {
-      "periodIndicator": "Day",
-      "totalShelfLife": "0"
-    },
-    "groups": {
-      "hospOrderingGrpID": ""
-    },
-    "tax": [
-      {
-        "country": "AE",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "AT",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "1"
-      },
-      {
-        "country": "BE",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "1"
-      },
-      {
-        "country": "BG",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "BM",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "CN",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "0"
-      },
-      {
-        "country": "CS",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "CY",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "CZ",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "DE",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "1"
-      },
-      {
-        "country": "ES",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "1"
-      },
-      {
-        "country": "FI",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "FR",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "1"
-      },
-      {
-        "country": "GB",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "1"
-      },
-      {
-        "country": "GG",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "GI",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "GR",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "HK",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "0"
-      },
-      {
-        "country": "HR",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "HU",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "ID",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "IE",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "1"
-      },
-      {
-        "country": "IN",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "JTX1",
-            "classification": "1"
-          },
-          {
-            "outputTaxType": 2,
-            "category": "JTX2",
-            "classification": "1"
-          },
-          {
-            "outputTaxType": 3,
-            "category": "JTX3",
-            "classification": "1"
-          },
-          {
-            "outputTaxType": 4,
-            "category": "JTX4",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "JE",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "KR",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "LK",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "0"
-      },
-      {
-        "country": "LT",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "LU",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "1"
-      },
-      {
-        "country": "LV",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "MT",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "MY",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "0"
-      },
-      {
-        "country": "NL",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "1"
-      },
-      {
-        "country": "NO",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "PH",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "PL",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "RO",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "RU",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MW01",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "SA",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "SG",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "0"
-      },
-      {
-        "country": "SI",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "SK",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "TH",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "TR",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ],
-        "inputTaxIndicator": "0"
-      },
-      {
-        "country": "UA",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          },
-          {
-            "outputTaxType": 2,
-            "category": "NLNA",
-            "classification": "1"
-          },
-          {
-            "outputTaxType": 3,
-            "category": "NLXN",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "VN",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      },
-      {
-        "country": "ZA",
-        "outputTax": [
-          {
-            "outputTaxType": 1,
-            "category": "MWST",
-            "classification": "1"
-          }
-        ]
-      }
-    ],
-    "strokeDesc": [
-      {
-        "language": "EN",
-        "description": "2PK Legging"
-      }
-    ],
-    "storeDisplaySales": {},
-    "freshChilled": {
-      "tillcard": false,
-      "typeCode": false
-    },
-    "suppliers": [
-      {
-        "supplierID": "M03376",
-        "factories": [
-          {
-            "factoryID": "1000009967",
-            "primaryFactory": false
-          }
-        ]
-      },
-      {
-        "supplierID": "M00354",
-        "factories": [
-          {
-            "factoryID": "1000011182",
-            "primaryFactory": false
-          }
-        ]
-      }
-    ],
-    "pack": [
-      {
-        "packID": "000000060194664021DIS"
-      },
-      {
-        "packID": "000000060194664021E01"
-      },
-      {
-        "packID": "000000060194664021EPM"
-      },
-      {
-        "packID": "000000060194664021I01"
-      },
-      {
-        "packID": "000000060194664021O01"
-      },
-      {
-        "packID": "000000060194664021WEA"
-      }
-    ],
-    "properties": {
-      "boxedHanging": "Hanging",
-      "customMade": false,
-      "supplyChainType": "SCT7_TP3"
-    },
-    "hierarchies": {
-      "product": "G8-T5775C",
-      "merchandising": "A21020201"
-    },
-    "productHierarchies": [
-      {
-        "nodeId": "G8-T5775C",
-        "nodeDescription": "OPP LEGGINGS",
-        "level": "08"
-      },
-      {
-        "nodeId": "G7-T57715",
-        "nodeDescription": "LEGGINGS",
-        "level": "07"
-      },
-      {
-        "nodeId": "G6-T5770",
-        "nodeDescription": "CASUAL BOTTOMS",
-        "level": "06"
-      },
-      {
-        "nodeId": "G5-T57",
-        "nodeDescription": "DENIM & CASUAL BTM",
-        "level": "05"
-      },
-      {
-        "nodeId": "G4-11",
-        "nodeDescription": "Women#s Clothing",
-        "level": "04"
-      },
-      {
-        "nodeId": "G3-01",
-        "nodeDescription": "WOMENSWEAR",
-        "level": "03"
-      },
-      {
-        "nodeId": "G2-GM",
-        "nodeDescription": "GM",
-        "level": "02"
-      },
-      {
-        "nodeId": "MS",
-        "nodeDescription": "Marks and Spencer",
-        "level": "01"
-      }
-    ],
-    "_class": "com.marksandspencer.extractor.domain.persistence.Product"
+
   },
   "ns": {
-    "db": "dev-es-0001",
-    "coll": "Product_13"
+    "db": "prod-es-0001",
+    "coll": "price-v19"
   },
-  "documentKey": null,
+  "documentKey": {
+    "_id": "000000020026058001"
+  },
   "clusterTime": {
     "$timestamp": {
-      "t": 1611838251,
+      "t": 1615793959,
       "i": 0
     }
+  },
+  "_id": {
+    "_data": "BsonString{value='82604F0F27000000012B022C0100296E5A10046EF126FD660C4D5E97790860CA6B99A5463C5F6964003C303030303030303230303236303538303031000004'}",
   }
 }
+

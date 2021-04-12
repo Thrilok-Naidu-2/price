@@ -24,7 +24,7 @@ public class KafkaMessageParser {
 		this.objectMapper = objectMapper;
 	}
 
-	public RawPriceEvent unmarshalProductMessage(final ConsumerRecord<?, ?> record) {
+	public RawPriceEvent unmarshalPriceMessage(final ConsumerRecord<?, ?> record) {
 		RawPriceEvent rawPriceEvent = null;
 		try {
 			MDC.put("transactionId", UUID.randomUUID().toString());

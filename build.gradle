@@ -238,8 +238,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 }
 
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-status-event","extractor-send-status-event","webservice","webservice-meta","dataextract","dataextract-supplychain","dataextract-firstlive","webservice-firstlive"]}) {
-
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","extractor-metadata","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor","extractor-average-price-event"]}) {
     dependencies {
         compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
     }

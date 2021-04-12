@@ -4,6 +4,9 @@ plugins {
 
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
+def restAssuredVersion = '3.1.1'
+
+
 repositories {
 
     flatDir {
@@ -44,6 +47,8 @@ dependencies {
             exclude group: 'org.springframework.boot', module: 'spring-boot-starter-data-mongodb'
 
         }
+
+        testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
 
 
         acceptanceTestCompile "org.awaitility:awaitility:3.1.2"

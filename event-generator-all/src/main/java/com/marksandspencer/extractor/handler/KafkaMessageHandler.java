@@ -7,7 +7,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -27,7 +26,7 @@ public class KafkaMessageHandler {
 
     public void process(final ConsumerRecord<?, ?> record) {
         try {
-            RawPriceEvent rawPriceEvent = kafkaMessageParser.unmarshalProductMessage(record);
+            RawPriceEvent rawPriceEvent = kafkaMessageParser.unmarshalPriceMessage(record);
             logger.info("Message Parsed successfully.");
             process(rawPriceEvent);
         } catch (Exception e) {
