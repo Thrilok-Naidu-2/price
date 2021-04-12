@@ -48,6 +48,16 @@
               "type": "string",
               "maxLength": 18
             },
+            "assortmentListType":{
+              "description":"Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet",
+              "type":"string",
+              "enum":[
+                "ClothingAndHome",
+                "Foods",
+                "Outlet",
+                "NotDefined"
+              ]
+            },
             "priceHierarchy": {
               "type": "object",
               "properties": {
