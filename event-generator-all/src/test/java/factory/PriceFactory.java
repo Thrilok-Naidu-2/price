@@ -1,0 +1,120 @@
+package factory;
+
+
+
+import com.marksandspencer.extractor.domain.PriceEnums;
+import com.marksandspencer.extractor.domain.PriceInfo;
+import com.marksandspencer.extractor.domain.event.PriceEvent;
+import com.marksandspencer.extractor.domain.kafka.Price;
+import com.marksandspencer.extractor.domain.kafka.PriceByCurrency;
+import com.marksandspencer.extractor.domain.kafka.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
+import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
+import com.marksandspencer.utils.datetime.InstantUtils;
+
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+
+public class PriceFactory {
+
+    private static final String DATA = "82601BFF15000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303030303630313934393136000004";
+
+    private static final String OPERATION_TYPE = "replace";
+
+    private static final String DEFAULT_PRODUCT_ID = "000000000060194916";
+
+
+    public static final String IDOC_NO = "0000001973424154";
+
+    private static final String CONTENT_TYPE = "application/json";
+
+    private static final String SOURCE = "/api/prices/v1";
+
+    private static final String SUBJECT = "/api/prices/v1/retailPrice/";
+
+    private static final String SPEC_VERSION = "1.0";
+
+    private static final String TYPE = "enterpriseservices.price.all";
+
+
+    public static RawPriceEvent buildRawPriceEvent() {
+        RawPriceEvent rawPriceEvent = new RawPriceEvent();
+        RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
+        RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
+        clusterTimeStamp.setT(1612447509L);
+        clusterTime.setClusterTimeStamp(clusterTimeStamp);
+        rawPriceEvent.setClusterTime(clusterTime);
+        RawPriceEvent.DocumentKey documentKey = new RawPriceEvent.DocumentKey();
+        documentKey.setId(DEFAULT_PRODUCT_ID);
+        rawPriceEvent.setDocumentKey(documentKey);
+
+        Price fullDocument = buildFullDocument();
+        rawPriceEvent.setFullDocument(fullDocument);
+
+        RawPriceEvent.IdData idData = new RawPriceEvent.IdData();
+        idData.setData(DATA);
+        rawPriceEvent.setId(idData);
+        rawPriceEvent.setOperationType(OPERATION_TYPE);
+        return rawPriceEvent;
+    }
+
+    private static Price buildFullDocument() {
+        final Price price = new Price();
+        price.setCreatedTimeStamp(InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z"));
+        price.setId(DEFAULT_PRODUCT_ID);
+        List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        PriceHierarchy priceHierarchy = new PriceHierarchy();
+        priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
+        priceHierarchy.setNodeId("1000");
+        List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
+        PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+        priceByUnitOfPrice.setActive(true);
+        priceByUnitOfPrice.setUnitOfPrice(PriceEnums.UnitOfPrice.EA);
+        List<PriceByCurrency> priceByCurrencies = new ArrayList<>();
+        PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setCurrency("GBP");
+        PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount("10.00");
+        priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo.setUnitQty(1);
+        priceInfo.setValidFrom(LocalDate.parse("2020-04-01"));
+        priceInfo.setValidTo(LocalDate.parse("9999-12-31"));
+
+        List<PriceInfo> priceInfos = new ArrayList<>();
+        priceInfos.add(priceInfo);
+        priceByCurrency.setVkp0PriceInfoList(priceInfos);
+        priceByCurrency.setPriceInfoList(priceInfos);
+        priceByCurrencies.add(priceByCurrency);
+
+        priceByUnitOfPrice.setPriceByCurrency(priceByCurrencies);
+        priceByUnitOfPrices.add(priceByUnitOfPrice);
+        priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPrices);
+        priceHierarchies.add(priceHierarchy);
+        price.setPriceHierarchies(priceHierarchies);
+        return price;
+    }
+
+
+    public static PriceEvent buildPriceEvent() {
+        PriceEvent priceEvent = new PriceEvent();
+        priceEvent.setDatacontenttype(CONTENT_TYPE);
+        priceEvent.setId(DATA);
+        priceEvent.setIdoc(IDOC_NO);
+        priceEvent.setSource(SOURCE);
+        priceEvent.setSpecversion(SPEC_VERSION);
+        final Instant instant = Instant.parse("2021-02-05T17:40:36Z");
+        priceEvent.setTime(instant);
+        priceEvent.setType(TYPE);
+        priceEvent.setSubject(SUBJECT);
+        com.marksandspencer.extractor.domain.event.Price price = new com.marksandspencer.extractor.domain.event.Price();
+        PriceEvent.Data data = new PriceEvent.Data();
+        data.setPrice(price);
+        priceEvent.setData(data);
+        return priceEvent;
+    }
+}

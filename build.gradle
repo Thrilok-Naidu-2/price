@@ -96,7 +96,7 @@ subprojects {
 
 }
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","extractor-metadata","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor", "extractor-average-price-event"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","extractor-metadata","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor", "extractor-average-price-event","event-generator-all"]}){
 
 
     // all java
@@ -113,7 +113,6 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
 
         testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
@@ -152,7 +151,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 }
 
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","extractor-metadata","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor","extractor-average-price-event"]}){
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","extractor-metadata","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor","extractor-average-price-event", "event-generator-all"]}){
 
 
         // not stack
@@ -236,6 +235,13 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
             systemProperties['user.dir'] = workingDir
     }
 
+}
+
+
+configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","extractor-metadata","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor","extractor-average-price-event"]}) {
+    dependencies {
+        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+    }
 }
 
 configure(subprojects.findAll {it.name in ["webservice","dataextract","webservice-meta"]}) {
