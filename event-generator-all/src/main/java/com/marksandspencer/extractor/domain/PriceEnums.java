@@ -93,7 +93,7 @@ public class PriceEnums {
 
 	public enum ConditionType {
 
-		RETAIL("RETAIL"),
+		RETAIL("Retail"),
 		TPR("TPR"),
 		MinPrice("MinPrice"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
@@ -219,4 +219,47 @@ public class PriceEnums {
 			return value;
 		}
 	}
+
+	public enum ASSORTMENT_LIST_TYPE {
+
+		CLOTHING_AND_HOME("ClothingAndHome"),
+		FOODS("Foods"),
+		OUTLET("Outlet"),
+		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+		private String value;
+
+		private static final Map<String, ASSORTMENT_LIST_TYPE> CONSTANTS = new HashMap<>(3);
+
+		static {
+			for (ASSORTMENT_LIST_TYPE assortment_list_type : values()) {
+				CONSTANTS.put(assortment_list_type.value, assortment_list_type);
+			}
+		}
+
+		ASSORTMENT_LIST_TYPE(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static ASSORTMENT_LIST_TYPE fromValue(final String value) {
+			final ASSORTMENT_LIST_TYPE constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
 }

@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor.domain;
+package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.kafka.ReconciliationData;
+import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.utils.CustomLocalDateEpochDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -20,7 +20,6 @@ import java.time.LocalDate;
 @JsonPropertyOrder({
         "validFrom",
         "validTo",
-        "unitOfPrice",
         "markdownIndicator",
         "conditionType",
         "conditionTypeSap",

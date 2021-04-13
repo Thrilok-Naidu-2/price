@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.PriceInfo;
+import com.marksandspencer.extractor.domain.PriceEnums;
+import com.marksandspencer.extractor.domain.kafka.PriceInfo;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.event.PriceHierarchy;
 import com.marksandspencer.extractor.domain.kafka.Price;
@@ -121,25 +122,46 @@ public class EventCreationHandler {
             PriceByUnitOfPrice filteredUnitOfPrice = new PriceByUnitOfPrice();
             if (!filteredUnitOfPriceList.isEmpty()) {
                 filteredUnitOfPrice = filteredUnitOfPriceList.get(0);
+
             }
+           PriceEnums.UnitOfPrice unitOfPrice =  filteredUnitOfPrice.getUnitOfPrice();
             List<PriceByCurrency> priceByCurrencyList = filteredUnitOfPrice.getPriceByCurrency();
             List<com.marksandspencer.extractor.domain.event.PriceByCurrency> priceByCurrencies = new ArrayList<>();
 
 
             for (PriceByCurrency priceByCurrency : priceByCurrencyList) {
-                com.marksandspencer.extractor.domain.event.PriceByCurrency priceByCurrency1 = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
-                priceByCurrency1.setCurrency(priceByCurrency.getCurrency());
+                com.marksandspencer.extractor.domain.event.PriceByCurrency updatedPriceByCurrency = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
+                updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
                 List<PriceInfo> priceInfos = priceByCurrency.getPriceInfoList();
-                priceByCurrency1.setPriceInfoList(priceInfos);
-                if (!priceInfos.isEmpty()) {
-                    triggeredIdoc = priceInfos.get(0).getReconciliationData().getIdocNumber();
-                    logger.info("Triggered idoc" + triggeredIdoc + "is for the hierarchy " + nodeId);
+				priceInfos.forEach(priceInfo -> priceInfo.setUnitOfPrice(unitOfPrice));
 
-                }
-                priceByCurrencies.add(priceByCurrency1);
+//                priceInfos.forEach(priceInfo -> priceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice()));
+//                for (PriceInfo priceInfo : priceInfos ) {
+//                	com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
+//                	updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
+//                	updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
+//                	updatedPriceInfo.setValidTo(priceInfo.getValidTo());
+//                	updatedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
+//                	updatedPriceInfo.setConditionType(priceInfo.getConditionType());
+//                	updatedPriceInfo.setAmount(priceInfo.getAmount());
+//                	updatedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
+//                	updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+//                	updatedPriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
+//                	updatedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
+//                	updatedPriceInfo.setPromotion(priceInfo.getPromotion());
+//					updatedPriceInfo.setUnitOfPrice(unitOfPrice);
+					updatedPriceByCurrency.setPriceInfoList(priceInfos);
+					if (!priceInfos.isEmpty()) {
+						triggeredIdoc = priceInfos.get(0).getReconciliationData().getIdocNumber();
+						logger.info("Triggered idoc" + triggeredIdoc + "is for the hierarchy " + nodeId);
+
+					}
+					priceByCurrencies.add(updatedPriceByCurrency);
+//				}
             }
 
             priceHierarchy.setPriceByCurrency(priceByCurrencies);
+            fullPrice.setAssortmentListType(price.getAssortmentListType());
             fullPrice.setPriceHierarchy(priceHierarchy);
             fullPrice.setIdoc(triggeredIdoc);
             return fullPrice;

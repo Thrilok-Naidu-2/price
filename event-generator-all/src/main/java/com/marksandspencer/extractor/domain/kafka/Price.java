@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.marksandspencer.extractor.domain.PriceEnums;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import java.time.Instant;
@@ -15,6 +16,10 @@ public class Price {
 
     @JsonProperty("_id")
     private String id;
+
+    @JsonProperty
+    private PriceEnums.ASSORTMENT_LIST_TYPE assortmentListType;
+
 
     @JsonProperty
     private Instant createdTimeStamp;
@@ -46,11 +51,21 @@ public class Price {
         this.createdTimeStamp = createdTimeStamp;
     }
 
+
+    public PriceEnums.ASSORTMENT_LIST_TYPE getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(final PriceEnums.ASSORTMENT_LIST_TYPE assortmentListType) {
+        this.assortmentListType = assortmentListType;
+    }
+
     @Override
     public String toString() {
         return "Price{"
                 + "id='" + id + '\''
                 + "createdTimeStamp='" + createdTimeStamp + '\''
+                + "assortmentListType='" + assortmentListType + '\''
                 + ", priceHierarchies='" + priceHierarchies.toString() + '\''
                 + '}';
     }
@@ -66,6 +81,7 @@ public class Price {
         return new EqualsBuilder()
                 .append(id, price.id)
                 .append(createdTimeStamp, price.createdTimeStamp)
+                .append(assortmentListType, price.assortmentListType)
                 .append(priceHierarchies, price.priceHierarchies)
                 .isEquals();
     }
@@ -75,7 +91,8 @@ public class Price {
         return new HashCodeBuilder(17, 37)
                 .append(id)
                 .append(priceHierarchies)
-                .append(createdTimeStamp	)
+                .append(assortmentListType)
+                .append(createdTimeStamp)
                 .toHashCode();
     }
 }

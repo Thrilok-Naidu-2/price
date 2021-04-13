@@ -3,7 +3,7 @@ package factory;
 
 
 import com.marksandspencer.extractor.domain.PriceEnums;
-import com.marksandspencer.extractor.domain.PriceInfo;
+import com.marksandspencer.extractor.domain.kafka.PriceInfo;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.Price;
 import com.marksandspencer.extractor.domain.kafka.PriceByCurrency;
