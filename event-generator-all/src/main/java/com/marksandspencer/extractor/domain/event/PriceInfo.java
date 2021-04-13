@@ -42,7 +42,7 @@ public class PriceInfo {
     private PriceEnums.UnitOfPrice unitOfPrice;
 
     @JsonProperty
-    private PriceEnums.ConditionType conditionType;
+    private PriceEnums.ConditionTypeTarget conditionType;
 
     @JsonProperty
     private Boolean markdownIndicator;
@@ -102,11 +102,11 @@ public class PriceInfo {
         this.unitOfPrice = unitOfPrice;
     }
 
-    public PriceEnums.ConditionType getConditionType() {
+    public PriceEnums.ConditionTypeTarget getConditionType() {
         return conditionType;
     }
 
-    public void setConditionType(final PriceEnums.ConditionType conditionType) {
+    public void setConditionType(PriceEnums.ConditionTypeTarget conditionType) {
         this.conditionType = conditionType;
     }
 
