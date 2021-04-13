@@ -18,7 +18,7 @@ public class Price {
     private String id;
 
     @JsonProperty
-    private PriceEnums.ASSORTMENT_LIST_TYPE assortmentListType;
+    private PriceEnums.AssortmentListType assortmentListType;
 
 
     @JsonProperty
@@ -52,11 +52,11 @@ public class Price {
     }
 
 
-    public PriceEnums.ASSORTMENT_LIST_TYPE getAssortmentListType() {
+    public PriceEnums.AssortmentListType getAssortmentListType() {
         return assortmentListType;
     }
 
-    public void setAssortmentListType(final PriceEnums.ASSORTMENT_LIST_TYPE assortmentListType) {
+    public void setAssortmentListType(final PriceEnums.AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
     }
 
