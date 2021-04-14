@@ -2,8 +2,6 @@ package com.marksandspencer.extractor.domain;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
-import com.marksandspencer.utils.enumconverters.EnumMapping;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -69,8 +67,7 @@ public class PriceEnums {
         }
 
         Level(final String value) {
-            this.value = value;
-        }
+            this.value = value;        }
 
         @JsonCreator
         public static Level fromValue(final String value) {
