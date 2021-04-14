@@ -7,259 +7,301 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class PriceEnums {
-	public static final String NOT_DEFINED = "NotDefined";
+    public static final String NOT_DEFINED = "NotDefined";
 
-	public enum Group {
-		RETAIL("retail"),
-		WHOLESALE("wholesale"),
-		MINIMUM_SELLING_PRICE("minPrice"),
-		COSTPRICE("costPrice");
+    public enum Group {
+        RETAIL("retail"),
+        WHOLESALE("wholesale"),
+        MINIMUM_SELLING_PRICE("minPrice"),
+        COSTPRICE("costPrice");
 
-		private String value;
+        private String value;
 
-		private static final Map<String, Group> CONSTANTS = new HashMap<>(3);
+        private static final Map<String, Group> CONSTANTS = new HashMap<>(3);
 
-		static {
-			for (Group t : values()) {
-				CONSTANTS.put(t.value, t);
-			}
-		}
+        static {
+            for (Group t : values()) {
+                CONSTANTS.put(t.value, t);
+            }
+        }
 
-		Group(final String value) {
-			this.value = value;
-		}
+        Group(final String value) {
+            this.value = value;
+        }
 
-		@JsonCreator
-		public static Group fromValue(final String value) {
-			final Group constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
+        @JsonCreator
+        public static Group fromValue(final String value) {
+            final Group constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
 
-		@JsonValue
-		public String value() {
-			return value;
-		}
+        @JsonValue
+        public String value() {
+            return value;
+        }
 
-		@Override
-		public String toString() {
-			return value;
-		}
-	}
+        @Override
+        public String toString() {
+            return value;
+        }
+    }
 
-	public enum Level {
+    public enum Level {
 
-		ORGANISATION("ORGANISATION"),
-		PRICELIST("PRICELIST"),
-		STORE("STORE");
+        ORGANISATION("ORGANISATION"),
+        PRICELIST("PRICELIST"),
+        STORE("STORE");
 
-		private String value;
+        private String value;
 
-		private static final Map<String, Level> CONSTANTS = new HashMap<String, Level>(3);
+        private static final Map<String, Level> CONSTANTS = new HashMap<String, Level>(3);
 
-		static {
-			for (Level l : values()) {
-				CONSTANTS.put(l.value, l);
-			}
-		}
+        static {
+            for (Level l : values()) {
+                CONSTANTS.put(l.value, l);
+            }
+        }
 
-		Level(final String value) {
-			this.value = value;
-		}
+        Level(final String value) {
+            this.value = value;        }
 
-		@JsonCreator
-		public static Level fromValue(final String value) {
-			final Level constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
+        @JsonCreator
+        public static Level fromValue(final String value) {
+            final Level constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
 
-		@JsonValue
-		public String value() {
-			return value;
-		}
+        @JsonValue
+        public String value() {
+            return value;
+        }
 
-		@Override
-		public String toString() {
-			return value;
-		}
-	}
+        @Override
+        public String toString() {
+            return value;
+        }
+    }
 
-	public enum ConditionType {
+    public enum ConditionType {
 
-		RETAIL("Retail"),
-		TPR("TPR"),
-		MinPrice("MinPrice"),
-		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+        RETAIL("RETAIL"),
+        TPR("TPR"),
+        MinPrice("MinPrice"),
+        NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
-		private String value;
+        private String value;
 
-		private static final Map<String, ConditionType> CONSTANTS = new HashMap<String, ConditionType>(3);
+        private static final Map<String, ConditionType> CONSTANTS = new HashMap<String, ConditionType>(3);
 
-		static {
-			for (ConditionType conditionType : values()) {
-				CONSTANTS.put(conditionType.value, conditionType);
-			}
-		}
+        static {
+            for (ConditionType conditionType : values()) {
+                CONSTANTS.put(conditionType.value, conditionType);
+            }
+        }
 
-		ConditionType(final String value) {
-			this.value = value;
-		}
+        ConditionType(final String value) {
+            this.value = value;
+        }
 
-		@JsonCreator
-		public static ConditionType fromValue(final String value) {
-			final ConditionType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
+        @JsonCreator
+        public static ConditionType fromValue(final String value) {
+            final ConditionType constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
 
-		@JsonValue
-		public String value() {
-			return value;
-		}
+        @JsonValue
+        public String value() {
+            return value;
+        }
 
-		@Override
-		public String toString() {
-			return value;
-		}
-	}
+        @Override
+        public String toString() {
+            return value;
+        }
+    }
 
-	public enum ConditionTypeSap {
+    public enum ConditionTypeTarget {
 
-		VKA0("VKA0"),
-		VKP0("VKP0"),
-		ZMSP("ZMSP"),
-		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+        RETAIL("Retail"),
+        TPR("TPR"),
+        MinPrice("MinPrice"),
+        NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
+        private String value;
 
-		private String value;
+        private static final Map<String, ConditionTypeTarget> CONSTANTS = new HashMap<String, ConditionTypeTarget>(3);
 
-		private static final Map<String, ConditionTypeSap> CONSTANTS = new HashMap<String, ConditionTypeSap>(3);
+        static {
+            for (ConditionTypeTarget conditionType : values()) {
+                CONSTANTS.put(conditionType.value, conditionType);
+            }
+        }
 
-		static {
-			for (ConditionTypeSap conditionTypeSap : values()) {
-				CONSTANTS.put(conditionTypeSap.value, conditionTypeSap);
-			}
-		}
+        ConditionTypeTarget(final String value) {
+            this.value = value;
+        }
 
-		ConditionTypeSap(final String value) {
-			this.value = value;
-		}
+        @JsonCreator
+        public static ConditionTypeTarget fromValue(final String value) {
+            final ConditionTypeTarget constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
 
-		@JsonCreator
-		public static ConditionTypeSap fromValue(final String value) {
-			final ConditionTypeSap constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
+        @JsonValue
+        public String value() {
+            return value;
+        }
 
-		@JsonValue
-		public String value() {
-			return value;
-		}
-
-		@Override
-		public String toString() {
-			return value;
-		}
-	}
-
-	public enum UnitOfPrice {
-
-		KGM("KGM"),
-		EA("EA"),
-		LTR("LTR"),
-		UNKNOWN("UNKNOWN"),
-		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+        @Override
+        public String toString() {
+            return value;
+        }
+    }
 
 
-		private String value;
+    public enum ConditionTypeSap {
 
-		private static final Map<String, UnitOfPrice> CONSTANTS = new HashMap<String, UnitOfPrice>(3);
+        VKA0("VKA0"),
+        VKP0("VKP0"),
+        ZMSP("ZMSP"),
+        NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
-		static {
-			for (UnitOfPrice unitOfPrice : values()) {
-				CONSTANTS.put(unitOfPrice.value, unitOfPrice);
-			}
-		}
 
-		UnitOfPrice(final String value) {
-			this.value = value;
-		}
+        private String value;
 
-		@JsonCreator
-		public static UnitOfPrice fromValue(final String value) {
-			final UnitOfPrice constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
+        private static final Map<String, ConditionTypeSap> CONSTANTS = new HashMap<String, ConditionTypeSap>(3);
 
-		@JsonValue
-		public String value() {
-			return value;
-		}
+        static {
+            for (ConditionTypeSap conditionTypeSap : values()) {
+                CONSTANTS.put(conditionTypeSap.value, conditionTypeSap);
+            }
+        }
 
-		@Override
-		public String toString() {
-			return value;
-		}
-	}
+        ConditionTypeSap(final String value) {
+            this.value = value;
+        }
 
-	public enum AssortmentListType {
+        @JsonCreator
+        public static ConditionTypeSap fromValue(final String value) {
+            final ConditionTypeSap constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
 
-		CLOTHING_AND_HOME("ClothingAndHome"),
-		FOODS("Foods"),
-		OUTLET("Outlet"),
-		NOT_DEFINED(PriceEnums.NOT_DEFINED);
+        @JsonValue
+        public String value() {
+            return value;
+        }
 
-		private String value;
+        @Override
+        public String toString() {
+            return value;
+        }
+    }
 
-		private static final Map<String, AssortmentListType> CONSTANTS = new HashMap<>(3);
+    public enum UnitOfPrice {
 
-		static {
-			for (AssortmentListType assortmentListType : values()) {
-				CONSTANTS.put(assortmentListType.value, assortmentListType);
-			}
-		}
+        KGM("KGM"),
+        EA("EA"),
+        LTR("LTR"),
+        UNKNOWN("UNKNOWN"),
+        NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
-		AssortmentListType(final String value) {
-			this.value = value;
-		}
 
-		@JsonCreator
-		public static AssortmentListType fromValue(final String value) {
-			final AssortmentListType constant = CONSTANTS.get(value);
-			if (constant == null) {
-				throw new IllegalArgumentException(value);
-			} else {
-				return constant;
-			}
-		}
+        private String value;
 
-		@JsonValue
-		public String value() {
-			return value;
-		}
+        private static final Map<String, UnitOfPrice> CONSTANTS = new HashMap<String, UnitOfPrice>(3);
 
-		@Override
-		public String toString() {
-			return value;
-		}
-	}
+        static {
+            for (UnitOfPrice unitOfPrice : values()) {
+                CONSTANTS.put(unitOfPrice.value, unitOfPrice);
+            }
+        }
+
+        UnitOfPrice(final String value) {
+            this.value = value;
+        }
+
+        @JsonCreator
+        public static UnitOfPrice fromValue(final String value) {
+            final UnitOfPrice constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @JsonValue
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return value;
+        }
+    }
+
+    public enum AssortmentListType {
+
+        CLOTHING_AND_HOME("ClothingAndHome"),
+        FOODS("Foods"),
+        OUTLET("Outlet"),
+        NOT_DEFINED(PriceEnums.NOT_DEFINED);
+
+        private String value;
+
+        private static final Map<String, AssortmentListType> CONSTANTS = new HashMap<>(3);
+
+        static {
+            for (AssortmentListType assortmentListType : values()) {
+                CONSTANTS.put(assortmentListType.value, assortmentListType);
+            }
+        }
+
+        AssortmentListType(final String value) {
+            this.value = value;
+        }
+
+        @JsonCreator
+        public static AssortmentListType fromValue(final String value) {
+            final AssortmentListType constant = CONSTANTS.get(value);
+            if (constant == null) {
+                throw new IllegalArgumentException(value);
+            } else {
+                return constant;
+            }
+        }
+
+        @JsonValue
+        public String value() {
+            return value;
+        }
+
+        @Override
+        public String toString() {
+            return value;
+        }
+    }
 
 }

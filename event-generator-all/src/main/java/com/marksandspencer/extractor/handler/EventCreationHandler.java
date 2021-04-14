@@ -124,7 +124,7 @@ public class EventCreationHandler {
 				filteredUnitOfPrice = filteredUnitOfPriceList.get(0);
 
 			}
-			PriceEnums.UnitOfPrice unitOfPrice = filteredUnitOfPrice.getUnitOfPrice();
+//			PriceEnums.UnitOfPrice unitOfPrice = filteredUnitOfPrice.getUnitOfPrice();
 			List<PriceByCurrency> priceByCurrencyList = filteredUnitOfPrice.getPriceByCurrency();
 			List<com.marksandspencer.extractor.domain.event.PriceByCurrency> priceByCurrencies = new ArrayList<>();
 
@@ -132,33 +132,37 @@ public class EventCreationHandler {
 			for (PriceByCurrency priceByCurrency : priceByCurrencyList) {
 				com.marksandspencer.extractor.domain.event.PriceByCurrency updatedPriceByCurrency = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
 				updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
-				List<PriceInfo> priceInfos = priceByCurrency.getPriceInfoList();
-				priceInfos.forEach(priceInfo -> priceInfo.setUnitOfPrice(unitOfPrice));
+//				priceInfos.forEach(priceInfo -> priceInfo.setUnitOfPrice(unitOfPrice));
+				List<PriceInfo> rawPriceInfos = priceByCurrency.getPriceInfoList();
+//                if (!rawPriceInfos.isEmpty()) {
+//                    triggeredIdoc = rawPriceInfos.get(0).getReconciliationData().getIdocNumber();
+//                    logger.info("Triggered idoc" + triggeredIdoc + "is for the hierarchy " + nodeId);
+//
+//                }
 
-//                priceInfos.forEach(priceInfo -> priceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice()));
-//                for (PriceInfo priceInfo : priceInfos ) {
-//                	com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
-//                	updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
-//                	updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
-//                	updatedPriceInfo.setValidTo(priceInfo.getValidTo());
-//                	updatedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
-//                	updatedPriceInfo.setConditionType(priceInfo.getConditionType());
-//                	updatedPriceInfo.setAmount(priceInfo.getAmount());
-//                	updatedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
-//                	updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
-//                	updatedPriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
-//                	updatedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
-//                	updatedPriceInfo.setPromotion(priceInfo.getPromotion());
-//					updatedPriceInfo.setUnitOfPrice(unitOfPrice);
-				updatedPriceByCurrency.setPriceInfoList(priceInfos);
-				if (!priceInfos.isEmpty()) {
-					triggeredIdoc = priceInfos.get(0).getReconciliationData().getIdocNumber();
-					logger.info("Triggered idoc" + triggeredIdoc + "is for the hierarchy " + nodeId);
+				List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
+
+				for (PriceInfo priceInfo : rawPriceInfos) {
+					com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
+					updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
+					updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
+					updatedPriceInfo.setValidTo(priceInfo.getValidTo());
+					updatedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
+					String conditionType = priceInfo.getConditionType().value();
+					updatedPriceInfo.setConditionType(PriceEnums.ConditionTypeTarget.valueOf(conditionType));
+					updatedPriceInfo.setAmount(priceInfo.getAmount());
+					updatedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
+					updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+					updatedPriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
+					updatedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
+					updatedPriceInfo.setPromotion(priceInfo.getPromotion());
+					priceInfos.add(updatedPriceInfo);
 
 				}
+				updatedPriceByCurrency.setPriceInfoList(priceInfos);
 				priceByCurrencies.add(updatedPriceByCurrency);
-//				}
 			}
+
 
 			priceHierarchy.setPriceByCurrency(priceByCurrencies);
 			fullPrice.setAssortmentListType(price.getAssortmentListType());
