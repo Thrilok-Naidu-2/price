@@ -9,7 +9,10 @@ import javax.annotation.PostConstruct;
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.marksandspencer.dataextract.domain.PriceEnums.Group.*;
+import static com.marksandspencer.dataextract.domain.PriceEnums.Group.MINIMUM_SELLING_PRICE;
+import static com.marksandspencer.dataextract.domain.PriceEnums.Group.RETAIL;
+import static com.marksandspencer.dataextract.domain.PriceEnums.Group.WHOLESALE;
+import static com.marksandspencer.dataextract.domain.PriceEnums.Group.COSTPRICE;
 
 @Configuration
 public class DatabaseConfig {
