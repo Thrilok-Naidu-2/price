@@ -86,6 +86,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 		MDC.put("productID", pricedArticle.getArticleNo());
 		price.setProductId(pricedArticle.getArticleNo());
 		price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
+		price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
 		boolean isCatchweightProduct = isCatchWeight(pricedArticle.getArticleNo());
 		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, reconciliationData, isCatchweightProduct);
 		price.setPriceHierarchies(priceHierarchies);

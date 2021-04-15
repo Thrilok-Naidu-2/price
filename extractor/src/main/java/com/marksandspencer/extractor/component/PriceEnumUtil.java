@@ -31,5 +31,13 @@ public class PriceEnumUtil {
 
 	}
 
+	public static PriceEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
+		if (StringUtils.isBlank(assortmentListType)) {
+			return PriceEnums.AssortmentListType.NOT_DEFINED;
+		}
+		return PriceEnums.AssortmentListType.fromValue(assortmentListType);
+
+	}
+
 
 }

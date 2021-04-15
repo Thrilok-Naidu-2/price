@@ -16,4 +16,6 @@ public interface PricedArticle {
 
     List<? extends UnitOfPrice> getUoms();
 
+    String getAssortmentListType();
+
 }

@@ -25,6 +25,9 @@ public class GenericPriceMessage implements PriceMessage {
         @XStreamAlias("ArticleNo")
         private String articleNo;
 
+        @XStreamAlias("AssortListType")
+        private String assortmentListType;
+
         @XStreamImplicit
         private List<Uom> uoms;
 
@@ -51,6 +54,14 @@ public class GenericPriceMessage implements PriceMessage {
 
         public void setArticleNo(final String articleNo) {
             this.articleNo = articleNo;
+        }
+
+        public String getAssortmentListType() {
+            return assortmentListType;
+        }
+
+        public void setAssortmentListType(String assortmentListType) {
+            this.assortmentListType = assortmentListType;
         }
 
         public List<Uom> getUoms() {
