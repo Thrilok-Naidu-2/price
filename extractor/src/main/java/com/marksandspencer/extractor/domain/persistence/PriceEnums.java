@@ -394,7 +394,7 @@ public class PriceEnums {
 	}
 
 	public enum AssortmentListType {
-		C_AND_H("ClothingAndHome"),
+		CLOTHING_AND_HOME("ClothingAndHome"),
 		FOODS("Foods"),
 		OUTLET("Outlet"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
@@ -404,7 +404,7 @@ public class PriceEnums {
 		private static final Map<String, AssortmentListType> assortmentListType = new HashMap<>();
 
 		static {
-			assortmentListType.put("A", AssortmentListType.C_AND_H);
+			assortmentListType.put("A", AssortmentListType.CLOTHING_AND_HOME);
 			assortmentListType.put("B", AssortmentListType.FOODS);
 			assortmentListType.put("C", AssortmentListType.OUTLET);
 		}
