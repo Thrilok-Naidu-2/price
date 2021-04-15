@@ -394,19 +394,19 @@ public class PriceEnums {
 	}
 
 	public enum AssortmentListType {
-		CLOTHING_AND_HOME("ClothingAndHome"),
-		FOODS("Foods"),
-		OUTLET("Outlet"),
+		A("A"),
+		B("B"),
+		C("C"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
 		private String value;
 
-		private static final Map<String, AssortmentListType> assortmentListType = new HashMap<>();
+		private static final Map<String, AssortmentListType> CONSTANTS = new HashMap<>();
 
 		static {
-			assortmentListType.put("A", AssortmentListType.CLOTHING_AND_HOME);
-			assortmentListType.put("B", AssortmentListType.FOODS);
-			assortmentListType.put("C", AssortmentListType.OUTLET);
+			for (AssortmentListType assortmentlisttype : values()) {
+				CONSTANTS.put(assortmentlisttype.value, assortmentlisttype);
+			}
 		}
 
 		AssortmentListType(final String value) {
@@ -415,7 +415,7 @@ public class PriceEnums {
 
 		@JsonCreator
 		public static AssortmentListType fromValue(final String value) {
-			final AssortmentListType constant = assortmentListType.get(value);
+			final AssortmentListType constant = CONSTANTS.get(value);
 			if (constant == null) {
 				throw new IllegalArgumentException(value);
 			} else {
