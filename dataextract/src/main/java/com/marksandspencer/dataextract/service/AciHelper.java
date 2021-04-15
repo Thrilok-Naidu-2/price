@@ -16,7 +16,7 @@ import java.util.Map;
 // need to decomission this class after kube pod deployment works smoothly
 public class AciHelper {
 
-    private  DataExtractStatusHelper statusHelper;
+    private DataExtractStatusHelper statusHelper;
 
     private BlobAccountConfig blobAccountConfig;
 
@@ -32,16 +32,18 @@ public class AciHelper {
 
     public AciHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
                      final ParallelDataExtractUtils parallelDataExtractUtils) {
-        this.statusHelper = statusHelper ;
+        this.statusHelper = statusHelper;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
         this.eventHubConfig = eventHubConfig;
         this.parallelDataExtractUtils = parallelDataExtractUtils;
     }
 
-    /** Creates AciVariables and populates environment variable to be passed to aci.
+    /**
+     * Creates AciVariables and populates environment variable to be passed to aci.
+     *
      * @param priceRequest Input pricerequest.
-     * @param statusId MongoId of parallel price dataextractstatus.
+     * @param statusId     MongoId of parallel price dataextractstatus.
      * @return AciVariables
      */
     public AciVariables populateAciVariables(final PriceRequest priceRequest, final String statusId, final String transactionId) {
@@ -52,12 +54,14 @@ public class AciHelper {
     }
 
 
-    /** Populates a map of Azure Container Instance environment variable.
+    /**
+     * Populates a map of Azure Container Instance environment variable.
+     *
      * @param priceRequest Input pricerequest.
-     * @param statusId MongoId of parallel price dataextractstatus.
+     * @param statusId     MongoId of parallel price dataextractstatus.
      * @return Map of Aci Enviroment variable.
      */
-    public Map<String, String> populateAciEnvironmentVariables(final PriceRequest priceRequest , final String statusId, final String transactionId) {
+    public Map<String, String> populateAciEnvironmentVariables(final PriceRequest priceRequest, final String statusId, final String transactionId) {
         final Map<String, String> aciEnvironmentVariable = new HashMap<>();
         final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
         final String collectionName = getCollection(priceRequest.getGroup());
@@ -69,11 +73,11 @@ public class AciHelper {
 
         aciEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
         aciEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
-        aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
+        aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName());
         aciEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName());
         aciEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName());
         aciEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getAccessExpiryInHours());
-        aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
+        aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName());
         aciEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
         aciEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
         aciEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());

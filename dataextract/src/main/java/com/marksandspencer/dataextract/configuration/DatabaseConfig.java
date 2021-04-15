@@ -9,10 +9,7 @@ import javax.annotation.PostConstruct;
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.marksandspencer.dataextract.domain.PriceEnums.Group.MINIMUM_SELLING_PRICE;
-import static com.marksandspencer.dataextract.domain.PriceEnums.Group.RETAIL;
-import static com.marksandspencer.dataextract.domain.PriceEnums.Group.WHOLESALE;
-import static com.marksandspencer.dataextract.domain.PriceEnums.Group.COSTPRICE;
+import static com.marksandspencer.dataextract.domain.PriceEnums.Group.*;
 
 @Configuration
 public class DatabaseConfig {
@@ -46,6 +43,9 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.replicaset:}")
     private String replicaSet;
 
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private int maxConnectionIdleTimeInMs;
+
     @Bean
     public Map<PriceEnums.Group, String> collections() {
         final Map<PriceEnums.Group, String> collections = new HashMap<>();
@@ -59,7 +59,7 @@ public class DatabaseConfig {
 
 
     @PostConstruct
-    public void setMongoUri()  {
+    public void setMongoUri() {
         if (host.startsWith("localhost")) {
             this.uri = "mongodb://" + getHost();
         } else {
@@ -102,5 +102,9 @@ public class DatabaseConfig {
 
     public String getClusterUrl() {
         return clusterUrl;
+    }
+
+    public int getMaxConnectionIdleTimeInMs() {
+        return maxConnectionIdleTimeInMs;
     }
 }

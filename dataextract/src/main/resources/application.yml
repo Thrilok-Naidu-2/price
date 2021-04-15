@@ -41,8 +41,9 @@ management:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
+logging.level.org.springframework: INFO
 #To disable set to OFF
-logging.level.price-dataextract-service-aop: TRACE
+logging.level.price-dataextract-service-aop: INFO
 
 processing:
   parallelpriceextract:
@@ -88,7 +89,7 @@ azure:
 dataextract:
   kubernetes:
     podName: price-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.136
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.143
     service:  price-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
