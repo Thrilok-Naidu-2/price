@@ -570,6 +570,7 @@ public class PriceFactory {
 
         final WholesalePrice wholesalePrice = new WholesalePrice();
         wholesalePrice.setProductId(priceId);
+        wholesalePrice.setAssortmentListType(PriceEnums.AssortmentListType.A);
         wholesalePrice.setPriceHierarchies(priceHierarchies);
 
         return wholesalePrice;
