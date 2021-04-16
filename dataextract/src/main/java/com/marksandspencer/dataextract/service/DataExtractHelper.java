@@ -45,10 +45,10 @@ public class DataExtractHelper {
         this.kafkaConfig = kafkaConfig;
     }
 
-    /** Creates AciVariables and populates environment variable to be passed to aci.
+    /** Creates DataExtractVariables and populates environment variable to be passed to k8s pod.
      * @param priceRequest Input pricerequest.
      * @param statusId MongoId of parallel price dataextractstatus.
-     * @return AciVariables
+     * @return DataExtractVariables
      */
     public DataExtractVariables populateDataExtractVariables(final PriceRequest priceRequest, final String statusId, final String transactionId) {
         final DataExtractVariables dxVariables = new DataExtractVariables();
@@ -56,10 +56,10 @@ public class DataExtractHelper {
         return dxVariables;
     }
 
-    /** Populates a map of Azure Container Instance environment variable.
+    /** Populates a map of Kubernetes Pod environment variable.
      * @param priceRequest Input pricerequest.
      * @param statusId MongoId of parallel price dataextractstatus.
-     * @return Map of Aci Enviroment variable.
+     * @return Map of K8s Enviroment variable.
      */
     public Map<String, String> populateDataExtractEnvironmentVariables(final PriceRequest priceRequest , final String statusId, final String transactionId) {
         final Map<String, String> kubeEnvironmentVariable = new HashMap<>();
