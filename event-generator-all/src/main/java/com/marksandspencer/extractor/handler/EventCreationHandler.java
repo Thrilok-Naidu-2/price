@@ -178,7 +178,8 @@ public class EventCreationHandler {
 
 
 			priceHierarchy.setPriceByCurrency(priceByCurrencies);
-			fullPrice.setAssortmentListType(price.getAssortmentListType());
+		String assortmentListType = price.getAssortmentListType().value();
+		fullPrice.setAssortmentListType(PriceEnums.AssortmentListTypeTarget.valueOf(assortmentListType));
 			fullPrice.setPriceHierarchy(priceHierarchy);
 			fullPrice.setIdoc(triggeredIdoc);
 			return fullPrice;
