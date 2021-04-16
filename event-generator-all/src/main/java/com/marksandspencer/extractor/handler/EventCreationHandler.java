@@ -92,10 +92,12 @@ public class EventCreationHandler {
 				String articleId = documentKey.getId();
 				priceEvent.setSubject(SUBJECT + priceType + "/" + articleId + "/" + level + "/" + nodeId);
 			}
+			String idocNum = fullPrice.getIdoc();
+			logger.info("Generating event for node "+nodeId + ", idoc : "+ idocNum);
 			PriceEvent.Data data = new PriceEvent.Data();
 			data.setPrice(fullPrice);
 			priceEvent.setData(data);
-			priceEvent.setIdoc(fullPrice.getIdoc());
+			priceEvent.setIdoc(idocNum);
 			return priceEvent;
 		} else {
 			return null;
@@ -163,6 +165,10 @@ public class EventCreationHandler {
 					updatedPriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
 					updatedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
 					updatedPriceInfo.setPromotion(priceInfo.getPromotion());
+					updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
+					updatedPriceInfo.setTprType(priceInfo.getTprType());
+					updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
+					updatedPriceInfo.setLastRetailPrice(priceInfo.getLastRetailPrice());
 					priceInfos.add(updatedPriceInfo);
 
 				}
