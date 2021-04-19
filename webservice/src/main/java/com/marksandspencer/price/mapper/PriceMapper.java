@@ -18,7 +18,7 @@ public class PriceMapper {
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price mappedPrice = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		mappedPrice.setProductId(price.getProductId());
-
+		mappedPrice.setAssortmentListType(price.getAssortmentListType());
 		if (price.getPriceHierarchies() != null && price.getPriceHierarchies().get(0) != null) {
 
 			String sapSiteCode = price.getPriceHierarchies().get(0).getSapSiteCode();
@@ -71,6 +71,7 @@ public class PriceMapper {
 		price.getPriceHierarchies().forEach(priceHierarchy -> mappedPriceHierarchyList.add(PriceMapper.mapPriceHierarchyCommon(priceHierarchy)));
 
 		mappedPrice.setProductId(price.getProductId());
+		mappedPrice.setAssortmentListType(price.getAssortmentListType());
 		mappedPrice.setPriceHierarchies(mappedPriceHierarchyList);
 		return mappedPrice;
 	}
@@ -82,6 +83,7 @@ public class PriceMapper {
 		price.getPriceHierarchies().forEach(priceHierarchy -> mappedPriceHierarchyList.add(PriceMapper.mapLastRetailPriceHierarchyCommon(priceHierarchy, lastRetailPrice)));
 
 		mappedPrice.setProductId(price.getProductId());
+		mappedPrice.setAssortmentListType(price.getAssortmentListType());
 		mappedPrice.setPriceHierarchies(mappedPriceHierarchyList);
 		return mappedPrice;
 	}
@@ -210,7 +212,7 @@ public class PriceMapper {
 	private static com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice setCurrentPriceInfoWithLastRetailPrice(Price price, String lastRetailPrice, LocalDate today) {
 		com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice mappedPrice = new com.marksandspencer.price.domain.mapper.objects.current.LastRetailPrice();
 		mappedPrice.setProductId(price.getProductId());
-
+		mappedPrice.setAssortmentListType(price.getAssortmentListType());
 		if (price.getPriceHierarchies() != null && price.getPriceHierarchies().get(0) != null) {
 
 			String sapSiteCode = price.getPriceHierarchies().get(0).getSapSiteCode();
