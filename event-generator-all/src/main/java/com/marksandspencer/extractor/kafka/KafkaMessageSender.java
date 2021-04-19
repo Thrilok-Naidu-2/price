@@ -32,7 +32,7 @@ public class KafkaMessageSender {
 		try {
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", priceEvent, topic);
 			ProducerRecord producerRecord = new ProducerRecord(topic, priceEvent);
-			producerRecord.headers().add("node","1000".getBytes(StandardCharsets.UTF_8));
+			//producerRecord.headers().add("node","1000".getBytes(StandardCharsets.UTF_8));
 			Future<RecordMetadata> record = kafkaProducer.send(producerRecord);
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
