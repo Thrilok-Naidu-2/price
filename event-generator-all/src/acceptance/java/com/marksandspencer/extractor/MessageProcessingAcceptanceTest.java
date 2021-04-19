@@ -1,18 +1,15 @@
 package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.domain.kafka.Price;
-import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
+import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
+import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.factory.PriceEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
-
-import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;
@@ -21,7 +18,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import static org.hamcrest.Matchers.not;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
@@ -29,22 +25,20 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-
 
 import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.Matchers.not;
 import static org.junit.Assert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -141,10 +135,6 @@ public class MessageProcessingAcceptanceTest  {
                     continue;
                 }
             }
-//            Iterator<ConsumerRecord<String, String>> iterator = receivedPriceEvent.iterator();
-//            ConsumerRecord<String, String> consumerRecord = iterator.next();
-//            PriceEvent priceEventObj = objectMapper.readValue(consumerRecord.toString(), PriceEvent.class);
-
 
             assertEquals(receivedPriceEvent.isEmpty() , false);
             pollKafkaTopicAndAssertEventData(receivedPriceEvent);
