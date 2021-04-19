@@ -40,7 +40,6 @@
       "type": "object",
       "description": "The event payload.",
       "properties": {
-        "type": "object",
         "properties": {
           "productId": {
             "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo",
@@ -214,8 +213,8 @@
         "priceHierarchy"
       ],
       "additionalProperties": false
-
-    },
+    }
+  },
     "required": [
       "id",
       "source",
@@ -223,4 +222,4 @@
       "type"
     ]
   }
-}
+
