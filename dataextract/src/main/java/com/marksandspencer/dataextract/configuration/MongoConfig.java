@@ -4,12 +4,13 @@ package com.marksandspencer.dataextract.configuration;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.beans.factory.annotation.Value;
 
 @Configuration
 public class MongoConfig {
+
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 

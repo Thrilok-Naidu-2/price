@@ -42,7 +42,7 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
 #To disable set to OFF
-logging.level.price-dataextract-service-aop: TRACE
+logging.level.price-dataextract-service-aop: INFO
 
 processing:
   parallelpriceextract:
@@ -77,18 +77,10 @@ eventhub:
   consumerGroup:
     completion: es-dataextractcompletion-consumergroup
 
-azure:
-  containerinstance:
-    aciName:  price
-    imageName:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.13
-    imageRegistryUrl: registry-mainframeservices.platform.mnscorp.net
-    imageRegistryUserId:  enterprise-services-botman
-    resourceGroupName:  localaciresourcegroup
-
 dataextract:
   kubernetes:
     podName: price-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.136
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.142
     service:  price-service
     namespace:  centralservices
     configFileName: dev-kubeconfig.yaml
@@ -129,10 +121,6 @@ storage:
     resourceContext:
       parallelExtract:
         containerName: dev-priceextracts
-
-azure:
-  containerinstance:
-    resourceGroupName:  devaciresourcegroup
 
 dataextract:
   kubernetes:
