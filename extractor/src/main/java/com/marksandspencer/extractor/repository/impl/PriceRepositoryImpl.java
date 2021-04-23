@@ -58,7 +58,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	public void updateHierarchy(final Price price) {
 
-		final BasicDBObject queryDbo = mapPriceToDbobject(getBasicPriceQueryPojo(price.getProductId()));
+		final BasicDBObject queryDbo = mapPriceToDbobject(getBasicPriceQueryPojo(price.getProductId(), price.getAssortmentListType()));
 		final BasicDBObject hierarchyDbo = mapPriceHierarchyToDbobject(getHierarchyPriceQueryPojo(price));
 		final BasicDBObject createdTimestampDbo = mapPriceToDbobject(getCreatedTimeStampPriceQueryPojo(price.getCreatedTimeStamp()));
 
@@ -125,9 +125,10 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	}
 
 
-	public Price getBasicPriceQueryPojo(String productId) {
+	public Price getBasicPriceQueryPojo(String productId, PriceEnums.AssortmentListType assortmentListType) {
 		Price priceQueryPojo = new Price();
 		priceQueryPojo.setProductId(productId);
+		priceQueryPojo.setAssortmentListType(assortmentListType);
 		return priceQueryPojo;
 
 	}

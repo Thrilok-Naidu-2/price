@@ -1,9 +1,12 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 
@@ -48,6 +51,14 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 
 		parseMessage();
 		assertActualIsAsExpected();
+	}
+
+	@Test
+	public void shouldReturnAssortmentTypeList() throws Exception {
+		usingMessage(i0020MessageAssembly.priceDataWithAssortmentTypeList());
+		parseMessage();
+		assertEquals(actual.get(0).getAssortmentListType(), PriceEnums.AssortmentListType.A);
+
 	}
 
 }
