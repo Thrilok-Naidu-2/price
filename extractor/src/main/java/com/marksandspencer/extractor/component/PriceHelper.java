@@ -39,7 +39,7 @@ public class PriceHelper {
 
 	public static final String PRICE_INFO_MESSAGE = " PriceInfo :";
 
-	public PriceHelper(PriceArranger priceArranger) {
+	public void setPriceArranger(PriceArranger priceArranger) {
 		this.priceArranger = priceArranger;
 	}
 

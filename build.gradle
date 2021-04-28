@@ -217,17 +217,20 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         // not stack
         test {
             systemProperties = System.properties
+            useJUnitPlatform()
         }
 
         // not all java apps
         acceptanceTest {
             systemProperties = System.properties
+            useJUnitPlatform()
         }
 
         // not all java apps
         integrationTest {
 
         systemProperties = System.properties
+        useJUnitPlatform()
         }
 
         backwardCompatibilityTest {
