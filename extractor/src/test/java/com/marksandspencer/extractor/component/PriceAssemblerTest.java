@@ -78,7 +78,8 @@ public class PriceAssemblerTest {
 
 	private PriceAssembler generatePriceAssembler() {
 		PriceArranger priceArranger = new PriceArranger(priceValidityDatesHandler);
-		PriceHelper priceHelperBeanObj = new PriceHelper(priceArranger);
+		PriceHelper priceHelperBeanObj = new PriceHelper();
+		priceHelperBeanObj.setPriceArranger(priceArranger);
 		PriceAssembler priceAssemblerObj = new PriceAssembler(priceHelperBeanObj);
 
 		return priceAssemblerObj;
