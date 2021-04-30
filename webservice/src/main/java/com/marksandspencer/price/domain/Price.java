@@ -14,7 +14,6 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "productId",
-        "assortmentListType",
         "priceHierarchies",
         "adminPrice"
 		})
@@ -25,10 +24,6 @@ public abstract class Price {
 	@Id
     @Field(value = "_id")
     private String productId;
-
-    @JsonProperty
-    @Field(value = "assortmentListType")
-    private PriceEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
     @Field(value = "priceHierarchies")
@@ -44,14 +39,6 @@ public abstract class Price {
 
     public void setProductId(final String productId) {
         this.productId = productId;
-    }
-
-    public PriceEnums.AssortmentListType getAssortmentListType() {
-        return assortmentListType;
-    }
-
-    public void setAssortmentListType(PriceEnums.AssortmentListType assortmentListType) {
-        this.assortmentListType = assortmentListType;
     }
 
     public List<PriceHierarchy> getPriceHierarchies() {
@@ -80,7 +67,6 @@ public abstract class Price {
 
         return new EqualsBuilder()
                 .append(productId, price.productId)
-                .append(assortmentListType, price.assortmentListType)
                 .append(priceHierarchies, price.priceHierarchies)
                 .append(adminPrice, price.adminPrice)
                 .isEquals();
@@ -90,7 +76,6 @@ public abstract class Price {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
-                .append(assortmentListType)
                 .append(priceHierarchies)
                 .append(adminPrice)
                 .toHashCode();
@@ -100,7 +85,6 @@ public abstract class Price {
     public String toString() {
         String str = "Price{"
                 + "productId='" + productId + '\''
-                + ", assortmentListType=" + assortmentListType
                 + ", priceHierarchies=" + priceHierarchies
                 + ", adminPrice=" + adminPrice
                 + '}';

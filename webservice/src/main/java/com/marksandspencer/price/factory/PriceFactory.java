@@ -149,7 +149,6 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
-		price.setAssortmentListType(PriceEnums.AssortmentListType.A);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -167,7 +166,6 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
-		price.setAssortmentListType(PriceEnums.AssortmentListType.A);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -184,7 +182,6 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
-		price.setAssortmentListType(PriceEnums.AssortmentListType.A);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -200,7 +197,6 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
-		price.setAssortmentListType(PriceEnums.AssortmentListType.A);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -217,7 +213,6 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
-		price.setAssortmentListType(PriceEnums.AssortmentListType.B);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -258,7 +253,6 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(priceId);
-		price.setAssortmentListType(PriceEnums.AssortmentListType.A);
 		price.setPriceHierarchies(priceHierarchies);
 
 		return price;
@@ -281,7 +275,6 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(priceId);
-		price.setAssortmentListType(PriceEnums.AssortmentListType.A);
 		price.setPriceHierarchies(priceHierarchies);
 
 		return price;
@@ -299,7 +292,6 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(priceId);
-		price.setAssortmentListType(PriceEnums.AssortmentListType.A);
 		price.setPriceHierarchies(priceHierarchies);
 
 		return price;
@@ -570,7 +562,6 @@ public class PriceFactory {
 
         final WholesalePrice wholesalePrice = new WholesalePrice();
         wholesalePrice.setProductId(priceId);
-        wholesalePrice.setAssortmentListType(PriceEnums.AssortmentListType.A);
         wholesalePrice.setPriceHierarchies(priceHierarchies);
 
         return wholesalePrice;
@@ -657,7 +648,6 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
-		price.setAssortmentListType(PriceEnums.AssortmentListType.B);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 

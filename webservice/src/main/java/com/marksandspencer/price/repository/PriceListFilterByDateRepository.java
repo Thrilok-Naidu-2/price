@@ -48,9 +48,7 @@ public class PriceListFilterByDateRepository {
 
     private List<PriceListingByStartDate> getPriceInfoListByPage(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
         List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
-        operations.add(project()
-                .and("$assortmentListType").as("assortmentListType")
-                .and("$nodeId").as("nodeId")
+        operations.add(project().and("$nodeId").as("nodeId")
                 .and("$level").as("level")
                 .and("$currency").as("currency")
                 .and("$vkp0AndVka0PriceInfoList.validFrom").as("validFrom")
@@ -74,19 +72,17 @@ public class PriceListFilterByDateRepository {
                                 Criteria.where("priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList").elemMatch(Criteria.where("validFrom").gte(startDate).lte(endDate))))),
                 project().and(filter("priceHierarchies").as("priceHierarchy")
                                 .by(valueOf("priceHierarchy.nodeId").equalToValue(nodeId)))
-                        .as("priceHierarchies")
-                        .and("$assortmentListType").as("assortmentListType"),
+                        .as("priceHierarchies"),
                 unwind("$priceHierarchies"),
                 unwind("$priceHierarchies.priceByUnitOfPriceList"),
                 unwind("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency"),
-                project().and("$assortmentListType").as("assortmentListType")
-                        .and("$priceHierarchies.nodeId").as("nodeId")
+                project().and("$priceHierarchies.nodeId").as("nodeId")
                         .and("$priceHierarchies.level").as("level")
                         .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.currency").as("currency")
                         .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList")
                         .concatArrays("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList")
                         .as("vkp0AndVka0PriceInfoList"),
-                project().and("$nodeId").as("nodeId").and("$assortmentListType").as("assortmentListType")
+                project().and("$nodeId").as("nodeId")
                         .and("$level").as("level")
                         .and("$currency").as("currency")
                         .and(filter("$vkp0AndVka0PriceInfoList")
