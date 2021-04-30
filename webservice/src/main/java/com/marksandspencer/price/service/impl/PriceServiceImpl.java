@@ -298,7 +298,7 @@ public class PriceServiceImpl implements PriceService {
 		boolean pastDateCheck = startDate.compareTo(currentDate) < 0 || endDate.compareTo(currentDate) < 0;
 		System.out.println("pastDateCheck"+pastDateCheck);
 
-		return isStartDateBeforeEndDate && daysBetweenDates <= priceConfig.getMaximumDaysForFuturePrice() ;
+		return isStartDateBeforeEndDate && daysBetweenDates <= priceConfig.getMaximumDaysForFuturePrice() && !pastDateCheck ;
 	}
 
 	// new endpoint
