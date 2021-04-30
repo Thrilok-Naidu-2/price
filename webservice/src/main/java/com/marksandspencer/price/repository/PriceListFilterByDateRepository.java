@@ -46,6 +46,14 @@ public class PriceListFilterByDateRepository {
         return new PageImpl<>(priceListingByNodeIdAndDateRange, pageable, 0);
     }
 
+    public Page<PriceListingByStartDate> findByFuturePrice(final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+        Date fromDate = DateUtility.getUtilDateFromLocalDate(startDate);
+        Date toDate = DateUtility.getUtilDateFromLocalDate(endDate);
+        final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperationsForFuturePrice(nodeId, fromDate, toDate);
+        final List<PriceListingByStartDate> priceListingByNodeIdAndDateRange = getFuturePriceByPage(unwindAndMatchOperations, pageable);
+        return new PageImpl<>(priceListingByNodeIdAndDateRange, pageable, 0);
+    }
+
     private List<PriceListingByStartDate> getPriceInfoListByPage(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
         List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
         operations.add(project().and("$nodeId").as("nodeId")
@@ -56,6 +64,24 @@ public class PriceListFilterByDateRepository {
                 .and("$vkp0AndVka0PriceInfoList.conditionType").as("conditionType")
                 .and("$vkp0AndVka0PriceInfoList.markdownIndicator").as("markdownIndicator")
                 .and("$vkp0AndVka0PriceInfoList.amount").as("amount"));
+        int noOfRecordsPerPage = pageable.getPageSize();
+        int requestedPageNumber = pageable.getPageNumber();
+        int noOfRecordsToSkip = requestedPageNumber * noOfRecordsPerPage;
+        operations.add(skip(Long.valueOf(noOfRecordsToSkip)));
+        operations.add(limit(noOfRecordsPerPage));
+        return mongoTemplate.aggregate(newAggregation(operations), collectionName, PriceListingByStartDate.class).getMappedResults();
+    }
+
+    private List<PriceListingByStartDate> getFuturePriceByPage(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
+        List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
+        operations.add(project().and("$nodeId").as("nodeId")
+                .and("$level").as("level")
+                .and("$currency").as("currency")
+                .and("$mergedPriceInfoList.validFrom").as("validFrom")
+                .and("$mergedPriceInfoList.validTo").as("validTo")
+                .and("$mergedPriceInfoList.conditionType").as("conditionType")
+                .and("$mergedPriceInfoList.markdownIndicator").as("markdownIndicator")
+                .and("$mergedPriceInfoList.amount").as("amount"));
         int noOfRecordsPerPage = pageable.getPageSize();
         int requestedPageNumber = pageable.getPageNumber();
         int noOfRecordsToSkip = requestedPageNumber * noOfRecordsPerPage;
@@ -92,6 +118,36 @@ public class PriceListFilterByDateRepository {
                                         ComparisonOperators.Lte.valueOf("vkp0AndVka0PriceInfo.validFrom").lessThanEqualToValue(endDate))))
                         .as("vkp0AndVka0PriceInfoList"),
                 unwind("vkp0AndVka0PriceInfoList")
+        );
+    }
+
+    private List<AggregationOperation> getUnwindAndMatchOperationsForFuturePrice(String nodeId, Date startDate, Date endDate) {
+
+        return Arrays.asList(
+                match(Criteria.where("priceHierarchies").elemMatch(Criteria.where("nodeId").is(nodeId)
+                        .orOperator(Criteria.where("priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList").elemMatch(Criteria.where("validFrom").gte(startDate).lte(endDate))
+                               ))),
+                project().and(filter("priceHierarchies").as("priceHierarchy")
+                        .by(valueOf("priceHierarchy.nodeId").equalToValue(nodeId)))
+                        .as("priceHierarchies"),
+                unwind("$priceHierarchies"),
+                unwind("$priceHierarchies.priceByUnitOfPriceList"),
+                unwind("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency"),
+                project().and("$priceHierarchies.nodeId").as("nodeId")
+                        .and("$priceHierarchies.level").as("level")
+                        .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.currency").as("currency")
+                        .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList")
+                        .as("mergedPriceInfoList"),
+                project().and("$nodeId").as("nodeId")
+                        .and("$level").as("level")
+                        .and("$currency").as("currency")
+                        .and(filter("$mergedPriceInfoList")
+                                .as("mergedPriceInfo")
+                                .by(BooleanOperators.And.and(
+                                        ComparisonOperators.Gte.valueOf("mergedPriceInfo.validFrom").greaterThanEqualToValue(startDate),
+                                        ComparisonOperators.Lte.valueOf("mergedPriceInfo.validFrom").lessThanEqualToValue(endDate))))
+                        .as("mergedPriceInfoList"),
+                unwind("mergedPriceInfoList")
         );
     }
 

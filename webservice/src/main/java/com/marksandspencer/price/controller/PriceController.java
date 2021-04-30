@@ -153,7 +153,32 @@ public class PriceController {
         }
 	}
 
-    // new endpoint for price listing by lastupdated date
+	@RequestMapping(value = "/v1/futurePriceByStartDate/{level}/{nodeId}", method = RequestMethod.GET)
+	@ApiImplicitParams({
+			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
+					value = "Results page you want to retrieve (0..N)"),
+			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
+					value = "Number of records per page.")
+	})
+	public ResponseEntity getFuturePriceByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
+												  @RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+												  @RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
+		if (pageable.getPageSize() > maximumPageSizeForPrice) {
+			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPrice);
+		}
+		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
+			return new ResponseEntity<>(new MessageResponse("Node Id " +  nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+		}
+
+		if (priceService.isValidStartDateRangeForFuturePrice(startDate, endDate)) {
+			return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getFuturePriceByStartDate(level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
+		} else {
+			throw new ValidationException("Invalid date range inputted.");
+		}
+	}
+
+
+	// new endpoint for price listing by lastupdated date
 
 	@RequestMapping(value = "/v1/priceListByLastUpdatedDate", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams({

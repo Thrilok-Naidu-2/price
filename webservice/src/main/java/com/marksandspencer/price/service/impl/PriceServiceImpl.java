@@ -285,12 +285,35 @@ public class PriceServiceImpl implements PriceService {
 		return isStartDateBeforeEndDate && daysBetweenDates <= priceConfig.getMaximumDaysForEffectiveFrom();
 	}
 
+
+	@Override
+	public boolean isValidStartDateRangeForFuturePrice(final LocalDate startDate, final LocalDate endDate) {
+		final boolean isStartDateBeforeEndDate = !startDate.isAfter(endDate);
+		final long daysBetweenDates = ChronoUnit.DAYS.between(startDate, endDate);
+
+		LocalDate currentDate = LocalDate.now();
+		System.out.println("currentDate "+currentDate);
+		System.out.println("startDate "+startDate + (startDate.compareTo(currentDate) < 0));
+		System.out.println("endDate "+endDate + endDate.compareTo(currentDate));
+		boolean pastDateCheck = startDate.compareTo(currentDate) < 0 || endDate.compareTo(currentDate) < 0;
+		System.out.println("pastDateCheck"+pastDateCheck);
+
+		return isStartDateBeforeEndDate && daysBetweenDates <= priceConfig.getMaximumDaysForFuturePrice() ;
+	}
+
 	// new endpoint
 
 	@Override
 	public Page<PriceListingByStartDate> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final Page<PriceListingByStartDate> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate, endDate, pageable);
+		return priceListResponse;
+	}
+
+	@Override
+	public Page<PriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
+		final Page<PriceListingByStartDate> priceListResponse = priceRetriever.getFuturePriceByStartDate(nodeId, startDate, endDate, pageable);
 		return priceListResponse;
 	}
 

@@ -10,6 +10,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
 import java.time.temporal.TemporalAccessor;
 import java.util.Date;
 
@@ -45,6 +46,34 @@ public class DateUtility {
 			throw new IllegalArgumentException("Start date of " + startDate + " must be after end date of " + endDate);
 		}
 	}
+
+//	public static void validateDateRangeForFuturePrices(final LocalDate startDate, final LocalDate endDate) {
+//		if (!CommonUtils.hasEmptyObjects(startDate, endDate)) {
+//			validateDateIsBeforeDate(startDate, endDate);
+//			validateDateRangeisWithinGivenDays(startDate, endDate, 7);
+////			validateStartAndEndDatesAreNotPastDates(startDate, endDate);
+//		}
+//
+//
+//	}
+
+	private static void validateStartAndEndDatesAreNotPastDates(final LocalDate firstDate, final LocalDate secondDate) {
+
+		LocalDate currentDate = LocalDate.now();
+		if (firstDate.compareTo(currentDate) < 0 || secondDate.compareTo(currentDate) < 0) {
+			throw new IllegalArgumentException("Dates must be either current or future " + firstDate + "," + secondDate);
+		}
+
+	}
+
+//	private static void validateDateRangeisWithinGivenDays(final LocalDate startDate, final LocalDate endDate, int n) {
+//		final long daysBetweenDates = ChronoUnit.DAYS.between(startDate, endDate);
+//		int daysBetweenDates <= priceConfig.getMaximumDaysForEffectiveFrom();
+//		if (diff > n) {
+//			System.out.println("failed check");
+//			throw new IllegalArgumentException("Date range must be within " + n + " days " + startDate + "," + endDate);
+//		}
+//	}
 
 	/**
 	 * Historical Range is defined as date in months and years pulled from config in the past from today's date.
