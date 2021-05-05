@@ -160,7 +160,7 @@ public class PriceController {
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")
 	})
-	public ResponseEntity getFuturePriceByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
+	public ResponseEntity getFuturePriceByStartDate(@PathVariable final PriceEnums.AssortmentListType assortmentListType, @PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
 												  @RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
 												  @RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {
@@ -171,7 +171,7 @@ public class PriceController {
 		}
 
 		if (priceService.isValidStartDateRangeForFuturePrice(startDate, endDate)) {
-			return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getFuturePriceByStartDate(level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
+			return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getFuturePriceByStartDate(assortmentListType, level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
 		} else {
 			throw new ValidationException("Invalid date range inputted.");
 		}

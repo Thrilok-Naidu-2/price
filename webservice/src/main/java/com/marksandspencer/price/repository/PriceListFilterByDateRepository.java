@@ -1,5 +1,6 @@
 package com.marksandspencer.price.repository;
 
+import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.utility.DateUtility;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,10 +48,10 @@ public class PriceListFilterByDateRepository {
         return new PageImpl<>(priceListingByNodeIdAndDateRange, pageable, 0);
     }
 
-    public Page<PriceListingByStartDate> findByFuturePrice(final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+    public Page<PriceListingByStartDate> findByFuturePrice(PriceEnums.AssortmentListType assortmentListType, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
         Date fromDate = DateUtility.getUtilDateFromLocalDate(startDate);
         Date toDate = DateUtility.getUtilDateFromLocalDate(endDate);
-        final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperationsForFuturePrice(nodeId, fromDate, toDate);
+        final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperationsForFuturePrice(assortmentListType.toString(), nodeId, fromDate, toDate);
         final List<PriceListingByStartDate> priceListingByNodeIdAndDateRange = getFuturePriceByPage(unwindAndMatchOperations, pageable);
         return new PageImpl<>(priceListingByNodeIdAndDateRange, pageable, 0);
     }
@@ -58,7 +59,6 @@ public class PriceListFilterByDateRepository {
     private List<PriceListingByStartDate> getPriceInfoListByPage(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
         List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
         operations.add(project()
-                .and("$assortmentListType").as("assortmentListType")
                 .and("$nodeId").as("nodeId")
                 .and("$level").as("level")
                 .and("$currency").as("currency")
@@ -101,19 +101,17 @@ public class PriceListFilterByDateRepository {
                                 Criteria.where("priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList").elemMatch(Criteria.where("validFrom").gte(startDate).lte(endDate))))),
                 project().and(filter("priceHierarchies").as("priceHierarchy")
                                 .by(valueOf("priceHierarchy.nodeId").equalToValue(nodeId)))
-                        .as("priceHierarchies")
-                        .and("$assortmentListType").as("assortmentListType"),
+                        .as("priceHierarchies"),
                 unwind("$priceHierarchies"),
                 unwind("$priceHierarchies.priceByUnitOfPriceList"),
                 unwind("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency"),
-                project().and("$assortmentListType").as("assortmentListType")
-                        .and("$priceHierarchies.nodeId").as("nodeId")
+                project().and("$priceHierarchies.nodeId").as("nodeId")
                         .and("$priceHierarchies.level").as("level")
                         .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.currency").as("currency")
                         .and("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vkp0PriceInfoList")
                         .concatArrays("$priceHierarchies.priceByUnitOfPriceList.priceByCurrency.vka0PriceInfoList")
                         .as("vkp0AndVka0PriceInfoList"),
-                project().and("$nodeId").as("nodeId").and("$assortmentListType").as("assortmentListType")
+                project().and("$nodeId").as("nodeId")
                         .and("$level").as("level")
                         .and("$currency").as("currency")
                         .and(filter("$vkp0AndVka0PriceInfoList")
@@ -126,10 +124,10 @@ public class PriceListFilterByDateRepository {
         );
     }
 
-    private List<AggregationOperation> getUnwindAndMatchOperationsForFuturePrice(String nodeId, Date startDate, Date endDate) {
+    private List<AggregationOperation> getUnwindAndMatchOperationsForFuturePrice(String assortmentListType, String nodeId, Date startDate, Date endDate) {
 
         return Arrays.asList(
-                match(Criteria.where("priceHierarchies").elemMatch(Criteria.where("nodeId").is(nodeId)
+                match(Criteria.where("assortmentListType").is(assortmentListType).andOperator(Criteria.where("priceHierarchies").elemMatch(Criteria.where("nodeId").is(nodeId))
                         .andOperator(Criteria.where("priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList").elemMatch(Criteria.where("validFrom").gte(startDate).lte(endDate))
                                ))),
                 project().and(filter("priceHierarchies").as("priceHierarchy")
