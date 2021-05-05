@@ -139,7 +139,7 @@ public class PriceController {
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")
-	})
+			})
 	public ResponseEntity getPriceListByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
 												  @RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
 												  @RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
@@ -159,7 +159,7 @@ public class PriceController {
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")
-	})
+			})
 	public ResponseEntity getFuturePriceByStartDate(@PathVariable final PriceEnums.AssortmentListType assortmentListType, @PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
 													@RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
 													@RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
