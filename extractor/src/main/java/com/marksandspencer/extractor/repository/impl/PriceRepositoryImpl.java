@@ -58,13 +58,15 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	public void updateHierarchy(final Price price) {
 
-		final BasicDBObject queryDbo = mapPriceToDbobject(getBasicPriceQueryPojo(price.getProductId(), price.getAssortmentListType()));
+		final BasicDBObject queryDbo = mapPriceToDbobject(getBasicPriceQueryPojo(price.getProductId()));
 		final BasicDBObject hierarchyDbo = mapPriceHierarchyToDbobject(getHierarchyPriceQueryPojo(price));
 		final BasicDBObject createdTimestampDbo = mapPriceToDbobject(getCreatedTimeStampPriceQueryPojo(price.getCreatedTimeStamp()));
+		final BasicDBObject assortmentListTypeDbo = mapPriceToDbobject(getAssortmentListTypePriceQueryPojo(price.getAssortmentListType()));
 
 		final BasicDBObject updateDbo = new BasicDBObject()
 				 .append("$set", queryDbo)
-				 .append("$set", createdTimestampDbo);
+				 .append("$set", createdTimestampDbo)
+				 .append("$set", assortmentListTypeDbo);
 		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
 
 
@@ -125,10 +127,9 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	}
 
 
-	public Price getBasicPriceQueryPojo(String productId, PriceEnums.AssortmentListType assortmentListType) {
+	public Price getBasicPriceQueryPojo(String productId) {
 		Price priceQueryPojo = new Price();
 		priceQueryPojo.setProductId(productId);
-		priceQueryPojo.setAssortmentListType(assortmentListType);
 		return priceQueryPojo;
 
 	}
@@ -137,6 +138,13 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		Price createdTimeStampPriceQueryPojo = new Price();
 		createdTimeStampPriceQueryPojo.setCreatedTimeStamp(createdTimeStamp);
 		return createdTimeStampPriceQueryPojo;
+
+	}
+
+	public Price getAssortmentListTypePriceQueryPojo(PriceEnums.AssortmentListType assortmentListType) {
+		Price assortmentListTypePriceQueryPojo = new Price();
+		assortmentListTypePriceQueryPojo.setAssortmentListType(assortmentListType);
+		return assortmentListTypePriceQueryPojo;
 
 	}
 
