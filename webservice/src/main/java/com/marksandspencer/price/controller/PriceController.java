@@ -39,11 +39,11 @@ public class PriceController {
 		return postArticleRequestLimit;
 	}
 
-    public void setPostArticleRequestLimit(int postArticleRequestLimit) {
-        this.postArticleRequestLimit = postArticleRequestLimit;
-    }
+	public void setPostArticleRequestLimit(int postArticleRequestLimit) {
+		this.postArticleRequestLimit = postArticleRequestLimit;
+	}
 
-    private Integer maximumPageSizeForPrice = 100;
+	private Integer maximumPageSizeForPrice = 100;
 
 	public PriceController(PriceService priceService) {
 		this.priceService = priceService;
@@ -55,7 +55,7 @@ public class PriceController {
 	}
 
 	@RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
-	public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable  final PriceEnums.Level level,
+	public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final PriceEnums.Level level,
 																					   @PathVariable final String nodeId,
 																					   @RequestBody final ProductIds productIds,
 																					   @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
@@ -134,40 +134,40 @@ public class PriceController {
 	// new endpoint for price listing by validfrom date
 
 	@RequestMapping(value = "/v1/priceListByStartDate/{level}/{nodeId}", method = RequestMethod.GET)
-	@ApiImplicitParams({
+	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")
-	        })
+	})
 	public ResponseEntity getPriceListByStartDate(@PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
-                                                  @RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-                                                  @RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
+												  @RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+												  @RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPrice);
 		}
 		if (priceService.isValidStartDateRange(startDate, endDate)) {
-            return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
-        } else {
-		    throw new ValidationException("Invalid date range inputted.");
-        }
+			return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getPricesByStartDate(level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
+		} else {
+			throw new ValidationException("Invalid date range inputted.");
+		}
 	}
 
 	@RequestMapping(value = "/v1/futurePriceByStartDate/{level}/{nodeId}", method = RequestMethod.GET)
-	@ApiImplicitParams({
+	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")
 	})
 	public ResponseEntity getFuturePriceByStartDate(@PathVariable final PriceEnums.AssortmentListType assortmentListType, @PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
-												  @RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-												  @RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
+													@RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+													@RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPrice);
 		}
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
-			return new ResponseEntity<>(new MessageResponse("Node Id " +  nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+			return new ResponseEntity<>(new MessageResponse("Node Id " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 
 		if (priceService.isValidStartDateRangeForFuturePrice(startDate, endDate)) {
@@ -181,14 +181,14 @@ public class PriceController {
 	// new endpoint for price listing by lastupdated date
 
 	@RequestMapping(value = "/v1/priceListByLastUpdatedDate", method = RequestMethod.GET, produces = "application/json")
-	@ApiImplicitParams({
+	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")})
 
 	public ResponseEntity getPriceListByLastUpdatedDate(@RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
-																	 @RequestParam(value = "updatedToDate", required = false) final String updatedToDate, final Pageable pageable ) {
+														@RequestParam(value = "updatedToDate", required = false) final String updatedToDate, final Pageable pageable) {
 		return new ResponseEntity<>((PageImpl<com.marksandspencer.price.domain.mapper.objects.Price>) priceService.getPriceListingByLastUpdatedDate(updatedFromDate, updatedToDate, pageable), HttpStatus.OK);
 	}
 
