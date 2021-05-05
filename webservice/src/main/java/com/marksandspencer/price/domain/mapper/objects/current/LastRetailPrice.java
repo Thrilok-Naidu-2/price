@@ -18,6 +18,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
 		"productId",
+		"assortmentListType",
 		"nodeId",
 		"sapSiteCode",
 		"foodsLastRetailPrice",
@@ -32,6 +33,9 @@ public class LastRetailPrice extends Price {
 	@JsonProperty
 	@Id
 	private String productId;
+
+	@JsonProperty
+	private PriceEnums.AssortmentListType assortmentListType;
 
 	@JsonProperty
 	private String nodeId;
@@ -73,6 +77,16 @@ public class LastRetailPrice extends Price {
 
 	public void setProductId(String productId) {
 		this.productId = productId;
+	}
+
+	@Override
+	public PriceEnums.AssortmentListType getAssortmentListType() {
+		return assortmentListType;
+	}
+
+	@Override
+	public void setAssortmentListType(PriceEnums.AssortmentListType assortmentListType) {
+		this.assortmentListType = assortmentListType;
 	}
 
 	public String getNodeId() {
