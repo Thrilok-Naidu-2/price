@@ -86,6 +86,9 @@ public class PriceControllerTest {
 
     private static final String CONTRACT_RAML_TARGET_PRICERECORD_JSON = "contract/raml/responses/get-price-listing-by-lastupdated-date.schema.json";
 
+    private static final String CONTRACT_RAML_TARGET_PRICE_BY_START_DATE_JSON = "contract/raml/responses/pricelist-by-startdate.schema.json";
+
+
     private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
 
     private static final Price PRICE_LAST_RETAIL_PRICE_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(), "10.00");
@@ -180,9 +183,14 @@ public class PriceControllerTest {
 
     private static final String PRICE_LIST_PATH_BY_LASTUPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
 
+    private static final String FUTURE_PRICE_BY_START_DATE_PATH = "/api/prices/v1/futurePriceByStartDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
+
     private static final String LAST_RETAIL_PRICE = "10.00";
 
     PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
+
+    PageImpl<PriceListingByStartDate> futurePriceByStartDate = PriceFactory.getFuturePriceByStartDate();
+
 
     PriceController priceController = new PriceController(priceService);
 
@@ -839,6 +847,23 @@ public class PriceControllerTest {
                 .accept(MediaType.APPLICATION_JSON_VALUE)
                 .when()
                 .get(PRICE_LIST_PATH_BY_LASTUPDATED_DATE)
+                .then().statusCode(200)
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_TARGET_PRICERECORD_JSON));
+
+    }
+
+    // junit for endpoint - future price
+
+    @Test
+    public void shouldGetFuturePrice() {
+
+        //PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
+        when(priceService.getFuturePriceByStartDate(PriceEnums.Level.PRICELIST,NODEID,START_DATE,END_DATE, pageRequest)).thenReturn(futurePriceByStartDate);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(FUTURE_PRICE_BY_START_DATE_PATH)
                 .then().statusCode(200)
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_TARGET_PRICERECORD_JSON));
 

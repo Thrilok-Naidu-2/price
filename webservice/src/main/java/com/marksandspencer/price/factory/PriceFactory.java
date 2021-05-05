@@ -623,7 +623,25 @@ public class PriceFactory {
 		return pagelisting;
 	}
 
-    public static PageImpl<RetailPrice> getPriceListByLastUpdatedDate() {
+
+	public static PageImpl<PriceListingByStartDate> getFuturePriceByStartDate() {
+
+		List<PriceListingByStartDate> priceListing = new ArrayList<>();
+
+		PriceListingByStartDate futurePriceByStartDate1 = getPriceListing(PRODUCT1);
+		PriceListingByStartDate futurePriceByStartDate2 = getPriceListing(PRODUCT2);
+
+		priceListing.add(futurePriceByStartDate1);
+		priceListing.add(futurePriceByStartDate2);
+
+		final PageImpl<PriceListingByStartDate> pagePriceListings;
+		pagePriceListings = new PageImpl<>(priceListing);
+
+		return pagePriceListings;
+	}
+
+
+	public static PageImpl<RetailPrice> getPriceListByLastUpdatedDate() {
         List<RetailPrice> priceListing = new ArrayList<>();
 
         priceListing.add(getBasicPrice(PRODUCT1));

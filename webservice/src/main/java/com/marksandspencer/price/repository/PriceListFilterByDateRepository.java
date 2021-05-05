@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.AggregationOperation;
 import org.springframework.data.mongodb.core.aggregation.BooleanOperators;
@@ -125,7 +126,7 @@ public class PriceListFilterByDateRepository {
 
         return Arrays.asList(
                 match(Criteria.where("priceHierarchies").elemMatch(Criteria.where("nodeId").is(nodeId)
-                        .orOperator(Criteria.where("priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList").elemMatch(Criteria.where("validFrom").gte(startDate).lte(endDate))
+                        .andOperator(Criteria.where("priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList").elemMatch(Criteria.where("validFrom").gte(startDate).lte(endDate))
                                ))),
                 project().and(filter("priceHierarchies").as("priceHierarchy")
                         .by(valueOf("priceHierarchy.nodeId").equalToValue(nodeId)))
