@@ -12,6 +12,7 @@ import java.time.LocalDate;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder({
         "productId",
+        "assortmentListType",
         "level",
         "nodeId",
         "currency",
@@ -25,6 +26,10 @@ public class PriceListingByStartDate {
     @JsonProperty
     @Field(value = "_id")
     private String productId;
+
+    @JsonProperty
+    @Field(value = "assortmentListType")
+    private PriceEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
     @Field(value = "level")
@@ -62,6 +67,14 @@ public class PriceListingByStartDate {
 
     public void setProductId(String productId) {
         this.productId = productId;
+    }
+
+    public PriceEnums.AssortmentListType getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(PriceEnums.AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
     }
 
     public PriceEnums.Level getLevel() {
