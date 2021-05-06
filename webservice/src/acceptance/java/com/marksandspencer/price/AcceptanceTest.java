@@ -3,6 +3,7 @@
 package com.marksandspencer.price;
 
 import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
@@ -142,6 +143,9 @@ public class AcceptanceTest {
 	private static LocalDate VALIDFROMDATE = LocalDate.parse("2016-08-07");
 
 	private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
+
+	private static final PageImpl<PriceListingByStartDate> futurePriceList = PriceFactory.getFuturePriceByStartDate();
+
 
 	PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
@@ -354,6 +358,26 @@ public class AcceptanceTest {
 		verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest);
 
 	}
+
+	@Test
+	public void shouldGetFuturePriceByStartDate() throws JSONException, IOException {
+
+		PageRequest pageRequest = PageRequest.of(1, 2);
+
+		when(mockPriceService.isValidNodeId(NODEID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(true);
+		when(mockPriceService.isValidStartDateRangeForFuturePrice(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
+		when(mockPriceService.getFuturePriceByStartDate(PriceEnums.AssortmentListType.A, PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(futurePriceList);
+
+		int exp = (int) priceList.getTotalElements();
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(priceListPath).then().statusCode(HttpStatus.SC_OK)
+				.body("totalElements", equalTo(exp));
+
+		verify(mockPriceService, times(1)).getFuturePriceByStartDate(PriceEnums.AssortmentListType.A, PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest);
+
+	}
+
 
 	@Test
 	public void shouldValidateRamlForApiConsole() {
