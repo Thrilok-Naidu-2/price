@@ -29,6 +29,9 @@ public class Price {
 	private String productId;
 
 	@JsonProperty
+	private PriceEnums.AssortmentListType assortmentListType;
+
+	@JsonProperty
 	private Instant createdTimeStamp;
 
 	@JsonProperty

@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.factory.price;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 
@@ -18,6 +19,7 @@ public abstract class AbstractPriceFactory {
         price.setCreatedTimeStamp(createdTimestamp);
         price.setProductId(productId);
         price.setPriceHierarchies(Arrays.asList(priceHierarchies));
+        price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 
         return price;
     }
