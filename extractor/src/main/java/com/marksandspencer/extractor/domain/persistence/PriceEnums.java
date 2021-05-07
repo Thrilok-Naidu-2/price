@@ -394,9 +394,9 @@ public class PriceEnums {
 	}
 
 	public enum AssortmentListType {
-		A("A"),
-		B("B"),
-		C("C"),
+		ClothingAndHome("ClothingAndHome"),
+		Foods("Foods"),
+		Outlet("Outlet"),
 		NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
 		private String value;

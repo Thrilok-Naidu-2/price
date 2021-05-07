@@ -32,12 +32,10 @@ public class PriceEnumUtil {
 	}
 
 	public static PriceEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
-		if (StringUtils.isBlank(assortmentListType)) {
+		if (StringUtils.isBlank(assortmentListType) || PriceConstants.assortmentListTypeMap.get(assortmentListType) == null) {
 			return PriceEnums.AssortmentListType.NOT_DEFINED;
 		}
-		return PriceEnums.AssortmentListType.fromValue(assortmentListType);
-
+		return PriceConstants.assortmentListTypeMap.get(assortmentListType);
 	}
-
 
 }
