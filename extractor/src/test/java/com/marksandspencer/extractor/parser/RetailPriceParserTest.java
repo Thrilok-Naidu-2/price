@@ -57,7 +57,7 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 	public void shouldReturnAssortmentTypeList() throws Exception {
 		usingMessage(i0020MessageAssembly.priceDataWithAssortmentTypeList());
 		parseMessage();
-		assertEquals(actual.get(0).getAssortmentListType(), PriceEnums.AssortmentListType.A);
+		assertEquals(actual.get(0).getAssortmentListType(), PriceEnums.AssortmentListType.ClothingAndHome);
 
 	}
 
