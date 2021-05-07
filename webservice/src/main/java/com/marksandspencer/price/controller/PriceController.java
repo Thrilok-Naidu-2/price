@@ -153,14 +153,14 @@ public class PriceController {
 		}
 	}
 
-	@RequestMapping(value = "/v1/futurePriceByStartDate/{level}/{nodeId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/futurePriceByStartDate/{assortmentListType}/{level}/{nodeId}", method = RequestMethod.GET)
 	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
 			@ApiImplicitParam(name = "size", dataType = "integer", paramType = "query",
 					value = "Number of records per page.")
 			})
-	public ResponseEntity getFuturePriceByStartDate(@PathVariable final PriceEnums.AssortmentListType assortmentListType, @PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
+	public ResponseEntity getFuturePriceByStartDate(@PathVariable final PriceEnums.AssortmentListTypeTarget assortmentListType, @PathVariable final PriceEnums.Level level, @PathVariable final String nodeId,
 													@RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
 													@RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate, final Pageable pageable) {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {

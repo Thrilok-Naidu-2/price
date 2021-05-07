@@ -315,7 +315,7 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public Page<PriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListType assortmentListType, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+	public Page<PriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final Page<PriceListingByStartDate> priceListResponse = priceRetriever.getFuturePriceByStartDate(assortmentListType, nodeId, startDate, endDate, pageable);
 		return priceListResponse;

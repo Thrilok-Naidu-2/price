@@ -24,7 +24,7 @@ public interface PriceService {
     // new endpoint future list of prices from start date
 	Page<PriceListingByStartDate> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable);
 
-	Page<PriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListType assortmentListType, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable);
+	Page<PriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable);
 
 	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType);
 

@@ -127,7 +127,7 @@ public abstract class PriceRetriever {
         return priceList;
     }
 
-    public Page<PriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListType assortmentListType,  final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+    public Page<PriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType,  final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
         final Page<PriceListingByStartDate> priceList = priceListFilterByDateRepo.findByFuturePrice(assortmentListType, nodeId, startDate, endDate, pageable);
         return priceList;
     }
