@@ -5,6 +5,7 @@ module "alerts" {
   application = var.application
   env = var.env
   alerts = local.alerts
+  jiraAuth = var.jiraAuth
 }
 
 # Creating dashboards
