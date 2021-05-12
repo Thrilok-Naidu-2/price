@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 set -eu -o pipefail
 
-#environment
-env=$1
-echo "Environment:"$env
-
 #service name
-service=$2
+service=$1
 echo $service
 
 #app name
-app=$3
+app=$2
 echo $app
+
+#environment
+env=$3
+echo "Environment:"$env
 
 #save current directory
 current_dir=$PWD
@@ -22,7 +22,7 @@ cd $path
 
 terraform init -backend-config="key=$service/$app/$env.tfstate"
 
-terraform apply -var="env=$env" -auto-approve
+terraform apply -var="env=$env" -var="jiraAuth=$JIRA_AUTH" -auto-approve
 
 cd $current_dir
 
