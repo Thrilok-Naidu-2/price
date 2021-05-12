@@ -1,6 +1,7 @@
 package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
@@ -127,8 +128,8 @@ public abstract class PriceRetriever {
         return priceList;
     }
 
-    public Page<PriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType,  final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
-        final Page<PriceListingByStartDate> priceList = priceListFilterByDateRepo.findByFuturePrice(assortmentListType, nodeId, startDate, endDate, pageable);
+    public Page<FuturePriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+        final Page<FuturePriceListingByStartDate> priceList = priceListFilterByDateRepo.findByFuturePrice(assortmentListType, nodeId, startDate, endDate, pageable);
         return priceList;
     }
 }

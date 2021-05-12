@@ -1,5 +1,6 @@
 package com.marksandspencer.price.repository;
 
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.utility.DateUtility;
@@ -20,6 +21,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.concurrent.Future;
 
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.skip;
 import static org.springframework.data.mongodb.core.aggregation.Aggregation.limit;
@@ -57,11 +59,11 @@ public class PriceListFilterByDateRepository {
 		return new PageImpl<>(priceListingByNodeIdAndDateRange, pageable, 0);
 	}
 
-	public Page<PriceListingByStartDate> findByFuturePrice(PriceEnums.AssortmentListTypeTarget assortmentListType, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+	public Page<FuturePriceListingByStartDate> findByFuturePrice(PriceEnums.AssortmentListTypeTarget assortmentListType, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
 		Date fromDate = DateUtility.getUtilDateFromLocalDate(startDate);
 		Date toDate = DateUtility.getUtilDateFromLocalDate(endDate);
 		final List<AggregationOperation> unwindAndMatchOperations = getUnwindAndMatchOperationsForFuturePrice(assortmentListType.value(), nodeId, fromDate, toDate);
-		final List<PriceListingByStartDate> priceListingByNodeIdAndDateRange = getFuturePriceByPage(unwindAndMatchOperations, pageable);
+		final List<FuturePriceListingByStartDate> priceListingByNodeIdAndDateRange = getFuturePriceByPage(unwindAndMatchOperations, pageable);
 		return new PageImpl<>(priceListingByNodeIdAndDateRange, pageable, 0);
 	}
 
@@ -84,23 +86,24 @@ public class PriceListFilterByDateRepository {
 		return mongoTemplate.aggregate(newAggregation(operations), collectionName, PriceListingByStartDate.class).getMappedResults();
 	}
 
-	private List<PriceListingByStartDate> getFuturePriceByPage(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
+	private List<FuturePriceListingByStartDate> getFuturePriceByPage(List<AggregationOperation> unwindAndMatchOperations, Pageable pageable) {
 		List<AggregationOperation> operations = new ArrayList<>(unwindAndMatchOperations);
 		operations.add(project()
 				.and("$nodeId").as(NODE_ID)
 				.and("$level").as(LEVEL)
 				.and("$currency").as(CURRENCY)
-				.and("$mergedPriceInfoList.validFrom").as(VALID_FROM)
-				.and("$mergedPriceInfoList.validTo").as("validTo")
-				.and("$mergedPriceInfoList.conditionType").as("conditionType")
-				.and("$mergedPriceInfoList.markdownIndicator").as("markdownIndicator")
-				.and("$mergedPriceInfoList.amount").as("amount"));
+				.and("$mergedPriceInfoList").as("priceInfoList"));
+//				.and("$mergedPriceInfoList.validFrom").as(VALID_FROM)
+//				.and("$mergedPriceInfoList.validTo").as("validTo")
+//				.and("$mergedPriceInfoList.conditionType").as("conditionType")
+//				.and("$mergedPriceInfoList.markdownIndicator").as("markdownIndicator")
+//				.and("$mergedPriceInfoList.amount").as("amount"));
 		int noOfRecordsPerPage = pageable.getPageSize();
 		int requestedPageNumber = pageable.getPageNumber();
 		int noOfRecordsToSkip = requestedPageNumber * noOfRecordsPerPage;
 		operations.add(skip(Long.valueOf(noOfRecordsToSkip)));
 		operations.add(limit(noOfRecordsPerPage));
-		return mongoTemplate.aggregate(newAggregation(operations), collectionName, PriceListingByStartDate.class).getMappedResults();
+		return mongoTemplate.aggregate(newAggregation(operations), collectionName, FuturePriceListingByStartDate.class).getMappedResults();
 	}
 
 	private List<AggregationOperation> getUnwindAndMatchOperationsForNodeIdAndDateRange(String nodeId, Date startDate, Date endDate) {
@@ -164,8 +167,8 @@ public class PriceListFilterByDateRepository {
 								.by(BooleanOperators.And.and(
 										ComparisonOperators.Gte.valueOf("mergedPriceInfo.validFrom").greaterThanEqualToValue(startDate),
 										ComparisonOperators.Lte.valueOf("mergedPriceInfo.validFrom").lessThanEqualToValue(endDate))))
-						.as("mergedPriceInfoList"),
-				unwind("mergedPriceInfoList")
+						.as("mergedPriceInfoList")
+//				unwind("mergedPriceInfoList")
 		);
 	}
 

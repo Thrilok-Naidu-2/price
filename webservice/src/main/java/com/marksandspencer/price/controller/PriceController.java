@@ -1,6 +1,7 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.Constant;
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.ProductIds;
@@ -166,12 +167,12 @@ public class PriceController {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPrice);
 		}
-		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
-			return new ResponseEntity<>(new MessageResponse("Node Id " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+		if (!priceService.isValidNodeIdForLevel(nodeId, level, Constant.RETAIL_PRICE)) {
+			return new ResponseEntity<>(new MessageResponse("Node Id " + nodeId + " is not a valid retail node ID for the level"), HttpStatus.BAD_REQUEST);
 		}
 
 		if (priceService.isValidStartDateRangeForFuturePrice(startDate, endDate)) {
-			return new ResponseEntity<>((PageImpl<PriceListingByStartDate>) priceService.getFuturePriceByStartDate(assortmentListType, level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
+			return new ResponseEntity<>((PageImpl<FuturePriceListingByStartDate>) priceService.getFuturePriceByStartDate(assortmentListType, level, nodeId, startDate, endDate, pageable), HttpStatus.OK);
 		} else {
 			throw new ValidationException("Invalid date range inputted.");
 		}

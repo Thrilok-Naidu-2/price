@@ -5,6 +5,7 @@ package com.marksandspencer.price;
 import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.UserConfig;
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.mapper.objects.Price;
@@ -144,7 +145,7 @@ public class AcceptanceTest {
 
 	private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
-	private static final PageImpl<PriceListingByStartDate> futurePriceList = PriceFactory.getFuturePriceByStartDate();
+	private static final PageImpl<FuturePriceListingByStartDate> futurePriceList = PriceFactory.getFuturePriceByStartDate();
 
 
 	PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();

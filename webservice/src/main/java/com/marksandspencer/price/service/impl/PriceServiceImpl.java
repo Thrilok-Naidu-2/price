@@ -5,6 +5,7 @@ import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceEnums;
@@ -263,6 +264,20 @@ public class PriceServiceImpl implements PriceService {
 		return false;
 	}
 
+	public boolean isValidNodeIdForLevel(String nodeId, PriceEnums.Level level, String priceType) {
+
+		switch (level) {
+			case STORE:
+				return isValidStoreId(nodeId);
+			case PRICELIST:
+				return isValidPriceList(nodeId, priceType);
+			case ORGANISATION:
+				return isValidOrganisation(nodeId, priceType);
+			default:
+		}
+		return false;
+	}
+
 	public boolean isValidStoreId(final String nodeId) {
 		boolean notStoreId = null != nodeId ? nodeId.length() != 4 && nodeId.length() != 13 : true;
 		if (notStoreId) {
@@ -280,6 +295,12 @@ public class PriceServiceImpl implements PriceService {
 		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && !Arrays.asList(Constant.whiteListPriceLists).contains(nodeId) && !priceConfig.getMinpricenodeid().contains(nodeId);
 		boolean isMinPricePriceListId = isPriceListId && Constant.MIN_PRICE.equals(priceType) && priceConfig.getMinpricenodeid().contains(nodeId);
 		return isWholeSalePriceListId || isRetailPriceListId || isMinPricePriceListId;
+	}
+
+	public boolean isValidOrganisation(final String nodeId, final String priceType) {
+		boolean isPriceListId = null != nodeId;
+		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && Arrays.asList(Constant.organisationNodeIds).contains(nodeId);
+		return isRetailPriceListId ;
 	}
 
 	@Override
@@ -315,9 +336,9 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	@Override
-	public Page<PriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+	public Page<FuturePriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-		final Page<PriceListingByStartDate> priceListResponse = priceRetriever.getFuturePriceByStartDate(assortmentListType, nodeId, startDate, endDate, pageable);
+		final Page<FuturePriceListingByStartDate> priceListResponse = priceRetriever.getFuturePriceByStartDate(assortmentListType, nodeId, startDate, endDate, pageable);
 		return priceListResponse;
 	}
 
