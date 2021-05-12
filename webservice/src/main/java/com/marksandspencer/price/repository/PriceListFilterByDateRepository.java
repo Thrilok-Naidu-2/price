@@ -142,7 +142,7 @@ public class PriceListFilterByDateRepository {
                         Criteria.where(PRICE_HIERARCHIES).elemMatch(
                                 Criteria.where(NODE_ID).is(nodeId).andOperator
                                         (Criteria.where("priceByUnitOfPriceList.priceByCurrency.mergedPriceInfoList").elemMatch(
-                                Criteria.where(VALID_FROM).is(endDate)
+                                Criteria.where(VALID_FROM).gte(startDate).lte(endDate)
                         )
                                         )))),
                 project().and(filter(PRICE_HIERARCHIES).as("priceHierarchy")

@@ -366,7 +366,7 @@ public class AcceptanceTest {
 
 		when(mockPriceService.isValidNodeId(NODEID, PriceEnums.Level.PRICELIST, Constant.RETAIL_PRICE)).thenReturn(true);
 		when(mockPriceService.isValidStartDateRangeForFuturePrice(VALIDFROMDATE, VALIDTODATE)).thenReturn(true);
-		when(mockPriceService.getFuturePriceByStartDate(PriceEnums.AssortmentListType.A, PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(futurePriceList);
+		when(mockPriceService.getFuturePriceByStartDate(PriceEnums.AssortmentListTypeTarget.ClothingAndHome, PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(futurePriceList);
 
 		int exp = (int) priceList.getTotalElements();
 
@@ -374,7 +374,7 @@ public class AcceptanceTest {
 				.get(priceListPath).then().statusCode(HttpStatus.SC_OK)
 				.body("totalElements", equalTo(exp));
 
-		verify(mockPriceService, times(1)).getFuturePriceByStartDate(PriceEnums.AssortmentListType.A, PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest);
+		verify(mockPriceService, times(1)).getFuturePriceByStartDate(PriceEnums.AssortmentListTypeTarget.ClothingAndHome, PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest);
 
 	}
 
