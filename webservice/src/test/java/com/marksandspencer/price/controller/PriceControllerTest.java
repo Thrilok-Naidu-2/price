@@ -859,7 +859,7 @@ public class PriceControllerTest {
 
 		//PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
 		PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
-		when(priceService.getFuturePriceByStartDate(PriceEnums.AssortmentListType.B, PriceEnums.Level.PRICELIST, NODEID, START_DATE, END_DATE, pageRequest)).thenReturn(futurePriceByStartDate);
+		when(priceService.getFuturePriceByStartDate(PriceEnums.AssortmentListTypeTarget.Foods, PriceEnums.Level.PRICELIST, NODEID, START_DATE, END_DATE, pageRequest)).thenReturn(futurePriceByStartDate);
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.when()
