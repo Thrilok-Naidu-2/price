@@ -56,11 +56,6 @@
                 "description": "Only populated for a catchweight product (where the productID in the product service cache defines catchweightType = Catchweight) and where unitOfPrice = KGM. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/Article/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/Article/UOM/OrderToBaseUnitDenom, to max 2 decimal places",
                 "type": "string"
               },
-              "lastFullPrice": {
-                "description": "Only set if the markdownIndicator is true. This is the last VKP0 price previous to the markdown flag being set. Note 1) price change occur whilst in markdown, so it is not always the provious price. 2) limited to VKP0 3) gets reset if the markdown indicator is removed, as this will be required for outlets",
-                "type": "string",
-                "maxLength": 12
-              },
               "foodsLastRetailPrice": {
                 "description": "WAS Price (Previous Price) Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I0020 Payload/AssortmentList/UoM/UoMCondition/UoMConditionValue/FoodsLastRetailPrice for the currency",
                 "type": "string",
