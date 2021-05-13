@@ -24,6 +24,9 @@ public class PriceConfig {
     @Value("${endpoints.effectiveFrom.maximumDays}")
     private int maximumDaysForEffectiveFrom;
 
+    @Value("${endpoints.futurePrice.maximumDays}")
+    private int maximumDaysForFuturePrice;
+
     public void setEndpoint(final String endpoint) {
         this.endpoint = endpoint;
     }
@@ -55,5 +58,13 @@ public class PriceConfig {
 
     public void setMaximumDaysForEffectiveFrom(int maximumDaysForEffectiveFrom) {
         this.maximumDaysForEffectiveFrom = maximumDaysForEffectiveFrom;
+    }
+
+    public int getMaximumDaysForFuturePrice() {
+        return maximumDaysForFuturePrice;
+    }
+
+    public void setMaximumDaysForFuturePrice(final int maximumDaysForFuturePrice) {
+        this.maximumDaysForFuturePrice = maximumDaysForFuturePrice;
     }
 }

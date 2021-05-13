@@ -221,5 +221,46 @@ public class PriceEnums {
 		}
 	}
 
+	public enum AssortmentListTypeTarget {
+
+		ClothingAndHome("ClothingAndHome"),
+		Foods("Foods"),
+		Outlet("Outlet");
+
+		private String value;
+
+		private static final Map<String, AssortmentListTypeTarget> CONSTANTS = new HashMap<>(3);
+
+		static {
+			for (AssortmentListTypeTarget assortmentListType : values()) {
+				CONSTANTS.put(assortmentListType.value, assortmentListType);
+			}
+		}
+
+		AssortmentListTypeTarget(final String value) {
+			this.value = value;
+		}
+
+		@JsonCreator
+		public static AssortmentListTypeTarget fromValue(final String value) {
+			final AssortmentListTypeTarget constant = CONSTANTS.get(value);
+			if (constant == null) {
+				throw new IllegalArgumentException(value);
+			} else {
+				return constant;
+			}
+		}
+
+		@JsonValue
+		public String value() {
+			return value;
+		}
+
+		@Override
+		public String toString() {
+			return value;
+		}
+	}
+
 
 }

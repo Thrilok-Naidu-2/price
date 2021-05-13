@@ -72,6 +72,8 @@ kafkaeventhub:
 endpoints:
   effectiveFrom:
     maximumDays: 14
+  futurePrice:
+    maximumDays: 7
 
 ---
 spring:
