@@ -3,13 +3,9 @@ package com.marksandspencer.price.domain;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.price.domain.mapper.objects.PriceByCurrency;
 import com.marksandspencer.price.domain.mapper.objects.PriceInfo;
-import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)

@@ -1,6 +1,7 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.Constant;
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.ProductIds;
@@ -189,7 +190,7 @@ public class PriceControllerTest {
 
 	PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
 
-	PageImpl<PriceListingByStartDate> futurePriceByStartDate = PriceFactory.getFuturePriceByStartDate();
+	PageImpl<FuturePriceListingByStartDate> futurePriceByStartDate = PriceFactory.getFuturePriceByStartDate();
 
 
 	PriceController priceController = new PriceController(priceService);
