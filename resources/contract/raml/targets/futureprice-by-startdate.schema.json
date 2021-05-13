@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "description": "A listing of prices based on query parameters - start date, end date, and nodeId",
+  "description": "A listing of prices based on query parameters - start date, end date, nodeId and assortmentType",
   "type": "object",
   "properties": {
     "price": {
