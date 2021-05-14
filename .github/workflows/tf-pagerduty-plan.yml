@@ -1,0 +1,39 @@
+name: Plan PagerDuty Configuration
+
+env:
+  TERRAFORM_BASE_PATH: 'infra/pagerDuty'
+  PAGERDUTY_TOKEN: ${{ secrets.PAGERDUTY_TOKEN }}
+  ARM_SAS_TOKEN: ${{ secrets.AZ_BLOB_TF_STATE_SAS_KEY }}
+  GITHUB_TOKEN: ${{ secrets.PD_SAML_GITHUB_TOKEN }}
+on:
+  pull_request:
+    paths:
+      - infra/pagerDuty/**
+      - .github/workflows/tf-pagerduty-plan.yml
+      - .github/workflows/tf-pagerduty-apply.yml
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    name: Validate terraform configuration
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: terraform fmt
+        uses: dflook/terraform-fmt-check@v1
+        with:
+          path: ${{ env.TERRAFORM_BASE_PATH }}
+
+  plan:
+    needs: validate
+    runs-on: ubuntu-latest
+    name: Create a plan for PagerDuty services and integration
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: terraform plan
+        uses: crmitchelmore/terraform-github-actions/terraform-plan@master
+        with:
+          path: ${{ env.TERRAFORM_BASE_PATH }}
+          label: pagerduty-prod
