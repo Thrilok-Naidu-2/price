@@ -41,6 +41,8 @@ public class RegressionTest {
 
     private static final String GET_PRICE_LIST_BY_START_DATE = "/api/prices/v1/priceListByStartDate/STORE/5012068029300";
 
+    private static final String GET_FUTURE_PRICE_BY_START_DATE = "/api/prices/v1/priceListByStartDate/STORE/5012068029300";
+
     private static final String GET_PRICE_BY_PRODUCT_ID_AND_START_DATE_AND_END_DATE_AND_PRICE_HIERARCHY = "/api/prices/v1/retailPrice/000000000020001221/STORE/5012068029300";
 
     private static final String GET_PRICE_BY_PRODUCT_ID = "/api/prices/v1/000000000021002542";
@@ -119,6 +121,15 @@ public class RegressionTest {
     void shouldGetPriceListByStartDateBeBackwardsCompatible() throws IOException {
         Response candidateResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(path + GET_PRICE_LIST_BY_START_DATE);
         Response primaryResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(primaryHost + GET_PRICE_LIST_BY_START_DATE);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+
+    @Test
+    void shouldGetFuturePriceByStartDateBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(path + GET_FUTURE_PRICE_BY_START_DATE);
+        Response primaryResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(primaryHost + GET_FUTURE_PRICE_BY_START_DATE);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);

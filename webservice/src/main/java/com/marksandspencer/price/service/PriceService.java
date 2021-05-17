@@ -1,5 +1,6 @@
 package com.marksandspencer.price.service;
 
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
@@ -24,9 +25,15 @@ public interface PriceService {
     // new endpoint future list of prices from start date
 	Page<PriceListingByStartDate> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable);
 
+	Page<FuturePriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable);
+
 	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType);
 
+	boolean isValidNodeIdForLevel(String nodeId, PriceEnums.Level level, String priceType);
+
 	boolean isValidStartDateRange(final LocalDate startDate, final LocalDate endDate);
+
+	boolean isValidStartDateRangeForFuturePrice(final LocalDate startDate, final LocalDate endDate);
 
 	Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdatedDate(String updatedFromDate, String updatedToDate, Pageable pageable);
 
