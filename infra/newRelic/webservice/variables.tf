@@ -1,11 +1,9 @@
 variable "service"{
     type = string
-    default = "price-service"
 }
 
 variable "application"{
     type = string
-    default = "webservice"
 }
 
 variable "env"{

@@ -22,7 +22,7 @@ cd $path
 
 terraform init -backend-config="key=$service/$app/$env.tfstate"
 
-terraform apply -var="env=$env" -var="jiraAuth=$JIRA_AUTH" -auto-approve
+terraform apply -var="service=$service" -var="application=$app" -var="env=$env" -var="jiraAuth=$JIRA_AUTH" -auto-approve
 
 cd $current_dir
 
