@@ -2,9 +2,11 @@ package com.marksandspencer.extractor.json;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
 
+@Disabled
 @TestPropertySource(properties = {
         "kafka.listeningInterface=i2789"
         })

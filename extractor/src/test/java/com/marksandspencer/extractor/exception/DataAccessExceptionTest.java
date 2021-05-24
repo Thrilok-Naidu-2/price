@@ -6,21 +6,19 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.processor.OutOfSequencePriceProcessor;
-import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
-import org.junit.Rule;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.rules.ExpectedException;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
 
+import java.util.Collections;
+
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
 
 /**
@@ -28,8 +26,6 @@ import static org.mockito.Mockito.when;
  */
 @ExtendWith(MockitoExtension.class)
 public class DataAccessExceptionTest {
-    @Mock
-    private PriceRepository priceRepository;
 
     @InjectMocks
     private PriceRepositoryImpl priceRepositoryImpl;
@@ -48,21 +44,17 @@ public class DataAccessExceptionTest {
 
     private String collectionName = "Price_v14";
 
-    @Rule
-    public ExpectedException expectedEx = ExpectedException.none();
-
 
     @Test
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
 
-        Assertions.assertThrows(DataAccessException.class, () -> {
+        DataAccessException ex = Assertions.assertThrows(DataAccessException.class, () -> {
             final Price newPrice = OutOfSequencePriceFactory.getOutofSequencePriceListPrice();
             final Price existingPrice = OutOfSequencePriceFactory.buildExistingPrice();
             final Price updatedPrice = OutOfSequencePriceFactory.getPriceListPrice();
             final ReconciliationData reconciliationData = OutOfSequencePriceFactory.buildReconciliationData();
 
-
-            when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
+            when(priceHelper.filterExistingPriceByNodeId(any(), any())).thenReturn(Collections.emptyList());
             when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
             when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
             when(mongoTemplate.getCollection(any())).thenThrow(DataAccessException.class);
@@ -72,9 +64,9 @@ public class DataAccessExceptionTest {
 
             outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
 
-            expectedEx.expect(DataAccessException.class);
-            expectedEx.expectMessage("Exception while updating price");
         });
+
+        Assertions.assertTrue(ex.getMessage().contains("Exception while updating price"));
 
 
     }

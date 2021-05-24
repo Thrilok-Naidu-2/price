@@ -3,75 +3,24 @@ import java.nio.file.Files
 
 // When these plugins are used we have set them as consistent versions
 plugins {
+    id "org.springframework.boot" version "2.4.1"
+    id "com.marksandspencer.acceptance-test" version "2.0.0"
+    id "com.marksandspencer.integration-test" version "2.0.0"
+    id "com.marksandspencer.backward-compatibility-test" version "2.0.0"
     id "java"
-    id "org.springframework.boot"                           version "2.1.1.RELEASE"
-    id "io.spring.dependency-management"                    version "1.0.6.RELEASE"
-    id "com.marksandspencer.acceptance-test"                version "1.0.2"
-    id "com.marksandspencer.integration-test"               version "1.0.1"
-    id "com.marksandspencer.backward-compatibility-test"    version "1.0.0"
-    id "com.bmuschko.docker-remote-api"                     version "3.6.0"
-    id "com.bmuschko.docker-java-application"               version "3.6.0"
-    id "com.moowork.node"                                   version "1.2.0"
-    id "com.github.ManifestClasspath"                       version "0.1.0-RELEASE"
+    id "io.spring.dependency-management" version "1.0.10.RELEASE"
+    id 'com.google.cloud.tools.jib' version '2.8.0'
+    id "com.github.node-gradle.node" version "2.2.4"
+    id "com.github.ManifestClasspath" version "0.1.0-RELEASE"
 }
+apply from: 'gradle/utils.gradle'
 apply plugin: "com.github.ManifestClasspath"
 
-ext {
-    lookupDockerHost = this.&lookupDockerHost
-    lookupESRegistryHost = this.&lookupESRegistryHost
-    lookupDockerRegistryUser = this.&lookupDockerRegistryUser
-    lookupDockerRegistryPassword = this.&lookupDockerRegistryPassword
-    lookupSslKeysDirectory = this.&lookupSslKeysDirectory
-    getApplicationCredentials = this.&getApplicationCredentials
-}
+//def springBootVersion = '2.1.1.RELEASE'
+//def prometheusVersion = '0.5.0'
+//def restAssuredVersion = '3.1.1'
+def newrelicVersion = '6.4.2'
 
-def lookupDockerHost() {
-    System.getenv("DOCKER_HOST") ?: "unix:///var/run/docker.sock"
-}
-
-def lookupESRegistryHost() {
-    System.getenv("DOCKER_REGISTRY_URL") ?: "registry-mainframeservices.platform.mnscorp.net"
-}
-
-def lookupDockerRegistryUser() {
-    System.getenv("DOCKER_REGISTRY_USERNAME") ?: "DOCKER_REGISTRY_USERNAME not set"
-}
-
-def lookupDockerRegistryPassword() {
-    System.getenv("DOCKER_REGISTRY_PASSWORD") ?: "DOCKER_REGISTRY_PASSWORD not set"
-}
-
-def lookupSslKeysDirectory() {
-    if (!(System.getenv("DOCKER_SUPPORT_KEY") ||
-            System.getenv("DOCKER_SUPPORT_CERT") ||
-            System.getenv("DOCKER_SUPPORT_CA"))) {
-        return null
-    }
-
-    def tempDir = Files.createTempDirectory("ssl-keys").toFile()
-    new File(tempDir, "ca.pem").with {
-        write(lookupEnvVar("DOCKER_SUPPORT_CA"))
-    }
-    new File(tempDir, "key.pem").with {
-        write(lookupEnvVar("DOCKER_SUPPORT_KEY"))
-    }
-    new File(tempDir, "cert.pem").with {
-        write(lookupEnvVar("DOCKER_SUPPORT_CERT"))
-    }
-    return tempDir
-}
-
-private String lookupEnvVar(String envVarKey) {
-    def envVar = System.getenv(envVarKey)
-    if (!envVar) {
-        throw new RuntimeException("$envVarKey env var was not set.")
-    }
-    return envVar
-}
-
-def springBootVersion = '2.1.1.RELEASE'
-def prometheusVersion = '0.5.0'
-def restAssuredVersion = '3.1.1'
 sourceCompatibility = JavaVersion.VERSION_11
 
 subprojects {
@@ -81,9 +30,8 @@ subprojects {
         mavenCentral()
         flatDir {
             dirs "$rootDir/gradle/dependencies"
+            dirs "$rootDir/gradle/dependencies/mq"
         }
-        // using this maven url means the structure of folders should be group/artifactId/version
-        // however with this method we can include the pom of dependencies that need to be downloaded for the jar
         maven{
             credentials {
                 username nexusUsername
@@ -92,8 +40,6 @@ subprojects {
             url  "${nexusUrl}/repository/maven-releases/"
         }
     }
-
-
 }
 
 configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","extractor-metadata","webservice","webservice-meta","dataextract","extractor-wholesaleprice","stackTest", "outofsequence-processor", "extractor-average-price-event","event-generator-all"]}){
@@ -103,51 +49,61 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     apply plugin: "application"
     apply plugin: "java"
     apply plugin: 'checkstyle'
-    apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
+    apply plugin: "io.spring.dependency-management"
 
-    // all java apps
-    sourceCompatibility = 1.8
-
-    dependencies {
-        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-
-        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-    }
+    sourceCompatibility = JavaVersion.VERSION_11
 
     // all java apps
     checkstyle {
-       configFile = rootProject.file('config/checkstyle/checkstyle.xml')
-       // Change this boolean to see or not see violations in the console
-       showViolations true
-       // Change this to true to ignore warnings and continue the build, default:false
-       ignoreFailures false
-       // version of checkstyle to use. Gradle uses older version
-       toolVersion "7.5.1"
-       // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
+        configFile = rootProject.file('config/checkstyle/checkstyle.xml')
+        // Change this boolean to see or not see violations in the console
+        showViolations true
+        // Change this to true to ignore warnings and continue the build, default:false
+        ignoreFailures false
+        // version of checkstyle to use. Gradle uses older version
+        toolVersion "7.5.1"
+        // Use own project checkstyle config, is found at the default checkstyle path config/checkstyle/checkstyle.xml
     }
     checkstyleMain.enabled = true
     checkstyleTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest
     test.dependsOn checkstyleMain, checkstyleTest
+
     // same for all java subprojects - needs java plugin applied to work
-        sourceSets {
-            main {
-                resources {
-                    srcDirs "src/main/resources", "$rootDir/resources"
-                }
+    sourceSets {
+        main {
+            resources {
+                srcDirs "src/main/resources", "$rootDir/resources"
             }
         }
+    }
 
+    processResources {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
 
+    bootRun {
+        // This line loads all command line arguments into gradle
+        systemProperties = System.properties
+    }
 
-        bootRun {
-            // This line loads all command line arguments into gradle
-            systemProperties = System.properties
+    dependencies {
+        implementation "org.springframework.boot:spring-boot-autoconfigure"
+        implementation "org.springframework.boot:spring-boot-starter"
+        implementation "org.springframework.boot:spring-boot-starter-actuator"
+        implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+        implementation "org.springframework.boot:spring-boot-starter-security"
+        implementation "org.springframework.boot:spring-boot-starter-validation"
+        implementation "org.springframework.boot:spring-boot-starter-web"
+
+        testImplementation("org.springframework.boot:spring-boot-starter-test") {
+            exclude group: "com.vaadin.external.google", module: "android-json"
         }
+
+        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
+    }
+
 }
 
 
@@ -155,40 +111,30 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 
 
         // not stack
-        apply plugin: "com.bmuschko.docker-remote-api"
-        apply plugin: "com.bmuschko.docker-java-application"
-        // these are across all the java apps since concourse will call the tests even if there are none in the project
-        apply plugin: "com.marksandspencer.integration-test"
-        apply plugin: "com.marksandspencer.acceptance-test"
-        apply plugin: "com.marksandspencer.backward-compatibility-test"
+    apply plugin: "com.google.cloud.tools.jib"
+    // these are across all the java apps since concourse will call the tests even if there are none in the project
+    apply plugin: "com.marksandspencer.integration-test"
+    apply plugin: "com.marksandspencer.acceptance-test"
 
+    repositories {
+        maven {
+            url "https://repository-master.mulesoft.org/nexus/content/repositories/releases"
+        }
+        maven {
+            url "https://jitpack.io"
+        }
+    }
+
+    // not stack
     dependencies {
-        compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
-        
-        compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
-        compile "io.prometheus:simpleclient:$prometheusVersion"
-        compile "io.prometheus:simpleclient_hotspot:$prometheusVersion"
-        compile "io.prometheus:simpleclient_servlet:$prometheusVersion"
-        compile "io.prometheus:simpleclient_pushgateway:$prometheusVersion"
-        compile "io.prometheus:simpleclient_spring_boot:$prometheusVersion"
 
-        compile "org.codehaus.janino:janino:3.0.8"
-        compile "commons-lang:commons-lang:2.6"
-        compile "commons-collections:commons-collections:3.2"
-        compile "org.apache.commons:commons-lang3:3.7"
+        implementation "io.micrometer:micrometer-registry-prometheus"
 
-        compile "ch.qos.logback:logback-core:1.2.3"
-        compile "ch.qos.logback:logback-access:1.2.3"
-        compile "net.logstash.logback:logstash-logback-encoder:6.1"
-        compile "javax.xml.bind:jaxb-api:2.3.0"
+        runtimeOnly "ch.qos.logback:logback-access:1.2.3"
+        runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
 
-        testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-        testCompile group: 'org.junit.jupiter', name: 'junit-jupiter-engine', version: '5.6.0'
-        testCompile 'org.junit.jupiter:junit-jupiter-api:5.6.0'
-        testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
-        testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
-        testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '3.3.3'
+        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
+
     }
 
         // not stack
@@ -196,71 +142,64 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
         def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
 
-        // not stack
-        docker {
-            url = lookupDockerHost()
-            certPath = lookupSslKeysDirectory()
-            registryCredentials {
-                url = registry + "/v2"
+    // not stack
+    jib {
+        from {
+            image = 'gcr.io/distroless/java-debian10:11'
+        }
+        to {
+            image = "${registry}/${group}/${rootProject.name}-${name}"
+            tags = ["${project.version}"]
+            auth {
                 username = lookupDockerRegistryUser()
                 password = lookupDockerRegistryPassword()
             }
-
-            javaApplication {
-                baseImage = "${registry}/build-infra/openjdk-11.0.3:latest"
-                maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
-                ports = [8080]
-                tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
-            }
         }
-
-        // not stack
-        test {
-            systemProperties = System.properties
-            useJUnitPlatform()
+        container {
+            user = '5128'
+            workingDirectory = '/home/mns'
+            jvmFlags = [
+                    '-javaagent:/app/libs/newrelic-agent-' + newrelicVersion + '.jar'
+            ]
         }
-
-        // not all java apps
-        acceptanceTest {
-            systemProperties = System.properties
-            useJUnitPlatform()
-        }
-
-        // not all java apps
-        integrationTest {
-
-        systemProperties = System.properties
-        useJUnitPlatform()
-        }
-
-        backwardCompatibilityTest {
-            systemProperties = System.properties
-            systemProperties['user.dir'] = workingDir
     }
 
-}
+    // not stack
+    test {
+        systemProperties = System.properties
+        useJUnitPlatform()
+    }
 
+    acceptanceTest {
+        systemProperties = System.properties
+        useJUnitPlatform()
+    }
 
-configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","extractor-metadata","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor","extractor-average-price-event"]}) {
-    dependencies {
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+    integrationTest {
+        systemProperties = System.properties
+        useJUnitPlatform()
     }
 }
 
 configure(subprojects.findAll {it.name in ["webservice","dataextract","webservice-meta"]}) {
-    apply plugin: "com.moowork.node"
+    apply plugin: "com.github.node-gradle.node"
+    apply plugin: "com.marksandspencer.backward-compatibility-test"
 
     dependencies {
         compile "org.raml:raml-parser-2:1.0.9"
     }
 
-    npm_install{
+    npm_install {
         copy {
             from "${project.projectDir}/../api-console/deref.js"
             into "${project.projectDir}"
         }
         copy {
             from "${project.projectDir}/../api-console/package.json"
+            into "${project.projectDir}"
+        }
+        copy {
+            from "${project.projectDir}/../api-console/package-lock.json"
             into "${project.projectDir}"
         }
         copy {
@@ -274,8 +213,8 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","webservic
     }
 
     node {
-        version = '8.1.4'
-        npmVersion = '5.0.3'
+        version = '14.16.0'
+        npmVersion = '7.8.0'
         download = true
         // distBaseUrl = Custom artifactory location here for node/npm.
     }
@@ -298,6 +237,11 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","webservic
         delete  "${project.projectDir}/../resources/contract/raml-deref/"
         delete  "${project.projectDir}/package.json"
         delete  "${project.projectDir}/deref.js"
+    }
+
+    backwardCompatibilityTest {
+        systemProperties = System.properties
+        systemProperties['user.dir'] = workingDir
     }
 
     derefSchema.dependsOn npmInstall

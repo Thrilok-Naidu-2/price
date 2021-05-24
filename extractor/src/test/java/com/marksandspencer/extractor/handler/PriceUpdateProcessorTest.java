@@ -24,6 +24,7 @@ import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -66,7 +67,7 @@ public class PriceUpdateProcessorTest {
 		when(priceRepository.findByProductId(anyString())).thenReturn(null);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
-		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
+		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedPrice);
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 		verify(priceRepositoryImpl, times(1)).updateHierarchy(mergedPrice);
 	}
@@ -81,9 +82,7 @@ public class PriceUpdateProcessorTest {
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
-		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
-
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
+		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedPrice);
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 
@@ -102,7 +101,7 @@ public class PriceUpdateProcessorTest {
 		when(priceHelper.filterExistingPriceByNodeId(existingPrice, mergedPrice)).thenReturn(priceHierarchies);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(mergedPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
-		when(priceAssembler.createMergedPriceInfoList(mergedPrice)).thenReturn(mergedPrice);
+		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedPrice);
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 
@@ -117,7 +116,7 @@ public class PriceUpdateProcessorTest {
 		final Price mergedPrice = PriceListPriceFactory.buildPriceWithCurrentAndFutureDatedRecords();
 		when(priceRepository.findByProductId(existingPrice.getProductId())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(mergedPrice, existingPrice)).thenReturn(true);
-		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice)).thenReturn(newPrice);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 
 		final PriceHierarchy existingPriceListPriceHierarchy = existingPrice.getPriceHierarchies().get(0);
 		when(priceHelper.filterExistingPriceByNodeId(existingPrice, mergedPrice)).thenReturn(Arrays.asList(existingPriceListPriceHierarchy));
@@ -125,7 +124,7 @@ public class PriceUpdateProcessorTest {
 		final Price expected = MultipleHierarchyPriceFactory.getUpdatedPriceListAndOrganisationPrice();
 		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedPrice, expected);
 
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, existingPriceListPriceHierarchy.getLastUpdated())).thenReturn(expected);
+		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), eq(existingPriceListPriceHierarchy), eq(existingPriceListPriceHierarchy.getLastUpdated()))).thenReturn(expected);
 
 		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, PriceValues.IDOC_NUMBER);
 
@@ -141,17 +140,15 @@ public class PriceUpdateProcessorTest {
 
 		when(priceRepository.findByProductId(existingPrice.getProductId())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(mergedPrice, existingPrice)).thenReturn(true);
-		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice)).thenReturn(newPrice);
-		//	when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(mergedPrice, PriceValues.MESSAGE_ID_2019)).thenReturn(mergedPrice);
+		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
 
 		final PriceHierarchy existingPriceListPriceHierarchy = existingPrice.getPriceHierarchies().get(0);
 		when(priceHelper.filterExistingPriceByNodeId(existingPrice, mergedPrice)).thenReturn(Arrays.asList(existingPriceListPriceHierarchy));
 
 		final Price expected = MultipleHierarchyPriceFactory.getUpdatedPriceListAndOrganisationPrice();
 		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedPrice, expected);
-		//when(priceAssembler.createMergedPriceInfoList(any()).thenReturn(expected);
 
-		//when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(mergedPrice, existingPriceListPriceHierarchy, PriceValues.MESSAGE_ID_2019)).thenReturn(expected);
+
 
 		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, PriceValues.IDOC_NUMBER_0000001688445940);
 
@@ -171,7 +168,7 @@ public class PriceUpdateProcessorTest {
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(false);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
-		when(priceAssembler.createMergedPriceInfoList(newPrice)).thenReturn(mergedPrice);
+		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedPrice);
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
@@ -188,7 +185,7 @@ public class PriceUpdateProcessorTest {
 		when(priceRepository.findByProductId(anyString())).thenReturn(existingPrice);
 		when(priceHelper.checkPriceIsLatest(any(), any())).thenReturn(true);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(newPrice);
-		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(any());
+
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 		verify(outOfSequencePriceUpdateProcessor, times(0)).processOutOfSequencePrices(any(), any());
 
@@ -205,7 +202,7 @@ public class PriceUpdateProcessorTest {
 		when(priceHelper.filterExistingPriceByNodeId(existingprice, mergedNonContiguousPrice)).thenReturn(priceHierarchies);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(mergedNonContiguousPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedNonContiguousPrice);
-		when(priceAssembler.createMergedPriceInfoList(mergedNonContiguousPrice)).thenReturn(mergedNonContiguousPrice);
+		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedNonContiguousPrice);
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 		verify(priceHelper, times(1)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPastPriceInfo(), PriceHierarchyFactory.buildCurrentPriceInfo());
 	}
@@ -220,7 +217,7 @@ public class PriceUpdateProcessorTest {
 		when(priceHelper.filterExistingPriceByNodeId(existingprice, mergedContiguousPrice)).thenReturn(priceHierarchies);
 		when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(mergedContiguousPrice);
 		when(priceAssembler.returnPriceWithExistingAndNewDatesMerged(any(), any(), any())).thenReturn(mergedContiguousPrice);
-		when(priceAssembler.createMergedPriceInfoList(mergedContiguousPrice)).thenReturn(mergedContiguousPrice);
+		when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(mergedContiguousPrice);
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 		verify(priceHelper, times(0)).logErrorMessage(NON_CONTIGUOUS_PRICES_FOUND_MESSAGE, PriceHierarchyFactory.buildPastPriceInfo(), PriceHierarchyFactory.buildCurrentPriceInfo());
 	}

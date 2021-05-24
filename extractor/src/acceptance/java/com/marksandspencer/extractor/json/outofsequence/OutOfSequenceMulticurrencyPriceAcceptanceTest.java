@@ -3,9 +3,11 @@ package com.marksandspencer.extractor.json.outofsequence;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
 
+@Disabled
 @TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
 public class OutOfSequenceMulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 

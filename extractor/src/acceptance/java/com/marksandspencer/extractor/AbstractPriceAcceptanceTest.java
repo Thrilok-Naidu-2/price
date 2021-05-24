@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.factory.CacheLoaderFactory;
@@ -102,7 +102,7 @@ public abstract class AbstractPriceAcceptanceTest {
 	private List<ProductCatchweightCache> productCatchweightCacheList = CacheLoaderFactory.getProductCatchweight();
 
 	@RegisterExtension
-	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+	public static final MongoContainerExtension MONGO_CONTAINER_EXTENSION = new MongoContainerExtension();
 
 	@RegisterExtension
 	public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
@@ -116,7 +116,7 @@ public abstract class AbstractPriceAcceptanceTest {
 		System.setProperty("appender", "logstashConsoleAppender");
 		System.setProperty("elasticSearchUrl", "");
 
-		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
 		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 	}
 
@@ -234,7 +234,7 @@ public abstract class AbstractPriceAcceptanceTest {
 
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = 	JaversBuilder.javers()
-				.registerEntity(new EntityDefinition(PriceHierarchy.class, "level", Arrays.asList("lastUpdatedEs")))
+				.registerEntity(new EntityDefinition(PriceHierarchy.class, "nodeId", Arrays.asList("lastUpdatedEs")))
 				.build();
 
 		final Diff diff = javers.compare(expectedPrice, actualPrice);

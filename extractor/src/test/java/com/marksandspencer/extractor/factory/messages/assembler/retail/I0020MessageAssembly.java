@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.ConditionFactory;
 import org.apache.commons.collections.ListUtils;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -185,12 +184,4 @@ public class I0020MessageAssembly {
 
 	}
 
-	public I0020Message priceDataWithAssortmentTypeList() {
-		final List<I0020Message.AssortmentList> assortmentLists = new ArrayList<>();
-		I0020Message.AssortmentList assortmentList = null;
-		assortmentList.setAssortmentListType("A");
-		assortmentLists.add(assortmentList);
-
-		return buildI0020Message(PriceValues.SITE_REFERENCE_ORGANISATION, assortmentLists);
-	}
 }

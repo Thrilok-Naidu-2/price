@@ -4,7 +4,10 @@ import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020Mess
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.jupiter.api.Test;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
+@MockitoSettings(strictness = Strictness.LENIENT) //TODO Refactor the tests so as to remove the 'LINIENT' strictness
 public class RetailPriceJsonParserTest extends AbstractRetailPriceParserTest {
 
 	private I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();

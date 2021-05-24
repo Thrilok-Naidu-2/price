@@ -17,6 +17,8 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.when;
 
 //TODO more test scenarios required here
@@ -122,7 +124,7 @@ public class PriceArrangerTest {
     }
 
     private void mockFreePeriodsOfTime(final PeriodOfTime... freePeriodsOfTime) {
-        when(priceValidityDatesHandler.getTimePeriodsWithoutPrices(highPriorityPriceInfoList, shouldKeepFutureTimeSlots)).thenReturn(Arrays.asList(freePeriodsOfTime));
+        when(priceValidityDatesHandler.getTimePeriodsWithoutPrices(anyList(), anyBoolean())).thenReturn(Arrays.asList(freePeriodsOfTime));
     }
 
     private void expect(final PriceInfo... priceInfos) {

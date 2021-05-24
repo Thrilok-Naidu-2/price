@@ -16,7 +16,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
-import net.logstash.logback.encoder.org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -86,7 +86,9 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 		MDC.put("productID", pricedArticle.getArticleNo());
 		price.setProductId(pricedArticle.getArticleNo());
 		price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
-		price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
+		if (pricedArticle.getAssortmentListType() != null ) {
+			price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
+		}
 		boolean isCatchweightProduct = isCatchWeight(pricedArticle.getArticleNo());
 		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, reconciliationData, isCatchweightProduct);
 		price.setPriceHierarchies(priceHierarchies);

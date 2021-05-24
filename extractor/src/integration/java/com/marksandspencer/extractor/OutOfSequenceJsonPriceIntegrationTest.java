@@ -18,8 +18,6 @@ import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,7 +25,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
@@ -46,8 +46,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
-@ActiveProfiles("test")
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
+@ActiveProfiles("integrationTest")
+@EmbeddedKafka(topics = {"sample-topic"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
 public class OutOfSequenceJsonPriceIntegrationTest {
     @Autowired
     private Listener listener;
@@ -69,8 +70,8 @@ public class OutOfSequenceJsonPriceIntegrationTest {
 
     private final String priceListPriceMessage = BASE_DIRECTORY + JSON_SUB_DIRECTORY + "/sample-price-out-of-sequence-pricelist.json";
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    public EmbeddedKafkaBroker embeddedKafka;
 
     @Value("#{'${kafka.topic.i2789}'.split(',')}")
     private List<String> i2789Topics;
@@ -84,20 +85,27 @@ public class OutOfSequenceJsonPriceIntegrationTest {
 
     final List<String> priceMessage = new ArrayList<>();
 
-    @BeforeAll
-    public static void setUpBeforeClass() throws Exception {
+    private KafkaTemplate<Price, String> buildKafkaTemplate() {
+        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+        ProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        return new KafkaTemplate<>(pf);
+    }
+
+ //   @BeforeAll
+/*    public static void setUpBeforeClass() throws Exception {
         System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
 
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
+        final Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka.getBrokersAsString());
         final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
         template = new KafkaTemplate<>(pf);
-    }
+    }*/
 
     // Use this when testing in embedded mongo to put values into the lookup collection
     @BeforeEach
     public void setUpBeforeTest() {
+        template = buildKafkaTemplate();
         prepareM031Service();
         prepareM032Service();
         preparePriceData();

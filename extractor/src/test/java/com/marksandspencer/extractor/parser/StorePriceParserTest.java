@@ -5,9 +5,11 @@ import com.marksandspencer.extractor.factory.messages.assembler.store.I0165Messa
 import com.marksandspencer.extractor.factory.price.StorePriceFactory;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 
-
+@MockitoSettings(strictness = Strictness.LENIENT) //TODO Refactor the tests so as to remove the 'LINIENT' strictness
 public class StorePriceParserTest extends AbstractPriceParserTest {
 
     @InjectMocks

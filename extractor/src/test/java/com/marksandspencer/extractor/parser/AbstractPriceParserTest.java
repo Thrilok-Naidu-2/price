@@ -40,7 +40,7 @@ public abstract class AbstractPriceParserTest {
 
     @BeforeEach
     public void setup() throws Exception {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         setupM032Service();
         setupM031Service();
 		glnToSapSiteCodeCache = CacheLoaderFactory.getGlnToSapSiteCode();
