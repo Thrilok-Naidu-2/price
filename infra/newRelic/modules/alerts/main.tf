@@ -83,7 +83,7 @@ resource "newrelic_nrql_alert_condition" "alert" {
 
   critical {
     operator                     = try( each.value.operator, "above")
-    threshold                    = try( each.value.threshold, 1)
+    threshold                    = try( each.value.threshold, 0)
     threshold_duration           = try( each.value.threshold_duration, 60)
     threshold_occurrences        = try( each.value.threshold_occurrences, "at_least_once")
   }
