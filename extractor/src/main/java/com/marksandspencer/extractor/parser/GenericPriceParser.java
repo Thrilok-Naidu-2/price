@@ -253,9 +253,9 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 	private PriceInfo setAverageAmountForCatchweightProduct(final UnitOfPrice uom, final PriceConditionValue conditionValue, final PriceInfo priceInfo) {
 		try {
 			if (!isNullOrEmpty(conditionValue.getAmount(), uom.getUomConvNumerator(), uom.getUomConvDenominator())) {
-				double amount = Double.valueOf(conditionValue.getAmount());
-				double uomNum = Double.valueOf(uom.getUomConvNumerator());
-				double uomDen = Double.valueOf(uom.getUomConvDenominator());
+				double amount = Double.parseDouble(conditionValue.getAmount());
+				double uomNum = Double.parseDouble(uom.getUomConvNumerator());
+				double uomDen = Double.parseDouble(uom.getUomConvDenominator());
 				double averageAmount = (amount / uomNum) * uomDen;
 				BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, BigDecimal.ROUND_HALF_EVEN);
 				priceInfo.setAverageAmount(roundedAmount.toString());

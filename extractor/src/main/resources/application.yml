@@ -6,7 +6,6 @@ price:
   endpoint: http://localhost
 security:
   azureConn: false
-  ignored: /metrics
 spring:
   config:
     import: optional:classpath:application-credentials.yml
@@ -42,12 +41,20 @@ logging.level.price-service-extractor-aop: TRACE
 
 management:
   endpoint:
+    prometheus:
+      enabled: true
     health:
       show-details: always
       enabled: true
   endpoints:
+    enabled-by-default: false
     web:
       base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled
+      exposure:
+        include: prometheus, health
 
 kafka:
   bootstrap-server: localhost:9092
@@ -77,25 +84,25 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
-      #replicaset: dev-es-azure-eun-0001-shard-0
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaset: dev-es-azure-eun-0001-shard-0
       username: esuser
-      #database: dev-es-0001
+      database: dev-es-0001
       authentication-database: admin
-      #collectionName: Price_v17
+      collectionName: Price_v17
       #offsetCollectionName: Out_of_sequence_offset_v17
       port: 27017
 security:
   azureConn: true
 
 kafka:
-  #bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   timeout: 10000
   #group: dev_priceextractor_15
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
-  #topic:
-    #i0020: I0020_V1
+  topic:
+    i0020: I0020_V1
 
 mocked:
   data: false
