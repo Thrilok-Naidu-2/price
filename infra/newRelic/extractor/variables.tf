@@ -16,5 +16,5 @@ variable "jiraAuth" {
 }
 
 locals {
-    filter_service = "app='${var.service}-${var.application}-aop' AND namespace_name='esi-${var.env}'"
+    filter_service = "app LIKE '${var.service}-${var.application}%' AND namespace_name='esi-${var.env}'"
 }
