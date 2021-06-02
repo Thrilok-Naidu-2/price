@@ -67,7 +67,7 @@ resource "newrelic_alert_policy" "newrelic_default_policy" {
 # Creating new relic policy
 resource "newrelic_alert_policy" "newrelic_email_policy" {
   count = length(local.uniqueEmailChannels)
-  name                = "Policy for ${var.service}-${var.application} <${local.uniqueEmailChannels[count.index]}>"
+  name                = "Policy for ${var.service}-${var.application}-${var.env} <${local.uniqueEmailChannels[count.index]}>"
   incident_preference = "PER_CONDITION_AND_TARGET"
 
   # Add the provisioned channels to the policy.
@@ -76,7 +76,7 @@ resource "newrelic_alert_policy" "newrelic_email_policy" {
 # Creating new relic policy
 resource "newrelic_alert_policy" "newrelic_jira_policy" {
   count = length(local.jiraChannels)>0?1:0
-  name                = "Policy for in ${var.service}-${var.application} <jira>"
+  name                = "Policy for in ${var.service}-${var.application}-${var.env} <jira>"
   incident_preference = "PER_CONDITION"
 
   # Add the provisioned channels to the policy.
@@ -85,7 +85,7 @@ resource "newrelic_alert_policy" "newrelic_jira_policy" {
 # Creating new relic policy
 resource "newrelic_alert_policy" "newrelic_pagerDuty_policy" {
   count = length(local.pagerDutyChannels)>0?1:0
-  name                = "Policy for in ${var.service}-${var.application} <pagerDuty>"
+  name                = "Policy for in ${var.service}-${var.application}-${var.env} <pagerDuty>"
   incident_preference = "PER_CONDITION_AND_TARGET"
 
   # Add the provisioned channels to the policy.
@@ -95,13 +95,10 @@ resource "newrelic_alert_policy" "newrelic_pagerDuty_policy" {
 # Template for Alert condition
 resource "newrelic_nrql_alert_condition" "alert" {
   for_each = var.alerts
-  policy_id                      = try(each.value.channels[var.env]=="pagerDuty"?newrelic_alert_policy.newrelic_pagerDuty_policy[0].id:
-                                        each.value.channels[var.env]=="jira"?newrelic_alert_policy.newrelic_jira_policy[0].id:
-                                        length(regexall("[@]+",each.value.channels[var.env]))>0?newrelic_alert_policy.newrelic_email_policy[local.alertsToEmailChannels[each.key]].id:
-                                        newrelic_alert_policy.newrelic_default_policy.id,
-                                        var.env=="prod"?newrelic_alert_policy.newrelic_pagerDuty_policy[0].id:
-                                        var.env=="stage"?newrelic_alert_policy.newrelic_jira_policy[0].id:
-                                        newrelic_alert_policy.newrelic_default_policy.id)
+  policy_id                      = try(local.emailChannels[each.key]!=""?newrelic_alert_policy.newrelic_email_policy[0].id:newrelic_alert_policy.newrelic_default_policy.id,
+                                          try(local.jiraChannels[each.key]=="jira"?newrelic_alert_policy.newrelic_jira_policy[0].id:newrelic_alert_policy.newrelic_default_policy.id,
+                                          try(local.pagerDutyChannels[each.key]=="pagerDuty"?newrelic_alert_policy.newrelic_pagerDuty_policy[0].id:newrelic_alert_policy.newrelic_default_policy.id,
+                                          newrelic_alert_policy.newrelic_default_policy.id)))
   type                           = try( each.value.type, "static")
   name                           = try( each.value.name, each.key)
   description                    = try( each.value.description, try(each.value.title, "Alert from ${var.service} ${var.application} in ${var.env}"))
