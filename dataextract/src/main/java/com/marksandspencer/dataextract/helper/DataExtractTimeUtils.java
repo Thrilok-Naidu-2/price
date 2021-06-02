@@ -55,7 +55,7 @@ public class DataExtractTimeUtils {
     }
 
     public boolean hasExpired(DataExtractStatus dataExtractStatus, String nameExtract) {
-        notNull(dataExtractStatus.getExtractTime());
+        notNull(dataExtractStatus.getExtractTime(), "Time in dataExtractStatus must not be NULL");
 
         Instant currentTime = getCurrentTime();
 

@@ -1,49 +1,37 @@
 //Price-Service-gradle
 plugins {
-    id "org.sonarqube" version "2.6.2"
+    id "org.sonarqube" version "3.0"
 }
 
 mainClassName = "com.marksandspencer.price.Application"
 
-repositories {
-
-    flatDir {
-        dirs "$rootDir/gradle/dependencies/mq"
-    }
-}
-
 jar {
     enabled = true
-    baseName = 'price-service-webservice'
-    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    archiveBaseName = 'price-service-webservice'
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
         attributes 'Implementation-Title': 'Price-Service-Webservice',
-                'Implementation-Version': version
+                'Implementation-Version': archiveVersion
     }
 }
 
 dependencies {
-    compile "org.thymeleaf:thymeleaf-spring5:3.0.10.RELEASE"
-    compile "com.github.fge:json-schema-validator:2.2.6"
-    compile "io.springfox:springfox-swagger2:2.5.0"
-    compile "io.springfox:springfox-swagger-ui:2.5.0"
-    compile "org.apache.tomcat.embed:tomcat-embed-core"
-    compile "org.springframework:spring-oxm:4.3.6.RELEASE"
-    compile "com.thoughtworks.xstream:xstream:1.4.9"
-    compile "org.javers:javers-core:3.1.0"
-    compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.90'
-    compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
-    compile "com.marksandspencer:kafka-eventhub-framework:1.0.5"
-    compile "com.deepoove:swagger-diff:1.2.1"
-        
-    testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
-    testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
-    testCompile "io.rest-assured:json-schema-validator:3.1.0"
-    testCompile "junit:junit:4.12"
-    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
+    implementation "ch.qos.logback:logback-access"
+    implementation "io.springfox:springfox-boot-starter:3.0.0"
+    implementation "com.marksandspencer:common-utils:1.4.2"
+    implementation "com.marksandspencer:kafka-eventhub-framework:1.0.5"
+    implementation "javax.xml.bind:jaxb-api:2.3.0"
 
-    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
-    integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
+    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
+
+    testImplementation "io.rest-assured:json-schema-validator:3.3.0"
+    testImplementation "io.rest-assured:spring-mock-mvc:3.3.0"
+
+    integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
+
+    backwardCompatibilityTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
+
+
 }
 
 bootRun {
@@ -52,7 +40,7 @@ bootRun {
 }
 
 springBoot {
-    mainClassName = 'com.marksandspencer.price.Application'
+    mainClass.set('com.marksandspencer.price.Application')
 }
 
 bootJar {

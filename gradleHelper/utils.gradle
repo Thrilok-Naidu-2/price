@@ -1,0 +1,53 @@
+import java.nio.file.Files
+
+ext {
+    lookupDockerHost = this.&lookupDockerHost
+    lookupESRegistryHost = this.&lookupESRegistryHost
+    lookupDockerRegistryUser = this.&lookupDockerRegistryUser
+    lookupDockerRegistryPassword = this.&lookupDockerRegistryPassword
+    lookupSslKeysDirectory = this.&lookupSslKeysDirectory
+}
+
+def lookupDockerHost() {
+    System.getenv("DOCKER_HOST") ?: "unix:///var/run/docker.sock"
+}
+
+def lookupESRegistryHost() {
+    System.getenv("DOCKER_REGISTRY_URL") ?: "registry-mainframeservices.platform.mnscorp.net"
+}
+
+def lookupDockerRegistryUser() {
+    System.getenv("DOCKER_REGISTRY_USERNAME") ?: "DOCKER_REGISTRY_USERNAME not set"
+}
+
+def lookupDockerRegistryPassword() {
+    System.getenv("DOCKER_REGISTRY_PASSWORD") ?: "DOCKER_REGISTRY_PASSWORD not set"
+}
+
+def lookupSslKeysDirectory() {
+    if (!(System.getenv("DOCKER_SUPPORT_KEY") ||
+            System.getenv("DOCKER_SUPPORT_CERT") ||
+            System.getenv("DOCKER_SUPPORT_CA"))) {
+        return null
+    }
+
+    def tempDir = Files.createTempDirectory("ssl-keys").toFile()
+    new File(tempDir, "ca.pem").with {
+        write(lookupEnvVar("DOCKER_SUPPORT_CA"))
+    }
+    new File(tempDir, "key.pem").with {
+        write(lookupEnvVar("DOCKER_SUPPORT_KEY"))
+    }
+    new File(tempDir, "cert.pem").with {
+        write(lookupEnvVar("DOCKER_SUPPORT_CERT"))
+    }
+    return tempDir
+}
+
+private String lookupEnvVar(String envVarKey) {
+    def envVar = System.getenv(envVarKey)
+    if (!envVar) {
+        throw new RuntimeException("$envVarKey env var was not set.")
+    }
+    return envVar
+}

@@ -1,6 +1,6 @@
 package com.marksandspencer.price;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.DataIntegrityResult;

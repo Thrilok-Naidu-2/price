@@ -55,6 +55,7 @@ public class PriceMapper {
 					mappedPrice.setPromotionDescription(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getPromotionDescription());
 					mappedPrice.setTprDescription(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getTprDescription());
 					mappedPrice.setTprType(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getTprType());
+					mappedPrice.setFoodsLastRetailPrice(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().get(0).getFoodsLastRetailPrice());
 				} else {
 					return null;
 				}

@@ -1,44 +1,27 @@
 ////price-Service-extractor-data-integrity-gradle
 
 plugins {
-    id "org.sonarqube"  version "2.6.2"
+    id "org.sonarqube" version "3.0"
 }
-
-
 
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
-repositories {
-
-    flatDir {
-        dirs "$rootDir/gradle/dependencies/mq"
-    }
-}
-
-
 jar {
     enabled = true
-    baseName = 'price-service-extractor-data-integrity'
-    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    archiveBaseName = 'price-service-extractor-data-integrity'
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
         attributes 'Implementation-Title': 'Extractor-data-integrity',
-                'Implementation-Version': version
+                'Implementation-Version': archiveVersion
     }
 }
 
 
 dependencies {
-    compile group: 'org.apache.commons', name: 'commons-lang3', version: '3.8'
-    compile group: 'com.thoughtworks.xstream', name: 'xstream', version: '1.4.10'
-    compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.68'
-    compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
-    compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
-    compile group: 'commons-collections', name: 'commons-collections', version: '3.2.1'
+    implementation "com.thoughtworks.xstream:xstream:1.4.15"
+    implementation "com.google.code.gson:gson:2.6.2"
+    implementation "com.google.guava:guava:20.0"
 
-    testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
-    testCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
-    testCompile group: 'org.javers', name: 'javers-core', version: '3.9.0'
-    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
 }
 
 bootRun {

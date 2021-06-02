@@ -2,8 +2,7 @@ package com.marksandspencer.price;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.configuration.UserConfig;
-import com.marksandspencer.utils.backwardcompatibility.model.SwaggerDifference;
+import com.marksandspencer.test.utils.backwardcompatibility.model.SwaggerDifference;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -15,8 +14,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 
-import static com.marksandspencer.utils.backwardcompatibility.compare.ContractDiffUtil.compareResults;
-import static io.restassured.RestAssured.basic;
+import static com.marksandspencer.test.utils.backwardcompatibility.compare.ContractDiffUtil.compareResults;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -34,9 +32,6 @@ public class SwaggerContractTest {
     @Autowired
     private PriceConfig priceConfig;
 
-    @Autowired
-    private UserConfig userConfig;
-
     @Value("${primary.endpoint}")
     private String primaryHost;
 
@@ -51,8 +46,6 @@ public class SwaggerContractTest {
 
     @BeforeEach
     public void doFirst() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
         path = priceConfig.getEndpoint() + ":" + port;
 
         newSpec = given().config(relaxedValidationConfig).get(path + SWAGGER_V2_APIDOCS_PATH).body().as(JsonNode.class);

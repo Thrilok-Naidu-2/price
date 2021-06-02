@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.helper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.configuration.EventHubConfig;
+import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.PriceConstants;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
@@ -22,7 +23,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -42,6 +43,9 @@ public class DataExtractHelperTest {
 
     @Mock
     private ParallelDataExtractUtils parallelDataExtractUtils;
+
+    @Mock
+    private KafkaConfig kafkaConfig;
 
     @InjectMocks
     private DataExtractHelper dataExtractHelper;
@@ -89,6 +93,16 @@ public class DataExtractHelperTest {
     private final String eventConsumerGroupName = "consumer-group-es";
 
     private final String storageAccountName = "es";
+
+    private final String bootstrapServer = "bootstrapServers";
+
+    private final String maxRequestSize = "maxRequestSize";
+
+    private final String acknowledgement = "acknowledgement";
+
+    private final String concurrency = "concurrency";
+
+    private final String eventsTopic = "eventsTopic";
 
     private final String transactionId = "1232ii234opo9eu";
 
@@ -153,14 +167,19 @@ public class DataExtractHelperTest {
         when(eventHubConfig.getNameSpaceName()).thenReturn(namespaceName);
         when(eventHubConfig.getSasKey()).thenReturn(sasKey);
         when(eventHubConfig.getSasKeyName()).thenReturn(sasKeyName);
-        when(eventHubConfig.getStorageAccountName()).thenReturn(storageAccountName);
         when(eventHubConfig.getCompletionEventConsumerGroup()).thenReturn(eventConsumerGroupName);
 
         when(databaseConfig.getDbUsername()).thenReturn(dbUsername);
         when(databaseConfig.getDbName()).thenReturn(dbName);
         when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
         when(databaseConfig.getDbPassword()).thenReturn(dbPassword);
-        when(databaseConfig.getHost()).thenReturn(host);
+
+        when(kafkaConfig.getBootstrapServer()).thenReturn(bootstrapServer);
+        when(kafkaConfig.getMaxRequestSize()).thenReturn(maxRequestSize);
+        when(kafkaConfig.getAcknowledgement()).thenReturn(acknowledgement);
+        when(kafkaConfig.getConcurrency()).thenReturn(concurrency);
+        when(kafkaConfig.getEventsTopic()).thenReturn(eventsTopic);
+
         dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(priceRequest , "1001", transactionId);
     }
 
@@ -177,5 +196,6 @@ public class DataExtractHelperTest {
         assertThat(map, IsMapContaining.hasEntry("endPointSuffix", endPointSuffix));
         assertThat(map, IsMapContaining.hasEntry("blobName", dataExtractStatus.getBlobName()));
         assertThat(map, IsMapContaining.hasEntry("containerName", containerName));
+        assertThat(map, IsMapContaining.hasEntry("bootstrapServers", bootstrapServer));
     }
 }

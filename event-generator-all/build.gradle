@@ -1,70 +1,49 @@
 plugins {
-    id "org.sonarqube" version "2.6.2"
+    id "org.sonarqube" version "3.0"
 }
 
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
-def restAssuredVersion = '3.1.1'
-
 
 repositories {
-
-    flatDir {
-        dirs "$rootDir/gradle/dependencies/mq"
-    }
+    mavenCentral()
 }
 
 jar {
     enabled = true
-    baseName = 'price-service-event-generator-all'
-    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    archiveBaseName = 'price-service-event-generator-all'
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
         attributes 'Implementation-Title': 'Price-Service-Event-Generator-All',
-                'Implementation-Version': version
+                'Implementation-Version': archiveVersion
     }
 }
 
 dependencies {
 
-    dependencies {
+    implementation "org.apache.commons:commons-lang3"
+    implementation "org.springframework.kafka:spring-kafka"
 
-        compile "commons-io:commons-io:2.6"
-        compile "org.springframework:spring-jms:5.1.3.RELEASE"
-        compile "com.github.fge:json-schema-validator:2.2.6"
-        compile "org.apache.tomcat.embed:tomcat-embed-core"
-        compile "org.springframework:spring-oxm:5.1.3.RELEASE"
-        compile "org.javers:javers-core:5.0.0-RC1"
-        compile "com.thoughtworks.xstream:xstream:1.4.11.1"
-        compile "org.springframework.kafka:spring-kafka:2.2.2.RELEASE"
-        compile "org.springframework.kafka:spring-kafka-test:2.2.2.RELEASE"
-        compile ("com.marksandspencer:common-utils:1.0.63") {
-            exclude group: 'org.springframework.boot', module: 'spring-boot-starter-data-mongodb'
-        }
-        compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
+    implementation "com.marksandspencer:common-utils:1.3.2"
+    implementation "com.thoughtworks.xstream:xstream:1.4.15"
 
+    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
-        testCompile ("com.marksandspencer:junit-container-extension:1.0.5") {
-            exclude group: 'org.springframework.boot', module: 'spring-boot-starter-data-mongodb'
-
-        }
-
-        testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
-
-
-        acceptanceTestCompile "org.awaitility:awaitility:3.1.2"
-    }
+    acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
+    acceptanceTestImplementation "org.json:json:20210307"
 
 }
 
 bootRun {
-    // This line loads all command line arguments into gradle
+// This line loads all command line arguments into gradle
     systemProperties = System.properties
 }
-
 bootJar {
     enabled = false
 }
-
 test {
+    useJUnitPlatform()
+}
+acceptanceTest {
     useJUnitPlatform()
 }

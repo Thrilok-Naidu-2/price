@@ -20,6 +20,7 @@ import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
+import org.json.JSONException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -44,7 +45,7 @@ import static java.util.Arrays.asList;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 
@@ -259,7 +260,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     }
 
     @Test //need to fix the bug
-    public void shouldProvideValidBlobUrlForMulitUomPriceInCompletedMessage() throws IOException {
+    public void shouldProvideValidBlobUrlForMulitUomPriceInCompletedMessage() throws IOException, JSONException {
         deleteTestPrices(); //clearing up the price collection
         buildTestFixtureForMultiUomPrice(nodeId, storeNodeId);
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
@@ -291,7 +292,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
 
     @Test
-    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException, JSONException {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.startExtraction(retailRequestUrl);
         parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
@@ -307,7 +308,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
     }
 
     @Test
-    public void shouldProvideValidZippedBlobUrlInCompletedMessageWithTprDetails() throws IOException {
+    public void shouldProvideValidZippedBlobUrlInCompletedMessageWithTprDetails() throws IOException, JSONException {
         deleteTestPrices(); //clearing up the price collection
         buildAdditionalTestFixtureForStorePrice(nodeId, storeNodeId1);
         String retailRequestUrlForTpr = baseUrl + port + "/api/prices/v1/dataextract/retail?nodeId=23&includeStorePrice=true";
@@ -328,9 +329,9 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
 
     protected abstract void assertContentValues(ValidatableResponse blobContent);
 
-    protected abstract void assertContentValues(String blobContent) throws IOException;
+    protected abstract void assertContentValues(String blobContent) throws IOException, JSONException;
 
-    protected abstract void assertActualIsExpected(String blobContent) throws IOException;
+    protected abstract void assertActualIsExpected(String blobContent) throws IOException, JSONException;
 
     protected abstract void createTestPrices(final int number, final String idBase, String nodeId);
 
@@ -371,7 +372,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         assertThat(ParallelPriceIntegrationTestHelper.USAGE_MESSAGE, numOfRetailPricesBeforeTest, is(0L));
     }
 
-    protected void assertTprContentValues(String blobContent) throws IOException {
+    protected void assertTprContentValues(String blobContent) throws IOException, JSONException {
         String expected = FileUtils.getJsonFromFile(EXPECTED_JSON_TPR).toString();
         JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
     }

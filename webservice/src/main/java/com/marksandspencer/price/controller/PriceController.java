@@ -167,7 +167,8 @@ public class PriceController {
 		if (pageable.getPageSize() > maximumPageSizeForPrice) {
 			throw new ValidationException("Page size has exceeded the maximum limit of " + maximumPageSizeForPrice);
 		}
-		if (!priceService.isValidNodeIdForLevel(nodeId, level, Constant.RETAIL_PRICE)) {
+
+		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("Node Id " + nodeId + " is not a valid retail node ID for the level"), HttpStatus.BAD_REQUEST);
 		}
 

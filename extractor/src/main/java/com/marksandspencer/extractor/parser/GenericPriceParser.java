@@ -25,6 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -257,7 +258,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 				double uomNum = Double.parseDouble(uom.getUomConvNumerator());
 				double uomDen = Double.parseDouble(uom.getUomConvDenominator());
 				double averageAmount = (amount / uomNum) * uomDen;
-				BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, BigDecimal.ROUND_HALF_EVEN);
+				BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, RoundingMode.HALF_EVEN);
 				priceInfo.setAverageAmount(roundedAmount.toString());
 			} else {
 				priceInfo.setAverageAmount(PriceEnums.NOT_DEFINED);

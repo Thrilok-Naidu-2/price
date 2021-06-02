@@ -11,7 +11,6 @@ import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
 import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
-import com.marksandspencer.utils.serverless.domain.ContainerResource;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
@@ -77,21 +76,10 @@ public class ParallelExtractConfig {
     }
 
     @Bean
-    public ContainerResource resourceRequest(@Value("${dataextract.kubernetes.resourceRequest.cpu:1}") final String resourceRequestCpu, @Value("${dataextract.kubernetes.resourceRequest.memory:1Gi}") final String resourceRequestMemory) {
-        return new ContainerResource(resourceRequestCpu, resourceRequestMemory);
-    }
-
-    @Bean
-    public ContainerResource resourceLimit(@Value("${dataextract.kubernetes.resourceLimit.cpu:2}") final String resourceLimitCpu, @Value("${dataextract.kubernetes.resourceLimit.memory:3Gi}") final String resourceLimitMemory) {
-        return new ContainerResource(resourceLimitCpu, resourceLimitMemory);
-    }
-
-    @Bean
     public KubernetesParameters kubernetesParameters(@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
                                                      @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
-                                                     @Value("${dataextract.kubernetes.image}") final String image, @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation,
-                                                     final ContainerResource resourceRequest, final ContainerResource resourceLimit) {
-        return new KubernetesParameters(configFileName, podName, namespace, service, image, configFileLocation, resourceRequest, resourceLimit, null);
+                                                     @Value("${dataextract.kubernetes.image}") final String image, @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation) {
+        return new KubernetesParameters(configFileName, podName, namespace, service, image, configFileLocation);
     }
 
     @Bean

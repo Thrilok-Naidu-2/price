@@ -84,6 +84,7 @@ public abstract class AbstractPriceIntegrationTest {
 
 	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
+
 	@Value("#{'${kafka.topic.i0020}'.split(',')}")
 	protected List<String> i0020Topics;
 
@@ -111,18 +112,6 @@ public abstract class AbstractPriceIntegrationTest {
 		ProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
 		return new KafkaTemplate<>(pf);
 	}
-
-/*	@BeforeAll
-	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("kafka.bootstrap-server", "localhost:9092");
-		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchUrl", "");
-
-
-		final Map<String, Object> senderProps = KafkaTestUtils.producerProps("localhost:9092");
-		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
-	}*/
 
 	// Use this when testing in embedded mongo to put values into the lookup collection
 	@BeforeEach

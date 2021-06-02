@@ -264,20 +264,6 @@ public class PriceServiceImpl implements PriceService {
 		return false;
 	}
 
-	public boolean isValidNodeIdForLevel(String nodeId, PriceEnums.Level level, String priceType) {
-
-		switch (level) {
-			case STORE:
-				return isValidStoreId(nodeId);
-			case PRICELIST:
-				return isValidPriceList(nodeId, priceType);
-			case ORGANISATION:
-				return isValidOrganisation(nodeId, priceType);
-			default:
-		}
-		return false;
-	}
-
 	public boolean isValidStoreId(final String nodeId) {
 		boolean notStoreId = null != nodeId ? nodeId.length() != 4 && nodeId.length() != 13 : true;
 		if (notStoreId) {
@@ -317,12 +303,7 @@ public class PriceServiceImpl implements PriceService {
 		final long daysBetweenDates = ChronoUnit.DAYS.between(startDate, endDate);
 
 		LocalDate currentDate = LocalDate.now();
-		System.out.println("currentDate " + currentDate);
-		System.out.println("startDate " + startDate + (startDate.compareTo(currentDate) < 0));
-		System.out.println("endDate " + endDate + endDate.compareTo(currentDate));
 		boolean pastDateCheck = startDate.compareTo(currentDate) < 0 || endDate.compareTo(currentDate) < 0;
-		System.out.println("pastDateCheck" + pastDateCheck);
-
 		return isStartDateBeforeEndDate && daysBetweenDates <= priceConfig.getMaximumDaysForFuturePrice() && !pastDateCheck;
 	}
 

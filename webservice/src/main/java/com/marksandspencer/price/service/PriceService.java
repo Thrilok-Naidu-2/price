@@ -29,8 +29,6 @@ public interface PriceService {
 
 	boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType);
 
-	boolean isValidNodeIdForLevel(String nodeId, PriceEnums.Level level, String priceType);
-
 	boolean isValidStartDateRange(final LocalDate startDate, final LocalDate endDate);
 
 	boolean isValidStartDateRangeForFuturePrice(final LocalDate startDate, final LocalDate endDate);
