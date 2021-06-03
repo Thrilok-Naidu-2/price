@@ -6,9 +6,6 @@ price:
   postArticleRequestLimit: 200
 security:
   azureConn: false
-  ignored: /metrics
-spring.profiles.include: 'credentials'
-#spring.profiles.active: 'dev'
 spring:
   data:
     mongodb:
@@ -16,7 +13,10 @@ spring:
       database: regDB
       collectionName: Price_v14
       wholesalePriceCollectionName: Price_Wholesale_v12
+      kafkaEventHistoryCollectionName: Price_kafkaEventHistory
       maxConnectionIdleTimeInMs: 1740000
+  config:
+    import: optional:classpath:application-credentials.yml
   main:
     allow-bean-definition-overriding: true
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -32,7 +32,7 @@ logging:
   level: debug
 logging.level.org.springframework: INFO
 #To disable set to OFF
-logging.level.price-service-webservice-aop: TRACE
+logging.level.price-service-webservice-aop: INFO
 
 cache:
   collectionName:
@@ -45,9 +45,27 @@ management:
     health:
       show-details: always
       enabled: true
+    prometheus:
+      enabled: true
   endpoints:
     web:
-      base-path: /
+      base-path: /actuator/prices/
+      path-mapping:
+        prometheus: metrics
+      exposure:
+        include: prometheus, health
+
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/prices/v1
+    openApi:
+      v3:
+        path: /api/prices/v1/api-docs
+
+server:
+  shutdown: graceful
 
 kafka:
   bootstrap-server: localhost:9092
@@ -77,7 +95,9 @@ endpoints:
 
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -108,7 +128,9 @@ kafkaeventhub:
     delay: 3600000
 ---
 spring:
-  profiles: backwardcompatibility
+  config:
+    activate:
+      on-profile: backwardcompatibility
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net

@@ -49,6 +49,9 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
     private int maxConnectionIdleTimeInMs;
 
+    @Value("${security.azureConn:false}")
+    private boolean azureConn;
+
     @Bean
     public Map<PriceEnums.Group, String> collections() {
         final Map<PriceEnums.Group, String> collections = new HashMap<>();
@@ -109,5 +112,9 @@ public class DatabaseConfig {
 
     public int getMaxConnectionIdleTimeInMs() {
         return maxConnectionIdleTimeInMs;
+    }
+
+    public boolean isAzureConn() {
+        return azureConn;
     }
 }

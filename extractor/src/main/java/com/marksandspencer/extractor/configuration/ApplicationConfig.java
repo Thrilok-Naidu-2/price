@@ -51,7 +51,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return CollectorRegistry.defaultRegistry;
     }
 
-
     @Bean
     ValidationJsonUtils validationJsonUtils() {
         return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");

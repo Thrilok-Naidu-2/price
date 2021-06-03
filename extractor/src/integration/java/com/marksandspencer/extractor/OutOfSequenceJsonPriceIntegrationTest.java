@@ -76,8 +76,6 @@ public class OutOfSequenceJsonPriceIntegrationTest {
     @Value("#{'${kafka.topic.i2789}'.split(',')}")
     private List<String> i2789Topics;
 
-
-
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
@@ -91,16 +89,6 @@ public class OutOfSequenceJsonPriceIntegrationTest {
         return new KafkaTemplate<>(pf);
     }
 
- //   @BeforeAll
-/*    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
-
-        final Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
-    }*/
 
     // Use this when testing in embedded mongo to put values into the lookup collection
     @BeforeEach

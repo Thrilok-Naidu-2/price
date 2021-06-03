@@ -1,17 +1,15 @@
 package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.domain.kafka.Price;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.factory.PriceEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
-
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
@@ -21,7 +19,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import static org.hamcrest.Matchers.not;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
@@ -29,7 +26,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -45,7 +41,8 @@ import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -71,7 +68,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String OUTPUT_EVENT_SCHEMA = "price-event-schema.json";
 
-    private static final String INVALID_PRICE_EVENT_SAMPLE = "price-event-sample-invalid.json";
+    private static final String INVALID_PRICE_EVENT_SAMPLE = "price-event-invalid-sample.json";
 
 
     @RegisterExtension

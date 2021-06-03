@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
@@ -60,7 +59,6 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 		usingMessage(i0020MessageAssembly.assembleOrganisationData());
 		parseMessage();
 		assertEquals(actual.get(0).getAssortmentListType(), PriceEnums.AssortmentListType.ClothingAndHome);
-
 	}
 
 }

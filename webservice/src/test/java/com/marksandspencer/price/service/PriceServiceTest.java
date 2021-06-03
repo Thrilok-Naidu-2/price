@@ -30,10 +30,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
+import static org.hamcrest.Matchers.oneOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.Matchers.isOneOf;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -150,15 +150,15 @@ public class PriceServiceTest {
 		final com.marksandspencer.price.domain.mapper.objects.PriceInfo priceInfo = priceByCurrency.getPriceInfoList().get(0);
 
 		assertThat(priceByCurrency.getCurrency(), is(CURRENCY));
-		assertThat(priceInfo.getValidFrom(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidFrom(),
-                PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidFrom()));
-		assertThat(priceInfo.getValidTo(), isOneOf(PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidTo(),
-                PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidTo()));
+		assertThat(priceInfo.getValidFrom(), is(oneOf(PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidFrom(),
+                PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidFrom())));
+		assertThat(priceInfo.getValidTo(), is(oneOf(PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidTo(),
+                PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getValidTo())));
 		String amount1 = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getAmount();
 		String amount2 = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getAmount();
 
 		assertThat(priceInfo.getAmount(),
-                isOneOf(amount1, amount2));
+                is(oneOf(amount1, amount2)));
     }
 
 	@Test
@@ -199,7 +199,7 @@ public class PriceServiceTest {
 		String amount1 = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getAmount();
 		String amount2 = PRICE_1.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).getAmount();
 		assertThat(priceInfo.getAmount(),
-				isOneOf(amount1, amount2));
+				is(oneOf(amount1, amount2)));
 	}
 
     @Test
@@ -376,7 +376,7 @@ public class PriceServiceTest {
 
     @Test
     public void validateGetPricesByStartDateTest() {
-        PageRequest pageRequest = PageRequest.of(1, 7, null);
+        PageRequest pageRequest = PageRequest.of(1, 7);
 
         LocalDate startDate = LocalDate.now();
         when(priceRetrieverFactory.getPriceRetriever(any(), anyBoolean())).thenReturn(priceRetriever);
@@ -414,7 +414,7 @@ public class PriceServiceTest {
     @Test
     public void shouldGetPricesByLastUpdatedDate() {
 
-        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
         final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_START_DATE));
         final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_TO_DATE));

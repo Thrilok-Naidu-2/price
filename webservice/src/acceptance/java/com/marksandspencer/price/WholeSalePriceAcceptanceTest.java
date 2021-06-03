@@ -1,8 +1,7 @@
 
 package com.marksandspencer.price;
 
-import com.marksandspencer.extensions.MongoContainerExtension;
-import com.marksandspencer.price.configuration.UserConfig;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
@@ -19,7 +18,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.boot.web.server.LocalServerPort;
@@ -32,7 +30,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.core.IsEqual.equalTo;
@@ -110,9 +107,6 @@ public class WholeSalePriceAcceptanceTest {
 
     private static final String PARAMETER_END_DATE = "endDate";
 
-    @Autowired
-    private UserConfig userConfig;
-
 
 
 /**
@@ -127,8 +121,6 @@ public class WholeSalePriceAcceptanceTest {
 
     @BeforeEach
     public void setup() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
         wholeSalePricePath = baseUrl + port + priceServiceUri + wholesaleServiceUri + productId + SLASH + level + SLASH + nodeId;
         when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
     }

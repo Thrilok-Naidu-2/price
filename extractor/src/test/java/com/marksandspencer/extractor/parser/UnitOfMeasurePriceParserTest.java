@@ -17,7 +17,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnPriceWithKgmUom() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithKgmPrices());
 
-		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER1));
+		expect(PriceFactory.getPriceWithUomAndAssortmentListType(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER1));
 
 		parseMessage();
 
@@ -28,7 +28,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnPriceWithInactiveEaUomWhenBaseUomIsEaForCatchweightProduct() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithInactiveEaPrices());
 
-		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, false, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+		expect(PriceFactory.getPriceWithUomAndAssortmentListType(PriceEnums.UnitOfPrice.EA, false, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
 		parseMessage();
 
@@ -39,7 +39,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnPriceWithActiveKgmUomWhenBaseUomIsEaForCatchweightProduct() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomAsEaForCatchweightProduct());
 
-		expect(PriceFactory.getPriceWithUomWithAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+		expect(PriceFactory.getPriceWithUomWithAveragePriceAndAssortmentListType(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
 		parseMessage();
 
@@ -51,7 +51,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnPriceWithInactiveKgmUomWhenBaseUomIsEaForNonCatchweightProduct() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithKgmPricesWithBaseUomEaForNonCatchweightProduct());
 
-		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.KGM, false, PriceValues.ARTICLE_NUMBER1));
+		expect(PriceFactory.getPriceWithUomAndAssortmentListType(PriceEnums.UnitOfPrice.KGM, false, PriceValues.ARTICLE_NUMBER1));
 
 		parseMessage();
 
@@ -62,7 +62,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnPriceWithEaUom() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithEaPrices());
 
-		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.EA, true, PriceValues.ARTICLE_NUMBER1));
+		expect(PriceFactory.getPriceWithUomAndAssortmentListType(PriceEnums.UnitOfPrice.EA, true, PriceValues.ARTICLE_NUMBER1));
 
 		parseMessage();
 
@@ -73,7 +73,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnPriceWithEaAndKgmUom() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(PriceValues.ARTICLE_NUMBER1));
 
-		expect(PriceFactory.getPriceWithEaAndKgmUoms(PriceValues.ARTICLE_NUMBER1));
+		expect(PriceFactory.getPriceWithEaAndKgmUomsAndAssortmentListType(PriceValues.ARTICLE_NUMBER1));
 
 		parseMessage();
 
@@ -85,7 +85,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnPriceWithEaAndKgmUomForCatchweightProduct() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
-		expect(PriceFactory.getPriceWithEaAndKgmUomsForCatchweightProduct());
+		expect(PriceFactory.getPriceWithEaAndKgmUomsForCatchweightProductWithAssortmentListType());
 
 		parseMessage();
 
@@ -96,7 +96,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnPriceWithLtrUom() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithLtrPrices());
 
-		expect(PriceFactory.getPriceWithUom(PriceEnums.UnitOfPrice.LTR, true, PriceValues.ARTICLE_NUMBER1));
+		expect(PriceFactory.getPriceWithUomAndAssortmentListType(PriceEnums.UnitOfPrice.LTR, true, PriceValues.ARTICLE_NUMBER1));
 
 		parseMessage();
 
@@ -107,7 +107,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnAveragePriceAsNotDefinedForCatchweightProductWhenAnyOfTheInputValueIsNull() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataForNotDefinedAveragePrice());
 
-		expect(PriceFactory.getPriceWithUomWithNotDefinedAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+		expect(PriceFactory.getPriceWithUomWithNotDefinedAveragePriceWithAssortmentListType(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
 		parseMessage();
 
@@ -118,7 +118,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldReturnAveragePriceAsNotDefinedForCatchweightProductWhenAnyOfTheInputValueIsEmpty() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataForNotDefinedAveragePriceWithEmptyValues());
 
-		expect(PriceFactory.getPriceWithUomWithNotDefinedAveragePrice(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
+		expect(PriceFactory.getPriceWithUomWithNotDefinedAveragePriceWithAssortmentListType(PriceEnums.UnitOfPrice.KGM, true, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
 		parseMessage();
 
@@ -131,7 +131,7 @@ public class UnitOfMeasurePriceParserTest extends AbstractRetailPriceParserTest 
 	public void shouldConsiderProductAsNonCatchweightWhenCatchweightProductDoesNotExistInCache() throws Exception {
 		usingMessage(i0020MessageAssembly.assembleDataWithKgmAndEaPrices(PriceValues.ARTICLE_NUMBER));
 
-		expect(PriceFactory.getPriceWithEaAndKgmUoms(PriceValues.ARTICLE_NUMBER));
+		expect(PriceFactory.getPriceWithEaAndKgmUomsAndAssortmentListType(PriceValues.ARTICLE_NUMBER));
 
 		parseMessage();
 

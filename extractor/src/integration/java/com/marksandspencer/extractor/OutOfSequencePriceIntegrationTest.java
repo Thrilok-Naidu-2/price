@@ -87,17 +87,6 @@ public class OutOfSequencePriceIntegrationTest {
         return new KafkaTemplate<>(pf);
     }
 
-/*    @BeforeAll
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
-
-        final Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
-    }*/
-
     // Use this when testing in embedded mongo to put values into the lookup collection
     @BeforeEach
     public void setUpBeforeTest() {

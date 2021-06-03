@@ -20,7 +20,6 @@ public abstract class AbstractPriceFactory {
         price.setProductId(productId);
         price.setPriceHierarchies(Arrays.asList(priceHierarchies));
         price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
-
         return price;
     }
 

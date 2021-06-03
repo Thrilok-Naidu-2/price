@@ -3,7 +3,6 @@ plugins {
     id "org.sonarqube"  version "3.0"
 }
 
-
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
@@ -38,7 +37,6 @@ bootRun {
     // This line loads all command line arguments into gradle
     systemProperties = System.properties
 }
-
 
 bootJar {
     enabled = false

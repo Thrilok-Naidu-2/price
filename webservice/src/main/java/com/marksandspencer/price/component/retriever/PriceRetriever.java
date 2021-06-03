@@ -79,8 +79,8 @@ public abstract class PriceRetriever {
         return price;
     }
 
-    private List<RetailPrice> getParentHierarchyPricesForProductIdsWithoutPrice(final List productIds, final List<RetailPrice> priceList, final String gln) {
-        final List<String> productIdsWithPrices = priceList.stream().map(price -> price.getProductId()).collect(Collectors.toList());
+    private List<RetailPrice> getParentHierarchyPricesForProductIdsWithoutPrice(final List<String> productIds, final List<RetailPrice> priceList, final String gln) {
+        final List<String> productIdsWithPrices = priceList.stream().map(Price::getProductId).collect(Collectors.toList());
         final List<String> productIdsWithoutPrices = CommonUtils.filterElementsFromList(productIds, productIdsWithPrices);
         final PriceRetriever parentHierarchyPriceRetriever = getParentHierarchyLevelPriceRetriever();
         List<RetailPrice> parentHierarchyPriceList = new ArrayList<>();

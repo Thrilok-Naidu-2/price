@@ -13,6 +13,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -25,6 +27,7 @@ import static org.mockito.Mockito.when;
  * Created by 897728 on 6/26/2018.
  */
 @ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class DataAccessExceptionTest {
 
     @InjectMocks
@@ -43,7 +46,6 @@ public class DataAccessExceptionTest {
     private MongoTemplate mongoTemplate;
 
     private String collectionName = "Price_v14";
-
 
     @Test
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
