@@ -11,7 +11,7 @@ variable "env"{
 }
 
 variable "dashboard"{
-    type = map
+    type = any
 }
 
 locals{
