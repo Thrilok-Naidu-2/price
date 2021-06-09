@@ -8,7 +8,7 @@ metadata:
   annotations:
     # backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/price-service'
     github.com/project-slug: DigitalInnovation/price-service
-    kafka.apache.org/consumer-groups: 'esi-non-prod/priceextractor_i0020_stage_dex_test, esi-non-prod/priceextractor_stage_wholesale, esi-non-prod/price-i0020-extractor-stage-v1'
+    kafka.apache.org/consumer-groups: "esi-non-prod/priceextractor_i0020_stage_dex_test, esi-non-prod/priceextractor_stage_wholesale, esi-non-prod/price-i0020-extractor-stage-v1"
     # 'backstage.io/kubernetes-id': price-service
     pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
     sonarqube.org/project-key: "price-service:webservice"
@@ -21,22 +21,22 @@ metadata:
       icon: github
     - url: "https://confluence.marksandspencer.app/display/SER/Price"
       title: About Price Enterprise Service
-      icon: description
+      icon: article
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Service"
       title: Use Cases
-      icon: euro
+      icon: euro_symbol
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Service+Consumers"
       title: Price Service Consumers
-      icon: getapp
+      icon: get_app
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Lists"
       title: Available Price Lists
-      icon: listalt
+      icon: list_alt
     - url: "https://price-service-console.dev.platform.mnscorp.net"
       title: API Console
       icon: web
     - url: "https://price-service.dev.platform.mnscorp.net/swagger-ui.html"
       title: Swagger UI
-      icon: developermode
+      icon: developer_mode
 spec:
   type: service
   lifecycle: production
@@ -52,13 +52,13 @@ kind: API
 metadata:
   name: price-webservice
   description: The Price Webservice API
-  tags:
-    - price
-    - rest
-  links:
-    - url: https://github.com/DigitalInnovation/price-service/blob/master/resources/contract/open-api/stage/webservice-openapi.json
-      title: API Spec
-      icon: code
+tags:
+  - price
+  - rest
+links:
+  - url: https://github.com/DigitalInnovation/price-service/blob/master/resources/contract/open-api/stage/webservice-openapi.json
+    title: API Spec
+    icon: code
 spec:
   type: openapi
   lifecycle: production
