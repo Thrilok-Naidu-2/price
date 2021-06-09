@@ -24,10 +24,10 @@ metadata:
       icon: catalog
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Service"
       title: Use Cases
-      icon: euro_symbol
+      icon: help
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Service+Consumers"
       title: Price Service Consumers
-      icon: help
+      icon: group
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Lists"
       title: Available Price Lists
       icon: docs
