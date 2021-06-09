@@ -1,0 +1,29 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: Virtual-Machines-test
+  description: Templates for creating virtual machines on Azure
+  annotations:
+    github.com/project-slug: DigitalInnovation/cloud-platform-automation-assets
+    github.com/project-readme-path: azure/virtual_machine/Readme.md
+  tags:
+    - iaas
+    - virtual-machine
+    - azure
+    - cloud-templates
+  links:
+    - url: https://github.com/DigitalInnovation/cloud-platform-automation-assets/tree/plaform-template/azure/virtual_machine
+      title: GitHub Repo
+      icon: github
+    - url: https://azure.microsoft.com/en-gb/pricing/details/virtual-machines/windows/
+      title: Pricing
+      icon: calculate
+    - url: https://mnscorp.sharepoint.com/sites/cloudhub
+      title: Cloudhub
+      icon: dashboard
+
+spec:
+  type: infrastructure
+  lifecycle: production
+  owner: team-platform
+  system: azure-frameworks
