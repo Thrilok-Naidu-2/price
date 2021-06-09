@@ -48,22 +48,3 @@ spec:
     - price-webservice
     # - price-dataextract-openapi
     # - price-events-asyncapi
----
-apiVersion: backstage.io/v1alpha1
-kind: API
-metadata:
-  name: price-webservice
-  description: The Price Webservice API
-  tags:
-    - price
-    - rest
-  links:
-    - url: https://github.com/DigitalInnovation/price-service/blob/master/resources/contract/open-api/stage/webservice-openapi.json
-      title: API Spec
-      icon: code
-spec:
-  type: openapi
-  lifecycle: production
-  owner: enterprise-services
-  definition:
-    $text: https://github.com/DigitalInnovation/price-service/blob/master/resources/contract/open-api/stage/webservice-openapi.json
