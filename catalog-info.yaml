@@ -1,50 +1,29 @@
 apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
-  name: price-service
-  description: |
-    The Price Enterprise Service encapsulates everything that is relevant to calculating the selling price that the customer pays. 
-    Prices are always effective dated, meaning that they are only valid for a definite time span.
+  name: Virtual-Machines-test
+  description: Templates for creating virtual machines on Azure
   annotations:
-    # backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/price-service'
-    github.com/project-slug: DigitalInnovation/price-service
-    kafka.apache.org/consumer-groups: esi-non-prod/priceextractor_i0020_stage_dex_test
-    kafka.apache.org/consumer-groups: esi-non-prod/priceextractor_stage_wholesale
-    kafka.apache.org/consumer-groups: esi-non-prod/price-i0020-extractor-stage-v1
-    # 'backstage.io/kubernetes-id': price-service
-    pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
-    sonarqube.org/project-key: "price-service:webservice"
+    github.com/project-slug: DigitalInnovation/cloud-platform-automation-assets
+    github.com/project-readme-path: azure/virtual_machine/Readme.md
   tags:
-    - java
-    - spring-boot
+    - iaas
+    - virtual-machine
+    - azure
+    - cloud-templates
   links:
-    - url: "https://github.com/DigitalInnovation/price-service"
+    - url: https://github.com/DigitalInnovation/cloud-platform-automation-assets/tree/plaform-template/azure/virtual_machine
       title: GitHub Repo
       icon: github
-    - url: "https://confluence.marksandspencer.app/display/SER/Price"
-      title: About Price Enterprise Service
-      icon: description
-    - url: "https://confluence.marksandspencer.app/display/EE/Price+Service"
-      title: Use Cases
-      icon: euro
-    - url: "https://confluence.marksandspencer.app/display/EE/Price+Service+Consumers"
-      title: Price Service Consumers
-      icon: getapp
-    - url: "https://confluence.marksandspencer.app/display/EE/Price+Lists"
-      title: Available Price Lists
-      icon: listalt
-    - url: "https://price-service-console.dev.platform.mnscorp.net"
-      title: API Console
-      icon: web
-    - url: "https://price-service.dev.platform.mnscorp.net/swagger-ui.html"
-      title: Swagger UI
-      icon: developermode
+    - url: https://azure.microsoft.com/en-gb/pricing/details/virtual-machines/windows/
+      title: Pricing
+      icon: calculate
+    - url: https://mnscorp.sharepoint.com/sites/cloudhub
+      title: Cloudhub
+      icon: dashboard
+
 spec:
-  type: service
+  type: infrastructure
   lifecycle: production
-  owner: team-data-services
-  system: price-system
-  providesApis:
-    - price-webservice
-    # - price-dataextract-openapi
-    # - price-events-asyncapi
+  owner: team-platform
+  system: azure-frameworks
