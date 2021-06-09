@@ -21,22 +21,22 @@ metadata:
       icon: github
     - url: "https://confluence.marksandspencer.app/display/SER/Price"
       title: About Price Enterprise Service
-      icon: article
+      icon: catalog
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Service"
       title: Use Cases
       icon: euro_symbol
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Service+Consumers"
       title: Price Service Consumers
-      icon: get_app
+      icon: help
     - url: "https://confluence.marksandspencer.app/display/EE/Price+Lists"
       title: Available Price Lists
-      icon: list_alt
+      icon: docs
     - url: "https://price-service-console.dev.platform.mnscorp.net"
       title: API Console
       icon: web
     - url: "https://price-service.dev.platform.mnscorp.net/swagger-ui.html"
       title: Swagger UI
-      icon: developer_mode
+      icon: web
 spec:
   type: service
   lifecycle: production
@@ -52,16 +52,10 @@ kind: API
 metadata:
   name: price-webservice
   description: The Price Webservice API
-tags:
-  - price
-  - rest
-links:
-  - url: https://github.com/DigitalInnovation/price-service/blob/master/resources/contract/open-api/stage/webservice-openapi.json
-    title: API Spec
-    icon: code
 spec:
   type: openapi
   lifecycle: production
   owner: enterprise-services
+  system: price-system
   definition:
     $text: https://github.com/DigitalInnovation/price-service/blob/master/resources/contract/open-api/stage/webservice-openapi.json
