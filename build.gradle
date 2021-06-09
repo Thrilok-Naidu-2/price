@@ -92,8 +92,6 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         implementation "org.springframework.boot:spring-boot-starter-validation"
         implementation "org.springframework.boot:spring-boot-starter-web"
 
-        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
-
         testImplementation("org.springframework.boot:spring-boot-starter-test") {
             exclude group: "com.vaadin.external.google", module: "android-json"
         }
@@ -126,6 +124,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         implementation "io.micrometer:micrometer-registry-prometheus"
 
         runtimeOnly "ch.qos.logback:logback-access:1.2.3"
+        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
 
         acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
