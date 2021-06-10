@@ -19,3 +19,4 @@ Example:
 ```
 openapi2apigee  generateApi  edgemicro_es_price_webservice_v1 -s edgemicro_es_price_webservice_v1.json -d apigee -b "https://api.enterprise.apigee.com" -o mnsdigital -e dev -u Y****667@marks-and-spencer.com -p "****" -v secure -D
 ```
+The Y-Account to create the API Proxy in Apigee edge can be found in [the V2 vault](https://hcvault-etseun.shsrv.platform.mnscorp.net/ui/vault/secrets/projects/show/IT%20APP%20AZ%20ESI%20NonProd%20Tools%20Admin/access/user/Y3344667-yaccount).
