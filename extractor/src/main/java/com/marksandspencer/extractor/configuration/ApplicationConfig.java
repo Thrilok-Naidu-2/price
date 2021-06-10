@@ -5,7 +5,6 @@ import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
-import io.prometheus.client.CollectorRegistry;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
@@ -30,7 +29,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return collectionName;
     }
 
-
     @Bean
     public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
         return MongoClientSettings
@@ -44,11 +42,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
         return MongoClients.create(mongoClientSettings(databaseConfig));
-    }
-
-    @Bean
-    public CollectorRegistry collectorRegistry() {
-        return CollectorRegistry.defaultRegistry;
     }
 
     @Bean
