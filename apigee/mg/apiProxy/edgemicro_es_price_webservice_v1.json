@@ -12,7 +12,7 @@
       }
     },
     "host": "price-service-webservice",
-    "basePath": "/api/prices/v1/",
+    "basePath": "/api/prices/v1",
 
     "schemes": [
       "http"
