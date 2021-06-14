@@ -8,6 +8,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
@@ -35,6 +36,7 @@ public class Price {
 	private Instant createdTimeStamp;
 
 	@JsonProperty
+	@Indexed(name = "assortmentListType_1", background = true)
 	private PriceEnums.AssortmentListType assortmentListType;
 
 	@JsonProperty
