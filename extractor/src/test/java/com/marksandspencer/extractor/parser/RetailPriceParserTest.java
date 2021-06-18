@@ -1,10 +1,15 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.jupiter.api.Test;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+@MockitoSettings(strictness = Strictness.LENIENT) //TODO Refactor the tests so as to remove the 'LINIENT' strictness
 public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 
 	private I0020MessageAssembly i0020MessageAssembly = new I0020MessageAssembly();
@@ -48,6 +53,13 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 
 		parseMessage();
 		assertActualIsAsExpected();
+	}
+
+	@Test
+	public void shouldReturnAssortmentTypeList() throws Exception {
+		usingMessage(i0020MessageAssembly.assembleOrganisationData());
+		parseMessage();
+		assertEquals(actual.get(0).getAssortmentListType(), PriceEnums.AssortmentListType.ClothingAndHome);
 	}
 
 }

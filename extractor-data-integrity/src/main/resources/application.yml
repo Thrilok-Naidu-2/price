@@ -6,7 +6,6 @@ price:
 security:
   ignored: /metrics
   azureConn: false
-spring.profiles.include: 'credentials'
 spring:
   main:
     allow-bean-definition-overriding: true
@@ -14,8 +13,8 @@ spring:
     user:
       name: mfs
       roles: USER
-  profiles:
-    include: credentials
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost
@@ -64,7 +63,9 @@ management:
 
 ---
 spring:
-  profiles: test
+  config:
+    activate:
+      on-profile: test
   mongodb:
     host: localhost
     database: regDB
@@ -78,7 +79,9 @@ mocked:
 ---
 
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -95,7 +98,7 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
   timeout: 10000
   topic: I0882_dev
   group: dev_pricedataintegrityextractor_4

@@ -19,22 +19,23 @@ sourceSets {
     }
 }
 configurations {
-    stackTestCompile.extendsFrom testCompile
-    stackTestRuntime.extendsFrom testRuntime
+    stackTestImplementation.extendsFrom testImplementation
+    stackTestRuntimeOnly.extendsFrom testRuntimeOnly
 }
 
 dependencies {
-    stackTestCompile "org.apache.httpcomponents:httpclient:4.5.2"
-    stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
-    stackTestCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
-    stackTestCompile "org.junit.jupiter:junit-jupiter-api:5.2.0"
-    stackTestCompile "javax.jms:jms-api:1.1-rev-1"
-    stackTestCompile "com.ibm:com.ibm.mqjms"
-    stackTestCompile "com.ibm:com.ibm.mq"
+    stackTestImplementation 'org.springframework.boot:spring-boot-starter-validation'
+    stackTestImplementation "org.apache.httpcomponents:httpclient:4.5.2"
+    stackTestImplementation "org.springframework:spring-jms:4.3.8.RELEASE"
+    stackTestImplementation "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+    stackTestImplementation "org.junit.jupiter:junit-jupiter-api:5.2.0"
+    stackTestImplementation "javax.jms:jms-api:1.1-rev-1"
+    stackTestImplementation "com.ibm:com.ibm.mqjms"
+    stackTestImplementation "com.ibm:com.ibm.mq"
 }
 
 task stackTest(type: Test) {
-    testClassesDir = sourceSets.stackTest.output.classesDir
+    testClassesDirs = sourceSets.stackTest.output.classesDirs
     classpath = sourceSets.stackTest.runtimeClasspath
     mainClassName = "com.marksandspencer.stacktest.StackTest"
 }

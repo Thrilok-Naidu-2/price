@@ -32,21 +32,21 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
     protected CacheLoader cacheLoader;
 
     @Autowired
-    public UpdateAveragePriceMessageParser(PriceServiceImpl prirceServiceImpl, CacheLoader cacheLoader) {
-        this.priceServiceImpl = prirceServiceImpl;
+    public UpdateAveragePriceMessageParser(PriceServiceImpl priceServiceImpl, CacheLoader cacheLoader) {
+        this.priceServiceImpl = priceServiceImpl;
         this.cacheLoader = cacheLoader;
     }
 
 
     @Override
-    public void parseAndSaveEventMessage(AveragePriceUpdateEventMessage adminPriceLabelUpdateEventMessage) {
-        logger.info("Parsing message with eventId: " + adminPriceLabelUpdateEventMessage.getEventId());
-        adminPriceLabelUpdateEventMessage.getEventMessages().forEach(eventMessage -> updatePriceRepo(adminPriceLabelUpdateEventMessage.getEventTime(), eventMessage));
+    public void parseAndSaveEventMessage(AveragePriceUpdateEventMessage averagePriceUpdateEventMessage) {
+        logger.info("Parsing message with eventId: " + averagePriceUpdateEventMessage.getEventId());
+        averagePriceUpdateEventMessage.getEventMessages().forEach(eventMessage -> updatePriceRepo(averagePriceUpdateEventMessage.getEventTime(), eventMessage));
     }
 
 
     public void updatePriceRepo(Instant eventTime, EventMessage eventMessage) {
-        cacheLoader.refreshBumValuesCache();
+        cacheLoader.refreshBuomValuesCache();
         String productId = eventMessage.getKey();
         String catchWeight = eventMessage.getChangeType();
         String i0016IdocNumber = eventMessage.getIdocNumber();

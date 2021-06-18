@@ -1,6 +1,7 @@
 package com.marksandspencer.price.component.retriever;
 
 import com.marksandspencer.price.component.PriceHelper;
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
@@ -78,8 +79,8 @@ public abstract class PriceRetriever {
         return price;
     }
 
-    private List<RetailPrice> getParentHierarchyPricesForProductIdsWithoutPrice(final List productIds, final List<RetailPrice> priceList, final String gln) {
-        final List<String> productIdsWithPrices = priceList.stream().map(price -> price.getProductId()).collect(Collectors.toList());
+    private List<RetailPrice> getParentHierarchyPricesForProductIdsWithoutPrice(final List<String> productIds, final List<RetailPrice> priceList, final String gln) {
+        final List<String> productIdsWithPrices = priceList.stream().map(Price::getProductId).collect(Collectors.toList());
         final List<String> productIdsWithoutPrices = CommonUtils.filterElementsFromList(productIds, productIdsWithPrices);
         final PriceRetriever parentHierarchyPriceRetriever = getParentHierarchyLevelPriceRetriever();
         List<RetailPrice> parentHierarchyPriceList = new ArrayList<>();
@@ -124,6 +125,11 @@ public abstract class PriceRetriever {
 
     public Page<PriceListingByStartDate> getPricesByStartDate(final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
         final Page<PriceListingByStartDate> priceList = priceListFilterByDateRepo.findByNodeIdInAndStartDate(nodeId, startDate, endDate, pageable);
+        return priceList;
+    }
+
+    public Page<FuturePriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+        final Page<FuturePriceListingByStartDate> priceList = priceListFilterByDateRepo.findByFuturePrice(assortmentListType, nodeId, startDate, endDate, pageable);
         return priceList;
     }
 }

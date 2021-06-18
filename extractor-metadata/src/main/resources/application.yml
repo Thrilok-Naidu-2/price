@@ -15,8 +15,8 @@ spring:
     user:
       name: mfs
       roles: USER
-  profiles:
-    include: credentials
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost:27017
@@ -61,7 +61,9 @@ cache:
     productcatchweight: Cache_Product_Catchweight
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       #host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -87,7 +89,9 @@ mocked:
   data: false
 ---
 spring:
-  profiles: test
+  config:
+    activate:
+      on-profile: test
   data:
     mongodb:
       host: localhost
@@ -99,7 +103,9 @@ spring:
 ---
 
 spring:
-  profiles: stage
+  config:
+    activate:
+      on-profile: stage
   data:
     mongodb:
       #host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
@@ -128,7 +134,9 @@ mocked:
 
 ---
 spring:
-  profiles: prod
+  config:
+    activate:
+      on-profile: prod
   data:
     mongodb:
       #host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net

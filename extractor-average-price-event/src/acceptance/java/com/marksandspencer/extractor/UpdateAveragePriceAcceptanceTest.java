@@ -1,8 +1,8 @@
 package com.marksandspencer.extractor;
 
 
-import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.CacheFactory;
@@ -94,7 +94,7 @@ public class UpdateAveragePriceAcceptanceTest {
     @BeforeEach
     public void setUpBeforeTest() throws Exception {
         bumValuesCacheRepository.saveAll(CacheFactory.createBuomValuesCache());
-        cacheLoader.refreshBumValuesCache();
+        cacheLoader.refreshBuomValuesCache();
     }
 
 

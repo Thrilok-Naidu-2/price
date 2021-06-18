@@ -31,7 +31,7 @@ public class KafkaMessageSender {
 
     private ThreadLocal<Integer> noOfRetries = new ThreadLocal<Integer>() {
         protected Integer initialValue() {
-            return new Integer(0);
+            return Integer.valueOf(0);
         }
     };
 

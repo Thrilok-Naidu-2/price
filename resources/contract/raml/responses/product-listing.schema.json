@@ -11,6 +11,16 @@
           "type": "string",
           "maxLength": 18
         },
+        "assortmentListType":{
+          "description":"Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet",
+          "type":"string",
+          "enum":[
+            "ClothingAndHome",
+            "Foods",
+            "Outlet",
+            "NotDefined"
+          ]
+        },
         "level": {
           "description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
           "type": "string",

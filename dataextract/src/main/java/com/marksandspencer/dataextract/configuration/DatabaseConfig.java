@@ -46,6 +46,12 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.replicaset:}")
     private String replicaSet;
 
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private int maxConnectionIdleTimeInMs;
+
+    @Value("${security.azureConn:false}")
+    private boolean azureConn;
+
     @Bean
     public Map<PriceEnums.Group, String> collections() {
         final Map<PriceEnums.Group, String> collections = new HashMap<>();
@@ -59,7 +65,7 @@ public class DatabaseConfig {
 
 
     @PostConstruct
-    public void setMongoUri()  {
+    public void setMongoUri() {
         if (host.startsWith("localhost")) {
             this.uri = "mongodb://" + getHost();
         } else {
@@ -102,5 +108,13 @@ public class DatabaseConfig {
 
     public String getClusterUrl() {
         return clusterUrl;
+    }
+
+    public int getMaxConnectionIdleTimeInMs() {
+        return maxConnectionIdleTimeInMs;
+    }
+
+    public boolean isAzureConn() {
+        return azureConn;
     }
 }

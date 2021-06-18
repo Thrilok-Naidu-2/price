@@ -25,18 +25,19 @@ import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.core.ProducerFactory;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
@@ -50,7 +51,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("test")
+@ActiveProfiles("integrationTest")
+@EmbeddedKafka(topics = {"sample-topic"})
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 @DirtiesContext
 public abstract class AbstractPriceIntegrationTest {
 	@Autowired
@@ -81,8 +84,6 @@ public abstract class AbstractPriceIntegrationTest {
 
 	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
-	@ClassRule
-	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
 
 	@Value("#{'${kafka.topic.i0020}'.split(',')}")
 	protected List<String> i0020Topics;
@@ -99,25 +100,23 @@ public abstract class AbstractPriceIntegrationTest {
 	@Value("${kafka.timeout}")
 	private int kafkaTimeout;
 
+	@Autowired
+	private EmbeddedKafkaBroker embeddedKafka;
+
 	private static KafkaTemplate<Price, String> template;
 
 	final List<String> priceMessage = new ArrayList<>();
 
-	@BeforeAll
-	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchUrl", "");
-
-
-		final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-		final DefaultKafkaProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-		template = new KafkaTemplate<>(pf);
+	private KafkaTemplate<Price, String> buildKafkaTemplate() {
+		Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+		ProducerFactory<Price, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+		return new KafkaTemplate<>(pf);
 	}
 
 	// Use this when testing in embedded mongo to put values into the lookup collection
 	@BeforeEach
 	public void setUpBeforeTest() {
+		template = buildKafkaTemplate();
 		prepareM031Service();
 		prepareM032Service();
 		glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);

@@ -8,22 +8,21 @@ import com.marksandspencer.extractorevents.handler.MessageHandler;
 import com.marksandspencer.extractorevents.kafka.GenericListener;
 import com.marksandspencer.extractorevents.kafka.domain.KafkaEventMessage;
 import com.marksandspencer.extractorevents.parser.MessageParser;
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import io.prometheus.client.CollectorRegistry;
-import io.prometheus.client.exporter.MetricsServlet;
-import io.prometheus.client.hotspot.DefaultExports;
 import org.springframework.beans.factory.annotation.Value;
 
-import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 
 @EnableWebMvc
@@ -43,21 +42,18 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 
 	@Bean
-	@Profile("!acceptanceTest")
-	public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+		return MongoClientSettings
+				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+				.build();
 	}
 
 	@Bean
-	@Profile("!acceptanceTest")
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClient(mongoClientUri(databaseConfig, securityConfig));
-	}
-
-	@Bean
-	@Profile("acceptanceTest")
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+		return MongoClients.create(mongoClientSettings(databaseConfig));
 	}
 
 	public String getCollectionName() {
@@ -73,17 +69,11 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return CollectorRegistry.defaultRegistry;
 	}
 
-
 	/**
 	 * Servlet registration bean.
 	 *
 	 * @return the servlet registration bean
 	 */
-	@Bean
-	ServletRegistrationBean servletRegistrationBean() {
-		DefaultExports.initialize();
-		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
-	}
 
 
 	@Bean

@@ -45,10 +45,10 @@ public class DataExtractHelper {
         this.kafkaConfig = kafkaConfig;
     }
 
-    /** Creates AciVariables and populates environment variable to be passed to aci.
+    /** Creates DataExtractVariables and populates environment variable to be passed to k8s pod.
      * @param priceRequest Input pricerequest.
      * @param statusId MongoId of parallel price dataextractstatus.
-     * @return AciVariables
+     * @return DataExtractVariables
      */
     public DataExtractVariables populateDataExtractVariables(final PriceRequest priceRequest, final String statusId, final String transactionId) {
         final DataExtractVariables dxVariables = new DataExtractVariables();
@@ -56,54 +56,56 @@ public class DataExtractHelper {
         return dxVariables;
     }
 
-    /** Populates a map of Azure Container Instance environment variable.
+    /** Populates a map of Kubernetes Pod environment variable.
      * @param priceRequest Input pricerequest.
      * @param statusId MongoId of parallel price dataextractstatus.
-     * @return Map of Aci Enviroment variable.
+     * @return Map of K8s Enviroment variable.
      */
     public Map<String, String> populateDataExtractEnvironmentVariables(final PriceRequest priceRequest , final String statusId, final String transactionId) {
-        final Map<String, String> aciEnvironmentVariable = new HashMap<>();
+        final Map<String, String> kubeEnvironmentVariable = new HashMap<>();
         final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
         final String collectionName = getCollection(priceRequest.getGroup());
-        aciEnvironmentVariable.put("username", databaseConfig.getDbUsername());
-        aciEnvironmentVariable.put("password", databaseConfig.getDbPassword());
-        aciEnvironmentVariable.put("database", databaseConfig.getDbName());
-        aciEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
-        aciEnvironmentVariable.put("collection", collectionName);
-        aciEnvironmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
-        aciEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
-        aciEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
-        aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
-        aciEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName());
-        aciEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName());
-        aciEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getExtractIntervalMap().containsKey(priceRequest.getExtractName()) ? blobAccountConfig.getExtractIntervalMap().get(priceRequest.getExtractName()) : blobAccountConfig.getAccessExpiryInHours());
-        aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
-        aciEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
-        aciEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
-        aciEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
-        aciEnvironmentVariable.put("blobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
-        aciEnvironmentVariable.put("zippedBlobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
-        aciEnvironmentVariable.put("sizeTolerance", parallelDataExtractUtils.getSizeTolerance());
+        kubeEnvironmentVariable.put("username", databaseConfig.getDbUsername());
+        kubeEnvironmentVariable.put("password", databaseConfig.getDbPassword());
+        kubeEnvironmentVariable.put("database", databaseConfig.getDbName());
+        kubeEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
+        kubeEnvironmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
+        kubeEnvironmentVariable.put("maxConnectionIdleTimeInMs", String.valueOf(databaseConfig.getMaxConnectionIdleTimeInMs()));
+        kubeEnvironmentVariable.put("collection", collectionName);
 
-        aciEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
-        aciEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
-        aciEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
-        aciEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
-        aciEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
+        kubeEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
+        kubeEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
+        kubeEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
+        kubeEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName());
+        kubeEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName());
+        kubeEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getExtractIntervalMap().containsKey(priceRequest.getExtractName()) ? blobAccountConfig.getExtractIntervalMap().get(priceRequest.getExtractName()) : blobAccountConfig.getAccessExpiryInHours());
+        kubeEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
+        kubeEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
+        kubeEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
+        kubeEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
+        kubeEnvironmentVariable.put("blobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
+        kubeEnvironmentVariable.put("zippedBlobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
+        kubeEnvironmentVariable.put("sizeTolerance", parallelDataExtractUtils.getSizeTolerance());
 
-        aciEnvironmentVariable.put("statusId", statusId);
-        aciEnvironmentVariable.put("transactionId", transactionId);
+        kubeEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
+        kubeEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
+        kubeEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
+        kubeEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
+        kubeEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
+
+        kubeEnvironmentVariable.put("statusId", statusId);
+        kubeEnvironmentVariable.put("transactionId", transactionId);
         logger.info("dex_transactionId : {}", transactionId);
-        aciEnvironmentVariable.put("query", priceRequest.getDbQuery());
-        aciEnvironmentVariable.put("allowDiskUse", priceRequest.getAllowDiskUse());
+        kubeEnvironmentVariable.put("query", priceRequest.getDbQuery());
+        kubeEnvironmentVariable.put("allowDiskUse", priceRequest.getAllowDiskUse());
 
-        aciEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServer());
-        aciEnvironmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
-        aciEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
-        aciEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());
-        aciEnvironmentVariable.put("topic", kafkaConfig.getEventsTopic());
+        kubeEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServer());
+        kubeEnvironmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
+        kubeEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
+        kubeEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());
+        kubeEnvironmentVariable.put("topic", kafkaConfig.getEventsTopic());
 
-        return aciEnvironmentVariable;
+        return kubeEnvironmentVariable;
     }
 
     private String getCollection(final PriceEnums.Group group) {

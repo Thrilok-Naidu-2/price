@@ -6,8 +6,8 @@ security:
   ignored: /metrics
   azureConn: false
 spring:
-  profiles:
-    include: credentials
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost
@@ -50,7 +50,9 @@ management:
 
 ---
 spring:
-  profiles: acceptanceTest
+  config:
+    activate:
+      on-profile: acceptanceTest
   data:
     mongodb:
   artemis:
@@ -61,7 +63,9 @@ spring:
       #version: 4.0.2
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017

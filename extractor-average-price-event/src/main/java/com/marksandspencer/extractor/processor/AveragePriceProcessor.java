@@ -11,6 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,7 +43,7 @@ public class AveragePriceProcessor {
                 double uomNumValue = Double.valueOf(buomValue.getbUomNumerator());
                 double uomDenValue = Double.valueOf(buomValue.getbUomDenomenator());
                 double averageAmount = (amount / uomNumValue) * uomDenValue;
-                BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, BigDecimal.ROUND_HALF_EVEN);
+                BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, RoundingMode.HALF_EVEN);
                 priceInfo.setAverageAmount(roundedAmount.toString());
             } else {
                 priceInfo.setAverageAmount(PriceEnums.NOT_DEFINED);

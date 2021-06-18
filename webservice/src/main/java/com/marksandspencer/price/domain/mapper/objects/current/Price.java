@@ -18,6 +18,7 @@ import java.util.List;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
 		"productId",
+		"assortmentListType",
 		"nodeId",
 		"sapSiteCode",
 		"foodsLastRetailPrice",
@@ -32,6 +33,9 @@ public class  Price {
 	@JsonProperty
 	@Id
 	private String productId;
+
+	@JsonProperty
+	private PriceEnums.AssortmentListType assortmentListType;
 
 	@JsonProperty
 	private String nodeId;
@@ -76,6 +80,14 @@ public class  Price {
 
 	public void setProductId(String productId) {
 		this.productId = productId;
+	}
+
+	public PriceEnums.AssortmentListType getAssortmentListType() {
+		return assortmentListType;
+	}
+
+	public void setAssortmentListType(PriceEnums.AssortmentListType assortmentListType) {
+		this.assortmentListType = assortmentListType;
 	}
 
 	public String getNodeId() {
@@ -176,6 +188,7 @@ public class  Price {
 		return new EqualsBuilder()
 				.append(markdownIndicator, price.markdownIndicator)
 				.append(productId, price.productId)
+				.append(assortmentListType, price.assortmentListType)
 				.append(nodeId, price.nodeId)
 				.append(sapSiteCode, price.sapSiteCode)
 				.append(foodsLastRetailPrice, price.foodsLastRetailPrice)
@@ -193,6 +206,7 @@ public class  Price {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(productId)
+				.append(assortmentListType)
 				.append(nodeId)
 				.append(sapSiteCode)
 				.append(foodsLastRetailPrice)
@@ -211,6 +225,7 @@ public class  Price {
 	public String toString() {
 		return new ToStringBuilder(this)
 				.append("productId", productId)
+				.append("assortmentListType", assortmentListType)
 				.append("nodeId", nodeId)
 				.append("sapSiteCode", sapSiteCode)
 				.append("foodsLastRetailPrice", foodsLastRetailPrice)

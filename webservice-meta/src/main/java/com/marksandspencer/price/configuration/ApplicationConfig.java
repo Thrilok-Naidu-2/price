@@ -5,36 +5,35 @@ import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.price.repository.PriceMetaRepository;
 import com.marksandspencer.price.service.PriceMetaService;
 import com.marksandspencer.price.service.impl.PriceServiceMetaImpl;
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
 import com.marksandspencer.utils.logging.LoggingFilter;
-import com.mongodb.MongoClientURI;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import io.prometheus.client.CollectorRegistry;
-import io.prometheus.client.exporter.MetricsServlet;
-import io.prometheus.client.hotspot.DefaultExports;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
-import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Profile;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.thymeleaf.spring5.SpringTemplateEngine;
 import org.thymeleaf.spring5.view.ThymeleafViewResolver;
 import org.thymeleaf.templateresolver.ClassLoaderTemplateResolver;
 
 import java.util.List;
+
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 
 @Configuration
@@ -55,18 +54,19 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Value("${price.uuid.key:x-transaction-id}")
     private String appUuidKey;
 
+    private static final String SWAGGER_HOME_PAGE = "/swagger-ui/index.html";
+
     @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
-//        registry.addResourceHandler("/static/**").addResourceLocations("/static/").setCachePeriod(3600);
-        registry.addResourceHandler("swagger-ui.html").addResourceLocations("classpath:/META-INF/resources/");
-        registry.addResourceHandler("/webjars/**").addResourceLocations("classpath:/META-INF/resources/webjars/");
+    public void addViewControllers(ViewControllerRegistry registry) {
+        registry.addRedirectViewController("/", SWAGGER_HOME_PAGE);
+        registry.addRedirectViewController("/swagger-ui.html", SWAGGER_HOME_PAGE);
 
     }
 
     @Override
     public void addArgumentResolvers(List<HandlerMethodArgumentResolver> argumentResolvers) {
         final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
-        resolver.setFallbackPageable(new PageRequest(0, 7));
+        resolver.setFallbackPageable(PageRequest.of(0, 7));
         argumentResolvers.add(resolver);
     }
 
@@ -74,25 +74,22 @@ public class ApplicationConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
                 .allowedOrigins(ALLOWED_ORIGINS)
-                .allowedMethods("HEAD", "GET", "PUT", "POST", "DELETE", "PATCH");
+                .allowedMethods("HEAD", "GET", "POST");
     }
 
     @Bean
-    @Profile("!test")
-    public MongoClientURI mongoClientUri(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+    public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+        return MongoClientSettings
+                .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+                .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+                .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+                .build();
     }
 
     @Bean
-    @Profile("!test")
-    public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-        return new MongoClient(mongoClientUri(databaseConfig, securityConfig));
-    }
-
-    @Bean
-    @Profile("test")
-    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-        return MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+        return MongoClients.create(mongoClientSettings(databaseConfig));
     }
 
     @Bean(name = "templateResolver")
@@ -127,8 +124,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
     }
 
     @Bean
-    public FilterRegistrationBean filterRegistrationBean() {
-        final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+    public FilterRegistrationBean<LoggingFilter> filterRegistrationBean() {
+        final FilterRegistrationBean<LoggingFilter> filterRegBean = new FilterRegistrationBean<>();
         filterRegBean.setFilter(new LoggingFilter(appUuidKey));
         filterRegBean.addUrlPatterns("/api/price/v1/*");
         filterRegBean.setEnabled(Boolean.TRUE);
@@ -144,12 +141,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     public CollectorRegistry collectorRegistry() {
         return CollectorRegistry.defaultRegistry;
-    }
-
-    @Bean
-    ServletRegistrationBean servletRegistrationBean() {
-        DefaultExports.initialize();
-        return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
     }
 
     public String getCollectionName() {

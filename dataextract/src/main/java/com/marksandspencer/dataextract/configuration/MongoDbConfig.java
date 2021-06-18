@@ -47,10 +47,6 @@ public class MongoDbConfig {
         return host;
     }
 
-    public void setHost(final String host) {
-        this.host = host;
-    }
-
     public String getDatabase() {
         return database;
     }
@@ -63,31 +59,15 @@ public class MongoDbConfig {
         return username;
     }
 
-    public void setUsername(final String username) {
-        this.username = username;
-    }
-
     public String getPassword() {
         return password;
-    }
-
-    public void setPassword(final String password) {
-        this.password = password;
     }
 
     public String getUri() {
         return this.uri;
     }
 
-    public void setUri(final String uri) {
-        this.uri = uri;
-    }
-
     public String getReplicaSet() {
         return replicaSet;
-    }
-
-    public void setReplicaSet(final String replicaSet) {
-        this.replicaSet = replicaSet;
     }
 }

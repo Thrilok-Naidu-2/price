@@ -183,4 +183,5 @@ public class I0020MessageAssembly {
 		return buildI0020Message(PriceValues.SITE_REFERENCE_ORGANISATION, assortmentList);
 
 	}
+
 }
