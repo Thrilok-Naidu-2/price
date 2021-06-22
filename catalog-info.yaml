@@ -58,4 +58,4 @@ spec:
   owner: Data-Services
   system: price
   definition:
-    $text: https://github.com/DigitalInnovation/price-service/blob/master/resources/contract/open-api/stage/webservice-openapi.json
+    $text: https://github.com/DigitalInnovation/price-service/blob/openapi-docs/stage/webservice-openapi.json
