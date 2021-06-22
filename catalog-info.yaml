@@ -13,8 +13,8 @@ metadata:
     pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
     sonarqube.org/project-key: "price-service:webservice"
   tags:
-    - java
-    - spring-boot
+    - price
+    - consumer
   links:
     - url: "https://github.com/DigitalInnovation/price-service"
       title: GitHub Repo
@@ -40,8 +40,8 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: team-data-services
-  system: price-system
+  owner: Data-Services
+  system: price
   providesApis:
     - price-webservice
     # - price-dataextract-openapi
@@ -55,7 +55,7 @@ metadata:
 spec:
   type: openapi
   lifecycle: production
-  owner: enterprise-services
-  system: price-system
+  owner: Data-Services
+  system: price
   definition:
     $text: https://github.com/DigitalInnovation/price-service/blob/master/resources/contract/open-api/stage/webservice-openapi.json
