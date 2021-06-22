@@ -78,6 +78,10 @@ messageFilters:
 cache:
   collectionName:
     productcatchweight: Cache_Product_Catchweight
+
+middleware:
+  cache:
+    refresh-timezone: Europe/London
 ---
 spring:
   config:
