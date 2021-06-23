@@ -2,7 +2,6 @@ package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.factory.PriceEventFactory;
@@ -11,6 +10,7 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.json.JSONException;

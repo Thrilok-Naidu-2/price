@@ -168,7 +168,6 @@ public class EventCreationHandler {
 					updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
 					updatedPriceInfo.setTprType(priceInfo.getTprType());
 					updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
-					updatedPriceInfo.setLastRetailPrice(priceInfo.getLastRetailPrice());
 					priceInfos.add(updatedPriceInfo);
 
 				}
