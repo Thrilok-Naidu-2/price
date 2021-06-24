@@ -5,6 +5,8 @@ product:
 spring:
   main:
     allow-bean-definition-overriding: true
+  config:
+    import: optional:classpath:application-credentials.yml
   security:
     user:
       name: mfs
@@ -72,8 +74,11 @@ security:
   azureConn: false
 
 ---
+
 spring:
-  profiles: acceptanceTest
+  config:
+    activate:
+      on-profile: acceptanceTest
   artemis:
     mode: embedded
 
@@ -81,7 +86,9 @@ spring:
 ---
 
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
 
 security:
   azureConn: true
