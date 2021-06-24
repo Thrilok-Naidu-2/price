@@ -12,7 +12,6 @@ import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import io.prometheus.client.CollectorRegistry;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -23,7 +22,6 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 
 @EnableWebMvc
-@EnableCaching
 @Configuration
 @ComponentScan(value = {"com.marksandspencer.extractor", "com.marksandspencer.utils.middleware"})
 public class ApplicationConfig implements WebMvcConfigurer {
