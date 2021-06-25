@@ -39,11 +39,8 @@ public class EventCreationHandler {
 
 	private static final String TYPE = "enterpriseservices.price.all";
 
-	@Value("${kafka.nodeId}")
-	private String nodeId;
-
-	@Value("${kafka.level}")
-	private String level;
+//	@Value("${kafka.nodeId}")
+//	private String nodeId;
 
 	@Value("${kafka.priceType}")
 	private String priceType;
@@ -75,10 +72,7 @@ public class EventCreationHandler {
 		PriceEvent priceEvent = new PriceEvent();
 		RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
 
-		if (documentKey != null) {
-			String articleId = documentKey.getId();
-			priceEvent.setSubject(SUBJECT + priceType + "/" + articleId + "/" + level + "/" + nodeId);
-		}
+
 		priceEvent.setDatacontenttype(CONTENT_TYPE);
 		priceEvent.setSource(SOURCE);
 		priceEvent.setSpecversion(SPEC_VERSION);
@@ -89,32 +83,47 @@ public class EventCreationHandler {
 		RawPriceEvent.ClusterTime clusterTime = rawPriceEvent.getClusterTime();
 		Instant time = Instant.ofEpochMilli(clusterTime.getClusterTimeStamp().getT() * 1000);
 		priceEvent.setTime(time);
-		com.marksandspencer.extractor.domain.event.Price fullPrice = mapPrice(rawPriceEvent, priceEvent, nodeId);
+		com.marksandspencer.extractor.domain.event.Price fullPrice = mapPrice(rawPriceEvent, priceEvent);
 
 		if (fullPrice != null) {
+			String nodeId = fullPrice.getPriceHierarchy().getNodeId();
+			String level = fullPrice.getPriceHierarchy().getLevel().value();
+			if (documentKey != null) {
+				String articleId = documentKey.getId();
+				priceEvent.setSubject(SUBJECT + priceType + "/" + articleId + "/" + level + "/" + nodeId);
+			}
+			String idocNum = fullPrice.getIdoc();
+			logger.info("Generating event for node "+nodeId + ", idoc : "+ idocNum);
 			PriceEvent.Data data = new PriceEvent.Data();
 			data.setPrice(fullPrice);
 			priceEvent.setData(data);
-			priceEvent.setIdoc(fullPrice.getIdoc());
+			priceEvent.setIdoc(idocNum);
 			return priceEvent;
 		} else {
 			return null;
 		}
 	}
 
-	private com.marksandspencer.extractor.domain.event.Price mapPrice(final RawPriceEvent rawPriceEvent, final PriceEvent priceEvent, final String nodeId) {
+	private com.marksandspencer.extractor.domain.event.Price mapPrice(final RawPriceEvent rawPriceEvent, final PriceEvent priceEvent) {
 		Price price = rawPriceEvent.getFullDocument();
 		com.marksandspencer.extractor.domain.event.Price fullPrice = new com.marksandspencer.extractor.domain.event.Price();
 		fullPrice.setProductId(price.getId());
 		PriceHierarchy priceHierarchy = new PriceHierarchy();
 		com.marksandspencer.extractor.domain.kafka.PriceHierarchy filteredHierarchy = new com.marksandspencer.extractor.domain.kafka.PriceHierarchy();
 		String triggeredIdoc = "";
-		List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getNodeId().equals(nodeId)).collect(Collectors.toList());
+//		List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getNodeId().equals(nodeId)).collect(Collectors.toList());
+//		if (!filteredHierarchies.isEmpty()) {
+//			filteredHierarchy = filteredHierarchies.get(0);
+//		}
+
+		//Identify the hierarchy that generated the event
+		List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList());
 		if (!filteredHierarchies.isEmpty()) {
 			filteredHierarchy = filteredHierarchies.get(0);
 		}
+
 		//Checking if the update is for the required node
-		if (price.getCreatedTimeStamp().equals(filteredHierarchy.getLastUpdated())) {
+//		if (price.getCreatedTimeStamp().equals(filteredHierarchy.getLastUpdated())) {
 			priceHierarchy.setLevel(filteredHierarchy.getLevel());
 			priceHierarchy.setNodeId(filteredHierarchy.getNodeId());
 			priceHierarchy.setSapSiteCode(filteredHierarchy.getSapSiteCode());
@@ -168,14 +177,15 @@ public class EventCreationHandler {
 
 
 			priceHierarchy.setPriceByCurrency(priceByCurrencies);
-			fullPrice.setAssortmentListType(price.getAssortmentListType());
+		String assortmentListType = price.getAssortmentListType().value();
+		fullPrice.setAssortmentListType(PriceEnums.AssortmentListTypeTarget.valueOf(assortmentListType));
 			fullPrice.setPriceHierarchy(priceHierarchy);
 			fullPrice.setIdoc(triggeredIdoc);
 			return fullPrice;
-		} else {
-			logger.info("Raw event not generated for the required node");
-			return null;
-		}
+//		} else {
+//			logger.info("Raw event not generated for the required node");
+//			return null;
+//		}
 
 	}
 

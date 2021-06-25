@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Future;
 
 @Component
@@ -30,7 +31,9 @@ public class KafkaMessageSender {
 	public PriceEvent sendMessage(final PriceEvent priceEvent) throws Exception {
 		try {
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", priceEvent, topic);
-			Future<RecordMetadata> record = kafkaProducer.send(new ProducerRecord(topic, priceEvent));
+			ProducerRecord producerRecord = new ProducerRecord(topic, priceEvent);
+			//producerRecord.headers().add("node","1000".getBytes(StandardCharsets.UTF_8));
+			Future<RecordMetadata> record = kafkaProducer.send(producerRecord);
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
 			kafkaProducer.flush();
