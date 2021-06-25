@@ -156,6 +156,9 @@ public class EventCreationHandler {
 					updatedPriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
 					updatedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
 					updatedPriceInfo.setPromotion(priceInfo.getPromotion());
+					updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
+					updatedPriceInfo.setTprType(priceInfo.getTprType());
+					updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
 					priceInfos.add(updatedPriceInfo);
 
 				}
