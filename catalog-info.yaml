@@ -45,7 +45,7 @@ spec:
   providesApis:
     - price-webservice
     # - price-dataextract-openapi
-    # - price-events-asyncapi
+    - price-events-asyncapi
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -59,3 +59,18 @@ spec:
   system: price
   definition:
     $text: https://github.com/DigitalInnovation/price-service/blob/openapi-docs/stage/webservice-openapi.json
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: price-events-asyncapi
+  description: AsnycApi (Events) definitions, schema and onboarding for Price change events.
+  tags:
+    - events-schema
+spec:
+  type: asyncapi
+  lifecycle: experimental
+  owner: Data-Services
+  system: price
+  definition:
+    $text: https://github.com/DigitalInnovation/price-service/blob/openapi-docs/stage/events-async.yaml
