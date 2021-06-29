@@ -14,7 +14,7 @@ public  class Price {
     private String productId;
 
     @JsonProperty
-    private PriceEnums.AssortmentListTypeTarget assortmentListType;
+    private PriceEnums.AssortmentListType assortmentListType;
 
 
     @JsonProperty
@@ -40,11 +40,11 @@ public  class Price {
         this.priceHierarchy = priceHierarchy;
     }
 
-    public PriceEnums.AssortmentListTypeTarget getAssortmentListType() {
+    public PriceEnums.AssortmentListType getAssortmentListType() {
         return assortmentListType;
     }
 
-    public void setAssortmentListType(final PriceEnums.AssortmentListTypeTarget assortmentListType) {
+    public void setAssortmentListType(final PriceEnums.AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
     }
 
