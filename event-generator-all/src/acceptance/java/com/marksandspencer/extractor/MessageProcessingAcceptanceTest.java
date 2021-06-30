@@ -69,7 +69,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String OUTPUT_EVENT_SCHEMA = "price-event-schema.json";
 
-    private static final String INVALID_PRICE_EVENT_SAMPLE = "price-event-sample-invalid.json";
+    private static final String INVALID_PRICE_EVENT_SAMPLE = "price-event-invalid-sample.json";
 
 
     @RegisterExtension
