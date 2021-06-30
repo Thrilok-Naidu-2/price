@@ -60,6 +60,20 @@ resource "pagerduty_service" "price-jms" {
   }
 }
 
+resource "pagerduty_service" "price-extractor-average-price-event" {
+  name                    = var.price-extractor-average-price-event-service
+  description             = "A Spring Boot Kafka consumer to enrich and transform price domain data from SAP with MongoAtlas as backend. Deployed in k8s"
+  acknowledgement_timeout = 600
+  escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
+  alert_creation          = "create_alerts_and_incidents"
+  alert_grouping          = "time"
+  alert_grouping_timeout  = 10
+  incident_urgency_rule {
+    type    = "constant"
+    urgency = "severity_based"
+  }
+}
+
 
 data "pagerduty_business_service" "es-business-service" {
   name = "Enterprise Services"
@@ -134,3 +148,5 @@ resource "pagerduty_service_dependency" "serving_end_consumers_02" {
     }
   }
 }
+
+//TODO Create pagerDuty service for catchweight and add dependency for price-extractor-average-price-event as catchweight

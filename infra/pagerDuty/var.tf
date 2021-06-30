@@ -13,3 +13,7 @@ variable "price-jms-service" {
 variable "price-ext-service" {
   type = string
 }
+
+variable "price-extractor-average-price-event-service" {
+  type = string
+}
