@@ -39,8 +39,8 @@ public class EventCreationHandler {
 
     private static final String TYPE = "enterpriseservices.price.all";
 
-//	@Value("${kafka.nodeId}")
-//	private String nodeId;
+    @Value("${kafka.nodeId}")
+    private String nodeId;
 
     @Value("${kafka.priceType}")
     private String priceType;
@@ -122,74 +122,76 @@ public class EventCreationHandler {
             filteredHierarchy = filteredHierarchies.get(0);
         }
 
+
         //Checking if the update is for the required node
+        if (filteredHierarchy.getNodeId().equals(nodeId)) {
 //		if (price.getCreatedTimeStamp().equals(filteredHierarchy.getLastUpdated())) {
-        priceHierarchy.setLevel(filteredHierarchy.getLevel());
-        priceHierarchy.setNodeId(filteredHierarchy.getNodeId());
-        priceHierarchy.setSapSiteCode(filteredHierarchy.getSapSiteCode());
-        final List<PriceByUnitOfPrice> filteredUnitOfPriceList = filteredHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
-        PriceByUnitOfPrice filteredUnitOfPrice = new PriceByUnitOfPrice();
-        if (!filteredUnitOfPriceList.isEmpty()) {
-            filteredUnitOfPrice = filteredUnitOfPriceList.get(0);
+            priceHierarchy.setLevel(filteredHierarchy.getLevel());
+            priceHierarchy.setNodeId(filteredHierarchy.getNodeId());
+            priceHierarchy.setSapSiteCode(filteredHierarchy.getSapSiteCode());
+            final List<PriceByUnitOfPrice> filteredUnitOfPriceList = filteredHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+            PriceByUnitOfPrice filteredUnitOfPrice = new PriceByUnitOfPrice();
+            if (!filteredUnitOfPriceList.isEmpty()) {
+                filteredUnitOfPrice = filteredUnitOfPriceList.get(0);
 
-        }
+            }
 //			PriceEnums.UnitOfPrice unitOfPrice = filteredUnitOfPrice.getUnitOfPrice();
-        List<PriceByCurrency> priceByCurrencyList = filteredUnitOfPrice.getPriceByCurrency();
-        List<com.marksandspencer.extractor.domain.event.PriceByCurrency> priceByCurrencies = new ArrayList<>();
+            List<PriceByCurrency> priceByCurrencyList = filteredUnitOfPrice.getPriceByCurrency();
+            List<com.marksandspencer.extractor.domain.event.PriceByCurrency> priceByCurrencies = new ArrayList<>();
 
 
-        for (PriceByCurrency priceByCurrency : priceByCurrencyList) {
-            com.marksandspencer.extractor.domain.event.PriceByCurrency updatedPriceByCurrency = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
-            updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
+            for (PriceByCurrency priceByCurrency : priceByCurrencyList) {
+                com.marksandspencer.extractor.domain.event.PriceByCurrency updatedPriceByCurrency = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
+                updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
 //				priceInfos.forEach(priceInfo -> priceInfo.setUnitOfPrice(unitOfPrice));
-            List<PriceInfo> rawPriceInfos = priceByCurrency.getPriceInfoList();
+                List<PriceInfo> rawPriceInfos = priceByCurrency.getPriceInfoList();
 //                if (!rawPriceInfos.isEmpty()) {
 //                    triggeredIdoc = rawPriceInfos.get(0).getReconciliationData().getIdocNumber();
 //                    logger.info("Triggered idoc" + triggeredIdoc + "is for the hierarchy " + nodeId);
 //
 //                }
 
-            List<com.marksandspencer.extractor.domain.kafka.PriceInfo> filteredRawPriceInfos = rawPriceInfos.stream().filter(priceInfo -> priceInfo.getReconciliationData().getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList());
-            if (!filteredRawPriceInfos.isEmpty()) {
-                triggeredIdoc = filteredRawPriceInfos.get(0).getReconciliationData().getIdocNumber();
-            }
-            List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
+                List<com.marksandspencer.extractor.domain.kafka.PriceInfo> filteredRawPriceInfos = rawPriceInfos.stream().filter(priceInfo -> priceInfo.getReconciliationData().getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList());
+                if (!filteredRawPriceInfos.isEmpty()) {
+                    triggeredIdoc = filteredRawPriceInfos.get(0).getReconciliationData().getIdocNumber();
+                }
+                List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
 
-            for (PriceInfo priceInfo : rawPriceInfos) {
-                com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
-                updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
-                updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
-                updatedPriceInfo.setValidTo(priceInfo.getValidTo());
-                updatedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
-                String conditionType = priceInfo.getConditionType().value();
-                updatedPriceInfo.setConditionType(PriceEnums.ConditionTypeTarget.valueOf(conditionType));
-                updatedPriceInfo.setAmount(priceInfo.getAmount());
-                updatedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
-                updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
-                updatedPriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
-                updatedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
-                updatedPriceInfo.setPromotion(priceInfo.getPromotion());
-                updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
-                updatedPriceInfo.setTprType(priceInfo.getTprType());
-                updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
-                priceInfos.add(updatedPriceInfo);
+                for (PriceInfo priceInfo : rawPriceInfos) {
+                    com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
+                    updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
+                    updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
+                    updatedPriceInfo.setValidTo(priceInfo.getValidTo());
+                    updatedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
+                    String conditionType = priceInfo.getConditionType().value();
+                    updatedPriceInfo.setConditionType(PriceEnums.ConditionTypeTarget.valueOf(conditionType));
+                    updatedPriceInfo.setAmount(priceInfo.getAmount());
+                    updatedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
+                    updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+                    updatedPriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
+                    updatedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
+                    updatedPriceInfo.setPromotion(priceInfo.getPromotion());
+                    updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
+                    updatedPriceInfo.setTprType(priceInfo.getTprType());
+                    updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
+                    priceInfos.add(updatedPriceInfo);
 
+                }
+                updatedPriceByCurrency.setPriceInfoList(priceInfos);
+                priceByCurrencies.add(updatedPriceByCurrency);
             }
-            updatedPriceByCurrency.setPriceInfoList(priceInfos);
-            priceByCurrencies.add(updatedPriceByCurrency);
+
+
+            priceHierarchy.setPriceByCurrency(priceByCurrencies);
+            //String assortmentListType = price.getAssortmentListType().value();
+            fullPrice.setAssortmentListType(fullPrice.getAssortmentListType());
+            fullPrice.setPriceHierarchy(priceHierarchy);
+            fullPrice.setIdoc(triggeredIdoc);
+            return fullPrice;
+        } else {
+            logger.info("Raw event not generated for the required node");
+            return null;
         }
-
-
-        priceHierarchy.setPriceByCurrency(priceByCurrencies);
-        //String assortmentListType = price.getAssortmentListType().value();
-        fullPrice.setAssortmentListType(fullPrice.getAssortmentListType());
-        fullPrice.setPriceHierarchy(priceHierarchy);
-        fullPrice.setIdoc(triggeredIdoc);
-        return fullPrice;
-//		} else {
-//			logger.info("Raw event not generated for the required node");
-//			return null;
-//		}
 
     }
 
