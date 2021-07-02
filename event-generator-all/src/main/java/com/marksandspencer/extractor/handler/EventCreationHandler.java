@@ -39,8 +39,8 @@ public class EventCreationHandler {
 
     private static final String TYPE = "enterpriseservices.price.all";
 
-//	@Value("${kafka.nodeId}")
-//	private String nodeId;
+	@Value("${kafka.nodeId}")
+	private String nodeId;
 
     @Value("${kafka.priceType}")
     private String priceType;
@@ -122,7 +122,9 @@ public class EventCreationHandler {
             filteredHierarchy = filteredHierarchies.get(0);
         }
 
+
         //Checking if the update is for the required node
+        if (filteredHierarchy.getNodeId().equals(nodeId)) {
 //		if (price.getCreatedTimeStamp().equals(filteredHierarchy.getLastUpdated())) {
         priceHierarchy.setLevel(filteredHierarchy.getLevel());
         priceHierarchy.setNodeId(filteredHierarchy.getNodeId());
@@ -186,10 +188,10 @@ public class EventCreationHandler {
         fullPrice.setPriceHierarchy(priceHierarchy);
         fullPrice.setIdoc(triggeredIdoc);
         return fullPrice;
-//		} else {
-//			logger.info("Raw event not generated for the required node");
-//			return null;
-//		}
+		} else {
+			logger.info("Raw event not generated for the required node");
+			return null;
+		}
 
     }
 
