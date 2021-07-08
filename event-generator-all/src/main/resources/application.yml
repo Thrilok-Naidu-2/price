@@ -40,6 +40,9 @@ kafka:
   handler:
     baseProductUrl: price-service-local.dev.platform.mnscorp.net
   priceType: retailPrice
+  level: ORGANISATION
+messageFilters:
+  excludedPriceLists: NONE
 
 
 server:
