@@ -35,10 +35,12 @@ public class KafkaMessageSender {
 			Price price = priceEvent.getData().getPrice();
 			String nodeId = price.getPriceHierarchy().getNodeId();
 			String assortmentListType = price.getAssortmentListType().value();
+			String level = price.getPriceHierarchy().getLevel().value();
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", priceEvent, topic);
 			ProducerRecord producerRecord = new ProducerRecord(topic, priceEvent);
-			producerRecord.headers().add("nodeId",nodeId.getBytes(StandardCharsets.UTF_8));
-			producerRecord.headers().add("assortmentListType",assortmentListType.getBytes(StandardCharsets.UTF_8));
+			producerRecord.headers().add("nodeId", nodeId.getBytes(StandardCharsets.UTF_8));
+			producerRecord.headers().add("level", level.getBytes(StandardCharsets.UTF_8));
+			producerRecord.headers().add("assortmentListType", assortmentListType.getBytes(StandardCharsets.UTF_8));
 			Future<RecordMetadata> record = kafkaProducer.send(producerRecord);
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
