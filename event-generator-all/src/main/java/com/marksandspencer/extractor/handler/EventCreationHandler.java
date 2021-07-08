@@ -85,7 +85,7 @@ public class EventCreationHandler {
         Price price = rawPriceEvent.getFullDocument();
 
         List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = getFilteredHierarchies(price);
-     filteredHierarchies.forEach(priceHierarchy -> processHierarchies(rawPriceEvent, priceEventList, priceEvent, documentKey, price, priceHierarchy));
+        filteredHierarchies.forEach(priceHierarchy -> processHierarchies(rawPriceEvent, priceEventList, priceEvent, documentKey, price, priceHierarchy));
 
         return priceEventList;
 
