@@ -28,7 +28,7 @@ public class Listener {
     @KafkaListener(topics = "${kafka.source-event-topic}")
     public void listen(final ConsumerRecord<?, ?> record, @Header("resume_token") String resumeToken, Acknowledgment acknowledgment) {
         try {
-            logger.info("resume_token from header.."+resumeToken);
+            logger.info("resume_token from header.." + resumeToken);
             kafkaMessageHandler.process(record);
             latch.countDown();
         } catch (Exception e) {
