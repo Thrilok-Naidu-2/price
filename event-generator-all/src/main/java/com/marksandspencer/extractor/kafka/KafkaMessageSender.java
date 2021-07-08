@@ -11,7 +11,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.nio.charset.StandardCharsets;
 import java.util.concurrent.Future;
 
 @Component
@@ -38,9 +37,9 @@ public class KafkaMessageSender {
 			String level = price.getPriceHierarchy().getLevel().value();
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", priceEvent, topic);
 			ProducerRecord producerRecord = new ProducerRecord(topic, priceEvent);
-			producerRecord.headers().add("nodeId", nodeId.getBytes(StandardCharsets.UTF_8));
-			producerRecord.headers().add("level", level.getBytes(StandardCharsets.UTF_8));
-			producerRecord.headers().add("assortmentListType", assortmentListType.getBytes(StandardCharsets.UTF_8));
+			producerRecord.headers().add("nodeId", nodeId.getBytes());
+			producerRecord.headers().add("level", level.getBytes());
+			producerRecord.headers().add("assortmentListType", assortmentListType.getBytes());
 			Future<RecordMetadata> record = kafkaProducer.send(producerRecord);
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
