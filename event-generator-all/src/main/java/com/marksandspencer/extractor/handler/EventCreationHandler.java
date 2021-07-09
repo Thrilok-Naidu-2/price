@@ -32,16 +32,12 @@ public class EventCreationHandler {
 
     private static final String SOURCE = "/api/prices/v1";
 
-    //"/v1/retailPrice/{productId}/{level}/{nodeId}"
     private static final String SUBJECT = "/api/prices/v1/";
 
 
     private static final String SPEC_VERSION = "1.0";
 
     private static final String TYPE = "enterpriseservices.price.all";
-
-//    @Value("${kafka.nodeId}")
-//    private String nodeId;
 
     @Value("${kafka.priceType}")
     private String priceType;
@@ -78,27 +74,26 @@ public class EventCreationHandler {
 
     public List<PriceEvent> buildEvents(RawPriceEvent rawPriceEvent) {
         List<PriceEvent> priceEventList = new ArrayList<>();
-        PriceEvent priceEvent = new PriceEvent();
         RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
 
 
         Price price = rawPriceEvent.getFullDocument();
 
         List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = getFilteredHierarchies(price);
-        filteredHierarchies.forEach(priceHierarchy -> processHierarchies(rawPriceEvent, priceEventList, priceEvent, documentKey, price, priceHierarchy));
+        filteredHierarchies.forEach(priceHierarchy -> processHierarchies(rawPriceEvent, priceEventList, documentKey, price, priceHierarchy));
 
         return priceEventList;
 
     }
 
-    private List<PriceEvent> processHierarchies(RawPriceEvent rawPriceEvent, List<PriceEvent> priceEventList, PriceEvent priceEvent, RawPriceEvent.DocumentKey documentKey, Price price, com.marksandspencer.extractor.domain.kafka.PriceHierarchy priceHierarchy) {
+    private List<PriceEvent> processHierarchies(RawPriceEvent rawPriceEvent, List<PriceEvent> priceEventList, RawPriceEvent.DocumentKey documentKey, Price price, com.marksandspencer.extractor.domain.kafka.PriceHierarchy priceHierarchy) {
         if (processorUtils.isPriceListNotToExclude(priceHierarchy)) {
+            PriceEvent priceEvent = new PriceEvent();
             priceEvent.setDatacontenttype(CONTENT_TYPE);
             priceEvent.setSource(SOURCE);
             priceEvent.setSpecversion(SPEC_VERSION);
             RawPriceEvent.IdData idData = rawPriceEvent.getId();
-            String id = idData.getData();
-            priceEvent.setId(id);
+
             priceEvent.setType(TYPE);
             RawPriceEvent.ClusterTime clusterTime = rawPriceEvent.getClusterTime();
             Instant time = Instant.ofEpochMilli(clusterTime.getClusterTimeStamp().getT() * 1000);
@@ -108,6 +103,8 @@ public class EventCreationHandler {
             if (fullPrice != null) {
                 String nodeId = fullPrice.getPriceHierarchy().getNodeId();
                 String level = fullPrice.getPriceHierarchy().getLevel().value();
+                String id = idData.getData() + "-" + nodeId;
+                priceEvent.setId(id);
                 if (documentKey != null) {
                     String articleId = documentKey.getId();
                     priceEvent.setSubject(SUBJECT + priceType + "/" + articleId + "/" + level + "/" + nodeId);

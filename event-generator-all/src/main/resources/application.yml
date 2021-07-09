@@ -40,7 +40,6 @@ kafka:
   handler:
     baseProductUrl: price-service-local.dev.platform.mnscorp.net
   priceType: retailPrice
-  level: ORGANISATION
 messageFilters:
   excludedPriceLists: NONE
 
@@ -89,8 +88,6 @@ spring:
   profiles: test
 kafka:
   timeout: 10000
-  nodeId: 1000
-  level: ORGANISATION
 
 
 ---
