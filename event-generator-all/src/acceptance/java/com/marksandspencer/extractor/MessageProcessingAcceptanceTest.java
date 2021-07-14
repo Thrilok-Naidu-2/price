@@ -44,9 +44,7 @@ import java.util.concurrent.TimeUnit;
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.not;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -147,6 +145,7 @@ public class MessageProcessingAcceptanceTest  {
 
             assertEquals(receivedPriceEvent.isEmpty() , false);
             assertEquals(priceEventObj.getId() , "ABS");
+            assertEquals("0", "1");
 
             pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
