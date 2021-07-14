@@ -137,15 +137,12 @@ public class MessageProcessingAcceptanceTest  {
                     continue;
                 }
             }
-//            Iterator<ConsumerRecord<String, String>> iterator = receivedPriceEvent.iterator();
-//            ConsumerRecord<String, String> consumerRecord = iterator.next();
-//            PriceEvent priceEventObj = objectMapper.readValue(consumerRecord.toString(), PriceEvent.class);
 
 
-            assertEquals(receivedPriceEvent.isEmpty() , false);
+//            assertEquals(receivedPriceEvent.isEmpty() , false);
             assertEquals("0", "1");
 
-            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+//            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
             consumer.commitAsync();
 
