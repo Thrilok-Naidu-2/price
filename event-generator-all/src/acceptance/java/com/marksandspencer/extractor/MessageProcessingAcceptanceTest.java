@@ -103,7 +103,6 @@ public class MessageProcessingAcceptanceTest  {
 
     @BeforeAll
     public static void doFirst() {
-        System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
@@ -138,13 +137,12 @@ public class MessageProcessingAcceptanceTest  {
                     continue;
                 }
             }
-            Iterator<ConsumerRecord<String, String>> iterator = receivedPriceEvent.iterator();
-            ConsumerRecord<String, String> consumerRecord = iterator.next();
-            PriceEvent priceEventObj = objectMapper.readValue(consumerRecord.toString(), PriceEvent.class);
+//            Iterator<ConsumerRecord<String, String>> iterator = receivedPriceEvent.iterator();
+//            ConsumerRecord<String, String> consumerRecord = iterator.next();
+//            PriceEvent priceEventObj = objectMapper.readValue(consumerRecord.toString(), PriceEvent.class);
 
 
             assertEquals(receivedPriceEvent.isEmpty() , false);
-            assertEquals(priceEventObj.getId() , "ABS");
             assertEquals("0", "1");
 
             pollKafkaTopicAndAssertEventData(receivedPriceEvent);
