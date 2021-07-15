@@ -137,12 +137,12 @@ public class MessageProcessingAcceptanceTest {
 
             if (receivedPriceEvent.count() == 0) {
                 noRecordsCount++;
-//                if (noRecordsCount > giveUp) {
-//                    break;
-//                } else {
-//                    continue;
-//                }
-//            }
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
+                }
+            }
 //
 
 //            assertEquals(receivedPriceEvent.isEmpty() , false);
@@ -156,7 +156,7 @@ public class MessageProcessingAcceptanceTest {
 
             consumer.close();
         }
-    }
+    
 
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
