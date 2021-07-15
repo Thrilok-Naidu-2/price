@@ -127,8 +127,7 @@ public class MessageProcessingAcceptanceTest  {
                     continue;
                 }
             }
-            assertEquals("1","0");
-            //assertEquals(receivedPriceEvent.isEmpty() , false);
+            assertEquals(receivedPriceEvent.isEmpty() , false);
             //pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
             consumer.commitAsync();
@@ -136,6 +135,7 @@ public class MessageProcessingAcceptanceTest  {
         }
 
         consumer.close();
+        assertEquals("1","0");
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
