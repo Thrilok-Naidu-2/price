@@ -112,9 +112,7 @@ public class PriceFactory {
         priceEvent.setType(TYPE);
         priceEvent.setSubject(SUBJECT);
         com.marksandspencer.extractor.domain.event.Price price = new com.marksandspencer.extractor.domain.event.Price();
-        PriceEvent.Data data = new PriceEvent.Data();
-        data.setPrice(price);
-        priceEvent.setData(data);
+        priceEvent.setData(price);
         return priceEvent;
     }
 }
