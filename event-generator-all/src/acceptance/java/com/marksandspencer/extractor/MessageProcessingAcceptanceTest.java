@@ -114,10 +114,10 @@ public class MessageProcessingAcceptanceTest  {
     @Test
     public void shouldSendPriceEvent() throws Exception {
 
-//        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-//        consumer.subscribe(Collections.singletonList(priceEventTopic));
-//
-//        final String priceEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(priceEventTopic));
+
+        final String priceEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
 //        putMessageOnKafka(topic, priceEvent);
 //        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
 //        Thread.sleep(1000);
