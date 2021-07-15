@@ -127,7 +127,7 @@ public class MessageProcessingAcceptanceTest  {
                 continue;
             }
         }
-        logger.warn("receivedPriceEvent"+receivedPriceEvent);
+        logger.warn("receivedPriceEvent.."+receivedPriceEvent);
         assertEquals(receivedPriceEvent.isEmpty(), false);
         //pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
