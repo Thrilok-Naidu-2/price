@@ -106,7 +106,7 @@ public class MessageProcessingAcceptanceTest  {
 
     @Test
     public void shouldSendPriceEvent() throws Exception {
-try {
+
     Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
     consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
@@ -127,6 +127,7 @@ try {
                 continue;
             }
         }
+        logger.warn("receivedPriceEvent"+receivedPriceEvent)
         assertEquals(receivedPriceEvent.isEmpty(), false);
         //pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
@@ -135,12 +136,10 @@ try {
     }
 
     consumer.close();
-   // assertEquals("1", "0");
+    assertEquals("1", "0");
 }
-catch (Exception e){
-    logger.info("excep" + e);
-}
-    }
+
+
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
         Thread.sleep(5000);
