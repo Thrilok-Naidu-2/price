@@ -111,10 +111,8 @@ public class EventCreationHandler {
                 }
                 String idocNum = fullPrice.getIdoc();
                 logger.info("Generating event for node " + nodeId + ", idoc : " + idocNum);
-                PriceEvent.Data data = new PriceEvent.Data();
-                data.setPrice(fullPrice);
                 priceEvent.setIdoc(idocNum);
-                priceEvent.setData(data);
+                priceEvent.setData(fullPrice);
                 priceEventList.add(priceEvent);
             } else {
 //

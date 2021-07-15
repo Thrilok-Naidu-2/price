@@ -31,7 +31,7 @@ public class KafkaMessageSender {
 	public PriceEvent sendMessage(final PriceEvent priceEvent) throws Exception {
 		try {
 
-			Price price = priceEvent.getData().getPrice();
+			Price price = priceEvent.getData();
 			String nodeId = price.getPriceHierarchy().getNodeId();
 			String assortmentListType = price.getAssortmentListType().value();
 			String level = price.getPriceHierarchy().getLevel().value();
