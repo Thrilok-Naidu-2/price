@@ -20,7 +20,9 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
+
 import static org.hamcrest.Matchers.not;
+
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
@@ -51,8 +53,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @ExtendWith(SpringExtension.class)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration","kafka.nodeId"})
-public class MessageProcessingAcceptanceTest  {
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "kafka.nodeId"})
+public class MessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
 
@@ -126,48 +128,6 @@ public class MessageProcessingAcceptanceTest  {
         putMessageOnKafka(topic, priceEvent);
         priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
-//
-//
-//
-//        final int giveUp = 1;
-//        int noRecordsCount = 0;
-//        while (true) {
-//            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-//
-//            if (receivedPriceEvent.count() == 0) {
-//                noRecordsCount++;
-//                if (noRecordsCount > giveUp) {
-//                    break;
-//                } else {
-//                    continue;
-//                }
-//            }
-//
-
-//            assertEquals(receivedPriceEvent.isEmpty() , false);
-            assertEquals("0", "1");
-
-//            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
-
-            consumer.commitAsync();
-
-//        }
-
-        consumer.close();
-    }
-
-    @Disabled
-    @Test
-    public void shouldNotSendPriceEventForDifferentNode() throws Exception {
-
-        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(priceEventTopic));
-
-        final String priceEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_DIFF_HIER);
-        putMessageOnKafka(topic, priceEvent);
-        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
-
 
 
         final int giveUp = 1;
@@ -177,22 +137,27 @@ public class MessageProcessingAcceptanceTest  {
 
             if (receivedPriceEvent.count() == 0) {
                 noRecordsCount++;
-                if (noRecordsCount > giveUp) {
-                    break;
-                } else {
-                    continue;
-                }
+//                if (noRecordsCount > giveUp) {
+//                    break;
+//                } else {
+//                    continue;
+//                }
+//            }
+//
+
+//            assertEquals(receivedPriceEvent.isEmpty() , false);
+                assertEquals("0", "1");
+
+//            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+
+                consumer.commitAsync();
+
             }
 
-            assertEquals(receivedPriceEvent.isEmpty() , true);
-            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
-
-            consumer.commitAsync();
-
+            consumer.close();
         }
-
-        consumer.close();
     }
+
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
         Thread.sleep(5000);
@@ -200,7 +165,8 @@ public class MessageProcessingAcceptanceTest  {
     }
 
 
-    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPriceEvent) throws
+            InterruptedException, IOException {
         //Assert event is sent when the new message is received
         assertNotNull(receivedPriceEvent.records(new TopicPartition(priceEventTopic, 0)).get(0), "Price Event not sent");
         PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceEventTopic, 0)).get(0).value(), PriceEvent.class);
@@ -218,7 +184,6 @@ public class MessageProcessingAcceptanceTest  {
         assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getPrice().getProductId());
         assertEquals(EXPECTED_IDOC_NO, priceEvent.getIdoc());
     }
-
 
 
     private void testOutputEventSchema(PriceEvent PriceEvent) {
