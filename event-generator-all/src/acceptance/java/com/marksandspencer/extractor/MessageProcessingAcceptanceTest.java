@@ -127,8 +127,9 @@ public class MessageProcessingAcceptanceTest  {
                     continue;
                 }
             }
-            assertEquals(receivedPriceEvent.isEmpty() , false);
-            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+            assertEquals("1","0");
+            //assertEquals(receivedPriceEvent.isEmpty() , false);
+            //pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
             consumer.commitAsync();
 
