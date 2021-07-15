@@ -63,9 +63,9 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
-    private static final String OUTPUT_EVENT_SCHEMA = "product-event-schema.json";
+    private static final String OUTPUT_EVENT_SCHEMA = "price-event-schema.json";
 
-    private static final String INVALID_OUTPUT_EVENT_SAMPLE = "product-event-invalid-sample.json";
+    private static final String INVALID_OUTPUT_EVENT_SAMPLE = "price-event-invalid-sample.json";
 
 
     @RegisterExtension
@@ -78,13 +78,13 @@ public class MessageProcessingAcceptanceTest  {
     private int kafkaTimeout;
 
     @Value("${kafka.dest-event-topic}")
-    private String productOutputEventTopic;
+    private String priceOutputEventTopic;
 
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
 
     @Autowired
-    private Listener productListener;
+    private Listener priceListener;
 
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -108,11 +108,11 @@ public class MessageProcessingAcceptanceTest  {
     public void shouldSendPriceEvent() throws Exception {
 
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(productOutputEventTopic));
+        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
-        final String productInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        putMessageOnKafka(topic, productInputEvent);
-        productListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+        putMessageOnKafka(topic, priceInputEvent);
+        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
         final int giveUp = 1;
@@ -145,8 +145,8 @@ public class MessageProcessingAcceptanceTest  {
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
-        assertNotNull(receivedPriceEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0), "Product Event not sent");
-        PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(productOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
+        assertNotNull(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0), "Product Event not sent");
+        PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
         assertEventData(priceEvent);
 
     }
