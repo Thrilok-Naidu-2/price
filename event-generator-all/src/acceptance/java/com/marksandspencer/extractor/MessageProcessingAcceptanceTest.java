@@ -114,41 +114,41 @@ public class MessageProcessingAcceptanceTest  {
     @Test
     public void shouldSendPriceEvent() throws Exception {
 
-        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(priceEventTopic));
-
-        final String priceEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        putMessageOnKafka(topic, priceEvent);
-        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
-
-
-
-        final int giveUp = 1;
-        int noRecordsCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-
-            if (receivedPriceEvent.count() == 0) {
-                noRecordsCount++;
-                if (noRecordsCount > giveUp) {
-                    break;
-                } else {
-                    continue;
-                }
-            }
-
+//        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+//        consumer.subscribe(Collections.singletonList(priceEventTopic));
+//
+//        final String priceEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+//        putMessageOnKafka(topic, priceEvent);
+//        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+//        Thread.sleep(1000);
+//
+//
+//
+//        final int giveUp = 1;
+//        int noRecordsCount = 0;
+//        while (true) {
+//            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+//
+//            if (receivedPriceEvent.count() == 0) {
+//                noRecordsCount++;
+//                if (noRecordsCount > giveUp) {
+//                    break;
+//                } else {
+//                    continue;
+//                }
+//            }
+//
 
 //            assertEquals(receivedPriceEvent.isEmpty() , false);
             assertEquals("0", "1");
 
 //            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
-            consumer.commitAsync();
+//            consumer.commitAsync();
 
-        }
+//        }
 
-        consumer.close();
+//        consumer.close();
     }
 
     @Disabled
