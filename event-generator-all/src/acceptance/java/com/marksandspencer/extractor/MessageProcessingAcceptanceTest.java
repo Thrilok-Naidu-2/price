@@ -173,7 +173,6 @@ public class MessageProcessingAcceptanceTest  {
     }
 
     @Test
-    @Disabled
     public void testCompareInvalidOutputEventWithValidSchema() {
         final JsonNode invalidEventOutputJson = FileUtils.getJsonFromFile(INVALID_OUTPUT_EVENT_SAMPLE);  // output event without idoc and ID
         assertThat(invalidEventOutputJson.toString(), not(matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA)));
