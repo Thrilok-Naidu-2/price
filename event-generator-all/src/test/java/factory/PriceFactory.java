@@ -3,13 +3,8 @@ package factory;
 
 
 import com.marksandspencer.extractor.domain.PriceEnums;
-import com.marksandspencer.extractor.domain.kafka.PriceInfo;
+import com.marksandspencer.extractor.domain.kafka.*;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
-import com.marksandspencer.extractor.domain.kafka.Price;
-import com.marksandspencer.extractor.domain.kafka.PriceByCurrency;
-import com.marksandspencer.extractor.domain.kafka.PriceByUnitOfPrice;
-import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
-import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.utils.datetime.InstantUtils;
 
 
@@ -68,6 +63,7 @@ public class PriceFactory {
         price.setId(DEFAULT_PRODUCT_ID);
         List<PriceHierarchy> priceHierarchies = new ArrayList<>();
         PriceHierarchy priceHierarchy = new PriceHierarchy();
+        priceHierarchy.setLastUpdated(InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z"));
         priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
         priceHierarchy.setNodeId("1000");
         List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
@@ -84,7 +80,10 @@ public class PriceFactory {
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2020-04-01"));
         priceInfo.setValidTo(LocalDate.parse("9999-12-31"));
-
+        ReconciliationData reconciliationData = new ReconciliationData();
+        reconciliationData.setLastUpdated(InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z"));
+        reconciliationData.setIdocNumber(IDOC_NO);
+        priceInfo.setReconciliationData(reconciliationData);
         List<PriceInfo> priceInfos = new ArrayList<>();
         priceInfos.add(priceInfo);
         priceByCurrency.setVkp0PriceInfoList(priceInfos);
