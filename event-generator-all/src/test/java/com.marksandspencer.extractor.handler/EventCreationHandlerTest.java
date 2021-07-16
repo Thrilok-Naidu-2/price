@@ -55,7 +55,7 @@ public class EventCreationHandlerTest {
 
     @Test
     public void testIfPriceEventIsBuiltFromRawEvent() throws Exception {
-        logger.info("here.."+nodeId);
+        logger.info("here.." + nodeId);
         logger.info("rawpriceevent " + RAW_PRICE_EVENT);
         logger.info("pricefactory" + PriceFactory.class);
         RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
