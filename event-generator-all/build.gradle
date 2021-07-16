@@ -30,6 +30,8 @@ dependencies {
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
     acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
+    acceptanceTestImplementation "io.rest-assured:rest-assured:3.3.0"
+
 
 }
 

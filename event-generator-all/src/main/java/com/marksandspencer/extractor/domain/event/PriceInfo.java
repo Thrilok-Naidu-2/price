@@ -36,12 +36,10 @@ public class PriceInfo {
 
     @JsonProperty
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     private LocalDate validFrom;
 
     @JsonProperty
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
-    @JsonDeserialize(using = CustomLocalDateEpochDeserializer.class)
     private LocalDate validTo;
 
     @JsonProperty
