@@ -3,8 +3,15 @@ package factory;
 
 
 import com.marksandspencer.extractor.domain.PriceEnums;
-import com.marksandspencer.extractor.domain.kafka.*;
+import com.marksandspencer.extractor.domain.kafka.ReconciliationData;
+import com.marksandspencer.extractor.domain.kafka.PriceInfo;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
+import com.marksandspencer.extractor.domain.kafka.Price;
+import com.marksandspencer.extractor.domain.kafka.PriceByCurrency;
+import com.marksandspencer.extractor.domain.kafka.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
+import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
+
 import com.marksandspencer.utils.datetime.InstantUtils;
 
 
