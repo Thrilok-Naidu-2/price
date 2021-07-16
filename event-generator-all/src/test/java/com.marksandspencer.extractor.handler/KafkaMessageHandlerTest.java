@@ -32,6 +32,6 @@ public class KafkaMessageHandlerTest {
         ConsumerRecord<String, String> record = new ConsumerRecord<>("topic", 0, 123L, "key", "value");
         kafkaMessageHandler.process(record);
 
-        verify(eventCreationHandler, times(1)).process(RAW_PRICE_EVENT);
+        verify(eventCreationHandler, times(2)).process(RAW_PRICE_EVENT);
     }
 }
