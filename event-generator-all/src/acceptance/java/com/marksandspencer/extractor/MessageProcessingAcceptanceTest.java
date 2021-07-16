@@ -94,8 +94,6 @@ public class MessageProcessingAcceptanceTest  {
 
     @BeforeAll
     public static void doFirst() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
         System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
