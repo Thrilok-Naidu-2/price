@@ -125,16 +125,14 @@ public class MessageProcessingAcceptanceTest  {
                 continue;
             }
         }
-        logger.warn("receivedPriceEvent.."+receivedPriceEvent);
         assertEquals(receivedPriceEvent.isEmpty(), false);
-        //pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+        pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
         consumer.commitAsync();
 
     }
 
     consumer.close();
-    assertEquals("1", "0");
 }
 
 

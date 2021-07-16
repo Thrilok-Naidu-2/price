@@ -1,7 +1,7 @@
 {
   "operationType": "replace",
   "fullDocument": {
-    "_id": "000000000020059674",
+    "_id": "000000020026058001",
     "assortmentListType": "Foods",
     "createdTimeStamp": 1626278091000,
     "priceHierarchies": [
@@ -25,7 +25,7 @@
                     "reconciliationData": {
                       "lastUpdated": 1626278091000,
                       "messageId": "2f1a0ebc41a311eacb0900001a80b5bf",
-                      "idocNumber": "0000001972484501"
+                      "idocNumber": "0000001973169098"
                     },
                     "conditionType": "RETAIL",
                     "markdownIndicator": false,
@@ -45,7 +45,7 @@
                     "reconciliationData": {
                       "lastUpdated": 1626278091000,
                       "messageId": "2f1a0ebc41a311eacb0900001a80b5bf",
-                      "idocNumber": "0000001972484501"
+                      "idocNumber": "0000001973169098"
                     },
                     "conditionType": "RETAIL",
                     "markdownIndicator": false,
@@ -68,7 +68,7 @@
                     "reconciliationData": {
                       "lastUpdated": 1626278091000,
                       "messageId": "2f1a0ebc41a311eacb0900001a80b5bf",
-                      "idocNumber": "0000001972484501"
+                      "idocNumber": "0000001973169098"
                     },
                     "conditionType": "RETAIL",
                     "markdownIndicator": false,
@@ -88,7 +88,7 @@
                     "reconciliationData": {
                       "lastUpdated": 1626278091000,
                       "messageId": "2f1a0ebc41a311eacb0900001a80b5bf",
-                      "idocNumber": "0000001972484501"
+                      "idocNumber": "0000001973169098"
                     },
                     "conditionType": "RETAIL",
                     "markdownIndicator": false,
@@ -1071,7 +1071,7 @@
     "coll": "price-v2"
   },
   "documentKey": {
-    "_id": "000000000020059674"
+    "_id": "000000020026058001"
   },
   "clusterTime": {
     "$timestamp": {
@@ -1080,6 +1080,6 @@
     }
   },
   "_id": {
-    "_data": "8260EEE2E9000000012B022C0100296E5A1004A8C72584BEE24BCF9B5B823CC6EA9BDD463C5F6964003C303030303030303030303230303539363734000004"
+    "_data": "826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004"
   }
 }
