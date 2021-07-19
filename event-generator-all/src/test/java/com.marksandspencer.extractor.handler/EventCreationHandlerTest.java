@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
+import com.marksandspencer.extractor.processor.ProcessorUtils;
 import factory.PriceFactory;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -48,6 +49,9 @@ public class EventCreationHandlerTest {
     private static final String DATA = "82601BFF15000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303030303630313934393136000004";
 
     private static final String OPERATION_TYPE = "replace";
+
+    private final ProcessorUtils processorUtils = mock(ProcessorUtils.class);
+
 
     @Value("${kafka.nodeId}")
     private String nodeId;
