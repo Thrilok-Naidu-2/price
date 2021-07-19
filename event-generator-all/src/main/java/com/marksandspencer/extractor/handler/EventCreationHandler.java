@@ -46,8 +46,9 @@ public class EventCreationHandler {
     private ProcessorUtils processorUtils;
 
     @Autowired
-    public EventCreationHandler(final KafkaMessageSender kafkaMessageSender) {
+    public EventCreationHandler(final KafkaMessageSender kafkaMessageSender, ProcessorUtils processorUtils) {
         this.kafkaMessageSender = kafkaMessageSender;
+        this.processorUtils = processorUtils;
     }
 
     public void process(final RawPriceEvent rawPriceEvent) {
@@ -87,7 +88,7 @@ public class EventCreationHandler {
     }
 
     private List<PriceEvent> processHierarchies(RawPriceEvent rawPriceEvent, List<PriceEvent> priceEventList, RawPriceEvent.DocumentKey documentKey, Price price, com.marksandspencer.extractor.domain.kafka.PriceHierarchy priceHierarchy) {
-        if (processorUtils.isPriceListToExclude(priceHierarchy)) {
+        if (!processorUtils.isPriceListToExclude(priceHierarchy)) {
             PriceEvent priceEvent = new PriceEvent();
             priceEvent.setDatacontenttype(CONTENT_TYPE);
             priceEvent.setSource(SOURCE);
