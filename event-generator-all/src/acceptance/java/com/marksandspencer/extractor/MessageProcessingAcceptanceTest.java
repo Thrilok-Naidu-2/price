@@ -50,11 +50,15 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
 
+    private static final String SAMPLE_INPUT_EVENT_WITH_MULTIPLE_HIER_UPDATED = "raw-event-sample-multiple-hier.json";
+
     private static final String ID = "826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004";
 
     private static final String EXPECTED_PRODUCT_ID = "000000020026058001";
 
     private static final String EXPECTED_IDOC_NO = "0000001973169098";
+
+    private static final String EXPECTED_IDOC_NO_OTHER_HIER = "0000001972507021";
 
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
@@ -131,6 +135,39 @@ public class MessageProcessingAcceptanceTest  {
 }
 
 
+    @Test
+    public void shouldSendMultiplePriceEvents() throws Exception {
+
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+
+        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_WITH_MULTIPLE_HIER_UPDATED);
+        putMessageOnKafka(topic, priceInputEvent);
+        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
+
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+            if (receivedPriceEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
+                }
+            }
+            assertEquals(receivedPriceEvent.isEmpty(), false);
+            pollKafkaTopicAndAssertEventsData(receivedPriceEvent);
+
+            consumer.commitAsync();
+
+        }
+
+        consumer.close();
+    }
+
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
         Thread.sleep(5000);
@@ -147,9 +184,28 @@ public class MessageProcessingAcceptanceTest  {
     }
 
 
+    private void pollKafkaTopicAndAssertEventsData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
+           PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
+            assertEventData(priceEvent);
+            PriceEvent priceEvent1 = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(1).value(), PriceEvent.class);
+            assertEventData(priceEvent);
+            assertEventDataForAnotherHier(priceEvent1);
+    }
+
+
+
+
     private void assertEventData(PriceEvent priceEvent) {
         testOutputEventSchema(priceEvent);
         assertEquals(ID, priceEvent.getId());
+        assertNotNull(priceEvent.getData());
+        assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getProductId());
+        assertEquals(EXPECTED_IDOC_NO, priceEvent.getIdoc());
+    }
+
+    private void assertEventDataForAnotherHier(PriceEvent priceEvent) {
+        testOutputEventSchema(priceEvent);
+        assertEquals(ID+"-"+"B5", priceEvent.getId());
         assertNotNull(priceEvent.getData());
         assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getProductId());
         assertEquals(EXPECTED_IDOC_NO, priceEvent.getIdoc());
