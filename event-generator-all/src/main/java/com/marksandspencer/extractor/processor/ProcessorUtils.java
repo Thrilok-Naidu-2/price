@@ -11,7 +11,7 @@ public class ProcessorUtils {
     @Autowired
     private MessageFilteringConfig configuration;
 
-    public boolean isPriceListNotToExclude(final PriceHierarchy filteredPriceHierarchy) {
+    public boolean isPriceListToExclude(final PriceHierarchy filteredPriceHierarchy) {
         return !configuration.getExcludedPriceLists().contains(filteredPriceHierarchy.getNodeId());
     }
 
