@@ -32,7 +32,7 @@ public class ProcessorUtilsTest {
 
     private static final String OTHER_RANDOM_PRICE_LIST = "Z250";
 
-    private static final String PRICE_LIST_EXCLUDED = "Z200";
+    private static final String PRICE_LIST_EXCLUDED = "1000";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
