@@ -11,6 +11,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.Arrays;
 import java.util.List;
@@ -31,6 +33,9 @@ public class ProcessorUtilsTest {
     private static final String OTHER_RANDOM_PRICE_LIST = "Z250";
 
     private static final String PRICE_LIST_EXCLUDED = "Z200";
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
 
     @BeforeEach
     public void setUp() {
