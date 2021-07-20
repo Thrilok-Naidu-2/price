@@ -20,6 +20,7 @@ public class ProcessorUtils {
         logger.info("filteredPriceHierarchy.getNodeId()" + filteredPriceHierarchy.getNodeId());
         logger.info("configuration.getExcludedPriceLists().size" + configuration.getExcludedPriceLists().size());
         logger.info("configuration.getExcludedPriceLists().first elem" + configuration.getExcludedPriceLists().get(0));
+        logger.info("configuration.getExcludedPriceLists().contains(filteredPriceHierarchy.getNodeId())"+configuration.getExcludedPriceLists().contains(filteredPriceHierarchy.getNodeId()));
         return !configuration.getExcludedPriceLists().contains(filteredPriceHierarchy.getNodeId());
     }
 
