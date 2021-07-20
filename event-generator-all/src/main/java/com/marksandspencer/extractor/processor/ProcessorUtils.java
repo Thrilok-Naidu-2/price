@@ -18,8 +18,8 @@ public class ProcessorUtils {
 
     public boolean isPriceListToExclude(final PriceHierarchy filteredPriceHierarchy) {
         logger.info("filteredPriceHierarchy.getNodeId()" + filteredPriceHierarchy.getNodeId());
-        logger.info("configuration.getExcludedPriceLists().size"+configuration.getExcludedPriceLists().size());
-        logger.info("configuration.getExcludedPriceLists().first elem"+configuration.getExcludedPriceLists().get(0));
+        logger.info("configuration.getExcludedPriceLists().size" + configuration.getExcludedPriceLists().size());
+        logger.info("configuration.getExcludedPriceLists().first elem" + configuration.getExcludedPriceLists().get(0));
         return !configuration.getExcludedPriceLists().contains(filteredPriceHierarchy.getNodeId());
     }
 
