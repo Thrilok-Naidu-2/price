@@ -88,9 +88,9 @@ public class EventCreationHandler {
     }
 
     private List<PriceEvent> processHierarchies(RawPriceEvent rawPriceEvent, List<PriceEvent> priceEventList, RawPriceEvent.DocumentKey documentKey, Price price, com.marksandspencer.extractor.domain.kafka.PriceHierarchy priceHierarchy) {
-        boolean isPriceListToExclude = processorUtils.isPriceListToExclude(priceHierarchy);
-        logger.info("isPriceListToExclude" + isPriceListToExclude);
-        if (!isPriceListToExclude) {
+        boolean isPriceListNotToExclude = processorUtils.isPriceListNotToExclude(priceHierarchy);
+        logger.info("isPriceListNotToExclude" + isPriceListNotToExclude);
+        if (isPriceListNotToExclude) {
             PriceEvent priceEvent = new PriceEvent();
             priceEvent.setDatacontenttype(CONTENT_TYPE);
             priceEvent.setSource(SOURCE);
