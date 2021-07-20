@@ -70,7 +70,7 @@ public class EventCreationHandlerTest {
 
     @BeforeEach
     public void setUp() {
-        when(processorUtils.isPriceListToExclude(any())).thenReturn(false);
+        when(processorUtils.isPriceListNotToExclude(any())).thenReturn(true);
         RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
 
     }

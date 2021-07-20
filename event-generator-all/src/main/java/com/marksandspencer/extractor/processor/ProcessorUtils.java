@@ -16,7 +16,7 @@ public class ProcessorUtils {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 
-    public boolean isPriceListToExclude(final PriceHierarchy filteredPriceHierarchy) {
+    public boolean isPriceListNotToExclude(final PriceHierarchy filteredPriceHierarchy) {
         logger.info("filteredPriceHierarchy.getNodeId()" + filteredPriceHierarchy.getNodeId());
         logger.info("configuration.getExcludedPriceLists().size" + configuration.getExcludedPriceLists().size());
         logger.info("configuration.getExcludedPriceLists().first elem" + configuration.getExcludedPriceLists().get(0));
