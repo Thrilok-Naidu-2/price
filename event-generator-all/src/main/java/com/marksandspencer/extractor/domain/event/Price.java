@@ -3,11 +3,17 @@ package com.marksandspencer.extractor.domain.event;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.extractor.domain.PriceEnums;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
+@JsonPropertyOrder( {
+        "productId",
+        "assortmentListType",
+        "priceHierarchies",
+})
 public  class Price {
 
     @JsonProperty
