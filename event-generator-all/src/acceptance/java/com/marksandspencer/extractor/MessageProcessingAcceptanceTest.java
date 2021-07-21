@@ -103,7 +103,6 @@ public class MessageProcessingAcceptanceTest  {
     }
 
     @Test
-    @Disabled
     public void shouldSendPriceEvent() throws Exception {
 
     Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
@@ -126,7 +125,6 @@ public class MessageProcessingAcceptanceTest  {
                 continue;
             }
         }
-        logger.info("after event is sent and back in tests");
         assertEquals(receivedPriceEvent.isEmpty(), false);
         pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
