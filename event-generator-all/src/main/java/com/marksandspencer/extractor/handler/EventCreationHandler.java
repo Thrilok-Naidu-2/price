@@ -104,7 +104,7 @@ public class EventCreationHandler {
             com.marksandspencer.extractor.domain.event.Price fullPrice = mapPrice(price, priceEvent, priceHierarchy);
 
             if (fullPrice != null) {
-                String nodeId = fullPrice.getPriceHierarchy().getNodeID();
+                String nodeId = fullPrice.getPriceHierarchy().getNodeId();
                 String level = fullPrice.getPriceHierarchy().getLevel().value();
                 String id = idData.getData() + "-" + nodeId;
                 priceEvent.setId(id);
@@ -139,7 +139,7 @@ public class EventCreationHandler {
 //        if (filteredHierarchy.getNodeId().equals(nodeId)) {
 //		if (price.getCreatedTimeStamp().equals(filteredHierarchy.getLastUpdated())) {
         priceHierarchy.setLevel(filteredHierarchy.getLevel());
-        priceHierarchy.setNodeID(filteredHierarchy.getNodeId());
+        priceHierarchy.setNodeId(filteredHierarchy.getNodeId());
         priceHierarchy.setSapSiteCode(filteredHierarchy.getSapSiteCode());
         final List<PriceByUnitOfPrice> filteredUnitOfPriceList = filteredHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
         PriceByUnitOfPrice filteredUnitOfPrice = new PriceByUnitOfPrice();

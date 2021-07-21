@@ -13,8 +13,8 @@ public class PriceHierarchy {
 	@JsonProperty
 	private PriceEnums.Level level;
 
-	@JsonProperty
-	private String nodeID;
+	@JsonProperty("nodeID")
+	private String nodeId;
 
 	@JsonProperty
 	private String sapSiteCode;
@@ -30,12 +30,12 @@ public class PriceHierarchy {
 		this.level = level;
 	}
 
-	public String getNodeID() {
-		return nodeID;
+	public String getNodeId() {
+		return nodeId;
 	}
 
-	public void setNodeID(final String nodeID) {
-		this.nodeID = nodeID;
+	public void setNodeId(final String nodeId) {
+		this.nodeId = nodeId;
 	}
 
 	public String getSapSiteCode() {
@@ -58,7 +58,7 @@ public class PriceHierarchy {
 	public String toString() {
 		return "PriceHierarchy{"
 				+ "level='" + level + '\''
-				+ "nodeId='" + nodeID + '\''
+				+ "nodeId='" + nodeId + '\''
 				+ "sapSiteCode='" + sapSiteCode + '\''
 				+ "priceByCurrency='" + priceByCurrency + '\''
 				+ '}';
@@ -74,7 +74,7 @@ public class PriceHierarchy {
 
 		return new EqualsBuilder()
 				.append(level, price.level)
-				.append(nodeID, price.nodeID)
+				.append(nodeId, price.nodeId)
 				.append(sapSiteCode, price.sapSiteCode)
 				.append(priceByCurrency, price.getPriceByCurrency())
 				.isEquals();
@@ -84,7 +84,7 @@ public class PriceHierarchy {
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
 				.append(level)
-				.append(nodeID)
+				.append(nodeId)
 				.append(sapSiteCode)
 				.append(priceByCurrency)
 				.toHashCode();
