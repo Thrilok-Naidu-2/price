@@ -126,6 +126,7 @@ public class MessageProcessingAcceptanceTest  {
                 continue;
             }
         }
+        logger.info("after event is sent and back in tests");
         assertEquals(receivedPriceEvent.isEmpty(), false);
         pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
@@ -160,6 +161,7 @@ public class MessageProcessingAcceptanceTest  {
                     continue;
                 }
             }
+            logger.info("after event is sent and back in tests");
             assertEquals(receivedPriceEvent.isEmpty(), false);
             pollKafkaTopicAndAssertEventsData(receivedPriceEvent);
 
@@ -187,7 +189,8 @@ public class MessageProcessingAcceptanceTest  {
 
 
     private void pollKafkaTopicAndAssertEventsData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
-           PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
+            logger.info("pollKafkaTopicAndAssertEventsData");
+            PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
             assertEventData(priceEvent);
             PriceEvent priceEvent1 = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(1).value(), PriceEvent.class);
             assertEventData(priceEvent);
