@@ -12,7 +12,7 @@ import java.util.List;
 @JsonPropertyOrder({
         "currency",
         "priceInfoList"
-})
+        })
 
 public class PriceByCurrency {
 
