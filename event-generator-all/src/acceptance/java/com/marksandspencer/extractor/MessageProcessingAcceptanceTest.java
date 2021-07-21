@@ -200,7 +200,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private void assertEventData(PriceEvent priceEvent) {
         testOutputEventSchema(priceEvent);
-        assertEquals(ID, priceEvent.getId());
+        assertEquals(ID+"-"+"02", priceEvent.getId());
         assertNotNull(priceEvent.getData());
         assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getProductId());
         assertEquals(EXPECTED_IDOC_NO, priceEvent.getIdoc());
