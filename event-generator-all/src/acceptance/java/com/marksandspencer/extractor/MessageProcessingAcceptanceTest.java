@@ -211,7 +211,7 @@ public class MessageProcessingAcceptanceTest  {
         assertEquals(ID+"-"+"B5", priceEvent.getId());
         assertNotNull(priceEvent.getData());
         assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getProductId());
-        assertEquals(EXPECTED_IDOC_NO, priceEvent.getIdoc());
+        assertEquals(EXPECTED_IDOC_NO_OTHER_HIER, priceEvent.getIdoc());
     }
 
 
