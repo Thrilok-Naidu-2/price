@@ -9,12 +9,12 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder( {
+@JsonPropertyOrder({
         "productId",
         "assortmentListType",
         "priceHierarchies",
-})
-public  class Price {
+        })
+public class Price {
 
     @JsonProperty
     private String productId;
