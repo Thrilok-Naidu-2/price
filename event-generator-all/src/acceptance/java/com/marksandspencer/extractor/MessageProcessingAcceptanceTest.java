@@ -14,6 +14,7 @@ import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -102,6 +103,7 @@ public class MessageProcessingAcceptanceTest  {
     }
 
     @Test
+    @Disabled
     public void shouldSendPriceEvent() throws Exception {
 
     Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
