@@ -32,7 +32,7 @@ public class KafkaMessageSender {
 		try {
 
 			Price price = priceEvent.getData();
-			String nodeId = price.getPriceHierarchy().getNodeId();
+			String nodeId = price.getPriceHierarchy().getNodeID();
 			String assortmentListType = price.getAssortmentListType().value();
 			String level = price.getPriceHierarchy().getLevel().value();
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", priceEvent, topic);
