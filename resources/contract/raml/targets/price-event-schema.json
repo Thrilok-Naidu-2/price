@@ -98,12 +98,12 @@
                         "validFrom": {
                           "description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate or I0165 Pricing/Article/UOM/Promotion/ValidFromDate",
                           "type": "string",
-                          "format": "date-time"
+                          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
                         },
                         "validTo": {
                           "description": "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate or I0165 Pricing/Article/UOM/Promotion/ValidToDate",
                           "type": "string",
-                          "format": "date-time"
+                          "pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
                         },
                         "amount": {
                           "description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency",
@@ -112,8 +112,7 @@
                         },
                         "unitQty": {
                           "description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit for the currency",
-                          "type": "string",
-                          "maxLength": 10
+                          "type": "integer"
                         },
                         "averageAmount": {
                           "description": "Only populated for a catchweight product (where the productID in the product service cache defines catchweightType = Catchweight) and where unitOfPrice = KGM. Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/Article/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/Article/UOM/OrderToBaseUnitDenom, to max 2 decimal places",
