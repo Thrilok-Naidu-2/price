@@ -53,6 +53,8 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String SAMPLE_INPUT_EVENT_WITH_MULTIPLE_HIER_UPDATED = "raw-event-sample-multiple-hier.json";
 
+    private static final String SAMPLE_INPUT_EVENT_WITH_ADMIN_PRICE_UPDATED = "raw-event-sample-admin-price.json";
+
     private static final String ID = "826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004";
 
     private static final String EXPECTED_PRODUCT_ID = "000000020026058001";
@@ -162,6 +164,40 @@ public class MessageProcessingAcceptanceTest  {
             logger.info("after event is sent and back in tests");
             assertEquals(receivedPriceEvent.isEmpty(), false);
             pollKafkaTopicAndAssertEventsData(receivedPriceEvent);
+
+            consumer.commitAsync();
+
+        }
+
+        consumer.close();
+    }
+
+    @Test
+    public void shouldNotSendEventForAdminPriceUpdate() throws Exception {
+
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+
+        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_WITH_ADMIN_PRICE_UPDATED);
+        putMessageOnKafka(topic, priceInputEvent);
+        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
+
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+            if (receivedPriceEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
+                }
+            }
+            logger.info("after event is sent and back in tests");
+            assertEquals(receivedPriceEvent.isEmpty(), true);
+//            pollKafkaTopicAndAssertEventsData(receivedPriceEvent);
 
             consumer.commitAsync();
 
