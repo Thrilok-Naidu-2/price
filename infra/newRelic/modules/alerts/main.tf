@@ -103,7 +103,7 @@ resource "newrelic_nrql_alert_condition" "alert" {
   name                           = try( each.value.name, each.key)
   description                    = try( each.value.description, try(each.value.title, "Alert from ${var.service} ${var.application} in ${var.env}"))
   enabled                        = try( each.value.enabled, true)
-  violation_time_limit_seconds   = try( each.value.violation_time_limit, try(each.value.channels[var.env]=="jira"?2592000:300, var.env=="stage"?2592000:300))
+  violation_time_limit_seconds   = try( each.value.violation_time_limit, try(each.value.channels[var.env]=="email"?300:2592000, 2592000))
   value_function                 = try( each.value.value_function,"sum")
 
   fill_option                    = try( each.value.fill_option, "static")
