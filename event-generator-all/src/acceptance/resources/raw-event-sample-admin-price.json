@@ -1,0 +1,93 @@
+{
+  "operationType": "replace",
+  "fullDocument": {
+    "_id": "000000020026058001",
+    "assortmentListType": "ClothingAndHome",
+    "createdTimeStamp": 1626918700434,
+    "priceHierarchies": [
+      {
+        "level": "PRICELIST",
+        "nodeId": "05",
+        "lastUpdated": 1626829200000,
+        "lastUpdatedEs": 1621856195067,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1622246400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1626829200000,
+                      "messageId": "059e2cc936d011e78a8900001a7618f4",
+                      "idocNumber": "0000001688445950"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "30.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1622246400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1626829200000,
+                      "messageId": "059e2cc936d011e78a8900001a7618f4",
+                      "idocNumber": "0000001688445950"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "30.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "adminPrice": {
+      "labelType": "J",
+      "lastUpdatedTimeStamp": 1626918700434
+    }
+  },
+  "ns": {
+    "db": "dev-es-0001",
+    "coll": "retail-price-v1"
+  },
+  "documentKey": {
+    "_id": "000000060121084006"
+  },
+  "clusterTime": {
+    "$timestamp": {
+      "t": 1626965042,
+      "i": 0
+    }
+  },
+  "_id": {
+    "_data": "826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004"
+  }
+}
