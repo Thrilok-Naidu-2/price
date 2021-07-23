@@ -196,7 +196,7 @@ public class MessageProcessingAcceptanceTest  {
                 }
             }
             logger.info("after event is sent and back in tests");
-            assertEquals(receivedPriceEvent.isEmpty(), true);
+            assertEquals(receivedPriceEvent.isEmpty(), false);
 //            pollKafkaTopicAndAssertEventsData(receivedPriceEvent);
 
             consumer.commitAsync();
