@@ -56,6 +56,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
             price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));
             logger.info("***********Price Update *********: {}", productId );
             price.setI0016IdocNumber(i0016IdocNumber);
+            price.setCreatedTimeStamp(Instant.now());
             priceServiceImpl.savePrice(price);
             logger.info("After saving");
         } else {
