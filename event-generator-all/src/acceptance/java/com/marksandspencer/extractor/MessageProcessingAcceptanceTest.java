@@ -18,8 +18,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -87,9 +85,6 @@ public class MessageProcessingAcceptanceTest  {
 
     @Autowired
     private Listener priceListener;
-
-
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final List<RawPriceEvent> messages = new ArrayList<>();
 
@@ -161,7 +156,6 @@ public class MessageProcessingAcceptanceTest  {
                     continue;
                 }
             }
-            logger.info("after event is sent and back in tests");
             assertEquals(receivedPriceEvent.isEmpty(), false);
             pollKafkaTopicAndAssertEventsData(receivedPriceEvent);
 
@@ -190,15 +184,12 @@ public class MessageProcessingAcceptanceTest  {
             if (receivedPriceEvent.count() == 0) {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
+                    assertEquals(receivedPriceEvent.isEmpty(), true);
                     break;
                 } else {
                     continue;
                 }
             }
-            logger.info("after event is sent and back in tests");
-            assertEquals(receivedPriceEvent.isEmpty(), false);
-//            pollKafkaTopicAndAssertEventsData(receivedPriceEvent);
-
             consumer.commitAsync();
 
         }
@@ -223,7 +214,6 @@ public class MessageProcessingAcceptanceTest  {
 
 
     private void pollKafkaTopicAndAssertEventsData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
-            logger.info("pollKafkaTopicAndAssertEventsData");
             PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
             assertEventData(priceEvent);
             PriceEvent priceEvent1 = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(1).value(), PriceEvent.class);

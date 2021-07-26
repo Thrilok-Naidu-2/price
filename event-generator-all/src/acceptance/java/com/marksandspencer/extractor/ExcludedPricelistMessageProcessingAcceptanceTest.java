@@ -17,8 +17,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -50,22 +48,15 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
 
-    private static final String SAMPLE_INPUT_EVENT_WITH_MULTIPLE_HIER_UPDATED = "raw-event-sample-multiple-hier.json";
-
     private static final String ID = "826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004";
 
     private static final String EXPECTED_PRODUCT_ID = "000000020026058001";
 
     private static final String EXPECTED_IDOC_NO = "0000001973169098";
 
-    private static final String EXPECTED_IDOC_NO_OTHER_HIER = "0000001972507021";
-
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
     private static final String OUTPUT_EVENT_SCHEMA = "price-event-schema.json";
-
-    private static final String INVALID_OUTPUT_EVENT_SAMPLE = "price-event-invalid-sample.json";
-
 
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
@@ -85,8 +76,6 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
     @Autowired
     private Listener priceListener;
 
-
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     private final List<RawPriceEvent> messages = new ArrayList<>();
 
@@ -115,18 +104,13 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
         final int giveUp = 1;
         int noRecordsCount = 0;
         while (true) {
-            logger.info("here ..");
             final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-            logger.info("here**");
             if (receivedPriceEvent.count() == 0) {
-                logger.info("here in");
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
-                    logger.info("here break");
                     assertEquals(receivedPriceEvent.isEmpty(), true);
                     break;
                 } else {
-                    logger.info("continue ..");
                     continue;
                 }
             }
@@ -134,7 +118,6 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
            consumer.commitAsync();
 
         }
-        logger.info("receivedPriceEvent....");
 
         consumer.close();
     }
