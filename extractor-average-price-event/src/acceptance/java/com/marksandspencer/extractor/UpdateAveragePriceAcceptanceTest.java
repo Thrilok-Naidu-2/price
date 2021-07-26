@@ -206,7 +206,7 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private void assertPriceUpdateDataLoseWeightEa() throws InterruptedException {
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
-        assertEquals(price.getCreatedTimeStamp(), CREATED_TIMESTAMP);
+        assertNotEquals(price.getCreatedTimeStamp(), CREATED_TIMESTAMP);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), true);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
