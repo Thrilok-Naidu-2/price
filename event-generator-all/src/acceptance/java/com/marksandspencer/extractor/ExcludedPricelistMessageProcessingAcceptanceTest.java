@@ -123,20 +123,15 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
                     logger.info("here break");
-                    assertEquals(receivedPriceEvent.isEmpty(), false);
+                    assertEquals(receivedPriceEvent.isEmpty(), true);
                     break;
                 } else {
                     logger.info("continue ..");
                     continue;
                 }
             }
-            logger.info("here");
-            logger.info("receivedPriceEvent" + receivedPriceEvent);
-            logger.info("receivedPriceEvent" + receivedPriceEvent.toString());
-//            assertEquals(receivedPriceEvent.isEmpty(), false);
-//            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
-            consumer.commitAsync();
+           consumer.commitAsync();
 
         }
         logger.info("receivedPriceEvent....");
