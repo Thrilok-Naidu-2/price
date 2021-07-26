@@ -115,7 +115,9 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
         final int giveUp = 1;
         int noRecordsCount = 0;
         while (true) {
+            logger.info("here ..");
             final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+            logger.info("here**");
             if (receivedPriceEvent.count() == 0) {
                 noRecordsCount++;
                 if (noRecordsCount > giveUp) {
@@ -124,6 +126,7 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
                     continue;
                 }
             }
+            logger.info("here");
             logger.info("receivedPriceEvent" + receivedPriceEvent);
             logger.info("receivedPriceEvent" + receivedPriceEvent.toString());
             assertEquals(receivedPriceEvent.isEmpty(), false);
@@ -132,6 +135,7 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
             consumer.commitAsync();
 
         }
+        logger.info("receivedPriceEvent....");
 
         consumer.close();
     }
