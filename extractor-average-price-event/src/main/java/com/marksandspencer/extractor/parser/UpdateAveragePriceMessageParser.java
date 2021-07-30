@@ -53,10 +53,11 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
         Price price =  priceServiceImpl.getPrice(productId);
 
         if (null != price) {
-            price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));
+            Instant lastUpdated = Instant.now();
+            price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight, lastUpdated));
             logger.info("***********Price Update *********: {}", productId );
             price.setI0016IdocNumber(i0016IdocNumber);
-            price.setCreatedTimeStamp(Instant.now());
+            price.setCreatedTimeStamp(lastUpdated);
             priceServiceImpl.savePrice(price);
             logger.info("After saving");
         } else {
@@ -64,9 +65,9 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
         }
     }
 
-    public void updatePriceHierarchy(PriceHierarchy priceHierarchy, String productId, String catchWeight) {
+    public void updatePriceHierarchy(PriceHierarchy priceHierarchy, String productId, String catchWeight, Instant lastUpdated) {
         priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> updatePriceByUnitOfPriceList(priceByUnitOfPrice, productId, catchWeight));
-
+        priceHierarchy.setLastUpdated(lastUpdated);
     }
 
     public void updatePriceByUnitOfPriceList(PriceByUnitOfPrice priceByUnitOfPrice, String productId, String catchWeight) {

@@ -175,6 +175,7 @@ public class UpdateAveragePriceAcceptanceTest {
         assertEquals(price.getProductId(), PRODUCT_ID);
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertNotEquals(price.getCreatedTimeStamp(), CREATED_TIMESTAMP);
+        assertEquals(price.getCreatedTimeStamp(), price.getPriceHierarchies().get(0).getLastUpdated());
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
