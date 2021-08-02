@@ -132,7 +132,7 @@ public class EventCreationHandler {
         priceHierarchy.setSapSiteCode(filteredHierarchy.getSapSiteCode());
         final List<PriceByUnitOfPrice> filteredUnitOfPriceList = filteredHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
         if (!filteredUnitOfPriceList.isEmpty()) {
-            PriceByUnitOfPrice  filteredUnitOfPrice = filteredUnitOfPriceList.get(0);
+            PriceByUnitOfPrice filteredUnitOfPrice = filteredUnitOfPriceList.get(0);
 
 
             List<PriceByCurrency> priceByCurrencyList = filteredUnitOfPrice.getPriceByCurrency();
@@ -178,8 +178,7 @@ public class EventCreationHandler {
             fullPrice.setPriceHierarchy(priceHierarchy);
             fullPrice.setIdoc(triggeredIdoc);
             return fullPrice;
-        }
-        else
+        } else
             return null;
     }
 
