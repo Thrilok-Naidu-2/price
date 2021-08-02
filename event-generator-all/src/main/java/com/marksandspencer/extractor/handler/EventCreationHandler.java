@@ -178,8 +178,9 @@ public class EventCreationHandler {
             fullPrice.setPriceHierarchy(priceHierarchy);
             fullPrice.setIdoc(triggeredIdoc);
             return fullPrice;
-        } else
+        } else {
             return null;
+        }
     }
 
     private List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> getFilteredHierarchies(Price price) {
