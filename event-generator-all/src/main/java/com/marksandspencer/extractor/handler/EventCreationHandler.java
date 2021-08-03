@@ -179,6 +179,7 @@ public class EventCreationHandler {
             fullPrice.setIdoc(triggeredIdoc);
             return fullPrice;
         } else {
+            logger.info("No active uom");
             return null;
         }
     }
