@@ -64,12 +64,20 @@ cache:
 
 management:
   endpoint:
+    prometheus:
+      enabled: true
     health:
       show-details: always
       enabled: true
   endpoints:
+    enabled-by-default: false
     web:
       base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled
+      exposure:
+        include: prometheus, health
 
 ---
 spring:
