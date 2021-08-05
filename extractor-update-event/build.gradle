@@ -17,9 +17,14 @@ jar {
 }
 
 dependencies {
-    implementation "com.marksandspencer:common-extractor-events:1.0.19"
+    implementation "org.apache.commons:commons-lang3"
+    implementation "org.springframework.kafka:spring-kafka"
+    implementation "com.marksandspencer:common-extractor-events:1.0.22"
+
+    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
     acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
+    acceptanceTestImplementation "com.marksandspencer:common-utils:1.5.1"
     
 }
 bootRun {
