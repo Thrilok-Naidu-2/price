@@ -45,13 +45,13 @@ spec:
   providesApis:
     - price-webservice
     # - price-dataextract-openapi
-    - price-events-asyncapi
+    - price-events
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
   name: price-webservice
-  description: The Price Webservice API
+  description: Definitions, schema and onboarding for Price REST APIs.
 spec:
   type: openapi
   lifecycle: production
@@ -63,13 +63,13 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
-  name: price-events-asyncapi
-  description: AsnycApi (Events) definitions, schema and onboarding for Price change events.
+  name: price-events
+  description: Definitions, schema and onboarding for Price change events.
   tags:
     - events-schema
 spec:
   type: asyncapi
-  lifecycle: experimental
+  lifecycle: production
   owner: Data-Services
   system: price
   definition:
