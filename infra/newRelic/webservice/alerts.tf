@@ -8,7 +8,7 @@ locals {
     }
     "ERROR at webservice" = {
       title = "ERROR at webservice"
-      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' SINCE 1 week ago TIMESERIES"
+      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND message != 'Unexpected error occurred in scheduled task' SINCE 1 week ago TIMESERIES"
     }
 
   }
