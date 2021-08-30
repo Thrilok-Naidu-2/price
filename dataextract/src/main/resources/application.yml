@@ -6,7 +6,6 @@ price:
   dataExtractStatusCheckInterval: 180
   numberOfThreads: 50
 security:
-  ignored: /metrics
   azureConn: false
 spring:
   data:
@@ -16,11 +15,12 @@ spring:
       retailCollectionName: Price_v6
       wholesaleCollectionName: Price_wholesale_v2
       CostPriceCollectionName: Price_Cost
+      dataExtractStatusCollectionName: DataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
   config:
     import: optional:classpath:application-credentials.yml
 
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
@@ -32,12 +32,35 @@ spring:
 
 management:
   endpoint:
+    prometheus:
+      enabled: true
     health:
       show-details: always
       enabled: true
   endpoints:
+    enabled-by-default: false
+    #Don’t need to explicitly exclude exposure for JMX here as ‘enabled-by-default‘ is set to false. It disables all endpoints entirely from the application context,
+    #we have enabled only prometheus which is not applicable for JMX. But kept the configuration to show possible config options.
+    #For more info ref: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#production-ready-endpoints-enabling-endpoints
+    jmx:
+      exposure:
+        exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/prices/dex
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
+      exposure:
+        include: prometheus, health
+
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/prices/dex/v1
+    openApi:
+      v3:
+        path: /api/prices/dex/v1/api-docs
 
 logging:
   level.root: ERROR
@@ -61,12 +84,12 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: esdevdataextractblob
+      accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
       parallelExtract:
         storageAccessPolicyName: parallelPriceExtractSasPolicy
-        containerName:  priceaciextracts
+        containerName:  pricedevextracts
         blobName: priceextract.json
         blobNameZipped: priceextract.json.gz
 
@@ -81,12 +104,12 @@ eventhub:
 dataextract:
   kubernetes:
     podName: price-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.142
+    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.4
     service:  price-service
-    namespace:  centralservices
-    configFileName: dev-kubeconfig.yaml
+    namespace:  esi-dev
+    configFileName: dev-esi-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
-    
+
 kafka:
   maxrequest-size: 1048576
   acks: 1
@@ -127,8 +150,8 @@ storage:
 
 dataextract:
   kubernetes:
-    namespace:  centralservices
-    configFileName: dev-kubeconfig.yaml
+    namespace:  esi-dev
+    configFileName: dev-esi-kubeconfig.yaml
 
 ---
 spring:

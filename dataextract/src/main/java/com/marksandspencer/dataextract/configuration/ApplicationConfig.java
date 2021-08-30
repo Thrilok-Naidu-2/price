@@ -23,6 +23,9 @@ public class ApplicationConfig {
     @Value("${spring.data.mongodb.wholesaleCollectionName}")
     private String wholesaleCollectionName;
 
+    @Value("${spring.data.mongodb.dataExtractStatusCollectionName}")
+    private String dataExtractStatusCollectionName;
+
     @Value("${price.uuid.key:x-transaction-id}")
     private String appUuidKey;
 
@@ -72,6 +75,10 @@ public class ApplicationConfig {
 
     public void setWholesaleCollectionName(String wholesaleCollectionName) {
         this.wholesaleCollectionName = wholesaleCollectionName;
+    }
+
+    public String getDataExtractStatusCollectionName() {
+        return dataExtractStatusCollectionName;
     }
 
     public void setCostPriceCollectionName(String costPriceCollectionName) {

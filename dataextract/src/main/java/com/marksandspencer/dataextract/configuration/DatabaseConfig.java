@@ -26,6 +26,9 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.CostPriceCollectionName}")
     private String CostPriceCollectionName;
 
+    @Value("${spring.data.mongodb.dataExtractStatusCollectionName}")
+    private String dataExtractStatusCollectionName;
+
     @Value("${spring.data.mongodb.username:#{null}}")
     private String dbUsername;
 
@@ -72,6 +75,10 @@ public class DatabaseConfig {
             this.uri = "mongodb+srv://" + getDbUsername() + ":" + getDbPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
 
         }
+    }
+
+    public String getDataExtractStatusCollectionName() {
+        return dataExtractStatusCollectionName;
     }
 
     public String getDbUsername() {
