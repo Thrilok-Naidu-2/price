@@ -107,7 +107,7 @@ dataextract:
     image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.4
     service:  price-service
     namespace:  esi-dev
-    configFileName: dev-esi-kubeconfig.yaml
+    configFileName: esi-dev-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
 
 kafka:
@@ -151,7 +151,7 @@ storage:
 dataextract:
   kubernetes:
     namespace:  esi-dev
-    configFileName: dev-esi-kubeconfig.yaml
+    configFileName: esi-dev-kubeconfig.yaml
 
 ---
 spring:
