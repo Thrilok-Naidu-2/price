@@ -6,8 +6,8 @@ security:
   ignored: /metrics
   azureConn: false
 spring:
-  profiles:
-    include: credentials
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost
@@ -41,16 +41,26 @@ server:
 
 management:
   endpoint:
+    prometheus:
+      enabled: true
     health:
       show-details: always
       enabled: true
   endpoints:
+    enabled-by-default: false
     web:
       base-path: /
+      path-mapping:
+        prometheus: metrics
+      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled
+      exposure:
+        include: prometheus, health
 
 ---
 spring:
-  profiles: acceptanceTest
+  config:
+    activate:
+      on-profile: acceptanceTest
   data:
     mongodb:
   artemis:
@@ -62,7 +72,9 @@ spring:
 
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       #host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017

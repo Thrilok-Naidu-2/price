@@ -1,0 +1,5 @@
+price-web-service                           = "ES Price Webservice Service"
+price-jms-service                           = "ES Price Jmsbridge Service"
+price-dex-service                           = "ES Price Dataextract Service"
+price-ext-service                           = "ES Price Extractor Service"
+price-extractor-average-price-event-service = "ES Price Extractor-average-price-event Service"

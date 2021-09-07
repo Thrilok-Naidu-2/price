@@ -114,7 +114,7 @@ public class OutOfSequencePriceFactory {
 		price.setCreatedTimeStamp(createdTimestamp);
 		price.setProductId(productId);
 		price.setPriceHierarchies(Arrays.asList(priceHierarchies));
-
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 		return price;
 	}
 

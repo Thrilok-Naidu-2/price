@@ -10,6 +10,9 @@ public class PriceConstants {
 
 	public static final Map<String, PriceEnums.ConditionType> conditionTypeMap;
 
+	public static final Map<String, PriceEnums.AssortmentListType> assortmentListTypeMap;
+
+
 	public static final String CURRENCY_GBP = "GBP";
 
 	static {
@@ -19,6 +22,14 @@ public class PriceConstants {
 		conditionType.put("ZMSP", PriceEnums.ConditionType.MinPrice);
 
 		conditionTypeMap = Collections.unmodifiableMap(conditionType);
+
+		final Map<String, PriceEnums.AssortmentListType> assortmentListType = new HashMap<String, PriceEnums.AssortmentListType>();
+
+		assortmentListType.put("A", PriceEnums.AssortmentListType.ClothingAndHome);
+		assortmentListType.put("B", PriceEnums.AssortmentListType.Foods);
+		assortmentListType.put("C", PriceEnums.AssortmentListType.Outlet);
+
+		assortmentListTypeMap = Collections.unmodifiableMap(assortmentListType);
 	}
 
 }

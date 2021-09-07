@@ -1,0 +1,33 @@
+{
+  "datacontenttype": "application/json",
+  "source": "/api/prices/v1",
+  "specversion": "1.0",
+  "subject": "/api/prices/v1/retailPrice/000000020026058001/ORGANISATION/1000",
+  "time": "2021-03-15T07:39:19Z",
+  "type": "enterpriseservices.price.all",
+  "data": {
+    "productId": "000000000021124538",
+    "assortmentListType": "ClothingAndHome",
+    "priceHierarchy": {
+      "level": "ORGANISATION",
+      "nodeId": "1000",
+      "sapSiteCode": null,
+      "priceByCurrency": [
+        {
+          "currency": "GBP",
+          "priceInfoList": [
+            {
+              "validFrom": "2017-12-07",
+              "validTo": "9999-12-31",
+              "markdownIndicator": false,
+              "conditionType": "RETAIL",
+              "conditionTypeSap": "VKP0",
+              "amount": "20.00",
+              "unitQty": 1
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

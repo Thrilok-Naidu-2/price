@@ -1,8 +1,8 @@
 package factory;
 
 
-
 import com.marksandspencer.extractor.domain.PriceEnums;
+import com.marksandspencer.extractor.domain.kafka.ReconciliationData;
 import com.marksandspencer.extractor.domain.kafka.PriceInfo;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.Price;
@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.domain.kafka.PriceByCurrency;
 import com.marksandspencer.extractor.domain.kafka.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
+
 import com.marksandspencer.utils.datetime.InstantUtils;
 
 
@@ -40,6 +41,10 @@ public class PriceFactory {
 
     private static final String TYPE = "enterpriseservices.price.all";
 
+    public static final Instant LAST_UPDATED = InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z");
+
+    public static final PriceEnums.Level ORGANISATION = PriceEnums.Level.ORGANISATION;
+
 
     public static RawPriceEvent buildRawPriceEvent() {
         RawPriceEvent rawPriceEvent = new RawPriceEvent();
@@ -67,9 +72,17 @@ public class PriceFactory {
         price.setCreatedTimeStamp(InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z"));
         price.setId(DEFAULT_PRODUCT_ID);
         List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        PriceHierarchy priceHierarchy = getPriceHierarchy(ORGANISATION, "1000");
+        priceHierarchies.add(priceHierarchy);
+        price.setPriceHierarchies(priceHierarchies);
+        return price;
+    }
+
+    public static PriceHierarchy getPriceHierarchy(PriceEnums.Level level, String nodeId) {
         PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setLevel(PriceEnums.Level.ORGANISATION);
-        priceHierarchy.setNodeId("1000");
+        priceHierarchy.setLastUpdated(LAST_UPDATED);
+        priceHierarchy.setLevel(level);
+        priceHierarchy.setNodeId(nodeId);
         List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
         PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
         priceByUnitOfPrice.setActive(true);
@@ -84,7 +97,10 @@ public class PriceFactory {
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2020-04-01"));
         priceInfo.setValidTo(LocalDate.parse("9999-12-31"));
-
+        ReconciliationData reconciliationData = new ReconciliationData();
+        reconciliationData.setLastUpdated(InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z"));
+        reconciliationData.setIdocNumber(IDOC_NO);
+        priceInfo.setReconciliationData(reconciliationData);
         List<PriceInfo> priceInfos = new ArrayList<>();
         priceInfos.add(priceInfo);
         priceByCurrency.setVkp0PriceInfoList(priceInfos);
@@ -94,11 +110,8 @@ public class PriceFactory {
         priceByUnitOfPrice.setPriceByCurrency(priceByCurrencies);
         priceByUnitOfPrices.add(priceByUnitOfPrice);
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPrices);
-        priceHierarchies.add(priceHierarchy);
-        price.setPriceHierarchies(priceHierarchies);
-        return price;
+        return priceHierarchy;
     }
-
 
     public static PriceEvent buildPriceEvent() {
         PriceEvent priceEvent = new PriceEvent();
@@ -112,9 +125,7 @@ public class PriceFactory {
         priceEvent.setType(TYPE);
         priceEvent.setSubject(SUBJECT);
         com.marksandspencer.extractor.domain.event.Price price = new com.marksandspencer.extractor.domain.event.Price();
-        PriceEvent.Data data = new PriceEvent.Data();
-        data.setPrice(price);
-        priceEvent.setData(data);
+        priceEvent.setData(price);
         return priceEvent;
     }
 }

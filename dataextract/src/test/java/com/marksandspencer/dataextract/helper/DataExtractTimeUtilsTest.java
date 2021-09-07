@@ -12,10 +12,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertEquals;
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.lenient;
 
 @ExtendWith(MockitoExtension.class)
 public class DataExtractTimeUtilsTest {
@@ -42,8 +42,8 @@ public class DataExtractTimeUtilsTest {
 
     @BeforeEach
     public void setup() {
-        when(processingConfig.getExtractInterval()).thenReturn(EXTRACT_INTERVAL);
-        when(processingConfig.getEstimatedTimeToCreateInSec()).thenReturn(TIME_TO_CREATE_SEC);
+        lenient().when(processingConfig.getExtractInterval()).thenReturn(EXTRACT_INTERVAL);
+        lenient().when(processingConfig.getEstimatedTimeToCreateInSec()).thenReturn(TIME_TO_CREATE_SEC);
     }
 
     @Test

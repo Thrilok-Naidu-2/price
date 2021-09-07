@@ -10,6 +10,7 @@ import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
+import org.json.JSONException;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,7 +78,7 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
     }
 
 
-    protected void assertContentValues(String blobContent) throws IOException {
+    protected void assertContentValues(String blobContent) throws IOException, JSONException {
         ObjectMapper mapper = new ObjectMapper();
 
         com.marksandspencer.dataextract.domain.mapper.objects.Price[] prices =
@@ -90,7 +91,7 @@ public class ParallelPriceRetailDataextractIntegrationTest extends AbstractParal
         JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
     }
 
-    protected void assertActualIsExpected(String blobContent) throws IOException {
+    protected void assertActualIsExpected(String blobContent) throws IOException, JSONException {
         String expected = FileUtils.getJsonFromFile(getExpectedJsonPath()).toString();
         JSONAssert.assertEquals(expected, blobContent, JSONCompareMode.NON_EXTENSIBLE);
     }

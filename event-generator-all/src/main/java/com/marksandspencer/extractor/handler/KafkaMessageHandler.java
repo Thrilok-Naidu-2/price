@@ -39,5 +39,7 @@ public class KafkaMessageHandler {
     public void process(final RawPriceEvent message) {
         logger.info("Processing message.");
         eventCreationHandler.process(message);
+
     }
+
 }

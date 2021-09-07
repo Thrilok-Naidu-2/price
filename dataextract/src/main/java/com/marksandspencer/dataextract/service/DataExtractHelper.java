@@ -36,7 +36,7 @@ public class DataExtractHelper {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
-                     final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
+                             final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
         this.statusHelper = statusHelper ;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
@@ -72,6 +72,7 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
         kubeEnvironmentVariable.put("maxConnectionIdleTimeInMs", String.valueOf(databaseConfig.getMaxConnectionIdleTimeInMs()));
         kubeEnvironmentVariable.put("collection", collectionName);
+        kubeEnvironmentVariable.put("dataExtractStatusCollection", databaseConfig.getDataExtractStatusCollectionName());
 
         kubeEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
         kubeEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());

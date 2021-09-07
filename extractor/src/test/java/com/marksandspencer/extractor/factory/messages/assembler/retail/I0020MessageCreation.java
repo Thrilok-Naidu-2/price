@@ -61,6 +61,7 @@ public class I0020MessageCreation {
 		final List<I0020Message.AssortmentList> assortmentLists = new ArrayList<>();
 		final I0020Message.AssortmentList assortmentList = new I0020Message.AssortmentList();
 		assortmentList.setArticleNo(articleNo);
+		assortmentList.setAssortmentListType(PriceValues.ASSORTMENT_LIST_TYPE_C_AND_H);
 		assortmentList.setSiteNo(siteNo);
 		assortmentList.setBaseUom(baseUom.toString());
 		assortmentList.setUoms(uomList);

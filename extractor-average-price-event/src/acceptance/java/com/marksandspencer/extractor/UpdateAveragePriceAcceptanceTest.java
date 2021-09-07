@@ -1,14 +1,15 @@
 package com.marksandspencer.extractor;
 
 
-import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.CacheFactory;
 import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractorevents.kafka.GenericListener;
+import com.marksandspencer.utils.datetime.InstantUtils;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.repository.BuomValuesCacheRepository;
@@ -26,9 +27,11 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.time.Instant;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -81,6 +84,7 @@ public class UpdateAveragePriceAcceptanceTest {
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_EXTENSION = new MongoContainerExtension();
 
+    private static final Instant CREATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2021-07-01T07:01:13Z");
 
 
     @BeforeAll
@@ -94,7 +98,7 @@ public class UpdateAveragePriceAcceptanceTest {
     @BeforeEach
     public void setUpBeforeTest() throws Exception {
         bumValuesCacheRepository.saveAll(CacheFactory.createBuomValuesCache());
-        cacheLoader.refreshBumValuesCache();
+        cacheLoader.refreshBuomValuesCache();
     }
 
 
@@ -170,6 +174,8 @@ public class UpdateAveragePriceAcceptanceTest {
     private void assertPriceUpdateDataCatchWeight() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
+        assertNotEquals(price.getCreatedTimeStamp(), CREATED_TIMESTAMP);
+        assertEquals(price.getCreatedTimeStamp(), price.getPriceHierarchies().get(0).getLastUpdated());
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
@@ -179,6 +185,7 @@ public class UpdateAveragePriceAcceptanceTest {
     private void assertPriceUpdateDataLoseWeightKgm() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID);
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
+        assertNotEquals(price.getCreatedTimeStamp(), CREATED_TIMESTAMP);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
@@ -189,6 +196,7 @@ public class UpdateAveragePriceAcceptanceTest {
     private void assertPriceUpdateDataLoseWeightLtr() throws InterruptedException {
         assertEquals(price.getProductId(), PRODUCT_ID2);
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
+        assertNotEquals(price.getCreatedTimeStamp(), CREATED_TIMESTAMP);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), false);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
@@ -199,6 +207,7 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private void assertPriceUpdateDataLoseWeightEa() throws InterruptedException {
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
+        assertNotEquals(price.getCreatedTimeStamp(), CREATED_TIMESTAMP);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).getUnitOfPrice(), PriceEnums.UnitOfPrice.EA);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(1).isActive(), true);
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);

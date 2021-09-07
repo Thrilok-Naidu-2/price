@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.kafka;
 
+import com.marksandspencer.extractor.domain.event.Price;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import org.apache.kafka.clients.producer.KafkaProducer;
 import org.apache.kafka.clients.producer.ProducerRecord;
@@ -29,8 +30,17 @@ public class KafkaMessageSender {
 
 	public PriceEvent sendMessage(final PriceEvent priceEvent) throws Exception {
 		try {
+
+			Price price = priceEvent.getData();
+			String nodeId = price.getPriceHierarchy().getNodeId();
+			String assortmentListType = price.getAssortmentListType().value();
+			String level = price.getPriceHierarchy().getLevel().value();
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", priceEvent, topic);
-			Future<RecordMetadata> record = kafkaProducer.send(new ProducerRecord(topic, priceEvent));
+			ProducerRecord producerRecord = new ProducerRecord(topic, priceEvent);
+			producerRecord.headers().add("nodeId", nodeId.getBytes());
+			producerRecord.headers().add("level", level.getBytes());
+			producerRecord.headers().add("assortmentListType", assortmentListType.getBytes());
+			Future<RecordMetadata> record = kafkaProducer.send(producerRecord);
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
 			kafkaProducer.flush();

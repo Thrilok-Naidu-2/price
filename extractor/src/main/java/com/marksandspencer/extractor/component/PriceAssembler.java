@@ -46,6 +46,7 @@ public class PriceAssembler {
 		Price mergedPrice = new Price();
 		mergedPrice.setCreatedTimeStamp(price.getCreatedTimeStamp());
 		mergedPrice.setProductId(price.getProductId());
+		mergedPrice.setAssortmentListType(price.getAssortmentListType());
 		mergedPrice.setPriceHierarchies(mergedPriceHierarchies);
 		return mergedPrice;
 	}
@@ -166,6 +167,7 @@ public class PriceAssembler {
 		Price price = new Price();
 		price.setCreatedTimeStamp(createdTimestamp);
 		price.setProductId(newPrice.getProductId());
+		price.setAssortmentListType(newPrice.getAssortmentListType());
 		price.setPriceHierarchies(createPriceHierarchy(priceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));
 		return price;
 	}

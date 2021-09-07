@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.configuration.MessageFilteringConfig;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
@@ -12,6 +13,7 @@ import java.util.Arrays;
 
 import static org.mockito.Mockito.when;
 
+@Disabled
 @TestPropertySource(properties = {
         "kafka.listeningInterface=i2789"
         })

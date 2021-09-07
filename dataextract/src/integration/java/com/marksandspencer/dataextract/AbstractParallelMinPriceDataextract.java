@@ -7,6 +7,7 @@ import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 
 import org.apache.http.HttpStatus;
+import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.server.LocalServerPort;
@@ -91,7 +92,7 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
     }
 
     @Test
-    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException {
+    public void shouldProvideValidZippedBlobUrlInCompletedMessage() throws IOException, JSONException {
         parallelPriceIntegrationTestHelper.givenFirstExtract(extractName);
         parallelPriceIntegrationTestHelper.startExtraction(minPriceRequestUrl);
         parallelPriceIntegrationTestHelper.waitForCompletion(extractName);
@@ -106,7 +107,7 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
         assertContentValues(blobContent);
     }
 
-    protected abstract void assertContentValues(String blobContent);
+    protected abstract void assertContentValues(String blobContent) throws JSONException;
 
     protected abstract void assertContentValues(ValidatableResponse blobContent);
 

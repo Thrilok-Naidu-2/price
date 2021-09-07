@@ -1,0 +1,1655 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Api Documentation",
+    "description": "Api Documentation",
+    "termsOfService": "urn:tos",
+    "contact": {},
+    "license": {
+      "name": "Apache 2.0",
+      "url": "http://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "version": "1.0"
+  },
+  "servers": [
+    {
+      "url": "https://price-service-stage-eun.ies.apps.mnscorpdev.net:443",
+      "description": "Inferred Url"
+    }
+  ],
+  "tags": [
+    {
+      "name": "admin-price-controller",
+      "description": "Admin Price Controller"
+    },
+    {
+      "name": "cache-controller",
+      "description": "Cache Controller"
+    },
+    {
+      "name": "price-controller",
+      "description": "Price Controller"
+    },
+    {
+      "name": "wholesale-price-controller",
+      "description": "Wholesale Price Controller"
+    }
+  ],
+  "paths": {
+    "/api/prices/v1/admin/labelType/{productId}": {
+      "post": {
+        "tags": [
+          "admin-price-controller"
+        ],
+        "summary": "updateLabelType",
+        "operationId": "updateLabelTypeUsingPOST",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "productId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabelTypeWrapper"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/admin/{productId}": {
+      "get": {
+        "tags": [
+          "admin-price-controller"
+        ],
+        "summary": "getAdminPriceByProductId",
+        "operationId": "getAdminPriceByProductIdUsingGET",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "productId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPrice"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/cache/refresh": {
+      "put": {
+        "tags": [
+          "cache-controller"
+        ],
+        "summary": "refresh",
+        "operationId": "refreshUsingPUT",
+        "parameters": [
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/currentRetailPrice/{level}/{nodeId}": {
+      "post": {
+        "tags": [
+          "price-controller"
+        ],
+        "summary": "getLastRetailPriceByProductId",
+        "operationId": "getLastRetailPriceByProductIdUsingPOST",
+        "parameters": [
+          {
+            "name": "level",
+            "in": "path",
+            "description": "level",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANISATION",
+                "PRICELIST",
+                "STORE"
+              ]
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "nodeId",
+            "in": "path",
+            "description": "nodeId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "description": "date",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "lastRetailPrice",
+            "in": "query",
+            "description": "lastRetailPrice",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductIds"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/currentRetailPrice/{productId}/{nodeId}": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "summary": "getCurrentPriceByProductId",
+        "operationId": "getCurrentPriceByProductIdUsingGET",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "productId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "nodeId",
+            "in": "path",
+            "description": "nodeId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "description": "date",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "lastRetailPrice",
+            "in": "query",
+            "description": "lastRetailPrice",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/futurePriceByStartDate/{assortmentListType}/{level}/{nodeId}": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "summary": "getFuturePriceByStartDate",
+        "operationId": "getFuturePriceByStartDateUsingGET",
+        "parameters": [
+          {
+            "name": "assortmentListType",
+            "in": "path",
+            "description": "assortmentListType",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ClothingAndHome",
+                "Foods",
+                "Outlet"
+              ]
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Results page you want to retrieve (0..N)",
+            "required": false
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "paged",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Number of records per page.",
+            "required": false
+          },
+          {
+            "name": "sort.sorted",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sort.unsorted",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "unpaged",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "level",
+            "in": "path",
+            "description": "level",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANISATION",
+                "PRICELIST",
+                "STORE"
+              ]
+            }
+          },
+          {
+            "name": "nodeId",
+            "in": "path",
+            "description": "nodeId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "startDate",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "endDate",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/minPrice/{productId}/{level}/{nodeId}": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "summary": "getMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy",
+        "operationId": "getMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchyUsingGET",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "productId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "level",
+            "in": "path",
+            "description": "level",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANISATION",
+                "PRICELIST",
+                "STORE"
+              ]
+            }
+          },
+          {
+            "name": "nodeId",
+            "in": "path",
+            "description": "nodeId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "startDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "endDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/priceListByLastUpdatedDate": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "summary": "getPriceListByLastUpdatedDate",
+        "operationId": "getPriceListByLastUpdatedDateUsingGET",
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Results page you want to retrieve (0..N)",
+            "required": false
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "paged",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Number of records per page.",
+            "required": false
+          },
+          {
+            "name": "sort.sorted",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sort.unsorted",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "unpaged",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "updatedFromDate",
+            "in": "query",
+            "description": "updatedFromDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "updatedToDate",
+            "in": "query",
+            "description": "updatedToDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/priceListByStartDate/{level}/{nodeId}": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "summary": "getPriceListByStartDate",
+        "operationId": "getPriceListByStartDateUsingGET",
+        "parameters": [
+          {
+            "name": "level",
+            "in": "path",
+            "description": "level",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANISATION",
+                "PRICELIST",
+                "STORE"
+              ]
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Results page you want to retrieve (0..N)",
+            "required": false
+          },
+          {
+            "name": "pageNumber",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "paged",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "Number of records per page.",
+            "required": false
+          },
+          {
+            "name": "sort.sorted",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sort.unsorted",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "unpaged",
+            "in": "query",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "nodeId",
+            "in": "path",
+            "description": "nodeId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "startDate",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "endDate",
+            "required": true,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/retailPrice/{level}/{nodeId}": {
+      "post": {
+        "tags": [
+          "price-controller"
+        ],
+        "summary": "getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy",
+        "operationId": "getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchyUsingPOST",
+        "parameters": [
+          {
+            "name": "level",
+            "in": "path",
+            "description": "level",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANISATION",
+                "PRICELIST",
+                "STORE"
+              ]
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "nodeId",
+            "in": "path",
+            "description": "nodeId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "startDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "endDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "lastRetailPrice",
+            "in": "query",
+            "description": "lastRetailPrice",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductIds"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/retailPrice/{productId}/{level}/{nodeId}": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "summary": "getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy",
+        "operationId": "getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchyUsingGET",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "productId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "level",
+            "in": "path",
+            "description": "level",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANISATION",
+                "PRICELIST",
+                "STORE"
+              ]
+            }
+          },
+          {
+            "name": "nodeId",
+            "in": "path",
+            "description": "nodeId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "startDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "endDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/{productId}": {
+      "get": {
+        "tags": [
+          "price-controller"
+        ],
+        "summary": "getPriceByProductId",
+        "operationId": "getPriceByProductIdUsingGET",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "productId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Price"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/wholesalePrice/{level}/{nodeId}": {
+      "post": {
+        "tags": [
+          "wholesale-price-controller"
+        ],
+        "summary": "getWholesalePriceByProductIdsAndNodeId",
+        "operationId": "getWholesalePriceByProductIdsAndNodeIdUsingPOST",
+        "parameters": [
+          {
+            "name": "level",
+            "in": "path",
+            "description": "level",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANISATION",
+                "PRICELIST",
+                "STORE"
+              ]
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "nodeId",
+            "in": "path",
+            "description": "nodeId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "startDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "endDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductIds"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
+    "/api/prices/v1/wholesalePrice/{productId}/{level}/{nodeId}": {
+      "get": {
+        "tags": [
+          "wholesale-price-controller"
+        ],
+        "summary": "getWholesalePriceByProductIdAndNodeId",
+        "operationId": "getWholesalePriceByProductIdAndNodeIdUsingGET",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "description": "productId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-transaction-id",
+            "in": "header",
+            "description": "Transaction Id",
+            "required": false
+          },
+          {
+            "name": "level",
+            "in": "path",
+            "description": "level",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANISATION",
+                "PRICELIST",
+                "STORE"
+              ]
+            }
+          },
+          {
+            "name": "nodeId",
+            "in": "path",
+            "description": "nodeId",
+            "required": true,
+            "style": "simple",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "description": "startDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "description": "endDate",
+            "required": false,
+            "style": "form",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseEntity"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdminPrice": {
+        "title": "AdminPrice",
+        "type": "object",
+        "properties": {
+          "labelType": {
+            "type": "string"
+          }
+        }
+      },
+      "LabelTypeWrapper": {
+        "title": "LabelTypeWrapper",
+        "type": "object",
+        "properties": {
+          "labelType": {
+            "type": "string"
+          }
+        },
+        "xml": {
+          "name": "labelType",
+          "attribute": false,
+          "wrapped": false
+        }
+      },
+      "MessageResponse": {
+        "title": "MessageResponse",
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "Price": {
+        "title": "Price",
+        "type": "object",
+        "properties": {
+          "assortmentListType": {
+            "type": "string",
+            "enum": [
+              "ClothingAndHome",
+              "Foods",
+              "NotDefined",
+              "Outlet"
+            ]
+          },
+          "priceHierarchies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceHierarchy"
+            }
+          },
+          "productId": {
+            "type": "string"
+          }
+        }
+      },
+      "PriceByCurrency": {
+        "title": "PriceByCurrency",
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string"
+          },
+          "priceInfoList": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceInfo"
+            }
+          }
+        }
+      },
+      "PriceHierarchy": {
+        "title": "PriceHierarchy",
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "ORGANISATION",
+              "PRICELIST",
+              "STORE"
+            ]
+          },
+          "nodeId": {
+            "type": "string"
+          },
+          "priceByCurrency": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceByCurrency"
+            }
+          },
+          "sapSiteCode": {
+            "type": "string"
+          }
+        }
+      },
+      "PriceInfo": {
+        "title": "PriceInfo",
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "string"
+          },
+          "averageAmount": {
+            "type": "string"
+          },
+          "conditionType": {
+            "type": "string",
+            "enum": [
+              "MinPrice",
+              "NotDefined",
+              "Retail",
+              "TPR"
+            ]
+          },
+          "conditionTypeSap": {
+            "type": "string",
+            "enum": [
+              "NotDefined",
+              "VKA0",
+              "VKP0",
+              "ZMSP"
+            ]
+          },
+          "foodsLastRetailPrice": {
+            "type": "string"
+          },
+          "lastRetailPrice": {
+            "type": "string"
+          },
+          "markdownIndicator": {
+            "type": "boolean"
+          },
+          "promotion": {
+            "type": "string"
+          },
+          "promotionDescription": {
+            "type": "string"
+          },
+          "tprDescription": {
+            "type": "string"
+          },
+          "tprType": {
+            "type": "string"
+          },
+          "unitOfPrice": {
+            "type": "string",
+            "enum": [
+              "EA",
+              "KGM",
+              "LTR",
+              "NotDefined",
+              "UNKNOWN"
+            ]
+          },
+          "unitQty": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "ProductIds": {
+        "title": "ProductIds",
+        "type": "object",
+        "properties": {
+          "productIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ResponseEntity": {
+        "title": "ResponseEntity",
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "object"
+          },
+          "statusCode": {
+            "type": "string",
+            "enum": [
+              "ACCEPTED",
+              "ALREADY_REPORTED",
+              "BAD_GATEWAY",
+              "BAD_REQUEST",
+              "BANDWIDTH_LIMIT_EXCEEDED",
+              "CHECKPOINT",
+              "CONFLICT",
+              "CONTINUE",
+              "CREATED",
+              "DESTINATION_LOCKED",
+              "EXPECTATION_FAILED",
+              "FAILED_DEPENDENCY",
+              "FORBIDDEN",
+              "FOUND",
+              "GATEWAY_TIMEOUT",
+              "GONE",
+              "HTTP_VERSION_NOT_SUPPORTED",
+              "IM_USED",
+              "INSUFFICIENT_SPACE_ON_RESOURCE",
+              "INSUFFICIENT_STORAGE",
+              "INTERNAL_SERVER_ERROR",
+              "I_AM_A_TEAPOT",
+              "LENGTH_REQUIRED",
+              "LOCKED",
+              "LOOP_DETECTED",
+              "METHOD_FAILURE",
+              "METHOD_NOT_ALLOWED",
+              "MOVED_PERMANENTLY",
+              "MOVED_TEMPORARILY",
+              "MULTIPLE_CHOICES",
+              "MULTI_STATUS",
+              "NETWORK_AUTHENTICATION_REQUIRED",
+              "NON_AUTHORITATIVE_INFORMATION",
+              "NOT_ACCEPTABLE",
+              "NOT_EXTENDED",
+              "NOT_FOUND",
+              "NOT_IMPLEMENTED",
+              "NOT_MODIFIED",
+              "NO_CONTENT",
+              "OK",
+              "PARTIAL_CONTENT",
+              "PAYLOAD_TOO_LARGE",
+              "PAYMENT_REQUIRED",
+              "PERMANENT_REDIRECT",
+              "PRECONDITION_FAILED",
+              "PRECONDITION_REQUIRED",
+              "PROCESSING",
+              "PROXY_AUTHENTICATION_REQUIRED",
+              "REQUESTED_RANGE_NOT_SATISFIABLE",
+              "REQUEST_ENTITY_TOO_LARGE",
+              "REQUEST_HEADER_FIELDS_TOO_LARGE",
+              "REQUEST_TIMEOUT",
+              "REQUEST_URI_TOO_LONG",
+              "RESET_CONTENT",
+              "SEE_OTHER",
+              "SERVICE_UNAVAILABLE",
+              "SWITCHING_PROTOCOLS",
+              "TEMPORARY_REDIRECT",
+              "TOO_EARLY",
+              "TOO_MANY_REQUESTS",
+              "UNAUTHORIZED",
+              "UNAVAILABLE_FOR_LEGAL_REASONS",
+              "UNPROCESSABLE_ENTITY",
+              "UNSUPPORTED_MEDIA_TYPE",
+              "UPGRADE_REQUIRED",
+              "URI_TOO_LONG",
+              "USE_PROXY",
+              "VARIANT_ALSO_NEGOTIATES"
+            ]
+          },
+          "statusCodeValue": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ]
+}

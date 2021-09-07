@@ -1,6 +1,7 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.Constant;
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.ProductIds;
@@ -42,149 +43,157 @@ import static org.mockito.Mockito.when;
 
 public class PriceControllerTest {
 
-    private static final String PRICE_PATH = "/api/prices/v1/";
+	private static final String PRICE_PATH = "/api/prices/v1/";
 
-    private static final String PRODUCT_ID = "123400";
+	private static final String PRODUCT_ID = "123400";
 
-    private static final String PRODUCT_ID_2 = "5678";
+	private static final String PRODUCT_ID_2 = "5678";
 
-    private static final String NODEID = "21";
+	private static final String NODEID = "21";
 
-    private final List<String> productsIds = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
+	private final List<String> productsIds = Arrays.asList(PRODUCT_ID, PRODUCT_ID_2);
 
-    private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID + "found.";
+	private static final String NO_PRICE_WITH_PRICE_1234_FOUND = "No price with price ID" + PRODUCT_ID + "found.";
 
-    private static final int PAGE_NO = 0;
+	private static final int PAGE_NO = 0;
 
-    private static final int PAGE_SIZE = 2;
+	private static final int PAGE_SIZE = 2;
 
-    private static final String PARAMETER_PAGE_NO = "page";
+	private static final String PARAMETER_PAGE_NO = "page";
 
-    private static final String PARAMETER_PAGE_SIZE = "size";
+	private static final String PARAMETER_PAGE_SIZE = "size";
 
-    private static final String PARAMETER_START_DATE = "startDate";
+	private static final String PARAMETER_START_DATE = "startDate";
 
-    private static final String PARAMETER_END_DATE = "endDate";
+	private static final String PARAMETER_END_DATE = "endDate";
 
-    private static final String PARAMETER_DATE = "date";
+	private static final String PARAMETER_DATE = "date";
 
-    private static final String PARAMETER_LAST_RETAIL_PRICE = "lastRetailPrice";
+	private static final String PARAMETER_LAST_RETAIL_PRICE = "lastRetailPrice";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON = "contract/raml/responses/get-price-listing-paging-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_LIST_BY_VALIDFROMDATE_200_JSON = "contract/raml/responses/get-price-listing-paging-200.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRICE_200_JSON = "contract/raml/responses/get-price-200.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON = "contract/raml/responses/get-prices-productIds-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_PRICES_PRODUCTIDS_200_JSON = "contract/raml/responses/get-prices-productIds-200.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_LAST_RETAIL_PRICE_JSON = "contract/raml/responses/get-last-retail-price-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_LAST_RETAIL_PRICE_JSON = "contract/raml/responses/get-last-retail-price-200.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON = "contract/raml/responses/get-current-price-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON = "contract/raml/responses/get-current-price-200.schema.json";
 
-    private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
+	private static final String CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON = "contract/raml/common/common-error-response.schema.json";
 
-    private static final String CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON = "contract/raml/responses/get-minprice-200.schema.json";
+	private static final String CONTRACT_RAML_RESPONSES_GET_MINPRICE_200_JSON = "contract/raml/responses/get-minprice-200.schema.json";
 
-    private static final String CONTRACT_RAML_TARGET_PRICERECORD_JSON = "contract/raml/responses/get-price-listing-by-lastupdated-date.schema.json";
+	private static final String CONTRACT_RAML_TARGET_PRICERECORD_JSON = "contract/raml/responses/get-price-listing-by-lastupdated-date.schema.json";
 
-    private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
+	private static final String CONTRACT_RAML_TARGET_PRICE_BY_START_DATE_JSON = "contract/raml/responses/pricelist-by-startdate.schema.json";
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(), "10.00");
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(PRODUCT_ID_2), "20.00");
+	private static final Price PRICE = PriceMapper.mapPrice(PriceFactory.getPrice());
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleCurrencies(), "10.00");
+	private static final Price PRICE_LAST_RETAIL_PRICE_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(), "10.00");
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleCurrencies(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
+	private static final Price PRICE_LAST_RETAIL_PRICE_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getPrice(PRODUCT_ID_2), "20.00");
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleUnitOfPrices(PRODUCT_ID_2), "10.00");
+	private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleCurrencies(), "10.00");
 
-    private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleUnitOfPrices(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
+	private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_CURRENCY_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleCurrencies(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
 
-    private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
+	private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_1 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleUnitOfPrices(PRODUCT_ID_2), "10.00");
 
-    private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapPrice(PriceFactory.getStorePrice());
+	private static final Price PRICE_LAST_RETAIL_PRICE_MULTIPLE_UOMS_2 = PriceMapper.mapLastRetailPrice(PriceFactory.getBasicPriceWithMultipleUnitOfPrices(PRODUCT_ID_2), LAST_RETAIL_PRICE_NOT_FOUND);
 
-    private static final Price PRICE_2 = PriceMapper.mapPrice(PriceFactory.getPrice(PRODUCT_ID_2));
+	private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
-    private static final LocalDate START_DATE = PRICE.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidFrom();
+	private static final Price PRICE_WITH_SAPSITECODE = PriceMapper.mapPrice(PriceFactory.getStorePrice());
 
-    private static final String START_DATE_INVALID_FORMAT = "12-22-11";
+	private static final Price PRICE_2 = PriceMapper.mapPrice(PriceFactory.getPrice(PRODUCT_ID_2));
 
-    private static final LocalDate END_DATE = PRICE.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidTo();
+	private static final LocalDate START_DATE = PRICE.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidFrom();
 
-    private static final String END_DATE_INVALID_FORMAT = "89-090-1";
+	private static final String START_DATE_INVALID_FORMAT = "12-22-11";
 
-    private static final String POST_PRODUCT_IDS = "{ \"productIds\": [\"" + PRODUCT_ID + "\", \"" + PRODUCT_ID_2 + "\"]}";
+	private static final LocalDate END_DATE = PRICE.getPriceHierarchies().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(0).getValidTo();
 
-    private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
+	private static final String END_DATE_INVALID_FORMAT = "89-090-1";
 
-    private static final String RETAIL_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/12345";
+	private static final String POST_PRODUCT_IDS = "{ \"productIds\": [\"" + PRODUCT_ID + "\", \"" + PRODUCT_ID_2 + "\"]}";
 
-    private static final String RETAIL_PRICE_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/01";
+	private static final String RETAIL_PRICE_PATH = "/api/prices/v1/retailPrice/123400/PRICELIST/05";
 
-    private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PRICELIST/05";
+	private static final String RETAIL_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/12345";
 
-    private static final String RETAIL_PRICES_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/01";
+	private static final String RETAIL_PRICE_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/123400/PRICELIST/01";
 
-    private static final String RETAIL_PRICES_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/12345";
+	private static final String RETAIL_PRICES_PATH = "/api/prices/v1/retailPrice/PRICELIST/05";
 
-    private static final String STORE_PRICE_PATH = "/api/prices/v1/retailPrice/123400/STORE/05";
+	private static final String RETAIL_PRICES_PATH_MIN_PRICE_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/01";
 
-    private static final String STORE_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/STORE/12345";
+	private static final String RETAIL_PRICES_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/PRICELIST/12345";
 
-    private static final String STORE_PRICES_PATH = "/api/prices/v1/retailPrice/STORE/05";
+	private static final String STORE_PRICE_PATH = "/api/prices/v1/retailPrice/123400/STORE/05";
 
-    private static final String STORE_PRICES_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/STORE/12345";
+	private static final String STORE_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/123400/STORE/12345";
 
-    private static final String ORGANISATION_PRICE_PATH = "/api/prices/v1/retailPrice/123400/ORGANISATION/1000";
+	private static final String STORE_PRICES_PATH = "/api/prices/v1/retailPrice/STORE/05";
 
-    private static final String ORGANISATION_PRICES_PATH = "/api/prices/v1/retailPrice/ORGANISATION/1000";
+	private static final String STORE_PRICES_PATH_INVALID_NODE_ID = "/api/prices/v1/retailPrice/STORE/12345";
 
-    private static final String RETAIL_MINPRICE_PATH = "/api/prices/v1/minPrice/123400/PRICELIST/01";
+	private static final String ORGANISATION_PRICE_PATH = "/api/prices/v1/retailPrice/123400/ORGANISATION/1000";
 
-    private static final String PATH_PARAM_PRODUCT_ID = "productId";
+	private static final String ORGANISATION_PRICES_PATH = "/api/prices/v1/retailPrice/ORGANISATION/1000";
 
-    private static final String PATH_PARAM_LEVEL = "level";
+	private static final String RETAIL_MINPRICE_PATH = "/api/prices/v1/minPrice/123400/PRICELIST/01";
 
-    private static final String PATH_PARAM_NODE_ID = "nodeId";
+	private static final String PATH_PARAM_PRODUCT_ID = "productId";
 
-    private static final String PATH_PRICE_DETAILS = "/api/prices/v1/retailPrice/{" + PATH_PARAM_PRODUCT_ID + "}/{" + PATH_PARAM_LEVEL + "}/{" + PATH_PARAM_NODE_ID + "}";
+	private static final String PATH_PARAM_LEVEL = "level";
 
-    private static final String PATH_RETAIL_PRICE_PRODUCTIDS_POST = "/api/prices/v1/retailPrice/ORGANISATION/1000";
+	private static final String PATH_PARAM_NODE_ID = "nodeId";
 
-    private static final String PATH_CURRENT_RETAIL_PRICE_PRODUCTIDS_POST = "/api/prices/v1/currentRetailPrice/ORGANISATION/05";
+	private static final String PATH_PRICE_DETAILS = "/api/prices/v1/retailPrice/{" + PATH_PARAM_PRODUCT_ID + "}/{" + PATH_PARAM_LEVEL + "}/{" + PATH_PARAM_NODE_ID + "}";
 
-    private final PriceService priceService = mock(PriceServiceImpl.class);
+	private static final String PATH_RETAIL_PRICE_PRODUCTIDS_POST = "/api/prices/v1/retailPrice/ORGANISATION/1000";
 
-    private static final String OUTLET_NODE_ID = "05";
+	private static final String PATH_CURRENT_RETAIL_PRICE_PRODUCTIDS_POST = "/api/prices/v1/currentRetailPrice/ORGANISATION/05";
 
-    private static final String ORGANISATION_NODE_ID = "1000";
+	private final PriceService priceService = mock(PriceServiceImpl.class);
 
-    private static final String CURRENT_PRICE_PATH = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + OUTLET_NODE_ID;
+	private static final String OUTLET_NODE_ID = "05";
 
-    private static final String INVALID_NODE_ID = "12345";
+	private static final String ORGANISATION_NODE_ID = "1000";
 
-    private static final String CURRENT_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + INVALID_NODE_ID;
+	private static final String CURRENT_PRICE_PATH = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + OUTLET_NODE_ID;
 
-    private static final String MINPRICE_NODE_ID = "01";
+	private static final String INVALID_NODE_ID = "12345";
 
-    private static final LocalDate VALIDFROMDATE = LocalDate.parse("2018-08-07");
+	private static final String CURRENT_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + INVALID_NODE_ID;
 
-    private static final LocalDate VALIDTODATE = LocalDate.parse("2018-08-15");
+	private static final String MINPRICE_NODE_ID = "01";
 
-    private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
+	private static final LocalDate VALIDFROMDATE = LocalDate.parse("2018-08-07");
 
-    private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
+	private static final LocalDate VALIDTODATE = LocalDate.parse("2018-08-15");
 
-    private static final String LASTUPDATEDTODATE = "2017-11-10";
+	private static final String PRICE_LIST_PATH = "/api/prices/v1/priceListByStartDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
 
-    private static final String PRICE_LIST_PATH_BY_LASTUPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
+	private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
 
-    private static final String LAST_RETAIL_PRICE = "10.00";
+	private static final String LASTUPDATEDTODATE = "2017-11-10";
 
-    PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
+	private static final String PRICE_LIST_PATH_BY_LASTUPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
 
-    PriceController priceController = new PriceController(priceService);
+	private static final String FUTURE_PRICE_BY_START_DATE_PATH = "/api/prices/v1/futurePriceByStartDate/PRICELIST/21?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=0&size=2";
+
+	private static final String LAST_RETAIL_PRICE = "10.00";
+
+	PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
+
+	PageImpl<FuturePriceListingByStartDate> futurePriceByStartDate = PriceFactory.getFuturePriceByStartDate();
+
+
+	PriceController priceController = new PriceController(priceService);
 
     @BeforeEach
     public void setup() {
@@ -814,7 +823,7 @@ public class PriceControllerTest {
 
     @Test
     public void shouldGet400ForInvalidDateRangeForPriceListingByValidFromDate() {
-        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE, null);
+        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
         when(priceService.isValidStartDateRange(VALIDFROMDATE, VALIDTODATE)).thenReturn(false);
         when(priceService.getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
@@ -887,5 +896,6 @@ public class PriceControllerTest {
         ids.setProductIds(productIds);
         return ids;
     }
+
 
 }

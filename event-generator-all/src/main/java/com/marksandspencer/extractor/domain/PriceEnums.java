@@ -263,19 +263,18 @@ public class PriceEnums {
     }
 
     public enum AssortmentListType {
-
-        CLOTHING_AND_HOME("ClothingAndHome"),
-        FOODS("Foods"),
-        OUTLET("Outlet"),
+        ClothingAndHome("ClothingAndHome"),
+        Foods("Foods"),
+        Outlet("Outlet"),
         NOT_DEFINED(PriceEnums.NOT_DEFINED);
 
         private String value;
 
-        private static final Map<String, AssortmentListType> CONSTANTS = new HashMap<>(3);
+        private static final Map<String, AssortmentListType> CONSTANTS = new HashMap<>();
 
         static {
-            for (AssortmentListType assortmentListType : values()) {
-                CONSTANTS.put(assortmentListType.value, assortmentListType);
+            for (AssortmentListType assortmentlisttype : values()) {
+                CONSTANTS.put(assortmentlisttype.value, assortmentlisttype);
             }
         }
 
@@ -303,5 +302,6 @@ public class PriceEnums {
             return value;
         }
     }
+
 
 }

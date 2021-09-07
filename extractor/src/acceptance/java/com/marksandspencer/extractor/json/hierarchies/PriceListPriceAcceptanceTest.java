@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
 
+@Disabled
 @TestPropertySource(properties = {
         "kafka.listeningInterface=i2789"
         })

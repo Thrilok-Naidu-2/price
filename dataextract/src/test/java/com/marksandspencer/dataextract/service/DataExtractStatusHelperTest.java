@@ -20,8 +20,9 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTE
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Matchers.anyString;
-import static org.mockito.Matchers.eq;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -178,7 +179,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNeedNewExtractWhenLastGeneratedExtractHasExpired() {
-        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now().truncatedTo(ChronoUnit.MILLIS));
+        lenient().when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now().truncatedTo(ChronoUnit.MILLIS));
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, EXTRACT_URL, EXTRACT_TIME, transactionId);
         when(extractTimeUtils.hasExpired(dataExtractStatus, NAME_DUMMY)).thenReturn(true);
 
@@ -189,7 +190,7 @@ public class DataExtractStatusHelperTest {
 
     @Test
     public void shouldNotNeedNewExtractWhenLastGeneratedExtractHasNotExpired() {
-        when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now().truncatedTo(ChronoUnit.MILLIS));
+        lenient().when(extractTimeUtils.getCurrentTime()).thenReturn(Instant.now().truncatedTo(ChronoUnit.MILLIS));
         final DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, EXTRACT_TIME, COMPLETED, EXTRACT_URL, EXTRACT_TIME, transactionId);
         when(extractTimeUtils.hasExpired(dataExtractStatus, NAME_DUMMY)).thenReturn(false);
 

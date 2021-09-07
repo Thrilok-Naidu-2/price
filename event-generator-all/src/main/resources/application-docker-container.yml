@@ -1,0 +1,6 @@
+---
+kafka:
+  zookeeperImageName: "wurstmeister/zookeeper"
+  zookeeperImageTag: "3.4.6"
+  kafkaImageName: "wurstmeister/kafka"
+  kafkaImageTag: "2.12-2.5.0"

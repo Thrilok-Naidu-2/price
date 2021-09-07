@@ -3,8 +3,10 @@ package com.marksandspencer.extractor.domain.event;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.PriceEnums;
+import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -16,26 +18,30 @@ import java.time.LocalDate;
 @JsonPropertyOrder({
         "validFrom",
         "validTo",
+        "amount",
+        "unitQty",
+        "averageAmount",
+        "foodsLastRetailPrice",
         "unitOfPrice",
         "markdownIndicator",
-        "conditionType",
-        "conditionTypeSap",
-        "amount",
-        "foodsLastRetailPrice",
-        "unitQty",
         "promotion",
-        "averageAmount",
-        "lastRetailPrice"
+        "promotionDescription",
+        "tprType",
+        "tprDescription",
+        "conditionType",
+        "conditionTypeSap"
         })
 
 public class PriceInfo {
 
     @JsonProperty
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate validFrom;
 
     @JsonProperty
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
+    @JsonDeserialize(using = CustomLocalDateIsoDeserializer.class)
     private LocalDate validTo;
 
     @JsonProperty
@@ -64,9 +70,6 @@ public class PriceInfo {
 
     @JsonProperty
     private String averageAmount;
-
-    @JsonProperty
-    private String lastRetailPrice;
 
     @JsonProperty
     private String promotionDescription;
@@ -166,14 +169,6 @@ public class PriceInfo {
         this.averageAmount = averageAmount;
     }
 
-    public String getLastRetailPrice() {
-        return lastRetailPrice;
-    }
-
-    public void setLastRetailPrice(final String lastRetailPrice) {
-        this.lastRetailPrice = lastRetailPrice;
-    }
-
     public String getPromotionDescription() {
         return promotionDescription;
     }
@@ -219,7 +214,6 @@ public class PriceInfo {
                 .append(unitQty, priceInfo.unitQty)
                 .append(promotion, priceInfo.promotion)
                 .append(averageAmount, priceInfo.averageAmount)
-                .append(lastRetailPrice, priceInfo.lastRetailPrice)
                 .append(promotionDescription, priceInfo.promotionDescription)
                 .append(tprType, priceInfo.tprType)
                 .append(tprDescription, priceInfo.tprDescription)
@@ -240,7 +234,6 @@ public class PriceInfo {
                 .append(unitQty)
                 .append(promotion)
                 .append(averageAmount)
-                .append(lastRetailPrice)
                 .append(promotionDescription)
                 .append(tprType)
                 .append(tprDescription)
@@ -261,7 +254,6 @@ public class PriceInfo {
                 + ", unitQty='" + unitQty + '\''
                 + ", promotion='" + promotion + '\''
                 + ", averageAmount='" + averageAmount + '\''
-                + ", lastRetailPrice='" + lastRetailPrice + '\''
                 + ", promotionDescription='" + promotionDescription + '\''
                 + ", tprType='" + tprType + '\''
                 + ", tprDescription='" + tprDescription + '\''

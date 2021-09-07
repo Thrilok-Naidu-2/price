@@ -3,12 +3,13 @@ package com.marksandspencer.extractor.json.conditiontype;
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.TestPropertySource;
 
 @TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
-
+@Disabled
 public class DeactivatedTprOosProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     private static final String BASE_DIRECTORY = "json/";
 

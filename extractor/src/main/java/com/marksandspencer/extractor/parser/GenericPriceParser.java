@@ -16,7 +16,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
-import net.logstash.logback.encoder.org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.collections.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,6 +25,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -86,6 +87,9 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 		MDC.put("productID", pricedArticle.getArticleNo());
 		price.setProductId(pricedArticle.getArticleNo());
 		price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
+		if (pricedArticle.getAssortmentListType() != null ) {
+			price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
+		}
 		boolean isCatchweightProduct = isCatchWeight(pricedArticle.getArticleNo());
 		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, reconciliationData, isCatchweightProduct);
 		price.setPriceHierarchies(priceHierarchies);
@@ -250,11 +254,11 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 	private PriceInfo setAverageAmountForCatchweightProduct(final UnitOfPrice uom, final PriceConditionValue conditionValue, final PriceInfo priceInfo) {
 		try {
 			if (!isNullOrEmpty(conditionValue.getAmount(), uom.getUomConvNumerator(), uom.getUomConvDenominator())) {
-				double amount = Double.valueOf(conditionValue.getAmount());
-				double uomNum = Double.valueOf(uom.getUomConvNumerator());
-				double uomDen = Double.valueOf(uom.getUomConvDenominator());
+				double amount = Double.parseDouble(conditionValue.getAmount());
+				double uomNum = Double.parseDouble(uom.getUomConvNumerator());
+				double uomDen = Double.parseDouble(uom.getUomConvDenominator());
 				double averageAmount = (amount / uomNum) * uomDen;
-				BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, BigDecimal.ROUND_HALF_EVEN);
+				BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, RoundingMode.HALF_EVEN);
 				priceInfo.setAverageAmount(roundedAmount.toString());
 			} else {
 				priceInfo.setAverageAmount(PriceEnums.NOT_DEFINED);

@@ -66,6 +66,7 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
         adminDbo.put("labelType", eventMessage.getLabelType());
         adminDbo.put("lastUpdatedTimeStamp", Date.from(eventTime));
         adminRootDbo.put("adminPrice", adminDbo);
+        adminRootDbo.put("createdTimeStamp", Date.from(Instant.now()));
         adminUpdateDbo.append("$set", adminRootDbo);
         logger.info("Updated price admin from event message : " +   eventMessage.getProductId() );
         priceCollection.updateOne(queryDbo, adminUpdateDbo);
