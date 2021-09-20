@@ -59,7 +59,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(EventMessageHandlerException.class)
 	public ResponseEntity<MessageResponse> eventMessageExceptionHandler(final EventMessageHandlerException ex) {
-		logInfo(ex);
+		logWarn(ex);
 
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.INTERNAL_SERVER_ERROR);
 	}
@@ -74,6 +74,12 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		String infoRef = "Info Reference: " + UUID.randomUUID();
 		logger.info(infoRef, ex);
 		return infoRef;
+	}
+
+	private String logWarn(Exception ex) {
+		String warningRef = "Warning Reference: " + UUID.randomUUID();
+		logger.warn(warningRef, ex);
+		return warningRef;
 	}
 
 	@Override
