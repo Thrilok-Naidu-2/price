@@ -36,6 +36,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		for (final PricedArticle pricedArticle : pricedArticleList) {
 			Assortment assortment = new Assortment();
 			assortment.setArticleNo(pricedArticle.getArticleNo());
+			assortment.setAssortmentListType(pricedArticle.getAssortmentListType());
 			assortment.setSiteNo(pricedArticle.getSiteNo());
 			assortment.setAssortmentListChangeIndicator(pricedArticle.getAssortmentListChangeIndicator());
 		    assortmentList.add(assortment);

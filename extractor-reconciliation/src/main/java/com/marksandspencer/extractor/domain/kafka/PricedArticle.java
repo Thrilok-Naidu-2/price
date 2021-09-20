@@ -5,6 +5,8 @@ public interface PricedArticle {
 
     String getArticleNo();
 
+    String getAssortmentListType();
+
     String getAssortmentListChangeIndicator();
 
     String getSiteNo();
