@@ -64,12 +64,11 @@ public class I0165Message implements PriceMessage {
 			this.articleNo = articleNo;
 		}
 
-		@Override
 		public String getAssortmentListType() {
 			return assortmentListType;
 		}
 
-		public void setAssortmentListType(String assortmentListType) {
+		public void setAssortmentListType(final String assortmentListType) {
 			this.assortmentListType = assortmentListType;
 		}
 
