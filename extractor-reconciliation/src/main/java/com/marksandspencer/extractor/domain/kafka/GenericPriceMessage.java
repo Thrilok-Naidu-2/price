@@ -25,7 +25,7 @@ public class GenericPriceMessage implements PriceMessage {
         @XStreamAlias("ArticleNo")
         private String articleNo;
 
-        @XStreamAlias("AssortmentListType")
+        @XStreamAlias("AssortListType")
         private String assortmentListType;
 
         @XStreamAlias("AssortListChangeInd")
