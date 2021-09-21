@@ -65,7 +65,7 @@ public class I0165Message implements PriceMessage {
 		}
 
 		public String getAssortmentListType() {
-			return assortmentListType;
+			return null;
 		}
 
 		public void setAssortmentListType(final String assortmentListType) {
