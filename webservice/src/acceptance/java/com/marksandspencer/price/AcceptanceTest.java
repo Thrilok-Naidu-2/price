@@ -213,7 +213,7 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_NOT_FOUND)
 				.body(message, containsString(errorMessage))
-				.and().body(message, containsString("Error Reference:"));
+				.and().body(message, containsString("Info Reference:"));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
@@ -283,7 +283,7 @@ public class AcceptanceTest {
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().statusCode(HttpStatus.SC_NOT_FOUND)
 				.body(message, containsString(errorMessage))
-				.and().body(message, containsString("Error Reference:"));
+				.and().body(message, containsString("Info Reference:"));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
@@ -327,7 +327,7 @@ public class AcceptanceTest {
 				.body(BODY_POST_INVALID_LABEL_TYPE_JSON)
 				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
 				.body(message, containsString(errorMessage))
-				.and().body(message, containsString("Error Reference:"));
+				.and().body(message, containsString("Info Reference:"));
 		verify(mockAdminPriceService, times(1)).updateLabelType(anyString(), anyString());
 	}
 
