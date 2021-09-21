@@ -14,6 +14,9 @@ public class Assortment {
     private String articleNo;
 
     @JsonProperty
+    private  PriceEnums.AssortmentListType assortmentListType;
+
+    @JsonProperty
     private String assortmentListChangeIndicator;
 
     public String getSiteNo() {
@@ -32,6 +35,14 @@ public class Assortment {
         this.articleNo = articleNo;
     }
 
+    public PriceEnums.AssortmentListType getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(PriceEnums.AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
+    }
+
     public String getAssortmentListChangeIndicator() {
         return assortmentListChangeIndicator;
     }
@@ -45,6 +56,7 @@ public class Assortment {
         return "Assortment{"
                 + "siteNo='" + siteNo + '\''
                 + "articleNo='" + articleNo + '\''
+                + "assortmentListType" + assortmentListType + '\''
                 + "assortmentListChangeIndicator='" + assortmentListChangeIndicator + '\''
                 + '}';
     }
@@ -57,6 +69,7 @@ public class Assortment {
         return new EqualsBuilder()
                 .append(siteNo, assortment.siteNo)
                 .append(articleNo, assortment.articleNo)
+                .append(assortmentListType, assortment.assortmentListType)
                 .append(assortmentListChangeIndicator, assortment.assortmentListChangeIndicator)
                 .isEquals();
     }
@@ -66,6 +79,7 @@ public class Assortment {
         return new HashCodeBuilder(17, 37)
                 .append(siteNo)
                 .append(articleNo)
+                .append(assortmentListType)
                 .append(assortmentListChangeIndicator)
                 .toHashCode();
     }

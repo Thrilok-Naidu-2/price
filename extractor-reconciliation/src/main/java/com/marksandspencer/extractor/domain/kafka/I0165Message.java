@@ -61,6 +61,10 @@ public class I0165Message implements PriceMessage {
 			this.articleNo = articleNo;
 		}
 
+		public String getAssortmentListType() {
+			return null;
+		}
+
 		public String getAssortmentListChangeIndicator() {
 			return assortmentListChangeIndicator;
 		}
