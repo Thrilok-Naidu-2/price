@@ -14,7 +14,7 @@ public class Assortment {
     private String articleNo;
 
     @JsonProperty
-    private String assortmentListType;
+    private  PriceEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
     private String assortmentListChangeIndicator;
@@ -35,11 +35,11 @@ public class Assortment {
         this.articleNo = articleNo;
     }
 
-    public String getAssortmentListType() {
+    public PriceEnums.AssortmentListType getAssortmentListType() {
         return assortmentListType;
     }
 
-    public void setAssortmentListType(String assortmentListType) {
+    public void setAssortmentListType(PriceEnums.AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
     }
 
