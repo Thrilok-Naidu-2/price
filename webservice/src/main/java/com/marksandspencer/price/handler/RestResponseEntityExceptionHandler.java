@@ -6,6 +6,7 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.EventMessageHandlerException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
+import com.marksandspencer.price.exception.ConversionFailedException;
 
 import com.marksandspencer.price.exception.ValidationException;
 import org.slf4j.Logger;
@@ -16,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.util.WebUtils;
 
@@ -62,6 +64,18 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		logWarn(ex);
 
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
+	@ExceptionHandler(ConversionFailedException.class)
+	public ResponseEntity<MessageResponse> conversionFailedExceptionHandler(final ConversionFailedException ex) {
+		String infoRef = logInfo(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + infoRef ), HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ResponseEntity<MessageResponse> methodArgumentTypeMismatchExceptionHandler(final MethodArgumentTypeMismatchException ex) {
+		String infoRef = logInfo(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + infoRef ), HttpStatus.BAD_REQUEST);
 	}
 
 	private String logError(Exception ex) {
