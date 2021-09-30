@@ -124,6 +124,8 @@ public class DownstreamIntegrationTest {
 
     private final String TEST_NODE_ID = "7777777777777";
 
+	private final String TEST_NODE_ID_FOR_CURRENT_PRICE = "1300";
+
     private final String PRODUCT_ID_ZMSP = "987456321";
 
 	private final String TEST_SAP_SITE_CODE = "7777";
@@ -252,7 +254,7 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getCurrentPriceWhenValidToMatchesToday() {
-		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + CURRENT_PRICE_PRODUCT_ID + "/" + TEST_NODE_ID)
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + CURRENT_PRICE_PRODUCT_ID + "/" + TEST_NODE_ID_FOR_CURRENT_PRICE)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
