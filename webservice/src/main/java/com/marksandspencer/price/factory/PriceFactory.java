@@ -28,6 +28,8 @@ public class PriceFactory {
 
 	static final String DEFAULT_PRICE_ID = "123400";
 
+	static final String CURRENT_PRICE_PRODUCT_ID = "000000000060513928";
+
 	private static final String NODE_ID_STORE = "1234";
 
 	private static final String NODE_ID_01 = "01";
@@ -56,6 +58,10 @@ public class PriceFactory {
 		return PriceFactory.getPrice(DEFAULT_PRICE_ID);
 	}
 
+	public static RetailPrice getPriceWhenValidToMatchesToday() {
+		return PriceFactory.getPriceWhenValidToMatchesToday(CURRENT_PRICE_PRODUCT_ID);
+	}
+
 	/**
 	 * The fields of Price with mock data added in.
 	 *
@@ -64,6 +70,15 @@ public class PriceFactory {
 
 	public static RetailPrice getPrice(final String priceId) {
 		final RetailPrice price = getBasicPrice(priceId);
+
+		final AdminPrice adminPrice = getAdminPrice();
+		price.setAdminPrice(adminPrice);
+
+		return price;
+	}
+
+	public static RetailPrice getPriceWhenValidToMatchesToday(final String priceId) {
+		final RetailPrice price = getBasicPriceWhenValidToMatchesToday(priceId);
 
 		final AdminPrice adminPrice = getAdminPrice();
 		price.setAdminPrice(adminPrice);
@@ -265,6 +280,29 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static RetailPrice getBasicPriceWhenValidToMatchesToday(final String priceId) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createCurrentPriceByUnitOfPriceForSingleCurrency();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT);
+		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+		priceHierarchies.add(priceHierarchy1);
+
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(priceId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
+		price.setPriceHierarchies(priceHierarchies);
+
+		return price;
+	}
+
 	public static RetailPrice getBasicPromotionalPrice(final String priceId) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPromotionalPriceByUnitOfPriceForSingleCurrency();
@@ -385,6 +423,19 @@ public class PriceFactory {
 		return Arrays.asList(priceByCurrency);
 	}
 
+	public static List<PriceByCurrency> createPriceByCurrencyListForCurrentPrice() {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+
+		final PriceInfo priceInfo = PriceInfoFactory.createPriceInfo();
+
+		final PriceInfo priceInfo2 = PriceInfoFactory.createPriceInfoWithValidToMatchingToday();
+
+		priceByCurrency.setPriceInfoList(Arrays.asList(priceInfo, priceInfo2));
+		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
+
+		return Arrays.asList(priceByCurrency);
+	}
+
 	public static List<PriceByCurrency> createTprPriceByCurrencyList() {
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 
@@ -454,6 +505,15 @@ public class PriceFactory {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList();
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
+	public static List<PriceByUnitOfPrice> createCurrentPriceByUnitOfPriceForSingleCurrency() {
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
+		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyListForCurrentPrice();
 		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;

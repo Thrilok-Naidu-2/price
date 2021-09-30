@@ -108,6 +108,8 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice retailPrice = buildRetailPrice();
 
+	private RetailPrice retailPriceWhenValidToMatchesToday = buildRetailPriceWhenValidToMatchesToday();
+
 	private RetailPrice retailPriceCondTypeZmsp = buildRetailPriceWithConditionTypeZmsp();
 
     private WholesalePrice wholeSalePrice = buildWholeSalePrice();
@@ -117,6 +119,8 @@ public class DownstreamIntegrationTest {
 	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
 	private final String PRODUCT_ID = "214234234";
+
+	static final String CURRENT_PRICE_PRODUCT_ID = "000000000060513928";
 
     private final String TEST_NODE_ID = "7777777777777";
 
@@ -132,6 +136,10 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
+	}
+
+	private RetailPrice buildRetailPriceWhenValidToMatchesToday() {
+		return PriceFactory.getPriceWhenValidToMatchesToday();
 	}
 
 	private RetailPrice buildRetailPriceWithConditionTypeZmsp() {
@@ -189,6 +197,7 @@ public class DownstreamIntegrationTest {
 		newlyCreatedPrices.add(storePrice);
 		priceRepository.save(retailPriceCondTypeZmsp);
 		newlyCreatedPrices.add(retailPriceCondTypeZmsp);
+		priceRepository.save(retailPriceWhenValidToMatchesToday);
 
         wholesalePriceRepository.save(wholeSalePrice);
         newlyCreatedWholesalePrices.add(wholeSalePrice);
@@ -236,6 +245,14 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getCurrentPrice() {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + TEST_NODE_ID + currentPriceDate)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
+	}
+
+	@Test
+	public void getCurrentPriceWhenValidToMatchesToday() {
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + CURRENT_PRICE_PRODUCT_ID + "/" + TEST_NODE_ID)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));

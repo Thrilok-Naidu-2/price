@@ -22,6 +22,19 @@ public class PriceInfoFactory {
         return priceInfo;
     }
 
+    public static PriceInfo createPriceInfoWithValidToMatchingToday() {
+        final PriceInfo priceInfo = new PriceInfo();
+        priceInfo.setAmount("10000");
+        priceInfo.setUnitQty(1);
+        priceInfo.setValidFrom(LocalDate.parse("2017-05-09"));
+        priceInfo.setValidTo(LocalDate.now());
+        priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo.setMarkdownIndicator(false);
+        priceInfo.setPromotion(null);
+        return priceInfo;
+    }
+
     public static PriceInfo createPriceInfo2() {
         final PriceInfo priceInfo2 = new PriceInfo();
         priceInfo2.setAmount("10030");
