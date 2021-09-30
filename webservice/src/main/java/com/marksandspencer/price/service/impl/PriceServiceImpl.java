@@ -125,7 +125,7 @@ public class PriceServiceImpl implements PriceService {
 		filterPriceByActiveUnitOfPrice(nodePrice);
 
 		if (!CommonUtils.isEmptyObject(today)) {
-			nodePrice = filterPriceListByDate(nodePrice, today, today);
+			nodePrice = filterPriceListByCurrentDate(nodePrice, today, today);
 		}
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price price = null;
@@ -144,6 +144,14 @@ public class PriceServiceImpl implements PriceService {
 	private RetailPrice filterPriceListByDate(final RetailPrice price, final LocalDate startDate, final LocalDate endDate) {
 		if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
 			price.getPriceHierarchies().forEach(priceHierarchy -> processPriceByUnitOfPriceList(priceHierarchy, startDate, endDate));
+
+		}
+		return price;
+	}
+
+	private RetailPrice filterPriceListByCurrentDate(final RetailPrice price, final LocalDate startDate, final LocalDate endDate) {
+		if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
+			price.getPriceHierarchies().forEach(priceHierarchy -> processCurrentPriceByUnitOfPriceList(priceHierarchy, startDate, endDate));
 
 		}
 		return price;
@@ -207,9 +215,21 @@ public class PriceServiceImpl implements PriceService {
 		return priceHierarchy;
 	}
 
+	public PriceHierarchy processCurrentPriceByUnitOfPriceList(PriceHierarchy priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
+		priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> filterCurrentPriceByUnitOfPriceByDates(priceByUnitOfPrice, startDate, endDate));
+		return priceHierarchy;
+	}
+
 	public PriceByUnitOfPrice filterPriceByUnitOfPriceByDates(final PriceByUnitOfPrice priceByUnitOfPrice, final LocalDate startDate, final LocalDate endDate) {
 		final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
 		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByCurrencyList.stream().map(priceByCurrency -> filterPriceByCurrencyByDates(priceByCurrency, startDate, endDate)).collect(Collectors.toList());
+		priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrencyList);
+		return priceByUnitOfPrice;
+	}
+
+	public PriceByUnitOfPrice filterCurrentPriceByUnitOfPriceByDates(final PriceByUnitOfPrice priceByUnitOfPrice, final LocalDate startDate, final LocalDate endDate) {
+		final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
+		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByCurrencyList.stream().map(priceByCurrency -> filterCurrentPriceByCurrencyByDates(priceByCurrency, startDate, endDate)).collect(Collectors.toList());
 		priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrencyList);
 		return priceByUnitOfPrice;
 	}
@@ -222,20 +242,61 @@ public class PriceServiceImpl implements PriceService {
 		return priceByCurrency;
 	}
 
+	public PriceByCurrency filterCurrentPriceByCurrencyByDates(final PriceByCurrency priceByCurrency, final LocalDate startDate, final LocalDate endDate) {
+		final List<PriceInfo> priceInfoList = priceByCurrency.getPriceInfoList();
+		final List<PriceInfo> filteredPriceInfoList = priceInfoList.stream().filter(priceInfo -> isCurrentPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList());
+
+		priceByCurrency.setPriceInfoList(filteredPriceInfoList);
+		return priceByCurrency;
+	}
+
 	public boolean isPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
+		boolean var1 = isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate);
+		boolean var2 = isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
+		logger.info("\n\nisPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate)" + var1);
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate)" + var2 + "\n\n");
 		return isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate) || isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
+	}
+
+	public boolean isCurrentPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
+		boolean var1 = isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate);
+		boolean var2 = isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
+		logger.info("\n\nisPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate)" + var1);
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate)" + var2 + "\n\n");
+		return isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate) || isCurrentPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
 	}
 
 	public boolean isPriceInfoStartingAfterDateAndEndingAfterDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
 		final LocalDate validFrom = priceInfo.getValidFrom();
+		logger.info("ValidFrom  " + validFrom);
 		boolean startDateIsAfterOrEqualsValidFrom = DateUtility.dateIsAfterOrEqualsGivenDate(validFrom, startDate);
 		boolean validFromIsAfterEndDate = DateUtility.dateIsAfterGivenDate(endDate, validFrom);
+
+		logger.info("startDateIsAfterOrEqualsValidFrom  " + startDateIsAfterOrEqualsValidFrom);
+
+		logger.info("validFromIsAfterEndDate  " + validFromIsAfterEndDate);
 		return startDateIsAfterOrEqualsValidFrom && validFromIsAfterEndDate;
 	}
 
 	public boolean isPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
 		boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
 		boolean startDateIsAfterValidTo = DateUtility.dateIsAfterGivenDate(priceInfo.getValidTo(), startDate);
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t validFromIsAfterOrEqualsStartDate  " + validFromIsAfterOrEqualsStartDate );
+
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t startDateIsAfterValidTo  " + startDateIsAfterValidTo );
+
+
+		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
+	}
+
+	public boolean isCurrentPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
+		boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
+		boolean startDateIsAfterValidTo = DateUtility.dateIsAfterOrEqualsGivenDate(priceInfo.getValidTo(), startDate);
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t validFromIsAfterOrEqualsStartDate  " + validFromIsAfterOrEqualsStartDate );
+
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t startDateIsAfterValidTo  " + startDateIsAfterValidTo );
+
+
 		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
 	}
 
