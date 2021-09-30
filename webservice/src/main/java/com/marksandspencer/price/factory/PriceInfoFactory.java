@@ -9,9 +9,11 @@ import java.time.LocalDate;
 
 public class PriceInfoFactory {
 
+    public static final String AMOUNT = "10000";
+
     public static PriceInfo createPriceInfo() {
         final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount("10000");
+        priceInfo.setAmount(AMOUNT);
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
@@ -24,7 +26,7 @@ public class PriceInfoFactory {
 
     public static PriceInfo createPriceInfoWithValidToMatchingToday() {
         final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount("10000");
+        priceInfo.setAmount(AMOUNT);
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2017-05-09"));
         priceInfo.setValidTo(LocalDate.now());
@@ -50,7 +52,7 @@ public class PriceInfoFactory {
 
     public static PriceInfo createPromotionalPriceInfo() {
         final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount("10000");
+        priceInfo.setAmount(AMOUNT);
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));
@@ -64,7 +66,7 @@ public class PriceInfoFactory {
 
     public static PriceInfo createTprPriceInfo() {
         final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount("10000");
+        priceInfo.setAmount(AMOUNT);
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2025-05-08"));
@@ -81,7 +83,7 @@ public class PriceInfoFactory {
 
     public static PriceInfo createPriceInfoZmsp() {
         final PriceInfo priceInfo = new PriceInfo();
-        priceInfo.setAmount("10000");
+        priceInfo.setAmount(AMOUNT);
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2017-04-08"));
         priceInfo.setValidTo(LocalDate.parse("2017-05-08"));

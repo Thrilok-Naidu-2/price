@@ -58,9 +58,6 @@ public class PriceFactory {
 		return PriceFactory.getPrice(DEFAULT_PRICE_ID);
 	}
 
-	public static RetailPrice getPriceWhenValidToMatchesToday() {
-		return PriceFactory.getPriceWhenValidToMatchesToday(CURRENT_PRICE_PRODUCT_ID);
-	}
 
 	/**
 	 * The fields of Price with mock data added in.
@@ -77,8 +74,8 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static RetailPrice getPriceWhenValidToMatchesToday(final String priceId) {
-		final RetailPrice price = getBasicPriceWhenValidToMatchesToday(priceId);
+	public static RetailPrice getPrice(final String priceId, final String nodeId, final String sapSiteCde) {
+		final RetailPrice price = getBasicPrice(priceId);
 
 		final AdminPrice adminPrice = getAdminPrice();
 		price.setAdminPrice(adminPrice);
@@ -86,8 +83,12 @@ public class PriceFactory {
 		return price;
 	}
 
-	public static RetailPrice getPrice(final String priceId, final String nodeId, final String sapSiteCde) {
-		final RetailPrice price = getBasicPrice(priceId);
+	public static RetailPrice getPriceWhenValidToMatchesToday() {
+		return PriceFactory.getPriceWhenValidToMatchesToday(CURRENT_PRICE_PRODUCT_ID);
+	}
+
+	public static RetailPrice getPriceWhenValidToMatchesToday(final String priceId) {
+		final RetailPrice price = getBasicPriceWhenValidToMatchesToday(priceId);
 
 		final AdminPrice adminPrice = getAdminPrice();
 		price.setAdminPrice(adminPrice);
