@@ -168,7 +168,7 @@ public class DataExtractUtilsTest {
     private String createTempFileWithContent(String content) throws IOException {
         File tempfile = File.createTempFile("test_", ".txt");
         PrintWriter out = new PrintWriter(tempfile);
-        out.println(content);
+        out.print(content);
         out.flush();
         out.close();
         return tempfile.getAbsolutePath();

@@ -7,8 +7,8 @@
   "time": "2021-03-15T07:39:19Z",
   "type": "enterpriseservices.price.all",
   "data": {
-    "price": {
       "productId": "000000000021124538",
+      "assortmentListType": "ClothingAndHome",
       "priceHierarchy": {
         "level": "ORGANISATION",
         "nodeId": "1000",
@@ -30,7 +30,6 @@
           }
         ]
       }
-    }
   },
   "idoc": "0000001971978014"
 }

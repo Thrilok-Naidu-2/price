@@ -5,6 +5,7 @@ import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceEnums;
@@ -47,7 +48,7 @@ public class PriceServiceImpl implements PriceService {
 
 	private final PriceRepository priceRepository;
 
-    private PriceRepositoryImpl priceRepositoryImpl;
+	private PriceRepositoryImpl priceRepositoryImpl;
 
 	private final PriceHelper priceHelper;
 
@@ -69,8 +70,8 @@ public class PriceServiceImpl implements PriceService {
 
 	@Override
 	public com.marksandspencer.price.domain.mapper.objects.Price getPrice(final String productId) {
-        RetailPrice price = priceRepository.findByProductId(productId);
-        RetailPrice filteredPrice = null;
+		RetailPrice price = priceRepository.findByProductId(productId);
+		RetailPrice filteredPrice = null;
 		if (price != null) {
 			filteredPrice = filterPriceByActiveUnitOfPrice(price);
 		} else {
@@ -84,7 +85,7 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public com.marksandspencer.price.domain.mapper.objects.Price getPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
-        final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
+		final RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		final RetailPrice activeUnitOfPrice = filterPriceByActiveUnitOfPrice(nodePrice);
 		final RetailPrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
 		//if (filteredPrice == null || !hasValidPriceHierarchyByDate(activeUnitOfPrice, startDate, endDate)) {
@@ -92,7 +93,7 @@ public class PriceServiceImpl implements PriceService {
 			throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
 		}
 
-        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
+		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
 		return mappedPrice;
 	}
 
@@ -101,7 +102,7 @@ public class PriceServiceImpl implements PriceService {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
-		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices = new ArrayList<>();
 		List<RetailPrice> prices;
 		if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
 			prices = nodePrices;
@@ -120,16 +121,16 @@ public class PriceServiceImpl implements PriceService {
 	@Override
 	public com.marksandspencer.price.domain.mapper.objects.current.Price getCurrentPrice(String productId, PriceEnums.Level level, String nodeId, LocalDate today) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
-        RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
+		RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
 		filterPriceByActiveUnitOfPrice(nodePrice);
 
 		if (!CommonUtils.isEmptyObject(today)) {
-			nodePrice = filterPriceListByDate(nodePrice, today, today);
+			nodePrice = filterPriceListByCurrentDate(nodePrice, today, today);
 		}
 
 		com.marksandspencer.price.domain.mapper.objects.current.Price price = null;
 		if (nodePrice != null) {
-            price = PriceMapper.mapToCurrentPrice(nodePrice, today);
+			price = PriceMapper.mapToCurrentPrice(nodePrice, today);
 		} else {
 			price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
 		}
@@ -148,41 +149,53 @@ public class PriceServiceImpl implements PriceService {
 		return price;
 	}
 
-    private boolean hasValidPriceHierarchyByDate(final RetailPrice price, final LocalDate startDate, final LocalDate endDate) {
-        if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
-            for (PriceHierarchy priceHierarchy : price.getPriceHierarchies()) {
-                return hasValidPriceByUnitOfPrice(startDate, endDate, priceHierarchy);
-            }
+	private RetailPrice filterPriceListByCurrentDate(final RetailPrice price, final LocalDate startDate, final LocalDate endDate) {
+		if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
+			price.getPriceHierarchies().forEach(priceHierarchy -> processCurrentPriceByUnitOfPriceList(priceHierarchy, startDate, endDate));
 
-        }
-        return true;
-    }
+		}
+		return price;
+	}
 
-    private boolean hasValidPriceByUnitOfPrice(LocalDate startDate, LocalDate endDate, PriceHierarchy priceHierarchy) {
-        for (PriceByUnitOfPrice priceByUnitOfPrice : priceHierarchy.getPriceByUnitOfPriceList()) {
-            if (hasValidPriceByCurrency(startDate, endDate, priceByUnitOfPrice)) return true;
-        }
-        return false;
-    }
+	private boolean hasValidPriceHierarchyByDate(final RetailPrice price, final LocalDate startDate, final LocalDate endDate) {
+		if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
+			for (PriceHierarchy priceHierarchy : price.getPriceHierarchies()) {
+				return hasValidPriceByUnitOfPrice(startDate, endDate, priceHierarchy);
+			}
 
-    private boolean hasValidPriceByCurrency(LocalDate startDate, LocalDate endDate, PriceByUnitOfPrice priceByUnitOfPrice) {
-        for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
-            if (hasValidPriceInfo(startDate, endDate, priceByCurrency)) return true;
-        }
-        return false;
-    }
+		}
+		return true;
+	}
 
-    private boolean hasValidPriceInfo(LocalDate startDate, LocalDate endDate, PriceByCurrency priceByCurrency) {
-        for (PriceInfo priceInfo : priceByCurrency.getPriceInfoList()) {
-            if (isPriceDatingValid(priceInfo, startDate, endDate)) {
-                return true;
-            }
-        }
-        return false;
-    }
+	private boolean hasValidPriceByUnitOfPrice(LocalDate startDate, LocalDate endDate, PriceHierarchy priceHierarchy) {
+		for (PriceByUnitOfPrice priceByUnitOfPrice : priceHierarchy.getPriceByUnitOfPriceList()) {
+			if (hasValidPriceByCurrency(startDate, endDate, priceByUnitOfPrice)) {
+				return true;
+			}
+		}
+		return false;
+	}
 
-    private RetailPrice filterPriceByActiveUnitOfPrice(final RetailPrice price) {
-		if ( price != null ) {
+	private boolean hasValidPriceByCurrency(LocalDate startDate, LocalDate endDate, PriceByUnitOfPrice priceByUnitOfPrice) {
+		for (PriceByCurrency priceByCurrency : priceByUnitOfPrice.getPriceByCurrency()) {
+			if (hasValidPriceInfo(startDate, endDate, priceByCurrency)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private boolean hasValidPriceInfo(LocalDate startDate, LocalDate endDate, PriceByCurrency priceByCurrency) {
+		for (PriceInfo priceInfo : priceByCurrency.getPriceInfoList()) {
+			if (isPriceDatingValid(priceInfo, startDate, endDate)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private RetailPrice filterPriceByActiveUnitOfPrice(final RetailPrice price) {
+		if (price != null) {
 			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByActiveStatus(priceHierarchy)).collect(Collectors.toList());
 			price.setPriceHierarchies(priceHierarchies);
 		}
@@ -202,9 +215,21 @@ public class PriceServiceImpl implements PriceService {
 		return priceHierarchy;
 	}
 
+	public PriceHierarchy processCurrentPriceByUnitOfPriceList(PriceHierarchy priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
+		priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> filterCurrentPriceByUnitOfPriceByDates(priceByUnitOfPrice, startDate, endDate));
+		return priceHierarchy;
+	}
+
 	public PriceByUnitOfPrice filterPriceByUnitOfPriceByDates(final PriceByUnitOfPrice priceByUnitOfPrice, final LocalDate startDate, final LocalDate endDate) {
 		final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
 		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByCurrencyList.stream().map(priceByCurrency -> filterPriceByCurrencyByDates(priceByCurrency, startDate, endDate)).collect(Collectors.toList());
+		priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrencyList);
+		return priceByUnitOfPrice;
+	}
+
+	public PriceByUnitOfPrice filterCurrentPriceByUnitOfPriceByDates(final PriceByUnitOfPrice priceByUnitOfPrice, final LocalDate startDate, final LocalDate endDate) {
+		final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
+		final List<PriceByCurrency> filteredPriceByCurrencyList = priceByCurrencyList.stream().map(priceByCurrency -> filterCurrentPriceByCurrencyByDates(priceByCurrency, startDate, endDate)).collect(Collectors.toList());
 		priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrencyList);
 		return priceByUnitOfPrice;
 	}
@@ -217,25 +242,66 @@ public class PriceServiceImpl implements PriceService {
 		return priceByCurrency;
 	}
 
+	public PriceByCurrency filterCurrentPriceByCurrencyByDates(final PriceByCurrency priceByCurrency, final LocalDate startDate, final LocalDate endDate) {
+		final List<PriceInfo> priceInfoList = priceByCurrency.getPriceInfoList();
+		final List<PriceInfo> filteredPriceInfoList = priceInfoList.stream().filter(priceInfo -> isCurrentPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList());
+
+		priceByCurrency.setPriceInfoList(filteredPriceInfoList);
+		return priceByCurrency;
+	}
+
 	public boolean isPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
+		boolean var1 = isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate);
+		boolean var2 = isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
+		logger.info("\n\nisPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate)" + var1);
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate)" + var2 + "\n\n");
 		return isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate) || isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
+	}
+
+	public boolean isCurrentPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
+		boolean var1 = isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate);
+		boolean var2 = isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
+		logger.info("\n\nisPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate)" + var1);
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate)" + var2 + "\n\n");
+		return isPriceInfoStartingAfterDateAndEndingAfterDate(priceInfo, startDate, endDate) || isCurrentPriceInfoStartingBeforeDateAndEndingBeforeDate(priceInfo, startDate, endDate);
 	}
 
 	public boolean isPriceInfoStartingAfterDateAndEndingAfterDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
 		final LocalDate validFrom = priceInfo.getValidFrom();
+		logger.info("ValidFrom  " + validFrom);
 		boolean startDateIsAfterOrEqualsValidFrom = DateUtility.dateIsAfterOrEqualsGivenDate(validFrom, startDate);
 		boolean validFromIsAfterEndDate = DateUtility.dateIsAfterGivenDate(endDate, validFrom);
+
+		logger.info("startDateIsAfterOrEqualsValidFrom  " + startDateIsAfterOrEqualsValidFrom);
+
+		logger.info("validFromIsAfterEndDate  " + validFromIsAfterEndDate);
 		return startDateIsAfterOrEqualsValidFrom && validFromIsAfterEndDate;
 	}
 
 	public boolean isPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
 		boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
 		boolean startDateIsAfterValidTo = DateUtility.dateIsAfterGivenDate(priceInfo.getValidTo(), startDate);
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t validFromIsAfterOrEqualsStartDate  " + validFromIsAfterOrEqualsStartDate );
+
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t startDateIsAfterValidTo  " + startDateIsAfterValidTo );
+
+
+		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
+	}
+
+	public boolean isCurrentPriceInfoStartingBeforeDateAndEndingBeforeDate(final PriceInfo priceInfo, final LocalDate startDate, final LocalDate endDate) {
+		boolean validFromIsAfterOrEqualsStartDate = DateUtility.dateIsAfterOrEqualsGivenDate(startDate, priceInfo.getValidFrom());
+		boolean startDateIsAfterValidTo = DateUtility.dateIsAfterOrEqualsGivenDate(priceInfo.getValidTo(), startDate);
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t validFromIsAfterOrEqualsStartDate  " + validFromIsAfterOrEqualsStartDate );
+
+		logger.info("isPriceInfoStartingBeforeDateAndEndingBeforeDate \t startDateIsAfterValidTo  " + startDateIsAfterValidTo );
+
+
 		return validFromIsAfterOrEqualsStartDate && startDateIsAfterValidTo;
 	}
 
 	public PriceHierarchy filterUnitOfPriceByActiveStatus(final PriceHierarchy priceHierarchy) {
-		final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+		final List<PriceByUnitOfPrice> filteredUnitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
 		if (filteredUnitOfPriceList.size() > 1) {
 			logger.error("More than one active unit of price found");
 			throw new RuntimeException("Internal Server Error");
@@ -278,11 +344,28 @@ public class PriceServiceImpl implements PriceService {
 		return isWholeSalePriceListId || isRetailPriceListId || isMinPricePriceListId;
 	}
 
+	public boolean isValidOrganisation(final String nodeId, final String priceType) {
+		boolean isPriceListId = null != nodeId;
+		boolean isRetailPriceListId = Constant.RETAIL_PRICE.equals(priceType) && isPriceListId && Arrays.asList(Constant.organisationNodeIds).contains(nodeId);
+		return isRetailPriceListId ;
+	}
+
 	@Override
 	public boolean isValidStartDateRange(final LocalDate startDate, final LocalDate endDate) {
 		final boolean isStartDateBeforeEndDate = !startDate.isAfter(endDate);
 		final long daysBetweenDates = ChronoUnit.DAYS.between(startDate, endDate);
 		return isStartDateBeforeEndDate && daysBetweenDates <= priceConfig.getMaximumDaysForEffectiveFrom();
+	}
+
+
+	@Override
+	public boolean isValidStartDateRangeForFuturePrice(final LocalDate startDate, final LocalDate endDate) {
+		final boolean isStartDateBeforeEndDate = !startDate.isAfter(endDate);
+		final long daysBetweenDates = ChronoUnit.DAYS.between(startDate, endDate);
+
+		LocalDate currentDate = LocalDate.now();
+		boolean pastDateCheck = startDate.compareTo(currentDate) < 0 || endDate.compareTo(currentDate) < 0;
+		return isStartDateBeforeEndDate && daysBetweenDates <= priceConfig.getMaximumDaysForFuturePrice() && !pastDateCheck;
 	}
 
 	// new endpoint
@@ -291,6 +374,13 @@ public class PriceServiceImpl implements PriceService {
 	public Page<PriceListingByStartDate> getPricesByStartDate(final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
 		final Page<PriceListingByStartDate> priceListResponse = priceRetriever.getPricesByStartDate(nodeId, startDate, endDate, pageable);
+		return priceListResponse;
+	}
+
+	@Override
+	public Page<FuturePriceListingByStartDate> getFuturePriceByStartDate(final PriceEnums.AssortmentListTypeTarget assortmentListType, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate, final Pageable pageable) {
+		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
+		final Page<FuturePriceListingByStartDate> priceListResponse = priceRetriever.getFuturePriceByStartDate(assortmentListType, nodeId, startDate, endDate, pageable);
 		return priceListResponse;
 	}
 
@@ -325,7 +415,7 @@ public class PriceServiceImpl implements PriceService {
 		if (nodePrice != null) {
 			List<PriceInfo> referencePriceInfoList = formReferencePriceInfoList(nodePrice);
 			filterPriceByActiveUnitOfPrice(nodePrice);
-			Boolean result =  isMarkdownPrice(filterPriceListByDate(nodePrice, today, today));
+			Boolean result = isMarkdownPrice(filterPriceListByDate(nodePrice, today, today));
 			if (result) {
 				String lastRetailPriceValue = findValidLastRetailPrice(priceRetriever.getPrice(productId, nodeId), referencePriceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
 				lastRetailPrice = PriceMapper.mapToLastRetailPrice(filterPriceListByDate(nodePrice, today, today), lastRetailPriceValue, today);
@@ -346,16 +436,16 @@ public class PriceServiceImpl implements PriceService {
 		Boolean lastRetailPriceCondition = condition;
 		String lastRetailPrice = retailPrice;
 		LocalDate lastRetailPriceDate;
-		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null && ! lastRetailPriceCondition) {
+		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null && !lastRetailPriceCondition) {
 			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
-			if (priceByUnitOfPrice.getPriceByCurrency() != null && ! priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().isEmpty()) {
+			if (priceByUnitOfPrice.getPriceByCurrency() != null && !priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().isEmpty()) {
 				for (PriceInfo filteredPriceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
 					for (PriceInfo referencePriceInfo : priceInfoList) {
 						lastRetailPriceDate = filteredPriceInfo.getValidFrom().minusDays(1);
 						if (lastRetailPriceDate.compareTo(referencePriceInfo.getValidTo()) == 0) {
 							if (referencePriceInfo.getConditionTypeSap() == VKP0) {
 								filteredPriceInfo.setValidFrom(referencePriceInfo.getValidFrom());
-								if (! referencePriceInfo. isMarkdownIndicator()) {
+								if (!referencePriceInfo.isMarkdownIndicator()) {
 									lastRetailPrice = referencePriceInfo.getAmount();
 									findValidLastRetailPrice(price, priceInfoList, true, lastRetailPrice);
 								}
@@ -369,10 +459,10 @@ public class PriceServiceImpl implements PriceService {
 	}
 
 	private List<PriceInfo> formReferencePriceInfoList(final RetailPrice price) {
-		List<PriceInfo> priceInfoList = new ArrayList<>() ;
+		List<PriceInfo> priceInfoList = new ArrayList<>();
 		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null) {
 			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
-			if (priceByUnitOfPrice.getPriceByCurrency() != null && ! priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().isEmpty()) {
+			if (priceByUnitOfPrice.getPriceByCurrency() != null && !priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().isEmpty()) {
 				priceInfoList.addAll(priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList());
 			}
 		}
@@ -381,9 +471,9 @@ public class PriceServiceImpl implements PriceService {
 
 	private Boolean isMarkdownPrice(final RetailPrice price) {
 		Boolean condition = false;
-		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null && ! price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ) {
+		if (price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList() != null && !price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty()) {
 			PriceByUnitOfPrice priceByUnitOfPrice = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0);
-			if (priceByUnitOfPrice.getPriceByCurrency() != null && ! priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().isEmpty()) {
+			if (priceByUnitOfPrice.getPriceByCurrency() != null && !priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList().isEmpty()) {
 				for (PriceInfo filteredPriceInfo : priceByUnitOfPrice.getPriceByCurrency().get(0).getPriceInfoList()) {
 					condition = filteredPriceInfo.isMarkdownIndicator();
 				}
@@ -401,8 +491,8 @@ public class PriceServiceImpl implements PriceService {
 
 		List<com.marksandspencer.price.domain.mapper.objects.Price> retailPriceList = new ArrayList<>();
 		prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
-		for (RetailPrice filteredPrice: prices ) {
-			for (RetailPrice refPrice:  priceRetriever.getPrices(productIds, nodeId)) {
+		for (RetailPrice filteredPrice : prices) {
+			for (RetailPrice refPrice : priceRetriever.getPrices(productIds, nodeId)) {
 				if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
 					String lastRetailPriceValue = findValidLastRetailPrice(filteredPrice, refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList(), false, LAST_RETAIL_PRICE_NOT_FOUND);
 					retailPriceList.add(PriceMapper.mapLastRetailPrice(filteredPrice, lastRetailPriceValue));
@@ -426,10 +516,10 @@ public class PriceServiceImpl implements PriceService {
 			nodePrices.stream().map(price -> formReferencePriceInfoList(price)).collect(Collectors.toList());
 			retailPriceList = nodePrices.stream()
 					.map(price -> {
-                        List<PriceInfo> priceInfoList =  price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ? Collections.emptyList() : price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
+						List<PriceInfo> priceInfoList = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ? Collections.emptyList() : price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
 						String lastRetailPriceValue = findValidLastRetailPrice(price, priceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
-						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND) ) {
-							return PriceMapper.mapToLastRetailPrice(price, lastRetailPriceValue , today);
+						if (!lastRetailPriceValue.isEmpty() && !lastRetailPriceValue.equalsIgnoreCase(LAST_RETAIL_PRICE_NOT_FOUND)) {
+							return PriceMapper.mapToLastRetailPrice(price, lastRetailPriceValue, today);
 						} else {
 							return PriceMapper.mapToCurrentPrice(price, today);
 						}
@@ -438,14 +528,14 @@ public class PriceServiceImpl implements PriceService {
 					.collect(Collectors.toList());
 
 		} else {
-			for (RetailPrice filteredPrice: nodePrices ) {
-				for (RetailPrice refPrice: priceRetriever.getPrices(productIds, nodeId)) {
+			for (RetailPrice filteredPrice : nodePrices) {
+				for (RetailPrice refPrice : priceRetriever.getPrices(productIds, nodeId)) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
-						Boolean result =  isMarkdownPrice(filterPriceListByDate(filteredPrice, today, today));
+						Boolean result = isMarkdownPrice(filterPriceListByDate(filteredPrice, today, today));
 						if (result) {
-                            List<PriceInfo> priceInfoList =  refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ? Collections.emptyList() : refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
+							List<PriceInfo> priceInfoList = refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ? Collections.emptyList() : refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
 							String lastRetailPriceValue = findValidLastRetailPrice(refPrice, priceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
-							retailPriceList.add(PriceMapper.mapToLastRetailPrice(filterPriceListByDate(filteredPrice, today, today), lastRetailPriceValue , today));
+							retailPriceList.add(PriceMapper.mapToLastRetailPrice(filterPriceListByDate(filteredPrice, today, today), lastRetailPriceValue, today));
 						} else {
 							retailPriceList.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
 						}
@@ -474,8 +564,8 @@ public class PriceServiceImpl implements PriceService {
 
 		} else {
 			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, today, today)).collect(Collectors.toList());
-			for (RetailPrice filteredPrice: prices ) {
-				for (RetailPrice refPrice: nodePrices) {
+			for (RetailPrice filteredPrice : prices) {
+				for (RetailPrice refPrice : nodePrices) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
 						retailPriceList.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
 					}

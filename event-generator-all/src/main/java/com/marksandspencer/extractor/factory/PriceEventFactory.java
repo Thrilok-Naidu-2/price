@@ -23,10 +23,8 @@ public class PriceEventFactory {
 	public static PriceEvent buildPriceEvent() {
 
 		Price price = PriceFactory.getDefaultPrice();
-		PriceEvent.Data data = new PriceEvent.Data();
-//		data.setPrice(price);
 		PriceEvent priceEvent = new PriceEvent();
-//		priceEvent.setData(data);
+//		priceEvent.setData(price);
 //		priceEvent.setDatacontenttype(CONTENT_TYPE);
 //		priceEvent.setId(ID);
 //		priceEvent.setIdoc(IDOC);

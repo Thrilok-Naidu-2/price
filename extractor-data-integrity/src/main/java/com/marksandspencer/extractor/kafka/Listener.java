@@ -12,6 +12,7 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -56,7 +57,7 @@ public class Listener {
             // until the message is not processed keep the connection alive by calling poll
             while (!future.isDone()) {
                 Thread.sleep(1000);
-                consumer.poll(1000);
+                consumer.poll(Duration.ofMillis(1000));
 
             }
             consumer.resume(consumer.paused()); // resume consumer

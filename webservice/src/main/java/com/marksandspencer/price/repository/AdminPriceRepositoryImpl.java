@@ -9,6 +9,7 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.Date;
 
 @Component
 public class AdminPriceRepositoryImpl implements AdminPriceRepository {
@@ -34,10 +35,11 @@ public class AdminPriceRepositoryImpl implements AdminPriceRepository {
 			final BasicDBObject adminDbo = new BasicDBObject();
 			final BasicDBObject adminRootDbo = new BasicDBObject();
 			final BasicDBObject adminUpdateDbo = new BasicDBObject();
-
+			Date lastUpdated = java.util.Date.from(Instant.now());
 			adminDbo.put("labelType", labelType);
-			adminDbo.put("lastUpdatedTimeStamp", java.util.Date.from(Instant.now()));
+			adminDbo.put("lastUpdatedTimeStamp", lastUpdated);
 			adminRootDbo.put("adminPrice", adminDbo);
+			adminRootDbo.put("createdTimeStamp", lastUpdated);
 			adminUpdateDbo.append("$set", adminRootDbo);
 			priceCollection.updateOne(queryDbo, adminUpdateDbo);
 

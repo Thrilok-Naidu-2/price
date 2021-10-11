@@ -3,9 +3,12 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.kafka.PricedArticle;
+import com.marksandspencer.extractor.domain.persistence.PriceConstants;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
 import com.marksandspencer.extractor.domain.persistence.Assortment;
 
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,6 +39,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		for (final PricedArticle pricedArticle : pricedArticleList) {
 			Assortment assortment = new Assortment();
 			assortment.setArticleNo(pricedArticle.getArticleNo());
+			assortment.setAssortmentListType(parseAssortmentListType(pricedArticle.getAssortmentListType()));
 			assortment.setSiteNo(pricedArticle.getSiteNo());
 			assortment.setAssortmentListChangeIndicator(pricedArticle.getAssortmentListChangeIndicator());
 		    assortmentList.add(assortment);
@@ -45,5 +49,11 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		return priceReconciliationData;
 	}
 
+	public static PriceEnums.AssortmentListType parseAssortmentListType(final String assortmentListType) {
+		if (StringUtils.isBlank(assortmentListType) || PriceConstants.assortmentListTypeMap.get(assortmentListType) == null) {
+			return PriceEnums.AssortmentListType.NOT_DEFINED;
+		}
+		return PriceConstants.assortmentListTypeMap.get(assortmentListType);
+	}
 
 }

@@ -74,6 +74,10 @@ public class I0165Message implements PriceMessage {
 			return uom;
 		}
 
+		public String getAssortmentListType() {
+			return null;
+		}
+
 		public void setUom(final List<Uom> uom) {
 			this.uom = uom;
 		}

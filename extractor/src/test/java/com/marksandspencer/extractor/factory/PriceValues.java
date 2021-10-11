@@ -184,6 +184,7 @@ public final class PriceValues {
 
     public static final LocalDate VALID_TO_DEACTIVATED_TPR5 = LocalDate.parse("2019-05-06");
 
+    public static final String ASSORTMENT_LIST_TYPE_C_AND_H = "A";
 
 
 

@@ -32,30 +32,32 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
     protected CacheLoader cacheLoader;
 
     @Autowired
-    public UpdateAveragePriceMessageParser(PriceServiceImpl prirceServiceImpl, CacheLoader cacheLoader) {
-        this.priceServiceImpl = prirceServiceImpl;
+    public UpdateAveragePriceMessageParser(PriceServiceImpl priceServiceImpl, CacheLoader cacheLoader) {
+        this.priceServiceImpl = priceServiceImpl;
         this.cacheLoader = cacheLoader;
     }
 
 
     @Override
-    public void parseAndSaveEventMessage(AveragePriceUpdateEventMessage adminPriceLabelUpdateEventMessage) {
-        logger.info("Parsing message with eventId: " + adminPriceLabelUpdateEventMessage.getEventId());
-        adminPriceLabelUpdateEventMessage.getEventMessages().forEach(eventMessage -> updatePriceRepo(adminPriceLabelUpdateEventMessage.getEventTime(), eventMessage));
+    public void parseAndSaveEventMessage(AveragePriceUpdateEventMessage averagePriceUpdateEventMessage) {
+        logger.info("Parsing message with eventId: " + averagePriceUpdateEventMessage.getEventId());
+        averagePriceUpdateEventMessage.getEventMessages().forEach(eventMessage -> updatePriceRepo(averagePriceUpdateEventMessage.getEventTime(), eventMessage));
     }
 
 
     public void updatePriceRepo(Instant eventTime, EventMessage eventMessage) {
-        cacheLoader.refreshBumValuesCache();
+        cacheLoader.refreshBuomValuesCache();
         String productId = eventMessage.getKey();
         String catchWeight = eventMessage.getChangeType();
         String i0016IdocNumber = eventMessage.getIdocNumber();
         Price price =  priceServiceImpl.getPrice(productId);
 
         if (null != price) {
-            price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight));
+            Instant lastUpdated = Instant.now();
+            price.getPriceHierarchies().forEach(priceHierarchy -> updatePriceHierarchy(priceHierarchy, productId, catchWeight, lastUpdated));
             logger.info("***********Price Update *********: {}", productId );
             price.setI0016IdocNumber(i0016IdocNumber);
+            price.setCreatedTimeStamp(lastUpdated);
             priceServiceImpl.savePrice(price);
             logger.info("After saving");
         } else {
@@ -63,9 +65,9 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
         }
     }
 
-    public void updatePriceHierarchy(PriceHierarchy priceHierarchy, String productId, String catchWeight) {
+    public void updatePriceHierarchy(PriceHierarchy priceHierarchy, String productId, String catchWeight, Instant lastUpdated) {
         priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> updatePriceByUnitOfPriceList(priceByUnitOfPrice, productId, catchWeight));
-
+        priceHierarchy.setLastUpdated(lastUpdated);
     }
 
     public void updatePriceByUnitOfPriceList(PriceByUnitOfPrice priceByUnitOfPrice, String productId, String catchWeight) {

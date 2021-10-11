@@ -2,6 +2,7 @@ package com.marksandspencer.price.factory;
 
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.AdminPrice;
+import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceByUnitOfPrice;
 import com.marksandspencer.price.domain.PriceByCurrency;
 import com.marksandspencer.price.domain.PriceHierarchy;
@@ -27,23 +28,25 @@ public class PriceFactory {
 
 	static final String DEFAULT_PRICE_ID = "123400";
 
+	static final String CURRENT_PRICE_PRODUCT_ID = "000000000060513928";
+
 	private static final String NODE_ID_STORE = "1234";
 
 	private static final String NODE_ID_01 = "01";
 
 	private static final String DATE_FORMAT = "dd/M/yyyy";
 
-    private static final String PRODUCT1 = "000000022492447002";
+	private static final String PRODUCT1 = "000000022492447002";
 
-    private static final String PRODUCT2 = "000000000060059727";
+	private static final String PRODUCT2 = "000000000060059727";
 
-    private static final String AMOUNT = "43";
+	private static final String AMOUNT = "43";
 
 	private static final String FOODS_LAST_RETAIL_PRICE = "20";
 
-    private static final String NODEID = "21";
+	private static final String NODEID = "21";
 
-    private static final String CURRENCY = "GBP";
+	private static final String CURRENCY = "GBP";
 
 	/**
 	 * Default Price.
@@ -54,6 +57,7 @@ public class PriceFactory {
 	public static RetailPrice getPrice() {
 		return PriceFactory.getPrice(DEFAULT_PRICE_ID);
 	}
+
 
 	/**
 	 * The fields of Price with mock data added in.
@@ -72,6 +76,19 @@ public class PriceFactory {
 
 	public static RetailPrice getPrice(final String priceId, final String nodeId, final String sapSiteCde) {
 		final RetailPrice price = getBasicPrice(priceId);
+
+		final AdminPrice adminPrice = getAdminPrice();
+		price.setAdminPrice(adminPrice);
+
+		return price;
+	}
+
+	public static RetailPrice getPriceWhenValidToMatchesToday() {
+		return PriceFactory.getPriceWhenValidToMatchesToday(CURRENT_PRICE_PRODUCT_ID);
+	}
+
+	public static RetailPrice getPriceWhenValidToMatchesToday(final String priceId) {
+		final RetailPrice price = getBasicPriceWhenValidToMatchesToday(priceId);
 
 		final AdminPrice adminPrice = getAdminPrice();
 		price.setAdminPrice(adminPrice);
@@ -149,6 +166,7 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -166,6 +184,7 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -182,6 +201,7 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -197,6 +217,7 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -213,6 +234,7 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.Foods);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -253,6 +275,30 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(priceId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
+		price.setPriceHierarchies(priceHierarchies);
+
+		return price;
+	}
+
+	public static RetailPrice getBasicPriceWhenValidToMatchesToday(final String priceId) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createCurrentPriceByUnitOfPriceForSingleCurrency();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.ORGANISATION, Constant.ORGANISATION_ID_DEFAULT);
+		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+		priceHierarchies.add(priceHierarchy1);
+
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(priceId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 		price.setPriceHierarchies(priceHierarchies);
 
 		return price;
@@ -275,6 +321,7 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(priceId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 		price.setPriceHierarchies(priceHierarchies);
 
 		return price;
@@ -292,6 +339,7 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(priceId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 		price.setPriceHierarchies(priceHierarchies);
 
 		return price;
@@ -376,6 +424,19 @@ public class PriceFactory {
 		return Arrays.asList(priceByCurrency);
 	}
 
+	public static List<PriceByCurrency> createPriceByCurrencyListForCurrentPrice() {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+
+		final PriceInfo priceInfo = PriceInfoFactory.createPriceInfo();
+
+		final PriceInfo priceInfo2 = PriceInfoFactory.createPriceInfoWithValidToMatchingToday();
+
+		priceByCurrency.setPriceInfoList(Arrays.asList(priceInfo, priceInfo2));
+		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
+
+		return Arrays.asList(priceByCurrency);
+	}
+
 	public static List<PriceByCurrency> createTprPriceByCurrencyList() {
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 
@@ -445,6 +506,15 @@ public class PriceFactory {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
 		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
 		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList();
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
+	public static List<PriceByUnitOfPrice> createCurrentPriceByUnitOfPriceForSingleCurrency() {
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
+		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyListForCurrentPrice();
 		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
@@ -523,21 +593,21 @@ public class PriceFactory {
 		return adminPrice;
 	}
 
-    // wholesale price code
+	// wholesale price code
 
-    public static WholesalePrice getWholesalePrice() {
-        return PriceFactory.getWholesalePrice(DEFAULT_PRICE_ID);
-    }
+	public static WholesalePrice getWholesalePrice() {
+		return PriceFactory.getWholesalePrice(DEFAULT_PRICE_ID);
+	}
 
-    public static WholesalePrice getWholesalePrice(final String priceId) {
-        final WholesalePrice wholesalePrice = getWholeSaleBasicPrice(priceId);
+	public static WholesalePrice getWholesalePrice(final String priceId) {
+		final WholesalePrice wholesalePrice = getWholeSaleBasicPrice(priceId);
 
-        return wholesalePrice;
-    }
+		return wholesalePrice;
+	}
 
 	public static List<com.marksandspencer.price.domain.mapper.objects.Price> getWholesalePrices() {
 		List<WholesalePrice> wholesalePrices = new ArrayList<>();
-		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices = new ArrayList<>();
 
 		wholesalePrices.add(PriceFactory.getWholesalePrice(PRODUCT1));
 		wholesalePrices.add(PriceFactory.getWholesalePrice(PRODUCT2));
@@ -545,64 +615,94 @@ public class PriceFactory {
 		return mappedPrices;
 	}
 
-    public static WholesalePrice getWholeSaleBasicPrice(final String priceId) {
+	public static WholesalePrice getWholeSaleBasicPrice(final String priceId) {
 
-        List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
 
-        final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
-        priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-        final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
-        priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
+		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-        final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
-        priceHierarchies.add(priceHierarchy);
-        priceHierarchies.add(priceHierarchy1);
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+		priceHierarchies.add(priceHierarchy1);
 
 
-        final WholesalePrice wholesalePrice = new WholesalePrice();
-        wholesalePrice.setProductId(priceId);
-        wholesalePrice.setPriceHierarchies(priceHierarchies);
+		final WholesalePrice wholesalePrice = new WholesalePrice();
+		wholesalePrice.setProductId(priceId);
+		wholesalePrice.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
+		wholesalePrice.setPriceHierarchies(priceHierarchies);
 
-        return wholesalePrice;
-    }
+		return wholesalePrice;
+	}
 
-    //new enpoint price listing by validfrom date
+	//new enpoint price listing by validfrom date
 
-    public static PageImpl<PriceListingByStartDate> getPriceListByValidFromDate() {
-        List<PriceListingByStartDate> priceListing = new ArrayList<>();
+	public static PageImpl<PriceListingByStartDate> getPriceListByValidFromDate() {
+		List<PriceListingByStartDate> priceListing = new ArrayList<>();
 
-        PriceListingByStartDate priceListingByStartDate1 = getPriceListing(PRODUCT1);
-        PriceListingByStartDate priceListingByStartDate2 = getPriceListing(PRODUCT2);
+		PriceListingByStartDate priceListingByStartDate1 = getPriceListing(PRODUCT1);
+		PriceListingByStartDate priceListingByStartDate2 = getPriceListing(PRODUCT2);
 
-        priceListing.add(priceListingByStartDate1);
-        priceListing.add(priceListingByStartDate2);
+		priceListing.add(priceListingByStartDate1);
+		priceListing.add(priceListingByStartDate2);
 
-        final PageImpl<PriceListingByStartDate> pagePriceListings;
-        pagePriceListings = new PageImpl<>(priceListing);
+		final PageImpl<PriceListingByStartDate> pagePriceListings;
+		pagePriceListings = new PageImpl<>(priceListing);
 
-        return pagePriceListings;
-    }
+		return pagePriceListings;
+	}
 
-    public static PriceListingByStartDate getPriceListing(String productId) {
+	public static PriceListingByStartDate getPriceListing(String productId) {
 
-        PriceListingByStartDate priceListingByStartDate = new PriceListingByStartDate();
+		PriceListingByStartDate priceListingByStartDate = new PriceListingByStartDate();
 
-        LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
-        LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
+		LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
+		LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
 		priceListingByStartDate.setAmount(AMOUNT);
 		priceListingByStartDate.setConditionType(PriceEnums.ConditionType.RETAIL);
 		priceListingByStartDate.setValidFrom(startDate);
 		priceListingByStartDate.setValidTo(endDate);
-        priceListingByStartDate.setProductId(PRODUCT1);
-        priceListingByStartDate.setLevel(PriceEnums.Level.PRICELIST);
-        priceListingByStartDate.setNodeId(NODEID);
-        priceListingByStartDate.setCurrency(CURRENCY);
+		priceListingByStartDate.setProductId(PRODUCT1);
+		priceListingByStartDate.setLevel(PriceEnums.Level.PRICELIST);
+		priceListingByStartDate.setNodeId(NODEID);
+		priceListingByStartDate.setCurrency(CURRENCY);
 
-        return priceListingByStartDate;
-    }
+		return priceListingByStartDate;
+	}
 
-    public static GlnToSapSiteCodeCache getGlnToSapSiteCodeCache(String nodeId, String value) {
+	public static FuturePriceListingByStartDate getFuturePriceListing(String productId) {
+
+		FuturePriceListingByStartDate priceListingByStartDate = new FuturePriceListingByStartDate();
+
+		LocalDate startDate = LocalDate.of(2016, Month.AUGUST, 07);
+		LocalDate endDate = LocalDate.of(2017, Month.AUGUST, 07);
+
+//		priceListingByStartDate.setAmount(AMOUNT);
+//		priceListingByStartDate.setConditionType(PriceEnums.ConditionType.RETAIL);
+//		priceListingByStartDate.setValidFrom(startDate);
+//		priceListingByStartDate.setValidTo(endDate);
+//		com.marksandspencer.price.domain.mapper.objects.PriceByCurrency priceByCurrency = new com.marksandspencer.price.domain.mapper.objects.PriceByCurrency();
+		priceListingByStartDate.setCurrency(CURRENCY);
+		List<com.marksandspencer.price.domain.mapper.objects.PriceInfo> priceInfos = new ArrayList<>();
+		com.marksandspencer.price.domain.mapper.objects.PriceInfo priceInfo = new com.marksandspencer.price.domain.mapper.objects.PriceInfo();
+		priceInfo.setAmount(AMOUNT);
+		priceInfo.setValidFrom(startDate);
+		priceInfo.setValidTo(endDate);
+		priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
+		priceInfos.add(priceInfo);
+		priceListingByStartDate.setProductId(PRODUCT1);
+		priceListingByStartDate.setLevel(PriceEnums.Level.PRICELIST);
+		priceListingByStartDate.setNodeId(NODEID);
+//        priceListingByStartDate.setCurrency(CURRENCY);
+		priceListingByStartDate.setPriceInfoList(priceInfos);
+//		priceListingByStartDate.setPriceByCurrency(priceByCurrency);
+		return priceListingByStartDate;
+	}
+
+	public static GlnToSapSiteCodeCache getGlnToSapSiteCodeCache(String nodeId, String value) {
 		GlnToSapSiteCodeCache glnToSapSiteCodeCache = new GlnToSapSiteCodeCache();
 		glnToSapSiteCodeCache.setId(nodeId);
 		glnToSapSiteCodeCache.setValue(value);
@@ -611,7 +711,7 @@ public class PriceFactory {
 
 	public static PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> getMappedPriceListByLastUpdatedDate() {
 
-        PageImpl<RetailPrice> pagePriceListings = getPriceListByLastUpdatedDate();
+		PageImpl<RetailPrice> pagePriceListings = getPriceListByLastUpdatedDate();
 		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
 
 		for (RetailPrice retailPrice : pagePriceListings) {
@@ -623,16 +723,34 @@ public class PriceFactory {
 		return pagelisting;
 	}
 
-    public static PageImpl<RetailPrice> getPriceListByLastUpdatedDate() {
-        List<RetailPrice> priceListing = new ArrayList<>();
 
-        priceListing.add(getBasicPrice(PRODUCT1));
-        priceListing.add(getBasicPrice(PRODUCT2));
+	public static PageImpl<FuturePriceListingByStartDate> getFuturePriceByStartDate() {
 
-        final PageImpl<RetailPrice> pagePriceListings;
-        pagePriceListings = new PageImpl<>(priceListing);
-        return pagePriceListings;
-    }
+		List<FuturePriceListingByStartDate> priceListing = new ArrayList<>();
+
+		FuturePriceListingByStartDate futurePriceByStartDate1 = getFuturePriceListing(PRODUCT1);
+		FuturePriceListingByStartDate futurePriceByStartDate2 = getFuturePriceListing(PRODUCT2);
+
+		priceListing.add(futurePriceByStartDate1);
+		priceListing.add(futurePriceByStartDate2);
+
+		final PageImpl<FuturePriceListingByStartDate> pagePriceListings;
+		pagePriceListings = new PageImpl<>(priceListing);
+
+		return pagePriceListings;
+	}
+
+
+	public static PageImpl<RetailPrice> getPriceListByLastUpdatedDate() {
+		List<RetailPrice> priceListing = new ArrayList<>();
+
+		priceListing.add(getBasicPrice(PRODUCT1));
+		priceListing.add(getBasicPrice(PRODUCT2));
+
+		final PageImpl<RetailPrice> pagePriceListings;
+		pagePriceListings = new PageImpl<>(priceListing);
+		return pagePriceListings;
+	}
 
 
 	public static RetailPrice getFoodsLastRetailPrice(final String productId, String store_node_id) {
@@ -648,6 +766,7 @@ public class PriceFactory {
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.Foods);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 

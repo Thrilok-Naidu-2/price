@@ -6,6 +6,7 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.EventMessageHandlerException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
+import com.marksandspencer.price.exception.ConversionFailedException;
 
 import com.marksandspencer.price.exception.ValidationException;
 import org.slf4j.Logger;
@@ -16,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.util.WebUtils;
 
@@ -35,39 +37,63 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(DateFormatException.class)
 	public ResponseEntity<MessageResponse> dateFormatExceptionhandler(final DateFormatException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(NoPriceFoundException.class)
 	public ResponseEntity<MessageResponse> noPriceFoundExceptionHandler(final NoPriceFoundException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef ), HttpStatus.NOT_FOUND);
 	}
 
 	@ExceptionHandler(IllegalArgumentException.class)
 	public ResponseEntity<MessageResponse> illegalArgumentExceptionHandler(final IllegalArgumentException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(ValidationException.class)
 	public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
-		String errorRef = logError(ex);
+		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef ), HttpStatus.BAD_REQUEST);
 	}
 
 	@ExceptionHandler(EventMessageHandlerException.class)
 	public ResponseEntity<MessageResponse> eventMessageExceptionHandler(final EventMessageHandlerException ex) {
-		logError(ex);
+		logWarn(ex);
 
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
+	@ExceptionHandler(ConversionFailedException.class)
+	public ResponseEntity<MessageResponse> conversionFailedExceptionHandler(final ConversionFailedException ex) {
+		String infoRef = logInfo(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + infoRef ), HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ResponseEntity<MessageResponse> methodArgumentTypeMismatchExceptionHandler(final MethodArgumentTypeMismatchException ex) {
+		String infoRef = logInfo(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + infoRef ), HttpStatus.BAD_REQUEST);
 	}
 
 	private String logError(Exception ex) {
 		String errorRef = "Error Reference: " + UUID.randomUUID();
 		logger.error(errorRef, ex);
 		return errorRef;
+	}
+
+	private String logInfo(Exception ex) {
+		String infoRef = "Info Reference: " + UUID.randomUUID();
+		logger.info(infoRef, ex);
+		return infoRef;
+	}
+
+	private String logWarn(Exception ex) {
+		String warningRef = "Warning Reference: " + UUID.randomUUID();
+		logger.warn(warningRef, ex);
+		return warningRef;
 	}
 
 	@Override

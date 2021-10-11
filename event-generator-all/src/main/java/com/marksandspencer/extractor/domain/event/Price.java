@@ -3,14 +3,25 @@ package com.marksandspencer.extractor.domain.event;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.marksandspencer.extractor.domain.PriceEnums;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public  class Price {
+@JsonPropertyOrder({
+        "productId",
+        "assortmentListType",
+        "priceHierarchies",
+        })
+public class Price {
 
     @JsonProperty
     private String productId;
+
+    @JsonProperty
+    private PriceEnums.AssortmentListType assortmentListType;
+
 
     @JsonProperty
     private PriceHierarchy priceHierarchy;
@@ -35,6 +46,14 @@ public  class Price {
         this.priceHierarchy = priceHierarchy;
     }
 
+    public PriceEnums.AssortmentListType getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(final PriceEnums.AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
+    }
+
     @JsonIgnore
     public String getIdoc() {
         return idoc;
@@ -48,6 +67,7 @@ public  class Price {
     public String toString() {
         return "Price{"
                 + "productId='" + productId + '\''
+                + "assortmentListType='" + assortmentListType + '\''
                 + ", priceHierarchy='" + priceHierarchy.toString() + '\''
                 + '}';
     }
@@ -62,6 +82,7 @@ public  class Price {
 
         return new EqualsBuilder()
                 .append(productId, price.productId)
+                .append(assortmentListType, price.assortmentListType)
                 .append(priceHierarchy, price.priceHierarchy)
                 .isEquals();
     }
@@ -71,6 +92,7 @@ public  class Price {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
                 .append(priceHierarchy)
+                .append(assortmentListType)
                 .toHashCode();
     }
 }

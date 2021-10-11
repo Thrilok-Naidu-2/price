@@ -8,6 +8,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
@@ -35,6 +36,10 @@ public class Price {
 	private Instant createdTimeStamp;
 
 	@JsonProperty
+	@Indexed(name = "assortmentListType_1", background = true)
+	private PriceEnums.AssortmentListType assortmentListType;
+
+	@JsonProperty
 	private List<PriceHierarchy> priceHierarchies;
 
 	public String getProductId() {
@@ -43,6 +48,14 @@ public class Price {
 
 	public void setProductId(final String productId) {
 		this.productId = productId;
+	}
+
+	public PriceEnums.AssortmentListType getAssortmentListType() {
+		return assortmentListType;
+	}
+
+	public void setAssortmentListType(PriceEnums.AssortmentListType assortmentListType) {
+		this.assortmentListType = assortmentListType;
 	}
 
 	public List<PriceHierarchy> getPriceHierarchies() {
@@ -66,6 +79,7 @@ public class Price {
 		return "Price{"
 				+ "productId='" + productId + '\''
 				+ "createdTimeStamp='" + createdTimeStamp + '\''
+				+ "assortmentListType='" + assortmentListType + '\''
 				+ ", priceHierarchies='" + priceHierarchies.toString() + '\''
 				+ '}';
 	}
@@ -81,6 +95,7 @@ public class Price {
 		return new EqualsBuilder()
 				.append(productId, price.productId)
 				.append(createdTimeStamp, price.createdTimeStamp)
+				.append(assortmentListType, price.assortmentListType)
 				.append(priceHierarchies, price.priceHierarchies)
 				.isEquals();
 	}
@@ -90,6 +105,7 @@ public class Price {
 		return new HashCodeBuilder(17, 37)
 				.append(productId)
 				.append(priceHierarchies)
+				.append(assortmentListType)
 				.append(createdTimeStamp	)
 				.toHashCode();
 	}

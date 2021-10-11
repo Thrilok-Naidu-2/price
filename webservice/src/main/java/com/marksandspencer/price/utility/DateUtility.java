@@ -2,6 +2,8 @@ package com.marksandspencer.price.utility;
 
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.exception.ValidationException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -17,6 +19,8 @@ import static org.apache.commons.lang3.StringUtils.isEmpty;
 
 public class DateUtility {
 
+	private static final Logger logger = LoggerFactory.getLogger(DateUtility.class);
+
 	/**
 	 * Return true if the price valid from date is after the given date and therefore has prices that are relevant.
 	 *
@@ -27,10 +31,16 @@ public class DateUtility {
 	 * @return true if price valid from date is after or equals the start date
 	 */
 	public static boolean dateIsAfterOrEqualsGivenDate(final LocalDate firstDate, final LocalDate secondDate) {
+		logger.info("firstDate  " + firstDate + "secondDate  " + secondDate);
+
+		logger.info("firstDate.equals(secondDate)  " + firstDate.equals(secondDate) + "dateIsAfterGivenDate(firstDate, secondDate)  " + dateIsAfterGivenDate(firstDate, secondDate));
 		return firstDate.equals(secondDate) || dateIsAfterGivenDate(firstDate, secondDate);
 	}
 
 	public static boolean dateIsAfterGivenDate(final LocalDate firstDate, final LocalDate secondDate) {
+		logger.info("firstDate  " + firstDate + "secondDate  " + secondDate);
+
+		logger.info("firstDate.isAfter(secondDate)  " + firstDate.isAfter(secondDate) );
 		return firstDate.isAfter(secondDate);
 	}
 

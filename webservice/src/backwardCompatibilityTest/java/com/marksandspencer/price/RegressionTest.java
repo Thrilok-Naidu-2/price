@@ -1,9 +1,8 @@
 package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.configuration.UserConfig;
-import com.marksandspencer.utils.backwardcompatibility.model.ResponseBodyDifference;
-import com.marksandspencer.utils.backwardcompatibility.model.ResponseDifference;
+import com.marksandspencer.test.utils.backwardcompatibility.model.ResponseBodyDifference;
+import com.marksandspencer.test.utils.backwardcompatibility.model.ResponseDifference;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -18,9 +17,8 @@ import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import java.io.IOException;
 
-import static com.marksandspencer.utils.backwardcompatibility.compare.ResponseDiffUtil.compareResponses;
+import static com.marksandspencer.test.utils.backwardcompatibility.compare.ResponseDiffUtil.compareResponses;
 import static com.marksandspencer.utils.string.StringUtil.isNullOrEmpty;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -40,6 +38,8 @@ public class RegressionTest {
     private static final String GET_PRICE_LIST_BY_LAST_UPDATED_DATE = "/api/prices/v1/priceListByLastUpdatedDate";
 
     private static final String GET_PRICE_LIST_BY_START_DATE = "/api/prices/v1/priceListByStartDate/STORE/5012068029300";
+
+    private static final String GET_FUTURE_PRICE_BY_START_DATE = "/api/prices/v1/priceListByStartDate/STORE/5012068029300";
 
     private static final String GET_PRICE_BY_PRODUCT_ID_AND_START_DATE_AND_END_DATE_AND_PRICE_HIERARCHY = "/api/prices/v1/retailPrice/000000000020001221/STORE/5012068029300";
 
@@ -62,9 +62,6 @@ public class RegressionTest {
     @Autowired
     private PriceConfig priceConfig;
 
-    @Autowired
-    private UserConfig userConfig;
-
     @Value("${primary.endpoint}")
     private String primaryHost;
 
@@ -75,8 +72,6 @@ public class RegressionTest {
 
     @BeforeEach
     public void doFirst() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
         path = priceConfig.getEndpoint() + ":" + port;
     }
 
@@ -119,6 +114,15 @@ public class RegressionTest {
     void shouldGetPriceListByStartDateBeBackwardsCompatible() throws IOException {
         Response candidateResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(path + GET_PRICE_LIST_BY_START_DATE);
         Response primaryResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(primaryHost + GET_PRICE_LIST_BY_START_DATE);
+
+        ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
+        assertBackwardsCompatibility(responseDifference);
+    }
+
+    @Test
+    void shouldGetFuturePriceByStartDateBeBackwardsCompatible() throws IOException {
+        Response candidateResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(path + GET_FUTURE_PRICE_BY_START_DATE);
+        Response primaryResponse = given().config(relaxedValidationConfig).queryParam("startDate", "2019-10-25").queryParam("endDate", "2019-10-26").get(primaryHost + GET_FUTURE_PRICE_BY_START_DATE);
 
         ResponseDifference responseDifference = compareResponses(primaryResponse, candidateResponse);
         assertBackwardsCompatibility(responseDifference);

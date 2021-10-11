@@ -7,8 +7,10 @@ import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.utils.datetime.InstantUtils;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
@@ -28,6 +30,8 @@ public class PriceFactory {
     private static PriceEnums.ConditionType priceTypeCondition = PriceEnums.ConditionType.RETAIL;
 
     private static final String CURRENCY_EURO = "EUR";
+
+    private static final Instant CREATED_TIMESTAMP = InstantUtils.fromIsoDateTime("2021-07-01T07:01:13Z");
 
     private static int unitQty = 1;
 
@@ -56,6 +60,7 @@ public class PriceFactory {
         final PriceByUnitOfPrice priceByUnitOfPriceEa = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, false, Arrays.asList(priceByCurrencyEa));
         final PriceByUnitOfPrice priceByUnitOfPriceLtr = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.LTR, false, Arrays.asList(priceByCurrencyLtr));
         price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEa, priceByUnitOfPriceLtr)));
+        price.setCreatedTimeStamp(CREATED_TIMESTAMP);
         return price;
     }
 
@@ -66,6 +71,7 @@ public class PriceFactory {
         final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false, Arrays.asList(priceByCurrency));
         final PriceByUnitOfPrice priceByUnitOfPriceEA = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true, Arrays.asList(priceByCurrency));
         price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEA)));
+        price.setCreatedTimeStamp(CREATED_TIMESTAMP);
         return price;
     }
 
@@ -76,6 +82,7 @@ public class PriceFactory {
         final PriceByUnitOfPrice priceByUnitOfPriceKgm = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.KGM, false, Arrays.asList(priceByCurrency));
         final PriceByUnitOfPrice priceByUnitOfPriceEA = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.LTR, true, Arrays.asList(priceByCurrency));
         price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEA)));
+        price.setCreatedTimeStamp(CREATED_TIMESTAMP);
         return price;
     }
 

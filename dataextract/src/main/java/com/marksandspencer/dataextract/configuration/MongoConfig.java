@@ -1,27 +1,30 @@
 package com.marksandspencer.dataextract.configuration;
 
 
-import com.mongodb.MongoClient;
-import com.mongodb.MongoClientOptions;
-import com.mongodb.MongoClientURI;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.beans.factory.annotation.Value;
+
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Configuration
 public class MongoConfig {
-    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-    private int maxConnectionIdleTimeInMs;
 
     @Bean
-    public MongoClientURI mongoClientUri(final MongoDbConfig mongoDbConfig, final SecurityConfig securityConfig) {
-        return new MongoClientURI(mongoDbConfig.getUri(), MongoClientOptions.builder().sslEnabled(securityConfig.getAzureConn()).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+    public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+        return MongoClientSettings
+                .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+                .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+                .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+                .build();
     }
 
     @Bean
-    public MongoClient mongoClient(final MongoDbConfig mongoDbConfig, final SecurityConfig securityConfig) {
-        return new MongoClient(mongoClientUri(mongoDbConfig, securityConfig));
+    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+        return MongoClients.create(mongoClientSettings(databaseConfig));
     }
-
-
 }

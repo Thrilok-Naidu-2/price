@@ -11,7 +11,7 @@ import org.springframework.test.context.TestPropertySource;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-
+@Disabled
 @TestPropertySource(properties = {
 		"kafka.listeningInterface=i2789"
 		})

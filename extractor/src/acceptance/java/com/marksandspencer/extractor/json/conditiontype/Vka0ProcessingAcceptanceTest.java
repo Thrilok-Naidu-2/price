@@ -5,10 +5,12 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.price.ConditionTypePriceFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.TestPropertySource;
 
+@Disabled
 @TestPropertySource(properties = {
         "kafka.listeningInterface=i2789"
         })

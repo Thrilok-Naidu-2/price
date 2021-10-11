@@ -4,7 +4,6 @@ package com.marksandspencer.price;
 
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
-import com.marksandspencer.price.configuration.UserConfig;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.event.AdminPriceLabelUpdateEvent;
@@ -27,7 +26,6 @@ import org.apache.kafka.common.serialization.StringSerializer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.ClassRule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -35,7 +33,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.kafka.support.serializer.JsonSerializer;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.Instant;
@@ -44,7 +43,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static java.util.Arrays.asList;
@@ -57,6 +55,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 
 @ExtendWith(SpringExtension.class)
+@ActiveProfiles("dev")
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 public class DownstreamIntegrationTest {
 
@@ -72,9 +71,6 @@ public class DownstreamIntegrationTest {
 	private PriceConfig priceConfig;
 
 	@Autowired
-	private UserConfig userConfig;
-
-	@Autowired
 	private CacheLoader cacheLoader;
 
 	@Autowired
@@ -83,8 +79,8 @@ public class DownstreamIntegrationTest {
 	@LocalServerPort
 	private int port;
 
-	@ClassRule
-	public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+	@Autowired
+	public static EmbeddedKafkaBroker embeddedKafkaBroker = new EmbeddedKafkaBroker(1, false);
 
 	private static KafkaProducer kafkaProducer;
 
@@ -112,6 +108,8 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice retailPrice = buildRetailPrice();
 
+	private RetailPrice retailPriceWhenValidToMatchesToday = buildRetailPriceWhenValidToMatchesToday();
+
 	private RetailPrice retailPriceCondTypeZmsp = buildRetailPriceWithConditionTypeZmsp();
 
     private WholesalePrice wholeSalePrice = buildWholeSalePrice();
@@ -122,7 +120,11 @@ public class DownstreamIntegrationTest {
 
 	private final String PRODUCT_ID = "214234234";
 
+	static final String CURRENT_PRICE_PRODUCT_ID = "000000000060513928";
+
     private final String TEST_NODE_ID = "7777777777777";
+
+	private final String TEST_NODE_ID_FOR_CURRENT_PRICE = "1300";
 
     private final String PRODUCT_ID_ZMSP = "987456321";
 
@@ -136,6 +138,10 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
+	}
+
+	private RetailPrice buildRetailPriceWhenValidToMatchesToday() {
+		return PriceFactory.getPriceWhenValidToMatchesToday();
 	}
 
 	private RetailPrice buildRetailPriceWithConditionTypeZmsp() {
@@ -165,10 +171,10 @@ public class DownstreamIntegrationTest {
 
 	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
+		System.setProperty("kafka.bootstrap-server", embeddedKafkaBroker.getBrokersAsString());
 		Map<String, Object> props = new HashMap<>();
 		props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG,
-				embeddedKafka.getBrokersAsString());
+				embeddedKafkaBroker.getBrokersAsString());
 		props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG,
 				StringSerializer.class);
 		props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG,
@@ -184,8 +190,6 @@ public class DownstreamIntegrationTest {
 	@BeforeEach
 	public void setup() {
 		path = priceConfig.getEndpoint() + ":" + port + "/api/prices/";
-		final UserConfig.User user = userConfig.getUser();
-		RestAssured.authentication = basic(user.getName(), user.getPassword());
 		newlyCreatedPrices = new ArrayList<>();
         newlyCreatedWholesalePrices = new ArrayList<>();
 		initialData = (int) priceRepository.count();
@@ -195,6 +199,7 @@ public class DownstreamIntegrationTest {
 		newlyCreatedPrices.add(storePrice);
 		priceRepository.save(retailPriceCondTypeZmsp);
 		newlyCreatedPrices.add(retailPriceCondTypeZmsp);
+		priceRepository.save(retailPriceWhenValidToMatchesToday);
 
         wholesalePriceRepository.save(wholeSalePrice);
         newlyCreatedWholesalePrices.add(wholeSalePrice);
@@ -242,6 +247,14 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getCurrentPrice() {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + TEST_NODE_ID + currentPriceDate)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
+	}
+
+	@Test
+	public void getCurrentPriceWhenValidToMatchesToday() {
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + CURRENT_PRICE_PRODUCT_ID + "/" + TEST_NODE_ID_FOR_CURRENT_PRICE)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));

@@ -23,7 +23,6 @@ import com.mongodb.BasicDBObject;
 import com.mongodb.DuplicateKeyException;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.UpdateOptions;
-import com.mongodb.util.JSON;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,12 +59,15 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		final BasicDBObject queryDbo = mapPriceToDbobject(getBasicPriceQueryPojo(price.getProductId()));
 		final BasicDBObject hierarchyDbo = mapPriceHierarchyToDbobject(getHierarchyPriceQueryPojo(price));
-		final BasicDBObject createdTimestampDbo = mapPriceToDbobject(getCreatedTimeStampPriceQueryPojo(price.getCreatedTimeStamp()));
+		final BasicDBObject createdTimestampDbo = mapPriceToDbobject(getCreatedTimeStampPriceQueryPojo(price.getCreatedTimeStamp(), price.getAssortmentListType()));
+//		final BasicDBObject assortmentListTypeDbo = mapPriceToDbobject(getAssortmentListTypePriceQueryPojo(price.getAssortmentListType()));
 
 		final BasicDBObject updateDbo = new BasicDBObject()
 				 .append("$set", queryDbo)
 				 .append("$set", createdTimestampDbo);
+//				 .append("$set", assortmentListTypeDbo);
 		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
+
 
 
 		try {
@@ -132,10 +134,18 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	}
 
-	public Price getCreatedTimeStampPriceQueryPojo(Instant createdTimeStamp) {
+	public Price getCreatedTimeStampPriceQueryPojo(Instant createdTimeStamp, PriceEnums.AssortmentListType assortmentListType) {
 		Price createdTimeStampPriceQueryPojo = new Price();
 		createdTimeStampPriceQueryPojo.setCreatedTimeStamp(createdTimeStamp);
+		createdTimeStampPriceQueryPojo.setAssortmentListType(assortmentListType);
 		return createdTimeStampPriceQueryPojo;
+
+	}
+
+	public Price getAssortmentListTypePriceQueryPojo(PriceEnums.AssortmentListType assortmentListType) {
+		Price assortmentListTypePriceQueryPojo = new Price();
+		assortmentListTypePriceQueryPojo.setAssortmentListType(assortmentListType);
+		return assortmentListTypePriceQueryPojo;
 
 	}
 
@@ -200,7 +210,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		builder.registerTypeAdapter(Instant.class, new InstantAdapter());
 		Gson gson = builder.create();
 		String json = gson.toJson(price);
-		BasicDBObject basicDbObject = (BasicDBObject) JSON.parse(json);
+		BasicDBObject basicDbObject = BasicDBObject.parse(json);
 		return  basicDbObject ;
 	}
 
@@ -211,7 +221,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		builder.registerTypeAdapter(BigDecimal.class, new BigDecimalAdapter());
 		Gson gson = builder.serializeNulls().create();
 		String json = gson.toJson(priceHierarchy);
-		BasicDBObject basicDbObject = (BasicDBObject) JSON.parse(json);
+		BasicDBObject basicDbObject = BasicDBObject.parse(json);
 		BasicDBList priceHierarchyList = (BasicDBList) basicDbObject.get("priceHierarchies");
 		return (BasicDBObject) priceHierarchyList.get(0);
 	}

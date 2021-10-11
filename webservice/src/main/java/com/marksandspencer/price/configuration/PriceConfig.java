@@ -1,10 +1,10 @@
 package com.marksandspencer.price.configuration;
 
-import org.hibernate.validator.constraints.NotBlank;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.net.URI;
 import java.util.List;
@@ -15,14 +15,17 @@ public class PriceConfig {
     @NotNull
     private String endpoint;
 
-    @NotBlank
+    @NotEmpty
     private String apiKey;
 
-    @Value("#{'${minpricenodeid}'.split(',')}")
+    @Value("#{'${price.minpricenodeid}'.split(',')}")
     private List<String> minpricenodeid;
 
     @Value("${endpoints.effectiveFrom.maximumDays}")
     private int maximumDaysForEffectiveFrom;
+
+    @Value("${endpoints.futurePrice.maximumDays}")
+    private int maximumDaysForFuturePrice;
 
     public void setEndpoint(final String endpoint) {
         this.endpoint = endpoint;
@@ -55,5 +58,13 @@ public class PriceConfig {
 
     public void setMaximumDaysForEffectiveFrom(int maximumDaysForEffectiveFrom) {
         this.maximumDaysForEffectiveFrom = maximumDaysForEffectiveFrom;
+    }
+
+    public int getMaximumDaysForFuturePrice() {
+        return maximumDaysForFuturePrice;
+    }
+
+    public void setMaximumDaysForFuturePrice(final int maximumDaysForFuturePrice) {
+        this.maximumDaysForFuturePrice = maximumDaysForFuturePrice;
     }
 }

@@ -97,7 +97,7 @@ public class PriceRetrieverTest {
 
     @BeforeEach
     public void setup() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         organisationPriceRetriever = new OrganisationPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
         priceListPriceRetriever = new PriceListPriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
         storePriceRetriever = new StorePriceRetriever(repository, wholesalePriceRepository, priceHelper, priceRetrieverFactory, false, priceListFilterByDateRepository);
@@ -361,7 +361,7 @@ public class PriceRetrieverTest {
 
     @Test
     public void getPricesByStartDateTest() {
-        PageRequest pageRequest = PageRequest.of(1, 2, null);
+        PageRequest pageRequest = PageRequest.of(1, 2);
 
         when(priceListFilterByDateRepository.findByNodeIdInAndStartDate(NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest)).thenReturn(priceList);
         final Page<PriceListingByStartDate> listingResponse = priceListPriceRetriever.getPricesByStartDate("21", VALIDFROMDATE, VALIDTODATE, pageRequest);

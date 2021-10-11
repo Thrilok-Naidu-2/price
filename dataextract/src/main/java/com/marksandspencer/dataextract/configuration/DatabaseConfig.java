@@ -26,6 +26,9 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.CostPriceCollectionName}")
     private String CostPriceCollectionName;
 
+    @Value("${spring.data.mongodb.dataExtractStatusCollectionName}")
+    private String dataExtractStatusCollectionName;
+
     @Value("${spring.data.mongodb.username:#{null}}")
     private String dbUsername;
 
@@ -46,6 +49,12 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.replicaset:}")
     private String replicaSet;
 
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private int maxConnectionIdleTimeInMs;
+
+    @Value("${security.azureConn:false}")
+    private boolean azureConn;
+
     @Bean
     public Map<PriceEnums.Group, String> collections() {
         final Map<PriceEnums.Group, String> collections = new HashMap<>();
@@ -59,13 +68,17 @@ public class DatabaseConfig {
 
 
     @PostConstruct
-    public void setMongoUri()  {
+    public void setMongoUri() {
         if (host.startsWith("localhost")) {
             this.uri = "mongodb://" + getHost();
         } else {
             this.uri = "mongodb+srv://" + getDbUsername() + ":" + getDbPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
 
         }
+    }
+
+    public String getDataExtractStatusCollectionName() {
+        return dataExtractStatusCollectionName;
     }
 
     public String getDbUsername() {
@@ -102,5 +115,13 @@ public class DatabaseConfig {
 
     public String getClusterUrl() {
         return clusterUrl;
+    }
+
+    public int getMaxConnectionIdleTimeInMs() {
+        return maxConnectionIdleTimeInMs;
+    }
+
+    public boolean isAzureConn() {
+        return azureConn;
     }
 }

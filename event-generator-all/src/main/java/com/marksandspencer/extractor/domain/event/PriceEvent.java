@@ -30,7 +30,7 @@ public class PriceEvent {
 
 	private String type;
 
-	private Data data;
+	private Price data;
 
 	private String idoc;
 
@@ -74,11 +74,11 @@ public class PriceEvent {
 		this.subject = subject;
 	}
 
-	public Data getData() {
+	public Price getData() {
 		return data;
 	}
 
-	public void setData(final Data data) {
+	public void setData(final Price data) {
 		this.data = data;
 	}
 
@@ -157,50 +157,4 @@ public class PriceEvent {
 				.append("idoc", idoc)
 				.toString();
 	}
-
-
-	@JsonInclude(JsonInclude.Include.NON_EMPTY)
-	public static class Data {
-		private Price price;
-
-		public Price getPrice() {
-			return price;
-		}
-
-		public void setPrice(final Price price) {
-			this.price = price;
-		}
-
-		@Override
-		public boolean equals(Object o) {
-			if (this == o) {
-				return true;
-			}
-			if (o == null || getClass() != o.getClass()) {
-				return false;
-			}
-			Data that = (Data) o;
-			return new EqualsBuilder()
-					.append(price, that.price)
-					.isEquals();
-		}
-
-		@Override
-		public int hashCode() {
-			return new HashCodeBuilder(17, 37)
-					.append(price)
-					.toHashCode();
-		}
-
-		@Override
-		public String toString() {
-			return new ToStringBuilder(this)
-					.append("price", price)
-					.toString();
-		}
-
-
-	}
-
-
 }

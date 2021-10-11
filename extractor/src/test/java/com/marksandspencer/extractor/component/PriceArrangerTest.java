@@ -9,6 +9,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -17,10 +19,13 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.Mockito.when;
 
 //TODO more test scenarios required here
 @ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class PriceArrangerTest {
 
     @InjectMocks
@@ -122,7 +127,7 @@ public class PriceArrangerTest {
     }
 
     private void mockFreePeriodsOfTime(final PeriodOfTime... freePeriodsOfTime) {
-        when(priceValidityDatesHandler.getTimePeriodsWithoutPrices(highPriorityPriceInfoList, shouldKeepFutureTimeSlots)).thenReturn(Arrays.asList(freePeriodsOfTime));
+        when(priceValidityDatesHandler.getTimePeriodsWithoutPrices(anyList(), anyBoolean())).thenReturn(Arrays.asList(freePeriodsOfTime));
     }
 
     private void expect(final PriceInfo... priceInfos) {
