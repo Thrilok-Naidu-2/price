@@ -531,11 +531,11 @@ public class PriceServiceImpl implements PriceService {
 			for (RetailPrice filteredPrice : nodePrices) {
 				for (RetailPrice refPrice : priceRetriever.getPrices(productIds, nodeId)) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
-						Boolean result = isMarkdownPrice(filterPriceListByDate(filteredPrice, today, today));
+						Boolean result = isMarkdownPrice(filterPriceListByCurrentDate(filteredPrice, today, today));
 						if (result) {
 							List<PriceInfo> priceInfoList = refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().isEmpty() ? Collections.emptyList() : refPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList();
 							String lastRetailPriceValue = findValidLastRetailPrice(refPrice, priceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
-							retailPriceList.add(PriceMapper.mapToLastRetailPrice(filterPriceListByDate(filteredPrice, today, today), lastRetailPriceValue, today));
+							retailPriceList.add(PriceMapper.mapToLastRetailPrice(filterPriceListByCurrentDate(filteredPrice, today, today), lastRetailPriceValue, today));
 						} else {
 							retailPriceList.add(PriceMapper.mapToCurrentPrice(filteredPrice, today));
 						}
@@ -563,7 +563,7 @@ public class PriceServiceImpl implements PriceService {
 					.collect(Collectors.toList());
 
 		} else {
-			prices = nodePrices.stream().map(price -> filterPriceListByDate(price, today, today)).collect(Collectors.toList());
+			prices = nodePrices.stream().map(price -> filterPriceListByCurrentDate(price, today, today)).collect(Collectors.toList());
 			for (RetailPrice filteredPrice : prices) {
 				for (RetailPrice refPrice : nodePrices) {
 					if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
