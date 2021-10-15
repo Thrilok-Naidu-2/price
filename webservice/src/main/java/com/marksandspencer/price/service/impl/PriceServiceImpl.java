@@ -415,10 +415,10 @@ public class PriceServiceImpl implements PriceService {
 		if (nodePrice != null) {
 			List<PriceInfo> referencePriceInfoList = formReferencePriceInfoList(nodePrice);
 			filterPriceByActiveUnitOfPrice(nodePrice);
-			Boolean result = isMarkdownPrice(filterPriceListByDate(nodePrice, today, today));
+			Boolean result = isMarkdownPrice(filterPriceListByCurrentDate(nodePrice, today, today));
 			if (result) {
 				String lastRetailPriceValue = findValidLastRetailPrice(priceRetriever.getPrice(productId, nodeId), referencePriceInfoList, false, LAST_RETAIL_PRICE_NOT_FOUND);
-				lastRetailPrice = PriceMapper.mapToLastRetailPrice(filterPriceListByDate(nodePrice, today, today), lastRetailPriceValue, today);
+				lastRetailPrice = PriceMapper.mapToLastRetailPrice(filterPriceListByCurrentDate(nodePrice, today, today), lastRetailPriceValue, today);
 				price = lastRetailPrice;
 			} else {
 				price = PriceMapper.mapToCurrentPrice(nodePrice, today);
