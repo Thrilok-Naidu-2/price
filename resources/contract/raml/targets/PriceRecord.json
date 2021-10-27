@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Target Price contract V1.1 09/11/2020 Addition of 4 new fields FoodsLastRetailPrice,TPRType , TPRTypeDescription , Promotion Description 12/112020 V1.1 Max Length for Amount , FoodsLastRetailPrice and UNitQuantity is changed in line with CDF MnS_AssortmentList_1.3.xsd ",
+	"description": "Target Price contract V1.1 09/11/2020 Addition of 4 new fields FoodsLastRetailPrice,TPRType , TPRTypeDescription , Promotion Description 12/112020 V1.1 Max Length for Amount , FoodsLastRetailPrice and UNitQuantity is changed in line with CDF MnS_AssortmentList_1.3.xsd 26/10/2021 Added PromotionDeactivationIndicator and I165 mapping for FoodsLastRetailPrice,TPR ",
 	"type": "object",
 	"properties": {
 		"price": {
@@ -11,10 +11,10 @@
 					"type": "string",
 					"maxLength": 18
 				},
-				"assortmentListType":{
-					"description":"Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet",
-					"type":"string",
-					"enum":[
+				"assortmentListType": {
+					"description": "Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet",
+					"type": "string",
+					"enum": [
 						"ClothingAndHome",
 						"Foods",
 						"Outlet",
@@ -94,7 +94,7 @@
 														"maxLength": 12
 													},
 													"foodsLastRetailPrice": {
-														"description": "WAS Price (Previous Price) Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I0020 Payload/AssortmentList/UoM/UoMCondition/UoMConditionValue/FoodsLastRetailPrice for the currency",
+														"description": "WAS Price (Previous Price) Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I0020 Payload/AssortmentList/UoM/UoMCondition/UoMConditionValue/FoodsLastRetailPrice for the currency or  I0165 Pricing/Article/UoM/Promotion/FoodsLastRetailPrice",
 														"type": "string",
 														"maxLength": 13
 													},
@@ -109,7 +109,7 @@
 														]
 													},
 													"markdownIndicator": {
-														"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd. True implies the price is a markown",
+														"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd or or I0165 Pricing/Article/UOM/Promotion/MarkdownInd. True implies the price is a markown",
 														"type": "boolean"
 													},
 													"promotion": {
@@ -117,15 +117,20 @@
 														"type": "string"
 													},
 													"promotionDescription": {
-														"description": "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 AssortmentList/UoM/UoMCondition/promotionDescription",
+														"description": "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 AssortmentList/UoM/UoMCondition/promotionDescription or I0165 Pricing/Article/UOM/Promotion/PromotionDescription ",
 														"type": "string"
 													},
+													"promotionDeactivationIndicator": {
+														"description": "Indicates if a promotion is deactivated . Mapped from I0020 AssortmentList/UoM/UoMCondition/Promotion or I0165 Pricing/Article/UOM/Promotion/PromotionDeactivationIndicator ",
+														"type": "string",
+														"maxLength": 1
+													},
 													"tprType": {
-														"description": "Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I0020 AssortmentList/UoM/UoMCondition/tprTypeCode . Values for eg : 0001 -ExtraFree , 0002 -GenuineTPR",
+														"description": "Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I0020 AssortmentList/UoM/UoMCondition/tprTypeCode or I0165/Pricing/Article/UOM/Promotion/TPRtype . Values for eg : 0001 -ExtraFree , 0002 -GenuineTPR ",
 														"type": "string"
 													},
 													"tprDescription": {
-														"description": "Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by  I0020 AssortmentList/UoM/UoMCondition/tprDescription",
+														"description": "Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by  I0020 AssortmentList/UoM/UoMCondition/tprDescription or I0165/Pricing/Article/UOM/Promotion/TPRTypeDescription",
 														"type": "string"
 													},
 													"conditionType": {
