@@ -134,7 +134,7 @@
 													]
 												},
 												"markdownIndicator": {
-													"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd. True implies the price is a markown",
+													"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd or I0165 Pricing/Article/UOM/Promotion/MarkdownInd. True implies the price is a markown",
 													"type": "boolean"
 												},
 												"promotion": {
