@@ -44,6 +44,8 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String EVENT_TIME = "2018-09-05T08:42:21Z";
 
+    private static final String NODE_ID_NA = "NA";
+
     private Price price = new Price();
 
     @Value("${kafka.topic}")
@@ -138,6 +140,7 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(price.getProductId(), PRODUCT_ID);
         assertEquals(price.getAdminPrice().getLabelType(), "N");
         assertEquals(price.getAdminPrice().getLastUpdatedTimeStamp(), Instant.parse(EVENT_TIME));
+        assertEquals(price.getLastUpdatedNodeId(), NODE_ID_NA);
     }
 
 

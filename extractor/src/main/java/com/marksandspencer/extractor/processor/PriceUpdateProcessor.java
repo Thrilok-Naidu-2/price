@@ -97,7 +97,7 @@ public class PriceUpdateProcessor {
 			final Price existingPrice = priceRepository.findByProductId(newPrice.getProductId());
 			if (priceHelper.checkPriceIsLatest(newPrice, existingPrice)) {
 				Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice);
-				Price mergedPrice = priceAssembler.createMergedPriceInfoList(updatedNewPrice);
+				Price mergedPrice = priceAssembler.createMergedPriceInfoList(updatedNewPrice, newPrice.getPriceHierarchies().get(0).getNodeId());
 				if (existingPrice == null) {
 					priceRepositoryImpl.updateHierarchy(mergedPrice);
 					logger.info("Price Saved Successfully");
@@ -126,8 +126,9 @@ public class PriceUpdateProcessor {
 		}
 		if (priceHierarchies.size() > 0) {
 			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0), existingPrice.getCreatedTimeStamp());
-			Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates);
-			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
+			String updatedNode = priceHierarchies.get(0).getNodeId();
+			Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates, updatedNode);
+			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), updatedNode);
 			priceRepositoryImpl.updateHierarchy(mergedPriceInfoPrice);
 		} else {
 			priceRepositoryImpl.updateHierarchy(updatedNewPrice);
