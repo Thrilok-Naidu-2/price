@@ -545,7 +545,7 @@ public class PriceFactory {
 						priceByCurrency
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, articleNumber, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.NODE_ID_ORGANISATION, articleNumber, priceHierarchy);
 
 	}
 
@@ -567,7 +567,7 @@ public class PriceFactory {
 						priceByCurrency
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, articleNumber, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.NODE_ID_ORGANISATION, articleNumber, priceHierarchy);
 
 	}
 
@@ -579,7 +579,7 @@ public class PriceFactory {
 						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, articleNumber, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.NODE_ID_ORGANISATION, articleNumber, priceHierarchy);
 	}
 
 	public static Price getPriceWithEaAndKgmUomsForCatchweightProduct() {
@@ -590,7 +590,7 @@ public class PriceFactory {
 						PriceByCurrencyFactory.buildPriceByCurrencyWithoutMergedPriceInfoList(new PriceInfoBuilder().build())
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.NODE_ID_ORGANISATION, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, priceHierarchy);
 	}
 
 	public static Price getPriceWithMultipleCurrenciesInDifferentDateRange() {
