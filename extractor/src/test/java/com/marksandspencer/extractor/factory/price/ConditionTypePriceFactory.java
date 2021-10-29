@@ -32,7 +32,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildSingleVka0JsonPrice() {
@@ -51,7 +51,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildShortenedVka0Price(final int shortenedDays) {
@@ -71,7 +71,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0Prices() {
@@ -104,7 +104,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 
@@ -138,7 +138,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 
@@ -161,7 +161,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PriceFrom2017ForTpr() {
@@ -183,7 +183,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PriceFrom2017And20182019() {
@@ -211,7 +211,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PriceFrom2017And20182019ForTpr() {
@@ -239,7 +239,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 
@@ -273,7 +273,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PricesWithNewPromotionFor2018ForTpr() {
@@ -306,7 +306,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PricesWithNewPromotionFor2019() {
@@ -339,7 +339,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PricesWithNewPromotionFor2019ForTpr() {
@@ -372,7 +372,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST,  priceHierarchy);
 	}
 
 	public static Price buildVka0PricesWithNewPromotionFor2020() {
@@ -411,7 +411,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PricesWithNewPromotionFor2020PriceForTpr() {
@@ -450,7 +450,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 
@@ -490,7 +490,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PricesWithReusedPromotionIn2020() {
@@ -529,7 +529,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2021, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2021, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PricesWithReusedPromotionIn2020ForTpr() {
@@ -568,7 +568,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2021, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2021, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PriceFrom2017And2018And2020() {
@@ -603,7 +603,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0PriceFrom2017And2018And2020For() {
@@ -638,7 +638,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST,  priceHierarchy);
 	}
 
 	public static Price buildVka0PriceFrom2017And2018And2020ForTpr() {
@@ -673,7 +673,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
     public static Price buildShortenedVkp0Price(final int validForDays) {
@@ -697,7 +697,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
                 mergedPriceInfoList
         );
 
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST,  priceHierarchy);
     }
 
 	public static Price buildSingleVkp0Price() {
@@ -713,7 +713,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0AndVkp0Price() {
@@ -738,7 +738,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0AndVkp0PriceWithSameDateRange() {
@@ -761,7 +761,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0BeforeVkp0AndValidToAfterVkp0ValidFrom() {
@@ -792,7 +792,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		);
 
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0WithDateRangeAcrossMultipleVkp0s() {
@@ -833,7 +833,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		);
 
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0WithFromDateEqualToVkp0AndToDateBeforeVkP0() {
@@ -864,7 +864,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		);
 
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildVka0WithToDateBeforeVkp0AndFromDateAfterVkP0() {
@@ -901,7 +901,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 		);
 
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST,  priceHierarchy);
 	}
 
 	public static Price buildMultipleVka0PricesOnVkp0Price() {
@@ -939,7 +939,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildNewVkp0OverEntireDateRangeOfOldVka0AndVkp0() {
@@ -959,7 +959,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				vka0PriceInfoList,
 				mergedPriceInfoList
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 
 	}
 
@@ -996,7 +996,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				vka0PriceInfoList,
 				mergedPriceInfoList
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 
 	}
 
@@ -1035,7 +1035,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				vka0PriceInfoList,
 				mergedPriceInfoList
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 
 	}
 
@@ -1072,7 +1072,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				vka0PriceInfoList,
 				mergedPriceInfoList
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 
 	}
 
@@ -1089,7 +1089,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ZMSP_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildShortenedZmspPrice(final int validForDays) {
@@ -1115,7 +1115,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ZMSP_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildPricesForDeactivatedTpr() {
@@ -1160,7 +1160,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildPriceAfterSingleDeactivatedTpr() {
@@ -1210,7 +1210,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildPriceAfterSingleDeactivatedTprForOos() {
@@ -1265,7 +1265,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 
@@ -1316,7 +1316,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildPriceAfterAllFutureTprsAreDeactivated() {
@@ -1343,7 +1343,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildPriceWhenTprInHighPriorityListIsInvalid() {
@@ -1413,7 +1413,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildPriceForLongRunningTpr() {
@@ -1458,7 +1458,7 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(lastUpdated, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildSingleVka0PriceForTprWithWasPrice() {
@@ -1477,6 +1477,6 @@ public class ConditionTypePriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 }

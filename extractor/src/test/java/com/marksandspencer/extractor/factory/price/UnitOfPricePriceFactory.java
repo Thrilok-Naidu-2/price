@@ -25,7 +25,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                 )
         );
 
-        return buildPrice(createdTimestamp, articleNumber, priceHierarchy);
+        return buildPrice(createdTimestamp, articleNumber, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
     }
 
@@ -40,7 +40,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                 )
         );
 
-        return buildPrice(createdTimestamp, articleNumber, priceHierarchy);
+        return buildPrice(createdTimestamp, articleNumber, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
     }
 
@@ -52,7 +52,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().build())
                 )
         );
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, priceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
     }
 
     public static Price buildPriceForSequenceEaThenKgmUoms(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage) {
@@ -63,7 +63,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfFirstMessage).build())
                 )
         );
-        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
+        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
     }
 
     public static Price buildPriceForSequenceKgmThenEaUoms(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage) {
@@ -74,7 +74,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfSecondMessage).build())
                 )
         );
-        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
+        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
     }
 
     public static Price buildPriceForSequenceKgmThenEaUomsForCatchweightArticle(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage, String article) {
@@ -85,7 +85,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfSecondMessage).build())
                 )
         );
-        return buildPrice(timestampOfSecondMessage, article, priceHierarchy);
+        return buildPrice(timestampOfSecondMessage, article, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
     }
 
     public static Price buildPriceForSequenceEaThenKgmUomsForModifiedCatchweightArticle(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage, String article) {
@@ -96,7 +96,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfFirstMessage).build())
                 )
         );
-        return buildPrice(timestampOfSecondMessage, article, priceHierarchy);
+        return buildPrice(timestampOfSecondMessage, article, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
     }
 
     public static Price buildPriceForSequenceKgmThenEaUomsForNonCatchweightArticle(Instant timestampOfFirstMessage, Instant timestampOfSecondMessage) {
@@ -107,7 +107,7 @@ public class UnitOfPricePriceFactory extends AbstractPriceFactory {
                         PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfSecondMessage).build())
                 )
         );
-        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, priceHierarchy);
+        return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
     }
 
 }

@@ -25,6 +25,8 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+    private static final String NODE_ID_NA = "NA";
+
     @Value("${spring.data.mongodb.collectionName}")
     private String priceCollectionName;
 
@@ -67,6 +69,7 @@ public class UpdateEventMessageParser implements MessageParser<AdminPriceLabelUp
         adminDbo.put("lastUpdatedTimeStamp", Date.from(eventTime));
         adminRootDbo.put("adminPrice", adminDbo);
         adminRootDbo.put("createdTimeStamp", Date.from(Instant.now()));
+        adminRootDbo.put("lastUpdatedNodeId", NODE_ID_NA);
         adminUpdateDbo.append("$set", adminRootDbo);
         logger.info("Updated price admin from event message : " +   eventMessage.getProductId() );
         priceCollection.updateOne(queryDbo, adminUpdateDbo);

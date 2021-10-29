@@ -109,17 +109,18 @@ public class OutOfSequencePriceFactory {
 	private static final LocalDate VALID_TO_DATE_MAR_16 = LocalDate.parse("2018-03-16");
 
 
-	private static Price buildPrice(final Instant createdTimestamp, final String productId, final PriceHierarchy... priceHierarchies) {
+	private static Price buildPrice(final Instant createdTimestamp, final String productId, String nodeId, final PriceHierarchy... priceHierarchies) {
 		final Price price = new Price();
 		price.setCreatedTimeStamp(createdTimestamp);
 		price.setProductId(productId);
 		price.setPriceHierarchies(Arrays.asList(priceHierarchies));
 		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
+		price.setLastUpdatedNodeId(nodeId);
 		return price;
 	}
 
-	private static Price buildPrice(final Instant createdTimestamp, final PriceHierarchy... priceHierarchies) {
-		final Price price = buildPrice(createdTimestamp, PRODUCT_ID_DEFAULT, priceHierarchies);
+	private static Price buildPrice(final Instant createdTimestamp, String nodeId, final PriceHierarchy... priceHierarchies) {
+		final Price price = buildPrice(createdTimestamp, PRODUCT_ID_DEFAULT, nodeId, priceHierarchies);
 
 		return price;
 	}
@@ -187,7 +188,7 @@ public class OutOfSequencePriceFactory {
 
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
-		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	private static List<PriceInfo> getExistingVkp0PriceInfoList() {
@@ -899,7 +900,7 @@ public class OutOfSequencePriceFactory {
 
 	private static Price buildPriceFromPriceInfos(final PriceInfo[] priceInfos, final Instant createdTimeStamp) {
 		PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(createdTimeStamp, priceInfos);
-		return buildPrice(createdTimeStamp, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(createdTimeStamp, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price getOutofSequencePriceListPrice() {
@@ -946,7 +947,7 @@ public class OutOfSequencePriceFactory {
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.amount(new BigDecimal(AMOUNT_35))
 						.build());
-		return buildPrice(CREATED_TIMESTAMP2, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP2, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price getPriceListPriceForDifferentNode() {
@@ -1019,7 +1020,7 @@ public class OutOfSequencePriceFactory {
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.amount(new BigDecimal(AMOUNT_35))
 						.build());
-		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy2, priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy2, priceHierarchy);
 	}
 
 	public static Price getPriceListForMultipleHierarchies() {
@@ -1031,7 +1032,7 @@ public class OutOfSequencePriceFactory {
 						.lastUpdated(CREATED_TIMESTAMP2)
 						.amount(new BigDecimal(AMOUNT_35))
 						.build());
-		return buildPrice(CREATED_TIMESTAMP4, PRODUCT_ID_DEFAULT, priceHierarchy2, priceHierarchy1);
+		return buildPrice(CREATED_TIMESTAMP4, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy2, priceHierarchy1);
 	}
 
 	private static PriceHierarchy buildAllPriceListLayers() {
@@ -1212,7 +1213,7 @@ public class OutOfSequencePriceFactory {
 						.lastUpdated(CREATED_TIMESTAMP1)
 						.amount(new BigDecimal(AMOUNT_38))
 						.build());
-		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price getVKa0PriceListPrice() {
@@ -1278,7 +1279,7 @@ public class OutOfSequencePriceFactory {
 		);
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
-		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 
 	}
 
@@ -1389,7 +1390,7 @@ public class OutOfSequencePriceFactory {
 		);
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
-		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 
 	}
 
@@ -1501,7 +1502,7 @@ public class OutOfSequencePriceFactory {
 		);
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
-		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 
 	}
 
@@ -1619,7 +1620,7 @@ public class OutOfSequencePriceFactory {
 		);
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(CREATED_TIMESTAMP1, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
-		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(CREATED_TIMESTAMP1, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 
 	}
 
@@ -1727,7 +1728,7 @@ public class OutOfSequencePriceFactory {
 					.build();
 		final List<PriceInfo> priceInfoList = Arrays.asList(priceInfo2018, priceInfo2019);
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, Collections.emptyList(), priceInfoList, priceInfoList);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildTobeRestoredVka0PriceTimestamp2021() {
@@ -1761,7 +1762,7 @@ public class OutOfSequencePriceFactory {
 
 		final List<PriceInfo> priceInfoList = Arrays.asList(priceInfo2018, priceInfo2019, priceInfo2020, priceInfo2021);
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2021, Collections.emptyList(), priceInfoList, priceInfoList);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2021, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2021, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 
@@ -1790,7 +1791,7 @@ public class OutOfSequencePriceFactory {
 
 		final List<PriceInfo> priceInfoList = Arrays.asList(priceInfo2018, priceInfo2019, priceInfo2021);
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2020, Collections.emptyList(), priceInfoList, priceInfoList);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PRODUCT_ID_DEFAULT, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2020, PRODUCT_ID_DEFAULT, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
 	public static Price buildUpdatedMixedCurrenciesWithExistingPriceInGbp() {
@@ -1830,7 +1831,7 @@ public class OutOfSequencePriceFactory {
 								.build()
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -1851,7 +1852,7 @@ public class OutOfSequencePriceFactory {
 				)
 
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -1923,7 +1924,7 @@ public class OutOfSequencePriceFactory {
 
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedUpCurrenciesWithVka0(PriceValues.CREATED_TIMESTAMP_START_OF_2018, gbpPriceByCurrency, euroPriceByCurrency);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -1935,7 +1936,7 @@ public class OutOfSequencePriceFactory {
 						PriceByCurrencyFactory.buildPriceByCurrency(new PriceInfoBuilder().lastUpdated(timestampOfFirstMessage).build())
 				)
 		);
-		return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, priceHierarchy);
+		return buildPrice(timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER1, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 	}
 
 	public static Price buildMixedCurrencies() {
@@ -1968,7 +1969,7 @@ public class OutOfSequencePriceFactory {
 								.build()
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 

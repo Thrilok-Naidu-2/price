@@ -58,13 +58,14 @@ public class OutOfSequencePriceProcessor {
             Price priceWithMergedDates = returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0), reconciliationData, existingPrice.getCreatedTimeStamp());
 
             if (priceWithMergedDates != null) {
-                Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates);
-                priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), priceHierarchies.get(0).getNodeId());
+                String nodeId = priceHierarchies.get(0).getNodeId();
+                Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates, nodeId);
+                priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), nodeId);
                 priceRepositoryImpl.updateHierarchy(mergedPriceInfoPrice);
             }
         } else {
             updatedNewPrice.setCreatedTimeStamp(existingPrice.getCreatedTimeStamp());
-            Price mergedPrice = priceAssembler.createMergedPriceInfoList(updatedNewPrice);
+            Price mergedPrice = priceAssembler.createMergedPriceInfoList(updatedNewPrice, updatedNewPrice.getPriceHierarchies().get(0).getNodeId());
             priceRepositoryImpl.updateHierarchy(mergedPrice);
         }
         logger.info("Price Updated Successfully");
