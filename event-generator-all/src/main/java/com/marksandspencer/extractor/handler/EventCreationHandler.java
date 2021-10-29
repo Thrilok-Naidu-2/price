@@ -197,8 +197,7 @@ public class EventCreationHandler {
         List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies;
         if (price.getLastUpdatedNodeId().equals(MULTI_NODE)) {
             filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList());
-        }
-        else if (price.getLastUpdatedNodeId().equals(NODE_NA)) {
+        } else if (price.getLastUpdatedNodeId().equals(NODE_NA)) {
             filteredHierarchies = new ArrayList<>();
         } else {
             filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getNodeId().equals(price.getLastUpdatedNodeId())).collect(Collectors.toList());
