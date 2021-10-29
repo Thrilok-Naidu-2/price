@@ -556,7 +556,7 @@ public class PriceFactory {
 						priceByCurrency
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, articleNumber, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018,  PriceValues.NODE_ID_ORGANISATION, articleNumber, priceHierarchy);
 
 	}
 
