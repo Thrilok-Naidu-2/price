@@ -199,7 +199,7 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 		final PriceHierarchy priceHierarchy1 = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, PriceValues.CREATED_TIMESTAMP_START_OF_2019, new PriceInfoBuilder().lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019).build());
 		final PriceHierarchy priceHierarchy2 = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.NODE_ID_PRICE_LIST_WHOLESALE_41, PriceValues.CREATED_TIMESTAMP_START_OF_2019, new PriceInfoBuilder().lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2019).build());
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, priceHierarchy1, priceHierarchy2);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE_41, priceHierarchy1, priceHierarchy2);
 
 	}
 
@@ -231,7 +231,7 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 				mergedPriceInfoList
 		);
 
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST_WHOLESALE, priceHierarchy);
 	}
 
 	public static ReconciliationData buildReconciliationData(String messageId, String idocNumber, Instant lastUpdated) {
