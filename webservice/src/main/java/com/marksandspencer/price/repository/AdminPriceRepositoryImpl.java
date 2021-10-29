@@ -20,6 +20,7 @@ public class AdminPriceRepositoryImpl implements AdminPriceRepository {
 	private String collectionName;
 
 	private static final String NODE_ID_NA = "NA";
+	
 	@Autowired
 	public AdminPriceRepositoryImpl(final MongoTemplate mongoTemplate) {
 		this.mongoTemplate = mongoTemplate;
