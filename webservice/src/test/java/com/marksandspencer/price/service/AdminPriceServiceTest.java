@@ -37,6 +37,8 @@ public class AdminPriceServiceTest {
 
     private static final String labelType = "J";
 
+    private static final String NODE_ID_NA = "NA";
+
     private static final String UNSUPPORTED_LABEL_TYPE = "UNSUPPORTED";
 
     private static final String SEND_ADMIN_PRICE_LABEL_UPDATE_EVENT = "sendAdminPriceLabelUpdateEvent";
@@ -103,6 +105,7 @@ public class AdminPriceServiceTest {
         verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
         assertEquals(defaultPrice.getAdminPrice().getLabelType(), labelType);
         assertNotNull(defaultPrice.getAdminPrice().getLastUpdatedTimeStamp());
+        assertEquals(defaultPrice.getLastUpdatedNodeId(), NODE_ID_NA);
         verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(productId, productAdminPriceLabelList);
 
     }
