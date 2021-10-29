@@ -48,6 +48,8 @@ public class PriceFactory {
 
 	private static final String CURRENCY = "GBP";
 
+	private static final String NODE_ID_NA = "NA";
+
 	/**
 	 * Default Price.
 	 *
@@ -57,13 +59,6 @@ public class PriceFactory {
 	public static RetailPrice getPrice() {
 		return PriceFactory.getPrice(DEFAULT_PRICE_ID);
 	}
-
-
-	/**
-	 * The fields of Price with mock data added in.
-	 *
-	 * @return mocked price object
-	 */
 
 	public static RetailPrice getPrice(final String priceId) {
 		final RetailPrice price = getBasicPrice(priceId);
@@ -76,6 +71,28 @@ public class PriceFactory {
 
 	public static RetailPrice getPrice(final String priceId, final String nodeId, final String sapSiteCde) {
 		final RetailPrice price = getBasicPrice(priceId);
+
+		final AdminPrice adminPrice = getAdminPrice();
+		price.setAdminPrice(adminPrice);
+
+		return price;
+	}
+
+	public static RetailPrice getPriceForAdminLabel() {
+		return PriceFactory.getPriceForAdminLabel(DEFAULT_PRICE_ID);
+	}
+
+
+	/**
+	 * The fields of Price with mock data added in.
+	 *
+	 * @return mocked price object
+	 */
+
+
+
+	public static RetailPrice getPriceForAdminLabel(final String priceId) {
+		final RetailPrice price = getBasicPriceForAdminLabel(priceId);
 
 		final AdminPrice adminPrice = getAdminPrice();
 		price.setAdminPrice(adminPrice);
@@ -277,7 +294,29 @@ public class PriceFactory {
 		price.setProductId(priceId);
 		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
 		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
 
+	public static RetailPrice getBasicPriceForAdminLabel(final String priceId) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForSingleCurrency();
+
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.PRICELIST_ID_DEFAULT);
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, Constant.ORGANISATION_ID_DEFAULT);
+		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+		priceHierarchies.add(priceHierarchy1);
+
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(priceId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
+		price.setPriceHierarchies(priceHierarchies);
+		price.setLastUpdatedNodeId(NODE_ID_NA);
 		return price;
 	}
 
