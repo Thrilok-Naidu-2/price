@@ -160,7 +160,7 @@ public class PriceFactory {
 	}
 
 	private static Price buildPrice(final Instant createdTimestamp, String nodeId,  final PriceHierarchy... priceHierarchies) {
-		final Price price = buildPrice(createdTimestamp, PriceValues.ARTICLE_NUMBER, nodeId, priceHierarchies );
+		final Price price = buildPrice(createdTimestamp, nodeId, PriceValues.ARTICLE_NUMBER, priceHierarchies );
 
 		return price;
 	}
