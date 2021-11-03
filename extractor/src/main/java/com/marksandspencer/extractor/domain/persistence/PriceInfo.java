@@ -43,6 +43,9 @@ public class PriceInfo {
 	private String promotionDescription;
 
 	@JsonProperty
+	private String promotionDeactivationIndicator;
+
+	@JsonProperty
 	private String tprType;
 
 	@JsonProperty
@@ -140,6 +143,14 @@ public class PriceInfo {
 
 	public void setPromotionDescription(final String promotionDescription) {
 		this.promotionDescription = promotionDescription;
+	}
+
+	public String getPromotionDeactivationIndicator() {
+		return promotionDeactivationIndicator;
+	}
+
+	public void setPromotionDeactivationIndicator(String promotionDeactivationIndicator) {
+		this.promotionDeactivationIndicator = promotionDeactivationIndicator;
 	}
 
 	public String getTprType() {
