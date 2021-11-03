@@ -35,6 +35,9 @@ public class Price {
 	private Instant createdTimeStamp;
 
 	@JsonProperty
+	private String lastUpdatedNodeId;
+
+	@JsonProperty
 	private List<PriceHierarchy> priceHierarchies;
 
 	@JsonProperty
@@ -84,11 +87,20 @@ public class Price {
 		this.i0016IdocNumber = i0016IdocNumber;
 	}
 
+	public String getLastUpdatedNodeId() {
+		return lastUpdatedNodeId;
+	}
+
+	public void setLastUpdatedNodeId(String lastUpdatedNodeId) {
+		this.lastUpdatedNodeId = lastUpdatedNodeId;
+	}
+
 	@Override
 	public String toString() {
 		return "Price{"
 				+ "productId='" + productId + '\''
 				+ "createdTimeStamp='" + createdTimeStamp + '\''
+				+ "lastUpdatedNodeId='" + lastUpdatedNodeId + '\''
 				+ ", priceHierarchies='" + priceHierarchies.toString() + '\''
 				+ ", adminPrice='" + adminPrice.toString() + '\''
 				+ ", i0016IdocNumber='" + i0016IdocNumber + '\''
@@ -106,6 +118,7 @@ public class Price {
 		return new EqualsBuilder()
 				.append(productId, price.productId)
 				.append(createdTimeStamp, price.createdTimeStamp)
+				.append(lastUpdatedNodeId, price.lastUpdatedNodeId)
 				.append(priceHierarchies, price.priceHierarchies)
 				.append(adminPrice, price.adminPrice)
 				.append(i0016IdocNumber, price.i0016IdocNumber)
@@ -119,6 +132,7 @@ public class Price {
 				.append(priceHierarchies)
 				.append(adminPrice)
 				.append(createdTimeStamp)
+				.append(lastUpdatedNodeId)
 				.append(i0016IdocNumber)
 				.toHashCode();
 	}

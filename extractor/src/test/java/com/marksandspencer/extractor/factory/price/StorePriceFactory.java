@@ -52,7 +52,7 @@ public class StorePriceFactory extends AbstractPriceFactory {
 		price.setCreatedTimeStamp(createdTimestamp);
 		price.setProductId(productId);
 		price.setPriceHierarchies(Arrays.asList(priceHierarchies));
-
+		price.setLastUpdatedNodeId(PriceValues.GLN);
 		return price;
 	}
 

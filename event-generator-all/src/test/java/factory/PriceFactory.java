@@ -71,6 +71,7 @@ public class PriceFactory {
         final Price price = new Price();
         price.setCreatedTimeStamp(InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z"));
         price.setId(DEFAULT_PRODUCT_ID);
+        price.setLastUpdatedNodeId("1000");
         List<PriceHierarchy> priceHierarchies = new ArrayList<>();
         PriceHierarchy priceHierarchy = getPriceHierarchy(ORGANISATION, "1000");
         priceHierarchies.add(priceHierarchy);

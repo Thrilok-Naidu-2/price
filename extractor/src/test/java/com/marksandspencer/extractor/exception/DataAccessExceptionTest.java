@@ -58,7 +58,7 @@ public class DataAccessExceptionTest {
 
             when(priceHelper.filterExistingPriceByNodeId(any(), any())).thenReturn(Collections.emptyList());
             when(priceAssembler.returnPriceWithValidDatesArrangedinSequence(any())).thenReturn(updatedPrice);
-            when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
+            when(priceAssembler.createMergedPriceInfoList(any(), any())).thenReturn(updatedPrice);
             when(mongoTemplate.getCollection(any())).thenThrow(DataAccessException.class);
 
             ReflectionTestUtils.setField(priceRepositoryImpl, "collectionName", collectionName);

@@ -31,6 +31,8 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
 
     protected CacheLoader cacheLoader;
 
+    private final String MULTI_NODE = "MULTI";
+
     @Autowired
     public UpdateAveragePriceMessageParser(PriceServiceImpl priceServiceImpl, CacheLoader cacheLoader) {
         this.priceServiceImpl = priceServiceImpl;
@@ -58,6 +60,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
             logger.info("***********Price Update *********: {}", productId );
             price.setI0016IdocNumber(i0016IdocNumber);
             price.setCreatedTimeStamp(lastUpdated);
+            price.setLastUpdatedNodeId(MULTI_NODE);
             priceServiceImpl.savePrice(price);
             logger.info("After saving");
         } else {

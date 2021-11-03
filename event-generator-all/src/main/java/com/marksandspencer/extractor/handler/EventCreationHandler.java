@@ -39,6 +39,11 @@ public class EventCreationHandler {
 
     private static final String TYPE = "enterpriseservices.price.all";
 
+    private static final String MULTI_NODE = "MULTI";
+
+    private static final String NODE_NA = "NA";
+
+
     @Value("${kafka.priceType}")
     private String priceType;
 
@@ -189,7 +194,14 @@ public class EventCreationHandler {
 
     private List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> getFilteredHierarchies(Price price) {
         //Identify the hierarchy that generated the event
-        List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList());
+        List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies;
+        if (price.getLastUpdatedNodeId().equals(MULTI_NODE)) {
+            filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList());
+        } else if (price.getLastUpdatedNodeId().equals(NODE_NA)) {
+            filteredHierarchies = new ArrayList<>();
+        } else {
+            filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getNodeId().equals(price.getLastUpdatedNodeId())).collect(Collectors.toList());
+        }
         return filteredHierarchies;
     }
 

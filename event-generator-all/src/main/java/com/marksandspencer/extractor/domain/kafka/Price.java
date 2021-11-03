@@ -25,6 +25,9 @@ public class Price {
     private Instant createdTimeStamp;
 
     @JsonProperty
+    private  String lastUpdatedNodeId;
+
+    @JsonProperty
     private List<PriceHierarchy> priceHierarchies;
 
     public String getId() {
@@ -60,12 +63,21 @@ public class Price {
         this.assortmentListType = assortmentListType;
     }
 
+    public String getLastUpdatedNodeId() {
+        return lastUpdatedNodeId;
+    }
+
+    public void setLastUpdatedNodeId(String lastUpdatedNodeId) {
+        this.lastUpdatedNodeId = lastUpdatedNodeId;
+    }
+
     @Override
     public String toString() {
         return "Price{"
                 + "id='" + id + '\''
                 + "createdTimeStamp='" + createdTimeStamp + '\''
                 + "assortmentListType='" + assortmentListType + '\''
+                + "lastUpdatedNodeId='" + lastUpdatedNodeId + '\''
                 + ", priceHierarchies='" + priceHierarchies.toString() + '\''
                 + '}';
     }
@@ -82,6 +94,7 @@ public class Price {
                 .append(id, price.id)
                 .append(createdTimeStamp, price.createdTimeStamp)
                 .append(assortmentListType, price.assortmentListType)
+                .append(lastUpdatedNodeId, price.lastUpdatedNodeId)
                 .append(priceHierarchies, price.priceHierarchies)
                 .isEquals();
     }
@@ -93,6 +106,7 @@ public class Price {
                 .append(priceHierarchies)
                 .append(assortmentListType)
                 .append(createdTimeStamp)
+                .append(lastUpdatedNodeId)
                 .toHashCode();
     }
 }

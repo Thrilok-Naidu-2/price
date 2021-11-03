@@ -1,5 +1,6 @@
 package com.marksandspencer.price.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -29,6 +30,10 @@ public abstract class Price {
     @JsonProperty
     @Field(value = "assortmentListType")
     private PriceEnums.AssortmentListType assortmentListType;
+
+    @JsonProperty
+    @JsonIgnore
+    private String lastUpdatedNodeId;
 
     @JsonProperty
     @Field(value = "priceHierarchies")
@@ -70,6 +75,14 @@ public abstract class Price {
         this.adminPrice = testprice;
     }
 
+    public String getLastUpdatedNodeId() {
+        return lastUpdatedNodeId;
+    }
+
+    public void setLastUpdatedNodeId(String lastUpdatedNodeId) {
+        this.lastUpdatedNodeId = lastUpdatedNodeId;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) return true;
@@ -81,6 +94,7 @@ public abstract class Price {
         return new EqualsBuilder()
                 .append(productId, price.productId)
                 .append(assortmentListType, price.assortmentListType)
+                .append(lastUpdatedNodeId, price.lastUpdatedNodeId)
                 .append(priceHierarchies, price.priceHierarchies)
                 .append(adminPrice, price.adminPrice)
                 .isEquals();
@@ -91,6 +105,7 @@ public abstract class Price {
         return new HashCodeBuilder(17, 37)
                 .append(productId)
                 .append(assortmentListType)
+                .append(lastUpdatedNodeId)
                 .append(priceHierarchies)
                 .append(adminPrice)
                 .toHashCode();
@@ -101,6 +116,7 @@ public abstract class Price {
         String str = "Price{"
                 + "productId='" + productId + '\''
                 + ", assortmentListType=" + assortmentListType
+                + ", lastUpdatedNodeId=" + lastUpdatedNodeId
                 + ", priceHierarchies=" + priceHierarchies
                 + ", adminPrice=" + adminPrice
                 + '}';

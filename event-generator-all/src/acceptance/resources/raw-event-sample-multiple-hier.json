@@ -4,6 +4,7 @@
     "_id": "000000020026058001",
     "assortmentListType": "Foods",
     "createdTimeStamp": 1626278091000,
+    "lastUpdatedNodeId": "MULTI",
     "priceHierarchies": [
       {
         "level": "PRICELIST",
