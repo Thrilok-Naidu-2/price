@@ -122,7 +122,7 @@ public class PriceArranger {
 		}
 		logger.info("Overlapping prices updated in db ");
 		logger.warn(OVERLAPPING_PRICES_FOUND_MESSAGE + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
-				+ " " + priceInfo.getValidTo() + " ");
+				+ StringUtils.SPACE + priceInfo.getValidTo() + StringUtils.SPACE);
 		return null;
 	}
 
