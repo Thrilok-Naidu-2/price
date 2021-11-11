@@ -230,6 +230,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 						priceInfo.setMarkdownIndicator(markdownIndicator);
 						priceInfo.setPromotion(condition.getPromotion());
 						priceInfo.setPromotionDescription(condition.getPromotionDescription());
+						priceInfo.setPromotionDeactivationIndicator(condition.getPromotionDeactivationIndicator());
 						priceInfo.setTprType(condition.getTprType());
 						priceInfo.setTprDescription(condition.getTprDescription());
 						if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {

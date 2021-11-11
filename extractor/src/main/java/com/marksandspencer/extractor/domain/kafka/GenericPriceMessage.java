@@ -170,6 +170,9 @@ public class GenericPriceMessage implements PriceMessage {
         @XStreamAlias("PromotionDescription")
         private String promotionDescription;
 
+        @XStreamAlias("PromotionDeactivationIndicator")
+        private String promotionDeactivationIndicator;
+
         @XStreamAlias("TPRTypeDescription")
         private String tprDescription;
 
@@ -230,6 +233,14 @@ public class GenericPriceMessage implements PriceMessage {
 
         public void setPromotionDescription(final String promotionDescription) {
             this.promotionDescription = promotionDescription;
+        }
+
+        public String getPromotionDeactivationIndicator() {
+            return promotionDeactivationIndicator;
+        }
+
+        public void setPromotionDeactivationIndicator(String promotionDeactivationIndicator) {
+            this.promotionDeactivationIndicator = promotionDeactivationIndicator;
         }
 
         public String getTprType() {
