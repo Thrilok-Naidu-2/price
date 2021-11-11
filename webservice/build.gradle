@@ -21,6 +21,7 @@ dependencies {
     implementation "com.marksandspencer:common-utils:1.4.2"
     implementation "com.marksandspencer:kafka-eventhub-framework:1.0.5"
     implementation "javax.xml.bind:jaxb-api:2.3.0"
+    implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
 
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 

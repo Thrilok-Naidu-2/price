@@ -1,5 +1,7 @@
 package com.marksandspencer.price.controller;
 
+import com.github.fge.jsonschema.core.exceptions.ProcessingException;
+import com.github.fge.jsonschema.core.report.ProcessingReport;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceEnums;
@@ -7,9 +9,11 @@ import com.marksandspencer.price.domain.PriceListingByStartDate;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.response.MessageResponse;
+import com.marksandspencer.price.exception.ServerException;
 import com.marksandspencer.price.exception.ValidationException;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.DateUtility;
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,6 +29,7 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.io.IOException;
 import java.time.LocalDate;
 
 @RestController
@@ -46,6 +51,8 @@ public class PriceController {
 
 	private Integer maximumPageSizeForPrice = 100;
 
+	private	String schemaPath = "/contract/raml/requests/request-productIds.schema.json";
+
 	public PriceController(PriceService priceService) {
 		this.priceService = priceService;
 	}
@@ -62,6 +69,7 @@ public class PriceController {
 																					   @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
 																					   @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate,
 																					   @RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
+		validateSearchRequest(productIds);
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
@@ -202,7 +210,7 @@ public class PriceController {
 														@RequestBody final ProductIds productIds,
 														@RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate date,
 														@RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
-
+		validateSearchRequest(productIds);
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
 			return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
@@ -224,6 +232,17 @@ public class PriceController {
 			return new ResponseEntity<>(priceService.getCurrentPricesByLastRetailPrice(productIds.getProductIds(), level, nodeId, dateForPrice), HttpStatus.OK);
 		}
 		return new ResponseEntity<>(priceService.getCurrentPrices(productIds.getProductIds(), level, nodeId, dateForPrice), HttpStatus.OK);
+	}
+
+	private void validateSearchRequest(ProductIds productIds) {
+		try {
+			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(productIds, "resource:" + schemaPath);
+			if (!report.isSuccess()) {
+				throw new ValidationException(report.toString());
+			}
+		} catch (final IOException | ProcessingException e) {
+			throw new ServerException("Unable to load json schema");
+		}
 	}
 
 
