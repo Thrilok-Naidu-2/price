@@ -37,6 +37,8 @@ public class AdminPriceServiceTest {
 
     private static final String labelType = "J";
 
+    private static final String NODE_ID_NA = "NA";
+
     private static final String UNSUPPORTED_LABEL_TYPE = "UNSUPPORTED";
 
     private static final String SEND_ADMIN_PRICE_LABEL_UPDATE_EVENT = "sendAdminPriceLabelUpdateEvent";
@@ -57,6 +59,9 @@ public class AdminPriceServiceTest {
     private AdminPriceServiceImpl adminPriceService;
 
     private static final RetailPrice defaultPrice = PriceFactory.getPrice();
+
+    private static final RetailPrice defaultPriceForAdminLabel = PriceFactory.getPriceForAdminLabel();
+
 
     private static final RetailPrice basicPrice = PriceFactory.getBasicPrice();
 
@@ -92,17 +97,18 @@ public class AdminPriceServiceTest {
 
     @Test
     public void shouldUpdateLabelType() {
-        when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
+        when(priceRepository.findByProductId(productId)).thenReturn(defaultPriceForAdminLabel);
         setField(adminPriceService, SEND_ADMIN_PRICE_LABEL_UPDATE_EVENT, true);
         setField(adminPriceService, SEND_ADMIN_PRICE_LABEL_UPDATE_EVENTHUB, true);
         adminPriceService.updateLabelType(productId, labelType);
-        defaultPrice.getAdminPrice().setLabelType(labelType);
+        defaultPriceForAdminLabel.getAdminPrice().setLabelType(labelType);
         List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
         ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
         productAdminPriceLabelList.add(productAdminPriceLabel);
         verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
-        assertEquals(defaultPrice.getAdminPrice().getLabelType(), labelType);
-        assertNotNull(defaultPrice.getAdminPrice().getLastUpdatedTimeStamp());
+        assertEquals(defaultPriceForAdminLabel.getAdminPrice().getLabelType(), labelType);
+        assertNotNull(defaultPriceForAdminLabel.getAdminPrice().getLastUpdatedTimeStamp());
+        assertEquals(defaultPriceForAdminLabel.getLastUpdatedNodeId(), NODE_ID_NA);
         verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(productId, productAdminPriceLabelList);
 
     }

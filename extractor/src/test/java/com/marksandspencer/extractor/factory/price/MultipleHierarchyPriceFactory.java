@@ -12,21 +12,21 @@ public class MultipleHierarchyPriceFactory extends AbstractPriceFactory {
         final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
         final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
 
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceListPriceHierarchy, organisationPriceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceListPriceHierarchy, organisationPriceHierarchy);
     }
 
     public static Price getUpdatedPriceListAndOrganisationPrice() {
         final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchyWithCurrentAndFutureDates();
         final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2019, new PriceInfoBuilder().build());
 
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceListPriceHierarchy, organisationPriceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceListPriceHierarchy, organisationPriceHierarchy);
     }
 
     public static Price getPriceListAndOldOrganisationPrice() {
         final PriceHierarchy priceListPriceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
         final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2017, new PriceInfoBuilder().lastUpdated(PriceValues.CREATED_TIMESTAMP_START_OF_2017).build());
 
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceListPriceHierarchy, organisationPriceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceListPriceHierarchy, organisationPriceHierarchy);
     }
 
     public static Price getPriceListAndMultipleOrganisationPrices() {
@@ -45,7 +45,7 @@ public class MultipleHierarchyPriceFactory extends AbstractPriceFactory {
                         .build()
         );
 
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, priceListPriceHierarchy, organisationPriceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceListPriceHierarchy, organisationPriceHierarchy);
     }
 
     public static Price getPriceListAndStorePrice() {
@@ -53,7 +53,7 @@ public class MultipleHierarchyPriceFactory extends AbstractPriceFactory {
         final PriceHierarchy storePriceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, PriceValues.GLN,
                 PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTpr().messageId(PriceValues.MESSAGE_ID_STORE).idocNumber(null).buildForTpr());
 
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, storePriceHierarchy, priceListPriceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, storePriceHierarchy, priceListPriceHierarchy);
 
     }
 

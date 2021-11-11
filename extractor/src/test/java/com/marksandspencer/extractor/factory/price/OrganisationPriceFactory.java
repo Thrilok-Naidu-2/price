@@ -18,30 +18,30 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 
 	public static Price buildPrice() {
 		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, organisationPriceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, organisationPriceHierarchy);
 	}
 
 	public static Price buildPriceWithoutMergedPriceInfo() {
 		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchyWithoutMergedPriceInfo(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, organisationPriceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, organisationPriceHierarchy);
 	}
 
 	public static Price buildMulticurrencyPrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build()));
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION,  priceHierarchy);
 	}
 
 	public static Price buildMulticurrencyPriceWithReversedOrder() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchy(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build()));
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 	}
 
 	public static Price buildMulticurrencyPriceWithoutMergedPriceInfo() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMulticurrencyOrganisationPriceHierarchyWithoutMergedPriceInfo(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.CURRENCY_EUR,
 				Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().isMulticurrencyPrice().build()));
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 	}
 
 	public static Price buildMulticurrencyPriceWithDifferentDateRanges() {
@@ -60,7 +60,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 								.build()
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -94,7 +94,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 								.build()
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -129,7 +129,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 								.build()
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -170,7 +170,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 								.build()
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -206,7 +206,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 								.build()
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -270,7 +270,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 
 
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildMixedUpCurrenciesWithVka0(PriceValues.CREATED_TIMESTAMP_START_OF_2017, gbpPriceByCurrency, euroPriceByCurrency);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2017, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -287,7 +287,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 								.build()
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -305,7 +305,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 								.build()
 				)
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -325,7 +325,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 				)
 
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 
@@ -346,7 +346,7 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 				)
 
 		);
-		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceHierarchy);
 
 	}
 

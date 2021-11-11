@@ -89,7 +89,7 @@ public class OutOfSequencePriceProcessorTest {
     @Test
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
         initializeOutOfSequencePriceProcessor();
-        when(priceAssembler.createMergedPriceInfoList(any())).thenReturn(updatedPrice);
+        when(priceAssembler.createMergedPriceInfoList(any(), any())).thenReturn(updatedPrice);
         when(mongoTemplate.getCollection(any())).thenReturn(mongoCollection);
         outOfSequencePriceProcessor.processPrice(existingPrice, newPrice, reconciliationData);
         verify(mongoTemplate, times(1)).getCollection(collectionName);

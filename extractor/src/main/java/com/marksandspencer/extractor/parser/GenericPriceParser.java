@@ -87,6 +87,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 		MDC.put("productID", pricedArticle.getArticleNo());
 		price.setProductId(pricedArticle.getArticleNo());
 		price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
+		price.setLastUpdatedNodeId(nodeId);
 		if (pricedArticle.getAssortmentListType() != null ) {
 			price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
 		}

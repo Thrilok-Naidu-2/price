@@ -10,7 +10,7 @@ metadata:
     github.com/project-slug: DigitalInnovation/price-service
     kafka.apache.org/consumer-groups: "esi-non-prod/priceextractor_i0020_stage_dex_test, esi-non-prod/priceextractor_stage_wholesale, esi-non-prod/price-i0020-extractor-stage-v1"
     # 'backstage.io/kubernetes-id': price-service
-    pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
+    pagerduty.com/integration-key: 40541cbb8afb4b0ad0a43e6bdf130a6f
     sonarqube.org/project-key: "price-service:webservice"
   tags:
     - price

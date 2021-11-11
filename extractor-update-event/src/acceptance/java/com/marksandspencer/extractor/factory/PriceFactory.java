@@ -11,9 +11,13 @@ public class PriceFactory {
 
     private static final String LABELTYPE = "J";
 
+    private static final String NODE_NA = "NA";
+
+
     public static Price createPriceWithAdmin(final String productId) {
 
         final Price price = new Price();
+        price.setLastUpdatedNodeId(NODE_NA);
         price.setProductId(productId);
         AdminPrice adminPrice = new AdminPrice();
         adminPrice.setLabelType(LABELTYPE);

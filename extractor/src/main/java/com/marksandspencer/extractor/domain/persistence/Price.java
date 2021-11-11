@@ -36,6 +36,9 @@ public class Price {
 	private Instant createdTimeStamp;
 
 	@JsonProperty
+	private String lastUpdatedNodeId;
+
+	@JsonProperty
 	@Indexed(name = "assortmentListType_1", background = true)
 	private PriceEnums.AssortmentListType assortmentListType;
 
@@ -74,11 +77,20 @@ public class Price {
 		this.createdTimeStamp = createdTimeStamp;
 	}
 
+	public String getLastUpdatedNodeId() {
+		return lastUpdatedNodeId;
+	}
+
+	public void setLastUpdatedNodeId(String lastUpdatedNodeId) {
+		this.lastUpdatedNodeId = lastUpdatedNodeId;
+	}
+
 	@Override
 	public String toString() {
 		return "Price{"
 				+ "productId='" + productId + '\''
 				+ "createdTimeStamp='" + createdTimeStamp + '\''
+				+ "lastUpdatedNodeId='" + lastUpdatedNodeId + '\''
 				+ "assortmentListType='" + assortmentListType + '\''
 				+ ", priceHierarchies='" + priceHierarchies.toString() + '\''
 				+ '}';
@@ -97,6 +109,7 @@ public class Price {
 				.append(createdTimeStamp, price.createdTimeStamp)
 				.append(assortmentListType, price.assortmentListType)
 				.append(priceHierarchies, price.priceHierarchies)
+				.append(lastUpdatedNodeId, price.lastUpdatedNodeId)
 				.isEquals();
 	}
 
@@ -106,7 +119,8 @@ public class Price {
 				.append(productId)
 				.append(priceHierarchies)
 				.append(assortmentListType)
-				.append(createdTimeStamp	)
+				.append(createdTimeStamp)
+				.append(lastUpdatedNodeId)
 				.toHashCode();
 	}
 }

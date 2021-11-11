@@ -19,6 +19,8 @@ public class AdminPriceRepositoryImpl implements AdminPriceRepository {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	private static final String NODE_ID_NA = "NA";
+
 	@Autowired
 	public AdminPriceRepositoryImpl(final MongoTemplate mongoTemplate) {
 		this.mongoTemplate = mongoTemplate;
@@ -40,6 +42,7 @@ public class AdminPriceRepositoryImpl implements AdminPriceRepository {
 			adminDbo.put("lastUpdatedTimeStamp", lastUpdated);
 			adminRootDbo.put("adminPrice", adminDbo);
 			adminRootDbo.put("createdTimeStamp", lastUpdated);
+			adminRootDbo.put("lastUpdatedNodeId", NODE_ID_NA);
 			adminUpdateDbo.append("$set", adminRootDbo);
 			priceCollection.updateOne(queryDbo, adminUpdateDbo);
 
