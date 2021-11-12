@@ -18,6 +18,8 @@ public interface PriceCondition {
 
     String getPromotionDescription();
 
+    String getPromotionDeactivationIndicator();
+
     String getTprType();
 
     String getTprDescription();
