@@ -435,7 +435,7 @@ public class AcceptanceTest {
 	@Test
 	public void shouldThrowValidationException(){
 		final String path = baseUrl + port + priceServiceUri + "/v1/retailPrice/" + level + slash + NODEID_01;
-		when(mockPriceService.getPrices(null,null,anyString(),null,null)).thenThrow(new ValidationException(errorMessage));
+//		when(mockPriceService.getPrices(null,null,anyString(),null,null)).thenThrow(new ValidationException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_INVALID_PRODUCTID_JSON)
