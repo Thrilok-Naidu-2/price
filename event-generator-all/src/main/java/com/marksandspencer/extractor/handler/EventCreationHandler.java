@@ -18,6 +18,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -152,10 +153,13 @@ public class EventCreationHandler {
                 updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
                 List<PriceInfo> rawPriceInfos = priceByCurrency.getPriceInfoList();
 
-                List<com.marksandspencer.extractor.domain.kafka.PriceInfo> filteredRawPriceInfos = rawPriceInfos.stream().filter(priceInfo -> priceInfo.getReconciliationData().getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList());
-                if (!filteredRawPriceInfos.isEmpty()) {
-                    triggeredIdoc = filteredRawPriceInfos.get(0).getReconciliationData().getIdocNumber();
-                }
+//                List<com.marksandspencer.extractor.domain.kafka.PriceInfo> filteredRawPriceInfos = rawPriceInfos.stream().filter(priceInfo -> priceInfo.getReconciliationData().getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList());
+//                if (!filteredRawPriceInfos.isEmpty()) {
+//                    triggeredIdoc = filteredRawPriceInfos.get(0).getReconciliationData().getIdocNumber();
+//                }
+                int size = rawPriceInfos.size();
+                PriceInfo lastPriceInfo = rawPriceInfos.get(size - 1);
+                triggeredIdoc = lastPriceInfo.getReconciliationData().getIdocNumber();
                 List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
 
                 for (PriceInfo priceInfo : rawPriceInfos) {
