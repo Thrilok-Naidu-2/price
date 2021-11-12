@@ -120,6 +120,9 @@ public class AcceptanceTest {
 
 	private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"labelType\": }\"X\"}";
 
+	private static final String errorMessageForMalformedJson = "error: object has missing required properties ([\"productIds\"])";
+
+	private static final String errorMessageForInvalidJson = "JSON parse error: Unexpected character ('}' (code 125))";
 
 	private static final String message = "message";
 
@@ -439,27 +442,21 @@ public class AcceptanceTest {
 	@Test
 	public void shouldThrowValidationExceptionForInvalidJsonFields(){
 
-		 List<String> productIdsarray=new ArrayList<>();
-		 productIdsarray.add(productId);
-
-		final String path = baseUrl + port + priceServiceUri + "retailPrice/" + level + slash + NODEID_01;
-//		when(mockPriceService.getPrices(productIdsarray,PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE)).thenThrow(new ValidationException("error: object has missing required properties ([\"productIds\"]"));
-
+		final String path = baseUrl + port + priceServiceUri + "retailPrice" + slash + level + slash + NODEID_01;
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_INVALID_PRODUCTID_JSON)
 				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
-				.body(message, containsString("error: object has missing required properties ([\"productIds\"])"))
+				.body(message, containsString(errorMessageForMalformedJson))
 				.and().body(message, containsString("Info Reference:"));
-//		verify(mockPriceService, times(1)).getPrices(productIdsarray,PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE);
 	}
 
 	@Test
 	public void shouldThrowExceptionForMalformedJson() {
-		final String path = baseUrl + port + priceServiceUri + "currentRetailPrice/" + level + slash + NODEID_01;
+		final String path = baseUrl + port + priceServiceUri + "currentRetailPrice" + slash  + level + slash + NODEID_01;
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
 				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
-				.body(message, containsString("JSON parse error: Unexpected character ('}' (code 125))"))
+				.body(message, containsString(errorMessageForInvalidJson))
 				.and().body(message, containsString("Info Reference:"));
 	}
 
