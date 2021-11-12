@@ -39,7 +39,6 @@ import org.springframework.web.context.request.async.AsyncRequestTimeoutExceptio
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
