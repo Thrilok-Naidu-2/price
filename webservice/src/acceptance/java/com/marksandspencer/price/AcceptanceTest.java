@@ -2,6 +2,7 @@
 
 package com.marksandspencer.price;
 
+import com.marksandspencer.price.exception.ValidationException;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
@@ -113,6 +114,8 @@ public class AcceptanceTest {
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	private static final String BODY_POST_INVALID_LABEL_TYPE_JSON = "{\"labelType\": \"X\"}";
+
+	private static final String BODY_POST_INVALID_PRODUCTID_JSON = "{\"labelType\": \"X\"}";
 
 	private static final String message = "message";
 
@@ -426,6 +429,20 @@ public class AcceptanceTest {
 				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].foodsLastRetailPrice", equalTo("20"));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
+	}
+
+
+	@Test
+	public void shouldThrowValidationException(){
+		final String path = baseUrl + port + priceServiceUri + "/v1/retailPrice/" + level + slash + NODEID_01;
+		when(mockPriceService.getPrices(null,null,anyString(),null,null)).thenThrow(new ValidationException(errorMessage));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.body(BODY_POST_INVALID_PRODUCTID_JSON)
+				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+				.body(message, containsString(errorMessage))
+				.and().body(message, containsString("Info Reference:"));
+		verify(mockPriceService, times(1)).getPrices(null,null,anyString(),null,null);
 	}
 
 }
