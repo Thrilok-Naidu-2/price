@@ -2,6 +2,7 @@
 
 package com.marksandspencer.price;
 
+import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.exception.ValidationException;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.price.configuration.Constant;
@@ -40,6 +41,7 @@ import org.springframework.web.context.request.async.AsyncRequestTimeoutExceptio
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
@@ -47,8 +49,7 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -116,6 +117,9 @@ public class AcceptanceTest {
 	private static final String BODY_POST_INVALID_LABEL_TYPE_JSON = "{\"labelType\": \"X\"}";
 
 	private static final String BODY_POST_INVALID_PRODUCTID_JSON = "{\"labelType\": \"X\"}";
+
+	private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"labelType\": }\"X\"}";
+
 
 	private static final String message = "message";
 
@@ -433,16 +437,30 @@ public class AcceptanceTest {
 
 
 	@Test
-	public void shouldThrowValidationException(){
-		final String path = baseUrl + port + priceServiceUri + "/v1/retailPrice/" + level + slash + NODEID_01;
-//		when(mockPriceService.getPrices(null,null,anyString(),null,null)).thenThrow(new ValidationException(errorMessage));
+	public void shouldThrowValidationExceptionForInvalidJsonFields(){
+
+		 List<String> productIdsarray=new ArrayList<>();
+		 productIdsarray.add(productId);
+
+		final String path = baseUrl + port + priceServiceUri + "retailPrice/" + level + slash + NODEID_01;
+//		when(mockPriceService.getPrices(productIdsarray,PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE)).thenThrow(new ValidationException("error: object has missing required properties ([\"productIds\"]"));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_INVALID_PRODUCTID_JSON)
 				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
-				.body(message, containsString(errorMessage))
+				.body(message, containsString("error: object has missing required properties ([\"productIds\"])"))
 				.and().body(message, containsString("Info Reference:"));
-		verify(mockPriceService, times(1)).getPrices(null,null,anyString(),null,null);
+//		verify(mockPriceService, times(1)).getPrices(productIdsarray,PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE);
+	}
+
+	@Test
+	public void shouldThrowExceptionForMalformedJson() {
+		final String path = baseUrl + port + priceServiceUri + "currentRetailPrice/" + level + slash + NODEID_01;
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
+				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+				.body(message, containsString("JSON parse error: Unexpected character ('}' (code 125))"))
+				.and().body(message, containsString("Info Reference:"));
 	}
 
 }
