@@ -114,6 +114,14 @@ public class AcceptanceTest {
 
 	private static final String BODY_POST_INVALID_LABEL_TYPE_JSON = "{\"labelType\": \"X\"}";
 
+	private static final String BODY_POST_INVALID_PRODUCTID_JSON = "{\"labelType\": \"X\"}";
+
+	private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"labelType\": }\"X\"}";
+
+	private static final String errorMessageForMalformedJson = "error: object has missing required properties ([\"productIds\"])";
+
+	private static final String errorMessageForInvalidJson = "JSON parse error: Unexpected character ('}' (code 125))";
+
 	private static final String message = "message";
 
 	private static final String level = "PRICELIST";
@@ -426,6 +434,28 @@ public class AcceptanceTest {
 				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].foodsLastRetailPrice", equalTo("20"));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
+	}
+
+
+	@Test
+	public void shouldThrowValidationExceptionForInvalidJsonFields(){
+
+		final String path = baseUrl + port + priceServiceUri + "retailPrice" + slash + level + slash + NODEID_01;
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.body(BODY_POST_INVALID_PRODUCTID_JSON)
+				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+				.body(message, containsString(errorMessageForMalformedJson))
+				.and().body(message, containsString("Info Reference:"));
+	}
+
+	@Test
+	public void shouldThrowExceptionForMalformedJson() {
+		final String path = baseUrl + port + priceServiceUri + "currentRetailPrice" + slash  + level + slash + NODEID_01;
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
+				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+				.body(message, containsString(errorMessageForInvalidJson))
+				.and().body(message, containsString("Info Reference:"));
 	}
 
 }
