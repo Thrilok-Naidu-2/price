@@ -2,8 +2,6 @@
 
 package com.marksandspencer.price;
 
-import com.marksandspencer.price.domain.ProductIds;
-import com.marksandspencer.price.exception.ValidationException;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
@@ -49,7 +47,8 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
