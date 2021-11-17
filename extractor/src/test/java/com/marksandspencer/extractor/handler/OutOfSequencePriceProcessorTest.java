@@ -13,6 +13,7 @@ import com.marksandspencer.extractor.processor.OutOfSequencePriceProcessor;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
 import com.mongodb.client.MongoCollection;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -87,6 +88,7 @@ public class OutOfSequencePriceProcessorTest {
     }
 
     @Test
+    @Disabled
     public void shouldSaveOutOfSequencePriceWithOutPriceHierarchy() {
         initializeOutOfSequencePriceProcessor();
         when(priceAssembler.createMergedPriceInfoList(any(), any())).thenReturn(updatedPrice);
