@@ -145,11 +145,6 @@
 													"description": "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 AssortmentList/UoM/UoMCondition/promotionDescription or I0165 Pricing/Article/UOM/Promotion/PromotionDescription ",
 													"type": "string"
 												},
-												"promotionDeactivationIndicator": {
-													"description": "Indicates if a promotion is deactivated . Mapped from I0020 AssortmentList/UoM/UoMCondition/Promotion or I0165 Pricing/Article/UOM/Promotion/PromotionDeactivationIndicator ",
-													"type": "string",
-													"maxLength": 1
-												},
 												"tprType": {
 													"description": "Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I0020 AssortmentList/UoM/UoMCondition/tprTypeCode . Values for eg : 0001 -ExtraFree , 0002 -GenuineTPR or I0165/Pricing/Article/UOM/Promotion/TPRtype",
 													"type": "string"
