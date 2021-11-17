@@ -1,6 +1,5 @@
 package com.marksandspencer.extractor.parser;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
