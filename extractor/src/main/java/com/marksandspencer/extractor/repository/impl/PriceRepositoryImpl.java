@@ -126,6 +126,14 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		return priceInfoListNew;
 	}
 
+	private List<PriceInfo> createPriceInfoForDeactivatedTpr(List<PriceInfo> priceInfoList) {
+		final List<PriceInfo> priceInfoListNew = new ArrayList<>();
+		for (final PriceInfo priceInfo : priceInfoList) {
+			priceInfoListNew.add(PriceInfoFactory.createPriceInfoForDeactivatedTprs(priceInfo, priceInfo.getValidFrom(), priceInfo.getValidTo()));
+		}
+		return priceInfoListNew;
+	}
+
 
 	public Price getBasicPriceQueryPojo(String productId) {
 		Price priceQueryPojo = new Price();
@@ -172,7 +180,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				final PriceByCurrency priceByCurrencyNew = new PriceByCurrency();
 				final List<PriceInfo> vkp0PriceInfoList = createPriceInfo(priceByCurrency.getVkp0PriceInfoList());
 				final List<PriceInfo> vka0PriceInfoList = createPriceInfo(priceByCurrency.getVka0PriceInfoList());
-
+				final List<PriceInfo> deactivatedTprList = createPriceInfoForDeactivatedTpr(priceByCurrency.getDeactivatedTprList());
 				List<PriceInfo> mergedPriceInfoList = createPriceInfo(priceByCurrency.getMergedPriceInfoList());
 
 				priceByCurrencyNew.setCurrency(priceByCurrency.getCurrency());
@@ -182,6 +190,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				priceByCurrencyNew.setVka0PriceInfoList(vka0PriceInfoList);
 
 				priceByCurrencyNew.setMergedPriceInfoList(mergedPriceInfoList);
+
+				priceByCurrencyNew.setDeactivatedTprList(deactivatedTprList);
 
 				priceByCurrencyListNew.add(priceByCurrencyNew);
 

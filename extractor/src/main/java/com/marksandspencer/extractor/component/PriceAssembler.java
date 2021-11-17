@@ -81,6 +81,9 @@ public class PriceAssembler {
 		List<PriceInfo> tempVka0List = new ArrayList<>(priceByCurrency.getVka0PriceInfoList());
 		List<PriceInfo> mergedPriceInfoList = priceHelper.mergePriceInfo(tempVkp0List, tempVka0List);
 		updatedPriceByCurrency.setMergedPriceInfoList(mergedPriceInfoList);
+	//	List<PriceInfo> deactivatedTprs = priceHelper.createDeactivatedTprList(tempVka0List);
+	//	updatedPriceByCurrency.setDeactivatedTprList(deactivatedTprs);
+		updatedPriceByCurrency.setDeactivatedTprList(priceByCurrency.getDeactivatedTprList());
 		return updatedPriceByCurrency;
 	}
 
