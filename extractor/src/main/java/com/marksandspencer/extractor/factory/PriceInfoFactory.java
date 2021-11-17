@@ -28,6 +28,7 @@ public class PriceInfoFactory {
         tempVkp0PriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
         tempVkp0PriceInfo.setUnitQty(priceInfo.getUnitQty());
         tempVkp0PriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
+        tempVkp0PriceInfo.setPromotionDeactivationIndicator(priceInfo.getPromotionDeactivationIndicator());
         tempVkp0PriceInfo.setPromotion(priceInfo.getPromotion());
         tempVkp0PriceInfo.setTprType(priceInfo.getTprType());
         tempVkp0PriceInfo.setTprDescription(priceInfo.getTprDescription());

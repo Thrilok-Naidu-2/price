@@ -190,6 +190,7 @@ public class PriceInfo {
 				+ ", unitQty='" + unitQty + '\''
 				+ ", promotion='" + promotion + '\''
 				+ ", promotionDescription='" + promotionDescription + '\''
+				+ ", promotionDeactivationIndicator='" + promotionDeactivationIndicator + '\''
 				+ ", tprType='" + tprType + '\''
 				+ ", tprDescription='" + tprDescription + '\''
 				+ ", averageAmount='" + averageAmount + '\''
@@ -215,6 +216,7 @@ public class PriceInfo {
 				.append(unitQty, priceInfo.unitQty)
 				.append(promotion, priceInfo.promotion)
 				.append(promotionDescription, priceInfo.promotionDescription)
+				.append(promotionDeactivationIndicator, priceInfo.promotionDeactivationIndicator)
 				.append(tprType, priceInfo.tprType)
 				.append(tprDescription, priceInfo.tprDescription)
 				.append(averageAmount, priceInfo.averageAmount)
@@ -234,6 +236,7 @@ public class PriceInfo {
 				.append(unitQty)
 				.append(promotion)
 				.append(promotionDescription)
+				.append(promotionDeactivationIndicator)
 				.append(tprType)
 				.append(tprDescription)
 				.append(averageAmount)
