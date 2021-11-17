@@ -49,6 +49,11 @@ public class PriceArranger {
 		return mergedPriceInfoList;
 	}
 
+	public List<PriceInfo> mergeDeactivatedTprs(final List<PriceInfo> existingDeacticatedTprs, List<PriceInfo> newDeactivatedTprs) {
+		 existingDeacticatedTprs.addAll(newDeactivatedTprs);
+		 return existingDeacticatedTprs;
+	}
+
 	public List<PriceInfo> mergeVka0PriceInfoLists(final List<PriceInfo> lowPriorityPriceInfoList, final List<PriceInfo> highPriorityPriceInfoList, final Instant createdTimeStamp, final boolean shouldKeepFutureTimeSlots, Instant existingTimeStamp) {
 		final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
 		List<PriceInfo> actualHighPriorityList;

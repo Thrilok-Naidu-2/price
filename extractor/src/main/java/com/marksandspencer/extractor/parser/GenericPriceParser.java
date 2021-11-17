@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.component.PriceConstants;
 import com.marksandspencer.extractor.component.PriceEnumUtil;
 import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.PriceCondition;
@@ -190,8 +191,10 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
 		final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, reconciliationData, isCatchweightProduct);
 		List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
-		List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
+		List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> !isPromotionDeactivated(priceInfo) && priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
 		List<PriceInfo> zmspPriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.ZMSP)).collect(Collectors.toList());
+
+		List<PriceInfo> dectivatedTprPriceInfoList = priceInfoList.stream().filter(priceInfo -> isPromotionDeactivated(priceInfo)).collect(Collectors.toList());
 
 		if (!zmspPriceInfoList.isEmpty()) {
 			priceByCurrency.setVkp0PriceInfoList(zmspPriceInfoList);
@@ -200,7 +203,12 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 			priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
 			priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
 		}
+			priceByCurrency.setDeactivatedTprList(dectivatedTprPriceInfoList);
 		return priceByCurrency;
+	}
+
+	private boolean isPromotionDeactivated(PriceInfo priceInfo) {
+		return priceInfo.getPromotionDeactivationIndicator() != null && priceInfo.getPromotionDeactivationIndicator().equals(PriceConstants.PROMOTION_DEACTIVATION_IND);
 	}
 
 	private List<PriceInfo> createPriceInfo(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
