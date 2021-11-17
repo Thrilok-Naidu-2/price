@@ -170,7 +170,14 @@ public class PriceHelper {
 		List<PriceInfo> pastDatesList = new ArrayList<>();
 
 		for (PriceInfo vka0PriceInfo : vka0PriceInfoList) {
+			if (isPromotionDeactivated(vka0PriceInfo)) {
+				if (updatedMergedPriceInfoList.isEmpty()) {
 
+					updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
+
+					updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
+				}
+			} else {
 			if (!updatedMergedPriceInfoList.isEmpty()) {
 
 				List<PriceInfo> tempMergedList = new ArrayList<>(updatedMergedPriceInfoList);
@@ -189,6 +196,7 @@ public class PriceHelper {
 			updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
 			updatedMergedPriceInfoList.addAll(pastDatesList);
 			updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
+		}
 
 		}
 		if (vka0PriceInfoList.isEmpty()) {
@@ -197,6 +205,16 @@ public class PriceHelper {
 
 
 		return updatedMergedPriceInfoList;
+	}
+
+	private boolean isPromotionDeactivated(PriceInfo vka0PriceInfo) {
+		String promotionDeactivationInd = vka0PriceInfo.getPromotionDeactivationIndicator();
+		if(promotionDeactivationInd != null) {
+			return promotionDeactivationInd.equals(PriceConstants.PROMOTION_DEACTIVATION_IND);
+		}
+		else {
+			return false;
+		}
 	}
 
 	private List<PriceInfo> arrangeLayers(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo) {
