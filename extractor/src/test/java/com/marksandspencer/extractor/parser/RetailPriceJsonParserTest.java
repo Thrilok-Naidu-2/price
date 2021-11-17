@@ -1,12 +1,15 @@
 package com.marksandspencer.extractor.parser;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.marksandspencer.extractor.factory.messages.assembler.retail.I0020MessageAssembly;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
+@Disabled
 @MockitoSettings(strictness = Strictness.LENIENT) //TODO Refactor the tests so as to remove the 'LINIENT' strictness
 public class RetailPriceJsonParserTest extends AbstractRetailPriceParserTest {
 

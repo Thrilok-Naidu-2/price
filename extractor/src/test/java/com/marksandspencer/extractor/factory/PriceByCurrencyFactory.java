@@ -20,6 +20,7 @@ public class PriceByCurrencyFactory {
 		priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
 		priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
 		priceByCurrency.setMergedPriceInfoList(mergedPriceInfoList);
+		priceByCurrency.setDeactivatedTprList(new ArrayList<>());
 		return priceByCurrency;
 	}
 
@@ -83,6 +84,7 @@ public class PriceByCurrencyFactory {
 		priceByCurrency.setCurrency(currency);
 		priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
 		priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+		priceByCurrency.setDeactivatedTprList(new ArrayList<>());
 		return priceByCurrency;
 	}
 
@@ -96,6 +98,7 @@ public class PriceByCurrencyFactory {
 		priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
 		priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
 		priceByCurrency.setMergedPriceInfoList(mergedPriceInfoList);
+		priceByCurrency.setDeactivatedTprList(new ArrayList<>());
 		return priceByCurrency;
 	}
 }
