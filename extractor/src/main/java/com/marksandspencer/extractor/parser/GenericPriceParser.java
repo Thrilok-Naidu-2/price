@@ -34,302 +34,302 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 @Component
-public abstract class GenericPriceParser<T extends BasePriceMessage> implements  BaseGenericPriceParser<T> {
+public abstract class GenericPriceParser<T extends BasePriceMessage> implements BaseGenericPriceParser<T> {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	protected CacheLoader cacheLoader;
+    protected CacheLoader cacheLoader;
 
-	@Autowired
-	public GenericPriceParser(CacheLoader cacheLoader) {
-		this.cacheLoader = cacheLoader;
-	}
+    @Autowired
+    public GenericPriceParser(CacheLoader cacheLoader) {
+        this.cacheLoader = cacheLoader;
+    }
 
-	public List<Price> parse(T message) {
-		final List<Price> priceList = new ArrayList<>();
-		final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
-		final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
-		int priceMissingProductsCount = 0;
-		logger.info(articleSize + " Product(s) found.");
+    public List<Price> parse(T message) {
+        final List<Price> priceList = new ArrayList<>();
+        final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
+        final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
+        int priceMissingProductsCount = 0;
+        logger.info(articleSize + " Product(s) found.");
 
-		Instant createdTimeStamp = message.getCreatedAt();
-		String messageId = message.getMessageId();
-		String iDocNumber = message.getIdocNumber();
-		for (final PricedArticle pricedArticle : pricedArticleList) {
-			String nodeId = null;
-			try {
-				nodeId = getNodeId(pricedArticle.getSiteNo());
-			} catch (Exception exception) {
-				throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
-			}
-			if (nodeId != null) {
-				try {
-					ReconciliationData reconciliationData = new ReconciliationData();
-					reconciliationData.setLastUpdated(createdTimeStamp);
-					reconciliationData.setMessageId(messageId);
-					reconciliationData.setIdocNumber(iDocNumber);
-					Price price = createPrice(pricedArticle, nodeId, reconciliationData);
-					if (isPriceWithPriceInfos(price)) {
-						priceList.add(price);
-					} else {
-						logger.warn("Product missing price info [" + (++priceMissingProductsCount) + "] : productId= " + price.getProductId());
-					}
+        Instant createdTimeStamp = message.getCreatedAt();
+        String messageId = message.getMessageId();
+        String iDocNumber = message.getIdocNumber();
+        for (final PricedArticle pricedArticle : pricedArticleList) {
+            String nodeId = null;
+            try {
+                nodeId = getNodeId(pricedArticle.getSiteNo());
+            } catch (Exception exception) {
+                throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+            }
+            if (nodeId != null) {
+                try {
+                    ReconciliationData reconciliationData = new ReconciliationData();
+                    reconciliationData.setLastUpdated(createdTimeStamp);
+                    reconciliationData.setMessageId(messageId);
+                    reconciliationData.setIdocNumber(iDocNumber);
+                    Price price = createPrice(pricedArticle, nodeId, reconciliationData);
+                    if (isPriceWithPriceInfos(price)) {
+                        priceList.add(price);
+                    } else {
+                        logger.warn("Product missing price info [" + (++priceMissingProductsCount) + "] : productId= " + price.getProductId());
+                    }
 
-				} catch (Exception exception) {
-					logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
-				}
-			}
-		}
-		return priceList;
-	}
+                } catch (Exception exception) {
+                    logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
+                }
+            }
+        }
+        return priceList;
+    }
 
-	private Price createPrice(final PricedArticle pricedArticle, final String nodeId, final ReconciliationData reconciliationData) {
-		final Price price = new Price();
-		MDC.put("productID", pricedArticle.getArticleNo());
-		price.setProductId(pricedArticle.getArticleNo());
-		price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
-		price.setLastUpdatedNodeId(nodeId);
-		if (pricedArticle.getAssortmentListType() != null ) {
-			price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
-		}
-		boolean isCatchweightProduct = isCatchWeight(pricedArticle.getArticleNo());
-		final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, reconciliationData, isCatchweightProduct);
-		price.setPriceHierarchies(priceHierarchies);
-		return price;
-	}
+    private Price createPrice(final PricedArticle pricedArticle, final String nodeId, final ReconciliationData reconciliationData) {
+        final Price price = new Price();
+        MDC.put("productID", pricedArticle.getArticleNo());
+        price.setProductId(pricedArticle.getArticleNo());
+        price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
+        price.setLastUpdatedNodeId(nodeId);
+        if (pricedArticle.getAssortmentListType() != null) {
+            price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
+        }
+        boolean isCatchweightProduct = isCatchWeight(pricedArticle.getArticleNo());
+        final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, reconciliationData, isCatchweightProduct);
+        price.setPriceHierarchies(priceHierarchies);
+        return price;
+    }
 
-	private boolean isCatchWeight(String articleNumber) {
-		ProductCatchweightCache cacheEntry = this.cacheLoader.getProductCatchweightCacheList().stream()
-				.filter(productCatchweightCache -> productCatchweightCache.getId().equals(articleNumber)).findFirst().orElse(null);
-		if (cacheEntry == null) {
-			logError(articleNumber, "No entry found in the catchweight cache for article ");
-			return false;
-		}
+    private boolean isCatchWeight(String articleNumber) {
+        ProductCatchweightCache cacheEntry = this.cacheLoader.getProductCatchweightCacheList().stream()
+                .filter(productCatchweightCache -> productCatchweightCache.getId().equals(articleNumber)).findFirst().orElse(null);
+        if (cacheEntry == null) {
+            logError(articleNumber, "No entry found in the catchweight cache for article ");
+            return false;
+        }
 
-		return PriceEnums.Catchweight.CATCHWEIGHT.toString().equals(cacheEntry.getValue());
-	}
+        return PriceEnums.Catchweight.CATCHWEIGHT.toString().equals(cacheEntry.getValue());
+    }
 
-	private void logError(final String articleNumber, final String errorMsg) {
-		logger.error(errorMsg + articleNumber);
-	}
+    private void logError(final String articleNumber, final String errorMsg) {
+        logger.error(errorMsg + articleNumber);
+    }
 
-	private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
-		final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
-		final PriceHierarchy priceHierarchy = new PriceHierarchy();
-		MDC.put("nodeId", nodeId);
-		priceHierarchy.setNodeId(nodeId);
-		priceHierarchy.setLastUpdated(reconciliationData.getLastUpdated());
+    private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+        final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        final PriceHierarchy priceHierarchy = new PriceHierarchy();
+        MDC.put("nodeId", nodeId);
+        priceHierarchy.setNodeId(nodeId);
+        priceHierarchy.setLastUpdated(reconciliationData.getLastUpdated());
 
-		final PriceEnums.Level priceLevel = getPriceLevel(nodeId);
-
-
-		if (priceLevel == PriceEnums.Level.STORE) {
-			String sapSiteCode = StringUtils.right(pricedArticle.getSiteNo(), 4);
-			priceHierarchy.setSapSiteCode(sapSiteCode);
-		}
-
-		priceHierarchy.setLevel(priceLevel);
-
-		final String baseUom = pricedArticle.getBaseUom();
-
-		final List<? extends UnitOfPrice> uoms = pricedArticle.getUoms();
+        final PriceEnums.Level priceLevel = getPriceLevel(nodeId);
 
 
-		final String activeUom = getActiveUom(pricedArticle, isCatchweightProduct);
+        if (priceLevel == PriceEnums.Level.STORE) {
+            String sapSiteCode = StringUtils.right(pricedArticle.getSiteNo(), 4);
+            priceHierarchy.setSapSiteCode(sapSiteCode);
+        }
 
-		final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
-				.filter(this::isPricedUom)
-				.map(uom -> createPriceByUnitOfPrice(uom, activeUom, reconciliationData, isCatchweightProduct))
-				.filter(this::isPriceByUnitOfPriceWithPriceInfos)
-				.collect(Collectors.toList());
+        priceHierarchy.setLevel(priceLevel);
 
-		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+        final String baseUom = pricedArticle.getBaseUom();
 
-		priceHierarchies.add(priceHierarchy);
-		return priceHierarchies;
-	}
+        final List<? extends UnitOfPrice> uoms = pricedArticle.getUoms();
 
-	private PriceByUnitOfPrice createPriceByUnitOfPrice(final UnitOfPrice uom, final String activeUom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
-		final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
-		priceByUnitOfPrice.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(uom.getUom()));
 
-		final boolean active = uom.getUom().equalsIgnoreCase(activeUom);
-		priceByUnitOfPrice.setActive(active);
+        final String activeUom = getActiveUom(pricedArticle, isCatchweightProduct);
 
-		final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, reconciliationData, isCatchweightProduct);
+        final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
+                .filter(this::isPricedUom)
+                .map(uom -> createPriceByUnitOfPrice(uom, activeUom, reconciliationData, isCatchweightProduct))
+                .filter(this::isPriceByUnitOfPriceWithPriceInfos)
+                .collect(Collectors.toList());
 
-		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+        priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
-		return priceByUnitOfPrice;
-	}
+        priceHierarchies.add(priceHierarchy);
+        return priceHierarchies;
+    }
 
-	private List<PriceByCurrency> createPriceByCurrencyList(final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
-		final List<String> currencies = getCurrenciesFromUom(uom);
-		final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(currency, uom, reconciliationData, isCatchweightProduct)).collect(Collectors.toList());
-		return priceByCurrencyList;
-	}
+    private PriceByUnitOfPrice createPriceByUnitOfPrice(final UnitOfPrice uom, final String activeUom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+        final PriceByUnitOfPrice priceByUnitOfPrice = new PriceByUnitOfPrice();
+        priceByUnitOfPrice.setUnitOfPrice(PriceEnumUtil.parseUnitOfPrice(uom.getUom()));
 
-	private List<String> getCurrenciesFromUom(final UnitOfPrice uom) {
-		final List<String> currencies = new ArrayList<>();
+        final boolean active = uom.getUom().equalsIgnoreCase(activeUom);
+        priceByUnitOfPrice.setActive(active);
 
-		final List<? extends PriceCondition> conditions = uom.getConditions();
-		if (conditions != null) {
-			currencies.addAll(conditions.stream()
-							.map(condition -> condition.getConditionValues())
-					.flatMap(List::stream)
-					.map(value -> value.getCurrencyKey())
-					.distinct()
-					.collect(Collectors.toList())
-			);
-		}
-		return currencies;
-	}
+        final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, reconciliationData, isCatchweightProduct);
 
-	private PriceByCurrency createPriceByCurrency(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
-		final PriceByCurrency priceByCurrency = new PriceByCurrency();
-		priceByCurrency.setCurrency(currency);
+        priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
 
-		final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, reconciliationData, isCatchweightProduct);
-		List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
-		List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> !isPromotionDeactivated(priceInfo) && priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
-		List<PriceInfo> zmspPriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.ZMSP)).collect(Collectors.toList());
+        return priceByUnitOfPrice;
+    }
 
-		List<PriceInfo> dectivatedTprPriceInfoList = priceInfoList.stream().filter(priceInfo -> isPromotionDeactivated(priceInfo)).collect(Collectors.toList());
+    private List<PriceByCurrency> createPriceByCurrencyList(final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+        final List<String> currencies = getCurrenciesFromUom(uom);
+        final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(currency, uom, reconciliationData, isCatchweightProduct)).collect(Collectors.toList());
+        return priceByCurrencyList;
+    }
 
-		if (!zmspPriceInfoList.isEmpty()) {
-			priceByCurrency.setVkp0PriceInfoList(zmspPriceInfoList);
-			priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
-		} else {
-			priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
-			priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
-		}
-			priceByCurrency.setDeactivatedTprList(dectivatedTprPriceInfoList);
-		return priceByCurrency;
-	}
+    private List<String> getCurrenciesFromUom(final UnitOfPrice uom) {
+        final List<String> currencies = new ArrayList<>();
 
-	private boolean isPromotionDeactivated(PriceInfo priceInfo) {
-		return priceInfo.getPromotionDeactivationIndicator() != null && priceInfo.getPromotionDeactivationIndicator().equals(PriceConstants.PROMOTION_DEACTIVATION_IND);
-	}
+        final List<? extends PriceCondition> conditions = uom.getConditions();
+        if (conditions != null) {
+            currencies.addAll(conditions.stream()
+                    .map(condition -> condition.getConditionValues())
+                    .flatMap(List::stream)
+                    .map(value -> value.getCurrencyKey())
+                    .distinct()
+                    .collect(Collectors.toList())
+            );
+        }
+        return currencies;
+    }
 
-	private List<PriceInfo> createPriceInfo(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
-		final List<PriceInfo> priceInfoList = new ArrayList<>();
-		boolean markdownIndicator = false;
+    private PriceByCurrency createPriceByCurrency(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+        final PriceByCurrency priceByCurrency = new PriceByCurrency();
+        priceByCurrency.setCurrency(currency);
 
-		List<? extends PriceCondition> uomConditions = uom.getConditions();
-		try {
-			if (uomConditions != null) {
-				for (final PriceCondition condition : uomConditions) {
-					List<? extends PriceConditionValue> conditionValues = condition.getConditionValues();
-					List<? extends PriceConditionValue> conditionValuesForCurrency = conditionValues.stream()
-							.filter(conditionValue -> conditionValue.getCurrencyKey().equals(currency))
-							.collect(Collectors.toList());
-					for (final PriceConditionValue conditionValue : conditionValuesForCurrency) {
-						PriceInfo priceInfo = new PriceInfo();
-						priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
-						if (condition.getMarkdownIndicator() != null) {
-							markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
-						}
-						priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
-						priceInfo.setAmount(new BigDecimal(conditionValue.getAmount()));
-						priceInfo.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
-						priceInfo.setValidFrom(parseDate(condition.getValidFromDate()));
-						priceInfo.setValidTo(parseDate(condition.getValidToDate()));
-						priceInfo.setReconciliationData(reconciliationData);
-						priceInfo.setMarkdownIndicator(markdownIndicator);
-						priceInfo.setPromotion(condition.getPromotion());
-						priceInfo.setPromotionDescription(condition.getPromotionDescription());
-						priceInfo.setPromotionDeactivationIndicator(condition.getPromotionDeactivationIndicator());
-						priceInfo.setTprType(condition.getTprType());
-						priceInfo.setTprDescription(condition.getTprDescription());
-						if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {
-							priceInfo = setAverageAmountForCatchweightProduct(uom, conditionValue, priceInfo);
-						}
-						String foodsLastRetailPriceStr = conditionValue.getFoodsLastRetailPrice();
-						if (foodsLastRetailPriceStr != null ) {
-							priceInfo.setFoodsLastRetailPrice(new BigDecimal(foodsLastRetailPriceStr));
-						}
-						priceInfoList.add(priceInfo);
-					}
-				}
-			} else {
-				logger.warn("No price conditions found for unit of measure: " + uom.getUom());
-			}
-		} catch (Exception exception) {
-			throw new RuntimeException("Exception While creating price info from uomCondition : " + exception);
-		}
+        final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, reconciliationData, isCatchweightProduct);
+        List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
+        List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> !isPromotionDeactivated(priceInfo) && priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
+        List<PriceInfo> zmspPriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.ZMSP)).collect(Collectors.toList());
 
-		return priceInfoList;
-	}
+        List<PriceInfo> dectivatedTprPriceInfoList = priceInfoList.stream().filter(priceInfo -> isPromotionDeactivated(priceInfo)).collect(Collectors.toList());
 
-	private PriceInfo setAverageAmountForCatchweightProduct(final UnitOfPrice uom, final PriceConditionValue conditionValue, final PriceInfo priceInfo) {
-		try {
-			if (!isNullOrEmpty(conditionValue.getAmount(), uom.getUomConvNumerator(), uom.getUomConvDenominator())) {
-				double amount = Double.parseDouble(conditionValue.getAmount());
-				double uomNum = Double.parseDouble(uom.getUomConvNumerator());
-				double uomDen = Double.parseDouble(uom.getUomConvDenominator());
-				double averageAmount = (amount / uomNum) * uomDen;
-				BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, RoundingMode.HALF_EVEN);
-				priceInfo.setAverageAmount(roundedAmount.toString());
-			} else {
-				priceInfo.setAverageAmount(PriceEnums.NOT_DEFINED);
-				logger.warn("Unable to calculate average amount as one or more of the inputs has null or empty value");
-			}
-		} catch (Exception exception) {
-			throw new RuntimeException("Exception While setting average amount : " + exception);
-		}
-		return  priceInfo;
+        if (!zmspPriceInfoList.isEmpty()) {
+            priceByCurrency.setVkp0PriceInfoList(zmspPriceInfoList);
+            priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+        } else {
+            priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+            priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
+        }
+        priceByCurrency.setDeactivatedTprList(dectivatedTprPriceInfoList);
+        return priceByCurrency;
+    }
 
-	}
+    private boolean isPromotionDeactivated(PriceInfo priceInfo) {
+        return priceInfo.getPromotionDeactivationIndicator() != null && priceInfo.getPromotionDeactivationIndicator().equals(PriceConstants.PROMOTION_DEACTIVATION_IND);
+    }
 
-	protected boolean isNullOrEmpty(String... values) {
+    private List<PriceInfo> createPriceInfo(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+        final List<PriceInfo> priceInfoList = new ArrayList<>();
+        boolean markdownIndicator = false;
 
-		boolean isAnyValueEmptyOrNull = false;
-		for (String str : values) {
-			if (str == null || str.isEmpty()) {
-				isAnyValueEmptyOrNull = true;
-			}
-		}
-		return isAnyValueEmptyOrNull;
-	}
+        List<? extends PriceCondition> uomConditions = uom.getConditions();
+        try {
+            if (uomConditions != null) {
+                for (final PriceCondition condition : uomConditions) {
+                    List<? extends PriceConditionValue> conditionValues = condition.getConditionValues();
+                    List<? extends PriceConditionValue> conditionValuesForCurrency = conditionValues.stream()
+                            .filter(conditionValue -> conditionValue.getCurrencyKey().equals(currency))
+                            .collect(Collectors.toList());
+                    for (final PriceConditionValue conditionValue : conditionValuesForCurrency) {
+                        PriceInfo priceInfo = new PriceInfo();
+                        priceInfo.setConditionTypeSap(PriceEnumUtil.parseConditionTypeSap(condition.getConditionType()));
+                        if (condition.getMarkdownIndicator() != null) {
+                            markdownIndicator = condition.getMarkdownIndicator().equalsIgnoreCase("Y");
+                        }
+                        priceInfo.setConditionType(PriceEnumUtil.parseConditionType(condition.getConditionType()));
+                        priceInfo.setAmount(new BigDecimal(conditionValue.getAmount()));
+                        priceInfo.setUnitQty(Integer.parseInt(conditionValue.getQuantity()));
+                        priceInfo.setValidFrom(parseDate(condition.getValidFromDate()));
+                        priceInfo.setValidTo(parseDate(condition.getValidToDate()));
+                        priceInfo.setReconciliationData(reconciliationData);
+                        priceInfo.setMarkdownIndicator(markdownIndicator);
+                        priceInfo.setPromotion(condition.getPromotion());
+                        priceInfo.setPromotionDescription(condition.getPromotionDescription());
+                        priceInfo.setPromotionDeactivationIndicator(condition.getPromotionDeactivationIndicator());
+                        priceInfo.setTprType(condition.getTprType());
+                        priceInfo.setTprDescription(condition.getTprDescription());
+                        if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {
+                            priceInfo = setAverageAmountForCatchweightProduct(uom, conditionValue, priceInfo);
+                        }
+                        String foodsLastRetailPriceStr = conditionValue.getFoodsLastRetailPrice();
+                        if (foodsLastRetailPriceStr != null) {
+                            priceInfo.setFoodsLastRetailPrice(new BigDecimal(foodsLastRetailPriceStr));
+                        }
+                        priceInfoList.add(priceInfo);
+                    }
+                }
+            } else {
+                logger.warn("No price conditions found for unit of measure: " + uom.getUom());
+            }
+        } catch (Exception exception) {
+            throw new RuntimeException("Exception While creating price info from uomCondition : " + exception);
+        }
 
-	private boolean isPriceWithPriceInfos(final Price price) {
-		return price != null && isPriceHierarchyListWithPriceInfos(price.getPriceHierarchies());
-	}
+        return priceInfoList;
+    }
 
-	private boolean isPriceHierarchyListWithPriceInfos(final List<PriceHierarchy> priceHierarchyList) {
-		return priceHierarchyList != null && priceHierarchyList.stream().anyMatch(priceHierarchy -> isPriceHierarchyWithPriceInfos(priceHierarchy));
-	}
+    private PriceInfo setAverageAmountForCatchweightProduct(final UnitOfPrice uom, final PriceConditionValue conditionValue, final PriceInfo priceInfo) {
+        try {
+            if (!isNullOrEmpty(conditionValue.getAmount(), uom.getUomConvNumerator(), uom.getUomConvDenominator())) {
+                double amount = Double.parseDouble(conditionValue.getAmount());
+                double uomNum = Double.parseDouble(uom.getUomConvNumerator());
+                double uomDen = Double.parseDouble(uom.getUomConvDenominator());
+                double averageAmount = (amount / uomNum) * uomDen;
+                BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, RoundingMode.HALF_EVEN);
+                priceInfo.setAverageAmount(roundedAmount.toString());
+            } else {
+                priceInfo.setAverageAmount(PriceEnums.NOT_DEFINED);
+                logger.warn("Unable to calculate average amount as one or more of the inputs has null or empty value");
+            }
+        } catch (Exception exception) {
+            throw new RuntimeException("Exception While setting average amount : " + exception);
+        }
+        return priceInfo;
 
-	private boolean isPriceHierarchyWithPriceInfos(final PriceHierarchy priceHierarchy) {
-		return priceHierarchy != null && isPriceByUnitOfPriceListWithPriceInfos(priceHierarchy.getPriceByUnitOfPriceList());
-	}
+    }
 
-	private boolean isPriceByUnitOfPriceListWithPriceInfos(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
-		return priceByUnitOfPriceList != null && priceByUnitOfPriceList.stream().anyMatch(priceByUnitOfPrice -> isPriceByUnitOfPriceWithPriceInfos(priceByUnitOfPrice));
-	}
+    protected boolean isNullOrEmpty(String... values) {
 
-	private boolean isPriceByUnitOfPriceWithPriceInfos(final PriceByUnitOfPrice priceByUnitOfPrice) {
-		return priceByUnitOfPrice != null && priceByUnitOfPrice.getPriceByCurrency().stream().anyMatch(priceByCurrency -> isPriceByCurrencyWithPriceInfos(priceByCurrency));
-	}
+        boolean isAnyValueEmptyOrNull = false;
+        for (String str : values) {
+            if (str == null || str.isEmpty()) {
+                isAnyValueEmptyOrNull = true;
+            }
+        }
+        return isAnyValueEmptyOrNull;
+    }
 
-	private boolean isPriceByCurrencyWithPriceInfos(final PriceByCurrency priceByCurrency) {
-		return priceByCurrency != null && (!CollectionUtils.isEmpty(priceByCurrency.getVkp0PriceInfoList()) || !CollectionUtils.isEmpty(priceByCurrency.getVka0PriceInfoList()));
-	}
+    private boolean isPriceWithPriceInfos(final Price price) {
+        return price != null && isPriceHierarchyListWithPriceInfos(price.getPriceHierarchies());
+    }
 
-	abstract PriceEnums.Level getPriceLevel(final String nodeId);
+    private boolean isPriceHierarchyListWithPriceInfos(final List<PriceHierarchy> priceHierarchyList) {
+        return priceHierarchyList != null && priceHierarchyList.stream().anyMatch(priceHierarchy -> isPriceHierarchyWithPriceInfos(priceHierarchy));
+    }
 
-	private String getActiveUom(PricedArticle pricedArticle, boolean isCatchweightProduct) {
-		return isCatchweightProduct ? PriceEnums.UnitOfPrice.KGM.toString() : pricedArticle.getBaseUom();
-	}
+    private boolean isPriceHierarchyWithPriceInfos(final PriceHierarchy priceHierarchy) {
+        return priceHierarchy != null && isPriceByUnitOfPriceListWithPriceInfos(priceHierarchy.getPriceByUnitOfPriceList());
+    }
 
-	private boolean isPricedUom(final UnitOfPrice uom) {
-		final String uomName = uom.getUom();
-		return uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.KGM.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.EA.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.LTR.toString());
-	}
+    private boolean isPriceByUnitOfPriceListWithPriceInfos(final List<PriceByUnitOfPrice> priceByUnitOfPriceList) {
+        return priceByUnitOfPriceList != null && priceByUnitOfPriceList.stream().anyMatch(priceByUnitOfPrice -> isPriceByUnitOfPriceWithPriceInfos(priceByUnitOfPrice));
+    }
 
-	abstract String getNodeId(final String siteNo) throws Exception;
+    private boolean isPriceByUnitOfPriceWithPriceInfos(final PriceByUnitOfPrice priceByUnitOfPrice) {
+        return priceByUnitOfPrice != null && priceByUnitOfPrice.getPriceByCurrency().stream().anyMatch(priceByCurrency -> isPriceByCurrencyWithPriceInfos(priceByCurrency));
+    }
 
-	abstract LocalDate parseDate(final String date);
+    private boolean isPriceByCurrencyWithPriceInfos(final PriceByCurrency priceByCurrency) {
+        return priceByCurrency != null && (!CollectionUtils.isEmpty(priceByCurrency.getVkp0PriceInfoList()) || !CollectionUtils.isEmpty(priceByCurrency.getVka0PriceInfoList()));
+    }
 
-	abstract String getIdocNumber(final PriceMessage priceMessage);
+    abstract PriceEnums.Level getPriceLevel(final String nodeId);
+
+    private String getActiveUom(PricedArticle pricedArticle, boolean isCatchweightProduct) {
+        return isCatchweightProduct ? PriceEnums.UnitOfPrice.KGM.toString() : pricedArticle.getBaseUom();
+    }
+
+    private boolean isPricedUom(final UnitOfPrice uom) {
+        final String uomName = uom.getUom();
+        return uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.KGM.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.EA.toString()) || uomName.equalsIgnoreCase(PriceEnums.UnitOfPrice.LTR.toString());
+    }
+
+    abstract String getNodeId(final String siteNo) throws Exception;
+
+    abstract LocalDate parseDate(final String date);
+
+    abstract String getIdocNumber(final PriceMessage priceMessage);
 }
