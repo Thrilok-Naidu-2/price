@@ -47,8 +47,6 @@ spec:
     - price-webservice
     # - price-dataextract-openapi
     - price-events
-  consumesApis:
-    - price-consumer1
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -80,13 +78,3 @@ spec:
   system: price
   definition:
     $text: https://github.com/DigitalInnovation/price-service/blob/openapi-docs/stage/events-async.yaml
----
-kind: User
-metadata:
-  name: price-consumer1
-  description: Consumer
-spec:
-  
-  lifecycle: production
-  owner: Data-Services
-  system: price
