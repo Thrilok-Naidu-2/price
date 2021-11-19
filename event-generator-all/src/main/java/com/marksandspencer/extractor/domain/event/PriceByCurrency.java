@@ -22,6 +22,9 @@ public class PriceByCurrency {
     @JsonProperty
     private List<PriceInfo> priceInfoList;
 
+    @JsonProperty
+    private List<PriceInfo> deactivatedTprList;
+
     public String getCurrency() {
         return currency;
     }
@@ -38,12 +41,20 @@ public class PriceByCurrency {
         this.priceInfoList = priceInfoList;
     }
 
+    public List<PriceInfo> getDeactivatedTprList() {
+        return deactivatedTprList;
+    }
+
+    public void setDeactivatedTprList(List<PriceInfo> deactivatedTprList) {
+        this.deactivatedTprList = deactivatedTprList;
+    }
 
     @Override
     public String toString() {
         return "PriceByCurrency{"
                 + "currency='" + currency + '\''
                 + "priceInfoList='" + priceInfoList + '\''
+                + "deactivatedTprList='" + deactivatedTprList + '\''
                 + '}';
     }
 
@@ -58,6 +69,7 @@ public class PriceByCurrency {
         return new EqualsBuilder()
                 .append(currency, priceByCurrency.currency)
                 .append(priceInfoList, priceByCurrency.priceInfoList)
+                .append(deactivatedTprList, priceByCurrency.deactivatedTprList)
                 .isEquals();
     }
 
@@ -67,6 +79,7 @@ public class PriceByCurrency {
         return new HashCodeBuilder(17, 37)
                 .append(currency)
                 .append(priceInfoList)
+                .append(deactivatedTprList)
                 .toHashCode();
     }
 }
