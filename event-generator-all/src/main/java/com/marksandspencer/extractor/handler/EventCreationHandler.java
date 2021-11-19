@@ -179,22 +179,24 @@ public class EventCreationHandler {
                 }
                 updatedPriceByCurrency.setPriceInfoList(priceInfos);
                 List<com.marksandspencer.extractor.domain.event.PriceInfo> deactivatedTprs = new ArrayList<>();
+                List<PriceInfo> deactivatedTprList = priceByCurrency.getDeactivatedTprList();
+                if (deactivatedTprList != null) {
+                    for (PriceInfo priceInfo : priceByCurrency.getDeactivatedTprList()) {
+                        com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
+                        updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
+                        updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
+                        updatedPriceInfo.setValidTo(priceInfo.getValidTo());
+                        updatedPriceInfo.setAmount(priceInfo.getAmount());
+                        updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+                        updatedPriceInfo.setPromotion(priceInfo.getPromotion());
+                        updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
+                        updatedPriceInfo.setTprType(priceInfo.getTprType());
+                        updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
+                        deactivatedTprs.add(updatedPriceInfo);
 
-                for (PriceInfo priceInfo : priceByCurrency.getDeactivatedTprList()) {
-                    com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
-                    updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
-                    updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
-                    updatedPriceInfo.setValidTo(priceInfo.getValidTo());
-                    updatedPriceInfo.setAmount(priceInfo.getAmount());
-                    updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
-                    updatedPriceInfo.setPromotion(priceInfo.getPromotion());
-                    updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
-                    updatedPriceInfo.setTprType(priceInfo.getTprType());
-                    updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
-                    deactivatedTprs.add(updatedPriceInfo);
-
+                    }
+                    updatedPriceByCurrency.setDeactivatedTprList(deactivatedTprs);
                 }
-                updatedPriceByCurrency.setDeactivatedTprList(deactivatedTprs);
                 priceByCurrencies.add(updatedPriceByCurrency);
             }
             priceHierarchy.setPriceByCurrency(priceByCurrencies);
