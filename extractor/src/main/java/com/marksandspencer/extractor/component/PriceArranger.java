@@ -51,6 +51,8 @@ public class PriceArranger {
 
     public List<PriceInfo> mergeDeactivatedTprs(final List<PriceInfo> existingDeacticatedTprs, List<PriceInfo> newDeactivatedTprs) {
         List<PriceInfo> mergedPriceInfos = new ArrayList<>();
+        //remove duplicate promotion ids and retain only the ones from new message
+        existingDeacticatedTprs.removeIf(e -> newDeactivatedTprs.stream().anyMatch(p -> p.getPromotion().equals(e.getPromotion())));
         mergedPriceInfos.addAll(existingDeacticatedTprs);
         mergedPriceInfos.addAll(newDeactivatedTprs);
         return mergedPriceInfos;
@@ -129,7 +131,7 @@ public class PriceArranger {
         }
         logger.info("Overlapping prices updated in db ");
         logger.warn(OVERLAPPING_PRICES_FOUND_MESSAGE + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
-                + StringUtils.SPACE + priceInfo.getValidTo() + StringUtils.SPACE);
+                + " " + priceInfo.getValidTo() + " ");
         return null;
     }
 

@@ -77,6 +77,9 @@ public class PriceInfo {
     private String promotionDescription;
 
     @JsonProperty
+    private String promotionDeactivationIndicator;
+
+    @JsonProperty
     private String tprType;
 
     @JsonProperty
@@ -190,6 +193,14 @@ public class PriceInfo {
         this.promotionDescription = promotionDescription;
     }
 
+    public String getPromotionDeactivationIndicator() {
+        return promotionDeactivationIndicator;
+    }
+
+    public void setPromotionDeactivationIndicator(String promotionDeactivationIndicator) {
+        this.promotionDeactivationIndicator = promotionDeactivationIndicator;
+    }
+
     public String getTprType() {
         return tprType;
     }
@@ -236,6 +247,7 @@ public class PriceInfo {
                 .append(averageAmount, priceInfo.averageAmount)
                 .append(lastRetailPrice, priceInfo.lastRetailPrice)
                 .append(promotionDescription, priceInfo.promotionDescription)
+                .append(promotionDeactivationIndicator, priceInfo.promotionDeactivationIndicator)
                 .append(tprType, priceInfo.tprType)
                 .append(tprDescription, priceInfo.tprDescription)
                 .isEquals();
@@ -256,6 +268,7 @@ public class PriceInfo {
                 .append(averageAmount)
                 .append(lastRetailPrice)
                 .append(promotionDescription)
+                .append(promotionDeactivationIndicator)
                 .append(tprType)
                 .append(tprDescription)
                 .toHashCode();
@@ -276,6 +289,7 @@ public class PriceInfo {
                 + ", averageAmount='" + averageAmount + '\''
                 + ", lastRetailPrice='" + lastRetailPrice + '\''
                 + ", promotionDescription='" + promotionDescription + '\''
+                + ", promotionDeactivationIndicator='" + promotionDeactivationIndicator + '\''
                 + ", tprType='" + tprType + '\''
                 + ", tprDescription='" + tprDescription + '\''
                 + '}';
