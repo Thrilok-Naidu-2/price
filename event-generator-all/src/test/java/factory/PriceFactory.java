@@ -106,6 +106,7 @@ public class PriceFactory {
         priceInfos.add(priceInfo);
         priceByCurrency.setVkp0PriceInfoList(priceInfos);
         priceByCurrency.setPriceInfoList(priceInfos);
+        priceByCurrency.setDeactivatedTprList(new ArrayList<>());
         priceByCurrencies.add(priceByCurrency);
 
         priceByUnitOfPrice.setPriceByCurrency(priceByCurrencies);
