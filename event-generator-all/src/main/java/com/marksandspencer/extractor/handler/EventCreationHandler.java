@@ -152,10 +152,6 @@ public class EventCreationHandler {
                 updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
                 List<PriceInfo> rawPriceInfos = priceByCurrency.getPriceInfoList();
 
-//                List<com.marksandspencer.extractor.domain.kafka.PriceInfo> filteredRawPriceInfos = rawPriceInfos.stream().filter(priceInfo -> priceInfo.getReconciliationData().getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList());
-//                if (!filteredRawPriceInfos.isEmpty()) {
-//                    triggeredIdoc = filteredRawPriceInfos.get(0).getReconciliationData().getIdocNumber();
-//                }
                 int size = rawPriceInfos.size();
                 PriceInfo lastPriceInfo = rawPriceInfos.get(size - 1);
                 triggeredIdoc = lastPriceInfo.getReconciliationData().getIdocNumber();
@@ -182,6 +178,23 @@ public class EventCreationHandler {
 
                 }
                 updatedPriceByCurrency.setPriceInfoList(priceInfos);
+                List<com.marksandspencer.extractor.domain.event.PriceInfo> deactivatedTprs = new ArrayList<>();
+
+                for (PriceInfo priceInfo : priceByCurrency.getDeactivatedTprList()) {
+                    com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
+                    updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
+                    updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
+                    updatedPriceInfo.setValidTo(priceInfo.getValidTo());
+                    updatedPriceInfo.setAmount(priceInfo.getAmount());
+                    updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+                    updatedPriceInfo.setPromotion(priceInfo.getPromotion());
+                    updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
+                    updatedPriceInfo.setTprType(priceInfo.getTprType());
+                    updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
+                    deactivatedTprs.add(updatedPriceInfo);
+
+                }
+                updatedPriceByCurrency.setDeactivatedTprList(deactivatedTprs);
                 priceByCurrencies.add(updatedPriceByCurrency);
             }
             priceHierarchy.setPriceByCurrency(priceByCurrencies);
