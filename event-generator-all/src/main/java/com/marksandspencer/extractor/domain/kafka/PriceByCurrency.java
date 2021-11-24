@@ -21,7 +21,7 @@ public class PriceByCurrency {
 	@JsonProperty("mergedPriceInfoList")
 	private List<PriceInfo> priceInfoList;
 
-	@JsonProperty("deactivatedTprs")
+	@JsonProperty("deactivatedTprList")
 	private List<PriceInfo> deactivatedTprList;
 
 
