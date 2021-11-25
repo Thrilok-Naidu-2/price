@@ -18,6 +18,7 @@ import org.javers.core.diff.Diff;
 import org.javers.core.metamodel.clazz.EntityDefinition;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,6 +50,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("integrationTest")
 @EmbeddedKafka(topics = {"sample-topic"})
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
+@Disabled
 public class OutOfSequenceJsonPriceIntegrationTest {
     @Autowired
     private Listener listener;
