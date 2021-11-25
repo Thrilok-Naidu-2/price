@@ -313,7 +313,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
     }
 
     private boolean isPriceByCurrencyWithPriceInfos(final PriceByCurrency priceByCurrency) {
-        return priceByCurrency != null && (!CollectionUtils.isEmpty(priceByCurrency.getVkp0PriceInfoList()) || !CollectionUtils.isEmpty(priceByCurrency.getVka0PriceInfoList()));
+        return priceByCurrency != null && (!CollectionUtils.isEmpty(priceByCurrency.getVkp0PriceInfoList()) || !CollectionUtils.isEmpty(priceByCurrency.getVka0PriceInfoList()) || !CollectionUtils.isEmpty(priceByCurrency.getDeactivatedTprList()));
     }
 
     abstract PriceEnums.Level getPriceLevel(final String nodeId);
