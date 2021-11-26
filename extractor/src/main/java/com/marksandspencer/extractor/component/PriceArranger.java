@@ -102,7 +102,7 @@ public class PriceArranger {
         } else {
             List<String> promotionIdsList = new ArrayList<>();
             if (!deactivatedTprList.isEmpty()) {
-               promotionIdsList = deactivatedTprList.stream().map(priceInfo -> priceInfo.getPromotion()).collect(Collectors.toList());
+                promotionIdsList = deactivatedTprList.stream().map(priceInfo -> priceInfo.getPromotion()).collect(Collectors.toList());
             }
             final List<String> promotionsList = promotionIdsList;
             List<PriceInfo> updatedPastandCurrentPromotionsList = pastAndCurrentPromotionsInLowPriorityList.stream().filter(priceInfo -> !promotionsList.contains(priceInfo.getPromotion())).collect(Collectors.toList());
