@@ -413,7 +413,7 @@ public class PriceHelper {
         for (PriceByCurrency newPriceByCurrency : newPriceByCurrencyList) {
             PriceByCurrency existingPriceByCurrency = searchExistingPriceForNewCurrency(newPriceByCurrency.getCurrency(), existingPriceByCurrencyList);
             List<PriceInfo> updatedVkp0Dates = priceArranger.mergePriceInfoLists(existingPriceByCurrency.getVkp0PriceInfoList(), newPriceByCurrency.getVkp0PriceInfoList());
-            List<PriceInfo> updatedVka0Dates = priceArranger.mergeVka0PriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), createdTimeStamp, false, existingTimeStamp);
+            List<PriceInfo> updatedVka0Dates = priceArranger.mergeVka0PriceInfoLists(existingPriceByCurrency.getVka0PriceInfoList(), newPriceByCurrency.getVka0PriceInfoList(), createdTimeStamp, false, existingTimeStamp, newPriceByCurrency.getDeactivatedTprList());
             newPriceByCurrency.setVkp0PriceInfoList(updatedVkp0Dates);
             newPriceByCurrency.setVka0PriceInfoList(updatedVka0Dates);
             //TODO
