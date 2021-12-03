@@ -69,6 +69,17 @@ public class PriceHierarchyFactory {
 
 	}
 
+	public static PriceHierarchy buildStorePriceHierarchyWithDeactivatedTpr(final String hierarchyType, final String gln, final Instant lastUpdated, final List<PriceInfo> priceInfos, List<PriceInfo> deactivatedTprs) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildStorePriceByCurrencyWithDeactivatedTpr(priceInfos, deactivatedTprs);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		final PriceHierarchy storePriceHierarchy =  buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
+		storePriceHierarchy.setSapSiteCode(hierarchyType);
+		storePriceHierarchy.setNodeId(gln);
+		return storePriceHierarchy;
+
+	}
+
+
 
 	public static PriceHierarchy buildFilteredPriceWithOutletSite() {
 		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, PriceByCurrencyFactory.buildPriceByCurrency(PriceInfoFactoryBuilder.buildPriceInfo()));
@@ -166,6 +177,12 @@ public class PriceHierarchyFactory {
 
 	public static PriceHierarchy buildOrganisationPriceHierarchy(final Instant lastUpdated, final PriceInfo... priceInfos) {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(priceInfos);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildPriceHierarchy(NODE_ID_Z200, lastUpdated, PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
+	}
+
+	public static PriceHierarchy buildOrgPriceHierarchyWithDeactivatedTpr(final Instant lastUpdated, final List<PriceInfo> priceInfos, final List<PriceInfo> deactivatedTprList) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithDeactivatedTpr(priceInfos, deactivatedTprList);
 		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
 		return buildPriceHierarchy(NODE_ID_Z200, lastUpdated, PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
 	}

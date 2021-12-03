@@ -21,6 +21,11 @@ public class StorePriceFactory extends AbstractPriceFactory {
 		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
+	public static Price buildPriceWithDeactivatedTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithDeactivatedTpr(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().isStorePrice().isTpr().idocNumber(null).build()), Arrays.asList(new PriceInfoBuilder().buildForStoreDeactivatedTpr(PriceValues.PROMOTION_2)));
+		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
 	public static Price buildPriceWithoutMergedPriceInfo() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTpr().buildForTpr());
 		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);

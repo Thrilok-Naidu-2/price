@@ -40,8 +40,31 @@ public class PriceByCurrencyFactory {
 		return buildPriceByCurrency(CURRENCY_DEFAULT, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
 	}
 
+	public static PriceByCurrency buildPriceByCurrencyWithDeactivatedTpr(final String currency, final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList, List<PriceInfo> deactivatedTprs) {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setCurrency(currency);
+		priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
+		priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+		priceByCurrency.setMergedPriceInfoList(mergedPriceInfoList);
+		priceByCurrency.setDeactivatedTprList(deactivatedTprs);
+		return priceByCurrency;
+	}
 
+	public static PriceByCurrency buildPriceByCurrencyWithDeactivatedTpr(final String currency, final List<PriceInfo> priceInfoList, List<PriceInfo> deactivatedTprs) {
+		return buildPriceByCurrencyWithDeactivatedTpr(currency, priceInfoList, Collections.emptyList(), priceInfoList, deactivatedTprs);
+	}
 
+	public static PriceByCurrency buildPriceByCurrencyWithDeactivatedTpr(final List<PriceInfo> priceInfos, final List<PriceInfo> deactivatedTprs) {
+		return buildPriceByCurrencyWithDeactivatedTpr(CURRENCY_DEFAULT, priceInfos, deactivatedTprs);
+	}
+
+	public static PriceByCurrency buildStorePriceByCurrencyWithDeactivatedTpr(final String currency, final List<PriceInfo> priceInfoList, List<PriceInfo> deactivatedTprs) {
+		return buildPriceByCurrencyWithDeactivatedTpr(currency, Collections.emptyList(), priceInfoList,  priceInfoList, deactivatedTprs);
+	}
+
+	public static PriceByCurrency buildStorePriceByCurrencyWithDeactivatedTpr(final List<PriceInfo> priceInfos, final List<PriceInfo> deactivatedTprs) {
+		return buildStorePriceByCurrencyWithDeactivatedTpr(CURRENCY_DEFAULT, priceInfos, deactivatedTprs);
+	}
 
 	public static PriceByCurrency buildPriceByCurrencyForMergedPriceInfo(final String currency, final List<PriceInfo> mergedPriceInfo, final List<PriceInfo> priceInfoList) {
 		final List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
@@ -66,6 +89,17 @@ public class PriceByCurrencyFactory {
 		Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
 
 		return buildPriceByCurrency(currency, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList);
+	}
+
+	public static PriceByCurrency buildPriceByCurrencyForStoreDeactivatedTpr(final String currency, final List<PriceInfo> priceInfoList, final List<PriceInfo> deactivatedTprs) {
+		final List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
+		final List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
+		final List<PriceInfo> mergedPriceInfoList = new ArrayList<>();
+		mergedPriceInfoList.addAll(vkp0PriceInfoList);
+		mergedPriceInfoList.addAll(vka0PriceInfoList);
+		Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
+
+		return buildPriceByCurrencyWithDeactivatedTpr(currency, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList, deactivatedTprs);
 	}
 
 	public static PriceByCurrency buildPriceByCurrencyForVkA0(final String currency, final PriceInfo... priceInfos) {
