@@ -22,7 +22,9 @@ public class StorePriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildPriceWithDeactivatedTpr() {
-		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithDeactivatedTpr(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().isStorePrice().isTpr().idocNumber(null).build()), Arrays.asList(new PriceInfoBuilder().buildForStoreDeactivatedTpr(PriceValues.PROMOTION_2)));
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithDeactivatedTpr(PriceValues.STORE_ID, PriceValues.GLN,
+				PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().isStorePrice().isTpr().idocNumber(null).build()),
+				Arrays.asList(new PriceInfoBuilder().buildForStoreDeactivatedTpr(PriceValues.PROMOTION_2)));
 		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
