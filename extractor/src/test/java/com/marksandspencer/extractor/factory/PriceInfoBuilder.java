@@ -232,6 +232,39 @@ public class PriceInfoBuilder {
 		return priceInfo;
 	}
 
+	public PriceInfo buildForDeactivatedTpr(final String promotion) {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(PriceValues.START_OF_2019);
+		priceInfo.setValidTo(PriceValues.END_OF_2019);
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(messageId);
+		reconciliationData.setLastUpdated(lastUpdated);
+		reconciliationData.setIdocNumber(idocNumber);
+		priceInfo.setReconciliationData(reconciliationData);
+		priceInfo.setAmount(new BigDecimal(PriceValues.AMOUNT_TPR));
+		priceInfo.setUnitQty(unitQty);
+		priceInfo.setPromotion(promotion);
+		return priceInfo;
+	}
+
+	public PriceInfo buildForStoreDeactivatedTpr(final String promotion) {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(PriceValues.START_OF_2018);
+		priceInfo.setValidTo(PriceValues.END_OF_TIME);
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(PriceValues.MESSAGE_ID_STORE);
+		reconciliationData.setLastUpdated(lastUpdated);
+		//reconciliationData.setIdocNumber(idocNumber);
+		priceInfo.setReconciliationData(reconciliationData);
+		priceInfo.setAmount(new BigDecimal(PriceValues.AMOUNT_TPR));
+		priceInfo.setUnitQty(unitQty);
+		priceInfo.setPromotion(promotion);
+		priceInfo.setPromotionDescription(PriceValues.PROMOTION_DESC);
+		priceInfo.setTprDescription(PriceValues.TPR_DESC);
+		priceInfo.setTprType(PriceValues.TPR_TYPE);
+		return priceInfo;
+	}
+
 	public PriceInfo buildForTpr() {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(validFrom);

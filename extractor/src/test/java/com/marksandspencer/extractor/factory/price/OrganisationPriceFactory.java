@@ -21,6 +21,11 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, organisationPriceHierarchy);
 	}
 
+	public static Price buildPriceWithDeactivatedTpr() {
+		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrgPriceHierarchyWithDeactivatedTpr(PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().buildForDeactivatedTpr(PriceValues.PROMOTION)));
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, organisationPriceHierarchy);
+	}
+
 	public static Price buildPriceWithoutMergedPriceInfo() {
 		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrganisationPriceHierarchyWithoutMergedPriceInfo(PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().build());
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, organisationPriceHierarchy);
