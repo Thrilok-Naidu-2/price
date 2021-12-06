@@ -175,7 +175,7 @@ public class ParallelPriceDataExtractController {
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<DataExtractResponse> requiredParamExceptionHandler(final MissingServletRequestParameterException exception) {
         final UUID uuid = UUID.randomUUID();
-        logger.error("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
+        logger.info("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
         final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(BAD_REQUEST_ERROR_MESSAGE + uuid);
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
     }
