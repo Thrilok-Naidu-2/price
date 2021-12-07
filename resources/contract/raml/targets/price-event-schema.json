@@ -186,7 +186,7 @@
 										}
 									},
 									"deactivatedTPRs": {
-										"description": "This field should be present only if PromotionDeactivationIndicator is present X.Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price. The UoM of the records to be considered is defined by where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM. This derived UoM value is used to select the records in case multiple UoMs are present",
+										"description": "This field should be present only if PromotionDeactivationIndicator is present as X in I0020 AssortmentList/UoM/UoMCondition/PromotionDeactivationIndicator or I0165 Pricing/Article/UOM/Promotion/PromotionDeactivationIndicator.Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price. The UoM of the records to be considered is defined by where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM. This derived UoM value is used to select the records in case multiple UoMs are present",
 										"type": "array",
 										"items": {
 											"type": "object",
@@ -210,7 +210,7 @@
 													"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit for the currency",
 													"type": "integer"
 												},
-											         "unitOfPrice": {
+												"unitOfPrice": {
 													"description": "If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM",
 													"type": "string",
 													"enum": [
