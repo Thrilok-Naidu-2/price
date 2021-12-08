@@ -32,6 +32,18 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
         assertActualIsAsExpected();
     }
 
+    @Test
+    public void shouldReturnDeactivatedTprForStoreMessage() {
+
+        usingMessage(i0165MessageAssembly.assembleDataForDeactivatedTpr());
+
+        expect(StorePriceFactory.buildPriceWithoutMergedPriceInfoWithDeactTpr());
+
+        parseMessage();
+
+        assertActualIsAsExpected();
+    }
+
 
 	@Test
 	public void shouldReturnAveragePriceForStoreMessage() {

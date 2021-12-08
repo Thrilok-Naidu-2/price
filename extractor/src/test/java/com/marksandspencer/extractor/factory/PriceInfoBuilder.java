@@ -48,11 +48,14 @@ public class PriceInfoBuilder {
 
 	private String tprDescription = "ExtraFree";
 
+	private static String promotionDeactivationIndicator = null;
+
 	private BigDecimal foodsLastRetailPrice;
 
 	private static final String PROMOTION_DEFAULT = "0500033780";
 
 	private static final BigDecimal FOODS_LAST_RETAIL_PRICE = new BigDecimal("10.00");
+
 
 
 
@@ -84,6 +87,11 @@ public class PriceInfoBuilder {
 
 	public PriceInfoBuilder validTo(final LocalDate date) {
 		this.validTo = date;
+		return this;
+	}
+
+	public PriceInfoBuilder promotionDeactivationIndicator(final String promotionDeactivationIndicator) {
+		this.promotionDeactivationIndicator = promotionDeactivationIndicator;
 		return this;
 	}
 
@@ -202,12 +210,52 @@ public class PriceInfoBuilder {
 		priceInfo.setConditionTypeSap(conditionTypeSap);
 		priceInfo.setPromotion(promotion);
 		priceInfo.setFoodsLastRetailPrice(foodsLastRetailPrice);
+//		priceInfo.setPromotionDeactivationIndicator(promotionDeactivationIndicator);
 		//priceInfo.setPromotionDescription(null);
 	//	priceInfo.setTprType(PriceEnums.TprType.NOT_DEFINED);
 	//	priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
 		//priceInfo.setAverageAmount(averageAmount);
 		return priceInfo;
 	}
+
+	public PriceInfo buildForDeactivatedTpr() {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(validFrom);
+		priceInfo.setValidTo(validTo);
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(messageId);
+		reconciliationData.setLastUpdated(lastUpdated);
+		reconciliationData.setIdocNumber(idocNumber);
+		priceInfo.setReconciliationData(reconciliationData);
+		priceInfo.setConditionType(priceTypeCondition);
+		priceInfo.setAmount(amount);
+		priceInfo.setUnitQty(unitQty);
+		priceInfo.setMarkdownIndicator(markdownIndicator);
+		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setPromotion(promotion);
+		priceInfo.setFoodsLastRetailPrice(foodsLastRetailPrice);
+		priceInfo.setPromotionDeactivationIndicator(promotionDeactivationIndicator);
+		//	priceInfo.setTprType(PriceEnums.TprType.NOT_DEFINED);
+		//	priceInfo.setTprDescription(PriceEnums.TprDescription.NOT_DEFINED);
+		//priceInfo.setAverageAmount(averageAmount);
+		return priceInfo;
+	}
+
+	public PriceInfo buildForDeactivatedTpr(final String promotion) {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(PriceValues.START_OF_2019);
+		priceInfo.setValidTo(PriceValues.END_OF_2019);
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(messageId);
+		reconciliationData.setLastUpdated(lastUpdated);
+		reconciliationData.setIdocNumber(idocNumber);
+		priceInfo.setReconciliationData(reconciliationData);
+		priceInfo.setAmount(new BigDecimal(PriceValues.AMOUNT_TPR));
+		priceInfo.setUnitQty(unitQty);
+		priceInfo.setPromotion(promotion);
+		return priceInfo;
+	}
+
 
 	public PriceInfo buildForTprWithWasPrice() {
 		final PriceInfo priceInfo = new PriceInfo();
@@ -229,21 +277,6 @@ public class PriceInfoBuilder {
 		priceInfo.setTprDescription(tprDescription);
 		priceInfo.setFoodsLastRetailPrice(FOODS_LAST_RETAIL_PRICE);
 		//priceInfo.setAverageAmount(averageAmount);
-		return priceInfo;
-	}
-
-	public PriceInfo buildForDeactivatedTpr(final String promotion) {
-		final PriceInfo priceInfo = new PriceInfo();
-		priceInfo.setValidFrom(PriceValues.START_OF_2019);
-		priceInfo.setValidTo(PriceValues.END_OF_2019);
-		ReconciliationData reconciliationData = new ReconciliationData();
-		reconciliationData.setMessageId(messageId);
-		reconciliationData.setLastUpdated(lastUpdated);
-		reconciliationData.setIdocNumber(idocNumber);
-		priceInfo.setReconciliationData(reconciliationData);
-		priceInfo.setAmount(new BigDecimal(PriceValues.AMOUNT_TPR));
-		priceInfo.setUnitQty(unitQty);
-		priceInfo.setPromotion(promotion);
 		return priceInfo;
 	}
 

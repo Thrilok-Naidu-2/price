@@ -37,6 +37,17 @@ public class I0020MessageAssembly {
 		return buildI0020Message(PriceValues.SITE_REFERENCE_ORGANISATION, assortmentList);
 	}
 
+	public I0020Message assemblePriceListDataWithDeactivatedTpr() {
+
+		final I0020Message.Condition fullPriceCondition = ConditionFactory.createConditionForFullPrice(PriceValues.START_OF_2019_STRING, PriceValues.END_OF_TIME_STRING);
+		final I0020Message.Condition deactivatedTprCondition = ConditionFactory.createConditionForDeactivationInd(PriceValues.START_OF_2019_STRING, PriceValues.END_OF_2019_STRING);
+		final List<I0020Message.Condition> conditionList = Arrays.asList(fullPriceCondition, deactivatedTprCondition);
+		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(PriceEnums.UnitOfPrice.EA, conditionList);
+		final List<I0020Message.AssortmentList> assortmentList = i0020MessageCreation.createAssortmentList(PriceValues.ARTICLE_NUMBER, PriceValues.SITE_REFERENCE_PRICE_LIST, PriceEnums.UnitOfPrice.EA, uomList);
+
+		return buildI0020Message(PriceValues.SITE_REFERENCE_PRICE_LIST, assortmentList);
+	}
+
 	public I0020Message assembleOrganisationDataWithMultipleCurrencies() {
 		final List<I0020Message.Condition> conditionList = Arrays.asList(ConditionFactory.createConditionForFullPriceWithMultipleCurrencies(PriceValues.START_OF_2018_STRING, PriceValues.END_OF_TIME_STRING));
 		final List<I0020Message.Uom> uomList = i0020MessageCreation.createUom(PriceEnums.UnitOfPrice.EA, conditionList);
@@ -161,7 +172,6 @@ public class I0020MessageAssembly {
 		final I0020Message.Header header = new I0020Message.Header();
 		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP_START_OF_2018);
 		header.setMessageId(MESSAGE_ID);
-
 		final I0020Message.IntegrationExtension integrationExtension = buildIntegrationExtension(priceList);
 		header.setIntegrationExtension(integrationExtension);
 
@@ -171,6 +181,7 @@ public class I0020MessageAssembly {
 	private I0020Message.IntegrationExtension buildIntegrationExtension(final String priceList) {
 		final I0020Message.IntegrationExtension integrationExtension = new I0020Message.IntegrationExtension();
 		integrationExtension.setReceiverPartnerNum(priceList);
+		integrationExtension.setIdocNum(PriceValues.IDOC_NUMBER);
 		return integrationExtension;
 	}
 
