@@ -9,7 +9,11 @@ import org.junit.jupiter.api.Test;
 @Disabled
 public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
 
-	private static final String FILENAME_PRICES_PRICELIST_DIRC = "sample-price-pricelist-dirc.xml";
+	private final String MESSAGE_WITH_DEACTIVATED_TPR = "sample-price-org-deactivated-tpr.xml";
+
+	private final String MESSAGE_WITH_DEACTIVATED_TPR_AND_TPR = "sample-price-org-deactivated-tpr-with-tpr.xml";
+
+	private final String MESSAGE_WITH_SECOND_DEACTIVATED_TPR = "sample-price-org-second-deactivated-tpr.xml";
 
 	private static final String FILENAME_PRICES_ORGANISATION_EMPTY = "empty-price.xml";
 
@@ -23,31 +27,28 @@ public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	@Test
 	public void shouldSaveDeactivatedTprs() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_DIRC);
+		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_DEACTIVATED_TPR);
 		processMessages();
 
-		expect(PriceListPriceFactory.buildPrice());
+		expect(OrganisationPriceFactory.buildPriceWithDeactivatedTpr());
 
 		assertActualIsExpected();
 	}
 
 	@Test
 	public void shouldSaveDeactivatedTprAlongWithValidTpr() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
-
+		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_DEACTIVATED_TPR_AND_TPR);
 		processMessages();
-		expect(PriceFactory.getPriceWithDircAndModi());
+		expect(OrganisationPriceFactory.buildPriceWithDeactivatedTprAndTpr());
 		assertActualIsExpected();
 	}
 
 	@Test
 	public void shouldMaintainDeactivatedTprHistory() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST2);
+		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_DEACTIVATED_TPR_AND_TPR);
+		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_SECOND_DEACTIVATED_TPR);
 		processMessages();
-		expect(PriceFactory.getPriceWithModiAndDirc());
+		expect(OrganisationPriceFactory.buildPriceWithSecondDeactivatedTpr());
 		assertActualIsExpected();
 	}
 

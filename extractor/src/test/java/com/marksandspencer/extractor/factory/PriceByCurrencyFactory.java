@@ -58,6 +58,10 @@ public class PriceByCurrencyFactory {
 		return buildPriceByCurrencyWithDeactivatedTpr(CURRENCY_DEFAULT, priceInfos, deactivatedTprs);
 	}
 
+	public static PriceByCurrency buildPriceByCurrencyWithDeactivatedTprAndTpr(final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList, final List<PriceInfo> deactivatedTprs) {
+		return buildPriceByCurrencyWithDeactivatedTpr(CURRENCY_DEFAULT, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList, deactivatedTprs);
+	}
+
 	public static PriceByCurrency buildPriceByCurrencyWithDeactivatedTprNoMerged(final String currency, final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, List<PriceInfo> deactivatedTprs) {
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 		priceByCurrency.setCurrency(currency);

@@ -10,6 +10,7 @@ import com.marksandspencer.extractor.factory.PriceInfoBuilder;
 import com.marksandspencer.extractor.factory.PriceValues;
 
 import java.math.BigDecimal;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -22,8 +23,30 @@ public class OrganisationPriceFactory extends AbstractPriceFactory {
 	}
 
 	public static Price buildPriceWithDeactivatedTpr() {
-		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrgPriceHierarchyWithDeactivatedTpr(PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().buildForDeactivatedTpr(PriceValues.PROMOTION)));
+		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrgPriceHierarchyWithDeactivatedTpr(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+				Arrays.asList(new PriceInfoBuilder().build()), Arrays.asList(new PriceInfoBuilder().buildForDeactivatedTpr(PriceValues.PROMOTION)));
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, organisationPriceHierarchy);
+	}
+
+	public static Price buildPriceWithDeactivatedTprAndTpr() {
+		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrgPriceHierarchyWithDeactivatedTprAndTpr(
+				PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().validTo(PriceValues.END_OF_2019).build(),
+						new PriceInfoBuilder().validFrom(PriceValues.START_OF_2021).build()),
+		Arrays.asList(new PriceInfoBuilder().validFrom(PriceValues.START_OF_2020).validTo(PriceValues.END_OF_2020).promotion(PriceValues.PROMOTION_2).buildForTpr()),
+		Arrays.asList(new PriceInfoBuilder().validTo(PriceValues.END_OF_2019).build(),
+				new PriceInfoBuilder().validFrom(PriceValues.START_OF_2020).validTo(PriceValues.END_OF_2020).promotion(PriceValues.PROMOTION_2).buildForTpr(),
+				new PriceInfoBuilder().validFrom(PriceValues.START_OF_2021).build()),
+				Arrays.asList(new PriceInfoBuilder().buildForDeactivatedTpr(PriceValues.PROMOTION)));
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, organisationPriceHierarchy);
+	}
+
+	public static Price buildPriceWithSecondDeactivatedTpr() {
+		final PriceHierarchy organisationPriceHierarchy = PriceHierarchyFactory.buildOrgPriceHierarchyWithDeactivatedTprAndTpr(
+				PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().build()),
+				new ArrayList<>(),
+				Arrays.asList(new PriceInfoBuilder().build()),
+				Arrays.asList(new PriceInfoBuilder().buildForDeactivatedTpr(PriceValues.PROMOTION), new PriceInfoBuilder().validFrom(PriceValues.START_OF_2020).validTo(PriceValues.END_OF_2020).buildForDeactivatedTpr(PriceValues.PROMOTION_2)));
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS), PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, organisationPriceHierarchy);
 	}
 
 	public static Price buildPriceWithoutMergedPriceInfo() {

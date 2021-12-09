@@ -195,6 +195,12 @@ public class PriceHierarchyFactory {
 		return buildPriceHierarchy(NODE_ID_Z200, lastUpdated, PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
 	}
 
+	public static PriceHierarchy buildOrgPriceHierarchyWithDeactivatedTprAndTpr(final Instant lastUpdated, final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList, final List<PriceInfo> deactivatedTprList) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithDeactivatedTprAndTpr(vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList, deactivatedTprList);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildPriceHierarchy(NODE_ID_Z200, lastUpdated, PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
+	}
+
 	public static PriceHierarchy buildPriceListPriceHierarchyWithDeactivatedTpr(final Instant lastUpdated, final List<PriceInfo> priceInfos, final List<PriceInfo> deactivatedTprList) {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithDeactivatedTpr(priceInfos, deactivatedTprList);
 		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
