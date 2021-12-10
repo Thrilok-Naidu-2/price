@@ -356,7 +356,7 @@ jobs:
                     run:
                       args:
                         - -c
-                        - sh infra/newRelic/tf_newrelic.sh location-service mongowatcher-groups dev
+                        - sh infra/newRelic/tf_newrelic.sh price-service mongowatcher dev
                       dir: git-repo-infra
                       path: sh
                   image: docker-terraform
@@ -384,7 +384,7 @@ jobs:
                   run:
                     args:
                       - -c
-                      - sh infra/newRelic/tf_newrelic.sh location-service mongowatcher-groups stage
+                      - sh infra/newRelic/tf_newrelic.sh price-service mongowatcher stage
                     dir: git-repo-infra
                     path: sh
                 image: docker-terraform
@@ -412,7 +412,7 @@ jobs:
                   run:
                     args:
                       - -c
-                      - sh infra/newRelic/tf_newrelic.sh location-service mongowatcher-groups prod
+                      - sh infra/newRelic/tf_newrelic.sh price-service mongowatcher prod
                     dir: git-repo-infra
                     path: sh
                 image: docker-terraform
@@ -489,7 +489,7 @@ resources:
       password: x-oauth-basic
       paths:
         - infra/newRelic/**
-      uri: https://github.com/DigitalInnovation/location-service.git
+      uri: https://github.com/DigitalInnovation/price-service.git
       username: ((access/user/Y3344667-yaccount.token))
     type: git
 - name: metadata
