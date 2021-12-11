@@ -9,5 +9,5 @@ updates:
   directory: "/webservice"
   schedule:
     interval: daily
-  open-pull-requests-limit: 1
+  open-pull-requests-limit: 50
   
