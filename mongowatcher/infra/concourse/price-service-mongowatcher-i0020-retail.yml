@@ -1,3 +1,14 @@
+groups:
+  - jobs:
+      - deploy-to-kube-dev
+      - deploy-to-kube-stage
+      - deploy-to-kube-prod
+    name: deployment
+  - jobs:
+      - newrelic-terraform-dev
+      - newrelic-terraform-stage
+      - newrelic-terraform-prod
+    name: terraform
 jobs:
 - name: deploy-to-kube-dev
   on_failure:
@@ -323,6 +334,89 @@ jobs:
           NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
         task: deploy-to-cluster-v2
         timeout: 10m
+- name: newrelic-terraform-dev
+  plan:
+    - in_parallel:
+        steps:
+          - get: git-repo-infra
+            trigger: true
+          - get: docker-terraform
+    - in_parallel:
+        steps:
+          - config:
+              inputs:
+                - name: git-repo-infra
+              params:
+                ARM_SAS_TOKEN: ((infrastructure/new-relic/dev.ARM_SAS_TOKEN))
+                JIRA_AUTH: ((infrastructure/new-relic/dev.JIRA_AUTH))
+                NEW_RELIC_ACCOUNT_ID: ((infrastructure/new-relic/dev.NEW_RELIC_ACCOUNT_ID))
+                NEW_RELIC_API_KEY: ((infrastructure/new-relic/dev.REST_API_KEY))
+                PAGERDUTY_TOKEN: ((infrastructure/new-relic/dev.PAGERDUTY_TOKEN))
+              platform: linux
+              run:
+                args:
+                  - -c
+                  - sh infra/newRelic/tf_newrelic.sh price-service mongowatcher dev
+                dir: git-repo-infra
+                path: sh
+            image: docker-terraform
+            task: creating-alerts-and-dashboards
+- name: newrelic-terraform-stage
+  plan:
+    - in_parallel:
+        steps:
+          - get: git-repo-infra
+            passed:
+              - newrelic-terraform-dev
+          - get: docker-terraform
+    - in_parallel:
+        steps:
+          - config:
+              inputs:
+                - name: git-repo-infra
+              params:
+                ARM_SAS_TOKEN: ((infrastructure/new-relic/stage.ARM_SAS_TOKEN))
+                JIRA_AUTH: ((infrastructure/new-relic/stage.JIRA_AUTH))
+                NEW_RELIC_ACCOUNT_ID: ((infrastructure/new-relic/stage.NEW_RELIC_ACCOUNT_ID))
+                NEW_RELIC_API_KEY: ((infrastructure/new-relic/stage.REST_API_KEY))
+                PAGERDUTY_TOKEN: ((infrastructure/new-relic/stage.PAGERDUTY_TOKEN))
+              platform: linux
+              run:
+                args:
+                  - -c
+                  - sh infra/newRelic/tf_newrelic.sh price-service mongowatcher stage
+                dir: git-repo-infra
+                path: sh
+            image: docker-terraform
+            task: creating-alerts-and-dashboards
+- name: newrelic-terraform-prod
+  plan:
+    - in_parallel:
+        steps:
+          - get: git-repo-infra
+            passed:
+              - newrelic-terraform-stage
+          - get: docker-terraform
+    - in_parallel:
+        steps:
+          - config:
+              inputs:
+                - name: git-repo-infra
+              params:
+                ARM_SAS_TOKEN: ((infrastructure/new-relic/prod.ARM_SAS_TOKEN))
+                JIRA_AUTH: ((infrastructure/new-relic/prod.JIRA_AUTH))
+                NEW_RELIC_ACCOUNT_ID: ((infrastructure/new-relic/prod.NEW_RELIC_ACCOUNT_ID))
+                NEW_RELIC_API_KEY: ((infrastructure/new-relic/prod.REST_API_KEY))
+                PAGERDUTY_TOKEN: ((infrastructure/new-relic/prod.PAGERDUTY_TOKEN))
+              platform: linux
+              run:
+                args:
+                  - -c
+                  - sh infra/newRelic/tf_newrelic.sh price-service mongowatcher prod
+                dir: git-repo-infra
+                path: sh
+            image: docker-terraform
+            task: creating-alerts-and-dashboards
 resource_types:
 - name: build-metadata
   source:
@@ -368,6 +462,11 @@ resources:
     tag: ((infrastructure/concourse.HELM_BASH_IMAGE_TAG))
     username: ((access/user/Y3344667-yaccount.username))
   type: docker-image
+- name: docker-terraform
+  source:
+    repository: hashicorp/terraform
+    tag: 0.15.1
+  type: docker-image
 - name: git-repo
   source:
     branch: master
@@ -382,6 +481,15 @@ resources:
     branch: master
     password: x-oauth-basic
     uri: https://github.com/DigitalInnovation/service-whisks.git
+    username: ((access/user/Y3344667-yaccount.token))
+  type: git
+- name: git-repo-infra
+  source:
+    branch: master
+    password: x-oauth-basic
+    paths:
+      - infra/newRelic/**
+    uri: https://github.com/DigitalInnovation/price-service.git
     username: ((access/user/Y3344667-yaccount.token))
   type: git
 - name: metadata
