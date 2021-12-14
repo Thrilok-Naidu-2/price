@@ -13,7 +13,7 @@ plugins {
 apply from: 'gradle/utils.gradle'
 apply plugin: "com.github.ManifestClasspath"
 
-def newrelicVersion = '6.4.2'
+def newrelicVersion = '7.4.1'
 
 sourceCompatibility = JavaVersion.VERSION_11
 
