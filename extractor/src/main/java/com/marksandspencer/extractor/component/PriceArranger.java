@@ -2,7 +2,6 @@ package com.marksandspencer.extractor.component;
 
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.utils.datetime.DateUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -137,7 +136,7 @@ public class PriceArranger {
         }
         logger.info("Overlapping prices updated in db ");
         logger.warn(OVERLAPPING_PRICES_FOUND_MESSAGE + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
-                + StringUtils.SPACE + priceInfo.getValidTo() + StringUtils.SPACE);
+                + " " + priceInfo.getValidTo() + " ");
         return null;
     }
 

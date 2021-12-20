@@ -58,6 +58,20 @@ public class PriceByCurrencyFactory {
 		return buildPriceByCurrencyWithDeactivatedTpr(CURRENCY_DEFAULT, priceInfos, deactivatedTprs);
 	}
 
+	public static PriceByCurrency buildPriceByCurrencyWithDeactivatedTprAndTpr(final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList, final List<PriceInfo> deactivatedTprs) {
+		return buildPriceByCurrencyWithDeactivatedTpr(CURRENCY_DEFAULT, vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList, deactivatedTprs);
+	}
+
+	public static PriceByCurrency buildPriceByCurrencyWithDeactivatedTprNoMerged(final String currency, final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, List<PriceInfo> deactivatedTprs) {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setCurrency(currency);
+		priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
+		priceByCurrency.setVka0PriceInfoList(vka0PriceInfoList);
+		priceByCurrency.setDeactivatedTprList(deactivatedTprs);
+		return priceByCurrency;
+	}
+
+
 	public static PriceByCurrency buildStorePriceByCurrencyWithDeactivatedTpr(final String currency, final List<PriceInfo> priceInfoList, List<PriceInfo> deactivatedTprs) {
 		return buildPriceByCurrencyWithDeactivatedTpr(currency, Collections.emptyList(), priceInfoList,  priceInfoList, deactivatedTprs);
 	}
@@ -113,6 +127,15 @@ public class PriceByCurrencyFactory {
 
 	public static PriceByCurrency buildPriceByCurrencyWithoutMergedPriceInfoList(final PriceInfo... vkp0PriceInfoList) {
 		return buildPriceByCurrencyWithoutMergedPriceInfoList(CURRENCY_DEFAULT, Arrays.asList(vkp0PriceInfoList));
+	}
+
+	public static PriceByCurrency buildCurrencyForStoreWithDeactIndAndNoMergedInfo(final String currency, final List<PriceInfo> priceInfoList, final List<PriceInfo> deactivatedTprs) {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setCurrency(currency);
+		priceByCurrency.setVkp0PriceInfoList(new ArrayList<>());
+		priceByCurrency.setVka0PriceInfoList(priceInfoList);
+		priceByCurrency.setDeactivatedTprList(deactivatedTprs);
+		return priceByCurrency;
 	}
 
 	public static PriceByCurrency buildPriceByCurrencyWhenVkp0IsDifferentFromMergedLayer(final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList) {

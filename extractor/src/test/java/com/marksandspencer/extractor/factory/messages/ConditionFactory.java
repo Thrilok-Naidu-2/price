@@ -20,6 +20,15 @@ public class ConditionFactory {
         return condition;
     }
 
+    public static I0020Message.Condition createConditionForDeactivationInd(final String validFrom, final String validTo) {
+        final I0020Message.Condition condition = getConditionForDeactivatedInd(validFrom, validTo);
+
+        final I0020Message.ConditionValue conditionValue = createConditionValueForMarkdownPrice(PriceValues.CURRENCY);
+        condition.setConditionValues(Arrays.asList(conditionValue));
+
+        return condition;
+    }
+
     public static I0020Message.Condition createConditionForFullPriceWithMultipleCurrencies(final String validFrom, final String validTo) {
         final I0020Message.Condition condition = getConditionForFullPrice(validFrom, validTo);
 
@@ -54,7 +63,16 @@ public class ConditionFactory {
         condition.setValidFromDate(validFrom);
         condition.setValidToDate(validTo);
         condition.setPromotion(PriceValues.PROMOTION);
+        return condition;
+    }
 
+    private static I0020Message.Condition getConditionForDeactivatedInd(final String validFrom, final String validTo) {
+        final I0020Message.Condition condition = new I0020Message.Condition();
+        condition.setConditionType(CONDITION_TYPE_MARKDOWN_PRICE);
+        condition.setValidFromDate(validFrom);
+        condition.setValidToDate(validTo);
+        condition.setPromotion(PriceValues.PROMOTION);
+        condition.setPromotionDeactivationIndicator(PriceValues.PROMOTION_DEACTIVATION_IND);
         return condition;
     }
 

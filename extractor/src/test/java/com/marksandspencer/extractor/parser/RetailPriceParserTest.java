@@ -62,4 +62,12 @@ public class RetailPriceParserTest extends AbstractRetailPriceParserTest {
 		assertEquals(actual.get(0).getAssortmentListType(), PriceEnums.AssortmentListType.ClothingAndHome);
 	}
 
+	@Test
+	public void shouldReturnDeactivatedTpr() throws Exception {
+		usingMessage(i0020MessageAssembly.assemblePriceListDataWithDeactivatedTpr());
+		expect(PriceListPriceFactory.buildPriceWithTDeactivatedTpr());
+		parseMessage();
+		assertActualIsAsExpected();
+	}
+
 }

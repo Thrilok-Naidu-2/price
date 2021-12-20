@@ -95,6 +95,8 @@ public final class PriceValues {
 
     public static final String END_OF_2018_STRING = "20181231";
 
+    public static final String END_OF_2019_STRING = "20191231";
+
     public static final String END_OF_2018_ISO_DATE_STRING = "2018-12-31";
 
     public static final LocalDate END_OF_2018 = DateUtils.parseStringIntoLocalDate(END_OF_2018_STRING);
@@ -261,6 +263,8 @@ public final class PriceValues {
     public static final Boolean MARKDOWN_INDICATOR = false;
 
     public static final Boolean MARKDOWN_INDICATOR_TRUE = true;
+
+    public static final String PROMOTION_DEACTIVATION_IND = "X";
 
 
 

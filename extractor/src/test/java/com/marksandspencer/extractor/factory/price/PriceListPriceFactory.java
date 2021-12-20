@@ -55,6 +55,23 @@ public class PriceListPriceFactory extends AbstractPriceFactory {
 		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
 	}
 
+	public static Price buildPriceWithTDeactivatedTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierWithDeactTprAndNoMerged(PriceValues.CREATED_TIMESTAMP_START_OF_2018,
+
+				Arrays.asList(new PriceInfoBuilder()
+						.validFrom(PriceValues.START_OF_2019)
+						.build()),
+				Arrays.asList(new PriceInfoBuilder()
+						.isTpr()
+						.validFrom(PriceValues.START_OF_2019)
+						.validTo(PriceValues.END_OF_2019)
+						.promotionDeactivationIndicator(PriceValues.PROMOTION_DEACTIVATION_IND)
+						.buildForDeactivatedTpr())
+		);
+		return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST, priceHierarchy);
+	}
+
+
 	public static Price buildUnorderedOutOfDatePrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildPriceListPriceHierarchy(PriceValues.NODE_ID_PRICE_LIST, PriceValues.CREATED_TIMESTAMP_START_OF_2018,
 				new PriceInfoBuilder()
