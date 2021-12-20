@@ -11,6 +11,8 @@ public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private final String MESSAGE_WITH_DEACTIVATED_TPR = "sample-price-org-deactivated-tpr.xml";
 
+	private final String MESSAGE_WITH_NEW_TPR_FOR_SAME_PERIOD_AS_DEACT = "sample-price-org-new-tpr-same-validity-deact-tpr.xml";
+
 	private final String MESSAGE_WITH_DEACTIVATED_TPR_AND_TPR = "sample-price-org-deactivated-tpr-with-tpr.xml";
 
 	private final String MESSAGE_WITH_SECOND_DEACTIVATED_TPR = "sample-price-org-second-deactivated-tpr.xml";
@@ -51,10 +53,16 @@ public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
 		expect(OrganisationPriceFactory.buildPriceWithSecondDeactivatedTpr());
 		assertActualIsExpected();
 	}
-
+/*
+vkpo and deact tpr
+new tpr for same period
+deact the tpr again
+ */
 	@Test
 	public void shouldMaintainOverlappingDeactivatedTprHistory() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST);
+		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_DEACTIVATED_TPR);
+		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_DEACTIVATED_TPR_AND_TPR);
+
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_MODI_PRICELIST2);
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_DIRC_PRICELIST2);

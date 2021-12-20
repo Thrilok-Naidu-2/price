@@ -133,21 +133,6 @@
                         <CurrencyKey>GBP</CurrencyKey>
                     </UoMConditionValue>
                 </UoMCondition>
-                <UoMCondition>
-                    <CondType>VKA0</CondType>
-                    <ValidFromDate>20200101</ValidFromDate>
-                    <Promotion>0500033781</Promotion>
-                    <PromotionDeactivationIndicator>X</PromotionDeactivationIndicator>
-                    <PriceActivTime>0000</PriceActivTime>
-                    <ValidToDate>20201231</ValidToDate>
-                    <PriceDeactivTime>0000</PriceDeactivTime>
-                    <UoMConditionValue>
-                        <ConditionSign>+</ConditionSign>
-                        <Amount>13.00</Amount>
-                        <Quantity>1</Quantity>
-                        <CurrencyKey>GBP</CurrencyKey>
-                    </UoMConditionValue>
-                </UoMCondition>
                 <UoMDescription>
                     <LangKey>E</LangKey>
                     <ShortTextId>02</ShortTextId>

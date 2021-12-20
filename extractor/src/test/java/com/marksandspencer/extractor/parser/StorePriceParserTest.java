@@ -37,7 +37,7 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
 
         usingMessage(i0165MessageAssembly.assembleDataForDeactivatedTpr());
 
-        expect(StorePriceFactory.buildPriceWithoutMergedPriceInfoWithDeactTpr());
+        expect(StorePriceFactory.buildPriceWithoutMergedPriceInfoDeactTprWithAllFields());
 
         parseMessage();
 

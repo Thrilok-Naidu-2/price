@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.factory.messages.assembler.store;
 
 
+import com.marksandspencer.extractor.domain.kafka.GenericPriceMessage;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
@@ -57,6 +58,9 @@ public class I0165MessageAssembly {
 		final I0165Message.Header header = new I0165Message.Header();
 		header.setCreatedAt(PriceValues.CREATED_TIMESTAMP_START_OF_2018);
 		header.setMessageId(PriceValues.MESSAGE_ID_STORE);
+		GenericPriceMessage.IntegrationExtension integrationExtension = new GenericPriceMessage.IntegrationExtension();
+		integrationExtension.setIdocNum(null);
+		header.setIntegrationExtension(integrationExtension);
 		final I0165Message i0165Message = new I0165Message();
 		i0165Message.setHeader(header);
 		i0165Message.setPayload(payload);
@@ -146,7 +150,7 @@ public class I0165MessageAssembly {
 		conditionData.put("currencyKey", PriceValues.CURRENCY);
 		conditionData.put("quantity", PriceValues.QUANTITY);
 		conditionData.put("promotion", PriceValues.PROMOTION);
-		conditionData.put("promotionDescription", PROMOTION_DESC);
+		conditionData.put("promotionDescription", PriceValues.PROMOTION_DESC);
 		conditionData.put("tprType", PriceValues.TPR_TYPE);
 		conditionData.put("tprDescription", PriceValues.TPR_DESC);
 		conditionData.put("promotionDeactivationIndicator", PriceValues.PROMOTION_DEACTIVATION_IND);

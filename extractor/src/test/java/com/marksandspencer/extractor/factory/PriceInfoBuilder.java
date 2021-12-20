@@ -298,6 +298,28 @@ public class PriceInfoBuilder {
 		return priceInfo;
 	}
 
+	public PriceInfo buildForStoreDeactivatedTprWithAllFields(final String promotion) {
+		final PriceInfo priceInfo = new PriceInfo();
+		priceInfo.setValidFrom(PriceValues.START_OF_2018);
+		priceInfo.setValidTo(PriceValues.END_OF_TIME);
+		ReconciliationData reconciliationData = new ReconciliationData();
+		reconciliationData.setMessageId(PriceValues.MESSAGE_ID_STORE);
+		reconciliationData.setLastUpdated(lastUpdated);
+		//reconciliationData.setIdocNumber(idocNumber);
+		priceInfo.setReconciliationData(reconciliationData);
+		priceInfo.setAmount(new BigDecimal(PriceValues.AMOUNT_TPR));
+		priceInfo.setUnitQty(unitQty);
+		priceInfo.setPromotion(promotion);
+		priceInfo.setPromotionDescription(PriceValues.PROMOTION_DESC);
+		priceInfo.setTprDescription(PriceValues.TPR_DESC);
+		priceInfo.setTprType(PriceValues.TPR_TYPE);
+		priceInfo.setConditionType(priceTypeCondition);
+		priceInfo.setConditionTypeSap(conditionTypeSap);
+		priceInfo.setMarkdownIndicator(markdownIndicator);
+		priceInfo.setPromotionDeactivationIndicator(promotionDeactivationIndicator);
+		return priceInfo;
+	}
+
 	public PriceInfo buildForTpr() {
 		final PriceInfo priceInfo = new PriceInfo();
 		priceInfo.setValidFrom(validFrom);
