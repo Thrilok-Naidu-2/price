@@ -151,7 +151,7 @@ public class EventCreationHandler {
                 com.marksandspencer.extractor.domain.event.PriceByCurrency updatedPriceByCurrency = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
                 updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
                 List<PriceInfo> rawPriceInfos = priceByCurrency.getPriceInfoList();
-               if (!rawPriceInfos.isEmpty()) {
+                if (!rawPriceInfos.isEmpty()) {
                     int size = rawPriceInfos.size();
                     PriceInfo lastPriceInfo = rawPriceInfos.get(size - 1);
                     triggeredIdoc = lastPriceInfo.getReconciliationData().getIdocNumber();
@@ -178,7 +178,7 @@ public class EventCreationHandler {
 
                     }
                     updatedPriceByCurrency.setPriceInfoList(priceInfos);
-               }
+                }
 
                 List<com.marksandspencer.extractor.domain.event.PriceInfo> deactivatedTprs = new ArrayList<>();
                 List<PriceInfo> deactivatedTprList = priceByCurrency.getDeactivatedTprList();
