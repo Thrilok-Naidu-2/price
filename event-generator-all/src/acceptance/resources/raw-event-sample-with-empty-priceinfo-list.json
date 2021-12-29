@@ -1,0 +1,1027 @@
+{
+  "operationType": "replace",
+  "fullDocument": {
+    "_id": "000000020026058001",
+    "assortmentListType": "Foods",
+    "lastUpdatedNodeId": "02",
+    "createdTimeStamp": 1626278091000,
+    "priceHierarchies": [
+      {
+        "level": "STORE",
+        "nodeId": "5012068007704",
+        "lastUpdated": 1626278091000,
+        "lastUpdatedEs": 1621961581450,
+        "sapSiteCode": "0770",
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList" : [],
+                "vka0PriceInfoList" : [],
+                "mergedPriceInfoList" : [],
+                "deactivatedTprList" : [
+                  {
+                    "validFrom" : ISODate("2018-01-01T00:00:00.000Z"),
+                    "validTo" : ISODate("2018-05-01T00:00:00.000Z"),
+                    "reconciliationData" : {
+                      "lastUpdated" : ISODate("2018-01-01T00:00:00.000Z"),
+                      "messageId" : "059e2cc936d011e78a8900001a7618f4",
+                      "idocNumber" : "0000001688445950"
+                    },
+                    "conditionType" : null,
+                    "markdownIndicator" : null,
+                    "conditionTypeSap" : null,
+                    "unitQty" : 1,
+                    "amount" : "13.00",
+                    "promotion" : null,
+                    "promotionDescription" : null,
+                    "promotionDeactivationIndicator" : null,
+                    "tprType" : null,
+                    "tprDescription" : null,
+                    "averageAmount" : null,
+                    "foodsLastRetailPrice" : null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "03",
+        "lastUpdated": 1580369828000,
+        "lastUpdatedEs": 1621961595440,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1559174400000,
+                    "validTo": 1560038400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1579845156000,
+                      "messageId": "b93b77103e6d11eac0c700001a80b5be",
+                      "idocNumber": "0000001972487061"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "12.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 1579651200000,
+                    "reconciliationData": {
+                      "lastUpdated": 1580369828000,
+                      "messageId": "51d08943433311eab7ea00001a80b5be",
+                      "idocNumber": "0000001972499362"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1579737600000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1580369828000,
+                      "messageId": "51d08943433311eab7ea00001a80b5be",
+                      "idocNumber": "0000001972499362"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "7.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1559174400000,
+                    "validTo": 1560038400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1579845156000,
+                      "messageId": "b93b77103e6d11eac0c700001a80b5be",
+                      "idocNumber": "0000001972487061"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "12.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 1579651200000,
+                    "reconciliationData": {
+                      "lastUpdated": 1580369828000,
+                      "messageId": "51d08943433311eab7ea00001a80b5be",
+                      "idocNumber": "0000001972499362"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1579737600000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1580369828000,
+                      "messageId": "51d08943433311eab7ea00001a80b5be",
+                      "idocNumber": "0000001972499362"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "7.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "B5",
+        "lastUpdated": 1580733376000,
+        "lastUpdatedEs": 1621961598084,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1580733376000,
+                      "messageId": "c5190bbd468111eac6d600001a80b5be",
+                      "idocNumber": "0000001972507021"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.60",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1580733376000,
+                      "messageId": "c5190bbd468111eac6d600001a80b5be",
+                      "idocNumber": "0000001972507021"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.60",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "19",
+        "lastUpdated": 1583367786000,
+        "lastUpdatedEs": 1621961644327,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1583367786000,
+                      "messageId": "7b83409c5e7711eabb2a00001a80b5bf",
+                      "idocNumber": "0000001972530526"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.75",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1583367786000,
+                      "messageId": "7b83409c5e7711eabb2a00001a80b5bf",
+                      "idocNumber": "0000001972530526"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.75",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "22",
+        "lastUpdated": 1546414997000,
+        "lastUpdatedEs": 1621963003926,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "EUR",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1372636800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1546414997000,
+                      "messageId": "103165720e6211e9a20b00001a80b5be",
+                      "idocNumber": "0000001971800961"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "4.75",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1372636800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1546414997000,
+                      "messageId": "103165720e6211e9a20b00001a80b5be",
+                      "idocNumber": "0000001971800961"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "4.75",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "09",
+        "lastUpdated": 1566571108000,
+        "lastUpdatedEs": 1621971212823,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "EUR",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1510790400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1566571108000,
+                      "messageId": "49e040afc5ab11e9b33500001a80b5bf",
+                      "idocNumber": "0000001971974595"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "7.50",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1510790400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1566571108000,
+                      "messageId": "49e040afc5ab11e9b33500001a80b5bf",
+                      "idocNumber": "0000001971974595"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "7.50",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "27",
+        "lastUpdated": 1566571120000,
+        "lastUpdatedEs": 1621971213962,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1560124800000,
+                    "validTo": 1562457600000,
+                    "reconciliationData": {
+                      "lastUpdated": 1566571120000,
+                      "messageId": "503480bfc5ab11e98fef00001a80b5be",
+                      "idocNumber": "0000001971974690"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "12.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1562544000000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1566571120000,
+                      "messageId": "503480bfc5ab11e98fef00001a80b5be",
+                      "idocNumber": "0000001971974690"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "15.49",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1560124800000,
+                    "validTo": 1562457600000,
+                    "reconciliationData": {
+                      "lastUpdated": 1566571120000,
+                      "messageId": "503480bfc5ab11e98fef00001a80b5be",
+                      "idocNumber": "0000001971974690"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "12.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1562544000000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1566571120000,
+                      "messageId": "503480bfc5ab11e98fef00001a80b5be",
+                      "idocNumber": "0000001971974690"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "15.49",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "21",
+        "lastUpdated": 1566571117000,
+        "lastUpdatedEs": 1621971227712,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1566571117000,
+                      "messageId": "4f6012e1c5ab11e9bacc00001a80b5be",
+                      "idocNumber": "0000001972009608"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.59",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1566571117000,
+                      "messageId": "4f6012e1c5ab11e9bacc00001a80b5be",
+                      "idocNumber": "0000001972009608"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.59",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "A9",
+        "lastUpdated": 1577343411000,
+        "lastUpdatedEs": 1621971876004,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1558656000000,
+                    "validTo": 1559520000000,
+                    "reconciliationData": {
+                      "lastUpdated": 1560949621000,
+                      "messageId": "725d0241926f11e9cee700001a80b5bf",
+                      "idocNumber": "0000001971950402"
+                    },
+                    "conditionType": "MinPrice",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "ZMSP",
+                    "unitQty": 1,
+                    "amount": "4.75",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1571270400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1577343411000,
+                      "messageId": "b9a156d427ac11eac8ce00001a80b5be",
+                      "idocNumber": "0000001972222385"
+                    },
+                    "conditionType": "MinPrice",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "ZMSP",
+                    "unitQty": 1,
+                    "amount": "5.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1558656000000,
+                    "validTo": 1559520000000,
+                    "reconciliationData": {
+                      "lastUpdated": 1560949621000,
+                      "messageId": "725d0241926f11e9cee700001a80b5bf",
+                      "idocNumber": "0000001971950402"
+                    },
+                    "conditionType": "MinPrice",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "ZMSP",
+                    "unitQty": 1,
+                    "amount": "4.75",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1571270400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1577343411000,
+                      "messageId": "b9a156d427ac11eac8ce00001a80b5be",
+                      "idocNumber": "0000001972222385"
+                    },
+                    "conditionType": "MinPrice",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "ZMSP",
+                    "unitQty": 1,
+                    "amount": "5.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "01",
+        "lastUpdated": 1577343314000,
+        "lastUpdatedEs": 1621971877793,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1571702400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1577343314000,
+                      "messageId": "a7f00b0527ac11ea9cb400001a80b5be",
+                      "idocNumber": "0000001972226076"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.29",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1571702400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1577343314000,
+                      "messageId": "a7f00b0527ac11ea9cb400001a80b5be",
+                      "idocNumber": "0000001972226076"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.29",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "14",
+        "lastUpdated": 1577343335000,
+        "lastUpdatedEs": 1621971986366,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1508803200000,
+                    "validTo": 1559088000000,
+                    "reconciliationData": {
+                      "lastUpdated": 1560949603000,
+                      "messageId": "6a36dd4e926f11e9926000001a80b5bf",
+                      "idocNumber": "0000001971948576"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "5.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1571270400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1577343335000,
+                      "messageId": "b5372cf327ac11eace2300001a80b5bf",
+                      "idocNumber": "0000001972222419"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1508803200000,
+                    "validTo": 1559088000000,
+                    "reconciliationData": {
+                      "lastUpdated": 1560949603000,
+                      "messageId": "6a36dd4e926f11e9926000001a80b5bf",
+                      "idocNumber": "0000001971948576"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "5.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  },
+                  {
+                    "validFrom": 1571270400000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1577343335000,
+                      "messageId": "b5372cf327ac11eace2300001a80b5bf",
+                      "idocNumber": "0000001972222419"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "ORGANISATION",
+        "nodeId": "1000",
+        "lastUpdated": 1608012185000,
+        "lastUpdatedEs": 1621972356037,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1608012185000,
+                      "messageId": "32aab29b3e9b11eb8a3100001a80b5bf",
+                      "idocNumber": "0000001973633146"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1623801600000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1608012185000,
+                      "messageId": "32aab29b3e9b11eb8a3100001a80b5bf",
+                      "idocNumber": "0000001973633146"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.00",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "level": "PRICELIST",
+        "nodeId": "20",
+        "lastUpdated": 1622728431000,
+        "lastUpdatedEs": 1622799150058,
+        "sapSiteCode": null,
+        "priceByUnitOfPriceList": [
+          {
+            "active": true,
+            "unitOfPrice": "EA",
+            "priceByCurrency": [
+              {
+                "currency": "GBP",
+                "vkp0PriceInfoList": [
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1622728431000,
+                      "messageId": "bf15b27bc46a11ebc1d500001a80b5be",
+                      "idocNumber": "0000001975270779"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.65",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ],
+                "vka0PriceInfoList": [],
+                "mergedPriceInfoList": [
+                  {
+                    "validFrom": 1564444800000,
+                    "validTo": 253402214400000,
+                    "reconciliationData": {
+                      "lastUpdated": 1622728431000,
+                      "messageId": "bf15b27bc46a11ebc1d500001a80b5be",
+                      "idocNumber": "0000001975270779"
+                    },
+                    "conditionType": "RETAIL",
+                    "markdownIndicator": false,
+                    "conditionTypeSap": "VKP0",
+                    "unitQty": 1,
+                    "amount": "6.65",
+                    "promotion": null,
+                    "promotionDescription": null,
+                    "tprType": null,
+                    "tprDescription": null,
+                    "averageAmount": null,
+                    "foodsLastRetailPrice": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ns": {
+    "db": "prod-es-0001",
+    "coll": "price-v2"
+  },
+  "documentKey": {
+    "_id": "000000020026058001"
+  },
+  "clusterTime": {
+    "$timestamp": {
+      "t": 1626268393,
+      "i": 0
+    }
+  },
+  "_id": {
+    "_data": "826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004"
+  }
+}
