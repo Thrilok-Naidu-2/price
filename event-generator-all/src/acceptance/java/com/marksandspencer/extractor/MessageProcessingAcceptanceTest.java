@@ -44,8 +44,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @ExtendWith(SpringExtension.class)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration","messageFilters.excludedPriceLists=NONE"})
-public class MessageProcessingAcceptanceTest  {
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "messageFilters.excludedPriceLists=NONE"})
+public class MessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
 
@@ -105,65 +105,68 @@ public class MessageProcessingAcceptanceTest  {
     @Test
     public void shouldSendPriceEvent() throws Exception {
 
-    Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-    consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
-    final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-    putMessageOnKafka(topic, priceInputEvent);
-    priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-    Thread.sleep(1000);
+        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+        putMessageOnKafka(topic, priceInputEvent);
+        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
 
-    final int giveUp = 1;
-    int noRecordsCount = 0;
-    while (true) {
-        final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-        if (receivedPriceEvent.count() == 0) {
-            noRecordsCount++;
-            if (noRecordsCount > giveUp) {
-                break;
-            } else {
-                continue;
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+            if (receivedPriceEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
+                }
             }
+            assertEquals(receivedPriceEvent.isEmpty(), false);
+            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+
+            consumer.commitAsync();
+
         }
-        assertEquals(receivedPriceEvent.isEmpty(), false);
-        pollKafkaTopicAndAssertEventData(receivedPriceEvent);
-
-        consumer.commitAsync();
-
+        consumer.close();
     }
 
-        @Test
-        public void shouldSendPriceEventWithoutPriceInfo() throws Exception {
 
-            Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-            consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+    @Test
+    public void shouldSendPriceEventWithoutPriceInfo() throws Exception {
 
-            final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_NO_PRICEINFOLIST);
-            putMessageOnKafka(topic, priceInputEvent);
-            priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-            Thread.sleep(1000);
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
-            final int giveUp = 1;
-            int noRecordsCount = 0;
-            while (true) {
-                final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-                if (receivedPriceEvent.count() == 0) {
-                    noRecordsCount++;
-                    if (noRecordsCount > giveUp) {
-                        break;
-                    } else {
-                        continue;
-                    }
+        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_NO_PRICEINFOLIST);
+        putMessageOnKafka(topic, priceInputEvent);
+        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
+
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+            if (receivedPriceEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
                 }
-                assertEquals(receivedPriceEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedPriceEvent);
-
-                consumer.commitAsync();
-
             }
+            assertEquals(receivedPriceEvent.isEmpty(), false);
+            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
 
-    consumer.close();
-}
+            consumer.commitAsync();
+
+        }
+
+        consumer.close();
+    }
 
 
     @Test
@@ -241,25 +244,23 @@ public class MessageProcessingAcceptanceTest  {
         //Assert event is sent when the new message is received
         assertNotNull(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0), "Product Event not sent");
         PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
-        assertEventData(priceEvent);
+        assertEventData(priceEvent, PRICELIST_NODE);
 
     }
 
 
     private void pollKafkaTopicAndAssertEventsData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
-            PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
-            assertEventData(priceEvent, PRICELIST_NODE);
-            PriceEvent priceEvent1 = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(1).value(), PriceEvent.class);
-            assertEventData(priceEvent, PRICELIST_NODE);
-            assertEventDataForAnotherHier(priceEvent1);
+        PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
+        assertEventData(priceEvent, PRICELIST_NODE);
+        PriceEvent priceEvent1 = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(1).value(), PriceEvent.class);
+        assertEventData(priceEvent, PRICELIST_NODE);
+        assertEventDataForAnotherHier(priceEvent1);
     }
-
-
 
 
     private void assertEventData(PriceEvent priceEvent, String node) {
         testOutputEventSchema(priceEvent);
-        assertEquals(ID+"-"+node, priceEvent.getId());
+        assertEquals(ID + "-" + node, priceEvent.getId());
         assertNotNull(priceEvent.getData());
         assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getProductId());
         assertEquals(EXPECTED_IDOC_NO, priceEvent.getIdoc());
@@ -267,12 +268,11 @@ public class MessageProcessingAcceptanceTest  {
 
     private void assertEventDataForAnotherHier(PriceEvent priceEvent) {
         testOutputEventSchema(priceEvent);
-        assertEquals(ID+"-"+"B5", priceEvent.getId());
+        assertEquals(ID + "-" + "B5", priceEvent.getId());
         assertNotNull(priceEvent.getData());
         assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getProductId());
         assertEquals(EXPECTED_IDOC_NO_OTHER_HIER, priceEvent.getIdoc());
     }
-
 
 
     private void testOutputEventSchema(PriceEvent priceEvent) {
