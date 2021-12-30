@@ -151,33 +151,35 @@ public class EventCreationHandler {
                 com.marksandspencer.extractor.domain.event.PriceByCurrency updatedPriceByCurrency = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
                 updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
                 List<PriceInfo> rawPriceInfos = priceByCurrency.getPriceInfoList();
+                if (!rawPriceInfos.isEmpty()) {
+                    int size = rawPriceInfos.size();
+                    PriceInfo lastPriceInfo = rawPriceInfos.get(size - 1);
+                    triggeredIdoc = lastPriceInfo.getReconciliationData().getIdocNumber();
+                    List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
 
-                int size = rawPriceInfos.size();
-                PriceInfo lastPriceInfo = rawPriceInfos.get(size - 1);
-                triggeredIdoc = lastPriceInfo.getReconciliationData().getIdocNumber();
-                List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
+                    for (PriceInfo priceInfo : rawPriceInfos) {
+                        com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
+                        updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
+                        updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
+                        updatedPriceInfo.setValidTo(priceInfo.getValidTo());
+                        updatedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
+                        String conditionType = priceInfo.getConditionType().value();
+                        updatedPriceInfo.setConditionType(PriceEnums.ConditionTypeTarget.valueOf(conditionType));
+                        updatedPriceInfo.setAmount(priceInfo.getAmount());
+                        updatedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
+                        updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
+                        updatedPriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
+                        updatedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
+                        updatedPriceInfo.setPromotion(priceInfo.getPromotion());
+                        updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
+                        updatedPriceInfo.setTprType(priceInfo.getTprType());
+                        updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
+                        priceInfos.add(updatedPriceInfo);
 
-                for (PriceInfo priceInfo : rawPriceInfos) {
-                    com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
-                    updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
-                    updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
-                    updatedPriceInfo.setValidTo(priceInfo.getValidTo());
-                    updatedPriceInfo.setConditionTypeSap(priceInfo.getConditionTypeSap());
-                    String conditionType = priceInfo.getConditionType().value();
-                    updatedPriceInfo.setConditionType(PriceEnums.ConditionTypeTarget.valueOf(conditionType));
-                    updatedPriceInfo.setAmount(priceInfo.getAmount());
-                    updatedPriceInfo.setAverageAmount(priceInfo.getAverageAmount());
-                    updatedPriceInfo.setUnitQty(priceInfo.getUnitQty());
-                    updatedPriceInfo.setFoodsLastRetailPrice(priceInfo.getFoodsLastRetailPrice());
-                    updatedPriceInfo.setMarkdownIndicator(priceInfo.isMarkdownIndicator());
-                    updatedPriceInfo.setPromotion(priceInfo.getPromotion());
-                    updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
-                    updatedPriceInfo.setTprType(priceInfo.getTprType());
-                    updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
-                    priceInfos.add(updatedPriceInfo);
-
+                    }
+                    updatedPriceByCurrency.setPriceInfoList(priceInfos);
                 }
-                updatedPriceByCurrency.setPriceInfoList(priceInfos);
+
                 List<com.marksandspencer.extractor.domain.event.PriceInfo> deactivatedTprs = new ArrayList<>();
                 List<PriceInfo> deactivatedTprList = priceByCurrency.getDeactivatedTprList();
                 if (deactivatedTprList != null) {
