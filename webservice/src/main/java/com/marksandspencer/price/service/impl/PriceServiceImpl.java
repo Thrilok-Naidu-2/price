@@ -77,8 +77,8 @@ public class PriceServiceImpl implements PriceService {
 		} else {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
-
-		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
+       RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(filteredPrice);
+		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(priceWithoutEmptyPriceInfo);
 		return mappedPrice;
 	}
 
