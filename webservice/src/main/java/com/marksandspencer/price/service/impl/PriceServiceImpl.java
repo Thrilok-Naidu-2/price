@@ -77,8 +77,8 @@ public class PriceServiceImpl implements PriceService {
 		} else {
 			throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
 		}
-
-		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
+        RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(filteredPrice);
+		com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(priceWithoutEmptyPriceInfo);
 		return mappedPrice;
 	}
 
@@ -202,6 +202,14 @@ public class PriceServiceImpl implements PriceService {
 		return price;
 	}
 
+	private RetailPrice filterPriceByEmptyPriceInfoList(final RetailPrice price) {
+		if (price != null) {
+			final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
+			price.setPriceHierarchies(priceHierarchies);
+		}
+		return price;
+	}
+
 	private void handleNullOrEmptyRetailPriceList(List retailPrice, String nodeId) {
 
 		if (null == retailPrice || retailPrice.size() == 0) {
@@ -309,6 +317,22 @@ public class PriceServiceImpl implements PriceService {
 			priceHierarchy.setPriceByUnitOfPriceList(filteredUnitOfPriceList);
 		}
 		return priceHierarchy;
+	}
+
+	public PriceHierarchy filterUnitOfPriceByEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
+		final List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
+		priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
+		return priceHierarchy;
+	}
+
+	public PriceByUnitOfPrice filterCurrencyByEmptyPriceInfoList(final PriceByUnitOfPrice priceByUnitOfPrice) {
+		final List<PriceByCurrency> filteredPriceByCurrency = priceByUnitOfPrice.getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
+		if (filteredPriceByCurrency.isEmpty()) {
+			logger.info("priceInfoList is empty");
+		} else {
+			priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrency);
+		}
+		return priceByUnitOfPrice;
 	}
 
 	public boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType) {
@@ -554,6 +578,7 @@ public class PriceServiceImpl implements PriceService {
 		final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
 		final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
 		nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
+
 		List<RetailPrice> prices;
 
 		List<com.marksandspencer.price.domain.mapper.objects.current.Price> retailPriceList = new ArrayList<>();
