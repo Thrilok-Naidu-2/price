@@ -321,18 +321,27 @@ public class PriceServiceImpl implements PriceService {
 
 	public PriceHierarchy filterUnitOfPriceByEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
 		final List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
+		unitOfPriceList.removeIf(Objects ::isNull);
 		priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
 		return priceHierarchy;
 	}
 
 	public PriceByUnitOfPrice filterCurrencyByEmptyPriceInfoList(final PriceByUnitOfPrice priceByUnitOfPrice) {
+		PriceByUnitOfPrice filteredPriceByUnitOfPrice = new PriceByUnitOfPrice();
 		final List<PriceByCurrency> filteredPriceByCurrency = priceByUnitOfPrice.getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
 		if (filteredPriceByCurrency.isEmpty()) {
 			logger.info("priceInfoList is empty");
 		} else {
-			priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrency);
+			filteredPriceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrency);
 		}
-		return priceByUnitOfPrice;
+		if (!filteredPriceByUnitOfPrice.getPriceByCurrency().isEmpty()) {
+			filteredPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
+			return priceByUnitOfPrice;
+		}
+		else {
+			return null;
+		}
+
 	}
 
 	public boolean isValidNodeId(String nodeId, PriceEnums.Level level, String priceType) {
