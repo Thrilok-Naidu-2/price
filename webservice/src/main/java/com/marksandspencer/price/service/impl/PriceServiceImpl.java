@@ -205,7 +205,9 @@ public class PriceServiceImpl implements PriceService {
     private RetailPrice filterPriceByEmptyPriceInfoList(final RetailPrice price) {
         if (price != null) {
             final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
-            priceHierarchies.removeIf(priceHierarchy -> priceHierarchy.getPriceByUnitOfPriceList().isEmpty());
+            logger.info("Size of hier" + priceHierarchies.size());
+            priceHierarchies.removeIf(priceHierarchy -> priceHierarchy.getPriceByUnitOfPriceList()==null);
+            logger.info("Size of hier after" + priceHierarchies.size());
             price.setPriceHierarchies(priceHierarchies);
         }
         return price;
@@ -321,11 +323,13 @@ public class PriceServiceImpl implements PriceService {
     }
 
     public PriceHierarchy filterUnitOfPriceByEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
+       PriceHierarchy filteredHierarchy = new PriceHierarchy();
         final List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
         unitOfPriceList.removeIf(Objects::isNull);
         if (!unitOfPriceList.isEmpty()) {
-            priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
+            filteredHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
         }
+        logger.info("filterUnitOfPriceByEmptyPriceInfoList"+filteredHierarchy.getPriceByUnitOfPriceList());
         return priceHierarchy;
     }
 
