@@ -334,7 +334,7 @@ public class PriceServiceImpl implements PriceService {
         } else {
             filteredPriceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrency);
         }
-        if (!filteredPriceByUnitOfPrice.getPriceByCurrency().isEmpty()) {
+        if (filteredPriceByUnitOfPrice.getPriceByCurrency() != null) {
             filteredPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
             return priceByUnitOfPrice;
         } else {
