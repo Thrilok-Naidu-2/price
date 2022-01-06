@@ -338,7 +338,7 @@ public class PriceServiceImpl implements PriceService {
             filteredHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
         }
         logger.info("filterUnitOfPriceByEmptyPriceInfoList" + filteredHierarchy.getPriceByUnitOfPriceList());
-        return priceHierarchy;
+        return filteredHierarchy;
     }
 
     public PriceByUnitOfPrice filterCurrencyByEmptyPriceInfoList(final PriceByUnitOfPrice priceByUnitOfPrice) {
