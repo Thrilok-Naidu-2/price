@@ -344,6 +344,11 @@ public class PriceServiceImpl implements PriceService {
         } else {
             filteredPriceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrency);
         }
+        logger.info("before");
+        logger.info("currency" + filteredPriceByCurrency.get(0).getCurrency());
+        logger.info("priceInfolist" + filteredPriceByCurrency.get(0).getPriceInfoList());
+        logger.info("after");
+
         if (filteredPriceByUnitOfPrice.getPriceByCurrency() != null) {
             filteredPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
             return priceByUnitOfPrice;
