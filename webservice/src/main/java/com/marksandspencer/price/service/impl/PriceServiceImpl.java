@@ -328,7 +328,12 @@ public class PriceServiceImpl implements PriceService {
     public PriceHierarchy filterUnitOfPriceByEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
         PriceHierarchy filteredHierarchy = new PriceHierarchy();
         final List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
+        for (PriceByUnitOfPrice priceByUnitOfPrice : unitOfPriceList) {
+            logger.info("priceByUnitOfPrice" + priceByUnitOfPrice);
+        }
+        logger.info("unitOfPriceList size before" + unitOfPriceList.size());
         unitOfPriceList.removeIf(Objects::isNull);
+        logger.info("unitOfPriceList size after" + unitOfPriceList.size());
         if (!unitOfPriceList.isEmpty()) {
             filteredHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
         }
