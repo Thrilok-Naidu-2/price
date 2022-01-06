@@ -334,11 +334,13 @@ public class PriceServiceImpl implements PriceService {
         logger.info("unitOfPriceList size before" + unitOfPriceList.size());
         unitOfPriceList.removeIf(Objects::isNull);
         logger.info("unitOfPriceList size after" + unitOfPriceList.size());
-        if (!unitOfPriceList.isEmpty()) {
-            filteredHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
+        if (unitOfPriceList.isEmpty()) {
+            priceHierarchy.setPriceByUnitOfPriceList(null);
+        } else {
+            priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
         }
-        logger.info("filterUnitOfPriceByEmptyPriceInfoList" + filteredHierarchy.getPriceByUnitOfPriceList());
-        return filteredHierarchy;
+        logger.info("filterUnitOfPriceByEmptyPriceInfoList" + priceHierarchy.getPriceByUnitOfPriceList());
+        return priceHierarchy;
     }
 
     public PriceByUnitOfPrice filterCurrencyByEmptyPriceInfoList(final PriceByUnitOfPrice priceByUnitOfPrice) {
