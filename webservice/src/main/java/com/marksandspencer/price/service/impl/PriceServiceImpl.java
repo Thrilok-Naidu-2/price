@@ -206,6 +206,9 @@ public class PriceServiceImpl implements PriceService {
         if (price != null) {
             final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
             logger.info("Size of hier" + priceHierarchies.size());
+            for (PriceHierarchy priceHierarchy : priceHierarchies) {
+                logger.info("hier info" + priceHierarchy.getPriceByUnitOfPriceList());
+            }
             priceHierarchies.removeIf(priceHierarchy -> priceHierarchy.getPriceByUnitOfPriceList() == null);
             logger.info("Size of hier after" + priceHierarchies.size());
             price.setPriceHierarchies(priceHierarchies);
