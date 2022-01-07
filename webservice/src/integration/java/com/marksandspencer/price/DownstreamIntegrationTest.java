@@ -27,7 +27,6 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -229,7 +228,6 @@ public class DownstreamIntegrationTest {
 		return adminPriceLabelUpdateEvent;
 	}
 
-	@Disabled
 	@Test
 	public void getsPriceById() {
 		given().config(relaxedValidationConfig).get(path + V1 + retailPrice.getProductId())
@@ -302,13 +300,13 @@ public class DownstreamIntegrationTest {
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
 	}
 
-	@Disabled
 	@Test
 	public void validateNodeIdForStorePrice() {
 		Response response = given()
 				.config(relaxedValidationConfig)
 				.get(path + V1 + PRODUCT_ID);
 		JsonPath jsonPathEvaluator = response.jsonPath();
+		System
 		String nodeId = jsonPathEvaluator.get("priceHierarchies[0].nodeId");
 		Assertions.assertTrue(nodeId.length() == 13);
 
