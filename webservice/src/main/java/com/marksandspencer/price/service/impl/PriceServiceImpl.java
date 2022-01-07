@@ -154,9 +154,11 @@ public class PriceServiceImpl implements PriceService {
             price.getPriceHierarchies().forEach(priceHierarchy -> processPriceByUnitOfPriceList(priceHierarchy, startDate, endDate));
 
         }
-        price.getPriceHierarchies().removeIf(priceHierarchy -> priceHierarchy == null);
-        if (price.getPriceHierarchies().isEmpty()) {
-            return null;
+        if (price != null) {
+            price.getPriceHierarchies().removeIf(priceHierarchy -> priceHierarchy == null);
+            if (price.getPriceHierarchies().isEmpty()) {
+                return null;
+            }
         }
         return price;
     }
