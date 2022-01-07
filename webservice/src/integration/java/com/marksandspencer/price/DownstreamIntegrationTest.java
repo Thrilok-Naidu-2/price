@@ -306,7 +306,6 @@ public class DownstreamIntegrationTest {
 				.config(relaxedValidationConfig)
 				.get(path + V1 + PRODUCT_ID);
 		JsonPath jsonPathEvaluator = response.jsonPath();
-		System
 		String nodeId = jsonPathEvaluator.get("priceHierarchies[0].nodeId");
 		Assertions.assertTrue(nodeId.length() == 13);
 
