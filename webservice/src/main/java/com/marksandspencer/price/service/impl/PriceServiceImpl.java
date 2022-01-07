@@ -212,9 +212,14 @@ public class PriceServiceImpl implements PriceService {
             }
             priceHierarchies.removeIf(priceHierarchy -> priceHierarchy.getPriceByUnitOfPriceList() == null);
             logger.info("Size of hier after" + priceHierarchies.size());
-            price.setPriceHierarchies(priceHierarchies);
+            if (priceHierarchies.isEmpty()) {
+                return null;
+            } else {
+                price.setPriceHierarchies(priceHierarchies);
+                return price;
+            }
         }
-        return price;
+
     }
 
     private void handleNullOrEmptyRetailPriceList(List retailPrice, String nodeId) {
