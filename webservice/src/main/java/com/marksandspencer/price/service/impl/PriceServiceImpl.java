@@ -221,8 +221,7 @@ public class PriceServiceImpl implements PriceService {
             logger.info("Size of hier after" + priceHierarchies.size());
             if (!priceHierarchies.isEmpty()) {
                 retailPrice.setPriceHierarchies(priceHierarchies);
-            }
-            else{
+            } else {
                 retailPrice = null;
             }
         }
