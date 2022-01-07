@@ -118,6 +118,7 @@ public class PriceServiceImpl implements PriceService {
             prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
         }
 
+        prices.removeIf(retailPrice -> retailPrice == null);
         //handleNullOrEmptyRetailPriceList(prices, nodeId);
 
         prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
@@ -152,6 +153,10 @@ public class PriceServiceImpl implements PriceService {
         if (price != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
             price.getPriceHierarchies().forEach(priceHierarchy -> processPriceByUnitOfPriceList(priceHierarchy, startDate, endDate));
 
+        }
+        price.getPriceHierarchies().removeIf(priceHierarchy -> priceHierarchy == null);
+        if (price.getPriceHierarchies().isEmpty()) {
+            return null;
         }
         return price;
     }
@@ -238,6 +243,10 @@ public class PriceServiceImpl implements PriceService {
 
     public PriceHierarchy processPriceByUnitOfPriceList(PriceHierarchy priceHierarchy, final LocalDate startDate, final LocalDate endDate) {
         priceHierarchy.getPriceByUnitOfPriceList().forEach(priceByUnitOfPrice -> filterPriceByUnitOfPriceByDates(priceByUnitOfPrice, startDate, endDate));
+        priceHierarchy.getPriceByUnitOfPriceList().removeIf(priceByUnitOfPrice -> priceByUnitOfPrice == null);
+        if (priceHierarchy.getPriceByUnitOfPriceList().isEmpty()) {
+            return null;
+        }
         return priceHierarchy;
     }
 
@@ -249,6 +258,10 @@ public class PriceServiceImpl implements PriceService {
     public PriceByUnitOfPrice filterPriceByUnitOfPriceByDates(final PriceByUnitOfPrice priceByUnitOfPrice, final LocalDate startDate, final LocalDate endDate) {
         final List<PriceByCurrency> priceByCurrencyList = priceByUnitOfPrice.getPriceByCurrency();
         final List<PriceByCurrency> filteredPriceByCurrencyList = priceByCurrencyList.stream().map(priceByCurrency -> filterPriceByCurrencyByDates(priceByCurrency, startDate, endDate)).collect(Collectors.toList());
+        filteredPriceByCurrencyList.removeIf(priceByCurrency -> priceByCurrency == null);
+        if (filteredPriceByCurrencyList.isEmpty()) {
+            return null;
+        }
         priceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrencyList);
         return priceByUnitOfPrice;
     }
@@ -262,6 +275,10 @@ public class PriceServiceImpl implements PriceService {
 
     public PriceByCurrency filterPriceByCurrencyByDates(final PriceByCurrency priceByCurrency, final LocalDate startDate, final LocalDate endDate) {
         final List<PriceInfo> priceInfoList = priceByCurrency.getPriceInfoList();
+
+        if (priceInfoList.isEmpty()) {
+            return null;
+        }
         final List<PriceInfo> filteredPriceInfoList = priceInfoList.stream().filter(priceInfo -> isPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList());
 
         priceByCurrency.setPriceInfoList(filteredPriceInfoList);
