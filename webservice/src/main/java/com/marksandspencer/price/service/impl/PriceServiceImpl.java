@@ -78,6 +78,9 @@ public class PriceServiceImpl implements PriceService {
             throw new NoPriceFoundException("Price for product with id " + productId + " was not found.");
         }
         RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(filteredPrice);
+        if (priceWithoutEmptyPriceInfo == null) {
+            throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+        }
         com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(priceWithoutEmptyPriceInfo);
         return mappedPrice;
     }
@@ -92,8 +95,11 @@ public class PriceServiceImpl implements PriceService {
         if (filteredPrice == null) {
             throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
         }
-
         RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(filteredPrice);
+
+        if (priceWithoutEmptyPriceInfo == null) {
+            throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+        }
         com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(priceWithoutEmptyPriceInfo);
         return mappedPrice;
     }
