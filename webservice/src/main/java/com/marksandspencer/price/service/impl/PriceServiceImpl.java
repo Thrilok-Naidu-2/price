@@ -204,6 +204,7 @@ public class PriceServiceImpl implements PriceService {
     }
 
     private RetailPrice filterPriceByEmptyPriceInfoList(final RetailPrice price) {
+        RetailPrice retailPrice = null;
         if (price != null) {
             final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
             logger.info("Size of hier" + priceHierarchies.size());
@@ -212,14 +213,12 @@ public class PriceServiceImpl implements PriceService {
             }
             priceHierarchies.removeIf(priceHierarchy -> priceHierarchy.getPriceByUnitOfPriceList() == null);
             logger.info("Size of hier after" + priceHierarchies.size());
-            if (priceHierarchies.isEmpty()) {
-                return null;
-            } else {
-                price.setPriceHierarchies(priceHierarchies);
-                return price;
+            if (!priceHierarchies.isEmpty()) {
+                retailPrice = new RetailPrice();
+                retailPrice.setPriceHierarchies(priceHierarchies);
             }
         }
-
+        return retailPrice;
     }
 
     private void handleNullOrEmptyRetailPriceList(List retailPrice, String nodeId) {
