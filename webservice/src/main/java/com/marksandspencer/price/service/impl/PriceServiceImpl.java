@@ -116,32 +116,32 @@ public class PriceServiceImpl implements PriceService {
 
         } else {
             //TODO
-            logger.info("nodePrices size.. "+ nodePrices.size());
-            if(!nodePrices.isEmpty()){
-              RetailPrice retailPrice = nodePrices.get(0);
-              for(PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()){
-                  logger.info("nodeId "+priceHierarchy.getNodeId());
-                  logger.info("size"+ priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
-              }
+            logger.info("nodePrices size.. " + nodePrices.size());
+            if (!nodePrices.isEmpty()) {
+                RetailPrice retailPrice = nodePrices.get(0);
+                for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
+                    logger.info("nodeId " + priceHierarchy.getNodeId());
+                    logger.info("size" + priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
+                }
 
             }
 
             prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
-            logger.info("nodePrices size.. "+ nodePrices.size());
-            if(!prices.isEmpty()){
+            logger.info("nodePrices size.. " + nodePrices.size());
+            if (!prices.isEmpty()) {
                 RetailPrice retailPrice = prices.get(0);
-                for(PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()){
-                    logger.info("nodeId "+priceHierarchy.getNodeId());
-                    logger.info("size"+ priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
+                for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
+                    logger.info("nodeId " + priceHierarchy.getNodeId());
+                    logger.info("size" + priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
                 }
 
             }
         }
-        logger.info("prices size.. "+ prices.size());
+        logger.info("prices size.. " + prices.size());
 
         prices.removeIf(retailPrice -> retailPrice == null);
         //handleNullOrEmptyRetailPriceList(prices, nodeId);
-        logger.info("prices size after.. "+ prices.size());
+        logger.info("prices size after.. " + prices.size());
 
         prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
 
