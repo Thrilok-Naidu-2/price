@@ -109,6 +109,14 @@ public class PriceServiceImpl implements PriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
         nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
+
+        nodePrices.forEach(price -> {
+            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
+            if (priceWithoutEmptyPriceInfo == null) {
+                throw new NoPriceFoundException("Price could not be found for product ID: " + price.getProductId() + " and node ID: " + nodeId);
+            }
+        });
+
         List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices = new ArrayList<>();
         List<RetailPrice> prices;
         if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
@@ -116,15 +124,15 @@ public class PriceServiceImpl implements PriceService {
 
         } else {
             //TODO
-            logger.info("nodePrices size.. " + nodePrices.size());
-            if (!nodePrices.isEmpty()) {
-                RetailPrice retailPrice = nodePrices.get(0);
-                for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
-                    logger.info("nodeId " + priceHierarchy.getNodeId());
-                    logger.info("size" + priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
-                }
-
-            }
+//            logger.info("nodePrices size.. " + nodePrices.size());
+//            if (!nodePrices.isEmpty()) {
+//                RetailPrice retailPrice = nodePrices.get(0);
+//                for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
+//                    logger.info("nodeId " + priceHierarchy.getNodeId());
+//                    logger.info("size" + priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
+//                }
+//
+//            }
 
             prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
             logger.info("nodePrices size.. " + nodePrices.size());
