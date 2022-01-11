@@ -3,6 +3,7 @@ package com.marksandspencer.price.service.impl;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -44,7 +45,6 @@ public class WholesalePriceImpl implements WholesalePriceService {
     }
 
 
-
     @Override
     public com.marksandspencer.price.domain.mapper.objects.Price getWholesalePrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
@@ -70,7 +70,13 @@ public class WholesalePriceImpl implements WholesalePriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final List<WholesalePrice> nodePrices = priceRetriever.getWholesalePrices(productIds, nodeId);
         nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
-        List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+        nodePrices.forEach(price -> {
+            WholesalePrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
+            if (priceWithoutEmptyPriceInfo == null) {
+                throw new NoPriceFoundException("Price could not be found for product ID: " + price.getProductId() + " and node ID: " + nodeId);
+            }
+        });
+        List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices = new ArrayList<>();
         List<WholesalePrice> prices;
         if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
             prices = nodePrices;
@@ -118,7 +124,7 @@ public class WholesalePriceImpl implements WholesalePriceService {
     }
 
     public WholesalePrice filterPriceListByDate(final WholesalePrice wholesalePrice, final LocalDate startDate, final LocalDate endDate) {
-        if ( wholesalePrice != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
+        if (wholesalePrice != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
             wholesalePrice.getPriceHierarchies().forEach(priceHierarchy -> processPriceByUnitOfPriceList(priceHierarchy, startDate, endDate));
 
         }
@@ -126,7 +132,7 @@ public class WholesalePriceImpl implements WholesalePriceService {
     }
 
     public WholesalePrice filterPriceByActiveUnitofPrice(final WholesalePrice wholesalePrice) {
-        if ( wholesalePrice != null ) {
+        if (wholesalePrice != null) {
             final List<PriceHierarchy> priceHierarchies = wholesalePrice.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByActiveStatus(priceHierarchy)).collect(Collectors.toList());
 
             wholesalePrice.setPriceHierarchies(priceHierarchies);
@@ -191,7 +197,7 @@ public class WholesalePriceImpl implements WholesalePriceService {
     }
 
     public PriceHierarchy filterUnitOfPriceByActiveStatus(final PriceHierarchy priceHierarchy) {
-        final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+        final List<PriceByUnitOfPrice> filteredUnitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
         if (filteredUnitOfPriceList.size() > 1) {
             logger.error("More than one active unit of price found");
             throw new RuntimeException("Internal Server Error");
