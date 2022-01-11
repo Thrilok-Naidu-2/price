@@ -46,6 +46,7 @@ import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 @Service
 public class PriceServiceImpl implements PriceService {
 
+    public static final String PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID = "Price could not be found for product ID: ";
     private final PriceRepository priceRepository;
 
     private PriceRepositoryImpl priceRepositoryImpl;
@@ -79,7 +80,7 @@ public class PriceServiceImpl implements PriceService {
         }
         RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(filteredPrice);
         if (priceWithoutEmptyPriceInfo == null) {
-            throw new NoPriceFoundException("Price could not be found for product ID: " + productId);
+            throw new NoPriceFoundException(PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID + productId);
         }
         com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(priceWithoutEmptyPriceInfo);
         return mappedPrice;
@@ -93,12 +94,12 @@ public class PriceServiceImpl implements PriceService {
         final RetailPrice filteredPrice = filterPriceListByDate(activeUnitOfPrice, startDate, endDate);
         //if (filteredPrice == null || !hasValidPriceHierarchyByDate(activeUnitOfPrice, startDate, endDate)) {
         if (filteredPrice == null) {
-            throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+            throw new NoPriceFoundException(PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID + productId + " and node ID: " + nodeId);
         }
         RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(filteredPrice);
 
         if (priceWithoutEmptyPriceInfo == null) {
-            throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+            throw new NoPriceFoundException(PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID + productId + " and node ID: " + nodeId);
         }
         com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(priceWithoutEmptyPriceInfo);
         return mappedPrice;
@@ -113,7 +114,7 @@ public class PriceServiceImpl implements PriceService {
         nodePrices.forEach(price -> {
             RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
             if (priceWithoutEmptyPriceInfo == null) {
-                throw new NoPriceFoundException("Price could not be found for product ID: " + price.getProductId() + " and node ID: " + nodeId);
+                throw new NoPriceFoundException(PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID + price.getProductId() + " and node ID: " + nodeId);
             }
         });
 
@@ -610,7 +611,7 @@ public class PriceServiceImpl implements PriceService {
         nodePrices.forEach(price -> {
             RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
             if (priceWithoutEmptyPriceInfo == null) {
-                throw new NoPriceFoundException("Price could not be found for product ID: " + price.getProductId() + " and node ID: " + nodeId);
+                throw new NoPriceFoundException(PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID + price.getProductId() + " and node ID: " + nodeId);
             }
         });
 
