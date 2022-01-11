@@ -136,18 +136,18 @@ public class PriceServiceImpl implements PriceService {
 
             prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
             logger.info("nodePrices size.. " + nodePrices.size());
-            if (!prices.isEmpty()) {
-                RetailPrice retailPrice = prices.get(0);
-                for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
-                    logger.info("nodeId " + priceHierarchy.getNodeId());
-                    logger.info("size" + priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
-                }
-
-            }
+//            if (!prices.isEmpty()) {
+//                RetailPrice retailPrice = prices.get(0);
+//                for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
+//                    logger.info("nodeId " + priceHierarchy.getNodeId());
+//                    logger.info("size" + priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
+//                }
+//
+//            }
         }
         logger.info("prices size.. " + prices.size());
 
-        prices.removeIf(retailPrice -> retailPrice == null);
+//        prices.removeIf(retailPrice -> retailPrice == null);
         //handleNullOrEmptyRetailPriceList(prices, nodeId);
         logger.info("prices size after.. " + prices.size());
 
@@ -605,6 +605,15 @@ public class PriceServiceImpl implements PriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
         nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
+
+        //tODO
+        nodePrices.forEach(price -> {
+            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
+            if (priceWithoutEmptyPriceInfo == null) {
+                throw new NoPriceFoundException("Price could not be found for product ID: " + price.getProductId() + " and node ID: " + nodeId);
+            }
+        });
+
         List<RetailPrice> prices;
 
         List<com.marksandspencer.price.domain.mapper.objects.Price> retailPriceList = new ArrayList<>();
