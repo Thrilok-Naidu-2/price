@@ -1,14 +1,11 @@
 package com.marksandspencer.price.service.impl;
 
-import com.marksandspencer.price.component.KafkaCaller;
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.Price;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
 import com.marksandspencer.price.exception.NoPriceFoundException;
-import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHandler;
-import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHubHandler;
 import com.marksandspencer.price.repository.AdminPriceRepositoryImpl;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.AdminPriceService;
@@ -17,8 +14,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 @Service
 public class AdminPriceServiceImpl implements AdminPriceService {
@@ -62,15 +57,6 @@ public class AdminPriceServiceImpl implements AdminPriceService {
 		List<ProductAdminPriceLabel> productAdminPriceLabelList = createProductAdminPriceLabelList(productId, labelType);
 		if (AdminPrice.LabelType.fromValue(labelType) == null) {
 			throw new IllegalArgumentException(labelType + " is not a supported label type.");
-		}
-		if (sendAdminPriceLabelUpdateEvent) {
-			KafkaCaller kafkaCaller = new KafkaCaller(productAdminPriceLabelList, adminPriceLabelUpdateEventHandler);
-			ExecutorService executor = Executors.newSingleThreadExecutor();
-			executor.submit(kafkaCaller);
-		}
-
-		if (sendAdminPriceLabelUpdateEventHub) {
-			adminPriceLabelUpdateEventHubHandler.process(productId, productAdminPriceLabelList);
 		}
 		adminPriceRepositoryImpl.updateAdminPrice(productId, labelType);
 		return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);

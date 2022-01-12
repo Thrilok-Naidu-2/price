@@ -2,7 +2,6 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.domain.AdminPrice;
 import com.marksandspencer.price.domain.response.MessageResponse;
-import com.marksandspencer.price.exception.EventMessageHandlerException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.handler.RestResponseEntityExceptionHandler;

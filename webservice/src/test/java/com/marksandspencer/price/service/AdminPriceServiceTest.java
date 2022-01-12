@@ -4,8 +4,6 @@ import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.wrappers.request.ProductAdminPriceLabel;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
-import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHandler;
-import com.marksandspencer.price.handler.AdminPriceLabelUpdateEventHubHandler;
 import com.marksandspencer.price.repository.AdminPriceRepositoryImpl;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.impl.AdminPriceServiceImpl;
@@ -32,7 +30,7 @@ import static org.springframework.test.util.ReflectionTestUtils.setField;
 
 @ExtendWith(MockitoExtension.class)
 public class AdminPriceServiceTest {
-	
+
     private static final String productId = "87654321";
 
     private static final String labelType = "J";
@@ -41,19 +39,9 @@ public class AdminPriceServiceTest {
 
     private static final String UNSUPPORTED_LABEL_TYPE = "UNSUPPORTED";
 
-    private static final String SEND_ADMIN_PRICE_LABEL_UPDATE_EVENT = "sendAdminPriceLabelUpdateEvent";
-
-    private static final String SEND_ADMIN_PRICE_LABEL_UPDATE_EVENTHUB = "sendAdminPriceLabelUpdateEventHub";
-
     final PriceRepository priceRepository = mock(PriceRepository.class);
 
     final AdminPriceRepositoryImpl adminPriceRepositoryImpl = mock(AdminPriceRepositoryImpl.class);
-
-    @Mock
-    private AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler;
-
-    @Mock
-    private AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler;
 
     @InjectMocks
     private AdminPriceServiceImpl adminPriceService;
@@ -98,8 +86,6 @@ public class AdminPriceServiceTest {
     @Test
     public void shouldUpdateLabelType() {
         when(priceRepository.findByProductId(productId)).thenReturn(defaultPriceForAdminLabel);
-        setField(adminPriceService, SEND_ADMIN_PRICE_LABEL_UPDATE_EVENT, true);
-        setField(adminPriceService, SEND_ADMIN_PRICE_LABEL_UPDATE_EVENTHUB, true);
         adminPriceService.updateLabelType(productId, labelType);
         defaultPriceForAdminLabel.getAdminPrice().setLabelType(labelType);
         List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
@@ -109,38 +95,30 @@ public class AdminPriceServiceTest {
         assertEquals(defaultPriceForAdminLabel.getAdminPrice().getLabelType(), labelType);
         assertNotNull(defaultPriceForAdminLabel.getAdminPrice().getLastUpdatedTimeStamp());
         assertEquals(defaultPriceForAdminLabel.getLastUpdatedNodeId(), NODE_ID_NA);
-        verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(productId, productAdminPriceLabelList);
 
     }
 
     @Test
     public void shouldNotSendKafkaEventWhenFlagNotSet() {
         when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
-        setField(adminPriceService, SEND_ADMIN_PRICE_LABEL_UPDATE_EVENT, false);
-        setField(adminPriceService, SEND_ADMIN_PRICE_LABEL_UPDATE_EVENTHUB, true);
         adminPriceService.updateLabelType(productId, labelType);
         defaultPrice.getAdminPrice().setLabelType(labelType);
         List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
         ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
         productAdminPriceLabelList.add(productAdminPriceLabel);
         verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
-        verify(adminPriceLabelUpdateEventHandler, times(0)).sendEventMessage(productAdminPriceLabelList);
-        verify(adminPriceLabelUpdateEventHubHandler, times(1)).process(productId, productAdminPriceLabelList);
 
     }
 
     @Test
     public void shouldNotSendEventToEventHubWhenFlagNotSet() {
         when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
-        setField(adminPriceService, SEND_ADMIN_PRICE_LABEL_UPDATE_EVENT, true);
-        setField(adminPriceService, SEND_ADMIN_PRICE_LABEL_UPDATE_EVENTHUB, false);
         adminPriceService.updateLabelType(productId, labelType);
         defaultPrice.getAdminPrice().setLabelType(labelType);
         List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
         ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
         productAdminPriceLabelList.add(productAdminPriceLabel);
         verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
-        verify(adminPriceLabelUpdateEventHubHandler, times(0)).process(productId, productAdminPriceLabelList);
 
     }
 
@@ -157,8 +135,6 @@ public class AdminPriceServiceTest {
         Assertions.assertThrows(IllegalArgumentException.class, () -> {
             when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
             adminPriceService.updateLabelType(productId, UNSUPPORTED_LABEL_TYPE);
-            verify(adminPriceLabelUpdateEventHandler, times(0)).sendEventMessage(any());
-            verify(adminPriceLabelUpdateEventHubHandler, times(0)).process(any(), any());
         });
 
     }

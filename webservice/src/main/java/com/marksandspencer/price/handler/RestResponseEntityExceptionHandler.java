@@ -4,7 +4,6 @@ package com.marksandspencer.price.handler;
 
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.DateFormatException;
-import com.marksandspencer.price.exception.EventMessageHandlerException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.ConversionFailedException;
 
