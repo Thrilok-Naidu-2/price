@@ -321,10 +321,14 @@ public class PriceServiceImpl implements PriceService {
 
     public PriceByCurrency filterCurrentPriceByCurrencyByDates(final PriceByCurrency priceByCurrency, final LocalDate startDate, final LocalDate endDate) {
         final List<PriceInfo> priceInfoList = priceByCurrency.getPriceInfoList();
-        final List<PriceInfo> filteredPriceInfoList = priceInfoList.stream().filter(priceInfo -> isCurrentPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList());
+        if (priceInfoList.isEmpty()) {
+            throw new NoPriceFoundException("Price could not be found for the given product ID and node ID");
+        } else {
+            final List<PriceInfo> filteredPriceInfoList = priceInfoList.stream().filter(priceInfo -> isCurrentPriceDatingValid(priceInfo, startDate, endDate)).collect(Collectors.toList());
 
-        priceByCurrency.setPriceInfoList(filteredPriceInfoList);
-        return priceByCurrency;
+            priceByCurrency.setPriceInfoList(filteredPriceInfoList);
+            return priceByCurrency;
+        }
     }
 
     public boolean isPriceDatingValid(final PriceInfo priceInfo, LocalDate startDate, LocalDate endDate) {
