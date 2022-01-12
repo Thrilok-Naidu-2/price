@@ -47,6 +47,7 @@ import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 public class PriceServiceImpl implements PriceService {
 
     public static final String PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID = "Price could not be found for product ID: ";
+
     private final PriceRepository priceRepository;
 
     private PriceRepositoryImpl priceRepositoryImpl;
