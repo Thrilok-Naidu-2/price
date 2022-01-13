@@ -3,13 +3,11 @@ package com.marksandspencer.dataextract.configuration;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
-import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
 import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
-import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.ContainerResource;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
@@ -61,11 +59,6 @@ public class ParallelExtractConfig {
     @Bean
     public ParallelPriceQueryHelper parallelPriceQueryHelper() {
         return new ParallelPriceQueryHelper();
-    }
-
-    @Bean
-    public PriceRequestBuilder priceRequestBuilder(ParallelPriceQueryHelper parallelPriceQueryHelper, PriceProcessorHelper priceProcessorHelper) {
-        return new PriceRequestBuilder(parallelPriceQueryHelper, priceProcessorHelper);
     }
 
     @Bean
