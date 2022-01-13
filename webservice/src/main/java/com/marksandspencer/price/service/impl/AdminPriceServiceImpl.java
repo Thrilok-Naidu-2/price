@@ -9,7 +9,6 @@ import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.AdminPriceRepositoryImpl;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.service.AdminPriceService;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -35,7 +34,7 @@ public class AdminPriceServiceImpl implements AdminPriceService {
     public AdminPriceServiceImpl(final PriceRepository priceRepository, final AdminPriceRepositoryImpl adminPriceRepositoryImpl) {
         this.priceRepository = priceRepository;
         this.adminPriceRepositoryImpl = adminPriceRepositoryImpl;
-       }
+    }
 
     @Override
     public MessageResponse updateLabelType(final String productId, final String labelType) {
