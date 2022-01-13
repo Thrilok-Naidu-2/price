@@ -18,73 +18,63 @@ import java.util.List;
 @Service
 public class AdminPriceServiceImpl implements AdminPriceService {
 
-	private final PriceRepository priceRepository;
+    private final PriceRepository priceRepository;
 
-	private final AdminPriceRepositoryImpl adminPriceRepositoryImpl;
+    private final AdminPriceRepositoryImpl adminPriceRepositoryImpl;
 
-	private final AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler;
+    @Override
+    public AdminPrice getAdminPriceByProductId(final String productId) {
+        final Price price = getPriceByProductId(productId);
+        final AdminPrice adminPrice = price.getAdminPrice();
+        if (adminPrice == null) {
+            throw new NoPriceFoundException("Admin price for product with ID " + productId + " could not be found.");
+        }
+        return adminPrice;
+    }
 
-	private final AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler;
+    public AdminPriceServiceImpl(final PriceRepository priceRepository, final AdminPriceRepositoryImpl adminPriceRepositoryImpl, final AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler, final AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler) {
+        this.priceRepository = priceRepository;
+        this.adminPriceRepositoryImpl = adminPriceRepositoryImpl;
+        this.adminPriceLabelUpdateEventHandler = adminPriceLabelUpdateEventHandler;
+        this.adminPriceLabelUpdateEventHubHandler = adminPriceLabelUpdateEventHubHandler;
+    }
 
-	@Value("#{applicationConfig.isSendAdminPriceLabelChangeEvent()}")
-	private boolean sendAdminPriceLabelUpdateEvent;
+    @Override
+    public MessageResponse updateLabelType(final String productId, final String labelType) {
+        if (priceRepository.findByProductId(productId) == null) {
+            throw new NoPriceFoundException("Product with id " + productId + " could not be found.");
+        }
+        List<ProductAdminPriceLabel> productAdminPriceLabelList = createProductAdminPriceLabelList(productId, labelType);
+        if (AdminPrice.LabelType.fromValue(labelType) == null) {
+            throw new IllegalArgumentException(labelType + " is not a supported label type.");
+        }
+        adminPriceRepositoryImpl.updateAdminPrice(productId, labelType);
+        return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);
+    }
 
-	@Value("${kafkaeventhub.sendAdminPriceLabelUpdateEvent}")
-	private boolean sendAdminPriceLabelUpdateEventHub;
+    public List<ProductAdminPriceLabel> createProductAdminPriceLabelList(final String productId, final String labelType) {
+        ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
 
-	@Override
-	public AdminPrice getAdminPriceByProductId(final String productId) {
-		final Price price = getPriceByProductId(productId);
-		final AdminPrice adminPrice = price.getAdminPrice();
-		if (adminPrice == null) {
-			throw new NoPriceFoundException("Admin price for product with ID " + productId + " could not be found.");
-		}
-		return adminPrice;
-	}
-
-	public AdminPriceServiceImpl(final PriceRepository priceRepository, final AdminPriceRepositoryImpl adminPriceRepositoryImpl, final AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler, final AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler) {
-		this.priceRepository = priceRepository;
-		this.adminPriceRepositoryImpl = adminPriceRepositoryImpl;
-		this.adminPriceLabelUpdateEventHandler = adminPriceLabelUpdateEventHandler;
-		this.adminPriceLabelUpdateEventHubHandler = adminPriceLabelUpdateEventHubHandler;
-	}
-
-	@Override
-	public MessageResponse updateLabelType(final String productId, final String labelType) {
-		if (priceRepository.findByProductId(productId) == null) {
-			throw new NoPriceFoundException("Product with id " + productId + " could not be found.");
-		}
-		List<ProductAdminPriceLabel> productAdminPriceLabelList = createProductAdminPriceLabelList(productId, labelType);
-		if (AdminPrice.LabelType.fromValue(labelType) == null) {
-			throw new IllegalArgumentException(labelType + " is not a supported label type.");
-		}
-		adminPriceRepositoryImpl.updateAdminPrice(productId, labelType);
-		return new MessageResponse("The label type of product with ID " + productId + " has successfully been updated to " + labelType);
-	}
-
-	public List<ProductAdminPriceLabel> createProductAdminPriceLabelList(final String productId, final String labelType) {
-		ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
-
-		List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
-		productAdminPriceLabelList.add(productAdminPriceLabel);
-		return productAdminPriceLabelList;
-	}
+        List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
+        productAdminPriceLabelList.add(productAdminPriceLabel);
+        return productAdminPriceLabelList;
+    }
 
 
-	private RetailPrice getPriceByProductId(final String productId) {
-		final RetailPrice price = priceRepository.findByProductId(productId);
-		if (price == null) {
-			throw new NoPriceFoundException("Product with id " + productId + " could not be found.");
-		}
-		return price;
-	}
+    private RetailPrice getPriceByProductId(final String productId) {
+        final RetailPrice price = priceRepository.findByProductId(productId);
+        if (price == null) {
+            throw new NoPriceFoundException("Product with id " + productId + " could not be found.");
+        }
+        return price;
+    }
 
-	private void initializeAdminPriceToPrice(final Price price) {
-		AdminPrice adminPrice = price.getAdminPrice();
-		if (adminPrice == null) {
-			adminPrice = new AdminPrice();
-			price.setAdminPrice(adminPrice);
-		}
-	}
+    private void initializeAdminPriceToPrice(final Price price) {
+        AdminPrice adminPrice = price.getAdminPrice();
+        if (adminPrice == null) {
+            adminPrice = new AdminPrice();
+            price.setAdminPrice(adminPrice);
+        }
+    }
 
 }
