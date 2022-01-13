@@ -32,7 +32,7 @@ public class AdminPriceServiceImpl implements AdminPriceService {
         return adminPrice;
     }
 
-    public AdminPriceServiceImpl(final PriceRepository priceRepository, final AdminPriceRepositoryImpl adminPriceRepositoryImpl, final AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler, final AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler) {
+    public AdminPriceServiceImpl(final PriceRepository priceRepository, final AdminPriceRepositoryImpl adminPriceRepositoryImpl) {
         this.priceRepository = priceRepository;
         this.adminPriceRepositoryImpl = adminPriceRepositoryImpl;
        }

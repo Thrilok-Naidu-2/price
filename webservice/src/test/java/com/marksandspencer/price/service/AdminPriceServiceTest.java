@@ -57,7 +57,7 @@ public class AdminPriceServiceTest {
     @BeforeEach
     public void setup() {
 
-        adminPriceService = new AdminPriceServiceImpl(priceRepository, adminPriceRepositoryImpl, adminPriceLabelUpdateEventHandler, adminPriceLabelUpdateEventHubHandler);
+        adminPriceService = new AdminPriceServiceImpl(priceRepository, adminPriceRepositoryImpl);
     }
 
 
@@ -98,31 +98,7 @@ public class AdminPriceServiceTest {
 
     }
 
-    @Test
-    public void shouldNotSendKafkaEventWhenFlagNotSet() {
-        when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
-        adminPriceService.updateLabelType(productId, labelType);
-        defaultPrice.getAdminPrice().setLabelType(labelType);
-        List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
-        ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
-        productAdminPriceLabelList.add(productAdminPriceLabel);
-        verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
-
-    }
-
-    @Test
-    public void shouldNotSendEventToEventHubWhenFlagNotSet() {
-        when(priceRepository.findByProductId(productId)).thenReturn(defaultPrice);
-        adminPriceService.updateLabelType(productId, labelType);
-        defaultPrice.getAdminPrice().setLabelType(labelType);
-        List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
-        ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
-        productAdminPriceLabelList.add(productAdminPriceLabel);
-        verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
-
-    }
-
-    @Test
+      @Test
     public void shouldThrowExceptionWhenUpdatingLabelTypeForUnavailablePrice() {
         Assertions.assertThrows(NoPriceFoundException.class, () -> {
             when(priceRepository.findByProductId(productId)).thenReturn(null);

@@ -70,8 +70,6 @@ public class AdminPriceControllerTest {
 
     private final Map<String, String> expected = new HashMap<>();
 
-    private static final String EVENT_UPDATE_ERROR_MESSAGE = "Error occurred while processing the admin price label update request";
-
 
     @BeforeEach
     public void setup() {
@@ -145,23 +143,6 @@ public class AdminPriceControllerTest {
         expect(SCHEMA, CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON);
 
         postAndExpectJsonResponse();
-    }
-
-    @Test
-    public void shouldReturn500IfAdminPriceLabelUpdateFail() {
-
-
-        when(adminPriceService.updateLabelType(PRODUCT_ID, LABEL_TYPE)).thenThrow(new EventMessageHandlerException(EVENT_UPDATE_ERROR_MESSAGE));
-        withRequest(HEADER_CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE);
-        withRequest(PATH, POST_LABEL_TYPE_PATH + PRODUCT_ID);
-        withRequest(BODY, POST_LABEL_TYPE_BODY_JSON);
-
-        expect(STATUS_CODE, "500");
-        expect(SCHEMA, CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON);
-
-        postAndExpectJsonResponse();
-
-
     }
 
     private void withRequest(final String key, final String value) {

@@ -39,7 +39,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 @EnableCaching
 @EnableSpringDataWebSupport
 @Order(0)
-@ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.kafkaeventhub", "com.marksandspencer.utils.enumconverters" })
+@ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.utils.enumconverters" })
 public class ApplicationConfig implements WebMvcConfigurer {
 
 	/**
