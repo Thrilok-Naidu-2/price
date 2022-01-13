@@ -35,9 +35,7 @@ public class AdminPriceServiceImpl implements AdminPriceService {
     public AdminPriceServiceImpl(final PriceRepository priceRepository, final AdminPriceRepositoryImpl adminPriceRepositoryImpl, final AdminPriceLabelUpdateEventHandler adminPriceLabelUpdateEventHandler, final AdminPriceLabelUpdateEventHubHandler adminPriceLabelUpdateEventHubHandler) {
         this.priceRepository = priceRepository;
         this.adminPriceRepositoryImpl = adminPriceRepositoryImpl;
-        this.adminPriceLabelUpdateEventHandler = adminPriceLabelUpdateEventHandler;
-        this.adminPriceLabelUpdateEventHubHandler = adminPriceLabelUpdateEventHubHandler;
-    }
+       }
 
     @Override
     public MessageResponse updateLabelType(final String productId, final String labelType) {
