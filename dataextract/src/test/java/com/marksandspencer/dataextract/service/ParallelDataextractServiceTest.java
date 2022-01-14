@@ -4,8 +4,11 @@ import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
+import com.marksandspencer.utils.serverless.domain.ContainerResource;
 import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
+import io.kubernetes.client.openapi.models.V1PodSecurityContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -24,7 +27,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PRO
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Matchers.any;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -39,6 +42,9 @@ public class ParallelDataextractServiceTest {
 
     @Mock
     private DataExtractHelper dataExtractHelper;
+
+    @Mock
+    private KubernetesParameters kubernetesParameters;
 
     @Mock
     private KubernetesPodService kubernetesPodService;
@@ -84,6 +90,8 @@ public class ParallelDataextractServiceTest {
 
         mockCommonBehaviour();
 
+        mockKubernetesParameters();
+
         mockNeedNewExtractTrue();
 
         whenExtractData();
@@ -92,7 +100,6 @@ public class ParallelDataextractServiceTest {
 
         MDC.remove(X_TRANSACTION_ID);
     }
-
 
     @Test
     public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() {
@@ -135,6 +142,7 @@ public class ParallelDataextractServiceTest {
         givenPriceRequest();
 
         mockCommonBehaviour();
+        mockKubernetesParameters();
 
         mockNeedNewExtractFalse();
 
@@ -155,6 +163,20 @@ public class ParallelDataextractServiceTest {
         when(statusHelper.setExtractionStatusByUrl(any(), any(), any(DataExtractStatus.class), any())).thenReturn(dataExtractStatus);
         dataExtractStatus.setId(statusId);
         when(dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), transactionId)).thenReturn(new DataExtractVariables());
+    }
+
+    private void mockKubernetesParameters() {
+        when(kubernetesParameters.getConfigFileName()).thenReturn("");
+        when(kubernetesParameters.getPodName()).thenReturn("");
+        when(kubernetesParameters.getNamespace()).thenReturn("");
+        when(kubernetesParameters.getService()).thenReturn("");
+        when(kubernetesParameters.getImage()).thenReturn("");
+        when(kubernetesParameters.getConfigFileLocation()).thenReturn("");
+        when(kubernetesParameters.getResourceRequest()).thenReturn(new ContainerResource("", ""));
+        when(kubernetesParameters.getResourceLimit()).thenReturn(new ContainerResource("", ""));
+        when(kubernetesParameters.getV1PodSecurityContext()).thenReturn(new V1PodSecurityContext());
+
+
     }
 
     private void mockNeedNewExtractTrue() {
