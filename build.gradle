@@ -91,6 +91,8 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         implementation "org.springframework.boot:spring-boot-starter-actuator"
         implementation "org.springframework.boot:spring-boot-starter-validation"
         implementation "org.springframework.boot:spring-boot-starter-web"
+        implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.0'
+
 
         testImplementation("org.springframework.boot:spring-boot-starter-test") {
             exclude group: "com.vaadin.external.google", module: "android-json"

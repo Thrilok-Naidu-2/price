@@ -39,7 +39,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 @EnableCaching
 @EnableSpringDataWebSupport
 @Order(0)
-@ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.kafkaeventhub", "com.marksandspencer.utils.enumconverters" })
+@ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.utils.enumconverters" })
 public class ApplicationConfig implements WebMvcConfigurer {
 
 	/**
@@ -51,17 +51,11 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.wholesalePriceCollectionName}")
 	private String wholesalePriceCollectionName;
 
-	@Value("${kafka.sendAdminPriceLabelChangeEvent}")
-	private boolean sendAdminPriceLabelChangeEvent;
-
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
 	@Value("${price.uuid.key:x-transaction-id}")
 	private String appUuidKey;
-
-	@Value("${spring.data.mongodb.kafkaEventHistoryCollectionName}")
-	private String kafkaEventHistoryCollectionName;
 
 	@Override
 	public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
@@ -127,11 +121,5 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return wholesalePriceCollectionName;
 	}
 
-	public boolean isSendAdminPriceLabelChangeEvent() {
-		return sendAdminPriceLabelChangeEvent;
-	}
 
-	public String getKafkaEventHistoryCollectionName() {
-		return kafkaEventHistoryCollectionName;
-	}
 }

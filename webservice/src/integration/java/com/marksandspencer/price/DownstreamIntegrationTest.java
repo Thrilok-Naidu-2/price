@@ -6,8 +6,6 @@ import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
-import com.marksandspencer.price.domain.event.AdminPriceLabelUpdateEvent;
-import com.marksandspencer.price.domain.event.EventType;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
@@ -33,11 +31,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.kafka.support.serializer.JsonSerializer;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -45,7 +41,6 @@ import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static java.util.Arrays.asList;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -162,27 +157,12 @@ public class DownstreamIntegrationTest {
 
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-	private static final String EVENT_URL = "/api/prices/v1/admin/labelType";
-
 	private static final String BODY_POST_CURRENT_RETAIL_PRICE = "{\"productIds\": [ \"214234234\" ]}";
 
 	private static final String TEST_LEVEL = "STORE";
 
 
-	@BeforeAll
-	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("kafka.bootstrap-server", embeddedKafkaBroker.getBrokersAsString());
-		Map<String, Object> props = new HashMap<>();
-		props.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG,
-				embeddedKafkaBroker.getBrokersAsString());
-		props.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG,
-				StringSerializer.class);
-		props.put(ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG,
-				JsonSerializer.class);
-		props.put(ProducerConfig.ACKS_CONFIG, "all");
 
-		kafkaProducer = new KafkaProducer<>(props);
-	}
 
 	/**
 	 * Pre-test method to prepare the database for the tests.
@@ -218,15 +198,7 @@ public class DownstreamIntegrationTest {
 		}
 	}
 
-	private AdminPriceLabelUpdateEvent buildAdminPriceLabelUpdateEvent() {
-		AdminPriceLabelUpdateEvent adminPriceLabelUpdateEvent = new AdminPriceLabelUpdateEvent();
-		adminPriceLabelUpdateEvent.setEventId("id1");
-		adminPriceLabelUpdateEvent.setEventTime(Instant.now());
-		adminPriceLabelUpdateEvent.setEventType(EventType.UPDATE.toString());
-		adminPriceLabelUpdateEvent.setEventMessages(asList(new AdminPriceLabelUpdateEvent.EventMessage("1234", "J")));
-		adminPriceLabelUpdateEvent.setEventUrl(EVENT_URL);
-		return adminPriceLabelUpdateEvent;
-	}
+
 
 	@Test
 	public void getsPriceById() {
