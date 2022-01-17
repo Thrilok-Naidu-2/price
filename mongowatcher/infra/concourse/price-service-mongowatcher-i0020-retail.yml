@@ -1,393 +1,501 @@
+groups:
+  - jobs:
+      - deploy-to-kube-dev
+      - deploy-to-kube-stage
+      - deploy-to-kube-prod
+    name: deployment
+  - jobs:
+      - newrelic-terraform-dev
+      - newrelic-terraform-stage
+      - newrelic-terraform-prod
+    name: terraform
 jobs:
-  - name: deploy-to-kube-dev
-    on_failure:
-      try:
-        do:
-          - params:
-              text: Job $BUILD_JOB_NAME Failed on pipeline $BUILD_PIPELINE_NAME. [Click
-                here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME)
-                for details!
-              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            put: teams-pipeline-alert
-          - config:
-              container_limits: {}
-              inputs:
-                - name: git-whisks-repo
-                - name: git-repo
-                - name: metadata
-                - name: docker-tag
-              params:
-                ID_PATH: JIRA_ID.txt
-                JIRA_PWD: ((access/user/jira.password))
-                JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
-                JIRA_USER: ((access/user/jira.username))
-              platform: linux
-              run:
-                args:
-                  - -c
-                  - |
-                    sh infra/concourse/utils/scripts/jira-add-comment.sh "Deployment to the Kubernetes dev Cluster Failed version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
-                dir: git-whisks-repo
-                path: sh
-            image: docker-helm-bash
-            task: add-jira-comment
-    on_success:
-      try:
-        do:
-          - config:
-              container_limits: {}
-              inputs:
-                - name: git-whisks-repo
-                - name: git-repo
-                - name: metadata
-                - name: docker-tag
-              params:
-                ID_PATH: JIRA_ID.txt
-                JIRA_PWD: ((access/user/jira.password))
-                JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
-                JIRA_USER: ((access/user/jira.username))
-              platform: linux
-              run:
-                args:
-                  - -c
-                  - |
-                    sh infra/concourse/utils/scripts/jira-add-comment.sh "Success in deploying to kubernetes dev cluster version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
-                dir: git-whisks-repo
-                path: sh
-            image: docker-helm-bash
-            task: add-jira-comment
-    plan:
-      - in_parallel:
-          steps:
-            - get: deployed-dev-version
-              trigger: true
-            - get: git-repo
-            - get: metadata
-            - get: docker-helm-bash
-            - get: git-whisks-repo
+- name: deploy-to-kube-dev
+  on_failure:
+    try:
+      do:
+      - params:
+          text: Job $BUILD_JOB_NAME Failed on pipeline $BUILD_PIPELINE_NAME. [Click
+            here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME)
+            for details!
+          title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+        put: teams-pipeline-alert
       - config:
           container_limits: {}
           inputs:
-            - name: deployed-dev-version
-          outputs:
-            - name: docker-tag
+          - name: git-whisks-repo
+          - name: git-repo
+          - name: metadata
+          - name: docker-tag
+          params:
+            ID_PATH: JIRA_ID.txt
+            JIRA_PWD: ((access/user/jira.password))
+            JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
+            JIRA_USER: ((access/user/jira.username))
           platform: linux
           run:
             args:
-              - -ec
-              - "DOCKER_TAG_NAME=$(grep -v \"^$\" deployed-versions/dev.txt | tail -n
-          1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")\n echo $DOCKER_TAG_NAME \n echo $DOCKER_TAG_NAME
-          > ../../docker-tag/version\n"
-            dir: deployed-dev-version/mongowatcher
+            - -c
+            - |
+              sh infra/concourse/utils/scripts/jira-add-comment.sh "Deployment to the Kubernetes dev Cluster Failed version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
+            dir: git-whisks-repo
             path: sh
         image: docker-helm-bash
-        task: lookup-tag
-      - in_parallel:
-          steps:
-            - config:
-                container_limits: {}
-                inputs:
-                  - name: git-whisks-repo
-                  - name: docker-tag
-                platform: linux
-                run:
-                  args:
-                    - -c
-                    - git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i docker-tag/version
-                      -r price-service-mongowatcher-i0020-retail-dev -c common-helm -s 'subChart/price-service'
-                      -d 'values/price-service/mongowatcher-i0020-retail' -v dev -e staging -f
-                      price-service-mongowatcher-i0020-retail -m mongowatcher -k $NEXUS_SECRET -a "$APPLICATION_CREDENTIAL"
-                      -j "$(cat git-whisks-repo/infra/helm/common-helm/values/price-service/mongowatcher-i0020-retail/deployment.yaml)"
-                      -l v2 -n esi-dev
-                  path: bash
-              image: docker-helm-bash
-              params:
-                APPLICATION_CREDENTIAL: ((service/price-service/mongowatcher-credentials))
-                KUBECONFIG_SECRET: ((kubernetes/v2/dev/esi-dev))
-                NEXUS_SECRET: ((access/user/enterprise-services-botman.personal_access_token))
-              task: deploy-to-cluster-v2
-              timeout: 10m
-  - name: deploy-to-kube-stage
-    on_failure:
-      try:
-        do:
-          - params:
-              text: Job $BUILD_JOB_NAME Failed on pipeline $BUILD_PIPELINE_NAME. [Click
-                here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME)
-                for details!
-              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            put: teams-pipeline-alert
-          - config:
-              container_limits: {}
-              inputs:
-                - name: git-whisks-repo
-                - name: git-repo
-                - name: metadata
-                - name: docker-tag
-              params:
-                ID_PATH: JIRA_ID.txt
-                JIRA_PWD: ((access/user/jira.password))
-                JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
-                JIRA_USER: ((access/user/jira.username))
-              platform: linux
-              run:
-                args:
-                  - -c
-                  - |
-                    sh infra/concourse/utils/scripts/jira-add-comment.sh "Deployment to the Kubernetes stage Cluster Failed version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
-                dir: git-whisks-repo
-                path: sh
-            image: docker-helm-bash
-            task: add-jira-comment
-    on_success:
-      try:
-        do:
-          - config:
-              container_limits: {}
-              inputs:
-                - name: git-whisks-repo
-                - name: git-repo
-                - name: metadata
-                - name: docker-tag
-              params:
-                ID_PATH: JIRA_ID.txt
-                JIRA_PWD: ((access/user/jira.password))
-                JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
-                JIRA_USER: ((access/user/jira.username))
-              platform: linux
-              run:
-                args:
-                  - -c
-                  - |
-                    sh infra/concourse/utils/scripts/jira-add-comment.sh "Success in deploying to kubernetes stage cluster version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
-                dir: git-whisks-repo
-                path: sh
-            image: docker-helm-bash
-            task: add-jira-comment
-    plan:
-      - in_parallel:
-          steps:
-            - get: deployed-stage-version
-              trigger: true
-            - get: git-repo
-            - get: metadata
-            - get: docker-helm-bash
-            - get: git-whisks-repo
+        task: add-jira-comment
+  on_success:
+    try:
+      do:
       - config:
           container_limits: {}
           inputs:
-            - name: deployed-stage-version
-          outputs:
-            - name: docker-tag
+          - name: git-whisks-repo
+          - name: git-repo
+          - name: metadata
+          - name: docker-tag
+          params:
+            ID_PATH: JIRA_ID.txt
+            JIRA_PWD: ((access/user/jira.password))
+            JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
+            JIRA_USER: ((access/user/jira.username))
           platform: linux
           run:
             args:
-              - -ec
-              - "DOCKER_TAG_NAME=$(grep -v \"^$\" deployed-versions/stage.txt | tail -n
-          1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")\n echo $DOCKER_TAG_NAME \n echo $DOCKER_TAG_NAME
-          > ../../docker-tag/version\n"
-            dir: deployed-stage-version/mongowatcher
+            - -c
+            - |
+              sh infra/concourse/utils/scripts/jira-add-comment.sh "Success in deploying to kubernetes dev cluster version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
+            dir: git-whisks-repo
             path: sh
         image: docker-helm-bash
-        task: lookup-tag
-      - in_parallel:
-          steps:
-            - config:
-                container_limits: {}
-                inputs:
-                  - name: git-whisks-repo
-                  - name: docker-tag
-                platform: linux
-                run:
-                  args:
-                    - -c
-                    - git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i docker-tag/version
-                      -r price-service-mongowatcher-i0020-retail-stage -c common-helm -s 'subChart/price-service'
-                      -d 'values/price-service/mongowatcher-i0020-retail' -v stage -e staging -f
-                      price-service-mongowatcher-i0020-retail -m mongowatcher -k $NEXUS_SECRET -a "$APPLICATION_CREDENTIAL"
-                      -j "$(cat git-whisks-repo/infra/helm/common-helm/values/price-service/mongowatcher-i0020-retail/deployment.yaml)"
-                      -l v2 -n esi-stage
-                  path: bash
-              image: docker-helm-bash
-              params:
-                APPLICATION_CREDENTIAL: ((service/price-service/mongowatcher-credentials))
-                KUBECONFIG_SECRET: ((kubernetes/v2/stage/esi-stage))
-                NEXUS_SECRET: ((access/user/enterprise-services-botman.personal_access_token))
-              task: deploy-to-cluster-v2
-              timeout: 10m
-  - name: deploy-to-kube-prod
-    on_failure:
-      try:
-        do:
-          - params:
-              text: Job $BUILD_JOB_NAME Failed on pipeline $BUILD_PIPELINE_NAME. [Click
-                here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME)
-                for details!
-              title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
-            put: teams-pipeline-alert
-          - config:
-              container_limits: {}
-              inputs:
-                - name: git-whisks-repo
-                - name: git-repo
-                - name: metadata
-                - name: docker-tag
-              params:
-                ID_PATH: JIRA_ID.txt
-                JIRA_PWD: ((access/user/jira.password))
-                JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
-                JIRA_USER: ((access/user/jira.username))
-              platform: linux
-              run:
-                args:
-                  - -c
-                  - |
-                    sh infra/concourse/utils/scripts/jira-add-comment.sh "Deployment to the Kubernetes prod Cluster Failed version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
-                dir: git-whisks-repo
-                path: sh
-            image: docker-helm-bash
-            task: add-jira-comment
-    on_success:
-      try:
-        do:
-          - config:
-              container_limits: {}
-              inputs:
-                - name: git-whisks-repo
-                - name: git-repo
-                - name: metadata
-                - name: docker-tag
-              params:
-                ID_PATH: JIRA_ID.txt
-                JIRA_PWD: ((access/user/jira.password))
-                JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
-                JIRA_USER: ((access/user/jira.username))
-              platform: linux
-              run:
-                args:
-                  - -c
-                  - |
-                    sh infra/concourse/utils/scripts/jira-add-comment.sh "Success in deploying to kubernetes prod cluster version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
-                dir: git-whisks-repo
-                path: sh
-            image: docker-helm-bash
-            task: add-jira-comment
-    plan:
-      - in_parallel:
-          steps:
-            - get: deployed-prod-version
-              trigger: true
-            - get: git-repo
-            - get: metadata
-            - get: docker-helm-bash
-            - get: git-whisks-repo
+        task: add-jira-comment
+  plan:
+  - in_parallel:
+      steps:
+      - get: deployed-dev-version
+        trigger: true
+      - get: git-repo
+      - get: metadata
+      - get: docker-helm-bash
+      - get: git-whisks-repo
+  - config:
+      container_limits: {}
+      inputs:
+      - name: deployed-dev-version
+      outputs:
+      - name: docker-tag
+      platform: linux
+      run:
+        args:
+        - -ec
+        - "DOCKER_TAG_NAME=$(grep -v \"^$\" deployed-versions/dev.txt | tail -n 1
+          | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")\n echo $DOCKER_TAG_NAME \n echo $DOCKER_TAG_NAME
+          > ../../docker-tag/version\n"
+        dir: deployed-dev-version/mongowatcher
+        path: sh
+    image: docker-helm-bash
+    task: lookup-tag
+  - in_parallel:
+      steps:
       - config:
           container_limits: {}
           inputs:
-            - name: deployed-prod-version
-          outputs:
-            - name: docker-tag
+          - name: git-whisks-repo
+          - name: docker-tag
           platform: linux
           run:
             args:
-              - -ec
-              - "DOCKER_TAG_NAME=$(grep -v \"^$\" deployed-versions/prod.txt | tail -n
-          1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")\n echo $DOCKER_TAG_NAME \n echo $DOCKER_TAG_NAME
-          > ../../docker-tag/version\n"
-            dir: deployed-prod-version/mongowatcher
+            - -c
+            - git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i docker-tag/version
+              -r price-service-mongowatcher-i0020-retail-dev -c common-helm -s 'subChart/price-service'
+              -d 'values/price-service/mongowatcher-i0020-retail' -v dev -e staging
+              -f price-service-mongowatcher-i0020-retail -m mongowatcher -k $NEXUS_SECRET
+              -a "$APPLICATION_CREDENTIAL" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/price-service/mongowatcher-i0020-retail/deployment.yaml)"
+              -l v2 -n esi-dev
+            path: bash
+        image: docker-helm-bash
+        params:
+          APPLICATION_CREDENTIAL: ((service/price-service/mongowatcher-credentials))
+          KUBECONFIG_SECRET: ((kubernetes/v2/dev/esi-dev))
+          NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
+        task: deploy-to-cluster-v2
+        timeout: 10m
+- name: deploy-to-kube-stage
+  on_failure:
+    try:
+      do:
+      - params:
+          text: Job $BUILD_JOB_NAME Failed on pipeline $BUILD_PIPELINE_NAME. [Click
+            here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME)
+            for details!
+          title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+        put: teams-pipeline-alert
+      - config:
+          container_limits: {}
+          inputs:
+          - name: git-whisks-repo
+          - name: git-repo
+          - name: metadata
+          - name: docker-tag
+          params:
+            ID_PATH: JIRA_ID.txt
+            JIRA_PWD: ((access/user/jira.password))
+            JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
+            JIRA_USER: ((access/user/jira.username))
+          platform: linux
+          run:
+            args:
+            - -c
+            - |
+              sh infra/concourse/utils/scripts/jira-add-comment.sh "Deployment to the Kubernetes stage Cluster Failed version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
+            dir: git-whisks-repo
             path: sh
         image: docker-helm-bash
-        task: lookup-tag
-      - in_parallel:
-          steps:
-            - config:
-                container_limits: {}
-                inputs:
-                  - name: git-whisks-repo
-                  - name: docker-tag
-                platform: linux
-                run:
-                  args:
-                    - -c
-                    - git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i docker-tag/version
-                      -r price-service-mongowatcher-i0020-retail-prod -c common-helm -s 'subChart/price-service'
-                      -d 'values/price-service/mongowatcher-i0020-retail' -v prod -e staging -f
-                      price-service-mongowatcher-i0020-retail -m mongowatcher -k $NEXUS_SECRET -a "$APPLICATION_CREDENTIAL"
-                      -j "$(cat git-whisks-repo/infra/helm/common-helm/values/price-service/mongowatcher-i0020-retail/deployment.yaml)"
-                      -l v2 -n esi-prod
-                  path: bash
-              image: docker-helm-bash
+        task: add-jira-comment
+  on_success:
+    try:
+      do:
+      - config:
+          container_limits: {}
+          inputs:
+          - name: git-whisks-repo
+          - name: git-repo
+          - name: metadata
+          - name: docker-tag
+          params:
+            ID_PATH: JIRA_ID.txt
+            JIRA_PWD: ((access/user/jira.password))
+            JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
+            JIRA_USER: ((access/user/jira.username))
+          platform: linux
+          run:
+            args:
+            - -c
+            - |
+              sh infra/concourse/utils/scripts/jira-add-comment.sh "Success in deploying to kubernetes stage cluster version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
+            dir: git-whisks-repo
+            path: sh
+        image: docker-helm-bash
+        task: add-jira-comment
+  plan:
+  - in_parallel:
+      steps:
+      - get: deployed-stage-version
+        trigger: true
+      - get: git-repo
+      - get: metadata
+      - get: docker-helm-bash
+      - get: git-whisks-repo
+  - config:
+      container_limits: {}
+      inputs:
+      - name: deployed-stage-version
+      outputs:
+      - name: docker-tag
+      platform: linux
+      run:
+        args:
+        - -ec
+        - "DOCKER_TAG_NAME=$(grep -v \"^$\" deployed-versions/stage.txt | tail -n
+          1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")\n echo $DOCKER_TAG_NAME \n echo $DOCKER_TAG_NAME
+          > ../../docker-tag/version\n"
+        dir: deployed-stage-version/mongowatcher
+        path: sh
+    image: docker-helm-bash
+    task: lookup-tag
+  - in_parallel:
+      steps:
+      - config:
+          container_limits: {}
+          inputs:
+          - name: git-whisks-repo
+          - name: docker-tag
+          platform: linux
+          run:
+            args:
+            - -c
+            - git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i docker-tag/version
+              -r price-service-mongowatcher-i0020-retail-stage -c common-helm -s 'subChart/price-service'
+              -d 'values/price-service/mongowatcher-i0020-retail' -v stage -e staging
+              -f price-service-mongowatcher-i0020-retail -m mongowatcher -k $NEXUS_SECRET
+              -a "$APPLICATION_CREDENTIAL" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/price-service/mongowatcher-i0020-retail/deployment.yaml)"
+              -l v2 -n esi-stage
+            path: bash
+        image: docker-helm-bash
+        params:
+          APPLICATION_CREDENTIAL: ((service/price-service/mongowatcher-credentials))
+          KUBECONFIG_SECRET: ((kubernetes/v2/stage/esi-stage))
+          NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
+        task: deploy-to-cluster-v2
+        timeout: 10m
+- name: deploy-to-kube-prod
+  on_failure:
+    try:
+      do:
+      - params:
+          text: Job $BUILD_JOB_NAME Failed on pipeline $BUILD_PIPELINE_NAME. [Click
+            here]($ATC_EXTERNAL_URL/teams/mainframe-services/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME)
+            for details!
+          title: $BUILD_PIPELINE_NAME - $BUILD_JOB_NAME - FAIL
+        put: teams-pipeline-alert
+      - config:
+          container_limits: {}
+          inputs:
+          - name: git-whisks-repo
+          - name: git-repo
+          - name: metadata
+          - name: docker-tag
+          params:
+            ID_PATH: JIRA_ID.txt
+            JIRA_PWD: ((access/user/jira.password))
+            JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
+            JIRA_USER: ((access/user/jira.username))
+          platform: linux
+          run:
+            args:
+            - -c
+            - |
+              sh infra/concourse/utils/scripts/jira-add-comment.sh "Deployment to the Kubernetes prod Cluster Failed version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
+            dir: git-whisks-repo
+            path: sh
+        image: docker-helm-bash
+        task: add-jira-comment
+  on_success:
+    try:
+      do:
+      - config:
+          container_limits: {}
+          inputs:
+          - name: git-whisks-repo
+          - name: git-repo
+          - name: metadata
+          - name: docker-tag
+          params:
+            ID_PATH: JIRA_ID.txt
+            JIRA_PWD: ((access/user/jira.password))
+            JIRA_URL: https://jira.marksandspencer.app/rest/api/2/issue
+            JIRA_USER: ((access/user/jira.username))
+          platform: linux
+          run:
+            args:
+            - -c
+            - |
+              sh infra/concourse/utils/scripts/jira-add-comment.sh "Success in deploying to kubernetes prod cluster version: `cat ../docker-tag/version` - `(cat ../metadata/build-pipeline-name)` on `(cat ../metadata/build-job-name)` job. `(cat ../metadata/atc-external-url)`/teams/mainframe-services/pipelines/`(cat ../metadata/build-pipeline-name)`/jobs/`(cat ../metadata/build-job-name)`/builds/`(cat ../metadata/build-name)` for details!" "`(cat ../git-repo/JIRA_ID.txt)`"
+            dir: git-whisks-repo
+            path: sh
+        image: docker-helm-bash
+        task: add-jira-comment
+  plan:
+  - in_parallel:
+      steps:
+      - get: deployed-prod-version
+        trigger: true
+      - get: git-repo
+      - get: metadata
+      - get: docker-helm-bash
+      - get: git-whisks-repo
+  - config:
+      container_limits: {}
+      inputs:
+      - name: deployed-prod-version
+      outputs:
+      - name: docker-tag
+      platform: linux
+      run:
+        args:
+        - -ec
+        - "DOCKER_TAG_NAME=$(grep -v \"^$\" deployed-versions/prod.txt | tail -n 1
+          | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")\n echo $DOCKER_TAG_NAME \n echo $DOCKER_TAG_NAME
+          > ../../docker-tag/version\n"
+        dir: deployed-prod-version/mongowatcher
+        path: sh
+    image: docker-helm-bash
+    task: lookup-tag
+  - in_parallel:
+      steps:
+      - config:
+          container_limits: {}
+          inputs:
+          - name: git-whisks-repo
+          - name: docker-tag
+          platform: linux
+          run:
+            args:
+            - -c
+            - git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i docker-tag/version
+              -r price-service-mongowatcher-i0020-retail-prod -c common-helm -s 'subChart/price-service'
+              -d 'values/price-service/mongowatcher-i0020-retail' -v prod -e staging
+              -f price-service-mongowatcher-i0020-retail -m mongowatcher -k $NEXUS_SECRET
+              -a "$APPLICATION_CREDENTIAL" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/price-service/mongowatcher-i0020-retail/deployment.yaml)"
+              -l v2 -n esi-prod
+            path: bash
+        image: docker-helm-bash
+        params:
+          APPLICATION_CREDENTIAL: ((service/price-service/mongowatcher-credentials))
+          KUBECONFIG_SECRET: ((kubernetes/v2/prod/esi-prod))
+          NEXUS_SECRET: ((access/user/Y3344667-yaccount.password))
+        task: deploy-to-cluster-v2
+        timeout: 10m
+- name: newrelic-terraform-dev
+  plan:
+    - in_parallel:
+        steps:
+          - get: git-repo-infra
+            trigger: true
+          - get: docker-terraform
+    - in_parallel:
+        steps:
+          - config:
+              inputs:
+                - name: git-repo-infra
               params:
-                APPLICATION_CREDENTIAL: ((service/price-service/mongowatcher-credentials))
-                KUBECONFIG_SECRET: ((kubernetes/v2/prod/esi-prod))
-                NEXUS_SECRET: ((access/user/enterprise-services-botman.personal_access_token))
-              task: deploy-to-cluster-v2
-              timeout: 10m
+                ARM_SAS_TOKEN: ((infrastructure/new-relic/dev.ARM_SAS_TOKEN))
+                JIRA_AUTH: ((infrastructure/new-relic/dev.JIRA_AUTH))
+                NEW_RELIC_ACCOUNT_ID: ((infrastructure/new-relic/dev.NEW_RELIC_ACCOUNT_ID))
+                NEW_RELIC_API_KEY: ((infrastructure/new-relic/dev.REST_API_KEY))
+                PAGERDUTY_TOKEN: ((infrastructure/new-relic/dev.PAGERDUTY_TOKEN))
+              platform: linux
+              run:
+                args:
+                  - -c
+                  - sh infra/newRelic/tf_newrelic.sh price-service mongowatcher dev
+                dir: git-repo-infra
+                path: sh
+            image: docker-terraform
+            task: creating-alerts-and-dashboards
+- name: newrelic-terraform-stage
+  plan:
+    - in_parallel:
+        steps:
+          - get: git-repo-infra
+            passed:
+              - newrelic-terraform-dev
+          - get: docker-terraform
+    - in_parallel:
+        steps:
+          - config:
+              inputs:
+                - name: git-repo-infra
+              params:
+                ARM_SAS_TOKEN: ((infrastructure/new-relic/stage.ARM_SAS_TOKEN))
+                JIRA_AUTH: ((infrastructure/new-relic/stage.JIRA_AUTH))
+                NEW_RELIC_ACCOUNT_ID: ((infrastructure/new-relic/stage.NEW_RELIC_ACCOUNT_ID))
+                NEW_RELIC_API_KEY: ((infrastructure/new-relic/stage.REST_API_KEY))
+                PAGERDUTY_TOKEN: ((infrastructure/new-relic/stage.PAGERDUTY_TOKEN))
+              platform: linux
+              run:
+                args:
+                  - -c
+                  - sh infra/newRelic/tf_newrelic.sh price-service mongowatcher stage
+                dir: git-repo-infra
+                path: sh
+            image: docker-terraform
+            task: creating-alerts-and-dashboards
+- name: newrelic-terraform-prod
+  plan:
+    - in_parallel:
+        steps:
+          - get: git-repo-infra
+            passed:
+              - newrelic-terraform-stage
+          - get: docker-terraform
+    - in_parallel:
+        steps:
+          - config:
+              inputs:
+                - name: git-repo-infra
+              params:
+                ARM_SAS_TOKEN: ((infrastructure/new-relic/prod.ARM_SAS_TOKEN))
+                JIRA_AUTH: ((infrastructure/new-relic/prod.JIRA_AUTH))
+                NEW_RELIC_ACCOUNT_ID: ((infrastructure/new-relic/prod.NEW_RELIC_ACCOUNT_ID))
+                NEW_RELIC_API_KEY: ((infrastructure/new-relic/prod.REST_API_KEY))
+                PAGERDUTY_TOKEN: ((infrastructure/new-relic/prod.PAGERDUTY_TOKEN))
+              platform: linux
+              run:
+                args:
+                  - -c
+                  - sh infra/newRelic/tf_newrelic.sh price-service mongowatcher prod
+                dir: git-repo-infra
+                path: sh
+            image: docker-terraform
+            task: creating-alerts-and-dashboards
 resource_types:
-  - name: build-metadata
-    source:
-      repository: mastertinner/build-metadata-resource
-    type: docker-image
-  - name: teams-notification
-    source:
-      repository: navicore/teams-notification-resource
-      tag: latest
-    type: docker-image
+- name: build-metadata
+  source:
+    repository: mastertinner/build-metadata-resource
+  type: docker-image
+- name: teams-notification
+  source:
+    repository: navicore/teams-notification-resource
+    tag: latest
+  type: docker-image
 resources:
-  - name: deployed-prod-version
-    source:
-      branch: master
-      password: x-oauth-basic
-      paths:
-        - mongowatcher/deployed-versions/prod.txt
-      uri: https://github.com/DigitalInnovation/price-service.git
-      username: ((access/user/Y3344667-yaccount.token))
-    type: git
-  - name: deployed-stage-version
-    source:
-      branch: master
-      password: x-oauth-basic
-      paths:
-        - mongowatcher/deployed-versions/stage.txt
-      uri: https://github.com/DigitalInnovation/price-service.git
-      username: ((access/user/Y3344667-yaccount.token))
-    type: git
-  - name: deployed-dev-version
-    source:
-      branch: master
-      password: x-oauth-basic
-      paths:
-        - mongowatcher/deployed-versions/dev.txt
-      uri: https://github.com/DigitalInnovation/price-service.git
-      username: ((access/user/Y3344667-yaccount.token))
-    type: git
-  - name: docker-helm-bash
-    source:
-      password: ((access/user/enterprise-services-botman.personal_access_token))
-      repository: ((infrastructure/nexus.REGISTRY_URL))/build-infra/helm-bash
-      tag: ((infrastructure/concourse.HELM_BASH_IMAGE_TAG))
-      username: ((access/user/enterprise-services-botman.username))
-    type: docker-image
-  - name: git-repo
-    source:
-      branch: master
-      password: x-oauth-basic
-      paths:
-        - mongowatcher/**
-      uri: https://github.com/DigitalInnovation/price-service.git
-      username: ((access/user/Y3344667-yaccount.token))
-    type: git
-  - name: git-whisks-repo
-    source:
-      branch: master
-      password: x-oauth-basic
-      uri: https://github.com/DigitalInnovation/service-whisks.git
-      username: ((access/user/Y3344667-yaccount.token))
-    type: git
-  - name: metadata
-    source: null
-    type: build-metadata
-  - name: teams-pipeline-alert
-    source:
-      url: https://outlook.office.com/webhook/0a2d2b5b-b674-4c36-ac86-d52282efdc2a@bd5c6713-7399-4b31-be79-78f2d078e543/IncomingWebhook/3c17406d204c406ea1a252546a8d495e/05909f7d-f749-4bd9-bc13-b0cc3537d0d7
-    type: teams-notification
+- name: deployed-dev-version
+  source:
+    branch: master
+    password: x-oauth-basic
+    paths:
+    - mongowatcher/deployed-versions/dev.txt
+    uri: https://github.com/DigitalInnovation/price-service.git
+    username: ((access/user/Y3344667-yaccount.token))
+  type: git
+- name: deployed-prod-version
+  source:
+    branch: master
+    password: x-oauth-basic
+    paths:
+    - mongowatcher/deployed-versions/prod.txt
+    uri: https://github.com/DigitalInnovation/price-service.git
+    username: ((access/user/Y3344667-yaccount.token))
+  type: git
+- name: deployed-stage-version
+  source:
+    branch: master
+    password: x-oauth-basic
+    paths:
+    - mongowatcher/deployed-versions/stage.txt
+    uri: https://github.com/DigitalInnovation/price-service.git
+    username: ((access/user/Y3344667-yaccount.token))
+  type: git
+- name: docker-helm-bash
+  source:
+    password: ((access/user/Y3344667-yaccount.password))
+    repository: ((infrastructure/nexus.REGISTRY_URL))/build-infra/helm-bash
+    tag: ((infrastructure/concourse.HELM_BASH_IMAGE_TAG))
+    username: ((access/user/Y3344667-yaccount.username))
+  type: docker-image
+- name: docker-terraform
+  source:
+    repository: hashicorp/terraform
+    tag: 0.15.1
+  type: docker-image
+- name: git-repo
+  source:
+    branch: master
+    password: x-oauth-basic
+    paths:
+    - mongowatcher/**
+    uri: https://github.com/DigitalInnovation/price-service.git
+    username: ((access/user/Y3344667-yaccount.token))
+  type: git
+- name: git-whisks-repo
+  source:
+    branch: master
+    password: x-oauth-basic
+    uri: https://github.com/DigitalInnovation/service-whisks.git
+    username: ((access/user/Y3344667-yaccount.token))
+  type: git
+- name: git-repo-infra
+  source:
+    branch: master
+    password: x-oauth-basic
+    paths:
+      - infra/newRelic/**
+    uri: https://github.com/DigitalInnovation/price-service.git
+    username: ((access/user/Y3344667-yaccount.token))
+  type: git
+- name: metadata
+  source: null
+  type: build-metadata
+- name: teams-pipeline-alert
+  source:
+    url: https://outlook.office.com/webhook/0a2d2b5b-b674-4c36-ac86-d52282efdc2a@bd5c6713-7399-4b31-be79-78f2d078e543/IncomingWebhook/3c17406d204c406ea1a252546a8d495e/05909f7d-f749-4bd9-bc13-b0cc3537d0d7
+  type: teams-notification

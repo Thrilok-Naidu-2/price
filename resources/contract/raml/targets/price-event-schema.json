@@ -1,5 +1,5 @@
 {
-	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$schema": "http://json-schema.org/draft-04/schema#",
 	"type": "object",
 	"properties": {
 		"id": {
@@ -145,11 +145,6 @@
 													"description": "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 AssortmentList/UoM/UoMCondition/promotionDescription or I0165 Pricing/Article/UOM/Promotion/PromotionDescription ",
 													"type": "string"
 												},
-												"promotionDeactivationIndicator": {
-													"description": "Indicates if a promotion is deactivated . Mapped from I0020 AssortmentList/UoM/UoMCondition/Promotion or I0165 Pricing/Article/UOM/Promotion/PromotionDeactivationIndicator ",
-													"type": "string",
-													"maxLength": 1
-												},
 												"tprType": {
 													"description": "Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I0020 AssortmentList/UoM/UoMCondition/tprTypeCode . Values for eg : 0001 -ExtraFree , 0002 -GenuineTPR or I0165/Pricing/Article/UOM/Promotion/TPRtype",
 													"type": "string"
@@ -189,11 +184,71 @@
 												"conditionType"
 											]
 										}
+									},
+									"deactivatedTPRs": {
+										"description": "Used to indicate that a temporary price reduction (TPR) is deactivated. This segment will be present only when PromotionDeactivationIndicator is 'X' in I0020 AssortmentList/UoM/UoMCondition/PromotionDeactivationIndicator or I0165 Pricing/Article/UOM/Promotion/PromotionDeactivationIndicator. The UoM of the records to be considered is defined by the productID in the product service cache that defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM. This derived UoM value is used to select the records in case multiple UoMs are present",
+										"type": "array",
+										"items": {
+											"type": "object",
+											"properties": {
+												"validFrom": {
+													"description": "Valid From Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate or I0165 Pricing/Article/UOM/Promotion/ValidFromDate",
+													"type": "string",
+													"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+												},
+												"validTo": {
+													"description": "Valid To Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate or I0165 Pricing/Article/UOM/Promotion/ValidToDate",
+													"type": "string",
+													"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
+												},
+												"amount": {
+													"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency",
+													"type": "string",
+													"maxLength": 20
+												},
+												"unitQty": {
+													"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit for the currency",
+													"type": "integer"
+												},
+												"unitOfPrice": {
+													"description": "If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM",
+													"type": "string",
+													"enum": [
+														"KGM",
+														"EA",
+														"UNKNOWN",
+														"LTR"
+													]
+												},
+												"promotion": {
+													"description": "ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion or I0165 Pricing/Article/UOM/Promotion/PromoNo",
+													"type": "string"
+												},
+												"promotionDescription": {
+													"description": "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 AssortmentList/UoM/UoMCondition/promotionDescription or I0165 Pricing/Article/UOM/Promotion/PromotionDescription ",
+													"type": "string"
+												},
+												"tprType": {
+													"description": "Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I0020 AssortmentList/UoM/UoMCondition/tprTypeCode . Values for eg : 0001 -ExtraFree , 0002 -GenuineTPR or I0165/Pricing/Article/UOM/Promotion/TPRtype",
+													"type": "string"
+												},
+												"tprTypeDescription": {
+													"description": "Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by  I0020 AssortmentList/UoM/UoMCondition/tprDescription or I0165/Pricing/Article/UOM/Promotion/TPRTypeDescription ",
+													"type": "string"
+												}
+											},
+											"required": [
+												"validFrom",
+												"validTo",
+												"amount",
+												"unitQty",
+												"unitOfPrice"
+											]
+										}
 									}
 								},
 								"required": [
-									"currency",
-									"priceInfoList"
+									"currency"
 								]
 							}
 						}
