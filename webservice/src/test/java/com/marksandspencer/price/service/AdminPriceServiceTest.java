@@ -87,9 +87,6 @@ public class AdminPriceServiceTest {
         when(priceRepository.findByProductId(productId)).thenReturn(defaultPriceForAdminLabel);
         adminPriceService.updateLabelType(productId, labelType);
         defaultPriceForAdminLabel.getAdminPrice().setLabelType(labelType);
-        List<ProductAdminPriceLabel> productAdminPriceLabelList = new ArrayList<>();
-        ProductAdminPriceLabel productAdminPriceLabel = new ProductAdminPriceLabel(productId, labelType);
-        productAdminPriceLabelList.add(productAdminPriceLabel);
         verify(adminPriceRepositoryImpl, times(1)).updateAdminPrice(productId, labelType);
         assertEquals(defaultPriceForAdminLabel.getAdminPrice().getLabelType(), labelType);
         assertNotNull(defaultPriceForAdminLabel.getAdminPrice().getLastUpdatedTimeStamp());
