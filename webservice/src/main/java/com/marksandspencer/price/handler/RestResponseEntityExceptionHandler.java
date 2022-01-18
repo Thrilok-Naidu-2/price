@@ -5,7 +5,6 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.ConversionFailedException;
-import com.marksandspencer.price.exception.EventMessageHandlerException;
 
 import com.marksandspencer.price.exception.ServerException;
 import com.marksandspencer.price.exception.ValidationException;
@@ -58,13 +57,6 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
     public ResponseEntity<MessageResponse> validationExceptionHandler(final ValidationException ex) {
         String errorRef = logInfo(ex);
         return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.BAD_REQUEST);
-    }
-
-    @ExceptionHandler(EventMessageHandlerException.class)
-    public ResponseEntity<MessageResponse> eventMessageExceptionHandler(final EventMessageHandlerException ex) {
-        logWarn(ex);
-
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage()), HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @ExceptionHandler(ConversionFailedException.class)
