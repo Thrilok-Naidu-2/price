@@ -59,7 +59,7 @@ public class WholesalePriceImpl implements WholesalePriceService {
         if (priceWithoutEmptyPriceInfo == null) {
             throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
         }
-        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
+        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(priceWithoutEmptyPriceInfo);
 
         return mappedPrice;
     }
@@ -143,6 +143,7 @@ public class WholesalePriceImpl implements WholesalePriceService {
         WholesalePrice wholesalePrice = price;
         if (price != null) {
             final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
+            //todo
             logger.info("Size of hier" + priceHierarchies.size());
             for (PriceHierarchy priceHierarchy : priceHierarchies) {
                 logger.info("hier info" + priceHierarchy.getPriceByUnitOfPriceList());
@@ -207,45 +208,47 @@ public class WholesalePriceImpl implements WholesalePriceService {
     }
 
     public PriceHierarchy filterUnitOfPriceByEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
-        PriceHierarchy filteredHierarchy = new PriceHierarchy();
-        final List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
+        List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
+        //tODO
         for (PriceByUnitOfPrice priceByUnitOfPrice : unitOfPriceList) {
             logger.info("priceByUnitOfPrice" + priceByUnitOfPrice);
         }
         logger.info("unitOfPriceList size before" + unitOfPriceList.size());
         unitOfPriceList.removeIf(Objects::isNull);
         logger.info("unitOfPriceList size after" + unitOfPriceList.size());
+//        if (unitOfPriceList.isEmpty()) {
+//            priceHierarchy.setPriceByUnitOfPriceList(null);
+//        } else {
+//            priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
+//        }
         if (unitOfPriceList.isEmpty()) {
-            priceHierarchy.setPriceByUnitOfPriceList(null);
-        } else {
-            priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
+            unitOfPriceList = null;
         }
+        priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
+
         logger.info("filterUnitOfPriceByEmptyPriceInfoList" + priceHierarchy.getPriceByUnitOfPriceList());
         return priceHierarchy;
     }
 
     public PriceByUnitOfPrice filterCurrencyByEmptyPriceInfoList(final PriceByUnitOfPrice priceByUnitOfPrice) {
-        PriceByUnitOfPrice filteredPriceByUnitOfPrice = new PriceByUnitOfPrice();
+        PriceByUnitOfPrice filteredPriceByUnitOfPrice = null;
         final List<PriceByCurrency> filteredPriceByCurrency = priceByUnitOfPrice.getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
         if (filteredPriceByCurrency.isEmpty()) {
             logger.info("priceInfoList is empty");
         } else {
+            filteredPriceByUnitOfPrice = new PriceByUnitOfPrice();
             filteredPriceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrency);
-        }
-        logger.info("before");
-        logger.info("filteredPriceByCurrency" + filteredPriceByCurrency);
-        // logger.info("currency" + filteredPriceByCurrency.get(0).getCurrency());
-        //logger.info("priceInfolist" + filteredPriceByCurrency.get(0).getPriceInfoList());
-        logger.info("after");
-
-        if (filteredPriceByUnitOfPrice.getPriceByCurrency() != null) {
             filteredPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
-            logger.info("returning non null..");
-            return priceByUnitOfPrice;
-        } else {
-            logger.info("returning null..");
-            return null;
         }
+//        if (filteredPriceByUnitOfPrice.getPriceByCurrency() != null) {
+//            filteredPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
+//            logger.info("returning non null..");
+//            return priceByUnitOfPrice;
+//        } else {
+//            logger.info("returning null..");
+//            return null;
+//        }
+        return filteredPriceByUnitOfPrice;
 
     }
 
