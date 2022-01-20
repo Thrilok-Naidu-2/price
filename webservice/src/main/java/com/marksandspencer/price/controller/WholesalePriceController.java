@@ -59,11 +59,11 @@ public class WholesalePriceController {
     }
 
     @RequestMapping(value = "/v1/wholesalePrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
-    public ResponseEntity getWholesalePriceByProductIdsAndNodeId(@PathVariable  final PriceEnums.Level level,
-                                                                                       @PathVariable final String nodeId,
-                                                                                       @RequestBody final ProductIds productIds,
-                                                                                       @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-                                                                                       @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
+    public ResponseEntity getWholesalePriceByProductIdsAndNodeId(@PathVariable final PriceEnums.Level level,
+                                                                 @PathVariable final String nodeId,
+                                                                 @RequestBody final ProductIds productIds,
+                                                                 @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+                                                                 @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
         if (!priceService.isValidNodeId(nodeId, level, Constant.WHOLESALE_PRICE)) {
             return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid wholesale node ID"), HttpStatus.BAD_REQUEST);
         }
