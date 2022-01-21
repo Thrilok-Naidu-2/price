@@ -50,10 +50,13 @@ public class PriceArranger {
 
     public List<PriceInfo> mergeDeactivatedTprs(final List<PriceInfo> existingDeacticatedTprs, List<PriceInfo> newDeactivatedTprs) {
         List<PriceInfo> mergedPriceInfos = new ArrayList<>();
-        //remove duplicate promotion ids and retain only the ones from new message
-        existingDeacticatedTprs.removeIf(e -> newDeactivatedTprs.stream().anyMatch(p -> p.getPromotion().equals(e.getPromotion())));
-        mergedPriceInfos.addAll(existingDeacticatedTprs);
-        mergedPriceInfos.addAll(newDeactivatedTprs);
+
+        if (newDeactivatedTprs != null && existingDeacticatedTprs != null) {
+            //remove duplicate promotion ids and retain only the ones from new message
+            existingDeacticatedTprs.removeIf(e -> newDeactivatedTprs.stream().anyMatch(p -> p.getPromotion().equals(e.getPromotion())));
+            mergedPriceInfos.addAll(existingDeacticatedTprs);
+            mergedPriceInfos.addAll(newDeactivatedTprs);
+        }
         return mergedPriceInfos;
     }
 
