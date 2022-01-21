@@ -111,13 +111,17 @@ public class PriceServiceImpl implements PriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
         nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
+        nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
+        logger.info("nodePrices.size()" + nodePrices.size());
+        nodePrices.removeIf(Objects::isNull);
+        logger.info("nodePrices.size()" + nodePrices.size());
 
-        nodePrices.forEach(price -> {
-            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
-            if (priceWithoutEmptyPriceInfo == null) {
-                throw new NoPriceFoundException(PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID + price.getProductId() + " and node ID: " + nodeId);
-            }
-        });
+//        nodePrices.forEach(price -> {
+//            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
+//            if (priceWithoutEmptyPriceInfo == null) {
+//                throw new NoPriceFoundException(PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID + price.getProductId() + " and node ID: " + nodeId);
+//            }
+//        });
 
         List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices = new ArrayList<>();
         List<RetailPrice> prices;
@@ -138,11 +142,12 @@ public class PriceServiceImpl implements PriceService {
         return mappedPrices;
     }
 
+
     @Override
     public com.marksandspencer.price.domain.mapper.objects.current.Price getCurrentPrice(String productId, PriceEnums.Level level, String nodeId, LocalDate today) {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
         RetailPrice nodePrice = priceRetriever.getPrice(productId, nodeId);
-        filterPriceByActiveUnitOfPrice(nodePrice);
+//        filterPriceByActiveUnitOfPrice(nodePrice);
 
         if (!CommonUtils.isEmptyObject(today)) {
             nodePrice = filterPriceListByCurrentDate(nodePrice, today, today);
@@ -578,14 +583,17 @@ public class PriceServiceImpl implements PriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
         nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
-
+        nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
+        logger.info("nodePrices.size()" + nodePrices.size());
+        nodePrices.removeIf(Objects::isNull);
+        logger.info("nodePrices.size()" + nodePrices.size());
         //tODO
-        nodePrices.forEach(price -> {
-            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
-            if (priceWithoutEmptyPriceInfo == null) {
-                throw new NoPriceFoundException(PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID + price.getProductId() + " and node ID: " + nodeId);
-            }
-        });
+//        nodePrices.forEach(price -> {
+//            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
+//            if (priceWithoutEmptyPriceInfo == null) {
+//                throw new NoPriceFoundException(PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID + price.getProductId() + " and node ID: " + nodeId);
+//            }
+//        });
 
         List<RetailPrice> prices;
 
