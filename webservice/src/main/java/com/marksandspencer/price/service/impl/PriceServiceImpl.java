@@ -125,32 +125,12 @@ public class PriceServiceImpl implements PriceService {
             prices = nodePrices;
 
         } else {
-            //TODO
-//            logger.info("nodePrices size.. " + nodePrices.size());
-//            if (!nodePrices.isEmpty()) {
-//                RetailPrice retailPrice = nodePrices.get(0);
-//                for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
-//                    logger.info("nodeId " + priceHierarchy.getNodeId());
-//                    logger.info("size" + priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
-//                }
-//
-//            }
 
             prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
             logger.info("nodePrices size.. " + nodePrices.size());
-//            if (!prices.isEmpty()) {
-//                RetailPrice retailPrice = prices.get(0);
-//                for (PriceHierarchy priceHierarchy : retailPrice.getPriceHierarchies()) {
-//                    logger.info("nodeId " + priceHierarchy.getNodeId());
-//                    logger.info("size" + priceHierarchy.getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().size());
-//                }
-//
-//            }
+
         }
         logger.info("prices size.. " + prices.size());
-
-//        prices.removeIf(retailPrice -> retailPrice == null);
-        //handleNullOrEmptyRetailPriceList(prices, nodeId);
         logger.info("prices size after.. " + prices.size());
 
         prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
@@ -393,8 +373,7 @@ public class PriceServiceImpl implements PriceService {
     }
 
     public PriceHierarchy filterUnitOfPriceByEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
-        PriceHierarchy filteredHierarchy = new PriceHierarchy();
-        final List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
+        List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
         for (PriceByUnitOfPrice priceByUnitOfPrice : unitOfPriceList) {
             logger.info("priceByUnitOfPrice" + priceByUnitOfPrice);
         }
@@ -402,36 +381,24 @@ public class PriceServiceImpl implements PriceService {
         unitOfPriceList.removeIf(Objects::isNull);
         logger.info("unitOfPriceList size after" + unitOfPriceList.size());
         if (unitOfPriceList.isEmpty()) {
-            priceHierarchy.setPriceByUnitOfPriceList(null);
-        } else {
-            priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
+            unitOfPriceList = null;
         }
+        priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
         logger.info("filterUnitOfPriceByEmptyPriceInfoList" + priceHierarchy.getPriceByUnitOfPriceList());
         return priceHierarchy;
     }
 
     public PriceByUnitOfPrice filterCurrencyByEmptyPriceInfoList(final PriceByUnitOfPrice priceByUnitOfPrice) {
-        PriceByUnitOfPrice filteredPriceByUnitOfPrice = new PriceByUnitOfPrice();
+        PriceByUnitOfPrice filteredPriceByUnitOfPrice = null;
         final List<PriceByCurrency> filteredPriceByCurrency = priceByUnitOfPrice.getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
         if (filteredPriceByCurrency.isEmpty()) {
             logger.info("priceInfoList is empty");
         } else {
+            filteredPriceByUnitOfPrice = new PriceByUnitOfPrice();
             filteredPriceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrency);
-        }
-        logger.info("before");
-        logger.info("filteredPriceByCurrency" + filteredPriceByCurrency);
-        // logger.info("currency" + filteredPriceByCurrency.get(0).getCurrency());
-        //logger.info("priceInfolist" + filteredPriceByCurrency.get(0).getPriceInfoList());
-        logger.info("after");
-
-        if (filteredPriceByUnitOfPrice.getPriceByCurrency() != null) {
             filteredPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
-            logger.info("returning non null..");
-            return priceByUnitOfPrice;
-        } else {
-            logger.info("returning null..");
-            return null;
         }
+        return filteredPriceByUnitOfPrice;
 
     }
 
@@ -697,6 +664,7 @@ public class PriceServiceImpl implements PriceService {
                     .collect(Collectors.toList());
 
         } else {
+            //TODO check if one article has excption, rest works fine and what happens in previous loop
             prices = nodePrices.stream().map(price -> filterPriceListByCurrentDate(price, today, today)).collect(Collectors.toList());
             for (RetailPrice filteredPrice : prices) {
                 for (RetailPrice refPrice : nodePrices) {
