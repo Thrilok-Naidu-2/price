@@ -3,6 +3,9 @@ package com.marksandspencer.price.component.retriever;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.Price;
+import com.marksandspencer.price.domain.PriceByCurrency;
+import com.marksandspencer.price.domain.PriceByUnitOfPrice;
+import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceEnums;
@@ -11,6 +14,8 @@ import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
@@ -35,12 +40,14 @@ public abstract class PriceRetriever {
 
     protected boolean shouldGetParentHierarchyPrices;
 
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     public RetailPrice getPrice(final String productId, final String locationId) {
         final String gln = getGlnFromLocationId(locationId);
         final String nodeId = getMappedNodeId(gln);
         final RetailPrice price = repository.findByProductIdAndNodeId(productId, nodeId);
         RetailPrice filteredPrice = null;
-        if (isAvailablePrice(price)) {
+        if (isAvailablePrice(price, nodeId)) {
             filteredPrice = priceHelper.filterPriceByNodeId(price, nodeId);
         } else if (shouldGetParentHierarchyPrices) {
             filteredPrice = getParentHierarchyLevelPrice(productId, gln);
@@ -94,8 +101,25 @@ public abstract class PriceRetriever {
         return CommonUtils.isSapSiteCode(locationId) ? priceHelper.getGln(locationId) : locationId;
     }
 
-    private boolean isAvailablePrice(final Price price) {
-        return price != null;
+    private boolean isAvailablePrice(final Price price, String nodeId) {
+        boolean isPriceAvailable = false;
+        if (price != null) {
+            List<PriceHierarchy> filteredHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy -> priceHierarchy.getNodeId().equals(nodeId)).collect(Collectors.toList());
+            final List<PriceByUnitOfPrice> filteredUnitOfPriceList = filteredHierarchies.get(0).getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+            if (filteredUnitOfPriceList.size() > 1) {
+                logger.error("More than one active unit of price found");
+                throw new RuntimeException("Internal Server Error");
+            } else {
+                final List<PriceByCurrency> filteredPriceByCurrency = filteredUnitOfPriceList.get(0).getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
+                if (filteredPriceByCurrency.isEmpty()) {
+                    logger.info("priceInfoList is empty");
+                } else {
+                    isPriceAvailable = true;
+                }
+
+            }
+        }
+        return isPriceAvailable;
     }
 
     // wholesale price code
@@ -103,7 +127,7 @@ public abstract class PriceRetriever {
     public WholesalePrice getWholesalePrice(final String productId, final String nodeId) {
         final WholesalePrice wholesalePrice = wholesalePriceRepository.findByProductIdAndNodeId(productId, nodeId);
         WholesalePrice filteredPrice = null;
-        if (isAvailablePrice(wholesalePrice)) {
+        if (isAvailablePrice(wholesalePrice, nodeId)) {
             // wholesalePrice  is being passed as method argument and it gets updated in the method and the same object is used as return param
             filteredPrice = priceHelper.filterWholesalePriceByNodeId(wholesalePrice, nodeId);
         }
