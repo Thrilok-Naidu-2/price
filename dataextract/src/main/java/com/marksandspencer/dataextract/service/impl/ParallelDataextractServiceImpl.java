@@ -9,6 +9,7 @@ import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import com.marksandspencer.utils.xstream.CommonUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -94,7 +95,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     public void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
         logger.info("Starting azure client");
         DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
-        kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
+        KubernetesParameters customisedKubeParameters = getCustomisedKubeParameter(priceRequest);
+        kubernetesPodService.createKubernetesPod(dataExtractVariables, customisedKubeParameters);
         executor.execute(() -> {
             try {
                 logger.info("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
@@ -111,6 +113,18 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
                 logger.info("DataExtract pods is Running");
             }
         });
+    }
+
+    private KubernetesParameters getCustomisedKubeParameter(PriceRequest priceRequest) {
+        return new KubernetesParameters(this.kubernetesParameters.getConfigFileName(),
+                this.kubernetesParameters.getPodName() + "-n" + StringUtils.toRootLowerCase(priceRequest.getNodeId()),
+                this.kubernetesParameters.getNamespace(),
+                this.kubernetesParameters.getService(),
+                this.kubernetesParameters.getImage(),
+                this.kubernetesParameters.getConfigFileLocation(),
+                this.kubernetesParameters.getResourceRequest(),
+                this.kubernetesParameters.getResourceLimit(),
+                this.kubernetesParameters.getV1PodSecurityContext());
     }
 
 }

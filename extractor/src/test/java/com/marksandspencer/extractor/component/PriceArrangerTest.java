@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.component;
 
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.PeriodOfTimeFactory;
 import com.marksandspencer.extractor.factory.PriceInfoBuilder;
@@ -16,6 +17,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -40,6 +42,10 @@ public class PriceArrangerTest {
 
     private static PriceInfo PRICE_INFO_2020 = buildPriceInfo(PriceValues.START_OF_2020, PriceValues.END_OF_2020);
 
+    private static PriceInfo DEACTIVATED_TPR_2018 = buildDeactivatedTpr(PriceValues.START_OF_2018, PriceValues.END_OF_2018, PriceValues.PROMOTION);
+
+    private static PriceInfo DEACTIVATED_TPR_2019 = buildDeactivatedTpr(PriceValues.START_OF_2019, PriceValues.END_OF_2019, PriceValues.PROMOTION_2);
+
     private List<PriceInfo> lowPriorityPriceInfoList;
 
     private List<PriceInfo> highPriorityPriceInfoList;
@@ -62,6 +68,28 @@ public class PriceArrangerTest {
         expect(PRICE_INFO_2018, PRICE_INFO_2019);
 
         assertActualIsAsExpected();
+    }
+
+
+    @Test
+    public void shouldAddDeactivatedTprToExistingList() {
+        withLowPriorityPriceInfos(DEACTIVATED_TPR_2018);
+        withHighPriorityPriceInfos(DEACTIVATED_TPR_2019);
+
+        expect(DEACTIVATED_TPR_2018, DEACTIVATED_TPR_2019);
+
+        assertActualIsAsExpectedForDeactivatedTpr();
+    }
+
+    @Test
+    public void shouldRemoveDuplicatedDeactivatedTprFromExistingList() {
+        lowPriorityPriceInfoList = new ArrayList<>();
+        lowPriorityPriceInfoList.add(DEACTIVATED_TPR_2018);
+        withHighPriorityPriceInfos(DEACTIVATED_TPR_2018, DEACTIVATED_TPR_2019);
+
+        expect(DEACTIVATED_TPR_2018, DEACTIVATED_TPR_2019);
+
+        assertActualIsAsExpectedForDeactivatedTpr();
     }
 
     @Test
@@ -139,10 +167,25 @@ public class PriceArrangerTest {
         assertThat(actual, is(expected));
     }
 
+    private void assertActualIsAsExpectedForDeactivatedTpr() {
+        final List<PriceInfo> actual = priceArranger.mergeDeactivatedTprs(lowPriorityPriceInfoList, highPriorityPriceInfoList);
+        assertThat(actual, is(expected));
+    }
+
     private static PriceInfo buildPriceInfo(final LocalDate fromDate, final LocalDate toDate) {
         return new PriceInfoBuilder()
                 .validFrom(fromDate)
                 .validTo(toDate)
+                .build();
+    }
+
+    private static PriceInfo buildDeactivatedTpr(final LocalDate fromDate, final LocalDate toDate, String promotion) {
+        return new PriceInfoBuilder()
+                .validFrom(fromDate)
+                .validTo(toDate)
+                .conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0)
+                .priceTypeCondition(PriceEnums.ConditionType.TPR)
+                .promotion(promotion)
                 .build();
     }
 }

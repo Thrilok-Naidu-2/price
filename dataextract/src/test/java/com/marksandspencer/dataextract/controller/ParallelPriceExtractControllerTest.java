@@ -11,6 +11,8 @@ import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
 
+import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
+import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
@@ -102,6 +104,12 @@ public class ParallelPriceExtractControllerTest  {
 
     @Mock
     private PriceRequestBuilder priceRequestBuilder;
+
+    @Mock
+    private ParallelPriceQueryHelper parallelPriceQueryHelper;
+
+    @Mock
+    private PriceProcessorHelper priceProcessorHelper;
 
     @Mock
     private PriceTypeValidator priceTypeValidator;

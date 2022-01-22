@@ -22,6 +22,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Service
@@ -43,7 +44,6 @@ public class WholesalePriceImpl implements WholesalePriceService {
     }
 
 
-
     @Override
     public com.marksandspencer.price.domain.mapper.objects.Price getWholesalePrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate startDate, final LocalDate endDate) {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
@@ -53,7 +53,13 @@ public class WholesalePriceImpl implements WholesalePriceService {
         if (filteredPrice == null) {
             throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
         }
-        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(filteredPrice);
+
+        WholesalePrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(filteredPrice);
+
+        if (priceWithoutEmptyPriceInfo == null) {
+            throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+        }
+        com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(priceWithoutEmptyPriceInfo);
 
         return mappedPrice;
     }
@@ -63,7 +69,13 @@ public class WholesalePriceImpl implements WholesalePriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final List<WholesalePrice> nodePrices = priceRetriever.getWholesalePrices(productIds, nodeId);
         nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
-        List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices =  new ArrayList<>();
+        nodePrices.forEach(price -> {
+            WholesalePrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
+            if (priceWithoutEmptyPriceInfo == null) {
+                throw new NoPriceFoundException("Price could not be found for product ID: " + price.getProductId() + " and node ID: " + nodeId);
+            }
+        });
+        List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices = new ArrayList<>();
         List<WholesalePrice> prices;
         if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
             prices = nodePrices;
@@ -111,7 +123,7 @@ public class WholesalePriceImpl implements WholesalePriceService {
     }
 
     public WholesalePrice filterPriceListByDate(final WholesalePrice wholesalePrice, final LocalDate startDate, final LocalDate endDate) {
-        if ( wholesalePrice != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
+        if (wholesalePrice != null && !CommonUtils.hasEmptyObjects(startDate, endDate)) {
             wholesalePrice.getPriceHierarchies().forEach(priceHierarchy -> processPriceByUnitOfPriceList(priceHierarchy, startDate, endDate));
 
         }
@@ -119,10 +131,30 @@ public class WholesalePriceImpl implements WholesalePriceService {
     }
 
     public WholesalePrice filterPriceByActiveUnitofPrice(final WholesalePrice wholesalePrice) {
-        if ( wholesalePrice != null ) {
+        if (wholesalePrice != null) {
             final List<PriceHierarchy> priceHierarchies = wholesalePrice.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByActiveStatus(priceHierarchy)).collect(Collectors.toList());
 
             wholesalePrice.setPriceHierarchies(priceHierarchies);
+        }
+        return wholesalePrice;
+    }
+
+    private WholesalePrice filterPriceByEmptyPriceInfoList(final WholesalePrice price) {
+        WholesalePrice wholesalePrice = price;
+        if (price != null) {
+            final List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> filterUnitOfPriceByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
+            //todo
+            logger.info("Size of hier" + priceHierarchies.size());
+            for (PriceHierarchy priceHierarchy : priceHierarchies) {
+                logger.info("hier info" + priceHierarchy.getPriceByUnitOfPriceList());
+            }
+            priceHierarchies.removeIf(priceHierarchy -> priceHierarchy.getPriceByUnitOfPriceList() == null);
+            logger.info("Size of hier after" + priceHierarchies.size());
+            if (!priceHierarchies.isEmpty()) {
+                wholesalePrice.setPriceHierarchies(priceHierarchies);
+            } else {
+                wholesalePrice = null;
+            }
         }
         return wholesalePrice;
     }
@@ -165,7 +197,7 @@ public class WholesalePriceImpl implements WholesalePriceService {
     }
 
     public PriceHierarchy filterUnitOfPriceByActiveStatus(final PriceHierarchy priceHierarchy) {
-        final List<PriceByUnitOfPrice> filteredUnitOfPriceList =  priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+        final List<PriceByUnitOfPrice> filteredUnitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
         if (filteredUnitOfPriceList.size() > 1) {
             logger.error("More than one active unit of price found");
             throw new RuntimeException("Internal Server Error");
@@ -175,5 +207,49 @@ public class WholesalePriceImpl implements WholesalePriceService {
         return priceHierarchy;
     }
 
+    public PriceHierarchy filterUnitOfPriceByEmptyPriceInfoList(final PriceHierarchy priceHierarchy) {
+        List<PriceByUnitOfPrice> unitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().map(priceByUnitOfPrice -> filterCurrencyByEmptyPriceInfoList(priceByUnitOfPrice)).collect(Collectors.toList());
+        //tODO
+        for (PriceByUnitOfPrice priceByUnitOfPrice : unitOfPriceList) {
+            logger.info("priceByUnitOfPrice" + priceByUnitOfPrice);
+        }
+        logger.info("unitOfPriceList size before" + unitOfPriceList.size());
+        unitOfPriceList.removeIf(Objects::isNull);
+        logger.info("unitOfPriceList size after" + unitOfPriceList.size());
+//        if (unitOfPriceList.isEmpty()) {
+//            priceHierarchy.setPriceByUnitOfPriceList(null);
+//        } else {
+//            priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
+//        }
+        if (unitOfPriceList.isEmpty()) {
+            unitOfPriceList = null;
+        }
+        priceHierarchy.setPriceByUnitOfPriceList(unitOfPriceList);
+
+        logger.info("filterUnitOfPriceByEmptyPriceInfoList" + priceHierarchy.getPriceByUnitOfPriceList());
+        return priceHierarchy;
+    }
+
+    public PriceByUnitOfPrice filterCurrencyByEmptyPriceInfoList(final PriceByUnitOfPrice priceByUnitOfPrice) {
+        PriceByUnitOfPrice filteredPriceByUnitOfPrice = null;
+        final List<PriceByCurrency> filteredPriceByCurrency = priceByUnitOfPrice.getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
+        if (filteredPriceByCurrency.isEmpty()) {
+            logger.info("priceInfoList is empty");
+        } else {
+            filteredPriceByUnitOfPrice = new PriceByUnitOfPrice();
+            filteredPriceByUnitOfPrice.setPriceByCurrency(filteredPriceByCurrency);
+            filteredPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
+        }
+//        if (filteredPriceByUnitOfPrice.getPriceByCurrency() != null) {
+//            filteredPriceByUnitOfPrice.setUnitOfPrice(priceByUnitOfPrice.getUnitOfPrice());
+//            logger.info("returning non null..");
+//            return priceByUnitOfPrice;
+//        } else {
+//            logger.info("returning null..");
+//            return null;
+//        }
+        return filteredPriceByUnitOfPrice;
+
+    }
 
 }

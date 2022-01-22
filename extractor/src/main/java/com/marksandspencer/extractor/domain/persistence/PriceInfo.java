@@ -43,6 +43,9 @@ public class PriceInfo {
 	private String promotionDescription;
 
 	@JsonProperty
+	private String promotionDeactivationIndicator;
+
+	@JsonProperty
 	private String tprType;
 
 	@JsonProperty
@@ -142,6 +145,14 @@ public class PriceInfo {
 		this.promotionDescription = promotionDescription;
 	}
 
+	public String getPromotionDeactivationIndicator() {
+		return promotionDeactivationIndicator;
+	}
+
+	public void setPromotionDeactivationIndicator(String promotionDeactivationIndicator) {
+		this.promotionDeactivationIndicator = promotionDeactivationIndicator;
+	}
+
 	public String getTprType() {
 		return tprType;
 	}
@@ -179,6 +190,7 @@ public class PriceInfo {
 				+ ", unitQty='" + unitQty + '\''
 				+ ", promotion='" + promotion + '\''
 				+ ", promotionDescription='" + promotionDescription + '\''
+				+ ", promotionDeactivationIndicator='" + promotionDeactivationIndicator + '\''
 				+ ", tprType='" + tprType + '\''
 				+ ", tprDescription='" + tprDescription + '\''
 				+ ", averageAmount='" + averageAmount + '\''
@@ -204,6 +216,7 @@ public class PriceInfo {
 				.append(unitQty, priceInfo.unitQty)
 				.append(promotion, priceInfo.promotion)
 				.append(promotionDescription, priceInfo.promotionDescription)
+				.append(promotionDeactivationIndicator, priceInfo.promotionDeactivationIndicator)
 				.append(tprType, priceInfo.tprType)
 				.append(tprDescription, priceInfo.tprDescription)
 				.append(averageAmount, priceInfo.averageAmount)
@@ -223,6 +236,7 @@ public class PriceInfo {
 				.append(unitQty)
 				.append(promotion)
 				.append(promotionDescription)
+				.append(promotionDeactivationIndicator)
 				.append(tprType)
 				.append(tprDescription)
 				.append(averageAmount)

@@ -35,6 +35,10 @@ public  class Price {
     @JsonIgnore
     private Instant createdTimeStamp;
 
+    @Field(value = "lastUpdatedNodeId")
+    @JsonIgnore
+    private String lastUpdatedNodeId;
+
     public String getProductId() {
         return productId;
     }
@@ -59,7 +63,13 @@ public  class Price {
         this.createdTimeStamp = createdTimeStamp;
     }
 
+    public String getLastUpdatedNodeId() {
+        return lastUpdatedNodeId;
+    }
 
+    public void setLastUpdatedNodeId(String lastUpdatedNodeId) {
+        this.lastUpdatedNodeId = lastUpdatedNodeId;
+    }
 
     @Override
     public boolean equals(final Object o) {

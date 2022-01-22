@@ -10,6 +10,8 @@ import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.PriceRequestBuilder;
 import com.marksandspencer.dataextract.helper.PriceTypeValidator;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import com.marksandspencer.dataextract.service.ParallelPriceQueryHelper;
+import com.marksandspencer.dataextract.service.PriceProcessorHelper;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -39,9 +41,11 @@ public class ParallelPriceDataExtractController {
 
     private final ResponseBuilder responseBuilder;
 
-    private PriceRequestBuilder priceRequestBuilder;
-
     private final PriceTypeValidator priceTypeValidator;
+
+    private final ParallelPriceQueryHelper parallelPriceQueryHelper;
+
+    private final PriceProcessorHelper priceProcessorHelper;
 
     private final org.slf4j.Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -54,12 +58,14 @@ public class ParallelPriceDataExtractController {
     public ParallelPriceDataExtractController(
             @Qualifier("parallelDataextractService") final ParallelDataextractService parallelDataextractService,
             @Qualifier("parallelExtractResponseBuilder") final ResponseBuilder responseBuilder,
-            @Qualifier("priceRequestBuilder") final PriceRequestBuilder priceRequestBuilder,
-            @Qualifier("priceTypeValidator") final PriceTypeValidator priceTypeValidator) {
+            @Qualifier("priceTypeValidator") final PriceTypeValidator priceTypeValidator,
+            @Qualifier("parallelPriceQueryHelper") final ParallelPriceQueryHelper parallelPriceQueryHelper,
+            @Qualifier("priceProcessorHelper") final  PriceProcessorHelper priceProcessorHelper) {
         this.parallelDataextractService = parallelDataextractService;
         this.responseBuilder = responseBuilder;
-        this.priceRequestBuilder = priceRequestBuilder;
         this.priceTypeValidator = priceTypeValidator;
+        this.parallelPriceQueryHelper = parallelPriceQueryHelper;
+        this.priceProcessorHelper = priceProcessorHelper;
     }
 
     @RequestMapping(value = "dataextract/retail", method = RequestMethod.GET)
@@ -123,18 +129,18 @@ public class ParallelPriceDataExtractController {
     }
 
     private ResponseEntity getDataExtractWithoutNodeValidation(PriceEnums.Group group, String queryType, HttpServletRequest request) {
-        final PriceRequest costpriceRequest =  priceRequestBuilder.group(group)
+        final PriceRequest costPriceRequest =  new PriceRequestBuilder(this.parallelPriceQueryHelper, this.priceProcessorHelper).group(group)
                 .queryType(queryType)
                 .url(getRequestUrl(request))
                 .build();
-        return getDataExtract(costpriceRequest);
+        return getDataExtract(costPriceRequest);
     }
 
     private ResponseEntity<DataExtractResponse> getDataExtractWithNodeValidation(final String nodeId, final String updatedSince, final PriceEnums.Group group, final String queryType, final boolean isStorePrice,  final PriceEnums.PriceType priceType, final HttpServletRequest request) {
         if ( null != updatedSince && !DataExtractTimeUtils.isValidDate(updatedSince)) {
             return new ResponseEntity(new MessageResponse(updatedSince + " is an unsupported Date/DateTime Format. Only following ISO Format is supported [yyyy-MM-dd'T'HH:mm:ss.SSSZ]."), HttpStatus.BAD_REQUEST);
         }
-        final PriceRequest priceRequest = priceRequestBuilder.group(group).queryType(queryType).priceType(priceType)
+        final PriceRequest priceRequest = new PriceRequestBuilder(this.parallelPriceQueryHelper, this.priceProcessorHelper).group(group).queryType(queryType).priceType(priceType)
                 .nodeId(nodeId).url(getRequestUrl(request)).updatedSince(updatedSince).isStorePrice(isStorePrice)
                 .build();
         if (priceTypeValidator.isValidPriceRequest(priceRequest)) {
@@ -145,7 +151,7 @@ public class ParallelPriceDataExtractController {
     }
 
     private ResponseEntity<DataExtractResponse> getDataExtractPriceListByStartDate(final String nodeId, final String startDate, final String endDate, HttpServletRequest request) {
-        final PriceRequest priceRequest = priceRequestBuilder.group(PriceEnums.Group.RETAIL).queryType("NODEID")
+        final PriceRequest priceRequest = new PriceRequestBuilder(this.parallelPriceQueryHelper, this.priceProcessorHelper).group(PriceEnums.Group.RETAIL).queryType("NODEID")
                 .nodeId(nodeId).url(getRequestUrl(request)).startDate(startDate).endDate(endDate)
                 .priceListByStartDateBuild();
         priceRequest.setPriceListByStartDate(true);
@@ -175,7 +181,7 @@ public class ParallelPriceDataExtractController {
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<DataExtractResponse> requiredParamExceptionHandler(final MissingServletRequestParameterException exception) {
         final UUID uuid = UUID.randomUUID();
-        logger.error("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
+        logger.info("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
         final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(BAD_REQUEST_ERROR_MESSAGE + uuid);
         return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
     }

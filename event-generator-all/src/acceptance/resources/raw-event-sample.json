@@ -3,6 +3,7 @@
   "fullDocument": {
     "_id": "000000020026058001",
     "assortmentListType": "Foods",
+    "lastUpdatedNodeId": "02",
     "createdTimeStamp": 1626278091000,
     "priceHierarchies": [
       {

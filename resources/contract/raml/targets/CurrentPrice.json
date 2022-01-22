@@ -1,6 +1,6 @@
 {
-	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, if where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM. Note changing to a date range, is a breaking change. This derived UoM value is used to select the records in case multiple UoMs are present.13/10/2020 Included TPR type TPR Type Description and was price 02/11/2020 : As part of ECS Project , Included WAS Price at UOMCondition Value level, TPR type , TPR Type Description and Promotion description at Promotion ID level, Removed enum values of TPR type , TPR Type Description 12/11/2020 : Max Lengths of UnitQty , Amount , FoodsLastRetailPrice ",
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"description": "Response to a price query at a location (or price hierarchy level), date and product. Request must include date, product, level (default store) and nodeID.A price is relevant to the Selling UoM. As the selling UoM is not sent on I0020, the UoM is derived by, if where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM. Note changing to a date range, is a breaking change. This derived UoM value is used to select the records in case multiple UoMs are present.13/10/2020 Included TPR type TPR Type Description and was price 02/11/2020 : As part of ECS Project , Included WAS Price at UOMCondition Value level, TPR type , TPR Type Description and Promotion description at Promotion ID level, Removed enum values of TPR type , TPR Type Description 12/11/2020 : Max Lengths of UnitQty , Amount , FoodsLastRetailPrice 26/10/2021: New field for PromotionDeactivationIndicator and mapping updates for I0165",
 	"type": "object",
 	"properties": {
 		"productId": {
@@ -12,10 +12,10 @@
 			"description": "This is the legacy UPC id used as the unique key for the product in legacy application (introduced as cloud strategy has change to lift and shift, rather than refactor). Mapping I0020/AssortmentList/UOM/EAN-UPC/IntlArticleNo, where UOM.UoM = AssortmentList.BaseUoM",
 			"type": "string"
 		},
-		"assortmentListType":{
-			"description":"Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet",
-			"type":"string",
-			"enum":[
+		"assortmentListType": {
+			"description": "Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet",
+			"type": "string",
+			"enum": [
 				"ClothingAndHome",
 				"Foods",
 				"Outlet",
@@ -70,7 +70,7 @@
 						"maxLength": 12
 					},
 					"foodsLastRetailPrice": {
-						"description": "Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I0020 payload/price/priceByCurrency/priceInfo/foodsLastRetailPrice for the currency",
+						"description": "Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I0020 payload/price/priceByCurrency/priceInfo/foodsLastRetailPrice for the currency or I165 Pricing/Article/UoM/Promotion/FoodsLastRetailPrice",
 						"type": "string",
 						"maxLength": 13
 					},
@@ -103,23 +103,23 @@
 			]
 		},
 		"markdownIndicator": {
-			"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd, where UoM refers to the values used in unitOfPrice",
+			"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd, or I0165 Pricing/Article/UOM/Promotion/MarkdownInd where UoM refers to the values used in unitOfPrice ",
 			"type": "boolean"
 		},
 		"promotion": {
-			"description": "ID of a promotion if the current price is set by a promotional TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion",
+			"description": "ID of a promotion if the current price is set by a promotional TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion or I0165 Pricing/Article/UOM/Promotion/PromoNo",
 			"type": "string"
 		},
 		"promotionDescription": {
-			"description": "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 payload/price/priceByCurrency/priceInfoList/promotionDescription",
+			"description": "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 payload/price/priceByCurrency/priceInfoList/promotionDescription or  I0165 Pricing/Article/UOM/Promotion/PromotionDescription ",
 			"type": "string"
 		},
 		"tprType": {
-			"description": "Alphanumeric code. Defines type of offer for a temporary price reduction .Sample values such as 0001 , 0002 , 0003 (TPR). Mapped by I0020 payload/price/priceByCurrency/priceInfoList/tprType",
+			"description": "Alphanumeric code. Defines type of offer for a temporary price reduction .Sample values such as 0001 , 0002 , 0003 (TPR). Mapped by I0020 payload/price/priceByCurrency/priceInfoList/tprType or or I0165/Pricing/Article/UOM/Promotion/TPRtype",
 			"type": "string"
 		},
 		"tprDescription": {
-			"description": "Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by I0020 payload/price/priceByCurrency/priceInfoList/tprDescription",
+			"description": "Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by I0020 payload/price/priceByCurrency/priceInfoList/tprDescription or or I0165/Pricing/Article/UOM/Promotion/TPRTypeDescription  ",
 			"type": "string"
 		}
 	},

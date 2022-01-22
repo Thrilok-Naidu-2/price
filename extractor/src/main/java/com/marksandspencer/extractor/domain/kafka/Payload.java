@@ -228,6 +228,10 @@ public class Payload {
 		@JsonPropertyDescription("Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I2789 payload/price/priceByCurrency/priceInfoList/promotionDescription")
 		private String promotionDescription;
 
+		@JsonProperty("promotionDeactivationIndicator")
+		@JsonPropertyDescription("Indicates if a promotion is deactivated . Mapped from I0020 AssortmentList/UoM/UoMCondition/Promotion or I0165 Pricing/Article/UOM/Promotion/PromotionDeactivationIndicator")
+		private String promotionDeactivationIndicator;
+
 		@JsonProperty("foodsLastRetailPrice")
 		@JsonPropertyDescription("Monetary amount based on Retail PreviousPrice. This is taken from the I2789 payload/price/priceByCurrency/priceInfoList/foodsLastRetailPrice for the currency")
 		@Size(max = 12)
@@ -325,6 +329,14 @@ public class Payload {
 
 		public void setPromotionDescription(String promotionDescription) {
 			this.promotionDescription = promotionDescription;
+		}
+
+		public String getPromotionDeactivationIndicator() {
+			return promotionDeactivationIndicator;
+		}
+
+		public void setPromotionDeactivationIndicator(String promotionDeactivationIndicator) {
+			this.promotionDeactivationIndicator = promotionDeactivationIndicator;
 		}
 
 		public String getFoodsLastRetailPrice() {

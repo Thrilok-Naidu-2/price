@@ -43,6 +43,8 @@ public class PriceFactory {
 
     private static final String PROMOTION_DEFAULT = "0500033780";
 
+    private static final String NODE_MAINCHAIN = "1000";
+
     public static Price buildPricedata() {
         final Price price = new Price();
         price.setProductId("0001");
@@ -61,6 +63,7 @@ public class PriceFactory {
         final PriceByUnitOfPrice priceByUnitOfPriceLtr = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.LTR, false, Arrays.asList(priceByCurrencyLtr));
         price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEa, priceByUnitOfPriceLtr)));
         price.setCreatedTimeStamp(CREATED_TIMESTAMP);
+        price.setLastUpdatedNodeId(NODE_MAINCHAIN);
         return price;
     }
 
@@ -72,6 +75,7 @@ public class PriceFactory {
         final PriceByUnitOfPrice priceByUnitOfPriceEA = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true, Arrays.asList(priceByCurrency));
         price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEA)));
         price.setCreatedTimeStamp(CREATED_TIMESTAMP);
+        price.setLastUpdatedNodeId(NODE_MAINCHAIN);
         return price;
     }
 
@@ -83,6 +87,7 @@ public class PriceFactory {
         final PriceByUnitOfPrice priceByUnitOfPriceEA = buildPriceByUnitOfPrice(PriceEnums.UnitOfPrice.LTR, true, Arrays.asList(priceByCurrency));
         price.setPriceHierarchies(Arrays.asList(buildPriceHierarchy(priceByUnitOfPriceKgm, priceByUnitOfPriceEA)));
         price.setCreatedTimeStamp(CREATED_TIMESTAMP);
+        price.setLastUpdatedNodeId(NODE_MAINCHAIN);
         return price;
     }
 

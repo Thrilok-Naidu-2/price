@@ -2,7 +2,7 @@ price:
   apiKey: DummyKey
   endpoint: http://localhost
   #Adding minpricenoid to filter nodeids for Z202,Z203(scottish minimum price for alcohol) pricelist
-  minpricenodeid: A9,B1
+  minpricenodeid: A9,B1,B8
   postArticleRequestLimit: 200
 security:
   azureConn: false
@@ -13,7 +13,6 @@ spring:
       database: regDB
       collectionName: Price_v14
       wholesalePriceCollectionName: Price_Wholesale_v12
-      kafkaEventHistoryCollectionName: Price_kafkaEventHistory
       maxConnectionIdleTimeInMs: 1740000
   config:
     import: optional:classpath:application-credentials.yml
@@ -67,26 +66,6 @@ springfox:
 server:
   shutdown: graceful
 
-kafka:
-  bootstrap-server: localhost:9092
-  timeout: 10000
-  topic: AdminPriceLabelUpdate
-  sendAdminPriceLabelChangeEvent: true
-  retries: 3
-  concurrency: 2
-  waitTime: 20000
-  acks: all
-  maxrequest-size: "25000000"
-  handler:
-      basePriceUrl: price-service-local.dev.platform.mnscorp.net:8080
-
-kafkaeventhub:
-  sendAdminPriceLabelUpdateEvent: true
-  kafka:
-    topic: eventhub
-    scheduler:
-      delay: 60000
-
 endpoints:
   effectiveFrom:
     maximumDays: 14
@@ -108,24 +87,11 @@ spring:
       collectionName: Price_I0020_foods_testing
       wholesalePriceCollectionName: Price_Wholesale_v20
       port: 27017
-kafka:
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092,10.105.116.59:9092,10.105.116.60:9092
-  timeout: 10000
-  topic: AdminPriceLabelUpdate_dev
-  sendAdminPriceLabelChangeEvent: true
-  retries: 3
-  waitTime: 20000
-  handler:
-      basePriceUrl: price-service.dev.platform.mnscorp.net
 
 security:
   azureConn: true
 
-kafkaeventhub:
-  kafka:
-    topic: eventhub_dev
-  scheduler:
-    delay: 3600000
+
 ---
 spring:
   config:

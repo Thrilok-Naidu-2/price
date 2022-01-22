@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.factory.price;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.PriceHierarchyFactory;
@@ -21,8 +22,29 @@ public class StorePriceFactory extends AbstractPriceFactory {
 		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
+	public static Price buildPriceWithDeactivatedTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithDeactivatedTpr(PriceValues.STORE_ID, PriceValues.GLN,
+				PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().isStorePrice().isTpr().idocNumber(null).build()),
+				Arrays.asList(new PriceInfoBuilder().buildForStoreDeactivatedTpr(PriceValues.PROMOTION_2)));
+		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
 	public static Price buildPriceWithoutMergedPriceInfo() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyWithoutMergedPriceInfo(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTpr().buildForTpr());
+		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
+	public static Price buildPriceWithoutMergedPriceInfoWithDeactTpr() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyNoMergedPriceInfoWithDeactTpr(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().isStorePrice()
+				.isTpr().buildForTpr()), Arrays.asList(new PriceInfoBuilder().isStorePrice().isTpr().conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0).conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0).markdownIndicator(false)
+				.promotionDeactivationIndicator(PriceValues.PROMOTION_DEACTIVATION_IND).buildForStoreDeactivatedTpr(PriceValues.PROMOTION)));
+		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
+	}
+
+	public static Price buildPriceWithoutMergedPriceInfoDeactTprWithAllFields() {
+		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchyNoMergedPriceInfoWithDeactTpr(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, Arrays.asList(new PriceInfoBuilder().isStorePrice()
+				.isTpr().buildForTpr()), Arrays.asList(new PriceInfoBuilder().isStorePrice().isTpr().conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0).conditionTypeSap(PriceEnums.ConditionTypeSap.VKA0).markdownIndicator(false)
+				.promotionDeactivationIndicator(PriceValues.PROMOTION_DEACTIVATION_IND).buildForStoreDeactivatedTprWithAllFields(PriceValues.PROMOTION)));
 		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
 	}
 
@@ -52,7 +74,7 @@ public class StorePriceFactory extends AbstractPriceFactory {
 		price.setCreatedTimeStamp(createdTimestamp);
 		price.setProductId(productId);
 		price.setPriceHierarchies(Arrays.asList(priceHierarchies));
-
+		price.setLastUpdatedNodeId(PriceValues.GLN);
 		return price;
 	}
 

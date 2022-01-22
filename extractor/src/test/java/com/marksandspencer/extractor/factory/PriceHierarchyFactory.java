@@ -8,6 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -68,6 +69,17 @@ public class PriceHierarchyFactory {
 		return storePriceHierarchy;
 
 	}
+
+	public static PriceHierarchy buildStorePriceHierarchyWithDeactivatedTpr(final String hierarchyType, final String gln, final Instant lastUpdated, final List<PriceInfo> priceInfos, List<PriceInfo> deactivatedTprs) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildStorePriceByCurrencyWithDeactivatedTpr(priceInfos, deactivatedTprs);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		final PriceHierarchy storePriceHierarchy =  buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
+		storePriceHierarchy.setSapSiteCode(hierarchyType);
+		storePriceHierarchy.setNodeId(gln);
+		return storePriceHierarchy;
+
+	}
+
 
 
 	public static PriceHierarchy buildFilteredPriceWithOutletSite() {
@@ -164,10 +176,41 @@ public class PriceHierarchyFactory {
 
 	}
 
+	public static PriceHierarchy buildStorePriceHierarchyNoMergedPriceInfoWithDeactTpr(final String nodeId, final String gln, final Instant lastUpdated, final List<PriceInfo> priceInfoList, List<PriceInfo> deactivatedTprs) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildCurrencyForStoreWithDeactIndAndNoMergedInfo(PriceValues.CURRENCY, priceInfoList, deactivatedTprs);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildStorePriceHierarchy(nodeId, gln, lastUpdated, priceByUnitOfPrice);
+	}
+
+
 	public static PriceHierarchy buildOrganisationPriceHierarchy(final Instant lastUpdated, final PriceInfo... priceInfos) {
 		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrency(priceInfos);
 		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
 		return buildPriceHierarchy(NODE_ID_Z200, lastUpdated, PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
+	}
+
+	public static PriceHierarchy buildOrgPriceHierarchyWithDeactivatedTpr(final Instant lastUpdated, final List<PriceInfo> priceInfos, final List<PriceInfo> deactivatedTprList) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithDeactivatedTpr(priceInfos, deactivatedTprList);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildPriceHierarchy(NODE_ID_Z200, lastUpdated, PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
+	}
+
+	public static PriceHierarchy buildOrgPriceHierarchyWithDeactivatedTprAndTpr(final Instant lastUpdated, final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList, final List<PriceInfo> mergedPriceInfoList, final List<PriceInfo> deactivatedTprList) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithDeactivatedTprAndTpr(vkp0PriceInfoList, vka0PriceInfoList, mergedPriceInfoList, deactivatedTprList);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildPriceHierarchy(NODE_ID_Z200, lastUpdated, PriceEnums.Level.ORGANISATION, priceByUnitOfPrice);
+	}
+
+	public static PriceHierarchy buildPriceListPriceHierarchyWithDeactivatedTpr(final Instant lastUpdated, final List<PriceInfo> priceInfos, final List<PriceInfo> deactivatedTprList) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithDeactivatedTpr(priceInfos, deactivatedTprList);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildPriceHierarchy(NODE_ID_Z205, lastUpdated, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);
+	}
+
+	public static PriceHierarchy buildPriceListPriceHierWithDeactTprAndNoMerged(final Instant lastUpdated, final List<PriceInfo> priceInfos, final List<PriceInfo> deactivatedTprList) {
+		final PriceByCurrency priceByCurrency = PriceByCurrencyFactory.buildPriceByCurrencyWithDeactivatedTprNoMerged(PriceValues.CURRENCY, priceInfos, new ArrayList<>(), deactivatedTprList);
+		final PriceByUnitOfPrice priceByUnitOfPrice = PriceByUnitOfPriceFactory.buildPriceByUnitOfPrice(UNIT_OF_PRICE, IS_ACTIVE_PRICE, priceByCurrency);
+		return buildPriceHierarchy(NODE_ID_Z205, lastUpdated, PriceEnums.Level.PRICELIST, priceByUnitOfPrice);
 	}
 
 	public static PriceHierarchy buildOrganisationPriceHierarchyWithoutMergedPriceInfo(final Instant lastUpdated, final PriceInfo... priceInfos) {

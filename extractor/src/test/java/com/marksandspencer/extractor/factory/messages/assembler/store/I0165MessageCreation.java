@@ -49,6 +49,8 @@ public class I0165MessageCreation {
 			promotion.setPromotionDescription(values.get("promotionDescription"));
 			promotion.setTprType(values.get("tprType"));
 			promotion.setTprDescription(values.get("tprDescription"));
+			promotion.setPromotionDescription(values.get("promotionDescription"));
+			promotion.setPromotionDeactivationIndicator(values.get("promotionDeactivationIndicator"));
 			promotion.setPrices(createPrices(values.get("amount"), values.get("currencyKey"), values.get("quantity")));
 			promotionList.add(promotion);
 		}

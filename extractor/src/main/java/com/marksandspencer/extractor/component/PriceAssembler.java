@@ -41,13 +41,14 @@ public class PriceAssembler {
 		return updatedPrice;
 	}
 
-	public Price createMergedPriceInfoList(final Price price) {
+	public Price createMergedPriceInfoList(final Price price, String updatedNode) {
 		List<PriceHierarchy> mergedPriceHierarchies = price.getPriceHierarchies().stream().map(priceHierarchy -> mergePriceHierarchy(priceHierarchy)).collect(Collectors.toList());
 		Price mergedPrice = new Price();
 		mergedPrice.setCreatedTimeStamp(price.getCreatedTimeStamp());
 		mergedPrice.setProductId(price.getProductId());
 		mergedPrice.setAssortmentListType(price.getAssortmentListType());
 		mergedPrice.setPriceHierarchies(mergedPriceHierarchies);
+		mergedPrice.setLastUpdatedNodeId(updatedNode);
 		return mergedPrice;
 	}
 
@@ -80,6 +81,9 @@ public class PriceAssembler {
 		List<PriceInfo> tempVka0List = new ArrayList<>(priceByCurrency.getVka0PriceInfoList());
 		List<PriceInfo> mergedPriceInfoList = priceHelper.mergePriceInfo(tempVkp0List, tempVka0List);
 		updatedPriceByCurrency.setMergedPriceInfoList(mergedPriceInfoList);
+	//	List<PriceInfo> deactivatedTprs = priceHelper.createDeactivatedTprList(tempVka0List);
+	//	updatedPriceByCurrency.setDeactivatedTprList(deactivatedTprs);
+		updatedPriceByCurrency.setDeactivatedTprList(priceByCurrency.getDeactivatedTprList());
 		return updatedPriceByCurrency;
 	}
 
@@ -168,7 +172,9 @@ public class PriceAssembler {
 		price.setCreatedTimeStamp(createdTimestamp);
 		price.setProductId(newPrice.getProductId());
 		price.setAssortmentListType(newPrice.getAssortmentListType());
-		price.setPriceHierarchies(createPriceHierarchy(priceByUnitOfPriceList, newPrice.getPriceHierarchies().get(0)));
+		PriceHierarchy priceHierarchy = newPrice.getPriceHierarchies().get(0);
+		price.setLastUpdatedNodeId(priceHierarchy.getNodeId());
+		price.setPriceHierarchies(createPriceHierarchy(priceByUnitOfPriceList, priceHierarchy));
 		return price;
 	}
 

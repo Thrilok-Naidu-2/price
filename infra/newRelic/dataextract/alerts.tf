@@ -10,9 +10,14 @@ locals {
     }
     "ERROR at Dataextract" = {
       title = "ERROR at Dataextract"
-      query = "FROM Log SELECT count(*) where ${local.filter_service} AND level='ERROR' SINCE 1 day ago TIMESERIES"
+      query = "FROM Log SELECT count(*) where ${local.filter_service} AND level='ERROR' AND message NOT LIKE '%restarting%' SINCE 1 day ago TIMESERIES"
     }
-
+    "RESTART at Dataextract" = {
+      title = "RESTART at Dataextract"
+      query = "FROM Log SELECT count(*) where ${local.filter_service} AND level='ERROR' AND message LIKE '%restarting%' SINCE 1 day ago TIMESERIES"
+      threshold = 2
+      threshold_duration = 600
+    }
   }
 
 }

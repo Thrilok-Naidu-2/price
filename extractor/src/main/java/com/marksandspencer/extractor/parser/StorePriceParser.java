@@ -36,14 +36,13 @@ public class StorePriceParser extends GenericPriceParser {
         return LocalDate.parse(date, DateTimeFormatter.ISO_DATE);
     }
 
-    protected  String getIdocNumber(final PriceMessage priceMessage) {
-        //TODO
+    protected String getIdocNumber(final PriceMessage priceMessage) {
         return priceMessage.getIdocNumber();
     }
 
     private String getGln(String sapSiteCode) {
         List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
-        List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache =  cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> null != glnToSapSiteCode.getValue() && glnToSapSiteCode.getValue().equals(sapSiteCode)).collect(Collectors.toList());
+        List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache = cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> null != glnToSapSiteCode.getValue() && glnToSapSiteCode.getValue().equals(sapSiteCode)).collect(Collectors.toList());
         if (filteredGlnToSapSiteCodeCache.isEmpty()) {
             return null;
         }

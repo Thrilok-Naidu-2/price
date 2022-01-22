@@ -58,14 +58,14 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 	public void updateHierarchy(final Price price) {
 
 		final BasicDBObject queryDbo = mapPriceToDbobject(getBasicPriceQueryPojo(price.getProductId()));
-		final BasicDBObject hierarchyDbo = mapPriceHierarchyToDbobject(getHierarchyPriceQueryPojo(price));
-		final BasicDBObject createdTimestampDbo = mapPriceToDbobject(getCreatedTimeStampPriceQueryPojo(price.getCreatedTimeStamp(), price.getAssortmentListType()));
-//		final BasicDBObject assortmentListTypeDbo = mapPriceToDbobject(getAssortmentListTypePriceQueryPojo(price.getAssortmentListType()));
+		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
+		String nodeId =  priceHierarchyList.get(0).getNodeId();
+		final BasicDBObject hierarchyDbo = mapPriceHierarchyToDbobject(getHierarchyPriceQueryPojo(priceHierarchyList));
+		final BasicDBObject createdTimestampDbo = mapPriceToDbobject(getCreatedTimeStampPriceQueryPojo(price.getCreatedTimeStamp(), price.getAssortmentListType(), nodeId));
 
 		final BasicDBObject updateDbo = new BasicDBObject()
 				 .append("$set", queryDbo)
 				 .append("$set", createdTimestampDbo);
-//				 .append("$set", assortmentListTypeDbo);
 		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
 
 
@@ -126,6 +126,14 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		return priceInfoListNew;
 	}
 
+	private List<PriceInfo> createPriceInfoForDeactivatedTpr(List<PriceInfo> priceInfoList) {
+		final List<PriceInfo> priceInfoListNew = new ArrayList<>();
+		for (final PriceInfo priceInfo : priceInfoList) {
+			priceInfoListNew.add(PriceInfoFactory.createPriceInfoForDeactivatedTprs(priceInfo, priceInfo.getValidFrom(), priceInfo.getValidTo()));
+		}
+		return priceInfoListNew;
+	}
+
 
 	public Price getBasicPriceQueryPojo(String productId) {
 		Price priceQueryPojo = new Price();
@@ -134,26 +142,20 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	}
 
-	public Price getCreatedTimeStampPriceQueryPojo(Instant createdTimeStamp, PriceEnums.AssortmentListType assortmentListType) {
+	public Price getCreatedTimeStampPriceQueryPojo(Instant createdTimeStamp, PriceEnums.AssortmentListType assortmentListType, String nodeId) {
 		Price createdTimeStampPriceQueryPojo = new Price();
 		createdTimeStampPriceQueryPojo.setCreatedTimeStamp(createdTimeStamp);
 		createdTimeStampPriceQueryPojo.setAssortmentListType(assortmentListType);
+		createdTimeStampPriceQueryPojo.setLastUpdatedNodeId(nodeId);
 		return createdTimeStampPriceQueryPojo;
 
 	}
 
-	public Price getAssortmentListTypePriceQueryPojo(PriceEnums.AssortmentListType assortmentListType) {
-		Price assortmentListTypePriceQueryPojo = new Price();
-		assortmentListTypePriceQueryPojo.setAssortmentListType(assortmentListType);
-		return assortmentListTypePriceQueryPojo;
-
-	}
-
-	public Price getHierarchyPriceQueryPojo(Price price) {
+	public Price getHierarchyPriceQueryPojo(List<PriceHierarchy> priceHierarchies) {
 
 		Price newPrice = new Price();
 		final List<PriceHierarchy> newPriceHierarchyList = new ArrayList<>();
-		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
+		final List<PriceHierarchy> priceHierarchyList = priceHierarchies;
 		final PriceHierarchy newPriceHierarchy = new PriceHierarchy();
 		newPriceHierarchy.setNodeId( priceHierarchyList.get(0).getNodeId());
 		newPriceHierarchy.setLevel(priceHierarchyList.get(0).getLevel());
@@ -178,7 +180,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				final PriceByCurrency priceByCurrencyNew = new PriceByCurrency();
 				final List<PriceInfo> vkp0PriceInfoList = createPriceInfo(priceByCurrency.getVkp0PriceInfoList());
 				final List<PriceInfo> vka0PriceInfoList = createPriceInfo(priceByCurrency.getVka0PriceInfoList());
-
+				final List<PriceInfo> deactivatedTprList = createPriceInfoForDeactivatedTpr(priceByCurrency.getDeactivatedTprList());
 				List<PriceInfo> mergedPriceInfoList = createPriceInfo(priceByCurrency.getMergedPriceInfoList());
 
 				priceByCurrencyNew.setCurrency(priceByCurrency.getCurrency());
@@ -188,6 +190,8 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				priceByCurrencyNew.setVka0PriceInfoList(vka0PriceInfoList);
 
 				priceByCurrencyNew.setMergedPriceInfoList(mergedPriceInfoList);
+
+				priceByCurrencyNew.setDeactivatedTprList(deactivatedTprList);
 
 				priceByCurrencyListNew.add(priceByCurrencyNew);
 

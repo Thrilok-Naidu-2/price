@@ -189,6 +189,9 @@ public class I0165Message implements PriceMessage {
 		@XStreamAlias("PromotionDescription")
 		private String promotionDescription;
 
+		@XStreamAlias("PromotionDeactivationIndicator")
+		private String promotionDeactivationIndicator;
+
 		@XStreamAlias("TPRtype")
 		private String tprType;
 
@@ -255,6 +258,14 @@ public class I0165Message implements PriceMessage {
 			this.promotionDescription = promotionDescription;
 		}
 
+		public String getPromotionDeactivationIndicator() {
+			return promotionDeactivationIndicator;
+		}
+
+		public void setPromotionDeactivationIndicator(String promotionDeactivationIndicator) {
+			this.promotionDeactivationIndicator = promotionDeactivationIndicator;
+		}
+
 		public String getTprType() {
 			return tprType;
 		}
@@ -285,6 +296,9 @@ public class I0165Message implements PriceMessage {
 		@XStreamAlias("CurrencyCode")
 		private String currencyCode;
 
+		@XStreamAlias("FoodsLastRetailPrice")
+		private String foodsLastRetailPrice;
+
 		public String getSellingPrice() {
 			return sellingPrice;
 		}
@@ -314,7 +328,11 @@ public class I0165Message implements PriceMessage {
 		}
 
 		public String getFoodsLastRetailPrice() {
-			return null;
+			return foodsLastRetailPrice;
+		}
+
+		public void setFoodsLastRetailPrice(String foodsLastRetailPrice) {
+			this.foodsLastRetailPrice = foodsLastRetailPrice;
 		}
 
 		public String getCurrencyKey() {
@@ -394,6 +412,9 @@ public class I0165Message implements PriceMessage {
 		@XStreamAlias("ReceiverPartnerNum")
 		private String receiverPartnerNum;
 
+		@XStreamAlias("IDocNum")
+		private String idocNum;
+
 		public void setReceiverPartnerNum(final String receiverPartnerNum) {
 			this.receiverPartnerNum = receiverPartnerNum;
 		}
@@ -402,6 +423,13 @@ public class I0165Message implements PriceMessage {
 			return receiverPartnerNum;
 		}
 
+		public String getIdocNum() {
+			return idocNum;
+		}
+
+		public void setIdocNum(String idocNum) {
+			this.idocNum = idocNum;
+		}
 	}
 
 	public String getMessageId() {
@@ -426,8 +454,12 @@ public class I0165Message implements PriceMessage {
 	}
 
 	public String getIdocNumber() {
-		//TODO
-		return null;
+		if (header != null) {
+			final GenericPriceMessage.IntegrationExtension integrationExtension = header.getIntegrationExtension();
+			return integrationExtension == null ? null : integrationExtension.getIdocNum();
+		} else {
+			return null;
+		}
 
 	}
 }

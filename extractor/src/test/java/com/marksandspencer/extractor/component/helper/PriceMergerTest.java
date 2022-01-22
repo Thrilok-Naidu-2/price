@@ -13,6 +13,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -75,7 +76,8 @@ public class PriceMergerTest {
         final List<PriceByCurrency> expected = Arrays.asList(PriceByCurrencyFactory.buildPriceByCurrency(expectedVkp0PriceInfoList, expectedVka0PriceInfoList, expectedMergedPriceInfoList));
 
         when(priceArranger.mergePriceInfoLists(existingVkp0PriceInfoList, newVkp0PriceInfoList)).thenReturn(expectedVkp0PriceInfoList);
-        when(priceArranger.mergeVka0PriceInfoLists(existingVka0PriceInfoList, newVka0PriceInfoList, PriceValues.CREATED_TIMESTAMP, false, PriceValues.CREATED_TIMESTAMP)).thenReturn(expectedVka0PriceInfoList);
+       //TODO
+        when(priceArranger.mergeVka0PriceInfoLists(existingVka0PriceInfoList, newVka0PriceInfoList, PriceValues.CREATED_TIMESTAMP, false, PriceValues.CREATED_TIMESTAMP, new ArrayList<>())).thenReturn(expectedVka0PriceInfoList);
 
         final List<PriceByCurrency> actual = priceHelper.splitAndMergePriceByCurrencyDates(existingPriceByCurrency, newPriceByCurrency, PriceValues.CREATED_TIMESTAMP, PriceValues.CREATED_TIMESTAMP);
 
