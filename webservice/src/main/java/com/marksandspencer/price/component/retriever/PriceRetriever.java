@@ -50,6 +50,7 @@ public abstract class PriceRetriever {
         if (isAvailablePrice(price, nodeId)) {
             filteredPrice = priceHelper.filterPriceByNodeId(price, nodeId);
         } else if (shouldGetParentHierarchyPrices) {
+            logger.info("Traversing up the hierarchy to get the price");
             filteredPrice = getParentHierarchyLevelPrice(productId, gln);
         }
         return filteredPrice;
@@ -119,6 +120,7 @@ public abstract class PriceRetriever {
 
             }
         }
+        logger.info("isPriceAvailable" + isPriceAvailable);
         return isPriceAvailable;
     }
 
