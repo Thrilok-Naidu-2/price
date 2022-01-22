@@ -113,6 +113,9 @@ public class PriceServiceImpl implements PriceService {
         nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
         nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
         logger.info("nodePrices.size()" + nodePrices.size());
+        for (RetailPrice retailPrice : nodePrices) {
+            logger.info("Retail prices in nodeprice.. " + retailPrice);
+        }
         nodePrices.removeIf(Objects::isNull);
         logger.info("nodePrices.size()" + nodePrices.size());
 
@@ -249,6 +252,7 @@ public class PriceServiceImpl implements PriceService {
                 retailPrice = null;
             }
         }
+        logger.info("Retail price here .." + retailPrice);
         return retailPrice;
     }
 
