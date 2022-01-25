@@ -673,7 +673,7 @@ public class PriceServiceImpl implements PriceService {
     public List<Price> getCurrentPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
         final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
-        nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
+        // nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
 
         List<RetailPrice> prices;
 

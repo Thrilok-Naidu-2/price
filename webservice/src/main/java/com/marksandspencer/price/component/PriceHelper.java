@@ -1,8 +1,7 @@
 package com.marksandspencer.price.component;
 
 import com.marksandspencer.price.configuration.Constant;
-import com.marksandspencer.price.domain.RetailPrice;
-import com.marksandspencer.price.domain.WholesalePrice;
+import com.marksandspencer.price.domain.*;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
@@ -16,12 +15,13 @@ import org.springframework.stereotype.Component;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 @Component
 public class PriceHelper {
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	private final PriceRepository priceRepository;
 
@@ -41,7 +41,7 @@ public class PriceHelper {
 		return elements.stream().filter(element -> !filter.contains(element)).collect(Collectors.toList());
 	}
 
-	public  RetailPrice getPriceListPrice(final String productId, final String nodeId) {
+	public RetailPrice getPriceListPrice(final String productId, final String nodeId) {
 		RetailPrice price = priceRepository.findByProductIdAndNodeId(productId, nodeId);
 		if (price == null) {
 			throw new NoPriceFoundException("Price for product with id " + productId + " and nodeId " + nodeId + "was not found.");
@@ -52,12 +52,38 @@ public class PriceHelper {
 	}
 
 	public RetailPrice filterPriceByNodeId(final RetailPrice price, final String nodeId) {
-		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList()));
+//		price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList()));
+		List<PriceHierarchy> priceHierarchies = price.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList());
+		List<PriceHierarchy> filteredPriceHierarchies = priceHierarchies.stream().map(priceHierarchy -> filterPriceHierByEmptyPriceInfoList(priceHierarchy)).collect(Collectors.toList());
+		filteredPriceHierarchies.removeIf(Objects::isNull);
+		price.setPriceHierarchies(filteredPriceHierarchies);
 		return price;
 	}
 
+	private PriceHierarchy filterPriceHierByEmptyPriceInfoList(PriceHierarchy priceHierarchy) {
+		final List<PriceByUnitOfPrice> filteredUnitOfPriceList = priceHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+		if (filteredUnitOfPriceList.size() > 1) {
+			logger.error("More than one active unit of price found");
+			throw new RuntimeException("Internal Server Error");
+		} else if (!filteredUnitOfPriceList.isEmpty()) {
+			final List<PriceByCurrency> filteredPriceByCurrency = filteredUnitOfPriceList.get(0).getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
+			if (filteredPriceByCurrency.isEmpty()) {
+				logger.info("priceInfoList is empty");
+				return null;
+			}
+		}
+		return priceHierarchy;
+	}
+
 	public List<RetailPrice> filterPricesByNodeId(final List<RetailPrice> priceList, final String nodeId) {
-		return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
+//        return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
+		if (priceList == null) {
+			return Collections.emptyList();
+		} else {
+			List<RetailPrice> filteredPrices = priceList.stream().map(price -> filterPriceByNodeId(price, nodeId)).collect(Collectors.toList());
+			filteredPrices.removeIf(retailPrice -> retailPrice.getPriceHierarchies().isEmpty());
+			return filteredPrices;
+		}
 	}
 
 	public String getOrganisationIdFromGln(final String nodeId) {
@@ -89,7 +115,7 @@ public class PriceHelper {
 
 	public String getSapSiteCode(String gln) {
 		List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
-		List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache =  cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> glnToSapSiteCode.getId().equals(gln)).collect(Collectors.toList());
+		List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache = cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> glnToSapSiteCode.getId().equals(gln)).collect(Collectors.toList());
 		if (filteredGlnToSapSiteCodeCache.isEmpty()) {
 			return null;
 		}
@@ -98,7 +124,7 @@ public class PriceHelper {
 
 	public String getGln(String sapSiteCode) {
 		List<GlnToSapSiteCodeCache> cacheLoaderGlnToSapSiteCodeCacheList = cacheLoader.getGlnToSapSiteCodeCacheList();
-		List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache =  cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> null != glnToSapSiteCode.getValue() && glnToSapSiteCode.getValue().equals(sapSiteCode)).collect(Collectors.toList());
+		List<GlnToSapSiteCodeCache> filteredGlnToSapSiteCodeCache = cacheLoaderGlnToSapSiteCodeCacheList.stream().filter(glnToSapSiteCode -> null != glnToSapSiteCode.getValue() && glnToSapSiteCode.getValue().equals(sapSiteCode)).collect(Collectors.toList());
 		if (filteredGlnToSapSiteCodeCache.isEmpty()) {
 			return null;
 		}
@@ -106,7 +132,8 @@ public class PriceHelper {
 	}
 
 
-	public List<RetailPrice> getPriceListPriceForProductsNotHavingStorePrice(List<RetailPrice> prices, List<String> productIds, String nodeId) {
+	public List<RetailPrice> getPriceListPriceForProductsNotHavingStorePrice
+			(List<RetailPrice> prices, List<String> productIds, String nodeId) {
 		List<String> priceListProductId = getProductIdsNotInPriceList(productIds, prices);
 		String priceListId = getPriceListId(nodeId);
 		List<RetailPrice> pricelistPrice = priceRepository.findByProductIdInAndNodeId(priceListProductId, priceListId).stream().map(price -> filterPriceByNodeId(price, priceListId)).collect(Collectors.toList());
@@ -117,7 +144,7 @@ public class PriceHelper {
 		String hierarchyType = null;
 		if (nodeId.equalsIgnoreCase(Constant.MAINCHAIN_PRICELISTID)) {
 			hierarchyType = Constant.MAINCHAIN;
-		}  else if (nodeId.equalsIgnoreCase(Constant.OUTLET_PRICELISTID)) {
+		} else if (nodeId.equalsIgnoreCase(Constant.OUTLET_PRICELISTID)) {
 			hierarchyType = Constant.OUTLET;
 		}
 		if (hierarchyType == null) {
@@ -128,12 +155,14 @@ public class PriceHelper {
 
 	// wholesale price
 
-	public WholesalePrice filterWholesalePriceByNodeId(final WholesalePrice wholesaleprice, final String nodeId) {
+	public WholesalePrice filterWholesalePriceByNodeId(final WholesalePrice wholesaleprice,
+													   final String nodeId) {
 		wholesaleprice.setPriceHierarchies(wholesaleprice.getPriceHierarchies().stream().filter(priceHierarchy -> nodeId.equals(priceHierarchy.getNodeId())).collect(Collectors.toList()));
 		return wholesaleprice;
 	}
 
-	public List<WholesalePrice> filterWholesalePricesByNodeId(final List<WholesalePrice> priceList, final String nodeId) {
+	public List<WholesalePrice> filterWholesalePricesByNodeId(final List<WholesalePrice> priceList,
+															  final String nodeId) {
 		return priceList == null ? Collections.emptyList() : priceList.stream().map(price -> filterWholesalePriceByNodeId(price, nodeId)).collect(Collectors.toList());
 	}
 }
