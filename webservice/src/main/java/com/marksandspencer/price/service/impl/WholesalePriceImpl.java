@@ -3,7 +3,6 @@ package com.marksandspencer.price.service.impl;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
-import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
