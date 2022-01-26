@@ -62,6 +62,7 @@ public abstract class PriceRetriever {
         final String nodeId = getMappedNodeId(gln);
         final List<RetailPrice> priceList = repository.findByProductIdInAndNodeId(productIds, nodeId);
         final List<RetailPrice> filteredPriceList = priceHelper.filterPricesByNodeId(priceList, nodeId);
+
         if (!CommonUtils.areListsWithEqualSize(productIds, filteredPriceList) && shouldGetParentHierarchyPrices) {
             final List<RetailPrice> parentHierarchyPrices = getParentHierarchyPricesForProductIdsWithoutPrice(productIds, filteredPriceList, gln);
             filteredPriceList.addAll(parentHierarchyPrices);

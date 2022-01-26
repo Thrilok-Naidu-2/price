@@ -111,16 +111,18 @@ public class PriceServiceImpl implements PriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
         nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
-        nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
-        logger.info("nodePrices.size()" + nodePrices.size());
-        logger.info("nodePrices.get()" + nodePrices.get(0));
 
-        for (RetailPrice retailPrice : nodePrices) {
-            logger.info("Retail prices in nodeprice.. " + retailPrice);
+        List<RetailPrice> updatedNodePrices = nodePrices.stream().map(retailPrice -> filterPriceByEmptyPriceInfoList(retailPrice)).collect(Collectors.toList());
+        //nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
+        logger.info("updatedNodePrices.size()" + nodePrices.size());
+        logger.info("updatedNodePrices.get()" + updatedNodePrices.get(0));
+
+        for (RetailPrice retailPrice : updatedNodePrices) {
+            logger.info("Retail prices in updatedNodePrices.. " + retailPrice);
         }
         logger.info("before removing");
-        nodePrices.removeIf(Objects::isNull);
-        logger.info("nodePrices.size()" + nodePrices.size());
+        updatedNodePrices.removeIf(Objects::isNull);
+        logger.info("updatedNodePrices.size()" + updatedNodePrices.size());
 
 //        nodePrices.forEach(price -> {
 //            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
@@ -132,12 +134,12 @@ public class PriceServiceImpl implements PriceService {
         List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices = new ArrayList<>();
         List<RetailPrice> prices;
         if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
-            prices = nodePrices;
+            prices = updatedNodePrices;
 
         } else {
 
-            prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
-            logger.info("nodePrices size.. " + nodePrices.size());
+            prices = updatedNodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+            logger.info("updatedNodePrices size.. " + updatedNodePrices.size());
 
         }
         logger.info("prices size.. " + prices.size());
@@ -590,11 +592,13 @@ public class PriceServiceImpl implements PriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
         nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
-        nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
-        logger.info("nodePrices.size()" + nodePrices.size());
-        logger.info("nodePrices.get(0)" + nodePrices.get(0));
-        nodePrices.removeIf(Objects::isNull);
-        logger.info("nodePrices.size()" + nodePrices.size());
+        List<RetailPrice> updatedNodePrices = nodePrices.stream().map(retailPrice -> filterPriceByEmptyPriceInfoList(retailPrice)).collect(Collectors.toList());
+
+//        nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
+        logger.info("updatedNodePrices.size()" + updatedNodePrices.size());
+        logger.info("updatedNodePrices.get(0)" + updatedNodePrices.get(0));
+        updatedNodePrices.removeIf(Objects::isNull);
+        logger.info("updatedNodePrices.size()" + updatedNodePrices.size());
         //tODO
 //        nodePrices.forEach(price -> {
 //            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
@@ -606,7 +610,7 @@ public class PriceServiceImpl implements PriceService {
         List<RetailPrice> prices;
 
         List<com.marksandspencer.price.domain.mapper.objects.Price> retailPriceList = new ArrayList<>();
-        prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+        prices = updatedNodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
         for (RetailPrice filteredPrice : prices) {
             for (RetailPrice refPrice : priceRetriever.getPrices(productIds, nodeId)) {
                 if (filteredPrice.getProductId().equals(refPrice.getProductId())) {
@@ -669,7 +673,7 @@ public class PriceServiceImpl implements PriceService {
     public List<Price> getCurrentPrices(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today) {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, true);
         final List<RetailPrice> nodePrices = priceRetriever.getPrices(productIds, nodeId);
-        nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
+        // nodePrices.forEach(price -> filterPriceByActiveUnitOfPrice(price));
 
         List<RetailPrice> prices;
 
