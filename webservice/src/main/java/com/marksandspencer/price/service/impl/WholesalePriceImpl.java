@@ -3,6 +3,7 @@ package com.marksandspencer.price.service.impl;
 import com.marksandspencer.price.component.PriceHelper;
 import com.marksandspencer.price.component.retriever.PriceRetriever;
 import com.marksandspencer.price.component.retriever.PriceRetrieverFactory;
+import com.marksandspencer.price.domain.RetailPrice;
 import com.marksandspencer.price.domain.WholesalePrice;
 import com.marksandspencer.price.domain.PriceHierarchy;
 import com.marksandspencer.price.domain.PriceInfo;
@@ -69,19 +70,22 @@ public class WholesalePriceImpl implements WholesalePriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final List<WholesalePrice> nodePrices = priceRetriever.getWholesalePrices(productIds, nodeId);
         nodePrices.forEach(price -> filterPriceByActiveUnitofPrice(price));
-        nodePrices.forEach(price -> {
-            WholesalePrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
-            if (priceWithoutEmptyPriceInfo == null) {
-                throw new NoPriceFoundException("Price could not be found for product ID: " + price.getProductId() + " and node ID: " + nodeId);
-            }
-        });
+//        nodePrices.forEach(price -> {
+//            WholesalePrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
+//            if (priceWithoutEmptyPriceInfo == null) {
+//                throw new NoPriceFoundException("Price could not be found for product ID: " + price.getProductId() + " and node ID: " + nodeId);
+//            }
+//        });
+        List<WholesalePrice> updatedNodePrices = nodePrices.stream().map(wholesalePrice -> filterPriceByEmptyPriceInfoList(wholesalePrice)).collect(Collectors.toList());
+        updatedNodePrices.removeIf(Objects::isNull);
+
         List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPrices = new ArrayList<>();
         List<WholesalePrice> prices;
         if (CommonUtils.hasEmptyObjects(startDate, endDate)) {
-            prices = nodePrices;
+            prices = updatedNodePrices;
 
         } else {
-            prices = nodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
+            prices = updatedNodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
         }
 
         prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
