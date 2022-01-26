@@ -595,10 +595,7 @@ public class PriceServiceImpl implements PriceService {
         List<RetailPrice> updatedNodePrices = nodePrices.stream().map(retailPrice -> filterPriceByEmptyPriceInfoList(retailPrice)).collect(Collectors.toList());
 
 //        nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
-        logger.info("updatedNodePrices.size()" + updatedNodePrices.size());
-        logger.info("updatedNodePrices.get(0)" + updatedNodePrices.get(0));
         updatedNodePrices.removeIf(Objects::isNull);
-        logger.info("updatedNodePrices.size()" + updatedNodePrices.size());
         //tODO
 //        nodePrices.forEach(price -> {
 //            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
