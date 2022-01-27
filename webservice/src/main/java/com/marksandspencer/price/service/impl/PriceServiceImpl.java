@@ -114,15 +114,8 @@ public class PriceServiceImpl implements PriceService {
 
         List<RetailPrice> updatedNodePrices = nodePrices.stream().map(retailPrice -> filterPriceByEmptyPriceInfoList(retailPrice)).collect(Collectors.toList());
         //nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
-        logger.info("updatedNodePrices.size()" + nodePrices.size());
-        logger.info("updatedNodePrices.get()" + updatedNodePrices.get(0));
 
-        for (RetailPrice retailPrice : updatedNodePrices) {
-            logger.info("Retail prices in updatedNodePrices.. " + retailPrice);
-        }
-        logger.info("before removing");
         updatedNodePrices.removeIf(Objects::isNull);
-        logger.info("updatedNodePrices.size()" + updatedNodePrices.size());
 
 //        nodePrices.forEach(price -> {
 //            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
@@ -139,11 +132,9 @@ public class PriceServiceImpl implements PriceService {
         } else {
 
             prices = updatedNodePrices.stream().filter(price -> hasValidPriceHierarchyByDate(price, startDate, endDate)).map(price -> filterPriceListByDate(price, startDate, endDate)).collect(Collectors.toList());
-            logger.info("updatedNodePrices size.. " + updatedNodePrices.size());
 
         }
-        logger.info("prices size.. " + prices.size());
-        logger.info("prices size after.. " + prices.size());
+
 
         prices.forEach((price) -> mappedPrices.add(PriceMapper.mapPrice(price)));
 
@@ -595,10 +586,7 @@ public class PriceServiceImpl implements PriceService {
         List<RetailPrice> updatedNodePrices = nodePrices.stream().map(retailPrice -> filterPriceByEmptyPriceInfoList(retailPrice)).collect(Collectors.toList());
 
 //        nodePrices.forEach(price -> filterPriceByEmptyPriceInfoList(price));
-        logger.info("updatedNodePrices.size()" + updatedNodePrices.size());
-        logger.info("updatedNodePrices.get(0)" + updatedNodePrices.get(0));
         updatedNodePrices.removeIf(Objects::isNull);
-        logger.info("updatedNodePrices.size()" + updatedNodePrices.size());
         //tODO
 //        nodePrices.forEach(price -> {
 //            RetailPrice priceWithoutEmptyPriceInfo = filterPriceByEmptyPriceInfoList(price);
