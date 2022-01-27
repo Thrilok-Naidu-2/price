@@ -111,7 +111,7 @@ public abstract class PriceRetriever {
             if (filteredUnitOfPriceList.size() > 1) {
                 logger.error("More than one active unit of price found");
                 throw new RuntimeException("Internal Server Error");
-            } else {
+            } else if (!filteredUnitOfPriceList.isEmpty()) {
                 final List<PriceByCurrency> filteredPriceByCurrency = filteredUnitOfPriceList.get(0).getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
                 if (filteredPriceByCurrency.isEmpty()) {
                     logger.info("priceInfoList is empty");
