@@ -14,6 +14,7 @@ import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
+import com.marksandspencer.price.exception.NoPriceFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -133,6 +134,9 @@ public abstract class PriceRetriever {
         if (isAvailablePrice(wholesalePrice, nodeId)) {
             // wholesalePrice  is being passed as method argument and it gets updated in the method and the same object is used as return param
             filteredPrice = priceHelper.filterWholesalePriceByNodeId(wholesalePrice, nodeId);
+        } else {
+            throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+
         }
         /* There's currently no need to go up a level for wholesale.
 		else if (shouldGetParentHierarchyPrices) {
