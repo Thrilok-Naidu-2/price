@@ -40,6 +40,7 @@ import java.util.Map;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.CoreMatchers.containsString;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -58,8 +59,8 @@ public class DownstreamIntegrationTest {
 	@Autowired
 	private PriceRepository priceRepository;
 
-    @Autowired
-    private WholesalePriceRepository wholesalePriceRepository;
+	@Autowired
+	private WholesalePriceRepository wholesalePriceRepository;
 
 	@Autowired
 	private PriceConfig priceConfig;
@@ -89,13 +90,13 @@ public class DownstreamIntegrationTest {
 
 	private String currentServiceUri = "currentRetailPrice/";
 
-    private String wholesalePriceUri = "wholesalePrice/";
+	private String wholesalePriceUri = "wholesalePrice/";
 
-    private String currentPriceDate = "?" + "date=" + "2017-04-08";
+	private String currentPriceDate = "?" + "date=" + "2017-04-08";
 
 	private List<RetailPrice> newlyCreatedPrices;
 
-    private List<WholesalePrice> newlyCreatedWholesalePrices;
+	private List<WholesalePrice> newlyCreatedWholesalePrices;
 
 	private RetailPrice retailPrice = buildRetailPrice();
 
@@ -103,9 +104,12 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice retailPriceCondTypeZmsp = buildRetailPriceWithConditionTypeZmsp();
 
-    private WholesalePrice wholeSalePrice = buildWholeSalePrice();
+	private WholesalePrice wholeSalePrice = buildWholeSalePrice();
 
 	private RetailPrice storePrice = buildStorePrice();
+
+	private RetailPrice storePriceWithEmptyPriceInfoList = buildStorePriceWithEmptyPriceInfoList();
+
 
 	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
@@ -113,11 +117,13 @@ public class DownstreamIntegrationTest {
 
 	static final String CURRENT_PRICE_PRODUCT_ID = "000000000060513928";
 
-    private final String TEST_NODE_ID = "7777777777777";
+	private final String TEST_NODE_ID = "7777777777777";
 
 	private final String TEST_NODE_ID_FOR_CURRENT_PRICE = "1300";
 
-    private final String PRODUCT_ID_ZMSP = "987456321";
+	private final String TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS = "5012068004376";
+
+	private final String PRODUCT_ID_ZMSP = "987456321";
 
 	private final String TEST_SAP_SITE_CODE = "7777";
 
@@ -126,6 +132,12 @@ public class DownstreamIntegrationTest {
 	private final String PRODUCT_ID_1 = "123400";
 
 	private final String NODE_ID = Constant.whiteListPriceLists[0];
+
+	private static final String message = "message";
+
+	private static final String MESSAGE_PRICE_NOT_FOUND = "Price for product with id 214234234 was not found for date 2017-04-08";
+
+
 
 	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
@@ -139,12 +151,16 @@ public class DownstreamIntegrationTest {
 		return PriceFactory.getPriceWithConditionTypeZmsp(PRODUCT_ID_ZMSP);
 	}
 
-    private WholesalePrice buildWholeSalePrice() {
-        return PriceFactory.getWholesalePrice();
-    }
+	private WholesalePrice buildWholeSalePrice() {
+		return PriceFactory.getWholesalePrice();
+	}
 
-    private RetailPrice buildStorePrice() {
+	private RetailPrice buildStorePrice() {
 		return PriceFactory.getStorePrice(PRODUCT_ID, TEST_NODE_ID);
+	}
+
+	private RetailPrice buildStorePriceWithEmptyPriceInfoList() {
+		return PriceFactory.getStorePriceWithEmptyPriceInfoList(PRODUCT_ID, TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS);
 	}
 
 	private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
@@ -167,21 +183,22 @@ public class DownstreamIntegrationTest {
 	public void setup() {
 		path = priceConfig.getEndpoint() + ":" + port + "/api/prices/";
 		newlyCreatedPrices = new ArrayList<>();
-        newlyCreatedWholesalePrices = new ArrayList<>();
+		newlyCreatedWholesalePrices = new ArrayList<>();
 		initialData = (int) priceRepository.count();
 		priceRepository.save(retailPrice);
-        newlyCreatedPrices.add(retailPrice);
+		newlyCreatedPrices.add(retailPrice);
 		priceRepository.save(storePrice);
 		newlyCreatedPrices.add(storePrice);
 		priceRepository.save(retailPriceCondTypeZmsp);
 		newlyCreatedPrices.add(retailPriceCondTypeZmsp);
 		priceRepository.save(retailPriceWhenValidToMatchesToday);
+		newlyCreatedPrices.add(storePriceWithEmptyPriceInfoList);
+		priceRepository.save(storePriceWithEmptyPriceInfoList);
+		wholesalePriceRepository.save(wholeSalePrice);
+		newlyCreatedWholesalePrices.add(wholeSalePrice);
 
-        wholesalePriceRepository.save(wholeSalePrice);
-        newlyCreatedWholesalePrices.add(wholeSalePrice);
-
-        glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
-        cacheLoader.refreshSapSiteCodeToGlnCache();
+		glnToSapSiteCodeCacheRepository.save(glnToSapSiteCodeCache);
+		cacheLoader.refreshSapSiteCodeToGlnCache();
 	}
 
 	@AfterEach
@@ -221,6 +238,16 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
+	public void getCurrentPriceWhenPriceInfoListIsEmpty() {
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
+				.then()
+				.statusCode(404)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-404.schema.json"))
+				.body(message, containsString(MESSAGE_PRICE_NOT_FOUND));
+	}
+
+
+	@Test
 	public void getCurrentPriceWhenValidToMatchesToday() {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + CURRENT_PRICE_PRODUCT_ID + "/" + TEST_NODE_ID_FOR_CURRENT_PRICE)
 				.then()
@@ -247,16 +274,16 @@ public class DownstreamIntegrationTest {
 				.config(relaxedValidationConfig)
 				.contentType(ContentType.JSON)
 				.body(BODY_POST_LABEL_TYPE_JSON)
-		.when()
+				.when()
 				.post(path + V1 + PATH_POST_LABEL_TYPE + retailPrice.getProductId())
-		.then()
+				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_SUCCESS_JSON));
 	}
 
 	// wholesale price test case
 
-    @Test
+	@Test
 	public void getWholeSalePrice() {
 		wholeSalePrice.getPriceHierarchies().get(0).setNodeId(Constant.whiteListPriceLists[0]);
 		wholesalePriceRepository.save(wholeSalePrice);

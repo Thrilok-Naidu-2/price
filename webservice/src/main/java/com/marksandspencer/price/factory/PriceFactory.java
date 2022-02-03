@@ -188,6 +188,24 @@ public class PriceFactory {
 		return price;
 	}
 
+	public static RetailPrice getStorePriceWithEmptyPriceInfoList(final String productId, String store_node_id) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForEmptyPriceInfoList();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.Foods);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
 	public static RetailPrice getBasicTprPrice(final String productId, String store_node_id) {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createTprPriceByUnitOfPriceForSingleCurrency();
@@ -463,6 +481,15 @@ public class PriceFactory {
 		return Arrays.asList(priceByCurrency);
 	}
 
+
+	public static List<PriceByCurrency> createPriceByCurrencyListForEmptyPriceInfoList() {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setPriceInfoList(new ArrayList<>());
+		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
+		return Arrays.asList(priceByCurrency);
+	}
+
+
 	public static List<PriceByCurrency> createPriceByCurrencyListForCurrentPrice() {
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 
@@ -549,6 +576,16 @@ public class PriceFactory {
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
 	}
+
+	public static List<PriceByUnitOfPrice> createPriceByUnitOfPriceForEmptyPriceInfoList() {
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
+		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyListForEmptyPriceInfoList();
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
 
 	public static List<PriceByUnitOfPrice> createCurrentPriceByUnitOfPriceForSingleCurrency() {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
