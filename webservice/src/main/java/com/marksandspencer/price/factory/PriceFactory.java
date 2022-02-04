@@ -34,6 +34,8 @@ public class PriceFactory {
 
 	private static final String NODE_ID_01 = "01";
 
+	private static final String NODE_ID_09 = "09";
+
 	private static final String DATE_FORMAT = "dd/M/yyyy";
 
 	private static final String PRODUCT1 = "000000022492447002";
@@ -198,6 +200,29 @@ public class PriceFactory {
 
 		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
 		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.Foods);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static RetailPrice getEmptyStorePriceAndPriceAtPriceList(final String productId, String store_node_id) {
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForEmptyPriceInfoList();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
+
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, NODE_ID_09);
+		priceHierarchies.add(priceHierarchy);
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList1 = createPriceByUnitOfPriceForSingleCurrency();
+		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList1);
+		priceHierarchies.add(priceHierarchy1);
 
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);

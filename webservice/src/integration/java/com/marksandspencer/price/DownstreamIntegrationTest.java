@@ -94,6 +94,9 @@ public class DownstreamIntegrationTest {
 
 	private String currentPriceDate = "?" + "date=" + "2017-04-08";
 
+	private String lastRetailPrice = "&" + "lastRetailPrice=" + "true";
+
+
 	private List<RetailPrice> newlyCreatedPrices;
 
 	private List<WholesalePrice> newlyCreatedWholesalePrices;
@@ -110,12 +113,18 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice storePriceWithEmptyPriceInfoList = buildStorePriceWithEmptyPriceInfoList();
 
+	private RetailPrice emptyPriceAtStoreAndValidPriceAtPriceList = buildEmptyStorePriceAndPriceAtPriceList();
 
 	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
 	private final String PRODUCT_ID = "214234234";
 
+	private final String PRODUCT_ID_WITH_EMPTY_STORE_PRICE = "000000000060513927";
+
+
 	static final String CURRENT_PRICE_PRODUCT_ID = "000000000060513928";
+
+	private final String PRODUCT_ID_WITH_PRICE_AT_PRICELIST = "000000000060513929";
 
 	private final String TEST_NODE_ID = "7777777777777";
 
@@ -135,7 +144,7 @@ public class DownstreamIntegrationTest {
 
 	private static final String message = "message";
 
-	private static final String MESSAGE_PRICE_NOT_FOUND = "Price for product with id 214234234 was not found for date 2017-04-08";
+	private static final String MESSAGE_PRICE_NOT_FOUND = "Price for product with id 000000000060513927 was not found for date 2017-04-08";
 
 
 
@@ -160,7 +169,11 @@ public class DownstreamIntegrationTest {
 	}
 
 	private RetailPrice buildStorePriceWithEmptyPriceInfoList() {
-		return PriceFactory.getStorePriceWithEmptyPriceInfoList(PRODUCT_ID, TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS);
+		return PriceFactory.getStorePriceWithEmptyPriceInfoList(PRODUCT_ID_WITH_EMPTY_STORE_PRICE, TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS);
+	}
+
+	private RetailPrice buildEmptyStorePriceAndPriceAtPriceList() {
+		return PriceFactory.getEmptyStorePriceAndPriceAtPriceList(PRODUCT_ID_WITH_PRICE_AT_PRICELIST, TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS);
 	}
 
 	private GlnToSapSiteCodeCache buildGlnToSapSiteCodeCache() {
@@ -170,6 +183,8 @@ public class DownstreamIntegrationTest {
 	private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
 	private static final String BODY_POST_CURRENT_RETAIL_PRICE = "{\"productIds\": [ \"214234234\" ]}";
+
+	private static final String BODY_POST_EMPTY_STORE_PRICE = "{\"productIds\": [ \"000000000060513927\" ]}";
 
 	private static final String TEST_LEVEL = "STORE";
 
@@ -194,6 +209,8 @@ public class DownstreamIntegrationTest {
 		priceRepository.save(retailPriceWhenValidToMatchesToday);
 		newlyCreatedPrices.add(storePriceWithEmptyPriceInfoList);
 		priceRepository.save(storePriceWithEmptyPriceInfoList);
+		newlyCreatedPrices.add(emptyPriceAtStoreAndValidPriceAtPriceList);
+		priceRepository.save(emptyPriceAtStoreAndValidPriceAtPriceList);
 		wholesalePriceRepository.save(wholeSalePrice);
 		newlyCreatedWholesalePrices.add(wholeSalePrice);
 
@@ -222,6 +239,22 @@ public class DownstreamIntegrationTest {
 	}
 
 	@Test
+	public void getsPriceByIdWhenEmptyStorePriceInfosExist() {
+		given().config(relaxedValidationConfig).get(path + V1 + PRODUCT_ID_WITH_PRICE_AT_PRICELIST)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json"));
+	}
+
+	@Test
+	public void getsPriceByIdWhenOnlyEmptyStorePricesExist() {
+		given().config(relaxedValidationConfig).get(path + V1 + PRODUCT_ID_WITH_EMPTY_STORE_PRICE)
+				.then()
+				.statusCode(404)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-404.schema.json"));
+	}
+
+	@Test
 	public void getMinPriceForConditionTypeZmsp() {
 		given().config(relaxedValidationConfig).get(path + V1 + "minPrice/" + retailPriceCondTypeZmsp.getProductId() + "/PRICELIST/" + minPriceNodeId)
 				.then()
@@ -239,11 +272,37 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getCurrentPriceWhenPriceInfoListIsEmpty() {
-		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_EMPTY_STORE_PRICE + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
 				.then()
 				.statusCode(404)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-404.schema.json"))
 				.body(message, containsString(MESSAGE_PRICE_NOT_FOUND));
+	}
+
+	@Test
+	public void getLastRetailPriceWhenPriceInfoListIsEmpty() {
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_EMPTY_STORE_PRICE + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate + lastRetailPrice)
+				.then()
+				.statusCode(404)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-404.schema.json"))
+				.body(message, containsString(MESSAGE_PRICE_NOT_FOUND));
+	}
+
+
+	@Test
+	public void getCurrentPriceWhenNoStorePriceButPriceUpTheLevel() {
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_PRICE_AT_PRICELIST + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
+	}
+
+	@Test
+	public void getLastRetailPriceWhenNoStorePriceButPriceUpTheLevel() {
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID_WITH_PRICE_AT_PRICELIST + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate + lastRetailPrice)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
 	}
 
 
@@ -266,6 +325,20 @@ public class DownstreamIntegrationTest {
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/post-current-price-200.schema.json"));
+	}
+
+	@Test
+	public void postCurrentPriceWhenStorePricesAreEmpty() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(BODY_POST_EMPTY_STORE_PRICE)
+				.when()
+				.post(path + V1 + currentServiceUri + TEST_LEVEL + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/post-current-price-200.schema.json"))
+				.body(containsString("[]"));
 	}
 
 	@Test
