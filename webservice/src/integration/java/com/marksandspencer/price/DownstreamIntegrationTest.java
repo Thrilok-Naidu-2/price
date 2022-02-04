@@ -186,6 +186,9 @@ public class DownstreamIntegrationTest {
 
 	private static final String BODY_POST_EMPTY_STORE_PRICE = "{\"productIds\": [ \"000000000060513927\" ]}";
 
+	private static final String BODY_POST_EMPTY_STORE_PRICE_WITH_PRICELIST_PRICE = "{\"productIds\": [ \"000000000060513929\" ]}";
+
+
 	private static final String TEST_LEVEL = "STORE";
 
 
@@ -339,6 +342,46 @@ public class DownstreamIntegrationTest {
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/post-current-price-200.schema.json"))
 				.body(containsString("[]"));
+	}
+
+	@Test
+	public void postLastRetailPriceWhenStorePricesAreEmpty() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(BODY_POST_EMPTY_STORE_PRICE)
+				.when()
+				.post(path + V1 + currentServiceUri + TEST_LEVEL + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate + lastRetailPrice)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/post-current-price-200.schema.json"))
+				.body(containsString("[]"));
+	}
+
+	@Test
+	public void postCurrentPriceWhenNoStorePricesButPricelistPrices() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(BODY_POST_EMPTY_STORE_PRICE_WITH_PRICELIST_PRICE)
+				.when()
+				.post(path + V1 + currentServiceUri + TEST_LEVEL + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/post-current-price-200.schema.json"));
+	}
+
+	@Test
+	public void postLastRetailPriceWhenNoStorePricesButPricelistPrices() {
+		given()
+				.config(relaxedValidationConfig)
+				.contentType(ContentType.JSON)
+				.body(BODY_POST_EMPTY_STORE_PRICE_WITH_PRICELIST_PRICE)
+				.when()
+				.post(path + V1 + currentServiceUri + TEST_LEVEL + "/" + TEST_NODE_ID_FOR_EMPTY_PRICE_INFOS + currentPriceDate + lastRetailPrice)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/post-current-price-200.schema.json"));
 	}
 
 	@Test
