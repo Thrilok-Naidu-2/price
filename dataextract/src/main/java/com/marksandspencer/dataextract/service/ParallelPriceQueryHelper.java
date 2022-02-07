@@ -10,7 +10,7 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
                 + matchStageForPriceByUnitOfPriceList()
                 + filterPriceHierarchyUsingNodeId(filterCondition)
                 + project(priceType)
-                + exclusionProject();
+                + exclusionProject(true);
 
         return dbQuery;
     }
@@ -23,7 +23,7 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
                 + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
                 + filterEmptyPricedProducts()
                 + project(priceType)
-                + exclusionProject();
+                + exclusionProject(true);
         return dbQuery;
     }
 
@@ -33,7 +33,7 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
                 + matchStageForPriceByUnitOfPriceList()
                 + filterPriceHierarchyUsingNodeId(filterCondition)
                 + project(priceType)
-                + exclusionProject();
+                + exclusionProject(false);
         return dbQuery;
     }
 
@@ -45,7 +45,7 @@ public class ParallelPriceQueryHelper extends BasePriceQueryHelper {
                 + filterPriceHierarchyUsingNodeIdAndLastUpdatedDate(filterCondition, updatedSince)
                 + filterEmptyPricedProducts()
                 + project(priceType)
-                + exclusionProject();
+                + exclusionProject(false);
         return dbQuery;
     }
 

@@ -14,6 +14,7 @@ import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.WholesalePriceRepository;
 import com.marksandspencer.price.utility.CommonUtils;
+import com.marksandspencer.price.exception.NoPriceFoundException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -62,6 +63,7 @@ public abstract class PriceRetriever {
         final String nodeId = getMappedNodeId(gln);
         final List<RetailPrice> priceList = repository.findByProductIdInAndNodeId(productIds, nodeId);
         final List<RetailPrice> filteredPriceList = priceHelper.filterPricesByNodeId(priceList, nodeId);
+
         if (!CommonUtils.areListsWithEqualSize(productIds, filteredPriceList) && shouldGetParentHierarchyPrices) {
             final List<RetailPrice> parentHierarchyPrices = getParentHierarchyPricesForProductIdsWithoutPrice(productIds, filteredPriceList, gln);
             filteredPriceList.addAll(parentHierarchyPrices);
@@ -110,7 +112,7 @@ public abstract class PriceRetriever {
             if (filteredUnitOfPriceList.size() > 1) {
                 logger.error("More than one active unit of price found");
                 throw new RuntimeException("Internal Server Error");
-            } else {
+            } else if (!filteredUnitOfPriceList.isEmpty()) {
                 final List<PriceByCurrency> filteredPriceByCurrency = filteredUnitOfPriceList.get(0).getPriceByCurrency().stream().filter(priceByCurrency -> !priceByCurrency.getPriceInfoList().isEmpty()).collect(Collectors.toList());
                 if (filteredPriceByCurrency.isEmpty()) {
                     logger.info("priceInfoList is empty");
@@ -132,6 +134,9 @@ public abstract class PriceRetriever {
         if (isAvailablePrice(wholesalePrice, nodeId)) {
             // wholesalePrice  is being passed as method argument and it gets updated in the method and the same object is used as return param
             filteredPrice = priceHelper.filterWholesalePriceByNodeId(wholesalePrice, nodeId);
+        } else {
+            throw new NoPriceFoundException("Price could not be found for product ID: " + productId + " and node ID: " + nodeId);
+
         }
         /* There's currently no need to go up a level for wholesale.
 		else if (shouldGetParentHierarchyPrices) {

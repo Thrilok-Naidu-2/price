@@ -34,6 +34,8 @@ public class PriceFactory {
 
 	private static final String NODE_ID_01 = "01";
 
+	private static final String NODE_ID_09 = "09";
+
 	private static final String DATE_FORMAT = "dd/M/yyyy";
 
 	private static final String PRODUCT1 = "000000022492447002";
@@ -184,6 +186,47 @@ public class PriceFactory {
 		final RetailPrice price = new RetailPrice();
 		price.setProductId(productId);
 		price.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static RetailPrice getStorePriceWithEmptyPriceInfoList(final String productId, String store_node_id) {
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForEmptyPriceInfoList();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		priceHierarchies.add(priceHierarchy);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.Foods);
+		price.setPriceHierarchies(priceHierarchies);
+		return price;
+	}
+
+	public static RetailPrice getEmptyStorePriceAndPriceAtPriceList(final String productId, String store_node_id) {
+
+		final ArrayList<PriceHierarchy> priceHierarchies = new ArrayList<>();
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createPriceByUnitOfPriceForEmptyPriceInfoList();
+		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
+
+		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
+		priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
+
+		final PriceHierarchy priceHierarchy1 = createPriceHierarchy(PriceEnums.Level.PRICELIST, NODE_ID_09);
+		priceHierarchies.add(priceHierarchy);
+
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList1 = createPriceByUnitOfPriceForSingleCurrency();
+		priceHierarchy1.setPriceByUnitOfPriceList(priceByUnitOfPriceList1);
+		priceHierarchies.add(priceHierarchy1);
+
+		final RetailPrice price = new RetailPrice();
+		price.setProductId(productId);
+		price.setAssortmentListType(PriceEnums.AssortmentListType.Foods);
 		price.setPriceHierarchies(priceHierarchies);
 		return price;
 	}
@@ -463,6 +506,15 @@ public class PriceFactory {
 		return Arrays.asList(priceByCurrency);
 	}
 
+
+	public static List<PriceByCurrency> createPriceByCurrencyListForEmptyPriceInfoList() {
+		final PriceByCurrency priceByCurrency = new PriceByCurrency();
+		priceByCurrency.setPriceInfoList(new ArrayList<>());
+		priceByCurrency.setCurrency(Constant.CURRENCY_EUR);
+		return Arrays.asList(priceByCurrency);
+	}
+
+
 	public static List<PriceByCurrency> createPriceByCurrencyListForCurrentPrice() {
 		final PriceByCurrency priceByCurrency = new PriceByCurrency();
 
@@ -549,6 +601,16 @@ public class PriceFactory {
 		priceByUnitOfPriceList.add(priceByUnitOfPrice);
 		return priceByUnitOfPriceList;
 	}
+
+	public static List<PriceByUnitOfPrice> createPriceByUnitOfPriceForEmptyPriceInfoList() {
+		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();
+		PriceByUnitOfPrice priceByUnitOfPrice = createPriceByUnitOfPrice(PriceEnums.UnitOfPrice.EA, true);
+		List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyListForEmptyPriceInfoList();
+		priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
+		priceByUnitOfPriceList.add(priceByUnitOfPrice);
+		return priceByUnitOfPriceList;
+	}
+
 
 	public static List<PriceByUnitOfPrice> createCurrentPriceByUnitOfPriceForSingleCurrency() {
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = new ArrayList<>();

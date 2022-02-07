@@ -7,6 +7,17 @@ import com.marksandspencer.dataextract.domain.PriceEnums;
  */
 public class BasePriceQueryHelper {
 
+    private static final String EMPTY_STORE_PRICE_FILTER_STAGES = "{'$unwind':'$priceHierarchies'}#"
+            + "{'$unwind':'$priceHierarchies.priceByCurrency'}#"
+            + "{'$match':{'priceHierarchies.priceByCurrency.priceInfoList':{'$ne':[]}}}#"
+            + "{'$group':{'_id':{'_id':'$productId','level':'$priceHierarchies.level','nodeId':'$priceHierarchies.nodeId','sapSiteCode':'$priceHierarchies.sapSiteCode'},'priceByCurrency':{'$addToSet':'$priceHierarchies.priceByCurrency'}}}#"
+            + "{'$project':{'productId':'$_id._id','priceHierarchies.level':'$_id.level','priceHierarchies.nodeId':'$_id.nodeId','priceHierarchies.sapSiteCode':'$_id.sapSiteCode','priceHierarchies.priceByCurrency':'$priceByCurrency'}}#"
+            + "{'$group':{'_id':'$productId','priceHierarchies':{'$addToSet':'$priceHierarchies'}}}#"
+            + "{'$project': {'_id':0, 'productId':'$_id', 'priceHierarchies':'$priceHierarchies'}}";
+
+    private static final String ID_FILTER_STAGE = "{'$project': {'_id':0}}";
+
+
     /**
      * This method return the match stage of aggretaion fpr priceByUnitOfPriceList field.
      * @return  String.
@@ -164,11 +175,14 @@ public class BasePriceQueryHelper {
         return "{'$match': {'priceHierarchies': {'$ne' : []}}}#";
     }
 
-    public String exclusionProject() {
-        return "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#{"
-                + "'$project': {"
-                + "'_id':0"
-                + "}}";
+    public String exclusionProject(boolean includeStorePrice) {
+        String additionalStages;
+        if (includeStorePrice) {
+            additionalStages = EMPTY_STORE_PRICE_FILTER_STAGES;
+        } else {
+            additionalStages = ID_FILTER_STAGE;
+        }
+        return "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#" + additionalStages;
     }
 
 
