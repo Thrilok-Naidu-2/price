@@ -16,6 +16,7 @@ jar {
 
 dependencies {
     implementation "ch.qos.logback:logback-access"
+    implementation "org.apache.commons:commons-lang3"
     implementation "com.marksandspencer:blob-framework:1.0.8"
     implementation "com.marksandspencer:common-utils:1.4.2"
     implementation "commons-io:commons-io:2.5"
