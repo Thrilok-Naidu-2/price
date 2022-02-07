@@ -522,7 +522,7 @@ public class PriceServiceImpl implements PriceService {
         } else {
             price = new com.marksandspencer.price.domain.mapper.objects.current.Price();
         }
-        if (price == null) {
+        if (price == null || price.getProductId() == null) {
             throw new NoPriceFoundException("Price for product with id " + productId + " was not found for date " + today);
         }
         return price;
