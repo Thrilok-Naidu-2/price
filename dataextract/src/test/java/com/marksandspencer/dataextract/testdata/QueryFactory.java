@@ -85,9 +85,14 @@ public class QueryFactory {
                 + "'tprDescription': {'$cond':[{'$ne':['$$$mergedPriceInfoList.tprDescription',null]},'$$$mergedPriceInfoList.tprDescription','$$REMOVE']},"
                 + "'foodsLastRetailPrice': {'$cond':[{'$ne':['$$$mergedPriceInfoList.foodsLastRetailPrice',null]},'$$$mergedPriceInfoList.foodsLastRetailPrice','$$REMOVE']}"
                 + "}}}}}}}},0]}}}}}}#"
-                + "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#{'$project': {"
-                + "'_id':0"
-                + "}}";
+                + "{'$match':{'priceHierarchies.priceByCurrency':{'$ne' :null}}}#"
+                + "{'$unwind':'$priceHierarchies'}#"
+                + "{'$unwind':'$priceHierarchies.priceByCurrency'}#"
+                + "{'$match':{'priceHierarchies.priceByCurrency.priceInfoList':{'$ne':[]}}}#"
+                + "{'$group':{'_id':{'_id':'$productId','level':'$priceHierarchies.level','nodeId':'$priceHierarchies.nodeId','sapSiteCode':'$priceHierarchies.sapSiteCode'},'priceByCurrency':{'$addToSet':'$priceHierarchies.priceByCurrency'}}}#"
+                + "{'$project':{'productId':'$_id._id','priceHierarchies.level':'$_id.level','priceHierarchies.nodeId':'$_id.nodeId','priceHierarchies.sapSiteCode':'$_id.sapSiteCode','priceHierarchies.priceByCurrency':'$priceByCurrency'}}#"
+                + "{'$group':{'_id':'$productId','priceHierarchies':{'$addToSet':'$priceHierarchies'}}}#"
+                + "{'$project': {'_id':0, 'productId':'$_id', 'priceHierarchies':'$priceHierarchies'}}";
         return dbQueryForPriceListId;
     }
 
