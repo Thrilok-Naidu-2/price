@@ -858,7 +858,6 @@ public class PriceFactory {
 
 		List<PriceByUnitOfPrice> priceByUnitOfPriceList = createFoodsLastRetailPriceByUnitOfPriceForSingleCurrency();
 		final PriceHierarchy priceHierarchy = createPriceHierarchy(PriceEnums.Level.STORE, store_node_id);
-
 		priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 		priceHierarchy.setSapSiteCode(Constant.STORE_ID_DEFAULT);
 
