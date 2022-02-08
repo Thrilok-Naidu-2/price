@@ -33,7 +33,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v2
       - name: terraform plan
-        uses: crmitchelmore/terraform-github-actions/terraform-plan@master
+        uses: dflook/terraform-plan@v1.22.1
         with:
           path: ${{ env.TERRAFORM_BASE_PATH }}
           label: pagerduty-prod
