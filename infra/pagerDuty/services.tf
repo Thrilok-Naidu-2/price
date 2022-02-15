@@ -60,6 +60,34 @@ resource "pagerduty_service" "price-jms" {
   }
 }
 
+resource "pagerduty_service" "price-store-jms" {
+  name                    = var.price-store-jms-service
+  description             = "A dumb bridge between a MQ queue (refer dependentService) and a kafka topic"
+  acknowledgement_timeout = 600
+  escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
+  alert_creation          = "create_alerts_and_incidents"
+  alert_grouping          = "time"
+  alert_grouping_timeout  = 10
+  incident_urgency_rule {
+    type    = "constant"
+    urgency = "severity_based"
+  }
+}
+
+resource "pagerduty_service" "price-wholesale-jms" {
+  name                    = var.price-wholesale-jms-service
+  description             = "A dumb bridge between a MQ queue (refer dependentService) and a kafka topic"
+  acknowledgement_timeout = 600
+  escalation_policy       = data.pagerduty_escalation_policy.escalation_policy.id
+  alert_creation          = "create_alerts_and_incidents"
+  alert_grouping          = "time"
+  alert_grouping_timeout  = 10
+  incident_urgency_rule {
+    type    = "constant"
+    urgency = "severity_based"
+  }
+}
+
 resource "pagerduty_service" "price-extractor-average-price-event" {
   name                    = var.price-extractor-average-price-event-service
   description             = "A Spring Boot Kafka consumer to enrich and transform price domain data from SAP with MongoAtlas as backend. Deployed in k8s"
@@ -116,6 +144,34 @@ resource "pagerduty_service_dependency" "serving_price_ext" {
     }
     supporting_service {
       id   = pagerduty_service.price-jms.id
+      type = "service"
+    }
+  }
+}
+
+// ext -> store jms bridge
+resource "pagerduty_service_dependency" "serving_price_ext_01" {
+  dependency {
+    dependent_service {
+      id   = pagerduty_service.price-ext.id
+      type = "service"
+    }
+    supporting_service {
+      id   = pagerduty_service.price-store-jms.id
+      type = "service"
+    }
+  }
+}
+
+// ext -> wholesale jms bridge
+resource "pagerduty_service_dependency" "serving_price_ext_02" {
+  dependency {
+    dependent_service {
+      id   = pagerduty_service.price-ext.id
+      type = "service"
+    }
+    supporting_service {
+      id   = pagerduty_service.price-wholesale-jms.id
       type = "service"
     }
   }
