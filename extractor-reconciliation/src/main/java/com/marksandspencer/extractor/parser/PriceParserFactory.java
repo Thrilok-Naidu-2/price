@@ -27,7 +27,7 @@ public class PriceParserFactory {
         } else if (kafkaTopics.getI0036().contains(topic)) {
             return retailPriceParser;
         } else {
-            throw new RuntimeException("Price parser not available for topic: " + topic);
+            throw new RuntimeException("Price parser not available for topic:" + topic);
         }
     }
 
