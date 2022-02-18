@@ -29,7 +29,7 @@ import static org.springframework.kafka.listener.ContainerProperties.AckMode.MAN
 
 @Configuration
 @EnableKafka
-@Profile({"!acceptanceTest", "!test"})
+@Profile("!acceptanceTest & !test")
 public class KafkaConfig {
     @Value("${kafka.bootstrap-server}")
     private String bootstrapServers;
