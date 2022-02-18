@@ -31,9 +31,9 @@ logging:
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  source-event-topic: es_raw_events_price_all_v1x00
-  group: local_eventgen_02
-  dest-event-topic: es_events_price_all_v1x00
+  source-event-topic: gts-es-ds-retail_price-raw_events-pvt
+  group: gts-es-ds-retail_price_event_generator-consumer_1
+  dest-event-topic: gts-es-ds-retail_price-full_doc_events
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
@@ -102,10 +102,20 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
+  bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
   timeout: 10000
   concurrency: 2
+  source-event-topic: gts-es-ds-retail_price-raw_events-pvt
+  group: gts-es-ds-retail_price_event_generator-consumer_1
+  dest-event-topic: gts-es-ds-retail_price-full_doc_events
+  properties:
+    security:
+      protocol: SASL_SSL
+    sasl:
+      mechanism: PLAIN
+      jaas:
+        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
   handler:
-     baseProductUrl: price-service.dev.platform.mnscorp.net
+    baseProductUrl: price-service.dev.platform.mnscorp.net
 
 ---
