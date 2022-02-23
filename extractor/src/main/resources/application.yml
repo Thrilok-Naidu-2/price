@@ -57,7 +57,7 @@ management:
         include: prometheus, health
 
 kafka:
-  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+  bootstrap-server: localhost:9092
   timeout: 10000
   max-poll-records: 1
   topic:
