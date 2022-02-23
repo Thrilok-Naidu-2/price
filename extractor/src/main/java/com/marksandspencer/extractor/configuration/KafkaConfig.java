@@ -22,7 +22,7 @@ import java.util.Map;
 
 @Configuration
 @EnableKafka
-@Profile({"!acceptanceTest", "!integrationTest"})
+@Profile({"dev", "stage", "prod"})
 
 public class KafkaConfig {
 
