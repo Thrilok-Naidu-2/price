@@ -100,13 +100,21 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
+  bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
   timeout: 10000
   #group: dev_priceextractor_15
   handler:
     baseProductUrl: price-service.dev.platform.mnscorp.net
   topic:
-    i0020: I0020_V1
+    i0020: gts-es-ds-i0020-pvt
+  properties:
+    security:
+      protocol: SASL_SSL
+    sasl:
+      mechanism: PLAIN
+      jaas:
+        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+
 
 mocked:
   data: false
