@@ -22,7 +22,7 @@ import java.util.Map;
 
 @Configuration
 @EnableKafka
-@Profile({"acceptanceTest"})
+@Profile({"!acceptanceTest"})
 public class KafkaConfig {
 
     @Value("${kafka.bootstrap-server}")
