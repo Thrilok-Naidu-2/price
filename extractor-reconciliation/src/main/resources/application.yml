@@ -92,6 +92,15 @@ spring:
       authentication-database: admin
       priceDataIntegrityCollectionName: Price_Reconciliation
       port: 27017
+  properties:
+    security:
+       protocol: SASL_SSL
+    sasl:
+       mechanism: PLAIN
+       jaas:
+          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+
+
 security:
   azureConn: true
 
