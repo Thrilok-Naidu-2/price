@@ -11,6 +11,7 @@ import com.marksandspencer.dataextract.testdata.PriceFactory;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
+import org.junit.jupiter.api.Disabled;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.LoggerFactory;
@@ -26,7 +27,7 @@ import static java.util.Arrays.asList;
 import static org.hamcrest.core.IsEqual.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
+@Disabled
 public class ParallelPriceRetailDeltaDataextractIntegrationTest extends AbstractParallelPriceRetailDataextract {
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/retail/deltas?nodeId=1000&includeStorePrice=false&updatedSince=2018-09-02T00:00:00.000Z";
