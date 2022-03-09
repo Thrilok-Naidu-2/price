@@ -41,7 +41,7 @@ public class Listener {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "${kafka.topic}")
+    @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment, Consumer<?, ?> consumer) {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         try {
