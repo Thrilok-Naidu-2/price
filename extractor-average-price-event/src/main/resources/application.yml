@@ -89,10 +89,14 @@ security:
 
 kafka:
  # bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
- # topic: AveragePriceUpdate_dev
- # group: AveragePriceUpdate_dev
- # timeout: 10000
- # concurrency: 2
+  properties:
+    security:
+      protocol: SASL_SSL
+    sasl:
+      mechanism: PLAIN
+      jaas:
+        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+
 
 ---
 
