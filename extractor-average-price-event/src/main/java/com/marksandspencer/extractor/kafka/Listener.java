@@ -20,7 +20,7 @@ public class Listener {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 
-    @KafkaListener(topics = "${kafka.topic}")
+    @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             GenericListener genericListener = new GenericListener(kafkaMessageHandler);
