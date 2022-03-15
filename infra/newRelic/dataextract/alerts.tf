@@ -23,6 +23,7 @@ locals {
       query = "FROM Log SELECT count(*) where ${local.filter_service} AND level='ERROR' AND message LIKE '%API Exception%' SINCE 1 day ago TIMESERIES"
       threshold = 1
       threshold_duration = 600
+    }
   }
 
 }
