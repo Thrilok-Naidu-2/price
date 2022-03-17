@@ -25,6 +25,17 @@ spring:
       priceDataIntegrityCollectionName: Price_Reconciliation_v1
       priceDataIntegrityResultCollectionName: price-data-integrity-result
       maxConnectionIdleTimeInMs: 1740000
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    listener:
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 300000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -38,16 +49,12 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
 #To disable set to OFF
-logging.level.extractor-dataintegrity-service-aop: TRACE
+logging.level.extractor-dataintegrity-service-aop: OFF
 interfaceFilters: I0020,I0165,I0036,I2789
 kafka:
-  bootstrap-server: localhost:9092
   timeout: 10000
-  topic: I0882
-  group: local_dataintegrityextractor
-  concurrency: 2
-  handler:
-    baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
+  topic: gts-es-ds-i0882-pvt
+  group: gts-es-ds-price_data_integrity-consumer
 
 server:
   port: 8080
@@ -108,16 +115,20 @@ spring:
       priceDataIntegrityResultCollectionName: price-data-integrity-result
       wholeSalePriceCollectionName: Price_Wholesale_v16
       port: 27017
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
-  timeout: 10000
-  topic: I0882_dev
-  group: dev_pricedataintegrityextractor_4
-  concurrency: 2
+  topic: gts-es-ds-i0882-pvt
+  group: gts-es-ds-price_data_integrity-consumer
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
 
