@@ -3,6 +3,6 @@
 #
 #Deploying to stage for MFS-3072
 # Previous tag:
-# 2.0.16
+# 2.0.19
 # Deploy tag:
-2.0.19
+2.0.24
