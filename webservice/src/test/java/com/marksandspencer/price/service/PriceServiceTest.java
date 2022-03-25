@@ -102,8 +102,6 @@ public class PriceServiceTest {
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
-    PageImpl<RetailPrice> priceListByLastUpdatedDate = PriceFactory.getPriceListByLastUpdatedDate();
-
     private static final String OUTLET_NODE_ID = "05";
 
     private static final String STORE_NODE_ID = "0000012345";
@@ -418,8 +416,6 @@ public class PriceServiceTest {
 
         final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_START_DATE));
         final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_TO_DATE));
-
-        when(priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageRequest)).thenReturn(priceListByLastUpdatedDate);
 
         Page<RetailPrice> priceListing = priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageRequest);
 
