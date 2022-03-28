@@ -150,13 +150,6 @@ public class AcceptanceTest {
 
 	private static final PageImpl<FuturePriceListingByStartDate> futurePriceList = PriceFactory.getFuturePriceByStartDate();
 
-
-	PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
-
-	private static final String LASTUPDATEDSTARTDATE = "2017-08-07";
-
-	private static final String LASTUPDATEDTODATE = "2017-11-10";
-
 	static final String DEFAULT_PRICE_ID = "123400";
 
 	/**
@@ -174,9 +167,7 @@ public class AcceptanceTest {
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + slash + nodeId;
 		priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
-
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
-		priceListByLastUpdatedDatePath = baseUrl + port + priceServiceUri + priceListByLastUpdatedUri + "?updatedFromDate=" + LASTUPDATEDSTARTDATE + "&updatedToDate=" + LASTUPDATEDTODATE + "&page=0&size=2";
 	}
 
 	@Test
@@ -397,23 +388,6 @@ public class AcceptanceTest {
 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
 		validationResults.forEach(validationResult -> System.out.println(validationResult));
 		assertTrue(validationResults.isEmpty());
-	}
-
-	@Test
-	public void shouldGetPricelistByLastUpdatedDate() throws Exception {
-
-		PageRequest pageRequest = PageRequest.of(0, 2);
-
-		when(mockPriceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
-
-		int exp = (int) priceListByLastUpdatedDate.getTotalElements();
-
-		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(priceListByLastUpdatedDatePath).then().statusCode(HttpStatus.SC_OK)
-				.body("totalElements", equalTo(exp));
-
-		verify(mockPriceService, times(1)).getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest);
-
 	}
 
 	@Test

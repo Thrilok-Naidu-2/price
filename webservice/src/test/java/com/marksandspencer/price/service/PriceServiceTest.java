@@ -14,7 +14,6 @@ import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
 import com.marksandspencer.price.repository.PriceRepositoryImpl;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
-import com.marksandspencer.price.utility.DateUtility;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
@@ -23,12 +22,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 import static org.hamcrest.Matchers.oneOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -407,21 +404,6 @@ public class PriceServiceTest {
         assertThat(priceService.isValidStartDateRange(DATE_JAN_1, DATE_JAN_16), is(false));
     }
 
-    // junit for new end point - price listing by lastupdated date
-
-    @Test
-    public void shouldGetPricesByLastUpdatedDate() {
-
-        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
-
-        final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_START_DATE));
-        final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(LAST_UPDATED_TO_DATE));
-
-        Page<RetailPrice> priceListing = priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageRequest);
-
-        assertThat(priceListing.getTotalElements(), is(2L));
-
-    }
 
     @Test
     public void shouldNotGetCurrentPriceIfNoPriceInfo() {
