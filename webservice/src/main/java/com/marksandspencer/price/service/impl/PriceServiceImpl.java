@@ -17,21 +17,17 @@ import com.marksandspencer.price.domain.mapper.objects.current.Price;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.mapper.PriceMapper;
 import com.marksandspencer.price.repository.PriceRepository;
-import com.marksandspencer.price.repository.PriceRepositoryImpl;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.utility.CommonUtils;
 import com.marksandspencer.price.utility.DateUtility;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.Optional;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -41,7 +37,6 @@ import java.util.stream.Collectors;
 
 import static com.marksandspencer.price.configuration.Constant.LAST_RETAIL_PRICE_NOT_FOUND;
 import static com.marksandspencer.price.domain.PriceEnums.ConditionTypeSap.VKP0;
-import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Service
 public class PriceServiceImpl implements PriceService {
@@ -49,8 +44,6 @@ public class PriceServiceImpl implements PriceService {
     public static final String PRICE_COULD_NOT_BE_FOUND_FOR_PRODUCT_ID = "Price could not be found for product ID: ";
 
     private final PriceRepository priceRepository;
-
-    private PriceRepositoryImpl priceRepositoryImpl;
 
     private final PriceHelper priceHelper;
 
@@ -61,12 +54,11 @@ public class PriceServiceImpl implements PriceService {
     private PriceConfig priceConfig;
 
 
-    public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig, PriceRepositoryImpl priceRepositoryImpl) {
+    public PriceServiceImpl(PriceRepository priceRepository, PriceHelper priceHelper, PriceRetrieverFactory priceRetrieverFactory, PriceConfig priceConfig) {
         this.priceRepository = priceRepository;
         this.priceHelper = priceHelper;
         this.priceRetrieverFactory = priceRetrieverFactory;
         this.priceConfig = priceConfig;
-        this.priceRepositoryImpl = priceRepositoryImpl;
     }
 
 
@@ -478,28 +470,6 @@ public class PriceServiceImpl implements PriceService {
         final PriceRetriever priceRetriever = priceRetrieverFactory.getPriceRetriever(level, false);
         final Page<FuturePriceListingByStartDate> priceListResponse = priceRetriever.getFuturePriceByStartDate(assortmentListType, nodeId, startDate, endDate, pageable);
         return priceListResponse;
-    }
-
-
-    @Override
-    public Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdatedDate(String updatedFromDate, String updatedToDate, Pageable pageable) {
-        Page<RetailPrice> pagePrice = null;
-        if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate)) {
-
-            final Optional<Instant> updatedFrom = Optional.ofNullable(DateUtility.getInstantFromParsedDate(updatedFromDate));
-            final Optional<Instant> updatedTo = Optional.ofNullable(DateUtility.getInstantFromParsedDate(updatedToDate));
-
-            pagePrice = priceRepositoryImpl.listPricesByLastUpdatedSource(updatedFrom, updatedTo, pageable);
-        } else {
-            pagePrice = priceRepository.findAll(pageable);
-        }
-        List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
-        for (RetailPrice retailPrice : pagePrice) {
-            com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(retailPrice);
-            mappedPriceList.add(mappedPrice);
-        }
-        final Page<com.marksandspencer.price.domain.mapper.objects.Price> page = new PageImpl<>(mappedPriceList);
-        return page;
     }
 
     @Override

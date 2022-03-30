@@ -12,7 +12,6 @@ import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.repository.PriceListFilterByDateRepository;
 import com.marksandspencer.price.repository.PriceRepository;
-import com.marksandspencer.price.repository.PriceRepositoryImpl;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -85,8 +84,6 @@ public class PriceServiceTest {
 
     private PriceRepository priceRepository = mock(PriceRepository.class);
 
-    private final PriceRepositoryImpl priceRepositoryImpl = mock(PriceRepositoryImpl.class);
-
     private final PriceHelper pricehelper = mock(PriceHelper.class);
 
     private final PriceRetrieverFactory priceRetrieverFactory = mock(PriceRetrieverFactory.class);
@@ -95,7 +92,7 @@ public class PriceServiceTest {
 
     private PriceConfig priceConfig = mock(com.marksandspencer.price.configuration.PriceConfig.class);
 
-    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig, priceRepositoryImpl);
+    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig);
 
     private static final PageImpl<PriceListingByStartDate> priceList = PriceFactory.getPriceListByValidFromDate();
 
