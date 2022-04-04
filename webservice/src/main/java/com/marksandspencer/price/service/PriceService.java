@@ -33,8 +33,6 @@ public interface PriceService {
 
 	boolean isValidStartDateRangeForFuturePrice(final LocalDate startDate, final LocalDate endDate);
 
-	Page<com.marksandspencer.price.domain.mapper.objects.Price> getPriceListingByLastUpdatedDate(String updatedFromDate, String updatedToDate, Pageable pageable);
-
 	com.marksandspencer.price.domain.mapper.objects.current.Price getLastRetailPrice(final String productId, final PriceEnums.Level level, final String nodeId, final LocalDate today);
 
 	List<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPricesByLastRetailPrice(final List<String> productIds, final PriceEnums.Level level, final String nodeId, final LocalDate today);

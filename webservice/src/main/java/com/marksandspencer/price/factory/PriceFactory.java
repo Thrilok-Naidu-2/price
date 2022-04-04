@@ -810,21 +810,6 @@ public class PriceFactory {
 		return glnToSapSiteCodeCache;
 	}
 
-	public static PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> getMappedPriceListByLastUpdatedDate() {
-
-		PageImpl<RetailPrice> pagePriceListings = getPriceListByLastUpdatedDate();
-		List<com.marksandspencer.price.domain.mapper.objects.Price> mappedPriceList = new ArrayList<>();
-
-		for (RetailPrice retailPrice : pagePriceListings) {
-			com.marksandspencer.price.domain.mapper.objects.Price mappedPrice = PriceMapper.mapPrice(retailPrice);
-			mappedPriceList.add(mappedPrice);
-		}
-		final PageImpl<com.marksandspencer.price.domain.mapper.objects.Price> pagelisting;
-		pagelisting = new PageImpl<>(mappedPriceList);
-		return pagelisting;
-	}
-
-
 	public static PageImpl<FuturePriceListingByStartDate> getFuturePriceByStartDate() {
 
 		List<FuturePriceListingByStartDate> priceListing = new ArrayList<>();
@@ -840,19 +825,6 @@ public class PriceFactory {
 
 		return pagePriceListings;
 	}
-
-
-	public static PageImpl<RetailPrice> getPriceListByLastUpdatedDate() {
-		List<RetailPrice> priceListing = new ArrayList<>();
-
-		priceListing.add(getBasicPrice(PRODUCT1));
-		priceListing.add(getBasicPrice(PRODUCT2));
-
-		final PageImpl<RetailPrice> pagePriceListings;
-		pagePriceListings = new PageImpl<>(priceListing);
-		return pagePriceListings;
-	}
-
 
 	public static RetailPrice getFoodsLastRetailPrice(final String productId, String store_node_id) {
 
