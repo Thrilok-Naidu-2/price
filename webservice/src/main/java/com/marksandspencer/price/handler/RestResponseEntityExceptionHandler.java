@@ -5,6 +5,7 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.ConversionFailedException;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 
 import com.marksandspencer.price.exception.ServerException;
 import com.marksandspencer.price.exception.ValidationException;
@@ -111,5 +112,10 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
         return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase() + COLON + errorRef), headers, status);
     }
 
+    @Override
+    protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
+        String infoRef = logInfo(ex);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), HttpStatus.BAD_REQUEST);
+    }
 }
 
