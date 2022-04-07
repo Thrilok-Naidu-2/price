@@ -52,6 +52,7 @@ public class PriceArranger {
         List<PriceInfo> mergedPriceInfos = new ArrayList<>();
 
         if (newDeactivatedTprs != null && existingDeacticatedTprs != null) {
+            logger.info("existingDeacticatedTprs size:{} & newDeactivatedTprs size:{} ", existingDeacticatedTprs.size(), newDeactivatedTprs.size() );
             //remove duplicate promotion ids and retain only the ones from new message
             existingDeacticatedTprs.removeIf(e -> newDeactivatedTprs.stream().anyMatch(p -> p.getPromotion().equals(e.getPromotion())));
             mergedPriceInfos.addAll(existingDeacticatedTprs);

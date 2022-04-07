@@ -147,6 +147,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 		createdTimeStampPriceQueryPojo.setCreatedTimeStamp(createdTimeStamp);
 		createdTimeStampPriceQueryPojo.setAssortmentListType(assortmentListType);
 		createdTimeStampPriceQueryPojo.setLastUpdatedNodeId(nodeId);
+		logger.info("LastUpdatedNodeId set as:{} at getCreatedTimeStampPriceQueryPojo", createdTimeStampPriceQueryPojo.getLastUpdatedNodeId());
 		return createdTimeStampPriceQueryPojo;
 
 	}

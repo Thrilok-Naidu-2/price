@@ -49,6 +49,7 @@ public class PriceAssembler {
 		mergedPrice.setAssortmentListType(price.getAssortmentListType());
 		mergedPrice.setPriceHierarchies(mergedPriceHierarchies);
 		mergedPrice.setLastUpdatedNodeId(updatedNode);
+		logger.info("LastUpdatedNodeId set as:{} at createMergedPriceInfoList", mergedPrice.getLastUpdatedNodeId());
 		return mergedPrice;
 	}
 
@@ -174,6 +175,7 @@ public class PriceAssembler {
 		price.setAssortmentListType(newPrice.getAssortmentListType());
 		PriceHierarchy priceHierarchy = newPrice.getPriceHierarchies().get(0);
 		price.setLastUpdatedNodeId(priceHierarchy.getNodeId());
+		logger.info("LastUpdatedNodeId set as:{} at createPrice", price.getLastUpdatedNodeId());
 		price.setPriceHierarchies(createPriceHierarchy(priceByUnitOfPriceList, priceHierarchy));
 		return price;
 	}

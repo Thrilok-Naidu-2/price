@@ -89,6 +89,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         price.setProductId(pricedArticle.getArticleNo());
         price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
         price.setLastUpdatedNodeId(nodeId);
+        logger.info("LastUpdatedNodeId set as:{} at createPrice", price.getLastUpdatedNodeId());
         if (pricedArticle.getAssortmentListType() != null) {
             price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
         }
