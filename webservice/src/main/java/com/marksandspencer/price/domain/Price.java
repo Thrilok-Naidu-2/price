@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -25,10 +26,12 @@ public abstract class Price {
 	@JsonProperty
 	@Id
     @Field(value = "_id")
+    @Schema(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo")
     private String productId;
 
     @JsonProperty
     @Field(value = "assortmentListType")
+    @Schema(description = "Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet")
     private PriceEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
@@ -37,6 +40,7 @@ public abstract class Price {
 
     @JsonProperty
     @Field(value = "priceHierarchies")
+    @Schema(description = "A product may have different prices in different stores, price Lists or organisations. Defined in Middleware Table 031 (price lists) and 032 (company codes)")
     private List<PriceHierarchy> priceHierarchies;
 
     @JsonProperty
