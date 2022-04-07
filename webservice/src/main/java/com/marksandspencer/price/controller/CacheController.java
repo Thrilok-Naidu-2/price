@@ -1,6 +1,7 @@
 package com.marksandspencer.price.controller;
 
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -17,6 +18,7 @@ public class CacheController {
 		this.cacheLoader = cacheLoader;
 	}
 
+	@Operation(summary = "This endpoint allows to refresh the cache")
 	@RequestMapping(value = "/refresh", method = RequestMethod.PUT)
 	public void refresh() {
 		cacheLoader.refresh();
