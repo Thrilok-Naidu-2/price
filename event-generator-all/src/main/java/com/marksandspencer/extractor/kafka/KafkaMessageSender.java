@@ -7,7 +7,6 @@ import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.clients.producer.RecordMetadata;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -47,8 +46,6 @@ public class KafkaMessageSender {
 		} catch (Exception exception) {
 			logger.error("Kafka processing failed: " + exception.getMessage());
 			throw exception;
-		} finally {
-			MDC.clear();
 		}
 		return priceEvent;
 	}
