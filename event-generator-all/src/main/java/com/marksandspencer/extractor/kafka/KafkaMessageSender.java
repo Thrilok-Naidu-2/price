@@ -41,7 +41,7 @@ public class KafkaMessageSender {
 			producerRecord.headers().add("assortmentListType", assortmentListType.getBytes());
 			Future<RecordMetadata> record = kafkaProducer.send(producerRecord);
 			RecordMetadata messageMetaData = record.get();
-			logger.info("Sending Event Message to offset{} of partition{} for Idoc{}", messageMetaData.offset(), messageMetaData.partition(), priceEvent.getIdoc());
+			logger.info("Sending Event Message to offset: {} of partition: {} for Idoc: {} of nodeId: {} and productId: {}", messageMetaData.offset(), messageMetaData.partition(), priceEvent.getIdoc(), priceEvent.getData().getPriceHierarchy().getNodeId(),  priceEvent.getData().getProductId());
 			kafkaProducer.flush();
 		} catch (Exception exception) {
 			logger.error("Kafka processing failed: " + exception.getMessage());
