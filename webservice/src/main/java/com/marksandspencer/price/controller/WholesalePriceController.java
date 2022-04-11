@@ -7,6 +7,7 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.service.PriceService;
 import com.marksandspencer.price.service.WholesalePriceService;
 import com.marksandspencer.price.utility.DateUtility;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
@@ -45,6 +46,7 @@ public class WholesalePriceController {
         this.priceService = priceService;
     }
 
+    @Operation(summary = "This endpoint returns wholesalePrice of items with productId, level and nodeId as input")
     @RequestMapping(value = "/v1/wholesalePrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
     public ResponseEntity getWholesalePriceByProductIdAndNodeId(@PathVariable final String productId,
                                                                 @PathVariable final PriceEnums.Level level,
@@ -58,6 +60,7 @@ public class WholesalePriceController {
         return new ResponseEntity<>(wholesalePriceService.getWholesalePrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
     }
 
+    @Operation(summary = "Returns wholesalePrice with level and nodeId as input")
     @RequestMapping(value = "/v1/wholesalePrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
     public ResponseEntity getWholesalePriceByProductIdsAndNodeId(@PathVariable final PriceEnums.Level level,
                                                                  @PathVariable final String nodeId,

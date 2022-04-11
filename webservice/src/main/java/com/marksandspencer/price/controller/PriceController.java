@@ -16,6 +16,7 @@ import com.marksandspencer.price.utility.DateUtility;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -57,11 +58,13 @@ public class PriceController {
 		this.priceService = priceService;
 	}
 
+	@Operation(summary = "Returns basic details of product")
 	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
 	public ResponseEntity<Price> getPriceByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(priceService.getPrice(productId), HttpStatus.OK);
 	}
 
+	@Operation(summary = "POST endpoint returns Prices details by ProductIds, StartDate And EndDate And PriceHierarchy")
 	@RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
 	public ResponseEntity getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final PriceEnums.Level level,
 																					   @PathVariable final String nodeId,
@@ -89,6 +92,7 @@ public class PriceController {
 		return new ResponseEntity<>(priceService.getPrices(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
 	}
 
+	@Operation(summary = "GET endpoint returns Retail Prices details by ProductIds, StartDate And EndDate And PriceHierarchy")
 	@RequestMapping(value = "/v1/retailPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
 	public ResponseEntity getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
 																					 @PathVariable final PriceEnums.Level level,
@@ -102,6 +106,7 @@ public class PriceController {
 		return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 	}
 
+	@Operation(summary = "Returns currentRetailPrice of a product - The nodeID should be a store ID. If date is specified, will return data for that date else will return current price")
 	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.GET)
 	public ResponseEntity getCurrentPriceByProductId(@PathVariable final String productId,
 													 @PathVariable final String nodeId,
@@ -125,6 +130,7 @@ public class PriceController {
 		return new ResponseEntity<>(priceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
 	}
 
+	@Operation(summary = "Returns Minimum Prices details by ProductIds, StartDate And EndDate And PriceHierarchy")
 	@RequestMapping(value = "/v1/minPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
 	public ResponseEntity getMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
 																						@PathVariable final PriceEnums.Level level,
@@ -142,6 +148,7 @@ public class PriceController {
 
 	// new endpoint for price listing by validfrom date
 
+	@Operation(summary = "Returns Prices details by StartDate")
 	@RequestMapping(value = "/v1/priceListByStartDate/{level}/{nodeId}", method = RequestMethod.GET)
 	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -162,6 +169,7 @@ public class PriceController {
 		}
 	}
 
+	@Operation(summary = "Returns Future Price details by StartDate")
 	@RequestMapping(value = "/v1/futurePriceByStartDate/{assortmentListType}/{level}/{nodeId}", method = RequestMethod.GET)
 	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -189,6 +197,7 @@ public class PriceController {
 
 	// new endpoint for price listing by lastRetailPrice
 
+	@Operation(summary = "Returns Current Retail Price details for a set of ProductIds")
 	@RequestMapping(value = "/v1/currentRetailPrice/{level}/{nodeId}", method = RequestMethod.POST)
 	public ResponseEntity getLastRetailPriceByProductId(@PathVariable final PriceEnums.Level level,
 														@PathVariable final String nodeId,
