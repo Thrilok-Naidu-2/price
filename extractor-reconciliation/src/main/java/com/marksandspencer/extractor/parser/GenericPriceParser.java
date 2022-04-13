@@ -8,13 +8,16 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceReconciliationData;
 import com.marksandspencer.extractor.domain.persistence.Assortment;
 
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +29,13 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 
 	abstract String getNodeId(final String siteNo) throws Exception;
 
+	protected CacheLoader cacheLoader;
+
+	@Autowired
+	public GenericPriceParser(CacheLoader cacheLoader) {
+		this.cacheLoader = cacheLoader;
+	}
+
 
 	public PriceReconciliationData parse(final T message, String topic, long offset) {
 		PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
@@ -34,6 +44,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
 		logger.info(articleSize + " Product(s) found.");
 		priceReconciliationData.setCreatedTimeStamp(message.getCreatedAt());
+		priceReconciliationData.setLastUpdatedEs(Instant.now());
 		priceReconciliationData.setMessageId(message.getMessageId());
 		priceReconciliationData.setIdocNumber( message.getIdocNumber());
 		priceReconciliationData.setOffset(offset);

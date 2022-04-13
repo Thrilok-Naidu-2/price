@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.utils.datetime.DateUtils;
+import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -15,6 +16,10 @@ public class RetailPriceParser extends GenericPriceParser {
 
     @Autowired
     private M031Service m031Service;
+
+    public RetailPriceParser(final CacheLoader cacheLoader) {
+        super(cacheLoader);
+    }
 
     protected LocalDate parseDate(final String date) {
         return DateUtils.parseStringIntoLocalDate(date);

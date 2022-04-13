@@ -19,7 +19,9 @@ public class StorePriceParser extends GenericPriceParser {
 
     private static final int STORE_SITE_NO_LENGTH = 4;
 
-    protected CacheLoader cacheLoader;
+    public StorePriceParser(final CacheLoader cacheLoader) {
+        super(cacheLoader);
+    }
 
     protected LocalDate parseDate(final String date) {
         return LocalDate.parse(date, DateTimeFormatter.ISO_DATE);
