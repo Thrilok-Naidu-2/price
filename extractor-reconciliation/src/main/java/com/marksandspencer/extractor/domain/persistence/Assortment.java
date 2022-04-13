@@ -11,6 +11,9 @@ public class Assortment {
     private String siteNo;
 
     @JsonProperty
+    private String nodeId;
+
+    @JsonProperty
     private String articleNo;
 
     @JsonProperty
@@ -25,6 +28,14 @@ public class Assortment {
 
     public void setSiteNo(String siteNo) {
         this.siteNo = siteNo;
+    }
+
+    public String getNodeId() {
+        return nodeId;
+    }
+
+    public void setNodeId(String nodeId) {
+        this.nodeId = nodeId;
     }
 
     public String getArticleNo() {
@@ -55,6 +66,7 @@ public class Assortment {
     public String toString() {
         return "Assortment{"
                 + "siteNo='" + siteNo + '\''
+                + "nodeId='" + nodeId + '\''
                 + "articleNo='" + articleNo + '\''
                 + "assortmentListType" + assortmentListType + '\''
                 + "assortmentListChangeIndicator='" + assortmentListChangeIndicator + '\''
@@ -68,6 +80,7 @@ public class Assortment {
         Assortment assortment = (Assortment) o;
         return new EqualsBuilder()
                 .append(siteNo, assortment.siteNo)
+                .append(nodeId, assortment.nodeId)
                 .append(articleNo, assortment.articleNo)
                 .append(assortmentListType, assortment.assortmentListType)
                 .append(assortmentListChangeIndicator, assortment.assortmentListChangeIndicator)
@@ -78,6 +91,7 @@ public class Assortment {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(siteNo)
+                .append(nodeId)
                 .append(articleNo)
                 .append(assortmentListType)
                 .append(assortmentListChangeIndicator)
