@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.springframework.data.mongodb.core.index.Indexed;
 
 
 public class Assortment {
@@ -12,7 +11,6 @@ public class Assortment {
     private String siteNo;
 
     @JsonProperty
-    @Indexed(name = "nodeId_1", background = true)
     private String nodeId;
 
     @JsonProperty

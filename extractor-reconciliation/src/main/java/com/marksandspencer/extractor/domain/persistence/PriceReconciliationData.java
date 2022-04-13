@@ -7,6 +7,7 @@ import com.google.gson.annotations.SerializedName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
@@ -34,6 +35,7 @@ public class PriceReconciliationData {
     private Long offset;
 
     @JsonProperty
+    @Indexed(name = "createdTimeStamp_1", background = true)
     private Instant createdTimeStamp;
 
     @JsonProperty
