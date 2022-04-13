@@ -24,6 +24,8 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
+	abstract String getNodeId(final String siteNo) throws Exception;
+
 
 	public PriceReconciliationData parse(final T message, String topic, long offset) {
 		PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
@@ -38,9 +40,16 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 		priceReconciliationData.setTopic(topic);
 		for (final PricedArticle pricedArticle : pricedArticleList) {
 			Assortment assortment = new Assortment();
+			String nodeId = null;
 			assortment.setArticleNo(pricedArticle.getArticleNo());
 			assortment.setAssortmentListType(parseAssortmentListType(pricedArticle.getAssortmentListType()));
 			assortment.setSiteNo(pricedArticle.getSiteNo());
+			try {
+				nodeId = getNodeId(pricedArticle.getSiteNo());
+			} catch (Exception exception) {
+				throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+			}
+			assortment.setNodeId(nodeId);
 			assortment.setAssortmentListChangeIndicator(pricedArticle.getAssortmentListChangeIndicator());
 		    assortmentList.add(assortment);
 		}
