@@ -85,7 +85,7 @@ public class PriceAssembler {
 	//	List<PriceInfo> deactivatedTprs = priceHelper.createDeactivatedTprList(tempVka0List);
 	//	updatedPriceByCurrency.setDeactivatedTprList(deactivatedTprs);
 		updatedPriceByCurrency.setDeactivatedTprList(priceByCurrency.getDeactivatedTprList());
-		logger.info("DeactivatedTpr list size in the merged layer "+ updatedPriceByCurrency.getDeactivatedTprList().size());
+		logger.info("DeactivatedTpr list size in the merged layer " + updatedPriceByCurrency.getDeactivatedTprList().size());
 		return updatedPriceByCurrency;
 	}
 
