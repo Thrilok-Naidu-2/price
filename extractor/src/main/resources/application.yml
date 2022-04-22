@@ -38,7 +38,7 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: DEBUG
 #To disable set to OFF
-logging.level.price-service-extractor-aop: TRACE
+logging.level.price-service-extractor-aop: OFF
 
 management:
   endpoint:

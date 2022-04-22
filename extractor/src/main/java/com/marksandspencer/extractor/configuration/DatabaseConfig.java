@@ -51,6 +51,10 @@ public class DatabaseConfig {
 		return host;
 	}
 
+	public String getDatabase() {
+		return database;
+	}
+
 	public String getUsername() {
 		return username;
 	}
