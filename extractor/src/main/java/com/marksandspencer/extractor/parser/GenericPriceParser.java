@@ -205,6 +205,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
             priceByCurrency.setVkp0PriceInfoList(vkp0PriceInfoList);
         }
         priceByCurrency.setDeactivatedTprList(dectivatedTprPriceInfoList);
+        logger.info("DeactivatedTpr list size while parsing " + dectivatedTprPriceInfoList.size());
         return priceByCurrency;
     }
 
