@@ -2,11 +2,8 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
-import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-@Disabled
 public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private final String MESSAGE_WITH_DEACTIVATED_TPR = "sample-price-org-deactivated-tpr.xml";
