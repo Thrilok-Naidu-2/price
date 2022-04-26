@@ -25,8 +25,15 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
+    @Value("${spring.data.mongodb.filteredPriceEventsCollectionName}")
+    private String filteredPriceEventsCollectionName;
+
     public String getCollectionName() {
         return collectionName;
+    }
+
+    public String getFilteredPriceEventsCollectionName() {
+        return filteredPriceEventsCollectionName;
     }
 
     @Bean

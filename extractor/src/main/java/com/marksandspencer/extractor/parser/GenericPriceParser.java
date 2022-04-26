@@ -2,19 +2,9 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.component.PriceConstants;
 import com.marksandspencer.extractor.component.PriceEnumUtil;
-import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
-import com.marksandspencer.extractor.domain.kafka.PriceCondition;
-import com.marksandspencer.extractor.domain.kafka.PriceConditionValue;
-import com.marksandspencer.extractor.domain.kafka.PriceMessage;
-import com.marksandspencer.extractor.domain.kafka.PricedArticle;
-import com.marksandspencer.extractor.domain.kafka.UnitOfPrice;
-import com.marksandspencer.extractor.domain.persistence.Price;
-import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
-import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
-import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
-import com.marksandspencer.extractor.domain.persistence.PriceInfo;
-import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
+import com.marksandspencer.extractor.domain.kafka.*;
+import com.marksandspencer.extractor.domain.persistence.*;
+import com.marksandspencer.extractor.processor.FilteredPriceEventUpdateProcessor;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
 import org.apache.commons.lang3.StringUtils;
@@ -36,16 +26,20 @@ import java.util.stream.Collectors;
 @Component
 public abstract class GenericPriceParser<T extends BasePriceMessage> implements BaseGenericPriceParser<T> {
 
+    public static final String PRODUCT_MISSING_PRICE_INFO = "Product missing price info";
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     protected CacheLoader cacheLoader;
 
     @Autowired
-    public GenericPriceParser(CacheLoader cacheLoader) {
-        this.cacheLoader = cacheLoader;
+    private FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor;
+
+    @Autowired
+    public GenericPriceParser(CacheLoader cacheLoader, FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor) {
+        this.filteredPriceEventUpdateProcessor = filteredPriceEventUpdateProcessor;
     }
 
-    public List<Price> parse(T message) {
+    public List<Price> parse(T message, String topic, long offset) {
         final List<Price> priceList = new ArrayList<>();
         final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
         final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
@@ -55,6 +49,14 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         Instant createdTimeStamp = message.getCreatedAt();
         String messageId = message.getMessageId();
         String iDocNumber = message.getIdocNumber();
+        final List<Assortment> assortmentList = new ArrayList<>();
+        FilteredPriceEvents filteredPriceEvents = new FilteredPriceEvents();
+        filteredPriceEvents.setIdocNumber(iDocNumber);
+        filteredPriceEvents.setLastUpdatedEs(Instant.now());
+        filteredPriceEvents.setLastUpdatedSource(createdTimeStamp);
+        filteredPriceEvents.setMessageId(messageId);
+        filteredPriceEvents.setOffset(offset);
+        filteredPriceEvents.setTopic(topic);
         for (final PricedArticle pricedArticle : pricedArticleList) {
             String nodeId = null;
             try {
@@ -72,7 +74,14 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                     if (isPriceWithPriceInfos(price)) {
                         priceList.add(price);
                     } else {
-                        logger.warn("Product missing price info [" + (++priceMissingProductsCount) + "] : productId= " + price.getProductId());
+                        logger.warn(PRODUCT_MISSING_PRICE_INFO + " [" + (++priceMissingProductsCount) + "] : productId= " + price.getProductId());
+
+                        Assortment assortment = new Assortment();
+                        assortment.setNodeId(nodeId);
+                        assortment.setArticleNo(price.getProductId());
+                        assortment.setFilteredReason(PRODUCT_MISSING_PRICE_INFO);
+                        assortment.setSiteNo(pricedArticle.getSiteNo());
+                        assortmentList.add(assortment);
                     }
 
                 } catch (Exception exception) {
@@ -80,6 +89,9 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                 }
             }
         }
+        filteredPriceEvents.setAssortmentList(assortmentList);
+        filteredPriceEventUpdateProcessor.saveFilteredPriceEventsData(filteredPriceEvents);
+
         return priceList;
     }
 
