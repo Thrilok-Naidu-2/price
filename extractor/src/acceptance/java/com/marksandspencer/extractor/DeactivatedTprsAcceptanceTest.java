@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
@@ -35,6 +36,7 @@ public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
 	}
 
 	@Test
+	@Disabled
 	public void shouldSaveDeactivatedTprAlongWithValidTpr() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_DEACTIVATED_TPR_AND_TPR);
 		processMessages();
@@ -43,6 +45,7 @@ public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
 	}
 
 	@Test
+	@Disabled
 	public void shouldMaintainDeactivatedTprHistory() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_DEACTIVATED_TPR_AND_TPR);
 		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_SECOND_DEACTIVATED_TPR);
@@ -56,6 +59,7 @@ new tpr for same period
 deact the tpr again
  */
 	@Test
+	@Disabled
 	public void shouldMaintainOverlappingDeactivatedTprHistory() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_DEACTIVATED_TPR);
 		addMessageFromFile(i0020Topics.get(0), MESSAGE_WITH_DEACTIVATED_TPR_AND_TPR);
