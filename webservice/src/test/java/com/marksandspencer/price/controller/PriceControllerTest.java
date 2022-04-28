@@ -188,8 +188,6 @@ public class PriceControllerTest {
 
 	private static final String LAST_RETAIL_PRICE = "10.00";
 
-	PageImpl<Price> priceListByLastUpdatedDate = PriceFactory.getMappedPriceListByLastUpdatedDate();
-
 	PageImpl<FuturePriceListingByStartDate> futurePriceByStartDate = PriceFactory.getFuturePriceByStartDate();
 
 
@@ -837,21 +835,6 @@ public class PriceControllerTest {
     }
 
     // junit for endpoint - price listing by lastupdated date
-
-    @Test
-    public void shouldGetPriceListingByLastUpdatedDate() {
-
-        //PageRequest pageRequest = new PageRequest(PAGE_NO, PAGE_SIZE, null);
-        PageRequest pageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
-        when(priceService.getPriceListingByLastUpdatedDate(LASTUPDATEDSTARTDATE, LASTUPDATEDTODATE, pageRequest)).thenReturn(priceListByLastUpdatedDate);
-        given()
-                .accept(MediaType.APPLICATION_JSON_VALUE)
-                .when()
-                .get(PRICE_LIST_PATH_BY_LASTUPDATED_DATE)
-                .then().statusCode(200)
-                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_TARGET_PRICERECORD_JSON));
-
-    }
 
     @Test
     public void shouldGet400WhenArticlesExceedLimitForPostRetailPrice() {

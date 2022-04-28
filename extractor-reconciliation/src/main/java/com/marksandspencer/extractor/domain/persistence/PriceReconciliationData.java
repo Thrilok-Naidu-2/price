@@ -7,6 +7,7 @@ import com.google.gson.annotations.SerializedName;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
@@ -35,6 +36,10 @@ public class PriceReconciliationData {
 
     @JsonProperty
     private Instant createdTimeStamp;
+
+    @JsonProperty
+    @Indexed(name = "lastUpdatedEs_1", background = true)
+    private Instant lastUpdatedEs;
 
     @JsonProperty
     private List<Assortment> assortmentList;
@@ -87,6 +92,14 @@ public class PriceReconciliationData {
         this.offset = offset;
     }
 
+    public Instant getLastUpdatedEs() {
+        return lastUpdatedEs;
+    }
+
+    public void setLastUpdatedEs(Instant lastUpdatedEs) {
+        this.lastUpdatedEs = lastUpdatedEs;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -96,6 +109,7 @@ public class PriceReconciliationData {
                 .append(idocNumber, priceReconciliationData.idocNumber)
                 .append(messageId, priceReconciliationData.messageId)
                 .append(createdTimeStamp, priceReconciliationData.createdTimeStamp)
+                .append(lastUpdatedEs, priceReconciliationData.lastUpdatedEs)
                 .append(topic, priceReconciliationData.topic)
                 .append(offset, priceReconciliationData.offset)
                 .append(assortmentList, priceReconciliationData.assortmentList)
@@ -110,6 +124,7 @@ public class PriceReconciliationData {
                 .append(topic)
                 .append(offset)
                 .append(createdTimeStamp)
+                .append(lastUpdatedEs)
                 .append(assortmentList)
                 .toHashCode();
     }
@@ -122,6 +137,7 @@ public class PriceReconciliationData {
                 + " topic='" + topic + '\''
                 + " offset='" + offset + '\''
                 + " createdTimeStamp=" + createdTimeStamp +  '\''
+                + " lastUpdatedEs=" + lastUpdatedEs +  '\''
                 + " assortmentList=" + assortmentList.toString() + '\''
                 + '}';
     }

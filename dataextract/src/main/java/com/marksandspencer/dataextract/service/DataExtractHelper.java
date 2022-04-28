@@ -105,6 +105,9 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
         kubeEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());
         kubeEnvironmentVariable.put("topic", kafkaConfig.getEventsTopic());
+        kubeEnvironmentVariable.put("securityProtocol", kafkaConfig.getSecurityProtocol());
+        kubeEnvironmentVariable.put("saslMechanism", kafkaConfig.getSaslMechanism());
+        kubeEnvironmentVariable.put("jaasConfig", kafkaConfig.getJaasConfig());
 
         return kubeEnvironmentVariable;
     }

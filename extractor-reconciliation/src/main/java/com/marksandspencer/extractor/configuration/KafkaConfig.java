@@ -1,11 +1,14 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.extractor.kafka.Listener;
+import org.apache.kafka.clients.CommonClientConfigs;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
+import org.apache.kafka.common.config.SaslConfigs;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.kafka.annotation.EnableKafka;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.config.KafkaListenerContainerFactory;
@@ -19,6 +22,7 @@ import java.util.Map;
 
 @Configuration
 @EnableKafka
+@Profile({"!acceptanceTest"})
 public class KafkaConfig {
 
     @Value("${kafka.bootstrap-server}")
@@ -26,6 +30,15 @@ public class KafkaConfig {
 
     @Value("${kafka.group}")
     private String groupId;
+
+    @Value("${kafka.properties.security.protocol}")
+    private String securityProtocol;
+
+    @Value("${kafka.properties.sasl.mechanism}")
+    private String saslMechanism;
+
+    @Value("${kafka.properties.sasl.jaas.config}")
+    private String jaasConfig;
 
     @Bean
     KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> kafkaListenerContainerFactory() {
@@ -52,6 +65,9 @@ public class KafkaConfig {
         propsMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         propsMap.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
         propsMap.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, "10");
+        propsMap.put(CommonClientConfigs.SECURITY_PROTOCOL_CONFIG, securityProtocol);
+        propsMap.put(SaslConfigs.SASL_MECHANISM, saslMechanism);
+        propsMap.put(SaslConfigs.SASL_JAAS_CONFIG, jaasConfig);
         return propsMap;
     }
 

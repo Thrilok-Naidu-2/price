@@ -1,12 +1,12 @@
 package com.marksandspencer.extractor.configuration;
 
-
 import com.marksandspencer.extractor.kafka.Listener;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.kafka.annotation.EnableKafka;
 import org.springframework.kafka.config.ConcurrentKafkaListenerContainerFactory;
 import org.springframework.kafka.config.KafkaListenerContainerFactory;
@@ -18,24 +18,21 @@ import org.springframework.kafka.listener.ContainerProperties;
 import java.util.HashMap;
 import java.util.Map;
 
-
 @Configuration
 @EnableKafka
-public class KafkaConfig {
+@Profile({"acceptanceTest"})
+public class TestKafkaConfig {
+
     @Value("${kafka.bootstrap-server}")
     private String bootstrapServers;
 
     @Value("${kafka.group}")
     private String groupId;
 
-    @Value("${kafka.concurrency}")
-    private int concurrency;
-
     @Bean
     KafkaListenerContainerFactory<ConcurrentMessageListenerContainer<String, String>> kafkaListenerContainerFactory() {
         final ConcurrentKafkaListenerContainerFactory<String, String> factory = new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(consumerFactory());
-        factory.setConcurrency(concurrency);
         factory.getContainerProperties().setPollTimeout(10000);
         factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);
         factory.getContainerProperties().setSyncCommits(true);
@@ -56,13 +53,13 @@ public class KafkaConfig {
         propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
         propsMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         propsMap.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
+        propsMap.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, "10");
         return propsMap;
     }
+
 
     @Bean
     public Listener listener() {
         return new Listener();
     }
-
-
 }

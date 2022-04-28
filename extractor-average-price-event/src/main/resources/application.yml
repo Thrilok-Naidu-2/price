@@ -14,6 +14,17 @@ spring:
       database: regDB
       collectionName: Price_v21
       maxConnectionIdleTimeInMs: 1740000
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+    listener:
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 300000
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -27,12 +38,12 @@ logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
 #To disable set to OFF
-logging.level.extractor-update-event-service-aop: TRACE
+logging.level.extractor-update-event-service-aop: OFF
+
 
 kafka:
-  bootstrap-server: localhost:9092
-  topic: averagePriceUpdate_test
-  group: averagePriceUpdate_1
+  topic: gts-es-ds-catchweight-events-pvt
+  group: gts-es-ds-average_price_extractor-consumer_1ocal
   timeout: 10000
   concurrency: 2
 
@@ -89,10 +100,7 @@ security:
 
 kafka:
  # bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
- # topic: AveragePriceUpdate_dev
- # group: AveragePriceUpdate_dev
- # timeout: 10000
- # concurrency: 2
+
 
 ---
 

@@ -9,6 +9,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.impl.PriceRepositoryImpl;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -29,6 +30,9 @@ public class PriceUpdateProcessor {
 	@Value("${shouldProcessOutOfSequencePrices}")
 	private boolean shouldProcessOutOfSequencePrices;
 
+	@Value("${event.topic:}")
+	private String eventTopicName;
+
 	@Autowired
 	private PriceValidationHandler priceValidationHandler;
 
@@ -43,6 +47,9 @@ public class PriceUpdateProcessor {
 
 	@Autowired
 	private PriceRepositoryImpl priceRepositoryImpl;
+
+	@Autowired
+	private PriceEventProcessor priceEventProcessor;
 
 	@Autowired
 	private OutOfSequencePriceUpdateProcessor outOfSequencePriceUpdateProcessor;
@@ -113,6 +120,10 @@ public class PriceUpdateProcessor {
 				}
 
 			}
+			if (StringUtils.isNotBlank(this.eventTopicName)) {
+				this.priceEventProcessor.publishEvent(newPrice.getProductId());
+			}
+			
 		} catch (Exception exception) {
 			logger.error("Exception while saving or updating Price", exception);
 

@@ -8,7 +8,6 @@ import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.configuration.PriceConfig;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.repository.PriceRepository;
-import com.marksandspencer.price.repository.PriceRepositoryImpl;
 import com.marksandspencer.price.service.impl.PriceServiceImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,9 +34,7 @@ public class PriceServiceNodeIdValidationTest {
 
     private PriceConfig priceConfig = mock(com.marksandspencer.price.configuration.PriceConfig.class);
 
-    private final PriceRepositoryImpl priceRepositoryImpl = mock(PriceRepositoryImpl.class);
-
-    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig, priceRepositoryImpl);
+    private final PriceServiceImpl priceService = new PriceServiceImpl(priceRepository, pricehelper, priceRetrieverFactory, priceConfig);
 
     private static final String OUTLET_NODE_ID = "05";
 

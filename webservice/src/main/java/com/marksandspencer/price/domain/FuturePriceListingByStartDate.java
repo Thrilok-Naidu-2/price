@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.price.domain.mapper.objects.PriceInfo;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.util.List;
@@ -24,26 +25,35 @@ public class FuturePriceListingByStartDate {
 
     @JsonProperty
     @Field(value = "_id")
+    @Schema(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo")
     private String productId;
 
     @JsonProperty
     @Field(value = "assortmentListType")
+    @Schema(description = "Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet")
     private PriceEnums.AssortmentListType assortmentListType;
 
     @JsonProperty
     @Field(value = "level")
+    @Schema(description = "Location where the price is active - store/website, PriceList or Sales Org."
+            + "This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store")
     private PriceEnums.Level level;
 
     @JsonProperty
     @Field(value = "nodeId")
+    @Schema(description = "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo."
+            + " If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table and defined the appropriate ID. With no Z prefix then the siteNo is used to calculate the GLN")
     private String nodeId;
 
     @JsonProperty
     @Field("currency")
+    @Schema(description = "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey or I0165 Pricing/Article/UOM/Promotion/Price/CurrencyCode")
     private String currency;
 
     @JsonProperty
     @Field("priceInfoList")
+    @Schema(description = "Used to define price status, value in given currency for retail, wholesale and selling price. There can be multiple conditionTypes and dates for a record - e.g. VKP0 and VKA0, price. The UoM of the records to be considered is defined by "
+            + "where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM. This derived UoM value is used to selectthe records in case multiple UoMs are present")
     private List<PriceInfo> priceInfoList;
 
 //    @JsonProperty

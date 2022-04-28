@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -37,11 +38,13 @@ public class PriceInfo {
     @JsonProperty
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @Field(value = "validFrom")
+    @Schema(description = "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate or I0165 Pricing/Article/UOM/Promotion/ValidFromDate")
     private LocalDate validFrom;
 
     @JsonProperty
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
     @Field(value = "validTo")
+    @Schema(description = "This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate or I0165 Pricing/Article/UOM/Promotion/ValidToDate")
     private LocalDate validTo;
 
     @Field(value = "lastUpdated")
@@ -50,46 +53,61 @@ public class PriceInfo {
 
     @JsonProperty
     @Field(value = "conditionType")
+    @Schema(description = "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType or I0165 Pricing/Article/UOM/Promotion/ConditionType and mapped to VKA0 is TPR, ZMSP is MinPrice and VKP0 is Retail")
     private PriceEnums.ConditionType conditionType;
 
     @JsonProperty
     @Field(value = "unitQty")
+    @Schema(description = "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. "
+            + "Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit for the currency")
     private Integer unitQty;
 
     @JsonProperty
     @Field(value = "amount")
+    @Schema(description = "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency")
     private String amount;
 
     @JsonProperty
     @Field(value = "markdownIndicator")
+    @Schema(description = "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd or or I0165 Pricing/Article/UOM/Promotion/MarkdownInd. True implies the price is a markdown")
     private Boolean markdownIndicator;
 
     @JsonProperty
     @Field(value = "conditionTypeSap")
+    @Schema(description = "Price condition type - to support leagcy. To be removed in next major version. VKP0, VKA0, ZMSP. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType or I0165 Pricing/Article/UOM/Promotion/ConditionType")
     private PriceEnums.ConditionTypeSap conditionTypeSap;
 
     @JsonProperty
     @Field(value = "promotion")
+    @Schema(description = "ID of a promotion being used to set the price (only for TPRs) and hence remove any TPR records that are ophaned after a date change. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion or I0165 Pricing/Article/UOM/Promotion/PromoNo")
     private String promotion;
+
 
     @JsonProperty
     @Field(value = "averageAmount")
+    @Schema(description = "Only populated for a catchweight product (where the productID in the product service cache defines catchweightType = Catchweight) and where unitOfPrice = KGM. "
+            + "Calculated by taking the amount and dividing by I0020 AssortmentList/UoM/BUoMConvNumerator or I0165 Pricing/Article/UOM/OrderToBaseUnitNumer and multiply by I0020 AssortmentList/UoM/BUoMConvDenominator or I0165 Pricing/Article/UOM/OrderToBaseUnitDenom, to max 2 decimal places")
     private String averageAmount;
 
     @JsonProperty
     private String lastRetailPrice;
 
     @JsonProperty
+    @Schema(description = "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 AssortmentList/UoM/UoMCondition/promotionDescription or I0165 Pricing/Article/UOM/Promotion/PromotionDescription")
     private String promotionDescription;
 
     @JsonProperty
+    @Schema(description = "Alphanumeric code. Defines type of offer for a temporary price reduction (TPR). Mapped by I0020 AssortmentList/UoM/UoMCondition/tprTypeCode or I0165/Pricing/Article/UOM/Promotion/TPRtype . Values for eg : 0001 -ExtraFree , 0002 -GenuineTPR")
     private String tprType;
 
     @JsonProperty
+    @Schema(description = "Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by  I0020 AssortmentList/UoM/UoMCondition/tprDescription or I0165/Pricing/Article/UOM/Promotion/TPRTypeDescription")
     private String tprDescription;
 
     @JsonProperty
     @Field(value = "foodsLastRetailPrice")
+    @Schema(description = "WAS Price (Previous Price) Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. "
+            + "This is taken from the I0020 Payload/AssortmentList/UoM/UoMCondition/UoMConditionValue/FoodsLastRetailPrice for the currency or  I0165 Pricing/Article/UoM/Promotion/FoodsLastRetailPrice")
     private String foodsLastRetailPrice;
 
     public LocalDate getValidFrom() {

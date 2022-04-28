@@ -10,8 +10,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
 import org.slf4j.MDC;
+import org.springframework.stereotype.Service;
 
 
+@Service
 public class Listener {
 
     @Autowired
@@ -20,7 +22,7 @@ public class Listener {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 
-    @KafkaListener(topics = "${kafka.topic}")
+    @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             GenericListener genericListener = new GenericListener(kafkaMessageHandler);

@@ -24,6 +24,7 @@ spring:
       priceDataIntegrityCollectionName: Price_Reconciliation
       maxConnectionIdleTimeInMs: 1740000
       nativeMongo: true
+      auto-index-creation: true
   log4j.category.org.springframework.data.document.mongodb: debug
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -92,11 +93,21 @@ spring:
       authentication-database: admin
       priceDataIntegrityCollectionName: Price_Reconciliation
       port: 27017
+
+
 security:
   azureConn: true
 
 kafka:
   #bootstrap-server: 10.105.116.31:9092,10.105.116.32:9092,10.105.116.33:9092
+  properties:
+    security:
+      protocol: SASL_SSL
+    sasl:
+      mechanism: PLAIN
+      jaas:
+        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+
   timeout: 10000
   #group: dev_priceextractor_15
   handler:

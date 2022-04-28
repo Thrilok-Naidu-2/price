@@ -13,6 +13,7 @@ metadata:
     pagerduty.com/integration-key: 40541cbb8afb4b0ad0a43e6bdf130a6f
     sonarqube.org/project-key: "price-service:webservice"
     onboarding-form-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
+
   tags:
     - price
     - consumer

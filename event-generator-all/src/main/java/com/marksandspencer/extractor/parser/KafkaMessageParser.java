@@ -10,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
-import java.util.UUID;
 
 @Component
 public class KafkaMessageParser {
@@ -27,11 +26,12 @@ public class KafkaMessageParser {
 	public RawPriceEvent unmarshalPriceMessage(final ConsumerRecord<?, ?> record) {
 		RawPriceEvent rawPriceEvent = null;
 		try {
-			MDC.put("transactionId", UUID.randomUUID().toString());
-			MDC.put("offset", Objects.toString(record.offset()));
+			MDC.put("RawTopicOffset", Objects.toString(record.offset()));
 			//logger.info("Reading message from Kafka");
 			rawPriceEvent = objectMapper.readValue(record.value().toString(), RawPriceEvent.class);
-
+			MDC.put("ResumeToken", rawPriceEvent.getId().getData());
+			MDC.put("Product Id", rawPriceEvent.getFullDocument().getId());
+			MDC.put("NodeId", rawPriceEvent.getFullDocument().getLastUpdatedNodeId());
 			//logger.info("Message successfully read from Kafka");
 		} catch (Exception e) {
 			logger.error("Message unsuccessfully read from Kafka due to invalid json.", e);
