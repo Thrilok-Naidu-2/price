@@ -182,7 +182,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 				final List<PriceInfo> vkp0PriceInfoList = createPriceInfo(priceByCurrency.getVkp0PriceInfoList());
 				final List<PriceInfo> vka0PriceInfoList = createPriceInfo(priceByCurrency.getVka0PriceInfoList());
 				List<PriceInfo> deactivatedTprList = new ArrayList<>();
-				if( null !=priceByCurrency.getDeactivatedTprList()) {
+				if ( null != priceByCurrency.getDeactivatedTprList()) {
 					deactivatedTprList = createPriceInfoForDeactivatedTpr(priceByCurrency.getDeactivatedTprList());
 				}
 				List<PriceInfo> mergedPriceInfoList = createPriceInfo(priceByCurrency.getMergedPriceInfoList());
