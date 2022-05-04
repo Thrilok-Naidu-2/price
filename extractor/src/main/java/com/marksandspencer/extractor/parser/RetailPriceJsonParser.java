@@ -45,7 +45,7 @@ public class RetailPriceJsonParser<T extends BasePriceMessage> implements BaseGe
 		this.cacheLoader = cacheLoader1;
 	}
 
-	public List<Price> parse(final T message) {
+	public List<Price> parse(final T message, String topic, long offset) {
 		I2789Message i2789Message = (I2789Message) message;
 		final List<Price> priceList = new ArrayList<>();
 
