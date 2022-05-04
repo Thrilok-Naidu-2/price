@@ -2,8 +2,22 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.component.PriceConstants;
 import com.marksandspencer.extractor.component.PriceEnumUtil;
-import com.marksandspencer.extractor.domain.kafka.*;
-import com.marksandspencer.extractor.domain.persistence.*;
+import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
+import com.marksandspencer.extractor.domain.kafka.PriceCondition;
+import com.marksandspencer.extractor.domain.kafka.PriceConditionValue;
+import com.marksandspencer.extractor.domain.kafka.PriceMessage;
+import com.marksandspencer.extractor.domain.kafka.PricedArticle;
+import com.marksandspencer.extractor.domain.kafka.UnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.Assortment;
+import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
+import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
+import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
+
 import com.marksandspencer.extractor.processor.FilteredPriceEventUpdateProcessor;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
@@ -104,7 +118,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                 }
             }
         }
-        logger.info("assortmentList Size "+ assortmentList.size());
+        logger.info("assortmentList Size " + assortmentList.size());
         filteredPriceEvents.setAssortmentList(assortmentList);
         filteredPriceEventUpdateProcessor.saveFilteredPriceEventsData(filteredPriceEvents);
 
@@ -360,7 +374,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
     abstract PriceEnums.Level getPriceLevel(final String nodeId);
 
-    private String  getActiveUom(PricedArticle pricedArticle, boolean isCatchweightProduct) {
+    private String getActiveUom(PricedArticle pricedArticle, boolean isCatchweightProduct) {
         return isCatchweightProduct ? PriceEnums.UnitOfPrice.KGM.toString() : pricedArticle.getBaseUom();
     }
 
