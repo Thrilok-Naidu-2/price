@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.processor.FilteredPriceEventUpdateProcessor;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.service.M031Service;
@@ -22,8 +23,8 @@ public class RetailPriceParser extends GenericPriceParser {
     @Autowired
     private M032Service m032Service;
 
-    public RetailPriceParser(final CacheLoader cacheLoader) {
-        super(cacheLoader);
+    public RetailPriceParser(final CacheLoader cacheLoader, FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor) {
+        super(cacheLoader, filteredPriceEventUpdateProcessor);
     }
 
 
