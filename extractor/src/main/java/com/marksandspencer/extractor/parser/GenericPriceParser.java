@@ -78,7 +78,6 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                         //check if there is no active uom :
 
                         final List<PriceByUnitOfPrice> filteredUnitOfPriceList = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
-                        logger.info("filteredUnitOfPriceList "+ filteredUnitOfPriceList);
                         if (filteredUnitOfPriceList.isEmpty()) {
                             logger.info(NO_ACTIVE_UOM);
                             Assortment assortment = new Assortment();
@@ -119,24 +118,18 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
         price.setLastUpdatedNodeId(nodeId);
         logger.info("LastUpdatedNodeId set as:{} at createPrice", price.getLastUpdatedNodeId());
-        logger.info("there hello");
         if (pricedArticle.getAssortmentListType() != null) {
             price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
         }
-        logger.info("there hello..");
         boolean isCatchweightProduct = isCatchWeight(pricedArticle.getArticleNo());
-       logger.info("there" + isCatchweightProduct);
         final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, reconciliationData, isCatchweightProduct, assortmentList);
         price.setPriceHierarchies(priceHierarchies);
         return price;
     }
 
     private boolean isCatchWeight(String articleNumber) {
-        logger.info("cache here.." + cacheLoader);
-
         ProductCatchweightCache cacheEntry = this.cacheLoader.getProductCatchweightCacheList().stream()
                 .filter(productCatchweightCache -> productCatchweightCache.getId().equals(articleNumber)).findFirst().orElse(null);
-        logger.info("cache here");
         if (cacheEntry == null) {
             logError(articleNumber, "No entry found in the catchweight cache for article ");
             return false;
@@ -203,7 +196,6 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
         final boolean active = uom.getUom().equalsIgnoreCase(activeUom);
         priceByUnitOfPrice.setActive(active);
-        logger.info("here4");
         final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, reconciliationData, isCatchweightProduct);
 
         priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
@@ -213,7 +205,6 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
     private List<PriceByCurrency> createPriceByCurrencyList(final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
         final List<String> currencies = getCurrenciesFromUom(uom);
-        logger.info("here2");
         final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(currency, uom, reconciliationData, isCatchweightProduct)).collect(Collectors.toList());
         return priceByCurrencyList;
     }
@@ -237,7 +228,6 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
     private PriceByCurrency createPriceByCurrency(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
         final PriceByCurrency priceByCurrency = new PriceByCurrency();
         priceByCurrency.setCurrency(currency);
-        logger.info("here1");
         final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, reconciliationData, isCatchweightProduct);
         List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
         List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> !isPromotionDeactivated(priceInfo) && priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
@@ -267,9 +257,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
     private List<PriceInfo> createPriceInfo(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
         final List<PriceInfo> priceInfoList = new ArrayList<>();
         boolean markdownIndicator = false;
-        logger.info("here");
         List<? extends PriceCondition> uomConditions = uom.getConditions();
-        logger.info("uomconditions" + uomConditions);
         try {
             if (uomConditions != null) {
                 for (final PriceCondition condition : uomConditions) {
