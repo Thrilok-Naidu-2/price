@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.PriceMessage;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
+import com.marksandspencer.extractor.processor.FilteredPriceEventUpdateProcessor;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import org.apache.commons.lang3.StringUtils;
@@ -19,8 +20,8 @@ public class StorePriceParser extends GenericPriceParser {
 
     private static final int STORE_SITE_NO_LENGTH = 4;
 
-    public StorePriceParser(final CacheLoader cacheLoader) {
-        super(cacheLoader);
+    public StorePriceParser(final CacheLoader cacheLoader, FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor) {
+        super(cacheLoader, filteredPriceEventUpdateProcessor);
     }
 
     protected String getNodeId(String tempSiteNo) {

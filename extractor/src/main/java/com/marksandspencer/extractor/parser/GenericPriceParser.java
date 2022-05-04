@@ -28,6 +28,8 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
     public static final String PRODUCT_MISSING_PRICE_INFO = "Product missing price info";
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    public static final String NO_ACTIVE_UOM = "No active uom";
+
 
     protected CacheLoader cacheLoader;
 
@@ -36,6 +38,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
     @Autowired
     public GenericPriceParser(CacheLoader cacheLoader, FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor) {
+        this.cacheLoader = cacheLoader;
         this.filteredPriceEventUpdateProcessor = filteredPriceEventUpdateProcessor;
     }
 
@@ -70,8 +73,21 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                     reconciliationData.setLastUpdated(createdTimeStamp);
                     reconciliationData.setMessageId(messageId);
                     reconciliationData.setIdocNumber(iDocNumber);
-                    Price price = createPrice(pricedArticle, nodeId, reconciliationData);
+                    Price price = createPrice(pricedArticle, nodeId, reconciliationData, assortmentList);
                     if (isPriceWithPriceInfos(price)) {
+                        //check if there is no active uom :
+
+                        final List<PriceByUnitOfPrice> filteredUnitOfPriceList = price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+                        logger.info("filteredUnitOfPriceList "+ filteredUnitOfPriceList);
+                        if (filteredUnitOfPriceList.isEmpty()) {
+                            logger.info(NO_ACTIVE_UOM);
+                            Assortment assortment = new Assortment();
+                            assortment.setNodeId(nodeId);
+                            assortment.setArticleNo(pricedArticle.getArticleNo());
+                            assortment.setFilteredReason(NO_ACTIVE_UOM);
+                            assortment.setSiteNo(pricedArticle.getSiteNo());
+                            assortmentList.add(assortment);
+                        }
                         priceList.add(price);
                     } else {
                         logger.warn(PRODUCT_MISSING_PRICE_INFO + " [" + (++priceMissingProductsCount) + "] : productId= " + price.getProductId());
@@ -89,31 +105,38 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                 }
             }
         }
+        logger.info("assortmentList Size "+ assortmentList.size());
         filteredPriceEvents.setAssortmentList(assortmentList);
         filteredPriceEventUpdateProcessor.saveFilteredPriceEventsData(filteredPriceEvents);
 
         return priceList;
     }
 
-    private Price createPrice(final PricedArticle pricedArticle, final String nodeId, final ReconciliationData reconciliationData) {
+    private Price createPrice(final PricedArticle pricedArticle, final String nodeId, final ReconciliationData reconciliationData, List<Assortment> assortmentList) {
         final Price price = new Price();
         MDC.put("productID", pricedArticle.getArticleNo());
         price.setProductId(pricedArticle.getArticleNo());
         price.setCreatedTimeStamp(reconciliationData.getLastUpdated());
         price.setLastUpdatedNodeId(nodeId);
         logger.info("LastUpdatedNodeId set as:{} at createPrice", price.getLastUpdatedNodeId());
+        logger.info("there hello");
         if (pricedArticle.getAssortmentListType() != null) {
             price.setAssortmentListType(PriceEnumUtil.parseAssortmentListType(pricedArticle.getAssortmentListType()));
         }
+        logger.info("there hello..");
         boolean isCatchweightProduct = isCatchWeight(pricedArticle.getArticleNo());
-        final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, reconciliationData, isCatchweightProduct);
+       logger.info("there" + isCatchweightProduct);
+        final List<PriceHierarchy> priceHierarchies = createPriceHierarchy(pricedArticle, nodeId, reconciliationData, isCatchweightProduct, assortmentList);
         price.setPriceHierarchies(priceHierarchies);
         return price;
     }
 
     private boolean isCatchWeight(String articleNumber) {
+        logger.info("cache here.." + cacheLoader);
+
         ProductCatchweightCache cacheEntry = this.cacheLoader.getProductCatchweightCacheList().stream()
                 .filter(productCatchweightCache -> productCatchweightCache.getId().equals(articleNumber)).findFirst().orElse(null);
+        logger.info("cache here");
         if (cacheEntry == null) {
             logError(articleNumber, "No entry found in the catchweight cache for article ");
             return false;
@@ -126,7 +149,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         logger.error(errorMsg + articleNumber);
     }
 
-    private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
+    private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct, List<Assortment> assortmentList) {
         final List<PriceHierarchy> priceHierarchies = new ArrayList<>();
         final PriceHierarchy priceHierarchy = new PriceHierarchy();
         MDC.put("nodeId", nodeId);
@@ -149,13 +172,25 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
 
         final String activeUom = getActiveUom(pricedArticle, isCatchweightProduct);
-
+//        logger.info("active uom " + activeUom);
         final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
                 .filter(this::isPricedUom)
                 .map(uom -> createPriceByUnitOfPrice(uom, activeUom, reconciliationData, isCatchweightProduct))
                 .filter(this::isPriceByUnitOfPriceWithPriceInfos)
                 .collect(Collectors.toList());
-
+//        logger.info("active uom after" + activeUom);
+//
+//        final List<PriceByUnitOfPrice> filteredUnitOfPriceList = priceByUnitOfPriceList.stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
+//       logger.info("filteredUnitOfPriceList "+ filteredUnitOfPriceList);
+//        if (filteredUnitOfPriceList.isEmpty()) {
+//            logger.info(NO_ACTIVE_UOM);
+//            Assortment assortment = new Assortment();
+//            assortment.setNodeId(nodeId);
+//            assortment.setArticleNo(pricedArticle.getArticleNo());
+//            assortment.setFilteredReason(NO_ACTIVE_UOM);
+//            assortment.setSiteNo(pricedArticle.getSiteNo());
+//            assortmentList.add(assortment);
+//        }
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
         priceHierarchies.add(priceHierarchy);
@@ -168,7 +203,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
         final boolean active = uom.getUom().equalsIgnoreCase(activeUom);
         priceByUnitOfPrice.setActive(active);
-
+        logger.info("here4");
         final List<PriceByCurrency> priceByCurrencyList = createPriceByCurrencyList(uom, reconciliationData, isCatchweightProduct);
 
         priceByUnitOfPrice.setPriceByCurrency(priceByCurrencyList);
@@ -178,6 +213,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
     private List<PriceByCurrency> createPriceByCurrencyList(final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
         final List<String> currencies = getCurrenciesFromUom(uom);
+        logger.info("here2");
         final List<PriceByCurrency> priceByCurrencyList = currencies.stream().map(currency -> createPriceByCurrency(currency, uom, reconciliationData, isCatchweightProduct)).collect(Collectors.toList());
         return priceByCurrencyList;
     }
@@ -201,7 +237,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
     private PriceByCurrency createPriceByCurrency(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
         final PriceByCurrency priceByCurrency = new PriceByCurrency();
         priceByCurrency.setCurrency(currency);
-
+        logger.info("here1");
         final List<PriceInfo> priceInfoList = createPriceInfo(currency, uom, reconciliationData, isCatchweightProduct);
         List<PriceInfo> vkp0PriceInfoList = priceInfoList.stream().filter(priceInfo -> priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKP0)).collect(Collectors.toList());
         List<PriceInfo> vka0PriceInfoList = priceInfoList.stream().filter(priceInfo -> !isPromotionDeactivated(priceInfo) && priceInfo.getConditionTypeSap().equals(PriceEnums.ConditionTypeSap.VKA0)).collect(Collectors.toList());
@@ -228,8 +264,9 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
     private List<PriceInfo> createPriceInfo(final String currency, final UnitOfPrice uom, final ReconciliationData reconciliationData, boolean isCatchweightProduct) {
         final List<PriceInfo> priceInfoList = new ArrayList<>();
         boolean markdownIndicator = false;
-
+        logger.info("here");
         List<? extends PriceCondition> uomConditions = uom.getConditions();
+        logger.info("uomconditions" + uomConditions);
         try {
             if (uomConditions != null) {
                 for (final PriceCondition condition : uomConditions) {
@@ -332,7 +369,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
     abstract PriceEnums.Level getPriceLevel(final String nodeId);
 
-    private String getActiveUom(PricedArticle pricedArticle, boolean isCatchweightProduct) {
+    private String  getActiveUom(PricedArticle pricedArticle, boolean isCatchweightProduct) {
         return isCatchweightProduct ? PriceEnums.UnitOfPrice.KGM.toString() : pricedArticle.getBaseUom();
     }
 
