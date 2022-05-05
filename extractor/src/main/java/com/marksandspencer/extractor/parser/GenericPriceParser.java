@@ -41,7 +41,9 @@ import java.util.stream.Collectors;
 public abstract class GenericPriceParser<T extends BasePriceMessage> implements BaseGenericPriceParser<T> {
 
     public static final String PRODUCT_MISSING_PRICE_INFO = "Product missing price info";
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     public static final String NO_ACTIVE_UOM = "No active uom";
 
 
