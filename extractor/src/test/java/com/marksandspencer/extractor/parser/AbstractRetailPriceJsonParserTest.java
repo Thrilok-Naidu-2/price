@@ -10,12 +10,16 @@ public abstract class AbstractRetailPriceJsonParserTest extends AbstractPricePar
 
     private I2789Message message;
 
+    private String topic;
+
+    private long offset;
+
     protected void usingMessage(final I2789Message message) {
         this.message = message;
     }
 
     protected void parseMessage() {
-        actual = parser.parse(message);
+        actual = parser.parse(message, topic, offset);
     }
 
 }

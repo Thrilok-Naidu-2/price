@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.CacheLoaderFactory;
 import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.extractor.processor.FilteredPriceEventUpdateProcessor;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.GlnToSapSiteCodeCache;
 import com.marksandspencer.utils.middleware.service.M031Service;
@@ -33,6 +34,9 @@ public abstract class AbstractPriceParserTest {
 
     @Mock
     private CacheLoader cacheLoader;
+
+    @Mock
+    private FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor;
 
     private Price expected;
 

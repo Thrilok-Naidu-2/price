@@ -19,6 +19,9 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
 
     private I0165Message message;
 
+    private String topic;
+
+    private long offset;
 
     @Test
     public void shouldReturnPriceForStoreMessage() {
@@ -62,7 +65,7 @@ public class StorePriceParserTest extends AbstractPriceParserTest {
     }
 
     protected void parseMessage() {
-        actual = parser.parse(message);
+        actual = parser.parse(message, topic, offset);
     }
 
 }
