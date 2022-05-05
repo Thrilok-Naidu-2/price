@@ -10,12 +10,16 @@ public abstract class AbstractRetailPriceParserTest extends AbstractPriceParserT
 
     private I0020Message message;
 
+    private String topic;
+
+    private long offset;
+
     protected void usingMessage(final I0020Message message) {
         this.message = message;
     }
 
     protected void parseMessage() {
-        actual = parser.parse(message);
+        actual = parser.parse(message, topic, offset);
     }
 
 }
