@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
 
+import com.marksandspencer.extractor.domain.persistence.price.EventsReconData;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -59,6 +60,12 @@ public class DataIntegrityResult {
 
 	@JsonProperty
 	private List<String> additionalIDocsInMongo;
+
+	@JsonProperty
+	private  List<EventsReconData> eventsSkippedDueToNoPriceInfo;
+
+	@JsonProperty
+	private  List<EventsReconData> eventsSkippedDueToNoActiveUom;
 
 	@JsonProperty
 	private long prcDircCountInSap;
@@ -304,6 +311,14 @@ public class DataIntegrityResult {
 		this.iDocCountPerUomPerNodeIdInMongo = iDocCountPerUomPerNodeIdInMongo;
 	}
 
+	public List<EventsReconData> getEventsSkippedDueToNoActiveUom() {
+		return eventsSkippedDueToNoActiveUom;
+	}
+
+	public void setEventsSkippedDueToNoActiveUom(List<EventsReconData> eventsSkippedDueToNoActiveUom) {
+		this.eventsSkippedDueToNoActiveUom = eventsSkippedDueToNoActiveUom;
+	}
+
 	@Override
 	public String toString() {
 		return "DataIntegrityResult{"
@@ -317,6 +332,8 @@ public class DataIntegrityResult {
 				+ ", missingIdocsInEs='" + missingIdocsInEs + '\''
 				+ ", missingMessagesInEs=" + missingMessagesInEs
 				+ ", additionalIDocsInMongo=" + additionalIDocsInMongo
+				+ ", eventsSkippedDueToNoPriceInfo='" + eventsSkippedDueToNoPriceInfo + '\''
+				+ ", eventsSkippedDueToNoActiveUom='" + eventsSkippedDueToNoActiveUom + '\''
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ '}';

@@ -5,6 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.price.JsonMetaData;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
+import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.extractor.repository.PriceReconRepository;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
 import org.slf4j.Logger;
@@ -32,6 +33,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
     @Autowired
     PriceReconRepository priceReconRepository;
+
+    @Autowired
+    FilteredPriceEventsRepository filteredPriceEventsRepository;
 
     @Value("#{'${interfaceFilters}'.split(',')}")
     private List<String> interfaceFilters;
@@ -109,18 +113,32 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         Map<String, Map<String, String>> idocNumberPerUomPerSiteInMongoMap = new HashMap();
         List<String> idocsPresentInSapNotInMongo = new ArrayList<>();
         List<String> idocsListFromMongo = new ArrayList<>();
+        List<String> idocsListFromFilteredPriceEvents = new ArrayList<>();
 
         List<String> idocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
         idocsListFromSap.sort(null);
         List<PriceQueryResultSet> priceQueryResultSetListRecon = new ArrayList<>();
+        List<PriceQueryResultSet> filteredeventsQueryResultSetList = new ArrayList<>();
+
         if ( interfaceFilters.contains(mdInterface.getInterfaceName())) {
             priceQueryResultSetListRecon = priceReconRepository.getPriceReconDataUpdatedBetweenDatesQuery(startTime, endTime, idocsListFromSap);
+            filteredeventsQueryResultSetList = filteredPriceEventsRepository.getFilteredPriceEventsUpdatedBetweenDatesQuery(idocsListFromSap);
         }
         if ( ! priceQueryResultSetListRecon.isEmpty()) {
             idocsListFromMongo  = priceQueryResultSetListRecon.stream().map(item -> item.getIdocNumber()).filter(value -> value != null).distinct().collect(Collectors.toList());
             if ( idocsListFromMongo.size() != 0 ) {
                 idocsListFromMongo.sort(null);
             }
+
+
+        }
+//todo
+        if ( ! filteredeventsQueryResultSetList.isEmpty()) {
+            idocsListFromFilteredPriceEvents  = priceQueryResultSetListRecon.stream().map(item -> item.getIdocNumber()).filter(value -> value != null).distinct().collect(Collectors.toList());
+            if ( idocsListFromMongo.size() != 0 ) {
+                idocsListFromMongo.sort(null);
+            }
+
 
         }
         List<String> missingIdocsInMongo = new ArrayList<>(idocsListFromSap);

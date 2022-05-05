@@ -98,6 +98,16 @@ public class DataReconciliationHelper {
 		return agg;
 	}
 
+	public static Aggregation getFilteredEventsUpdatedBetweenDatesQuery(List<String> idocsListFromSap) {
+		Aggregation agg = newAggregation(
+				match(Criteria.where("_id").in(idocsListFromSap)),
+				project().and("$lastUpdatedSource").as("lastUpdated")
+						.and("$assortmentList.siteNo").as("nodeId")
+						.and("$assortmentList.articleNo").as("productId")
+		);
+		return agg;
+	}
+
 
 	public static Instant resetFromDateTimeToPreviousDay(Instant dateFrom) {
 		long secToDeduct =  dateFrom.getEpochSecond() % TOTAL_SECONDS_A_DAY ;
