@@ -10,7 +10,7 @@ locals {
     }
     "ERROR at Dataextract" = {
       title = "ERROR at Dataextract"
-      query = "FROM Log SELECT count(*) where ${local.filter_service} AND level='ERROR' AND message NOT LIKE '%restarting%' AND message NOT LIKE '%API Exception%' SINCE 1 day ago TIMESERIES"
+      query = "FROM Log SELECT count(*) where ${local.filter_service} AND level='ERROR' AND message NOT LIKE '%restarting%' AND message NOT LIKE '%API Exception%' AND stack_trace NOT LIKE '%HttpRequestMethodNotSupportedException%' SINCE 1 day ago TIMESERIES"
     }
     "RESTART at Dataextract" = {
       title = "RESTART at Dataextract"
