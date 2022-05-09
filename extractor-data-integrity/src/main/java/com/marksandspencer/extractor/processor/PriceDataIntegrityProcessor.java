@@ -3,7 +3,11 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.price.Assortment;
+import com.marksandspencer.extractor.domain.persistence.price.EventsReconData;
+import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent;
 import com.marksandspencer.extractor.domain.persistence.price.JsonMetaData;
+import com.marksandspencer.extractor.domain.projection.FilteredEventsQueryResultSet;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.extractor.repository.PriceReconRepository;
@@ -31,6 +35,10 @@ import java.util.stream.Collectors;
 public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
 
+    public static final String PRODUCT_MISSING_PRICE_INFO = "Product missing price info";
+
+    public static final String NO_ACTIVE_UOM = "No active uom";
+
     @Autowired
     PriceReconRepository priceReconRepository;
 
@@ -52,6 +60,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     public DataIntegrityResult getDataIntegrityResult(I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime) {
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
         final I0882Message.MdArticleStats articleStatus = mdInterface.getMdArticleStatus();
+        System.out.println("before invoking reconcile");
         reconcileIDocDetails(mdInterface, startTime, endTime, dataIntegrityResult);
         return dataIntegrityResult;
     }
@@ -108,21 +117,25 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     }
 
     private void reconcileIDocDetails(final I0882Message.MdInterface mdInterface , Instant startTime, Instant endTime, DataIntegrityResult dataIntegrityResult) {
+        System.out.println("in reconcile idoc details");
         Map<String, String> idocNumberPerSiteInSapMap = new HashMap<>();
         Map<String, String> idocNumberPerNodeIdInMongoMap = new HashMap<>();
         Map<String, Map<String, String>> idocNumberPerUomPerSiteInMongoMap = new HashMap();
         List<String> idocsPresentInSapNotInMongo = new ArrayList<>();
         List<String> idocsListFromMongo = new ArrayList<>();
-        List<String> idocsListFromFilteredPriceEvents = new ArrayList<>();
+        List<FilteredEventsQueryResultSet> idocsListForNoPriceFound = new ArrayList<>();
+        List<FilteredEventsQueryResultSet> idocsListForNoActiveUom = new ArrayList<>();
 
         List<String> idocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
         idocsListFromSap.sort(null);
         List<PriceQueryResultSet> priceQueryResultSetListRecon = new ArrayList<>();
-        List<PriceQueryResultSet> filteredeventsQueryResultSetList = new ArrayList<>();
+        List<FilteredPriceEvent> filteredeventsQueryResultSetList = new ArrayList<>();
+        System.out.println("hello..");
 
         if ( interfaceFilters.contains(mdInterface.getInterfaceName())) {
             priceQueryResultSetListRecon = priceReconRepository.getPriceReconDataUpdatedBetweenDatesQuery(startTime, endTime, idocsListFromSap);
-            filteredeventsQueryResultSetList = filteredPriceEventsRepository.getFilteredPriceEventsUpdatedBetweenDatesQuery(idocsListFromSap);
+            System.out.println("hello");
+            filteredeventsQueryResultSetList = filteredPriceEventsRepository.getFilteredPriceEventsQuery(idocsListFromSap);
         }
         if ( ! priceQueryResultSetListRecon.isEmpty()) {
             idocsListFromMongo  = priceQueryResultSetListRecon.stream().map(item -> item.getIdocNumber()).filter(value -> value != null).distinct().collect(Collectors.toList());
@@ -132,12 +145,41 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
 
         }
-//todo
+
         if ( ! filteredeventsQueryResultSetList.isEmpty()) {
-            idocsListFromFilteredPriceEvents  = priceQueryResultSetListRecon.stream().map(item -> item.getIdocNumber()).filter(value -> value != null).distinct().collect(Collectors.toList());
-            if ( idocsListFromMongo.size() != 0 ) {
-                idocsListFromMongo.sort(null);
+//            List<EventsReconData> noPriceFoundList = new ArrayList<>();
+//            List<EventsReconData> noActiveUomList = new ArrayList<>();
+            for(FilteredPriceEvent filteredPriceEvent : filteredeventsQueryResultSetList) {
+                for(Assortment assortment : filteredPriceEvent.getAssortmentList()) {
+                    if(assortment.getFilteredReason().equals(PRODUCT_MISSING_PRICE_INFO)) {
+                        FilteredEventsQueryResultSet filteredEventsQueryResultSet = new FilteredEventsQueryResultSet();
+                        filteredEventsQueryResultSet.setProductId(assortment.getArticleNo());
+                        filteredEventsQueryResultSet.setNodeId(assortment.getSiteNo());
+                        //filteredEventsQueryResultSet.setLastUpdated(filteredPriceEvent.getLastUpdatedSource());
+                        idocsListForNoPriceFound.add(filteredEventsQueryResultSet);
+                    }
+                    if(assortment.getFilteredReason().equals(NO_ACTIVE_UOM)) {
+                        FilteredEventsQueryResultSet filteredEventsQueryResultSet = new FilteredEventsQueryResultSet();
+                        filteredEventsQueryResultSet.setProductId(assortment.getArticleNo());
+                        filteredEventsQueryResultSet.setNodeId(assortment.getSiteNo());
+                        //filteredEventsQueryResultSet.setLastUpdated(filteredPriceEvent.getLastUpdatedSource());
+                        idocsListForNoActiveUom.add(filteredEventsQueryResultSet);
+                    }
+//                    if(reason.equals(NO_ACTIVE_UOM)) {
+//                        FilteredEventsQueryResultSet filteredEventsQueryResultSet = new FilteredEventsQueryResultSet();
+//                        filteredEventsQueryResultSet.setProductId(priceQueryResultSet.getProductId().get(0));
+//                        filteredEventsQueryResultSet.setNodeId(priceQueryResultSet.getNodeId().get(0));
+//                        filteredEventsQueryResultSet.setLastUpdated(priceQueryResultSet.getLastUpdated());
+//                        idocsListForNoActiveUom.add(filteredEventsQueryResultSet);
+//                    }
+                }
             }
+         //   idocsListForNoPriceFound = filteredeventsQueryResultSetList.stream().filter(priceQueryResultSet -> priceQueryResultSet.getAssortmentList().contains(PRODUCT_MISSING_PRICE_INFO)).collect(Collectors.toList());
+//            idocsListForNoActiveUom= filteredeventsQueryResultSetList.stream().filter(priceQueryResultSet -> priceQueryResultSet.getFilteredReason().contains(NO_ACTIVE_UOM)).collect(Collectors.toList());
+//            System.out.println("idocsListForNoPriceFound size"+idocsListForNoPriceFound.size());
+                        System.out.println("idocsListForNoActiveUom size"+idocsListForNoActiveUom.size());
+//            List<EventsReconData> eventsSkippedDueToInactiveUom = new ArrayList<>();
+//            idocsListForNoActiveUom.stream().forEach(priceQueryResultSet -> createEventsSkippedDueToUom(priceQueryResultSet, dataIntegrityResult) );
 
 
         }
@@ -157,8 +199,22 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         dataIntegrityResult.setiDocNumberPerSiteInSap(sortByValue(idocNumberPerSiteInSapMap));
         priceQueryResultSetListRecon.stream().forEach(result -> putDataIniDocNumberPerSiteNumInMongoMap(result, idocNumberPerNodeIdInMongoMap , idocNumberPerUomPerSiteInMongoMap));
         dataIntegrityResult.setiDocNumberPerNodeIdInMongo(sortByValue(idocNumberPerNodeIdInMongoMap));
+        System.out.println("hello...");
+
+        dataIntegrityResult.setEventsSkippedDueToNoActiveUom(idocsListForNoActiveUom);
+        dataIntegrityResult.setEventsSkippedDueToNoPriceInfo(idocsListForNoPriceFound);
+        System.out.println("hello4");
 
     }
+
+//    private void createEventsSkippedDueToUom(PriceQueryResultSet priceQueryResultSet, DataIntegrityResult dataIntegrityResult) {
+//        List<EventsReconData> eventsReconDataList = new ArrayList<>();
+//        EventsReconData eventsReconData = new EventsReconData();
+//        eventsReconData.setArticleNo(priceQueryResultSet.getProductId());
+//        eventsReconData.setNodeId();
+//        eventsReconData.setArticleNo();
+//        dataIntegrityResult.setEventsSkippedDueToNoActiveUom();
+//    }
 
     private Map<String, String> sortByValue(Map<String, String> unSortedMap) {
         Map<String, String> sortedMap = unSortedMap.entrySet().stream()

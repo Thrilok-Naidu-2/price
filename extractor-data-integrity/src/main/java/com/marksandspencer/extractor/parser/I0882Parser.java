@@ -94,6 +94,7 @@ public class I0882Parser {
 		try {
 			if (InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())
                     || (InterfaceType.I0165.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0036.value().equals(mdInterface.getInterfaceName())) ) {
+				System.out.println("In here") ;
 				dataIntegrityResult = shouldProcessXmlMessages ? priceDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime) : priceDataIntegrityProcessor.getDataIntegrityJsonResult(mdInterface, startTime, endTime);
 				MDC.put(LOGGING_FIELD_START_TIME, startTime.toString());
 				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString().toString());

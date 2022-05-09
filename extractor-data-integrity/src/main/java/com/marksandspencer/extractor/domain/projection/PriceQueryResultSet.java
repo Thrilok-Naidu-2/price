@@ -16,6 +16,8 @@ public class PriceQueryResultSet {
 
     private List<String> productId;
 
+    private List<String> filteredReason;
+
     public String getIdocNumber() {
         return idocNumber;
     }
@@ -54,5 +56,13 @@ public class PriceQueryResultSet {
 
     public void setProductId(List<String> productId) {
         this.productId = productId;
+    }
+
+    public List<String> getFilteredReason() {
+        return filteredReason;
+    }
+
+    public void setFilteredReason(List<String> filteredReason) {
+        this.filteredReason = filteredReason;
     }
 }

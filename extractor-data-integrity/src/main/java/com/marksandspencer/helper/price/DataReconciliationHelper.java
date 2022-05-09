@@ -98,12 +98,17 @@ public class DataReconciliationHelper {
 		return agg;
 	}
 
-	public static Aggregation getFilteredEventsUpdatedBetweenDatesQuery(List<String> idocsListFromSap) {
+	public static Aggregation getFilteredEventsUpdatedQuery(List<String> idocsListFromSap) {
+//		Aggregation agg = newAggregation(
+//				match(Criteria.where("_id").in(idocsListFromSap)),
+//				project().and("$lastUpdatedSource").as("lastUpdated")
+//						.and("$assortmentList.siteNo").as("nodeId")
+//						.and("$assortmentList.articleNo").as("productId")
+//						.and("$assortmentList.filteredReason").as("filteredReason")
 		Aggregation agg = newAggregation(
 				match(Criteria.where("_id").in(idocsListFromSap)),
-				project().and("$lastUpdatedSource").as("lastUpdated")
-						.and("$assortmentList.siteNo").as("nodeId")
-						.and("$assortmentList.articleNo").as("productId")
+				project().and("$assortmentList").as("assortmentList")
+
 		);
 		return agg;
 	}
