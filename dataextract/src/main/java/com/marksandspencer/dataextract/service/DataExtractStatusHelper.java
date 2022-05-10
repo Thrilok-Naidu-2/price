@@ -152,7 +152,7 @@ public class DataExtractStatusHelper {
     }
 
     private boolean isDataExtractWithHeartbeat(final DataExtractStatus dataExtractStatus) {
-        if(dataExtractStatus.getHeartbeat() != null) {
+        if (dataExtractStatus.getHeartbeat() != null) {
             return true;
         } else {
             logger.info("isDataExtractWithHeartbeat check failed as Heartbeat is null");
@@ -161,11 +161,11 @@ public class DataExtractStatusHelper {
     }
 
     private boolean isDataExtractWithExtractTime(final DataExtractStatus dataExtractStatus) {
-        if(dataExtractStatus.getExtractTime() != null) {
+        if (dataExtractStatus.getExtractTime() != null) {
             return true;
         } else {
             logger.info("isDataExtractWithExtractTime check as failed dataExtractStatus.getExtractTime() is null");
-            return  false;
+            return false;
         }
     }
 
