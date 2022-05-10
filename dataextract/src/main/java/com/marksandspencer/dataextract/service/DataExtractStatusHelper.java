@@ -152,17 +152,32 @@ public class DataExtractStatusHelper {
     }
 
     private boolean isDataExtractWithHeartbeat(final DataExtractStatus dataExtractStatus) {
-        return dataExtractStatus.getHeartbeat() != null;
+        if(dataExtractStatus.getHeartbeat() != null) {
+            return true;
+        } else {
+            logger.info("isDataExtractWithHeartbeat check failed as Heartbeat is null");
+            return false;
+        }
     }
 
     private boolean isDataExtractWithExtractTime(final DataExtractStatus dataExtractStatus) {
-        return dataExtractStatus.getExtractTime() != null;
+        if(dataExtractStatus.getExtractTime() != null) {
+            return true;
+        } else {
+            logger.info("isDataExtractWithExtractTime check as failed dataExtractStatus.getExtractTime() is null");
+            return  false;
+        }
     }
 
     private boolean isOldTime(final Instant time) {
         final Instant currentTime = dataExtractTimeUtils.getCurrentTime();
         final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
-        return ageInSeconds > parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec();
+        if (ageInSeconds > parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec()) {
+            logger.info("isOldTime check failed as it has been " + ageInSeconds + " seconds since heartbeat was updated");
+            return true;
+        } else {
+            return false;
+        }
     }
 
     public void logErrorMessage(String error, DataExtractStatus dataExtractStatus) {
