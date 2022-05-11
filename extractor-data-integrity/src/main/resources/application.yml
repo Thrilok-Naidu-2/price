@@ -93,9 +93,10 @@ spring:
       authentication-database: admin
       priceCollectionName: Price_v21
       priceDataIntegrityCollectionName: Price_Reconciliation_v1
+      filteredPriceEventsCollectionName: price-filtered-events-v1
       priceDataIntegrityResultCollectionName: price-data-integrity-result
       wholeSalePriceCollectionName: Price_Wholesale_v16
-c      port: 27017
+      port: 27017
 security:
   azureConn: true
 
