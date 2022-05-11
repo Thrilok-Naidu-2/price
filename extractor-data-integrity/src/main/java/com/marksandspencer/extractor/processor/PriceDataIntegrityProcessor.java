@@ -181,14 +181,6 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         return filteredEventsQueryResultSet;
     }
 
-//    private void createEventsSkippedDueToUom(PriceQueryResultSet priceQueryResultSet, DataIntegrityResult dataIntegrityResult) {
-//        List<EventsReconData> eventsReconDataList = new ArrayList<>();
-//        EventsReconData eventsReconData = new EventsReconData();
-//        eventsReconData.setArticleNo(priceQueryResultSet.getProductId());
-//        eventsReconData.setNodeId();
-//        eventsReconData.setArticleNo();
-//        dataIntegrityResult.setEventsSkippedDueToNoActiveUom();
-//    }
 
     private Map<String, String> sortByValue(Map<String, String> unSortedMap) {
         Map<String, String> sortedMap = unSortedMap.entrySet().stream()
