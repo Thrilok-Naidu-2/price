@@ -121,6 +121,7 @@ spring:
       priceDataIntegrityResultCollectionName: price-data-integrity-result
       wholeSalePriceCollectionName: Price_Wholesale_v16
       port: 27017
+      maxConnectionIdleTimeInMs: 1740000
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     topic: gts-es-ds-i0882-pvt
