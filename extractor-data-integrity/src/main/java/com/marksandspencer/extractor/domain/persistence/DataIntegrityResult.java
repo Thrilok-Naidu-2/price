@@ -5,8 +5,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
-
-import com.marksandspencer.extractor.domain.persistence.price.EventsReconData;
 import com.marksandspencer.extractor.domain.projection.FilteredEventsQueryResultSet;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;

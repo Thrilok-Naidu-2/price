@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.extractor.repository.PriceReconRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
@@ -28,7 +29,9 @@ public class PriceDataIntegrityProcessorTest {
 
     private final PriceReconRepository priceReconRepository = mock(PriceReconRepository.class);
 
-    DataIntegrityProcessor priceDataIntegrityProcessor = new PriceDataIntegrityProcessor(priceReconRepository);
+    private final FilteredPriceEventsRepository filteredPriceEventsRepository = mock(FilteredPriceEventsRepository.class);
+
+    DataIntegrityProcessor priceDataIntegrityProcessor = new PriceDataIntegrityProcessor(priceReconRepository, filteredPriceEventsRepository);
 
     public static I0882Message priceMessage;
 

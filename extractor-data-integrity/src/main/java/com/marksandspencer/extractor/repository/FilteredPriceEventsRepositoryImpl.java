@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.repository;
 
 import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent;
-import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.aggregation.AggregationResults;
@@ -22,7 +21,6 @@ public class FilteredPriceEventsRepositoryImpl implements FilteredPriceEventsDis
         AggregationResults<FilteredPriceEvent> groupResults
                 = mongoTemplate.aggregate(DataReconciliationHelper.getFilteredEventsUpdatedQuery(idocsListFromSap), FilteredPriceEvent.class, FilteredPriceEvent.class);
         List<FilteredPriceEvent> result = groupResults.getMappedResults();
-       System.out.println("size" + result.size());
         return result;
     }
 

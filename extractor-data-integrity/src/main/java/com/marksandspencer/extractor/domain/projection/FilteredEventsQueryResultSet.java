@@ -1,14 +1,13 @@
 package com.marksandspencer.extractor.domain.projection;
 
 
-import java.time.LocalDate;
-import java.util.List;
+import java.time.Instant;
 
 public class FilteredEventsQueryResultSet {
 
     private String idocNumber;
 
-    private LocalDate lastUpdated;
+    private Instant lastUpdated;
 
     private String nodeId;
 
@@ -22,11 +21,11 @@ public class FilteredEventsQueryResultSet {
         this.idocNumber = idocNumber;
     }
 
-    public LocalDate getLastUpdated() {
+    public Instant getLastUpdated() {
         return lastUpdated;
     }
 
-    public void setLastUpdated(LocalDate lastUpdated) {
+    public void setLastUpdated(Instant lastUpdated) {
         this.lastUpdated = lastUpdated;
     }
 
