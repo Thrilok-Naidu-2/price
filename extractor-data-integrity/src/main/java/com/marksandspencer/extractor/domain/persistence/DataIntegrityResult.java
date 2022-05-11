@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.enums.InterfaceType;
-
+import com.marksandspencer.extractor.domain.projection.FilteredEventsQueryResultSet;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -59,6 +59,12 @@ public class DataIntegrityResult {
 
 	@JsonProperty
 	private List<String> additionalIDocsInMongo;
+
+	@JsonProperty
+	private  List<FilteredEventsQueryResultSet> eventsSkippedDueToNoPriceInfo;
+
+	@JsonProperty
+	private  List<FilteredEventsQueryResultSet> eventsSkippedDueToNoActiveUom;
 
 	@JsonProperty
 	private long prcDircCountInSap;
@@ -304,6 +310,22 @@ public class DataIntegrityResult {
 		this.iDocCountPerUomPerNodeIdInMongo = iDocCountPerUomPerNodeIdInMongo;
 	}
 
+	public List<FilteredEventsQueryResultSet> getEventsSkippedDueToNoActiveUom() {
+		return eventsSkippedDueToNoActiveUom;
+	}
+
+	public void setEventsSkippedDueToNoActiveUom(List<FilteredEventsQueryResultSet> eventsSkippedDueToNoActiveUom) {
+		this.eventsSkippedDueToNoActiveUom = eventsSkippedDueToNoActiveUom;
+	}
+
+	public List<FilteredEventsQueryResultSet> getEventsSkippedDueToNoPriceInfo() {
+		return eventsSkippedDueToNoPriceInfo;
+	}
+
+	public void setEventsSkippedDueToNoPriceInfo(List<FilteredEventsQueryResultSet> eventsSkippedDueToNoPriceInfo) {
+		this.eventsSkippedDueToNoPriceInfo = eventsSkippedDueToNoPriceInfo;
+	}
+
 	@Override
 	public String toString() {
 		return "DataIntegrityResult{"
@@ -317,6 +339,8 @@ public class DataIntegrityResult {
 				+ ", missingIdocsInEs='" + missingIdocsInEs + '\''
 				+ ", missingMessagesInEs=" + missingMessagesInEs
 				+ ", additionalIDocsInMongo=" + additionalIDocsInMongo
+				+ ", eventsSkippedDueToNoPriceInfo='" + eventsSkippedDueToNoPriceInfo + '\''
+				+ ", eventsSkippedDueToNoActiveUom='" + eventsSkippedDueToNoActiveUom + '\''
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ '}';
