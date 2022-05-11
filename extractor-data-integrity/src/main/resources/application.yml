@@ -2,11 +2,12 @@ price:
   apiKey: DummyKey
   endpoint: http://localhost
   manifest:
-    shouldProcessXmlMessages: false
+    shouldProcessXmlMessages: true
 security:
   ignored: /metrics
   azureConn: false
-spring:
+#spring:
+#  profiles.active: dev
   main:
     allow-bean-definition-overriding: true
   security:
@@ -24,6 +25,7 @@ spring:
       wholeSalePriceCollectionName: Price_Wholesale_v2
       priceDataIntegrityCollectionName: Price_Reconciliation_v1
       priceDataIntegrityResultCollectionName: price-data-integrity-result
+      filteredPriceEventsCollectionName: price-filtered-events-v1
       maxConnectionIdleTimeInMs: 1740000
   kafka:
     bootstrap-servers: localhost:9092
@@ -53,8 +55,9 @@ logging.level.extractor-dataintegrity-service-aop: OFF
 interfaceFilters: I0020,I0165,I0036,I2789
 kafka:
   timeout: 10000
-  topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-price_data_integrity-consumer
+  topic: gts-es-ds-i0882-pvt
+
 
 server:
   port: 8080
@@ -86,11 +89,13 @@ spring:
       replicaset: dev-es-azure-eun-0001-shard-0
       username: esuser
       database: dev-es-0001
+      maxConnectionIdleTimeInMs: 1740000
       authentication-database: admin
       priceCollectionName: Price_v21
+      priceDataIntegrityCollectionName: Price_Reconciliation_v1
       priceDataIntegrityResultCollectionName: price-data-integrity-result
       wholeSalePriceCollectionName: Price_Wholesale_v16
-      port: 27017
+c      port: 27017
 security:
   azureConn: true
 
@@ -111,24 +116,28 @@ spring:
       username: esuser
       database: dev-es-0001
       authentication-database: admin
-      priceCollectionName: Price_v21
+      priceCollectionName: retail-price-v6
       priceDataIntegrityResultCollectionName: price-data-integrity-result
       wholeSalePriceCollectionName: Price_Wholesale_v16
       port: 27017
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    topic: gts-es-ds-i0882-pvt
     properties:
       security:
         protocol: SASL_SSL
       sasl:
         mechanism: PLAIN
+        jaas:
+          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+
 
 security:
   azureConn: true
 
 kafka:
   topic: gts-es-ds-i0882-pvt
-  group: gts-es-ds-price_data_integrity-consumer
+  group: gts-es-ds-price_data_integrity_local1-consumer
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
 
