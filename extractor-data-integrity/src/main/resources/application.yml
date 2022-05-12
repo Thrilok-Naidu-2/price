@@ -6,8 +6,8 @@ price:
 security:
   ignored: /metrics
   azureConn: false
-#spring:
-#  profiles.active: dev
+spring:
+  #profiles.active: dev
   main:
     allow-bean-definition-overriding: true
   security:
@@ -89,7 +89,6 @@ spring:
       replicaset: dev-es-azure-eun-0001-shard-0
       username: esuser
       database: dev-es-0001
-      maxConnectionIdleTimeInMs: 1740000
       authentication-database: admin
       priceCollectionName: Price_v21
       priceDataIntegrityCollectionName: Price_Reconciliation_v1

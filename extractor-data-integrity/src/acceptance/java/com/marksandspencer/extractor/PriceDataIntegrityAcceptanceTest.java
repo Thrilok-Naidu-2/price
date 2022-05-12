@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.domain.persistence.price.Assortment;
+import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent;
+import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.price.Price;
@@ -42,6 +45,9 @@ public class PriceDataIntegrityAcceptanceTest {
     @Autowired
     PriceRepository priceRepository;
 
+    @Autowired
+    FilteredPriceEventsRepository filteredPriceEventsRepository;
+
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
@@ -64,6 +70,7 @@ public class PriceDataIntegrityAcceptanceTest {
     @BeforeEach
     public void setup() throws Exception {
         priceRepository.save(populatePrice());
+        filteredPriceEventsRepository.save(populateFilteredEvents());
     }
 
     @BeforeAll
@@ -75,6 +82,12 @@ public class PriceDataIntegrityAcceptanceTest {
 
     @Test
     public void testPriceDataIntegrityResult() {
+        List<PriceQueryResultSet> priceQueryResultSetList = priceRepository.getPriceDataUpdatedBetweenDates(startTime, endTime, IDOCS_LIST_FROM_SAP);
+        assertEquals(priceQueryResultSetList.get(0).getIdocNumber(), idocNumber);
+    }
+
+    @Test
+    public void testFilteredEventsDataIntegrityResult() {
         List<PriceQueryResultSet> priceQueryResultSetList = priceRepository.getPriceDataUpdatedBetweenDates(startTime, endTime, IDOCS_LIST_FROM_SAP);
         assertEquals(priceQueryResultSetList.get(0).getIdocNumber(), idocNumber);
     }
@@ -138,6 +151,22 @@ public class PriceDataIntegrityAcceptanceTest {
         reconciliationData.setMessageId(messageId);
         return  reconciliationData;
     }
+
+    private FilteredPriceEvent populateFilteredEvents() {
+        FilteredPriceEvent filteredPriceEvent = new FilteredPriceEvent();
+        filteredPriceEvent.setIdocNumber();
+        filteredPriceEvent.setLastUpdatedSource();
+        List<Assortment> assortmentList = new ArrayList<>();
+        Assortment assortment = new Assortment();
+        assortment.setArticleNo();
+        assortment.setSiteNo();
+        assortment.setFilteredReason();
+        assortmentList.add(assortment);
+        filteredPriceEvent.setAssortmentList(assortmentList);
+        return filteredPriceEvent;
+    }
+
+
 
 
 
