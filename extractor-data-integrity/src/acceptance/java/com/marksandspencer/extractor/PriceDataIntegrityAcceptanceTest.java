@@ -161,6 +161,7 @@ public class PriceDataIntegrityAcceptanceTest {
         Assortment assortment = new Assortment();
         assortment.setArticleNo("000000022492453111");
         assortment.setSiteNo("Z205");
+        assortment.setNodeId("05");
         assortment.setFilteredReason("Product missing price info");
         assortmentList.add(assortment);
         filteredPriceEvent.setAssortmentList(assortmentList);
