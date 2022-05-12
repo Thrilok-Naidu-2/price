@@ -88,8 +88,9 @@ public class PriceDataIntegrityAcceptanceTest {
 
     @Test
     public void testFilteredEventsDataIntegrityResult() {
-        List<PriceQueryResultSet> priceQueryResultSetList = priceRepository.getPriceDataUpdatedBetweenDates(startTime, endTime, IDOCS_LIST_FROM_SAP);
-        assertEquals(priceQueryResultSetList.get(0).getIdocNumber(), idocNumber);
+        List<FilteredPriceEvent> filteredEventsResultSetList = filteredPriceEventsRepository.getFilteredPriceEventsQuery(IDOCS_LIST_FROM_SAP);
+        assertEquals(filteredEventsResultSetList.get(0).getIdocNumber(), idocNumber);
+        assertEquals(filteredEventsResultSetList.get(0).getAssortmentList().get(0).getFilteredReason(),"Product missing price info");
     }
 
     private Price populatePrice() {
@@ -154,13 +155,13 @@ public class PriceDataIntegrityAcceptanceTest {
 
     private FilteredPriceEvent populateFilteredEvents() {
         FilteredPriceEvent filteredPriceEvent = new FilteredPriceEvent();
-        filteredPriceEvent.setIdocNumber();
-        filteredPriceEvent.setLastUpdatedSource();
+        filteredPriceEvent.setIdocNumber(idocNumber);
+        filteredPriceEvent.setLastUpdatedSource(lastUpdated);
         List<Assortment> assortmentList = new ArrayList<>();
         Assortment assortment = new Assortment();
-        assortment.setArticleNo();
-        assortment.setSiteNo();
-        assortment.setFilteredReason();
+        assortment.setArticleNo("000000022492453111");
+        assortment.setSiteNo("Z205");
+        assortment.setFilteredReason("Product missing price info");
         assortmentList.add(assortment);
         filteredPriceEvent.setAssortmentList(assortmentList);
         return filteredPriceEvent;
