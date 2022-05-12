@@ -153,7 +153,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             });
         }
         List<String> missingIdocsInMongo = new ArrayList<>(idocsListFromSap);
+        System.out.println("missingIdocsInMongo" + missingIdocsInMongo.size());
         missingIdocsInMongo.removeAll(idocsListFromMongo);
+        System.out.println("missingIdocsInMongo.." + missingIdocsInMongo.size());
         dataIntegrityResult.setiDocCountInMongo(idocsListFromMongo.size());
         dataIntegrityResult.setiDocCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getIdocCount()));
         dataIntegrityResult.setChangeIndicatorInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getChangeIndicator()).collect(Collectors.toList()));
@@ -176,7 +178,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     private FilteredEventsQueryResultSet getFilteredEventsQueryResultSet(FilteredPriceEvent filteredPriceEvent, Assortment assortment) {
         FilteredEventsQueryResultSet filteredEventsQueryResultSet = new FilteredEventsQueryResultSet();
         filteredEventsQueryResultSet.setProductId(assortment.getArticleNo());
-        filteredEventsQueryResultSet.setNodeId(assortment.getSiteNo());
+        filteredEventsQueryResultSet.setNodeId(assortment.getNodeId());
         filteredEventsQueryResultSet.setLastUpdated(filteredPriceEvent.getLastUpdatedSource());
         return filteredEventsQueryResultSet;
     }

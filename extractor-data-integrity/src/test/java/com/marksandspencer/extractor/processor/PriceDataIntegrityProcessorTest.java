@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.price.Assortment;
+import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent;
 import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.extractor.repository.PriceReconRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
@@ -16,10 +18,14 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -52,6 +58,7 @@ public class PriceDataIntegrityProcessorTest {
     @BeforeEach
     public void setup() {
         ReflectionTestUtils.setField(priceDataIntegrityProcessor, "interfaceFilters", Arrays.asList("I0020", "I0165", "I0036", "I2789"));
+        when(filteredPriceEventsRepository.getFilteredPriceEventsQuery(any())).thenReturn(createFilteredPriceEvent());
     }
 
 
@@ -66,6 +73,25 @@ public class PriceDataIntegrityProcessorTest {
         assertEquals(1, dataIntegrityResult.getSiteNumInSap().size());
         assertEquals(2, dataIntegrityResult.getChangeIndicatorInSap().size());
         assertEquals(1, dataIntegrityResult.getUomInSap().size());
+        assertEquals(0, dataIntegrityResult.getEventsSkippedDueToNoActiveUom().size());
+        assertEquals(1, dataIntegrityResult.getEventsSkippedDueToNoPriceInfo().size());
+    }
+
+    private List<FilteredPriceEvent> createFilteredPriceEvent() {
+
+        List<FilteredPriceEvent> filteredPriceEventList = new ArrayList<>();
+        FilteredPriceEvent filteredPriceEvent = new FilteredPriceEvent();
+        filteredPriceEvent.setIdocNumber("0000001261206817");
+        Assortment assortment = new Assortment();
+        assortment.setArticleNo("000000000060053252");
+        assortment.setFilteredReason("Product missing price info");
+        assortment.setNodeId("10");
+        List<Assortment> assortmentList = new ArrayList<>();
+        assortmentList.add(assortment);
+        filteredPriceEvent.setAssortmentList(assortmentList);
+//        filteredPriceEvent.setLastUpdatedSource();
+        filteredPriceEventList.add(filteredPriceEvent);
+        return filteredPriceEventList;
     }
 
 }
