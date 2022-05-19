@@ -35,7 +35,6 @@ management:
     prometheus:
       enabled: true
     health:
-      show-details: always
       enabled: true
   endpoints:
     enabled-by-default: false
