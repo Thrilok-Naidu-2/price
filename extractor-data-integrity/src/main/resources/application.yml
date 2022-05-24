@@ -58,7 +58,6 @@ kafka:
   group: gts-es-ds-price_data_integrity-consumer
   topic: gts-es-ds-i0882-pvt
 
-
 server:
   port: 8080
 
@@ -141,5 +140,7 @@ kafka:
   group: gts-es-ds-price_data_integrity_local1-consumer
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
-
+ksqlDB:
+  host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
+  port: 443
 ---
