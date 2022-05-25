@@ -1,6 +1,6 @@
 // When these plugins are used we have set them as consistent versions
 plugins {
-    id "org.springframework.boot" version "2.4.1"
+    id "org.springframework.boot" version "2.4.13"
     id "com.marksandspencer.acceptance-test" version "2.0.0"
     id "com.marksandspencer.integration-test" version "2.0.0"
     id "com.marksandspencer.backward-compatibility-test" version "2.0.0"
@@ -13,7 +13,7 @@ plugins {
 apply from: 'gradle/utils.gradle'
 apply plugin: "com.github.ManifestClasspath"
 
-def newrelicVersion = '7.4.1'
+def newrelicVersion = '7.7.0'
 
 sourceCompatibility = JavaVersion.VERSION_11
 
@@ -125,7 +125,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 
         implementation "io.micrometer:micrometer-registry-prometheus"
 
-        runtimeOnly "ch.qos.logback:logback-access:1.2.3"
+        runtimeOnly "ch.qos.logback:logback-access"
         runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
 
