@@ -27,7 +27,7 @@ public class RetailPriceFullDocEventPullQuery {
     public static final String PULL_QUERY_SQL_6 = " LIMIT 1;";
 
     @Autowired
-    Client ksqlDBClient;
+    Client ksqlDbClient;
 
     public boolean isEventPresentInKafkaStream(PriceQueryResultSet priceQueryResult, long startTime, long endTime) {
 
@@ -38,8 +38,8 @@ public class RetailPriceFullDocEventPullQuery {
                 .append(PULL_QUERY_SQL_5).append(endTime).append(PULL_QUERY_SQL_6).toString();
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
-            List<Row> resultSet = ksqlDBClient.executeQuery(pullQuerySql,properties).get();
-            return resultSet.isEmpty() ? false: true;
+            List<Row> resultSet = ksqlDbClient.executeQuery(pullQuerySql, properties).get();
+            return resultSet.isEmpty() ? false : true;
         } catch (ExecutionException | InterruptedException e) {
             throw new RuntimeException("Failed to get retail price full doc events", e);
         }

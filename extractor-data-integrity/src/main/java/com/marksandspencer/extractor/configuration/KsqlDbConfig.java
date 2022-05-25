@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 
 @Configuration
 public class KsqlDbConfig {
@@ -27,7 +26,7 @@ public class KsqlDbConfig {
     Client client;
 
     @Bean
-    public Client ksqlDBClient() {
+    public Client ksqlDbClient() {
 
         ClientOptions options = ClientOptions.create()
                 .setBasicAuthCredentials(ksqlDbApiKey, ksqlDbSecret)

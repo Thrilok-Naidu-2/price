@@ -158,12 +158,12 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 }
             });
         }
-        if(!priceQueryResultSetListRecon.isEmpty()) {
+        if (!priceQueryResultSetListRecon.isEmpty()) {
             List<String> finalFilteredEventIdocs = filteredEventIdocs;
             eventCandidates = priceQueryResultSetListRecon.stream().filter(priceQueryResultSet -> !finalFilteredEventIdocs.contains(priceQueryResultSet.getIdocNumber())).collect(Collectors.toList());
         }
 
-        if(!eventCandidates.isEmpty()) {
+        if (!eventCandidates.isEmpty()) {
             long windowStart = startTime.toEpochMilli();
             long windowEnd = endTime.toEpochMilli();
             missingRetailPriceEvents = eventCandidates.stream()
