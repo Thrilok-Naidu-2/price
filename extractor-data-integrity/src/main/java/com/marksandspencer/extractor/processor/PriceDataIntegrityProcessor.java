@@ -174,6 +174,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                         .filter(eventCandidate -> !retailPriceFullDocEventPullQuery.isEventPresentInKafkaStream(eventCandidate, windowStart, windowEnd))
                         .map(eventCandidate -> getMissingEventInfo(eventCandidate)).collect(Collectors.toList());
             }
+            logger.info("Size of missingRetailPriceEvents:" + missingRetailPriceEvents.size());
         }
 
         List<String> missingIdocsInMongo = new ArrayList<>(idocsListFromSap);
