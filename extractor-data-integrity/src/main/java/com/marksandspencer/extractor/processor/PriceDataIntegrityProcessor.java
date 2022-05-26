@@ -51,6 +51,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     @Value("#{'${interfaceFilters}'.split(',')}")
     private List<String> interfaceFilters;
 
+    @Value("${price.dataintegrity.shouldEnableEventStreamRecon:false}")
+    private boolean shouldEnableEventStreamRecon;
+
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -158,17 +161,19 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 }
             });
         }
-        if (!priceQueryResultSetListRecon.isEmpty()) {
-            List<String> finalFilteredEventIdocs = filteredEventIdocs;
-            eventCandidates = priceQueryResultSetListRecon.stream().filter(priceQueryResultSet -> !finalFilteredEventIdocs.contains(priceQueryResultSet.getIdocNumber())).collect(Collectors.toList());
-        }
 
-        if (!eventCandidates.isEmpty()) {
-            long windowStart = startTime.toEpochMilli();
-            long windowEnd = endTime.toEpochMilli();
-            missingRetailPriceEvents = eventCandidates.stream()
-                    .filter(eventCandidate -> !retailPriceFullDocEventPullQuery.isEventPresentInKafkaStream(eventCandidate, windowStart, windowEnd))
-                    .map(eventCandidate -> getMissingEventInfo(eventCandidate)).collect(Collectors.toList());
+        if(shouldEnableEventStreamRecon) {
+            if (!priceQueryResultSetListRecon.isEmpty()) {
+                List<String> finalFilteredEventIdocs = filteredEventIdocs;
+                eventCandidates = priceQueryResultSetListRecon.stream().filter(priceQueryResultSet -> !finalFilteredEventIdocs.contains(priceQueryResultSet.getIdocNumber())).collect(Collectors.toList());
+            }
+            if (!eventCandidates.isEmpty()) {
+                long windowStart = startTime.toEpochMilli();
+                long windowEnd = endTime.toEpochMilli();
+                missingRetailPriceEvents = eventCandidates.stream()
+                        .filter(eventCandidate -> !retailPriceFullDocEventPullQuery.isEventPresentInKafkaStream(eventCandidate, windowStart, windowEnd))
+                        .map(eventCandidate -> getMissingEventInfo(eventCandidate)).collect(Collectors.toList());
+            }
         }
 
         List<String> missingIdocsInMongo = new ArrayList<>(idocsListFromSap);
