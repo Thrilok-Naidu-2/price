@@ -162,7 +162,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             });
         }
 
-        if(shouldEnableEventStreamRecon) {
+        if (shouldEnableEventStreamRecon) {
             if (!priceQueryResultSetListRecon.isEmpty()) {
                 List<String> finalFilteredEventIdocs = filteredEventIdocs;
                 eventCandidates = priceQueryResultSetListRecon.stream().filter(priceQueryResultSet -> !finalFilteredEventIdocs.contains(priceQueryResultSet.getIdocNumber())).collect(Collectors.toList());
