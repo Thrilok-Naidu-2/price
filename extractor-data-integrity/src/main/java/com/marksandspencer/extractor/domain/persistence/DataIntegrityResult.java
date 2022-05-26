@@ -67,6 +67,9 @@ public class DataIntegrityResult {
 	private  List<FilteredEventsQueryResultSet> eventsSkippedDueToNoActiveUom;
 
 	@JsonProperty
+	private  List<FilteredEventsQueryResultSet> missingEventsinEs;
+
+	@JsonProperty
 	private long prcDircCountInSap;
 
 	@JsonProperty
@@ -326,6 +329,14 @@ public class DataIntegrityResult {
 		this.eventsSkippedDueToNoPriceInfo = eventsSkippedDueToNoPriceInfo;
 	}
 
+	public List<FilteredEventsQueryResultSet> getMissingEventsinEs() {
+		return missingEventsinEs;
+	}
+
+	public void setMissingEventsinEs(List<FilteredEventsQueryResultSet> missingEventsinEs) {
+		this.missingEventsinEs = missingEventsinEs;
+	}
+
 	@Override
 	public String toString() {
 		return "DataIntegrityResult{"
@@ -341,6 +352,7 @@ public class DataIntegrityResult {
 				+ ", additionalIDocsInMongo=" + additionalIDocsInMongo
 				+ ", eventsSkippedDueToNoPriceInfo='" + eventsSkippedDueToNoPriceInfo + '\''
 				+ ", eventsSkippedDueToNoActiveUom='" + eventsSkippedDueToNoActiveUom + '\''
+				+ ", missingEventsinEs='" + missingEventsinEs + '\''
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ '}';
