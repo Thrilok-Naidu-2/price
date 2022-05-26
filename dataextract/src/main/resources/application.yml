@@ -35,7 +35,6 @@ management:
     prometheus:
       enabled: true
     health:
-      show-details: always
       enabled: true
   endpoints:
     enabled-by-default: false
@@ -104,7 +103,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: price-dataextract
-    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.67
+    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.99
     service:  price-service
     namespace:  esi-dev
     configFileName: esi-dev-kubeconfig.yaml
