@@ -30,10 +30,12 @@ dependencies {
     implementation "com.google.guava:guava:30.1.1-jre"
     implementation "com.marksandspencer:common-utils:1.5.1"
     implementation "com.thoughtworks.xstream:xstream:1.4.15"
-    implementation ("io.confluent.ksql:ksqldb-api-client:0.25.1") {
+    implementation ("io.confluent.ksql:ksqldb-api-client:0.26.0") {
         exclude group: 'org.slf4j', module: 'slf4j-api'
         exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
-
+    implementation ("io.confluent.ksql:ksqldb-udf:0.26.0") {
+        exclude group: 'org.slf4j', module: 'slf4j-api'
+        exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
 }
 
 bootRun {
