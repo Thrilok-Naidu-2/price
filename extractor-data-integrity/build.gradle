@@ -25,6 +25,11 @@ repositories {
 
 configurations {
     all*.exclude group: "org.slf4j", module: "slf4j-simple"
+    all*.exclude module : 'spring-boot-starter-logging'
+    all*.exclude module : 'logback-classic'
+    all*.exclude module: 'log4j-to-slf4j'
+    runtime.exclude group: "org.slf4j", module: "slf4j-log4j12"
+    compile.exclude group: "org.slf4j", module: "slf4j-log4j12"
 }
 
 dependencies {
