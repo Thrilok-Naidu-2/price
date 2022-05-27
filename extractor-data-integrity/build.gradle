@@ -23,6 +23,10 @@ repositories {
     }
 }
 
+configurations {
+    all*.exclude group: "org.slf4j", module: "slf4j-simple"
+}
+
 dependencies {
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
