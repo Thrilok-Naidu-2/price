@@ -23,15 +23,6 @@ repositories {
     }
 }
 
-configurations {
-    all*.exclude group: "org.slf4j", module: "slf4j-simple"
-    all*.exclude module : 'spring-boot-starter-logging'
-    all*.exclude module : 'logback-classic'
-    all*.exclude module: 'log4j-to-slf4j'
-    runtime.exclude group: "org.slf4j", module: "slf4j-log4j12"
-    compile.exclude group: "org.slf4j", module: "slf4j-log4j12"
-}
-
 dependencies {
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
@@ -39,7 +30,9 @@ dependencies {
     implementation "com.google.guava:guava:30.1.1-jre"
     implementation "com.marksandspencer:common-utils:1.5.1"
     implementation "com.thoughtworks.xstream:xstream:1.4.15"
-    implementation "io.confluent.ksql:ksqldb-api-client:0.25.1"
+    implementation ("io.confluent.ksql:ksqldb-api-client:0.25.1") {
+        exclude group: 'org.slf4j', module: 'slf4j-api'
+        exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
 
 }
 
