@@ -150,6 +150,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         List<String> filteredEventIdocs = new ArrayList<>();
         if (!filteredeventsQueryResultSetList.isEmpty()) {
             filteredEventIdocs = filteredeventsQueryResultSetList.stream().map(filteredPriceEvent -> filteredPriceEvent.getIdocNumber()).collect(Collectors.toList());
+            logger.info("filteredEventIdocs size: " + filteredEventIdocs);
             filteredeventsQueryResultSetList.stream().forEach(filteredPriceEvent -> {
                 for (Assortment assortment : filteredPriceEvent.getAssortmentList()) {
                     if (assortment.getFilteredReason().equals(PRODUCT_MISSING_PRICE_INFO)) {
@@ -168,13 +169,14 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 eventCandidates = priceQueryResultSetListRecon.stream().filter(priceQueryResultSet -> !finalFilteredEventIdocs.contains(priceQueryResultSet.getIdocNumber())).collect(Collectors.toList());
             }
             if (!eventCandidates.isEmpty()) {
+                logger.info("eventCandidates size: " + eventCandidates.size());
                 long windowStart = startTime.toEpochMilli();
                 long windowEnd = endTime.toEpochMilli();
                 missingRetailPriceEvents = eventCandidates.stream()
                         .filter(eventCandidate -> !retailPriceFullDocEventPullQuery.isEventPresentInKafkaStream(eventCandidate, windowStart, windowEnd))
                         .map(eventCandidate -> getMissingEventInfo(eventCandidate)).collect(Collectors.toList());
             }
-            logger.info("Size of missingRetailPriceEvents:" + missingRetailPriceEvents.size());
+            logger.info("missingRetailPriceEvents size: " + missingRetailPriceEvents.size());
         }
 
         List<String> missingIdocsInMongo = new ArrayList<>(idocsListFromSap);
@@ -208,6 +210,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         filteredEventsQueryResultSet.setIdocNumber(eventCandidate.getIdocNumber());
         filteredEventsQueryResultSet.setNodeId(eventCandidate.getNodeId().get(0));
         filteredEventsQueryResultSet.setLastUpdated(DateUtils.parseLocalDateToInstant(eventCandidate.getLastUpdated()));
+        logger.debug("getMissingEventInfo: " + filteredEventsQueryResultSet);
         return filteredEventsQueryResultSet;
     }
 
