@@ -210,6 +210,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         filteredEventsQueryResultSet.setIdocNumber(eventCandidate.getIdocNumber());
         filteredEventsQueryResultSet.setNodeId(eventCandidate.getNodeId().get(0));
         filteredEventsQueryResultSet.setLastUpdated(DateUtils.parseLocalDateToInstant(eventCandidate.getLastUpdated()));
+        logger.debug("getMissingEventInfo: " + filteredEventsQueryResultSet);
         return filteredEventsQueryResultSet;
     }
 
