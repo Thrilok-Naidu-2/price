@@ -123,4 +123,16 @@ public class DataReconciliationHelper {
 		return newToDate;
 	}
 
+	public static Aggregation getPriceReconEventDataUpdatedBetweenDatesQuery(Instant dateFrom, Instant dateTo, List<String> idocsListFromSap) {
+		Instant startDate = resetFromDateTimeToPreviousDay(dateFrom);
+		Instant endDate = resetToDateTimeToMax(dateTo);
+		Aggregation agg = newAggregation(
+				match(Criteria.where("_id").in(idocsListFromSap)), unwind("$assortmentList"),
+				project().and("$idocNumber").as("idocNumber")
+						.and("$createdTimeStamp").as("lastUpdated")
+						.and("$assortmentList.siteNo").as("nodeId")
+						.and("$assortmentList.articleNo").as("productId")
+		);
+		return agg;
+	}
 }

@@ -19,6 +19,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -146,7 +147,6 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 idocsListFromMongo.sort(null);
             }
         }
-        List<PriceQueryResultSet> eventCandidates = new ArrayList<>();
         List<String> filteredEventIdocs = new ArrayList<>();
         if (!filteredeventsQueryResultSetList.isEmpty()) {
             filteredEventIdocs = filteredeventsQueryResultSetList.stream().map(filteredPriceEvent -> filteredPriceEvent.getIdocNumber()).collect(Collectors.toList());
@@ -164,17 +164,23 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         }
 
         if (shouldEnableEventStreamRecon) {
-            if (!priceQueryResultSetListRecon.isEmpty()) {
+            List<FilteredEventsQueryResultSet> eventCandidates = new ArrayList<>();
+            List<FilteredEventsQueryResultSet> priceEventReconDataResultSet = priceReconRepository.getPriceEventReconDataUpdatedBetweenDatesQuery(startTime, endTime, idocsListFromSap);
+            if (!CollectionUtils.isEmpty(priceEventReconDataResultSet)) {
+                logger.info("shouldEnableEventStreamRecon- priceEventReconDataResultSet size: " + priceEventReconDataResultSet.size());
                 List<String> finalFilteredEventIdocs = filteredEventIdocs;
-                eventCandidates = priceQueryResultSetListRecon.stream().filter(priceQueryResultSet -> !finalFilteredEventIdocs.contains(priceQueryResultSet.getIdocNumber())).collect(Collectors.toList());
+                logger.debug("filteredEventIdocs size:" + filteredEventIdocs.size());
+                logger.debug("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
+                eventCandidates = priceEventReconDataResultSet.stream().filter(priceEventReconData -> !finalFilteredEventIdocs.contains(priceEventReconData.getIdocNumber())).collect(Collectors.toList());
             }
             if (!eventCandidates.isEmpty()) {
-                logger.info("eventCandidates size: " + eventCandidates.size());
+                logger.info("eventCandidates size: " + eventCandidates.size()); // this is at the idoc level with List of nodeIds and another list of pdt ids below the idoc
                 long windowStart = startTime.toEpochMilli();
                 long windowEnd = endTime.toEpochMilli();
+
                 missingRetailPriceEvents = eventCandidates.stream()
                         .filter(eventCandidate -> !retailPriceFullDocEventPullQuery.isEventPresentInKafkaStream(eventCandidate, windowStart, windowEnd))
-                        .map(eventCandidate -> getMissingEventInfo(eventCandidate)).collect(Collectors.toList());
+                        .collect(Collectors.toList());
             }
             logger.info("missingRetailPriceEvents size: " + missingRetailPriceEvents.size());
         }
