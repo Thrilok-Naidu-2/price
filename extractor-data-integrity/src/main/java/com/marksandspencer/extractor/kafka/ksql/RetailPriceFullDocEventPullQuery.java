@@ -1,69 +1,57 @@
 package com.marksandspencer.extractor.kafka.ksql;
 
-import com.marksandspencer.extractor.domain.projection.FilteredEventsQueryResultSet;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.Row;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
+import java.util.stream.Collectors;
 
 @Component
 public class RetailPriceFullDocEventPullQuery {
 
-    public static final String PULL_QUERY_SQL_1 = "select 'Y' from RETAIL_PRICE_FULL_DOC_EVENTS_STREAM where IDOC = '";
+    public static final String PULL_QUERY_SQL_1 = "SELECT IDOC, PRODUCTID FROM RETAIL_PRICE_FULL_DOC_EVENTS_STREAM WHERE ROWTIME > ";
 
-    public static final String PULL_QUERY_SQL_2 = "' and PRODUCTID = '";
+    public static final String PULL_QUERY_SQL_2 = " AND ROWTIME < ";
 
-    public static final String PULL_QUERY_SQL_3 = "' and NODEID = '";
+    public static final String PULL_QUERY_SQL_3 = ";";
 
-    public static final String PULL_QUERY_SQL_4 = "' and ROWTIME > ";
+    public static final String PRICE_IDOC = "IDOC";
 
-    public static final String PULL_QUERY_SQL_5 = " and ROWTIME < ";
-
-    public static final String PULL_QUERY_SQL_6 = " LIMIT 1;";
-
-    public static final String PRICE_IDOC = "priceIdoc";
-
-    public static final String PRODUCT_ID = "productId";
-
-    public static final String NODE_ID = "nodeId";
+    public static final String PRODUCT_ID = "PRODUCTID";
 
     @Autowired
     Client ksqlDbClient;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public boolean isEventPresentInKafkaStream(FilteredEventsQueryResultSet priceQueryResult, long startTime, long endTime) {
-
-        boolean isEventPresent = false;
-        String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1).append(priceQueryResult.getIdocNumber())
-                .append(PULL_QUERY_SQL_2).append(priceQueryResult.getProductId())
-                .append(PULL_QUERY_SQL_3).append(priceQueryResult.getNodeId())
-                .append(PULL_QUERY_SQL_4).append(startTime)
-                .append(PULL_QUERY_SQL_5).append(endTime).append(PULL_QUERY_SQL_6).toString();
+    public Map<String, List<String>> getRetailPriceFullDocEvents(long startTime, long endTime) {
+        String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1).append(startTime)
+                .append(PULL_QUERY_SQL_2).append(endTime).append(PULL_QUERY_SQL_3).toString();
+        Map<String, List<String>> streamDataMap = new HashMap<>();
         try {
-            MDC.put(PRICE_IDOC, priceQueryResult.getIdocNumber());
-            MDC.put(PRODUCT_ID, priceQueryResult.getProductId());
-            MDC.put(NODE_ID, priceQueryResult.getNodeId());
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
-            List<Row> resultSet = ksqlDbClient.executeQuery(pullQuerySql, properties).get();
-            isEventPresent = resultSet.isEmpty() ? false : true;
-            logger.debug("isEventPresent:" + isEventPresent);
-            return isEventPresent;
+            List<Row> streamData = ksqlDbClient.executeQuery(pullQuerySql, properties).get();
+            streamDataMap = streamData.stream().map(row -> row.asObject()).collect(
+                    Collectors
+                            .groupingBy(
+                                    obj -> obj.getString(PRICE_IDOC),
+                                    Collectors
+                                            .mapping(
+                                                    obj1 -> obj1.getString(PRODUCT_ID),
+                                                    Collectors
+                                                            .toList())));
         } catch (ExecutionException | InterruptedException e) {
             logger.error("Event recon failed", e);
-        } finally {
-            MDC.remove(PRICE_IDOC);
-            MDC.remove(PRODUCT_ID);
-            MDC.remove(NODE_ID);
         }
-        return isEventPresent;
+        logger.info("streamDataMap size:" + streamDataMap.size());
+        return streamDataMap;
     }
 }

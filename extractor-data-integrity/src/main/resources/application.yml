@@ -60,6 +60,8 @@ kafka:
 ksqlDB:
   host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
   port: 443
+  executeQuery:
+    maxResultRows: 1000000
 
 server:
   port: 8080
