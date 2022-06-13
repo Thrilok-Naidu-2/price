@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import io.swagger.annotations.ApiModel;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -29,6 +30,7 @@ import java.util.List;
 		"promotion",
 		"markdownIndicator"
         })
+@ApiModel(description = "Current Price")
 public class  Price {
 
 	@JsonProperty

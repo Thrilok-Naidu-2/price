@@ -4,6 +4,8 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.price.domain.PriceEnums;
+import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
@@ -16,16 +18,20 @@ import java.util.List;
 		"assortmentListType",
 		"priceHierarchies",
         })
+@ApiModel(description = "Full Retail/Wholesale Price")
 public class Price {
 
 	@JsonProperty
 	@Id
+	@Schema(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo")
 	private String productId;
 
 	@JsonProperty
+	@Schema(description = "Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet")
 	private PriceEnums.AssortmentListType assortmentListType;
 
 	@JsonProperty
+	@Schema(description = "A product may have different prices in different stores, price Lists or organisations. Defined in Middleware Table 031 (price lists) and 032 (company codes)")
 	private List<PriceHierarchy> priceHierarchies;
 
 	public String getProductId() {

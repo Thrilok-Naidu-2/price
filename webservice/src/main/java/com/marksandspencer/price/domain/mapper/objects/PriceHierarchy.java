@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.marksandspencer.price.domain.PriceEnums;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
@@ -20,12 +21,17 @@ import java.util.List;
 public class PriceHierarchy {
 
 	@JsonProperty
+	@Schema(description = "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo. "
+			+ "If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store")
 	private PriceEnums.Level level;
 
 	@JsonProperty
+	@Schema(description = "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo. "
+			+ "If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table and defined the appropriate ID. With no Z prefix then the siteNo is used to calculate the GLN")
 	private String nodeId;
 
 	@JsonProperty
+	@Schema(description = "legacy site ID from SAP for applications not able to build GLN. Mapping of I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo, populated only when the string does NOT start with 'Z'")
 	private String sapSiteCode;
 
 	@JsonProperty
