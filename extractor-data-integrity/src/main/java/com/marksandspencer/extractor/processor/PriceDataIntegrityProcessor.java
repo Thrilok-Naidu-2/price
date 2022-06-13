@@ -15,6 +15,7 @@ import com.marksandspencer.helper.price.DataReconciliationHelper;
 import com.marksandspencer.utils.datetime.DateUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -55,6 +56,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     @Value("${price.dataintegrity.shouldEnableEventStreamRecon:false}")
     private boolean shouldEnableEventStreamRecon;
 
+    public static final String PRICE_IDOC = "priceIdoc";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -164,24 +166,34 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         }
 
         if (shouldEnableEventStreamRecon) {
-            List<FilteredEventsQueryResultSet> eventCandidates = new ArrayList<>();
-            List<FilteredEventsQueryResultSet> priceEventReconDataResultSet = priceReconRepository.getPriceEventReconDataUpdatedBetweenDatesQuery(startTime, endTime, idocsListFromSap);
-            if (!CollectionUtils.isEmpty(priceEventReconDataResultSet)) {
-                logger.info("shouldEnableEventStreamRecon- priceEventReconDataResultSet size: " + priceEventReconDataResultSet.size());
+            List<PriceQueryResultSet> eventCandidates = new ArrayList<>();
+            if (!CollectionUtils.isEmpty(priceQueryResultSetListRecon)) {
+                logger.info("shouldEnableEventStreamRecon- priceQueryResultSetListRecon size: " + priceQueryResultSetListRecon.size());
                 List<String> finalFilteredEventIdocs = filteredEventIdocs;
                 logger.debug("filteredEventIdocs size:" + filteredEventIdocs.size());
                 logger.debug("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
-                eventCandidates = priceEventReconDataResultSet.stream().filter(priceEventReconData -> !finalFilteredEventIdocs.contains(priceEventReconData.getIdocNumber())).collect(Collectors.toList());
-            }
-            if (!eventCandidates.isEmpty()) {
-                logger.info("eventCandidates size: " + eventCandidates.size()); // this is at the idoc level with List of nodeIds and another list of pdt ids below the idoc
+                eventCandidates = priceQueryResultSetListRecon.stream().filter(priceEventReconData -> !finalFilteredEventIdocs.contains(priceEventReconData.getIdocNumber())).collect(Collectors.toList());
                 long windowStart = startTime.toEpochMilli();
                 long windowEnd = endTime.toEpochMilli();
-
-                missingRetailPriceEvents = eventCandidates.stream()
-                        .filter(eventCandidate -> !retailPriceFullDocEventPullQuery.isEventPresentInKafkaStream(eventCandidate, windowStart, windowEnd))
-                        .collect(Collectors.toList());
+                Map<String, List<String>> streamDataMap = retailPriceFullDocEventPullQuery.getRetailPriceFullDocEvents(windowStart, windowEnd);
+                if (!eventCandidates.isEmpty()) {
+                    logger.info("eventCandidates size: " + eventCandidates.size());
+                    eventCandidates.stream().forEach( eventCandidate -> {
+                        MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
+                        List<String> missingEventProductIds = new ArrayList<>(eventCandidate.getProductId());
+                        if (!CollectionUtils.isEmpty(streamDataMap)) {
+                            List<String> streamProductIds = streamDataMap.get(eventCandidate.getIdocNumber());
+                            if (!CollectionUtils.isEmpty(streamProductIds)) {
+                                missingEventProductIds.removeAll(streamProductIds);
+                            }
+                        }
+                        missingRetailPriceEvents.addAll(getMissingEventInfo(eventCandidate, missingEventProductIds));
+                        logger.debug("missingEventProductIds for the price idoc:" + missingEventProductIds);
+                        MDC.remove(PRICE_IDOC);
+                    } );
+                }
             }
+
             logger.info("missingRetailPriceEvents size: " + missingRetailPriceEvents.size());
         }
 
@@ -210,14 +222,17 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         dataIntegrityResult.setMissingEventsinEs(missingRetailPriceEvents);
     }
 
-    private FilteredEventsQueryResultSet getMissingEventInfo(PriceQueryResultSet eventCandidate) {
-        FilteredEventsQueryResultSet filteredEventsQueryResultSet = new FilteredEventsQueryResultSet();
-        filteredEventsQueryResultSet.setProductId(eventCandidate.getProductId().get(0));
-        filteredEventsQueryResultSet.setIdocNumber(eventCandidate.getIdocNumber());
-        filteredEventsQueryResultSet.setNodeId(eventCandidate.getNodeId().get(0));
-        filteredEventsQueryResultSet.setLastUpdated(DateUtils.parseLocalDateToInstant(eventCandidate.getLastUpdated()));
-        logger.debug("getMissingEventInfo: " + filteredEventsQueryResultSet);
-        return filteredEventsQueryResultSet;
+    private List<FilteredEventsQueryResultSet> getMissingEventInfo(PriceQueryResultSet eventCandidate, List<String> missingEventProductIds) {
+        List<FilteredEventsQueryResultSet> missingEvents = missingEventProductIds.stream().map(missingEventProductId -> {
+            FilteredEventsQueryResultSet missingEvent = new FilteredEventsQueryResultSet();
+            missingEvent.setProductId(missingEventProductId);
+            missingEvent.setIdocNumber(eventCandidate.getIdocNumber());
+            missingEvent.setNodeId(eventCandidate.getNodeId().get(0));
+            missingEvent.setLastUpdated(DateUtils.parseLocalDateToInstant(eventCandidate.getLastUpdated()));
+            return missingEvent; }).collect(Collectors.toList());
+        logger.debug("eventCandidate idoc: " + eventCandidate.getIdocNumber());
+        logger.debug("getMissingEventInfo: " + missingEvents);
+        return missingEvents;
     }
 
     private FilteredEventsQueryResultSet getFilteredEventsQueryResultSet(FilteredPriceEvent filteredPriceEvent, Assortment assortment) {
