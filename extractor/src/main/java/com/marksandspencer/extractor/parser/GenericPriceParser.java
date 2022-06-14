@@ -299,7 +299,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                         priceInfo.setPromotionDeactivationIndicator(condition.getPromotionDeactivationIndicator());
                         priceInfo.setTprType(condition.getTprType());
                         if (priceInfo.getConditionType().equals(PriceEnums.ConditionType.TPR) && (priceInfo.getPromotion() == null || priceInfo.getPromotion().isEmpty())) {
-                            logger.warn("Product " + MDC.get("productID") + "has a promotion without promotion ID for node ID" + MDC.get("nodeId"));
+                            logger.warn("Product " + MDC.get("productID") + " has a promotion without promotion ID for node ID " + MDC.get("nodeId") + " in the idoc " + MDC.get("iDocNumber"));
                         }
                         priceInfo.setTprDescription(condition.getTprDescription());
                         if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {
