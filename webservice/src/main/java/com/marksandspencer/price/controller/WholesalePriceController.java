@@ -2,6 +2,7 @@ package com.marksandspencer.price.controller;
 
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.PriceEnums;
+import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.domain.ProductIds;
 import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.service.PriceService;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 
 import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/prices", produces = {"application/json"})
@@ -48,13 +50,13 @@ public class WholesalePriceController {
 
     @Operation(summary = "This endpoint returns wholesalePrice of items with productId, level and nodeId as input")
     @RequestMapping(value = "/v1/wholesalePrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
-    public ResponseEntity getWholesalePriceByProductIdAndNodeId(@PathVariable final String productId,
+    public ResponseEntity<Price> getWholesalePriceByProductIdAndNodeId(@PathVariable final String productId,
                                                                 @PathVariable final PriceEnums.Level level,
                                                                 @PathVariable final String nodeId,
                                                                 @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
                                                                 @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
         if (!priceService.isValidNodeId(nodeId, level, Constant.WHOLESALE_PRICE)) {
-            return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a wholesale price list"), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a wholesale price list"), HttpStatus.BAD_REQUEST);
         }
         DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
         return new ResponseEntity<>(wholesalePriceService.getWholesalePrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
@@ -62,17 +64,17 @@ public class WholesalePriceController {
 
     @Operation(summary = "Returns wholesalePrice with level and nodeId as input")
     @RequestMapping(value = "/v1/wholesalePrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
-    public ResponseEntity getWholesalePriceByProductIdsAndNodeId(@PathVariable final PriceEnums.Level level,
-                                                                 @PathVariable final String nodeId,
-                                                                 @RequestBody final ProductIds productIds,
-                                                                 @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
-                                                                 @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
+    public ResponseEntity<List<Price>> getWholesalePriceByProductIdsAndNodeId(@PathVariable final PriceEnums.Level level,
+                                                                              @PathVariable final String nodeId,
+                                                                              @RequestBody final ProductIds productIds,
+                                                                              @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
+                                                                              @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
         if (!priceService.isValidNodeId(nodeId, level, Constant.WHOLESALE_PRICE)) {
-            return new ResponseEntity<>(new MessageResponse("NodeID " + nodeId + " is not a valid wholesale node ID"), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a valid wholesale node ID"), HttpStatus.BAD_REQUEST);
         }
 
         if (productIds.getProductIds().size() > getPostArticleRequestLimit()) {
-            return new ResponseEntity<>(new MessageResponse("Number of products in the request exceeds " + getPostArticleRequestLimit()), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity(new MessageResponse("Number of products in the request exceeds " + getPostArticleRequestLimit()), HttpStatus.BAD_REQUEST);
         }
 
         DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);

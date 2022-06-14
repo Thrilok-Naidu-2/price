@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.mongodb.core.mapping.Field;
@@ -20,6 +21,7 @@ public class AdminPrice {
 
 	@JsonProperty(defaultValue = "")
 	@Field(value = "labelType")
+	@Schema(description = "Admin price label")
 	private String labelType;
 
 	@Field(value = "lastUpdatedTimeStamp")
