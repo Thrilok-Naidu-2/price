@@ -16,6 +16,9 @@ public class KsqlDbConfig {
     @Value("${ksqlDB.port}")
     public Integer ksqlDbPort;
 
+    @Value("${ksqlDB.executeQuery.maxResultRows}")
+    public Integer maxResultRows;
+
     @Value("${ksqlDB.api-key}")
     public String ksqlDbApiKey;
 
@@ -33,7 +36,8 @@ public class KsqlDbConfig {
                 .setHost(ksqlDbHost)
                 .setPort(ksqlDbPort)
                 .setUseTls(true)
-                .setUseAlpn(true);
+                .setUseAlpn(true)
+                .setExecuteQueryMaxResultRows(maxResultRows);
         Client client = Client.create(options);
         return client;
     }
