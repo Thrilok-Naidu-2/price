@@ -14,6 +14,8 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
+import com.marksandspencer.extractor.domain.persistence.SampleHierarchy;
+import com.marksandspencer.extractor.domain.persistence.SamplePrice;
 import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -28,6 +30,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -71,8 +76,66 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 
 		try {
-			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
-			priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
+			Query query = new Query();
+			query.addCriteria(Criteria.where("_id").is(price.getProductId()));
+			//query.addCriteria(Criteria.where("priceHierarchies.$.nodeId").is(nodeId));
+			Update update = new Update();
+
+			SamplePrice samplePrice = new SamplePrice();
+			SampleHierarchy sampleHierarchy = new SampleHierarchy();
+			sampleHierarchy.setStatus("Active");
+			sampleHierarchy.setLevel("PriceList");
+			SampleHierarchy sampleHierarchy1 = new SampleHierarchy();
+			sampleHierarchy1.setStatus("Active");
+			sampleHierarchy1.setLevel("Store");
+			List<SampleHierarchy> sampleHierarchies = new ArrayList<>();
+			//sampleHierarchies.add(sampleHierarchy);
+			sampleHierarchies.add(sampleHierarchy1);
+			samplePrice.setPriceHierarchies(priceHierarchyList);
+			samplePrice.setProductId(price.getProductId());
+			samplePrice.setLastUpdatedNodeId(price.getLastUpdatedNodeId());
+			samplePrice.setCreatedTimeStamp(price.getCreatedTimeStamp());
+			//
+//			update.set("createdTimeStamp", price.getCreatedTimeStamp());
+//			update.set("lastUpdatedNodeId", price.getLastUpdatedNodeId());
+//			update.set("priceHierarchies.$[myRec]", sampleHierarchies.get(0));
+//			update.filterArray("myRec.level", "Store");
+			//
+			update.set("createdTimeStamp", price.getCreatedTimeStamp());
+			update.set("lastUpdatedNodeId", price.getLastUpdatedNodeId());
+			update.set("priceHierarchies.$[myRec]", priceHierarchyList.get(0));
+			update.filterArray("myRec.nodeId", nodeId);
+
+
+
+//			update.set("assortmentListType", price.getAssortmentListType());
+//       		update.set("priceHierarchies.$[myRec]", priceHierarchyList.get(0));
+
+//			update.set("priceHierarchies.$[myRec].nodeId", price.getPriceHierarchies().get(0).getNodeId() );
+//			update.set("priceHierarchies.$[myRec].priceByUnitOfPriceList", price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList());
+//			update.set("priceHierarchies.$[myRec].level", price.getPriceHierarchies().get(0).getLevel());
+//			update.set("priceHierarchies.$[myRec].lastUpdated", price.getPriceHierarchies().get(0).getLastUpdated());
+//			update.set("priceHierarchies.$[myRec].lastUpdatedEs", price.getPriceHierarchies().get(0).getLastUpdatedEs());
+//			update.set("priceHierarchies.$[myRec].sapSiteCode", price.getPriceHierarchies().get(0).getSapSiteCode());
+//			update.filterArray(Criteria.where("myRec.nodeId"). is(nodeId));
+//			update.filterArray("myRec.nodeId", nodeId);
+
+
+//			update.filterArray("priceHierarchies.$.nodeId", nodeId);
+//			update.set("priceHierarchies.$.nodeId", price.getPriceHierarchies().get(0).getNodeId());
+//			update.set("priceHierarchies.$.priceByUnitOfPriceList", price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList());
+//			update.set("priceHierarchies.$.level", price.getPriceHierarchies().get(0).getLevel());
+//			update.set("priceHierarchies.$.lastUpdated", price.getPriceHierarchies().get(0).getLastUpdated());
+//			update.set("priceHierarchies.$.lastUpdatedEs", price.getPriceHierarchies().get(0).getLastUpdatedEs());
+//			update.set("priceHierarchies.$.sapSiteCode", price.getPriceHierarchies().get(0).getSapSiteCode());
+
+
+			mongoTemplate.updateFirst(query, update, Price.class);
+//			mongoTemplate.updateFirst(new Query(Criteria.where("priceHierarchies.nodeId").is(nodeId)),
+//					new Update().set("priceHierarchies.$", hierarchyDbo).set("createdTimeStamp", createdTimestampDbo),collectionName);
+			System.out.println("after update");
+			//MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			//priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
 		//	priceCollection.update(queryDbo, updateDbo, true, false);
 
 		} catch (DuplicateKeyException exception) {
