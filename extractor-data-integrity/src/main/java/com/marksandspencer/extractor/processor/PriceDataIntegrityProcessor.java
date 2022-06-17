@@ -175,10 +175,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 eventCandidates = priceQueryResultSetListRecon.stream().map(eventCandidate -> {
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
                     List<String> filteredProducts = new ArrayList<>();
-                    List<Assortment> filteredAssortmentList = new ArrayList<>();
-                    filteredAssortmentList = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber());
-                    logger.debug("filteredAssortmentList size for the price idoc:" + filteredAssortmentList.size());
+                    List<Assortment> filteredAssortmentList = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber());
                     if (!CollectionUtils.isEmpty(filteredAssortmentList)) {
+                        logger.debug("filteredAssortmentList size for the price idoc:" + filteredAssortmentList.size());
                         filteredProducts = filteredAssortmentList.stream()
                                 .map(Assortment::getArticleNo).collect(Collectors.toList());
                     }
