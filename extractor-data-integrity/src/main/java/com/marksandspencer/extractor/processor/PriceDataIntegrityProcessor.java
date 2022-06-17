@@ -150,9 +150,10 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             }
         }
         Map<String, List<Assortment>> filteredEventIdocs = new HashMap<>();
+        logger.info("filteredeventsQueryResultSetList size: " + filteredeventsQueryResultSetList.size());
         if (!filteredeventsQueryResultSetList.isEmpty()) {
             filteredEventIdocs = filteredeventsQueryResultSetList.stream().collect(Collectors.toMap(FilteredPriceEvent::getIdocNumber, FilteredPriceEvent::getAssortmentList));
-            logger.info("filteredEventIdocs size: " + filteredEventIdocs);
+            logger.info("filteredEventIdocs size: " + filteredEventIdocs.size());
             filteredeventsQueryResultSetList.stream().forEach(filteredPriceEvent -> {
                 for (Assortment assortment : filteredPriceEvent.getAssortmentList()) {
                     if (assortment.getFilteredReason().equals(PRODUCT_MISSING_PRICE_INFO)) {
@@ -170,14 +171,16 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             if (!CollectionUtils.isEmpty(priceQueryResultSetListRecon)) {
                 logger.info("shouldEnableEventStreamRecon- priceQueryResultSetListRecon size: " + priceQueryResultSetListRecon.size());
                 Map<String, List<Assortment>> finalFilteredEventIdocs = filteredEventIdocs;
-                logger.debug("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
+                logger.info("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
                 eventCandidates = priceQueryResultSetListRecon.stream().map(eventCandidate -> {
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
                     List<String> filteredProducts = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber()).stream()
                             .map(Assortment::getArticleNo).collect(Collectors.toList());
                     logger.debug("filteredProducts for the price idoc:" + filteredProducts);
                     MDC.remove(PRICE_IDOC);
-                    eventCandidate.getProductId().removeAll(filteredProducts);
+                    if (!CollectionUtils.isEmpty(filteredProducts)) {
+                        eventCandidate.getProductId().removeAll(filteredProducts);
+                    }
                     if (!CollectionUtils.isEmpty(eventCandidate.getProductId())) {
                         return eventCandidate;
                     }
