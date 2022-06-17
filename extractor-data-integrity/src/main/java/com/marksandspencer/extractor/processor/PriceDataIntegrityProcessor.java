@@ -149,9 +149,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 idocsListFromMongo.sort(null);
             }
         }
-        List<String> filteredEventIdocs = new ArrayList<>();
+        Map<String, List<Assortment>> filteredEventIdocs = new HashMap<>();
         if (!filteredeventsQueryResultSetList.isEmpty()) {
-            filteredEventIdocs = filteredeventsQueryResultSetList.stream().map(filteredPriceEvent -> filteredPriceEvent.getIdocNumber()).collect(Collectors.toList());
+            filteredEventIdocs = filteredeventsQueryResultSetList.stream().collect(Collectors.toMap(FilteredPriceEvent::getIdocNumber, FilteredPriceEvent::getAssortmentList));
             logger.info("filteredEventIdocs size: " + filteredEventIdocs);
             filteredeventsQueryResultSetList.stream().forEach(filteredPriceEvent -> {
                 for (Assortment assortment : filteredPriceEvent.getAssortmentList()) {
@@ -169,10 +169,20 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             List<PriceQueryResultSet> eventCandidates = new ArrayList<>();
             if (!CollectionUtils.isEmpty(priceQueryResultSetListRecon)) {
                 logger.info("shouldEnableEventStreamRecon- priceQueryResultSetListRecon size: " + priceQueryResultSetListRecon.size());
-                List<String> finalFilteredEventIdocs = filteredEventIdocs;
-                logger.debug("filteredEventIdocs size:" + filteredEventIdocs.size());
+                Map<String, List<Assortment>> finalFilteredEventIdocs = filteredEventIdocs;
                 logger.debug("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
-                eventCandidates = priceQueryResultSetListRecon.stream().filter(priceEventReconData -> !finalFilteredEventIdocs.contains(priceEventReconData.getIdocNumber())).collect(Collectors.toList());
+                eventCandidates = priceQueryResultSetListRecon.stream().map(eventCandidate -> {
+                    MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
+                    List<String> filteredProducts = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber()).stream()
+                            .map(Assortment::getArticleNo).collect(Collectors.toList());
+                    logger.debug("filteredProducts for the price idoc:" + filteredProducts);
+                    MDC.remove(PRICE_IDOC);
+                    eventCandidate.getProductId().removeAll(filteredProducts);
+                    if (!CollectionUtils.isEmpty(eventCandidate.getProductId())) {
+                        return eventCandidate;
+                    }
+                    return null;
+                }).filter(ec -> ec != null).collect(Collectors.toList());
                 long windowStart = startTime.toEpochMilli();
                 long windowEnd = endTime.toEpochMilli();
                 Map<String, List<String>> streamDataMap = retailPriceFullDocEventPullQuery.getRetailPriceFullDocEvents(windowStart, windowEnd);
@@ -223,7 +233,8 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     }
 
     private List<FilteredEventsQueryResultSet> getMissingEventInfo(PriceQueryResultSet eventCandidate, List<String> missingEventProductIds) {
-        List<FilteredEventsQueryResultSet> missingEvents = missingEventProductIds.stream().map(missingEventProductId -> {
+        List<FilteredEventsQueryResultSet> missingEvents = new ArrayList<>();
+        missingEvents = missingEventProductIds.stream().map(missingEventProductId -> {
             FilteredEventsQueryResultSet missingEvent = new FilteredEventsQueryResultSet();
             missingEvent.setProductId(missingEventProductId);
             missingEvent.setIdocNumber(eventCandidate.getIdocNumber());
@@ -231,7 +242,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             missingEvent.setLastUpdated(DateUtils.parseLocalDateToInstant(eventCandidate.getLastUpdated()));
             return missingEvent; }).collect(Collectors.toList());
         logger.debug("eventCandidate idoc: " + eventCandidate.getIdocNumber());
-        logger.debug("getMissingEventInfo: " + missingEvents);
+        logger.debug("getMissingEventInfo size: " + missingEvents.size());
         return missingEvents;
     }
 
