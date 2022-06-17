@@ -167,12 +167,14 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         }
 
         if (shouldEnableEventStreamRecon) {
-            List<PriceQueryResultSet> eventCandidates = new ArrayList<>();
             if (!CollectionUtils.isEmpty(priceQueryResultSetListRecon)) {
                 logger.info("shouldEnableEventStreamRecon- priceQueryResultSetListRecon size: " + priceQueryResultSetListRecon.size());
                 Map<String, List<Assortment>> finalFilteredEventIdocs = filteredEventIdocs;
                 logger.info("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
-                eventCandidates = priceQueryResultSetListRecon.stream().map(eventCandidate -> {
+                long windowStart = startTime.toEpochMilli();
+                long windowEnd = endTime.toEpochMilli();
+                Map<String, List<String>> streamDataMap = retailPriceFullDocEventPullQuery.getRetailPriceFullDocEvents(windowStart, windowEnd);
+                priceQueryResultSetListRecon.stream().forEach(eventCandidate -> {
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
                     List<String> filteredProducts = new ArrayList<>();
                     List<Assortment> filteredAssortmentList = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber());
@@ -182,35 +184,23 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                                 .map(Assortment::getArticleNo).collect(Collectors.toList());
                     }
                     logger.debug("filteredProducts for the price idoc:" + filteredProducts);
-                    MDC.remove(PRICE_IDOC);
-                    eventCandidate.getProductId().removeAll(filteredProducts);
-                    if (!CollectionUtils.isEmpty(eventCandidate.getProductId())) {
-                        return eventCandidate;
-                    } else {
-                        return null;
-                    }
-                }).filter(ec -> ec != null).collect(Collectors.toList());
-                long windowStart = startTime.toEpochMilli();
-                long windowEnd = endTime.toEpochMilli();
-                Map<String, List<String>> streamDataMap = retailPriceFullDocEventPullQuery.getRetailPriceFullDocEvents(windowStart, windowEnd);
-                if (!eventCandidates.isEmpty()) {
-                    logger.info("eventCandidates size: " + eventCandidates.size());
-                    eventCandidates.stream().forEach( eventCandidate -> {
-                        MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
-                        List<String> missingEventProductIds = new ArrayList<>(eventCandidate.getProductId());
+                    List<String> missingEventProductIds = new ArrayList<>(eventCandidate.getProductId());
+                    missingEventProductIds.removeAll(filteredProducts);
+                    if (!CollectionUtils.isEmpty(missingEventProductIds)) {
                         if (!CollectionUtils.isEmpty(streamDataMap)) {
                             List<String> streamProductIds = streamDataMap.get(eventCandidate.getIdocNumber());
                             if (!CollectionUtils.isEmpty(streamProductIds)) {
                                 missingEventProductIds.removeAll(streamProductIds);
                             }
                         }
-                        missingRetailPriceEvents.addAll(getMissingEventInfo(eventCandidate, missingEventProductIds));
                         logger.debug("missingEventProductIds for the price idoc:" + missingEventProductIds);
-                        MDC.remove(PRICE_IDOC);
-                    } );
-                }
+                        if (!CollectionUtils.isEmpty(missingEventProductIds)) {
+                            missingRetailPriceEvents.addAll(getMissingEventInfo(eventCandidate, missingEventProductIds));
+                        }
+                    }
+                    MDC.remove(PRICE_IDOC);
+                });
             }
-
             logger.info("missingRetailPriceEvents size: " + missingRetailPriceEvents.size());
         }
 
@@ -240,8 +230,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     }
 
     private List<FilteredEventsQueryResultSet> getMissingEventInfo(PriceQueryResultSet eventCandidate, List<String> missingEventProductIds) {
-        List<FilteredEventsQueryResultSet> missingEvents = new ArrayList<>();
-        missingEvents = missingEventProductIds.stream().map(missingEventProductId -> {
+        List<FilteredEventsQueryResultSet> missingEvents  = missingEventProductIds.stream().map(missingEventProductId -> {
             FilteredEventsQueryResultSet missingEvent = new FilteredEventsQueryResultSet();
             missingEvent.setProductId(missingEventProductId);
             missingEvent.setIdocNumber(eventCandidate.getIdocNumber());
