@@ -174,17 +174,22 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 logger.info("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
                 eventCandidates = priceQueryResultSetListRecon.stream().map(eventCandidate -> {
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
-                    List<String> filteredProducts = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber()).stream()
-                            .map(Assortment::getArticleNo).collect(Collectors.toList());
+                    List<String> filteredProducts = new ArrayList<>();
+                    List<Assortment> filteredAssortmentList = new ArrayList<>();
+                    filteredAssortmentList = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber());
+                    logger.debug("filteredAssortmentList size for the price idoc:" + filteredAssortmentList.size());
+                    if (!CollectionUtils.isEmpty(filteredAssortmentList)) {
+                        filteredProducts = filteredAssortmentList.stream()
+                                .map(Assortment::getArticleNo).collect(Collectors.toList());
+                    }
                     logger.debug("filteredProducts for the price idoc:" + filteredProducts);
                     MDC.remove(PRICE_IDOC);
-                    if (!CollectionUtils.isEmpty(filteredProducts)) {
-                        eventCandidate.getProductId().removeAll(filteredProducts);
-                    }
+                    eventCandidate.getProductId().removeAll(filteredProducts);
                     if (!CollectionUtils.isEmpty(eventCandidate.getProductId())) {
                         return eventCandidate;
+                    } else {
+                        return null;
                     }
-                    return null;
                 }).filter(ec -> ec != null).collect(Collectors.toList());
                 long windowStart = startTime.toEpochMilli();
                 long windowEnd = endTime.toEpochMilli();
