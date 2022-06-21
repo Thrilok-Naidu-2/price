@@ -6,6 +6,8 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.utils.json.serializer.CustomLocalDateIsoSerializer;
+import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -28,28 +30,35 @@ import java.util.List;
 		"promotion",
 		"markdownIndicator"
         })
+@ApiModel(description = "Current Price")
 public class  Price {
 
 	@JsonProperty
 	@Id
+	@Schema(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo")
 	private String productId;
 
 	@JsonProperty
+	@Schema(description = "Defines whether the article is Foods, ClothingAndHome or both. Used to filter. Mapping of I0020 Payload/AssortmentList/AssortListType. A = ClothingAndHome, B=Food, C=Outlet")
 	private PriceEnums.AssortmentListType assortmentListType;
 
 	@JsonProperty
+	@Schema(description = "Node within the level (Location) where the price is active - store/website, PriceList or Sales Org. Assumptions: node IDs across GLNs, Sales orgs and price lists are unique - i.e GLNs 13 char, sales org 4 char, price list max 3 char.")
 	private String nodeId;
 
 	@JsonProperty
+	@Schema(description = "legacy site ID from SAP for applications not able to build GLN. Enables applications to request store prices using sapSiteCodes. Mapping of I0165 Pricing/SiteNo")
 	private String sapSiteCode;
 
 	@JsonProperty
 	@Field(value = "foodsLastRetailPrice")
+	@Schema(description = "Only set if the conditionType is TPR. Monetary amount based on Retail PreviousPrice. This is taken from the I2789 payload/price/priceByCurrency/priceInfo/foodsLastRetailPrice for the currency")
 	private String foodsLastRetailPrice;
 
 	@JsonProperty
 	@JsonSerialize(using = CustomLocalDateIsoSerializer.class)
 	@Field(value = "date")
+	@Schema(description = "start date for which the price applies YYYY-MM-DD")
 	private LocalDate date;
 
 	@JsonProperty
@@ -57,21 +66,27 @@ public class  Price {
 
 	@JsonProperty
 	@Field(value = "unitOfPrice")
+	@Schema(description = "This is the units in which the item is priced in.  If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM")
 	private PriceEnums.UnitOfPrice unitOfPrice;
 
 	@JsonProperty
+	@Schema(description = "ID of a promotion if the current price is set by a promotional TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/Promotion")
 	private String promotion;
 
 	@JsonProperty
+	@Schema(description = "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd, where UoM refers to the values used in unitOfPrice")
 	private Boolean markdownIndicator;
 
 	@JsonProperty
+	@Schema(description = "Text description of the TPR offer e.g. Buy 2 for £1. Mapped by I0020 payload/price/priceByCurrency/priceInfoList/promotionDescription")
 	private String promotionDescription;
 
 	@JsonProperty
+	@Schema(description = "Alphanumeric code. Defines type of offer for a temporary price reduction .Sample values such as 0001 , 0002 , 0003 (TPR). Mapped by I0020 payload/price/priceByCurrency/priceInfoList/tprType")
 	private String tprType;
 
 	@JsonProperty
+	@Schema(description = "Name of TPR Type. 0001 = Extra Free, 0002 = Genuine TPR, 0003 = Fixed Price , 0004 = Reduced to Clear. Mapped by I0020 payload/price/priceByCurrency/priceInfoList/tprDescription")
 	private String tprDescription;
 
 	public String getProductId() {

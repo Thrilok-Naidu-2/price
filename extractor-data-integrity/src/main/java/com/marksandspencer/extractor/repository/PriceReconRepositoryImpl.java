@@ -25,5 +25,4 @@ public class PriceReconRepositoryImpl implements PriceReconDistinct {
         List<PriceQueryResultSet> result = groupResults.getMappedResults();
         return result;
     }
-
 }

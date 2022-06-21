@@ -92,7 +92,7 @@ public class DataReconciliationHelper {
 				match(Criteria.where("_id").in(idocsListFromSap)),
 				project().and("$idocNumber").as("idocNumber")
 						.and("$createdTimeStamp").as("lastUpdated")
-						.and("$assortmentList.siteNo").as("nodeId")
+						.and("$assortmentList.nodeId").as("nodeId")
 						.and("$assortmentList.articleNo").as("productId")
 		);
 		return agg;

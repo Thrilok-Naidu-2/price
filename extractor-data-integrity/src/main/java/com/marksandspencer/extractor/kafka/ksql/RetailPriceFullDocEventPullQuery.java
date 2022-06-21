@@ -1,0 +1,57 @@
+package com.marksandspencer.extractor.kafka.ksql;
+
+import io.confluent.ksql.api.client.Client;
+import io.confluent.ksql.api.client.Row;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ExecutionException;
+import java.util.stream.Collectors;
+
+@Component
+public class RetailPriceFullDocEventPullQuery {
+
+    public static final String PULL_QUERY_SQL_1 = "SELECT IDOC, PRODUCTID FROM RETAIL_PRICE_FULL_DOC_EVENTS_STREAM WHERE ROWTIME > ";
+
+    public static final String PULL_QUERY_SQL_2 = " AND ROWTIME < ";
+
+    public static final String PULL_QUERY_SQL_3 = ";";
+
+    public static final String PRICE_IDOC = "IDOC";
+
+    public static final String PRODUCT_ID = "PRODUCTID";
+
+    @Autowired
+    Client ksqlDbClient;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    public Map<String, List<String>> getRetailPriceFullDocEvents(long startTime, long endTime) {
+        String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1).append(startTime)
+                .append(PULL_QUERY_SQL_2).append(endTime).append(PULL_QUERY_SQL_3).toString();
+        Map<String, List<String>> streamDataMap = new HashMap<>();
+        try {
+            Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
+            List<Row> streamData = ksqlDbClient.executeQuery(pullQuerySql, properties).get();
+            streamDataMap = streamData.stream().map(row -> row.asObject()).collect(
+                    Collectors
+                            .groupingBy(
+                                    obj -> obj.getString(PRICE_IDOC),
+                                    Collectors
+                                            .mapping(
+                                                    obj1 -> obj1.getString(PRODUCT_ID),
+                                                    Collectors
+                                                            .toList())));
+        } catch (ExecutionException | InterruptedException e) {
+            logger.error("Event recon failed", e);
+        }
+        logger.info("streamDataMap size:" + streamDataMap.size());
+        return streamDataMap;
+    }
+}
