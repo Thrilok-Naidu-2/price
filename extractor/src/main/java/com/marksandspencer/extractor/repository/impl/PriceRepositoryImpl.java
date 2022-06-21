@@ -14,8 +14,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
-import com.marksandspencer.extractor.domain.persistence.SampleHierarchy;
-import com.marksandspencer.extractor.domain.persistence.SamplePrice;
 import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.repository.PriceRepository;
@@ -34,6 +32,7 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.stereotype.Component;
+
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -76,25 +75,74 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 
 		try {
-			Query query = new Query();
+			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
+		//	priceCollection.update(queryDbo, updateDbo, true, false);
+
+		} catch (DuplicateKeyException exception) {
+			// seems there is an occasional issue when first trying to insert to the collection,
+			// so catching and manually inserting just in case.
+			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			priceCollection.updateOne(queryDbo, updateDbo);
+			//priceCollection.update(queryDbo, updateDbo, false, false);
+		} catch (Exception exception) {
+			throw new DataAccessException("Exception while updating price", exception);
+		}
+	}
+
+
+
+	public void removePriceHierarchy(final String productId, final String nodeId) {
+		final BasicDBObject queryDbo = new BasicDBObject();
+		queryDbo.put("_id", productId);
+
+		final BasicDBObject hierarchyDbo = new BasicDBObject();
+		hierarchyDbo.put("nodeId", nodeId);
+
+		final BasicDBObject removeDbo = new BasicDBObject();
+		removeDbo.put("$pull", new BasicDBObject("priceHierarchies", hierarchyDbo));
+		try {
+			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
+			priceCollection.updateMany(queryDbo, removeDbo, upsertUpdateOptions);
+			//priceCollection.update(queryDbo, removeDbo, true, true);
+		} catch (Exception exception) {
+			throw new DataAccessException("Exception while removing price", exception);
+		}
+
+	}
+
+	public void updateExistingHierarchy(final Price price) {
+
+		final List<PriceHierarchy> priceHierarchyList = price.getPriceHierarchies();
+		String nodeId =  priceHierarchyList.get(0).getNodeId();
+
+//		final BasicDBObject updateDbo = new BasicDBObject()
+//				 .append("$set", queryDbo)
+//				 .append("$set", createdTimestampDbo);
+//		updateDbo.append("$addToSet", new BasicDBObject("priceHierarchies", hierarchyDbo));
+
+		Query query = new Query();
+		Update update = new Update();
+
+		try {
 			query.addCriteria(Criteria.where("_id").is(price.getProductId()));
 			//query.addCriteria(Criteria.where("priceHierarchies.$.nodeId").is(nodeId));
-			Update update = new Update();
 
-			SamplePrice samplePrice = new SamplePrice();
-			SampleHierarchy sampleHierarchy = new SampleHierarchy();
-			sampleHierarchy.setStatus("Active");
-			sampleHierarchy.setLevel("PriceList");
-			SampleHierarchy sampleHierarchy1 = new SampleHierarchy();
-			sampleHierarchy1.setStatus("Active");
-			sampleHierarchy1.setLevel("Store");
-			List<SampleHierarchy> sampleHierarchies = new ArrayList<>();
-			//sampleHierarchies.add(sampleHierarchy);
-			sampleHierarchies.add(sampleHierarchy1);
-			samplePrice.setPriceHierarchies(priceHierarchyList);
-			samplePrice.setProductId(price.getProductId());
-			samplePrice.setLastUpdatedNodeId(price.getLastUpdatedNodeId());
-			samplePrice.setCreatedTimeStamp(price.getCreatedTimeStamp());
+
+//			SamplePrice samplePrice = new SamplePrice();
+//			SampleHierarchy sampleHierarchy = new SampleHierarchy();
+//			sampleHierarchy.setStatus("Active");
+//			sampleHierarchy.setLevel("PriceList");
+//			SampleHierarchy sampleHierarchy1 = new SampleHierarchy();
+//			sampleHierarchy1.setStatus("Active");
+//			sampleHierarchy1.setLevel("Store");
+//			List<SampleHierarchy> sampleHierarchies = new ArrayList<>();
+//			//sampleHierarchies.add(sampleHierarchy);
+//			sampleHierarchies.add(sampleHierarchy1);
+//			samplePrice.setPriceHierarchies(priceHierarchyList);
+//			samplePrice.setProductId(price.getProductId());
+//			samplePrice.setLastUpdatedNodeId(price.getLastUpdatedNodeId());
+//			samplePrice.setCreatedTimeStamp(price.getCreatedTimeStamp());
 			//
 //			update.set("createdTimeStamp", price.getCreatedTimeStamp());
 //			update.set("lastUpdatedNodeId", price.getLastUpdatedNodeId());
@@ -136,38 +184,17 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			System.out.println("after update");
 			//MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
 			//priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
-		//	priceCollection.update(queryDbo, updateDbo, true, false);
+			//	priceCollection.update(queryDbo, updateDbo, true, false);
 
 		} catch (DuplicateKeyException exception) {
 			// seems there is an occasional issue when first trying to insert to the collection,
 			// so catching and manually inserting just in case.
-			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
-			priceCollection.updateOne(queryDbo, updateDbo);
+			mongoTemplate.updateFirst(query, update, Price.class);
+
 			//priceCollection.update(queryDbo, updateDbo, false, false);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
 		}
-	}
-
-
-
-	public void removePriceHierarchy(final String productId, final String nodeId) {
-		final BasicDBObject queryDbo = new BasicDBObject();
-		queryDbo.put("_id", productId);
-
-		final BasicDBObject hierarchyDbo = new BasicDBObject();
-		hierarchyDbo.put("nodeId", nodeId);
-
-		final BasicDBObject removeDbo = new BasicDBObject();
-		removeDbo.put("$pull", new BasicDBObject("priceHierarchies", hierarchyDbo));
-		try {
-			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
-			priceCollection.updateMany(queryDbo, removeDbo, upsertUpdateOptions);
-			//priceCollection.update(queryDbo, removeDbo, true, true);
-		} catch (Exception exception) {
-			throw new DataAccessException("Exception while removing price", exception);
-		}
-
 	}
 
 	private Date convertLocalDateToMongoDate(final LocalDate localDate) {

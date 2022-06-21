@@ -139,8 +139,9 @@ public class PriceUpdateProcessor {
 			Price priceWithMergedDates = priceAssembler.returnPriceWithExistingAndNewDatesMerged(updatedNewPrice, priceHierarchies.get(0), existingPrice.getCreatedTimeStamp());
 			String updatedNode = priceHierarchies.get(0).getNodeId();
 			Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates, updatedNode);
-			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), updatedNode);
-			priceRepositoryImpl.updateHierarchy(mergedPriceInfoPrice);
+//			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), updatedNode);
+//			priceRepositoryImpl.updateHierarchy(mergedPriceInfoPrice);
+			priceRepositoryImpl.updateExistingHierarchy(mergedPriceInfoPrice);
 		} else {
 			priceRepositoryImpl.updateHierarchy(updatedNewPrice);
 		}
