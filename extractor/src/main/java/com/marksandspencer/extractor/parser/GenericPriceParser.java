@@ -66,7 +66,6 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         logger.info(articleSize + " Product(s) found.");
 
         Instant createdTimeStamp = message.getCreatedAt();
-
         String messageId = message.getMessageId();
         String iDocNumber = message.getIdocNumber();
         final List<Assortment> assortmentList = new ArrayList<>();

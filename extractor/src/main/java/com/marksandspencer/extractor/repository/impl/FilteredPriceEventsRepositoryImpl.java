@@ -8,10 +8,7 @@ import com.marksandspencer.extractor.adapter.InstantAdapter;
 import com.marksandspencer.extractor.adapter.LocalDateAdapter;
 import com.marksandspencer.extractor.domain.persistence.Assortment;
 import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
-import com.marksandspencer.extractor.domain.persistence.PriceEnums;
-import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.exception.DataAccessException;
-import com.marksandspencer.extractor.factory.PriceInfoFactory;
 import com.marksandspencer.extractor.repository.FilteredPriceEventRepositoryCustom;
 import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.mongodb.BasicDBList;
@@ -27,9 +24,6 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
-import java.time.ZoneOffset;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 
