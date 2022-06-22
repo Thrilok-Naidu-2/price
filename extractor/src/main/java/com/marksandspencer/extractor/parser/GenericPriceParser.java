@@ -66,6 +66,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         logger.info(articleSize + " Product(s) found.");
 
         Instant createdTimeStamp = message.getCreatedAt();
+
         String messageId = message.getMessageId();
         String iDocNumber = message.getIdocNumber();
         final List<Assortment> assortmentList = new ArrayList<>();
@@ -100,6 +101,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                             assortment.setNodeId(nodeId);
                             assortment.setArticleNo(pricedArticle.getArticleNo());
                             assortment.setFilteredReason(NO_ACTIVE_UOM);
+                            assortment.setAssortmentListType(price.getAssortmentListType());
                             assortment.setSiteNo(pricedArticle.getSiteNo());
                             assortmentList.add(assortment);
                         }
@@ -112,6 +114,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                         assortment.setArticleNo(price.getProductId());
                         assortment.setFilteredReason(PRODUCT_MISSING_PRICE_INFO);
                         assortment.setSiteNo(pricedArticle.getSiteNo());
+                        assortment.setAssortmentListType(price.getAssortmentListType());
                         assortmentList.add(assortment);
                     }
 
