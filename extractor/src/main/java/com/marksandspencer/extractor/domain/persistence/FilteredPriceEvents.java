@@ -39,7 +39,6 @@ public class FilteredPriceEvents {
 	private Instant lastUpdatedSource;
 
 	@JsonProperty
-	@Indexed(name = "lastUpdatedEs_1", background = true)
 	private Instant lastUpdatedEs;
 
 	@JsonProperty
