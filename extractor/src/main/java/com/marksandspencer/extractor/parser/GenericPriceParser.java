@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -46,11 +47,13 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
     public static final String NO_ACTIVE_UOM = "No active uom";
 
-
     protected CacheLoader cacheLoader;
 
     @Autowired
     private FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor;
+
+    @Value("${shouldSaveFilteredPrices}")
+    private boolean shouldSaveFilteredPrices;
 
     @Autowired
     public GenericPriceParser(CacheLoader cacheLoader, FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor) {
@@ -124,7 +127,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         }
         logger.info("assortmentList Size " + assortmentList.size());
         filteredPriceEvents.setAssortmentList(assortmentList);
-        if (!assortmentList.isEmpty()) {
+        if (!assortmentList.isEmpty() && shouldSaveFilteredPrices) {
             filteredPriceEventUpdateProcessor.saveFilteredPriceEventsData(filteredPriceEvents);
         }
 
