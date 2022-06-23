@@ -8,7 +8,6 @@ import com.marksandspencer.extractor.adapter.InstantAdapter;
 import com.marksandspencer.extractor.adapter.LocalDateAdapter;
 import com.marksandspencer.extractor.domain.persistence.Assortment;
 import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
-import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.repository.FilteredPriceEventRepositoryCustom;
 import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.mongodb.BasicDBList;
@@ -16,6 +15,8 @@ import com.mongodb.BasicDBObject;
 import com.mongodb.DuplicateKeyException;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.UpdateOptions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -24,6 +25,7 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -42,19 +44,25 @@ public class FilteredPriceEventsRepositoryImpl implements FilteredPriceEventRepo
 
     final UpdateOptions upsertUpdateOptions = new UpdateOptions().upsert(true);
 
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+
     public void updateAssortmentList(final FilteredPriceEvents filteredPriceEvent) {
 
         final BasicDBObject queryDbo = mapFilteredPriceToDbobject(getBasicFilteredPriceQueryPojo(filteredPriceEvent.getIdocNumber()));
         final List<Assortment> assortmentList = filteredPriceEvent.getAssortmentList();
-        final BasicDBObject assortmentDbo = mapAssortmentToDbobject(getAssortmentQueryPojo(assortmentList));
         final BasicDBObject rootElementsDbo = mapFilteredPriceToDbobject(getRootElementsPriceQueryPojo(filteredPriceEvent));
 
         final BasicDBObject updateDbo = new BasicDBObject()
                 .append("$set", rootElementsDbo);
 
-        updateDbo.append("$addToSet", new BasicDBObject("assortmentList", assortmentDbo));
-        System.out.println("before update " + queryDbo.toJson());
+        BasicDBList assortmentDboList = new BasicDBList();
+        for (Assortment assortment : assortmentList) {
+            final BasicDBObject assortmentDbo = mapAssortmentToDbobject(getAssortmentQueryPojo(assortment));
+            assortmentDboList.add(assortmentDbo);
+        }
 
+        updateDbo.append("$addToSet", new BasicDBObject("assortmentList", new BasicDBObject("$each", assortmentDboList)));
 
         try {
             MongoCollection priceCollection = mongoTemplate.getCollection(collectionName);
@@ -64,7 +72,8 @@ public class FilteredPriceEventsRepositoryImpl implements FilteredPriceEventRepo
             MongoCollection priceCollection = mongoTemplate.getCollection(collectionName);
             priceCollection.updateOne(queryDbo, updateDbo);
         } catch (Exception exception) {
-            throw new DataAccessException("Exception while updating filtered price events", exception);
+//            throw new DataAccessException("Exception while updating filtered price events", exception);
+            logger.error("Exception while updating filtered price events", exception);
         }
     }
 
@@ -88,10 +97,12 @@ public class FilteredPriceEventsRepositoryImpl implements FilteredPriceEventRepo
 
     }
 
-    public FilteredPriceEvents getAssortmentQueryPojo(List<Assortment> assortmentList) {
+    public FilteredPriceEvents getAssortmentQueryPojo(Assortment assortment) {
 
         FilteredPriceEvents newFilteredPriceEvent = new FilteredPriceEvents();
-        newFilteredPriceEvent.setAssortmentList(assortmentList);
+        newFilteredPriceEvent.setAssortmentList(new ArrayList<>(List.of(assortment)));
+        System.out.println("assortmentList Size down" + newFilteredPriceEvent.getAssortmentList().size());
+
         return newFilteredPriceEvent;
 
     }
