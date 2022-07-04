@@ -9,7 +9,6 @@ import com.marksandspencer.extractor.adapter.LocalDateAdapter;
 import com.marksandspencer.extractor.domain.persistence.Assortment;
 import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
 import com.marksandspencer.extractor.repository.FilteredPriceEventRepositoryCustom;
-import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.mongodb.BasicDBList;
 import com.mongodb.BasicDBObject;
 import com.mongodb.DuplicateKeyException;
@@ -38,9 +37,6 @@ public class FilteredPriceEventsRepositoryImpl implements FilteredPriceEventRepo
 
     @Autowired
     private MongoTemplate mongoTemplate;
-
-    @Autowired
-    private FilteredPriceEventsRepository filteredPriceEventsRepository;
 
     final UpdateOptions upsertUpdateOptions = new UpdateOptions().upsert(true);
 
