@@ -127,6 +127,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         }
         logger.info("assortmentList Size " + assortmentList.size());
         filteredPriceEvents.setAssortmentList(assortmentList);
+        System.out.println("shouldSaveFilteredPrices" + shouldSaveFilteredPrices);
         if (!assortmentList.isEmpty() && shouldSaveFilteredPrices) {
             filteredPriceEventUpdateProcessor.saveFilteredPriceEventsData(filteredPriceEvents);
         }
