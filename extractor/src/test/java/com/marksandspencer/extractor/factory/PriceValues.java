@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.datetime.InstantUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -188,6 +190,11 @@ public final class PriceValues {
 
     public static final String ASSORTMENT_LIST_TYPE_C_AND_H = "A";
 
+    public static final String PRODUCT_MISSING_PRICE_INFO = "Product missing price info";
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    public static final String NO_ACTIVE_UOM = "No active uom";
 
 
 

@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
+import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
@@ -60,6 +62,9 @@ public abstract class AbstractPriceAcceptanceTest {
 
 	@Autowired
 	protected PriceRepository priceRepository;
+
+	@Autowired
+	protected FilteredPriceEventsRepository filteredPriceEventsRepository;
 
 	@Autowired
 	private GlnToSapSiteCodeCacheRepository glnToSapSiteCodeCacheRepository;
@@ -145,6 +150,7 @@ public abstract class AbstractPriceAcceptanceTest {
 			productCatchweightCacheRepository.delete(productCatchweightCache);
 		}
 		cacheLoader.refreshSapSiteCodeToGlnCache();
+		filteredPriceEventsRepository.deleteById(PriceValues.IDOC_NUMBER);
 	}
 
 	private void mockM031(final String siteNo, final String nodeId) throws Exception {
@@ -194,6 +200,10 @@ public abstract class AbstractPriceAcceptanceTest {
 		return priceRepository.findByProductId(productId);
 	}
 
+	protected FilteredPriceEvents findByIdocNumber(final String idocNumber) {
+		return filteredPriceEventsRepository.findByIdocNumber(idocNumber);
+	}
+
 	protected void expect(final Price price) {
 		expected = price;
 	}
@@ -206,6 +216,11 @@ public abstract class AbstractPriceAcceptanceTest {
 	protected void assertActualIsExpected(String articleNo) {
 		final Price actual = findByArticleNo(articleNo);
 		assertObjectsHaveSameData(expected, actual);
+	}
+
+	protected void assertForFilteredEvents(String idocNumber, FilteredPriceEvents expected) {
+		final FilteredPriceEvents actual = findByIdocNumber(articleNo);
+		assertFilteredEventsHaveSameData(expected, actual);
 	}
 
 
@@ -237,6 +252,15 @@ public abstract class AbstractPriceAcceptanceTest {
 	private void assertObjectsHaveSameData(final Price expectedPrice, final Price actualPrice) {
 		final Javers javers = 	JaversBuilder.javers()
 				.registerEntity(new EntityDefinition(PriceHierarchy.class, "nodeId", Arrays.asList("lastUpdatedEs")))
+				.build();
+
+		final Diff diff = javers.compare(expectedPrice, actualPrice);
+		assertThat(diff.getChanges()).hasSize(0);
+	}
+
+	private void assertFilteredEventsHaveSameData(final FilteredPriceEvents expectedPrice, final FilteredPriceEvents actualPrice) {
+		final Javers javers = 	JaversBuilder.javers()
+				.registerEntity(new EntityDefinition(FilteredPriceEvents.class, "idocNumber", Arrays.asList("lastUpdatedEs")))
 				.build();
 
 		final Diff diff = javers.compare(expectedPrice, actualPrice);
