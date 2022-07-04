@@ -1,10 +1,15 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
+import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.extractor.factory.price.FilteredPriceEventFactory;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceListPriceFactory;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.context.TestPropertySource;
 
+@TestPropertySource(properties = {"shouldSaveFilteredPrices=true"})
 public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private static final String FILENAME_PRICES_PRICELIST_DIRC = "sample-price-pricelist-dirc.xml";
@@ -67,6 +72,18 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		processMessages();
 
 		expect(OrganisationPriceFactory.buildPrice());
+
+		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSaveFilteredPriceForEmptyPrice() throws Exception {
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
+		processMessages();
+
+		expect(OrganisationPriceFactory.buildPrice());
+		FilteredPriceEvents expected = FilteredPriceEventFactory.buildFilteredPriceEventsForEmptyPriceInfo();
+		assertForFilteredEvents(PriceValues.IDOC_NUMBER, expected);
 
 		assertActualIsExpected();
 	}
