@@ -3,6 +3,7 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
+import com.marksandspencer.extractor.factory.price.FilteredPriceEventFactory;
 import com.marksandspencer.extractor.factory.price.UnitOfPricePriceFactory;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
@@ -90,7 +91,7 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 		expect(UnitOfPricePriceFactory.buildPriceWithUom(PriceEnums.UnitOfPrice.EA, false, PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS), PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
 
-		FilteredPriceEvents expected = UnitOfPricePriceFactory.
+		FilteredPriceEvents expected = FilteredPriceEventFactory.buildFilteredPriceEvents();
 		assertActualIsExpected(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
 
 		assertForFilteredEvents(PriceValues.IDOC_NUMBER, expected);
