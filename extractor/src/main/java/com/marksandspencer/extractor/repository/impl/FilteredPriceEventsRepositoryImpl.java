@@ -63,6 +63,7 @@ public class FilteredPriceEventsRepositoryImpl implements FilteredPriceEventRepo
         try {
             MongoCollection priceCollection = mongoTemplate.getCollection(collectionName);
             priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
+            System.out.println("After updateOne");
 
         } catch (DuplicateKeyException exception) {
             MongoCollection priceCollection = mongoTemplate.getCollection(collectionName);
