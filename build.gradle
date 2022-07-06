@@ -129,7 +129,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
 
-        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.4"
+        acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.0.2"
 
     }
 
