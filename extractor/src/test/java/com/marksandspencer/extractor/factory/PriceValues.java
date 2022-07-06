@@ -19,6 +19,8 @@ public final class PriceValues {
 
     public static final  String IDOC_NUMBER = "0000001688445950";
 
+    public static final  String I0020_TOPIC = "I0020";
+
     public static final  String IDOC_NUMBER_0000001688445940 = "0000001688445940";
 
     public static final  String IDOC_NUMBER_0000001688445930 = "0000001688445930";

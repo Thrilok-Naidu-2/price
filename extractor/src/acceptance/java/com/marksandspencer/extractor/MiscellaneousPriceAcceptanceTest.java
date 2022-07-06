@@ -16,6 +16,8 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	private static final String FILENAME_PRICES_ORGANISATION_EMPTY = "empty-price.xml";
 
+	private static final String FILENAME_PRICES_ORGANISATION_EMPTY_MULTIPLE = "multiple-empty-price.xml";
+
 	private static final String FILENAME_PRICES_DIRC_PRICELIST = "sample-price-dirc-pricelist.xml";
 
 	private static final String FILENAME_PRICES_MODI_PRICELIST = "sample-price-modi-pricelist.xml";
@@ -87,4 +89,13 @@ public class MiscellaneousPriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 		assertActualIsExpected();
 	}
+
+	@Test
+	public void shouldSaveMultipleFilteredPricesForMultipleEmptyPrices() throws Exception {
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY_MULTIPLE);
+		processMessages();
+		FilteredPriceEvents expected = FilteredPriceEventFactory.buildFilteredPriceForMultipleEmptyPriceInfo();
+		assertForFilteredEvents(PriceValues.IDOC_NUMBER, expected);
+	}
+
 }
