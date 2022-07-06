@@ -220,7 +220,7 @@ public abstract class AbstractPriceAcceptanceTest {
     }
 
     protected void assertForFilteredEvents(String idocNumber, FilteredPriceEvents expected) {
-        final FilteredPriceEvents actual = findByIdocNumber(articleNo);
+        final FilteredPriceEvents actual = findByIdocNumber(idocNumber);
         assertFilteredEventsHaveSameData(expected, actual);
     }
 
@@ -261,7 +261,7 @@ public abstract class AbstractPriceAcceptanceTest {
 
     private void assertFilteredEventsHaveSameData(final FilteredPriceEvents expectedPrice, final FilteredPriceEvents actualPrice) {
         final Javers javers = JaversBuilder.javers()
-                .registerEntity(new EntityDefinition(FilteredPriceEvents.class, "idocNumber", Arrays.asList("lastUpdatedEs")))
+                .registerEntity(new EntityDefinition(FilteredPriceEvents.class, "idocNumber", Arrays.asList("lastUpdatedEs", "offset")))
                 .build();
 
         final Diff diff = javers.compare(expectedPrice, actualPrice);
