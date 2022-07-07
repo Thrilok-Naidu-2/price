@@ -90,6 +90,7 @@ public class WholesalePriceController {
 
         return new ResponseEntity<>(wholesalePriceService.getWholesalePrices(productIds.getProductIds(), level, nodeId, startDate, endDate), HttpStatus.OK);
     }
+
     private void validateSearchRequest(ProductIds productIds) {
         try {
             final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(productIds, "resource:" + schemaPath);
