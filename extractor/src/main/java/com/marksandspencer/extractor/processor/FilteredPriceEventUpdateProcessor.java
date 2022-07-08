@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.processor;
 
 
 import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
-import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
+import com.marksandspencer.extractor.repository.impl.FilteredPriceEventsRepositoryImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -11,10 +11,10 @@ import org.springframework.stereotype.Component;
 public class FilteredPriceEventUpdateProcessor {
 
 	@Autowired
-	private FilteredPriceEventsRepository filteredPriceEventsRepository;
+	private FilteredPriceEventsRepositoryImpl filteredPriceEventsRepositoryImpl;
 
 	public void saveFilteredPriceEventsData(FilteredPriceEvents filteredPriceEvents) {
-		filteredPriceEventsRepository.save(filteredPriceEvents);
+		filteredPriceEventsRepositoryImpl.updateAssortmentList(filteredPriceEvents);
 
 	}
 

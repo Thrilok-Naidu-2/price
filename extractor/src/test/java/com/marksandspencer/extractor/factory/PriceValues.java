@@ -2,6 +2,8 @@ package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.datetime.InstantUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -16,6 +18,8 @@ public final class PriceValues {
     public static final String MESSAGE_ID_2019 = "590DB8B204D00970E10080000A9044F0";
 
     public static final  String IDOC_NUMBER = "0000001688445950";
+
+    public static final  String I0020_TOPIC = "I0020";
 
     public static final  String IDOC_NUMBER_0000001688445940 = "0000001688445940";
 
@@ -188,6 +192,11 @@ public final class PriceValues {
 
     public static final String ASSORTMENT_LIST_TYPE_C_AND_H = "A";
 
+    public static final String PRODUCT_MISSING_PRICE_INFO = "Product missing price info";
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    public static final String NO_ACTIVE_UOM = "No active uom";
 
 
 

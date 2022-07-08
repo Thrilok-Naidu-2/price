@@ -29,7 +29,7 @@ dependencies {
 
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
 
-    backwardCompatibilityTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
+    backwardCompatibilityTestImplementation "com.marksandspencer:common-test-utils:2.0.2"
 
 
 }

@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -46,11 +47,13 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
     public static final String NO_ACTIVE_UOM = "No active uom";
 
-
     protected CacheLoader cacheLoader;
 
     @Autowired
     private FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor;
+
+    @Value("${shouldSaveFilteredPrices}")
+    private boolean shouldSaveFilteredPrices;
 
     @Autowired
     public GenericPriceParser(CacheLoader cacheLoader, FilteredPriceEventUpdateProcessor filteredPriceEventUpdateProcessor) {
@@ -100,6 +103,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                             assortment.setNodeId(nodeId);
                             assortment.setArticleNo(pricedArticle.getArticleNo());
                             assortment.setFilteredReason(NO_ACTIVE_UOM);
+                            assortment.setAssortmentListType(price.getAssortmentListType());
                             assortment.setSiteNo(pricedArticle.getSiteNo());
                             assortmentList.add(assortment);
                         }
@@ -112,6 +116,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                         assortment.setArticleNo(price.getProductId());
                         assortment.setFilteredReason(PRODUCT_MISSING_PRICE_INFO);
                         assortment.setSiteNo(pricedArticle.getSiteNo());
+                        assortment.setAssortmentListType(price.getAssortmentListType());
                         assortmentList.add(assortment);
                     }
 
@@ -122,7 +127,11 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         }
         logger.info("assortmentList Size " + assortmentList.size());
         filteredPriceEvents.setAssortmentList(assortmentList);
-        filteredPriceEventUpdateProcessor.saveFilteredPriceEventsData(filteredPriceEvents);
+        System.out.println("shouldSaveFilteredPrices" + shouldSaveFilteredPrices);
+        if (!assortmentList.isEmpty() && shouldSaveFilteredPrices) {
+            System.out.println("Matches both conditions");
+            filteredPriceEventUpdateProcessor.saveFilteredPriceEventsData(filteredPriceEvents);
+        }
 
         return priceList;
     }
