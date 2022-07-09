@@ -53,6 +53,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     @Value("#{'${interfaceFilters}'.split(',')}")
     private List<String> interfaceFilters;
 
+    @Value("#{'${interfaceFiltersForEvents}'.split(',')}")
+    private List<String> interfaceFiltersForEvents;
+
     @Value("${price.dataintegrity.shouldEnableEventStreamRecon:false}")
     private boolean shouldEnableEventStreamRecon;
 
@@ -166,14 +169,12 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             });
         }
 
-        if (shouldEnableEventStreamRecon) {
+        if (shouldEnableEventStreamRecon && interfaceFiltersForEvents.contains(mdInterface.getInterfaceName())) {
             if (!CollectionUtils.isEmpty(priceQueryResultSetListRecon)) {
                 logger.info("shouldEnableEventStreamRecon- priceQueryResultSetListRecon size: " + priceQueryResultSetListRecon.size());
                 Map<String, List<Assortment>> finalFilteredEventIdocs = filteredEventIdocs;
                 logger.info("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
-                long windowStart = startTime.toEpochMilli();
-                long windowEnd = endTime.toEpochMilli();
-                Map<String, List<String>> streamDataMap = retailPriceFullDocEventPullQuery.getRetailPriceFullDocEvents(windowStart, windowEnd);
+                Map<String, List<String>> streamDataMap = retailPriceFullDocEventPullQuery.getRetailPriceFullDocEvents(mdInterface.getInterfaceName());
                 priceQueryResultSetListRecon.stream().forEach(eventCandidate -> {
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
                     List<String> filteredProducts = new ArrayList<>();

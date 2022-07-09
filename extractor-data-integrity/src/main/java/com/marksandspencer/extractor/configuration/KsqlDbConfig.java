@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+//import org.springframework.context.annotation.Profile;
 
 @Configuration
 public class KsqlDbConfig {
@@ -28,6 +29,7 @@ public class KsqlDbConfig {
     @Autowired
     Client client;
 
+  //  @Profile("!acceptanceTest")
     @Bean
     public Client ksqlDbClient() {
 
@@ -42,4 +44,14 @@ public class KsqlDbConfig {
         return client;
     }
 
+    /*@Profile("acceptanceTest")
+    @Bean
+    public Client testClient() {
+        ClientOptions options = ClientOptions.create()
+                .setHost("localhost")
+                .setPort(8088);
+        client = Client.create(options);
+        return client;
+    }
+*/
 }

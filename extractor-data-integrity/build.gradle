@@ -36,6 +36,8 @@ dependencies {
     implementation ("io.confluent.ksql:ksqldb-udf:0.26.0") {
         exclude group: 'org.slf4j', module: 'slf4j-api'
         exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
+    acceptanceTestImplementation group: 'org.testcontainers', name: 'testcontainers', version: '1.17.3'
+    acceptanceTestImplementation group: 'org.testcontainers', name: 'junit-jupiter', version: '1.17.3'
 }
 
 bootRun {

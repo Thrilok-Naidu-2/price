@@ -32,7 +32,7 @@ spring:
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      auto-offset-reset: earliest
+      auto-offset-reset: latest
       enable-auto-commit: false
     listener:
       concurrency: 2
@@ -53,6 +53,7 @@ logging.level.com.marksandspencer: info
 #To disable set to OFF
 logging.level.extractor-dataintegrity-service-aop: OFF
 interfaceFilters: I0020,I0165,I0036,I2789
+interfaceFiltersForEvents: I0020,I0165
 kafka:
   timeout: 10000
   group: gts-es-ds-price_data_integrity-consumer
@@ -145,6 +146,6 @@ kafka:
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
 ksqlDB:
-  host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
+  host: pksqlc-mz8qw-4rrdk.northeurope.azure.glb.confluent.cloud
   port: 443
 ---

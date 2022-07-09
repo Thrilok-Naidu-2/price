@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.kafka.ksql;
 
+import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.Row;
 import org.slf4j.Logger;
@@ -7,6 +8,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
@@ -17,9 +20,13 @@ import java.util.stream.Collectors;
 @Component
 public class RetailPriceFullDocEventPullQuery {
 
-    public static final String PULL_QUERY_SQL_1 = "SELECT IDOC, PRODUCTID FROM RETAIL_PRICE_FULL_DOC_EVENTS_STREAM WHERE ROWTIME > ";
+    public static final String PULL_QUERY_SQL_1 = "SELECT IDOC, PRODUCTID FROM ";
 
-    public static final String PULL_QUERY_SQL_2 = " AND ROWTIME < ";
+    public static final String PULL_QUERY_SQL_RET_STREAM = " RETAIL_PRICE_FULL_DOC_EVENTS_STREAM ";
+
+    public static final String PULL_QUERY_SQL_i0036_STREAM = " STORE_PRICE_FULL_DOC_EVENTS_STREAM ";
+
+    public static final String PULL_QUERY_SQL_2 = " WHERE ROWTIME > ";
 
     public static final String PULL_QUERY_SQL_3 = ";";
 
@@ -32,9 +39,13 @@ public class RetailPriceFullDocEventPullQuery {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public Map<String, List<String>> getRetailPriceFullDocEvents(long startTime, long endTime) {
-        String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1).append(startTime)
-                .append(PULL_QUERY_SQL_2).append(endTime).append(PULL_QUERY_SQL_3).toString();
+    public Map<String, List<String>> getRetailPriceFullDocEvents(String interfaceName) {
+
+        long startTime = Instant.now().minus(12, ChronoUnit.HOURS).toEpochMilli();
+        String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1)
+                .append(InterfaceType.I0036.value().equals(interfaceName)? PULL_QUERY_SQL_i0036_STREAM: PULL_QUERY_SQL_RET_STREAM)
+                .append(PULL_QUERY_SQL_2).append(startTime)
+                .append(PULL_QUERY_SQL_3).toString();
         Map<String, List<String>> streamDataMap = new HashMap<>();
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
