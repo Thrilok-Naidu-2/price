@@ -43,7 +43,7 @@ public class RetailPriceFullDocEventPullQuery {
 
         long startTime = Instant.now().minus(12, ChronoUnit.HOURS).toEpochMilli();
         String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1)
-                .append(InterfaceType.I0036.value().equals(interfaceName)? PULL_QUERY_SQL_i0036_STREAM: PULL_QUERY_SQL_RET_STREAM)
+                .append(InterfaceType.I0036.value().equals(interfaceName) ? PULL_QUERY_SQL_i0036_STREAM : PULL_QUERY_SQL_RET_STREAM)
                 .append(PULL_QUERY_SQL_2).append(startTime)
                 .append(PULL_QUERY_SQL_3).toString();
         Map<String, List<String>> streamDataMap = new HashMap<>();
