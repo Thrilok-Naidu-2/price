@@ -5,6 +5,8 @@ import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.ClientOptions;
 import io.confluent.ksql.api.client.KsqlObject;
 import io.confluent.ksql.api.client.Row;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,6 +57,16 @@ public class RetailPriceFullDocEventPullQueryAcceptanceTest {
                     .withExposedService("ksqldb-server", 8088,
                             Wait.forHealthcheck().withStartupTimeout(Duration.ofMinutes(5)))
                     .withLocalCompose(true);
+
+    @BeforeAll
+    public void beforeAll() {
+        dockerComposeContainer.start();
+    }
+
+    @AfterAll
+    public void afterAll() {
+        dockerComposeContainer.stop();
+    }
 
     @Test
     public void testRetailPriceFullDocEventPullQuery()  {
