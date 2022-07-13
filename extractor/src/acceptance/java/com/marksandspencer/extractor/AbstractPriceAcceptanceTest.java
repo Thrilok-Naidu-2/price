@@ -201,7 +201,6 @@ public abstract class AbstractPriceAcceptanceTest {
     }
 
     protected FilteredPriceEvents findByIdocNumber(final String idocNumber) {
-        System.out.println("total count " + filteredPriceEventsRepository.count());
         return filteredPriceEventsRepository.findByIdocNumber(idocNumber);
     }
 

@@ -182,16 +182,12 @@ public abstract class AbstractPriceIntegrationTest {
 	protected void assertResponseForStorePrice() {
 		final Price expectedPrice = StorePriceFactory.buildPrice();
 		final Price actualPrice = findByArticleNo(articleNo);
-		System.out.println(expectedPrice);
-		System.out.println(actualPrice);
-		assertObjectsHaveSameData(expectedPrice, actualPrice);
+	    assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 
 	protected void assertResponseForStorePriceWithDeactivatedTpr() {
 		final Price expectedPrice = StorePriceFactory.buildPriceWithDeactivatedTpr();
 		final Price actualPrice = findByArticleNo(articleNo);
-		System.out.println(expectedPrice);
-		System.out.println(actualPrice);
 		assertObjectsHaveSameData(expectedPrice, actualPrice);
 	}
 

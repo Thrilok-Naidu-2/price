@@ -63,8 +63,6 @@ public class FilteredPriceEventsRepositoryImpl implements FilteredPriceEventRepo
         try {
             MongoCollection priceCollection = mongoTemplate.getCollection(collectionName);
             priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
-            System.out.println("After updateOne");
-
         } catch (DuplicateKeyException exception) {
             MongoCollection priceCollection = mongoTemplate.getCollection(collectionName);
             priceCollection.updateOne(queryDbo, updateDbo);
@@ -98,8 +96,6 @@ public class FilteredPriceEventsRepositoryImpl implements FilteredPriceEventRepo
 
         FilteredPriceEvents newFilteredPriceEvent = new FilteredPriceEvents();
         newFilteredPriceEvent.setAssortmentList(new ArrayList<>(List.of(assortment)));
-        System.out.println("assortmentList Size down" + newFilteredPriceEvent.getAssortmentList().size());
-
         return newFilteredPriceEvent;
 
     }

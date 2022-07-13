@@ -125,11 +125,9 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                 }
             }
         }
-        logger.info("assortmentList Size " + assortmentList.size());
+        logger.debug("assortmentList Size " + assortmentList.size());
         filteredPriceEvents.setAssortmentList(assortmentList);
-        System.out.println("shouldSaveFilteredPrices" + shouldSaveFilteredPrices);
         if (!assortmentList.isEmpty() && shouldSaveFilteredPrices) {
-            System.out.println("Matches both conditions");
             filteredPriceEventUpdateProcessor.saveFilteredPriceEventsData(filteredPriceEvents);
         }
 
@@ -156,15 +154,15 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         ProductCatchweightCache cacheEntry = this.cacheLoader.getProductCatchweightCacheList().stream()
                 .filter(productCatchweightCache -> productCatchweightCache.getId().equals(articleNumber)).findFirst().orElse(null);
         if (cacheEntry == null) {
-            logError(articleNumber, "No entry found in the catchweight cache for article ");
+            logWarn(articleNumber, "No entry found in the catchweight cache for article ");
             return false;
         }
 
         return PriceEnums.Catchweight.CATCHWEIGHT.toString().equals(cacheEntry.getValue());
     }
 
-    private void logError(final String articleNumber, final String errorMsg) {
-        logger.error(errorMsg + articleNumber);
+    private void logWarn(final String articleNumber, final String errorMsg) {
+        logger.warn(errorMsg + articleNumber);
     }
 
     private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct, List<Assortment> assortmentList) {
