@@ -75,7 +75,6 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
 			UpdateResult updateResult = priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
 			logger.debug("UpdateResult : " + updateResult);
-			logger.debug("UpdateResult tostr: " + updateResult.toString());
 			//	priceCollection.update(queryDbo, updateDbo, true, false);
 
 		} catch (DuplicateKeyException exception) {
@@ -84,7 +83,6 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
 			UpdateResult updateResult = priceCollection.updateOne(queryDbo, updateDbo);
 			logger.debug("UpdateResult in catch block: " + updateResult);
-			logger.debug("UpdateResult tostr in catch block: " + updateResult.toString());
 			//priceCollection.update(queryDbo, updateDbo, false, false);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
