@@ -146,6 +146,6 @@ kafka:
   handler:
     baseProductUrl: dataintegrity-service.dev.platform.mnscorp.net
 ksqlDB:
-  host: pksqlc-mz8qw-4rrdk.northeurope.azure.glb.confluent.cloud
+  host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
   port: 443
 ---
