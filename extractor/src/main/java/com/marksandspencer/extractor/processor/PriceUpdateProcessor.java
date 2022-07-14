@@ -106,6 +106,7 @@ public class PriceUpdateProcessor {
 				Price updatedNewPrice = priceAssembler.returnPriceWithValidDatesArrangedinSequence(newPrice);
 				Price mergedPrice = priceAssembler.createMergedPriceInfoList(updatedNewPrice, newPrice.getPriceHierarchies().get(0).getNodeId());
 				if (existingPrice == null) {
+					logger.debug("Invoking updateHierarchy for a new article");
 					priceRepositoryImpl.updateHierarchy(mergedPrice);
 					logger.info("Price Saved Successfully");
 				} else {

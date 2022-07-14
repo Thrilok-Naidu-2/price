@@ -23,6 +23,7 @@ import com.mongodb.BasicDBObject;
 import com.mongodb.DuplicateKeyException;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.UpdateOptions;
+import com.mongodb.client.result.UpdateResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,14 +77,16 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 		try {
 			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
-			priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
-		//	priceCollection.update(queryDbo, updateDbo, true, false);
+			UpdateResult updateResult = priceCollection.updateOne(queryDbo, updateDbo, upsertUpdateOptions);
+			logger.debug("UpdateResult : " + updateResult);
+			//	priceCollection.update(queryDbo, updateDbo, true, false);
 
 		} catch (DuplicateKeyException exception) {
 			// seems there is an occasional issue when first trying to insert to the collection,
 			// so catching and manually inserting just in case.
 			MongoCollection priceCollection =  mongoTemplate.getCollection(collectionName);
-			priceCollection.updateOne(queryDbo, updateDbo);
+			UpdateResult updateResult = priceCollection.updateOne(queryDbo, updateDbo);
+			logger.debug("UpdateResult in catch block: " + updateResult);
 			//priceCollection.update(queryDbo, updateDbo, false, false);
 		} catch (Exception exception) {
 			throw new DataAccessException("Exception while updating price", exception);
