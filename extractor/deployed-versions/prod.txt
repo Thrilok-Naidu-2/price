@@ -2,7 +2,7 @@
 # Modifying this file will trigger a redeployment of the app in prod. Proceed with caution.
 # 
 # Previous tag:
-# 2.0.48, 2.0.48-Patch
+# 2.0.48, 2.0.48-Patch, 2.0.48-Patch2
 # Deploy tag:
-2.0.48-Patch2
+2.0.115
 
