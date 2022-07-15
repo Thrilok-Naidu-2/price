@@ -142,8 +142,10 @@ public class PriceUpdateProcessor {
 			Price mergedPriceInfoPrice = priceAssembler.createMergedPriceInfoList(priceWithMergedDates, updatedNode);
 //			priceRepositoryImpl.removePriceHierarchy(updatedNewPrice.getProductId(), updatedNode);
 //			priceRepositoryImpl.updateHierarchy(mergedPriceInfoPrice);
+			logger.debug("Invoking updateExistingHieararchy");
 			priceRepositoryImpl.updateExistingHierarchy(mergedPriceInfoPrice);
 		} else {
+			logger.debug("Invoking updateHieararchy");
 			priceRepositoryImpl.updateHierarchy(updatedNewPrice);
 		}
 		checkForNonContiguousDates(updatedNewPrice);
