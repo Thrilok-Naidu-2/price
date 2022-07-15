@@ -29,7 +29,7 @@ public class DataExtractStatus {
 
     private ExtractStatus extractStatus;
 
-    @Indexed(name = "extractUrl_1", background = true, unique=true)
+    @Indexed(name = "extractUrl_1", background = true, unique = true)
     private String extractUrl;
 
     private Instant heartbeat;
