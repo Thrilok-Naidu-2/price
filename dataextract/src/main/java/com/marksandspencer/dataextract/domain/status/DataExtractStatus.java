@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract.domain.status;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
@@ -28,6 +29,7 @@ public class DataExtractStatus {
 
     private ExtractStatus extractStatus;
 
+    @Indexed(name = "extractUrl_1", background = true, unique=true)
     private String extractUrl;
 
     private Instant heartbeat;

@@ -17,6 +17,7 @@ spring:
       CostPriceCollectionName: Price_Cost
       dataExtractStatusCollectionName: DataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
+      auto-index-creation: true
   config:
     import: optional:classpath:application-credentials.yml
 
