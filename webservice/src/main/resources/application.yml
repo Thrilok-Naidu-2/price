@@ -80,7 +80,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: esuser
+      username: esdevuser
       database: dev-es-0001
       authentication-database: admin
       collectionName: Price_I0020_foods_testing
@@ -100,7 +100,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: esuser
+      username: esdevuser
       database: dev-es-0001
       collectionName: Price_I2789_sit4
       wholesalePriceCollectionName: Price_AveragePrice_Wholesale_v2
