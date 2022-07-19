@@ -45,7 +45,7 @@ public class MultipleHierarchyPriceFactory extends AbstractPriceFactory {
                         .build()
         );
 
-        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, priceListPriceHierarchy, organisationPriceHierarchy);
+        return buildPrice(PriceValues.CREATED_TIMESTAMP_START_OF_2019, PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_ORGANISATION, organisationPriceHierarchy, priceListPriceHierarchy);
     }
 
     public static Price getPriceListAndStorePrice() {
