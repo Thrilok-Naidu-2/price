@@ -108,8 +108,7 @@ public class PriceUpdateProcessorTest {
 
 		priceUpdateProcessor.processPrice(priceList, EMPTY_STRING, EMPTY_STRING);
 
-		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(anyString(), anyString());
-		verify(priceRepositoryImpl, times(1)).updateHierarchy(mergedPrice);
+		verify(priceRepositoryImpl, times(1)).updateExistingHierarchy(mergedPrice);
 	}
 
 	@Test
@@ -131,8 +130,7 @@ public class PriceUpdateProcessorTest {
 
 		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, PriceValues.IDOC_NUMBER);
 
-		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST);
-		verify(priceRepositoryImpl, times(1)).updateHierarchy(expected);
+		verify(priceRepositoryImpl, times(1)).updateExistingHierarchy(expected);
 	}
 
 	@Test
@@ -155,8 +153,7 @@ public class PriceUpdateProcessorTest {
 
 		priceUpdateProcessor.processPrice(Arrays.asList(mergedPrice), PriceValues.MESSAGE_ID_2019, PriceValues.IDOC_NUMBER_0000001688445940);
 
-		verify(priceRepositoryImpl, times(1)).removePriceHierarchy(PriceValues.ARTICLE_NUMBER, PriceValues.NODE_ID_PRICE_LIST);
-		verify(priceRepositoryImpl, times(1)).updateHierarchy(expected);
+		verify(priceRepositoryImpl, times(1)).updateExistingHierarchy(expected);
 	}
 
 
