@@ -92,17 +92,18 @@ spring:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
       username: esdevuser
-      database: dev-es-0001
+      database: dev-es-0001-test
       authentication-database: admin
-      priceCollectionName: Price_v21
-      priceDataIntegrityCollectionName: Price_Reconciliation_v1
-      filteredPriceEventsCollectionName: price-filtered-events-v1
-      priceDataIntegrityResultCollectionName: price-data-integrity-result
-      wholeSalePriceCollectionName: Price_Wholesale_v16
+      priceCollectionName: Price_Test
+      maxConnectionIdleTimeInMs: 1740000
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      priceDataIntegrityCollectionName: Price_Reconciliation_Test
+      filteredPriceEventsCollectionName: price-filtered-events-test
+      priceDataIntegrityResultCollectionName: price-data-integrity-test
+      wholeSalePriceCollectionName: Price_Wholesale_Test
       port: 27017
 security:
   azureConn: true
-
 
 mocked:
   data: false
