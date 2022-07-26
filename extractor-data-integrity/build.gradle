@@ -36,6 +36,7 @@ dependencies {
     implementation ("io.confluent.ksql:ksqldb-udf:0.26.0") {
         exclude group: 'org.slf4j', module: 'slf4j-api'
         exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
+    integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
 }
 
 bootRun {

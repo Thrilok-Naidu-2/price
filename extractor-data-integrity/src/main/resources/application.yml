@@ -32,7 +32,7 @@ spring:
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      auto-offset-reset: earliest
+      auto-offset-reset: latest
       enable-auto-commit: false
     listener:
       concurrency: 2
@@ -53,6 +53,7 @@ logging.level.com.marksandspencer: info
 #To disable set to OFF
 logging.level.extractor-dataintegrity-service-aop: OFF
 interfaceFilters: I0020,I0165,I0036,I2789
+interfaceFiltersForEvents: I0020,I0165
 kafka:
   timeout: 10000
   group: gts-es-ds-price_data_integrity-consumer
@@ -62,7 +63,9 @@ ksqlDB:
   port: 443
   executeQuery:
     maxResultRows: 1000000
-
+  i0020i0165EventStream: RETAIL_PRICE_FULL_DOC_EVENTS_STREAM
+  i0036EventStream: STORE_PRICE_FULL_DOC_EVENTS_STREAM
+  eventWindowInHours: 12
 server:
   port: 8080
 
@@ -91,18 +94,23 @@ spring:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
       username: esdevuser
-      database: dev-es-0001
+      database: dev-es-0001-test
       authentication-database: admin
-      priceCollectionName: Price_v21
-      priceDataIntegrityCollectionName: Price_Reconciliation_v1
-      filteredPriceEventsCollectionName: price-filtered-events-v1
-      priceDataIntegrityResultCollectionName: price-data-integrity-result
-      wholeSalePriceCollectionName: Price_Wholesale_v16
+      priceCollectionName: Price_Test
+      maxConnectionIdleTimeInMs: 1740000
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      priceDataIntegrityCollectionName: Price_Reconciliation_Test
+      filteredPriceEventsCollectionName: price-filtered-events-test
+      priceDataIntegrityResultCollectionName: price-data-integrity-test
+      wholeSalePriceCollectionName: Price_Wholesale_Test
       port: 27017
 security:
   azureConn: true
-
-
+price:
+  dataintegrity:
+    shouldEnableEventStreamRecon: true
+ksqlDB:
+  eventWindowInHours: 1
 mocked:
   data: false
 

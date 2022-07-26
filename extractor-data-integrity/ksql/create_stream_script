@@ -1,0 +1,27 @@
+CREATE STREAM PRICE_EVENTS (
+    id VARCHAR,
+    idoc VARCHAR,
+        data STRUCT<productId VARCHAR,
+            assortmentListType VARCHAR,
+                priceHierarchy STRUCT<nodeID VARCHAR>>)
+ WITH (kafka_topic='gts-es-ds-retail_price-full_doc_events', value_format='JSON');
+
+ CREATE STREAM RETAIL_PRICE_FULL_DOC_EVENTS_STREAM AS SELECT
+   PE.ID ID,
+   PE.IDOC IDOC,
+   PE.DATA->PRODUCTID PRODUCTID
+ FROM PRICE_EVENTS PE
+ EMIT CHANGES;
+
+//Above stream got created in prod with
+//WITH (KAFKA_TOPIC='pksqlc-mz8qwRETAIL_PRICE_FULL_DOC_EVENTS_STREAM', PARTITIONS=1, REPLICAS=3)
+//Can be confirmed by looking at the persistent queries tab in confluent ksql UI.
+//to reduce the volume of data in the stream the retention period of this topic needs to be reduced.
+
+//Streams for test cases (IF NEEDED) using dev stream for integration test currently
+CREATE STREAM PRICE_FULL_DOC_EVENTS_TEST_STREAM (ID VARCHAR, IDOC VARCHAR, PRODUCTID VARCHAR)
+  WITH (KAFKA_TOPIC = 'price_events_test_topic',
+        VALUE_FORMAT = 'JSON',
+        TIMESTAMP = 'timestamp',
+        TIMESTAMP_FORMAT = 'yyyy-MM-dd HH:mm:ss',
+        PARTITIONS = 1);

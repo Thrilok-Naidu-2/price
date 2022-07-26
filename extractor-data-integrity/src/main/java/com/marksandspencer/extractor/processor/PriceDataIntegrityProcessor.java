@@ -8,7 +8,7 @@ import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent
 import com.marksandspencer.extractor.domain.persistence.price.JsonMetaData;
 import com.marksandspencer.extractor.domain.projection.FilteredEventsQueryResultSet;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
-import com.marksandspencer.extractor.kafka.ksql.RetailPriceFullDocEventPullQuery;
+import com.marksandspencer.extractor.kafka.ksql.PriceFullDocEventPullQuery;
 import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.extractor.repository.PriceReconRepository;
 import com.marksandspencer.helper.price.DataReconciliationHelper;
@@ -48,10 +48,13 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
     FilteredPriceEventsRepository filteredPriceEventsRepository;
 
     @Autowired
-    RetailPriceFullDocEventPullQuery retailPriceFullDocEventPullQuery;
+    PriceFullDocEventPullQuery priceFullDocEventPullQuery;
 
     @Value("#{'${interfaceFilters}'.split(',')}")
     private List<String> interfaceFilters;
+
+    @Value("#{'${interfaceFiltersForEvents}'.split(',')}")
+    private List<String> interfaceFiltersForEvents;
 
     @Value("${price.dataintegrity.shouldEnableEventStreamRecon:false}")
     private boolean shouldEnableEventStreamRecon;
@@ -166,14 +169,12 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             });
         }
 
-        if (shouldEnableEventStreamRecon) {
+        if (shouldEnableEventStreamRecon && interfaceFiltersForEvents.contains(mdInterface.getInterfaceName())) {
             if (!CollectionUtils.isEmpty(priceQueryResultSetListRecon)) {
                 logger.info("shouldEnableEventStreamRecon- priceQueryResultSetListRecon size: " + priceQueryResultSetListRecon.size());
                 Map<String, List<Assortment>> finalFilteredEventIdocs = filteredEventIdocs;
                 logger.info("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
-                long windowStart = startTime.toEpochMilli();
-                long windowEnd = endTime.toEpochMilli();
-                Map<String, List<String>> streamDataMap = retailPriceFullDocEventPullQuery.getRetailPriceFullDocEvents(windowStart, windowEnd);
+                Map<String, List<String>> streamDataMap = priceFullDocEventPullQuery.getRetailPriceFullDocEvents(mdInterface.getInterfaceName());
                 priceQueryResultSetListRecon.stream().forEach(eventCandidate -> {
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
                     List<String> filteredProducts = new ArrayList<>();
