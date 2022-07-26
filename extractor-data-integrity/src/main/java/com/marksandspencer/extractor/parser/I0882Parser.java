@@ -107,11 +107,11 @@ public class I0882Parser {
 				dataIntegrityResult.setEndTime(endTime);
 				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
 				dataIntegrityResult.setOffset(MDC.get("offset"));
-				if(!CollectionUtils.isEmpty(dataIntegrityResult.getMissingIdocsInEs())) {
-					logger.warn("Missing Price IDocs: "+ sourceTransactionId);
+				if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingIdocsInEs())) {
+					logger.warn("Missing Price IDocs: " + sourceTransactionId);
 				}
-				if(shouldEnableEventStreamRecon & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingEventsinEs())) {
-					logger.warn("Price Events Missing: "+ sourceTransactionId);
+				if (shouldEnableEventStreamRecon & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingEventsinEs())) {
+					logger.warn("Price Events Missing: " + sourceTransactionId);
 				}
 				logger.info("DataIntegrityResult Created");
 			} else {

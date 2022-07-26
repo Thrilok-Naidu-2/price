@@ -47,9 +47,9 @@ public class PriceFullDocEventPullQuery {
 
     public Map<String, List<String>> getRetailPriceFullDocEvents(String interfaceName) {
 
-        long startTime = Instant.now().minus(eventWindowInHours, ChronoUnit.HOURS).toEpochMilli();// parameterise hours
+        long startTime = Instant.now().minus(eventWindowInHours, ChronoUnit.HOURS).toEpochMilli();
         String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1)
-                .append(InterfaceType.I0036.value().equals(interfaceName) ? i0036EventStream : i0020i0165EventStream) // parameterise stream names
+                .append(InterfaceType.I0036.value().equals(interfaceName) ? i0036EventStream : i0020i0165EventStream)
                 .append(PULL_QUERY_SQL_2).append(startTime)
                 .append(PULL_QUERY_SQL_3).toString();
         Map<String, List<String>> streamDataMap = new HashMap<>();
