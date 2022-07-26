@@ -69,9 +69,6 @@
                             <Z1MD_ARTICLES>
                                 <ARTICLENUMBER>000000000020001212</ARTICLENUMBER>
                             </Z1MD_ARTICLES>
-                            <Z1MD_ARTICLES>
-                                <ARTICLENUMBER>000000000020059674</ARTICLENUMBER>
-                            </Z1MD_ARTICLES>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
                             <IDOC_NO>0000001261206888</IDOC_NO>
@@ -86,9 +83,6 @@
                             </Z1MD_ARTICLES>
                             <Z1MD_ARTICLES>
                                 <ARTICLENUMBER>000000000020001212</ARTICLENUMBER>
-                            </Z1MD_ARTICLES>
-                            <Z1MD_ARTICLES>
-                                <ARTICLENUMBER>000000000020059674</ARTICLENUMBER>
                             </Z1MD_ARTICLES>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_PRICE_STATS SEGMENT="1">

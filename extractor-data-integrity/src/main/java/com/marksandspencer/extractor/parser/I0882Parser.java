@@ -42,6 +42,9 @@ public class I0882Parser {
 	@Value("${price.manifest.shouldProcessXmlMessages}")
 	private boolean shouldProcessXmlMessages;
 
+	@Value("${price.dataintegrity.shouldEnableEventStreamRecon:false}")
+	private boolean shouldEnableEventStreamRecon;
+
 	@Autowired
 	@Qualifier("PriceDataIntegrityProcessor")
 	DataIntegrityProcessor priceDataIntegrityProcessor;
@@ -104,6 +107,12 @@ public class I0882Parser {
 				dataIntegrityResult.setEndTime(endTime);
 				dataIntegrityResult.setLastUpdatedSource(getLastUpdatedSource(message));
 				dataIntegrityResult.setOffset(MDC.get("offset"));
+				if(!CollectionUtils.isEmpty(dataIntegrityResult.getMissingIdocsInEs())) {
+					logger.warn("Missing Price IDocs: "+ sourceTransactionId);
+				}
+				if(shouldEnableEventStreamRecon & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingEventsinEs())) {
+					logger.warn("Price Events Missing: "+ sourceTransactionId);
+				}
 				logger.info("DataIntegrityResult Created");
 			} else {
 				//do not save if interfacetype is not of Price, i.e. (I0020,I0165,I0036)

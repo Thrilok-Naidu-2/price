@@ -6,6 +6,7 @@ import io.confluent.ksql.api.client.Row;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
@@ -18,13 +19,9 @@ import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 @Component
-public class RetailPriceFullDocEventPullQuery {
+public class PriceFullDocEventPullQuery {
 
     public static final String PULL_QUERY_SQL_1 = "SELECT IDOC, PRODUCTID FROM ";
-
-    public static final String PULL_QUERY_SQL_RET_STREAM = " RETAIL_PRICE_FULL_DOC_EVENTS_STREAM ";
-
-    public static final String PULL_QUERY_SQL_i0036_STREAM = " STORE_PRICE_FULL_DOC_EVENTS_STREAM ";
 
     public static final String PULL_QUERY_SQL_2 = " WHERE ROWTIME > ";
 
@@ -34,6 +31,15 @@ public class RetailPriceFullDocEventPullQuery {
 
     public static final String PRODUCT_ID = "PRODUCTID";
 
+    @Value("${ksqlDB.i0020i0165EventStream}")
+    private String i0020i0165EventStream;
+
+    @Value("${ksqlDB.i0036EventStream}")
+    private String i0036EventStream;
+
+    @Value("${ksqlDB.eventWindowInHours}")
+    private int eventWindowInHours;
+
     @Autowired
     Client ksqlDbClient;
 
@@ -41,9 +47,9 @@ public class RetailPriceFullDocEventPullQuery {
 
     public Map<String, List<String>> getRetailPriceFullDocEvents(String interfaceName) {
 
-        long startTime = Instant.now().minus(12, ChronoUnit.HOURS).toEpochMilli();
+        long startTime = Instant.now().minus(eventWindowInHours, ChronoUnit.HOURS).toEpochMilli();// parameterise hours
         String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1)
-                .append(InterfaceType.I0036.value().equals(interfaceName) ? PULL_QUERY_SQL_i0036_STREAM : PULL_QUERY_SQL_RET_STREAM)
+                .append(InterfaceType.I0036.value().equals(interfaceName) ? i0036EventStream : i0020i0165EventStream) // parameterise stream names
                 .append(PULL_QUERY_SQL_2).append(startTime)
                 .append(PULL_QUERY_SQL_3).toString();
         Map<String, List<String>> streamDataMap = new HashMap<>();

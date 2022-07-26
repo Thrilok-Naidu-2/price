@@ -63,7 +63,9 @@ ksqlDB:
   port: 443
   executeQuery:
     maxResultRows: 1000000
-
+  i0020i0165EventStream: RETAIL_PRICE_FULL_DOC_EVENTS_STREAM
+  i0036EventStream: STORE_PRICE_FULL_DOC_EVENTS_STREAM
+  eventWindowInHours: 12
 server:
   port: 8080
 
@@ -104,7 +106,11 @@ spring:
       port: 27017
 security:
   azureConn: true
-
+price:
+  dataintegrity:
+    shouldEnableEventStreamRecon: true
+ksqlDB:
+  eventWindowInHours: 1
 mocked:
   data: false
 
