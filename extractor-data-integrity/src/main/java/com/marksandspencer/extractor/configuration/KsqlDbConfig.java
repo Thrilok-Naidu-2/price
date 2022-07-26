@@ -29,7 +29,6 @@ public class KsqlDbConfig {
     @Autowired
     Client client;
 
-  //  @Profile("!acceptanceTest")
     @Bean
     public Client ksqlDbClient() {
 
@@ -43,15 +42,4 @@ public class KsqlDbConfig {
         Client client = Client.create(options);
         return client;
     }
-
-    /*@Profile("acceptanceTest")
-    @Bean
-    public Client testClient() {
-        ClientOptions options = ClientOptions.create()
-                .setHost("localhost")
-                .setPort(8088);
-        client = Client.create(options);
-        return client;
-    }
-*/
 }
