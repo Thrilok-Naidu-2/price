@@ -111,7 +111,7 @@ public class I0882Parser {
 					logger.warn("Missing Price IDocs: " + sourceTransactionId);
 				}
 				if (shouldEnableEventStreamRecon & !CollectionUtils.isEmpty(dataIntegrityResult.getMissingEventsinEs())) {
-					logger.warn("Price Events Missing: " + sourceTransactionId);
+					logger.warn("Missing Price Events : " + sourceTransactionId);
 				}
 				logger.info("DataIntegrityResult Created");
 			} else {
