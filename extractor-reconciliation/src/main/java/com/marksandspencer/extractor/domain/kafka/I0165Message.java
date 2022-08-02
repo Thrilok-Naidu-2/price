@@ -46,8 +46,7 @@ public class I0165Message implements PriceMessage {
 		private String assortmentListChangeIndicator;
 
 		public String getSiteNo() {
-			return siteNo;
-		}
+			return siteNo; }
 
 		public void setSiteNo(final String siteNo) {
 			this.siteNo = siteNo;
@@ -144,6 +143,9 @@ public class I0165Message implements PriceMessage {
 		@XStreamAlias("ReceiverPartnerNum")
 		private String receiverPartnerNum;
 
+		@XStreamAlias("IDocNum")
+		private String idocNum;
+
 		public void setReceiverPartnerNum(final String receiverPartnerNum) {
 			this.receiverPartnerNum = receiverPartnerNum;
 		}
@@ -167,7 +169,7 @@ public class I0165Message implements PriceMessage {
 	}
 
 	public String getIdocNumber() {
-		return null;
+		return header.getIntegrationExtension().getIdocNum();
 
 	}
 }
