@@ -73,7 +73,7 @@ processing:
     estimatedTimeToCreateInSec: 300
     extractInterval:  4
     sizeTolerance: 100000
-    maxHeartbeatAgeInSec: 120
+    maxHeartbeatAgeInSec: 300
     priceListByStartDateExtractInterval: 1
     maximumDays: 14
     extractIntervalMap:
