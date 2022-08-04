@@ -1,3 +1,4 @@
+//DDL for streams that were created for price event recon
 CREATE STREAM PRICE_EVENTS (
     id VARCHAR,
     idoc VARCHAR,
