@@ -24,6 +24,12 @@ locals {
       threshold = 1
       threshold_duration = 600
     }
+    "Low replicas for Dataextract" = {
+      title = "Low replicas for Dataextract"
+      query = "FROM K8sReplicasetSample SELECT Latest(podsDesired)-Latest(podsReady) where ${local.filter_replicaset} SINCE 1 day ago TIMESERIES"
+      threshold = 1
+      threshold_duration = 120
+    }
   }
 
 }
