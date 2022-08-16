@@ -39,7 +39,7 @@ public class PriceHierarchyFactory {
 		final PriceHierarchy priceHierarchy = buildPriceHierarchy(pricesByUnitOfPrice);
 		priceHierarchy.setNodeId(nodeId);
 		priceHierarchy.setLastUpdated(lastUpdated);
-	//	priceHierarchy.setLastUpdatedEs(Instant.now());
+		priceHierarchy.setLastUpdatedEs(Instant.now());
 		priceHierarchy.setLevel(level);
 		return priceHierarchy;
 	}
