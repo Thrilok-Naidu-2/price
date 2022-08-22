@@ -151,10 +151,14 @@ public class EventCreationHandler {
                 com.marksandspencer.extractor.domain.event.PriceByCurrency updatedPriceByCurrency = new com.marksandspencer.extractor.domain.event.PriceByCurrency();
                 updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
                 List<PriceInfo> rawPriceInfos = priceByCurrency.getPriceInfoList();
+                List<PriceInfo> deactivatedTprList = priceByCurrency.getDeactivatedTprList();
+
                 if (!rawPriceInfos.isEmpty()) {
                     int size = rawPriceInfos.size();
                     PriceInfo lastPriceInfo = rawPriceInfos.get(size - 1);
                     triggeredIdoc = lastPriceInfo.getReconciliationData().getIdocNumber();
+
+
                     List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
 
                     for (PriceInfo priceInfo : rawPriceInfos) {
@@ -178,10 +182,16 @@ public class EventCreationHandler {
 
                     }
                     updatedPriceByCurrency.setPriceInfoList(priceInfos);
+                } else {
+                    if (!deactivatedTprList.isEmpty()) {
+
+                        PriceInfo lastDeactivatedTpr = deactivatedTprList.get(deactivatedTprList.size() - 1);
+                        triggeredIdoc = lastDeactivatedTpr.getReconciliationData().getIdocNumber();
+
+                    }
                 }
 
                 List<com.marksandspencer.extractor.domain.event.PriceInfo> deactivatedTprs = new ArrayList<>();
-                List<PriceInfo> deactivatedTprList = priceByCurrency.getDeactivatedTprList();
                 if (deactivatedTprList != null) {
                     for (PriceInfo priceInfo : priceByCurrency.getDeactivatedTprList()) {
                         com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
@@ -194,6 +204,7 @@ public class EventCreationHandler {
                         updatedPriceInfo.setPromotionDescription(priceInfo.getPromotionDescription());
                         updatedPriceInfo.setTprType(priceInfo.getTprType());
                         updatedPriceInfo.setTprDescription(priceInfo.getTprDescription());
+
                         deactivatedTprs.add(updatedPriceInfo);
 
                     }
