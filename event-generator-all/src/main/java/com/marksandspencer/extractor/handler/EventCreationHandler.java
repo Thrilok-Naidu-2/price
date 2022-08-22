@@ -180,10 +180,8 @@ public class EventCreationHandler {
                     updatedPriceByCurrency.setPriceInfoList(priceInfos);
                 } else {
                     if (!deactivatedTprList.isEmpty()) {
-
                         PriceInfo lastDeactivatedTpr = deactivatedTprList.get(deactivatedTprList.size() - 1);
                         triggeredIdoc = lastDeactivatedTpr.getReconciliationData().getIdocNumber();
-
                     }
                 }
 
