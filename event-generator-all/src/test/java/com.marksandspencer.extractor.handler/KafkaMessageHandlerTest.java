@@ -1,9 +1,10 @@
 package com.marksandspencer.extractor.handler;
 
 
+import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
-import factory.PriceFactory;
+import com.marksandspencer.extractor.factory.PriceFactory;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +19,7 @@ public class KafkaMessageHandlerTest {
 
     private final KafkaMessageParser kafkaMessageParser = mock(KafkaMessageParser.class);
 
-    private static final RawPriceEvent RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
+    private static final RawPriceEvent RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
 
     private final EventCreationHandler eventCreationHandler = mock(EventCreationHandler.class);
 

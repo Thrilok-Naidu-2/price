@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.configuration.MessageFilteringConfig;
 import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
 import com.marksandspencer.extractor.processor.ProcessorUtils;
-import factory.PriceFactory;
+import com.marksandspencer.extractor.factory.PriceFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -44,7 +44,7 @@ public class ProcessorUtilsTest {
 
     @Test
     public void shouldNotProcessExcludedPriceLists() {
-        PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.ORGANISATION, "1000");
+        PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.ORGANISATION, "1000", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy);
         logger.info("shouldProcessMEssage" + shouldProcessMessage);
         assertFalse(shouldProcessMessage);
@@ -52,7 +52,7 @@ public class ProcessorUtilsTest {
 
     @Test
     public void shouldProcessOtherRandomPriceLists() {
-        PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.PRICELIST, "01");
+        PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.PRICELIST, "01", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy);
         assertTrue(shouldProcessMessage);
     }
