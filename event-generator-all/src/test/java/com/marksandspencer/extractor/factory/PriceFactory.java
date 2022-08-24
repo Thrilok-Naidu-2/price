@@ -1,4 +1,4 @@
-package factory;
+package com.marksandspencer.extractor.factory;
 
 
 import com.marksandspencer.extractor.domain.PriceEnums;
@@ -41,12 +41,14 @@ public class PriceFactory {
 
     private static final String TYPE = "enterpriseservices.price.all";
 
-    public static final Instant LAST_UPDATED = InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z");
+    public static final String CREATED_TIMESTAMP = "2021-04-01T07:01:13Z";
+
+    public static final Instant LAST_UPDATED = InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP);
 
     public static final PriceEnums.Level ORGANISATION = PriceEnums.Level.ORGANISATION;
 
 
-    public static RawPriceEvent buildRawPriceEvent() {
+    public static RawPriceEvent buildRawPriceEvent(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
         RawPriceEvent rawPriceEvent = new RawPriceEvent();
         RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
         RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
@@ -57,7 +59,7 @@ public class PriceFactory {
         documentKey.setId(DEFAULT_PRODUCT_ID);
         rawPriceEvent.setDocumentKey(documentKey);
 
-        Price fullDocument = buildFullDocument();
+        Price fullDocument = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr);
         rawPriceEvent.setFullDocument(fullDocument);
 
         RawPriceEvent.IdData idData = new RawPriceEvent.IdData();
@@ -67,19 +69,19 @@ public class PriceFactory {
         return rawPriceEvent;
     }
 
-    private static Price buildFullDocument() {
+    private static Price buildFullDocument(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
         final Price price = new Price();
-        price.setCreatedTimeStamp(InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z"));
+        price.setCreatedTimeStamp(InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP));
         price.setId(DEFAULT_PRODUCT_ID);
         price.setLastUpdatedNodeId("1000");
         List<PriceHierarchy> priceHierarchies = new ArrayList<>();
-        PriceHierarchy priceHierarchy = getPriceHierarchy(ORGANISATION, "1000");
+        PriceHierarchy priceHierarchy = getPriceHierarchy(ORGANISATION, "1000", conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr);
         priceHierarchies.add(priceHierarchy);
         price.setPriceHierarchies(priceHierarchies);
         return price;
     }
 
-    public static PriceHierarchy getPriceHierarchy(PriceEnums.Level level, String nodeId) {
+    public static PriceHierarchy getPriceHierarchy(PriceEnums.Level level, String nodeId, PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
         PriceHierarchy priceHierarchy = new PriceHierarchy();
         priceHierarchy.setLastUpdated(LAST_UPDATED);
         priceHierarchy.setLevel(level);
@@ -93,20 +95,31 @@ public class PriceFactory {
         priceByCurrency.setCurrency("GBP");
         PriceInfo priceInfo = new PriceInfo();
         priceInfo.setAmount("10.00");
-        priceInfo.setConditionType(PriceEnums.ConditionType.RETAIL);
-        priceInfo.setConditionTypeSap(PriceEnums.ConditionTypeSap.VKP0);
+        priceInfo.setConditionType(conditionType);
+        priceInfo.setConditionTypeSap(conditionTypeSap);
         priceInfo.setUnitQty(1);
         priceInfo.setValidFrom(LocalDate.parse("2020-04-01"));
         priceInfo.setValidTo(LocalDate.parse("9999-12-31"));
         ReconciliationData reconciliationData = new ReconciliationData();
-        reconciliationData.setLastUpdated(InstantUtils.fromIsoDateTime("2021-04-01T07:01:13Z"));
+        reconciliationData.setLastUpdated(InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP));
         reconciliationData.setIdocNumber(IDOC_NO);
         priceInfo.setReconciliationData(reconciliationData);
         List<PriceInfo> priceInfos = new ArrayList<>();
         priceInfos.add(priceInfo);
-        priceByCurrency.setVkp0PriceInfoList(priceInfos);
-        priceByCurrency.setPriceInfoList(priceInfos);
-        priceByCurrency.setDeactivatedTprList(new ArrayList<>());
+        if (isPriceInfo) {
+            priceByCurrency.setVkp0PriceInfoList(priceInfos);
+            priceByCurrency.setPriceInfoList(priceInfos);
+        } else {
+            priceByCurrency.setPriceInfoList(new ArrayList<>());
+        }
+
+        if (isDeactivatedTpr) {
+            priceByCurrency.setDeactivatedTprList(priceInfos);
+
+        } else {
+            priceByCurrency.setDeactivatedTprList(new ArrayList<>());
+
+        }
         priceByCurrencies.add(priceByCurrency);
 
         priceByUnitOfPrice.setPriceByCurrency(priceByCurrencies);
@@ -114,6 +127,7 @@ public class PriceFactory {
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPrices);
         return priceHierarchy;
     }
+
 
     public static PriceEvent buildPriceEvent() {
         PriceEvent priceEvent = new PriceEvent();
@@ -131,3 +145,4 @@ public class PriceFactory {
         return priceEvent;
     }
 }
+

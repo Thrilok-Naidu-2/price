@@ -1,10 +1,11 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import com.marksandspencer.extractor.processor.ProcessorUtils;
-import factory.PriceFactory;
+import com.marksandspencer.extractor.factory.PriceFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -41,6 +42,8 @@ public class EventCreationHandlerTest {
 
     private static RawPriceEvent RAW_PRICE_EVENT = new RawPriceEvent();
 
+    private static RawPriceEvent RAW_PRICE_EVENT_WITHOUT_PRICEINFO = new RawPriceEvent();
+
     private static final PriceEvent PRICE_EVENT = PriceFactory.buildPriceEvent();
 
     private static final String DEFAULT_PRODUCT_ID = "000000000060194916";
@@ -71,7 +74,8 @@ public class EventCreationHandlerTest {
     @BeforeEach
     public void setUp() {
         when(processorUtils.isPriceListNotToExclude(any())).thenReturn(true);
-        RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent();
+        RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
+        RAW_PRICE_EVENT_WITHOUT_PRICEINFO = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKA0, false, true);
 
     }
 
@@ -80,6 +84,16 @@ public class EventCreationHandlerTest {
     public void testIfPriceEventIsBuiltFromRawEvent() throws Exception {
         eventCreationHandler.process(RAW_PRICE_EVENT);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
+    }
+
+    @Test
+    public void testIfIdocIsSetWhenOnlyDeactTprsExist() throws Exception {
+        final List<PriceEvent> priceEvents = eventCreationHandler.buildEvents(RAW_PRICE_EVENT_WITHOUT_PRICEINFO);
+        PriceEvent priceEvent = priceEvents.get(0);
+        assertEquals(ID + "-" + NODE_ID, priceEvent.getId());
+        assertNotNull(priceEvent.getData());
+        assertEquals(DEFAULT_PRODUCT_ID, priceEvent.getData().getProductId());
+        assertEquals(IDOC_NO, priceEvent.getIdoc());
     }
 
     @Test

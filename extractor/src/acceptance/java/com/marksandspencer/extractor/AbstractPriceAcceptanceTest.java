@@ -38,6 +38,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -47,6 +48,7 @@ import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
 import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
@@ -256,6 +258,7 @@ public abstract class AbstractPriceAcceptanceTest {
 
         final Diff diff = javers.compare(expectedPrice, actualPrice);
         assertThat(diff.getChanges()).hasSize(0);
+        assertThat(expectedPrice.getPriceHierarchies().get(0).getLastUpdatedEs()).isCloseTo(actualPrice.getPriceHierarchies().get(0).getLastUpdatedEs(), within(15, ChronoUnit.MINUTES));
     }
 
     private void assertFilteredEventsHaveSameData(final FilteredPriceEvents expectedPrice, final FilteredPriceEvents actualPrice) {

@@ -39,7 +39,7 @@ public class PriceHierarchyFactory {
 		final PriceHierarchy priceHierarchy = buildPriceHierarchy(pricesByUnitOfPrice);
 		priceHierarchy.setNodeId(nodeId);
 		priceHierarchy.setLastUpdated(lastUpdated);
-	//	priceHierarchy.setLastUpdatedEs(Instant.now());
+		priceHierarchy.setLastUpdatedEs(Instant.now());
 		priceHierarchy.setLevel(level);
 		return priceHierarchy;
 	}
@@ -57,6 +57,7 @@ public class PriceHierarchyFactory {
 		priceHierarchy.setLastUpdated(lastUpdated);
 		priceHierarchy.setLevel(PriceEnums.Level.STORE);
 		priceHierarchy.setSapSiteCode(nodeId);
+		priceHierarchy.setLastUpdatedEs(Instant.now());
 		return priceHierarchy;
 	}
 
@@ -66,6 +67,7 @@ public class PriceHierarchyFactory {
 		final PriceHierarchy storePriceHierarchy =  buildPriceHierarchy(hierarchyType, lastUpdated, PriceEnums.Level.STORE, priceByUnitOfPrice);
 		storePriceHierarchy.setSapSiteCode(hierarchyType);
 		storePriceHierarchy.setNodeId(gln);
+		storePriceHierarchy.setLastUpdatedEs(Instant.now());
 		return storePriceHierarchy;
 
 	}
