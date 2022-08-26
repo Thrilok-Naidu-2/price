@@ -44,7 +44,7 @@ public class KafkaMessageSender {
 			logger.info("Sending Event Message to offset: {} of partition: {} for Idoc: {} of nodeId: {} and productId: {}", messageMetaData.offset(), messageMetaData.partition(), priceEvent.getIdoc(), priceEvent.getData().getPriceHierarchy().getNodeId(),  priceEvent.getData().getProductId());
 			kafkaProducer.flush();
 		} catch (Exception exception) {
-			logger.error("Kafka processing failed: " + exception.getMessage());
+			logger.error("Kafka processing failed: " + exception.getMessage() + exception + exception.getStackTrace());
 			throw exception;
 		}
 		return priceEvent;
