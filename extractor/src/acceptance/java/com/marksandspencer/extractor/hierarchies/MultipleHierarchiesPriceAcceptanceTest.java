@@ -20,6 +20,8 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
     private static final String FILENAME_PRICES_STORE = "sample-price-store.xml";
 
+    private static final String FILENAME_PRICES_ORGANISATION_2017_WITHOUT_ASSORTMENTLISTTYPE_FIELD = "sample-price-organisation-2017-without-assortmentlisttype.xml";
+
     @Test
     public void shouldSavePrice_PriceListOrganisation() throws Exception {
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST);
@@ -65,5 +67,21 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
         assertActualIsExpected();
     }
+
+
+    @Test
+    public void shouldUpdateAssortmentListTypeWhenFieldDoesntExists() throws Exception {
+
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_2017_WITHOUT_ASSORTMENTLISTTYPE_FIELD);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_2018);
+        processMessages();
+
+        expect(MultipleHierarchyPriceFactory.getPriceListAndMultipleOrganisationPrices());
+
+        assertActualIsExpected();
+
+    }
+
+
 
 }
