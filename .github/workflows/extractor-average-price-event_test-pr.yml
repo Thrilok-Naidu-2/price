@@ -3,8 +3,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'extractor-data-integrity/**'
-      - '!extractor-data-integrity/deployed-versions/**'
+      - 'extractor-average-price-event/**'
+      - '!extractor-average-price-event/deployed-versions/**'
 
 env:
   SERVICE_NAME: price

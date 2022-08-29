@@ -3,8 +3,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'extractor-reconciliation/**'
-      - '!extractor-reconciliation/deployed-versions/**'
+      - 'extractor-update-event/**'
+      - '!extractor-update-event/deployed-versions/**'
 
 env:
   SERVICE_NAME: price
