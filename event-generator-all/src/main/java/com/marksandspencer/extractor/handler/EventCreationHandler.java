@@ -71,7 +71,9 @@ public class EventCreationHandler {
                 logger.info("Sending Price Event to Kafka :" + priceEvent.toString());
                 kafkaMessageSender.sendMessage(priceEvent);
             } catch (Exception e) {
-                logger.error("Error occurred while sending Price Status Event.");
+                logger.error("Error occurred while sending Price Status Event." + e.getStackTrace());
+                logger.error("Error occurred while sending Price Status Event e obj." + e);
+
             }
         } else {
             logger.info("No event generated as the node does not have any updates");
