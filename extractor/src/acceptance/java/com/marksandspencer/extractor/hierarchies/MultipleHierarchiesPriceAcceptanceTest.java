@@ -73,6 +73,7 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
     public void shouldUpdateAssortmentListTypeWhenFieldDoesntExists() throws Exception {
 
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_2017_WITHOUT_ASSORTMENTLISTTYPE_FIELD);
+        addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_PRICELIST_2019);
         addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_2018);
         processMessages();
 
