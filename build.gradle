@@ -154,6 +154,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
         container {
             user = '5128'
             workingDirectory = '/home/mns'
+            labels = ["org.opencontainers.image.source" : "https://github.com/digitalinnovation/price-service"]
             jvmFlags = [
                     '-javaagent:/app/libs/newrelic-agent-' + newrelicVersion + '.jar'
             ]
