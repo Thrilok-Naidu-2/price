@@ -155,6 +155,7 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 			update.set("createdTimeStamp", price.getCreatedTimeStamp());
 			update.set("lastUpdatedNodeId", price.getLastUpdatedNodeId());
 			priceHierarchyList.get(0).setLastUpdatedEs(Instant.now());
+			update.set("assortmentListType", price.getAssortmentListType());
 			update.set("priceHierarchies.$[myRec]", priceHierarchyList.get(0));
 			update.filterArray("myRec.nodeId", nodeId);
 
