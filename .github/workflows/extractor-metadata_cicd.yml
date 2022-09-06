@@ -2,7 +2,7 @@ name: price-service-extractor-metadata-cicd
 on:
   push:
     branches:
-      - master
+      - MFS-6377
     paths:
       - 'extractor-metadata/**'
       - '!extractor-metadata/deployed-versions/**'
