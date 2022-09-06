@@ -101,6 +101,7 @@ public class PriceArranger {
             promotionsMatchingWithHighPriorityList.addAll(pastAndCurrentPromotionsInLowPriorityList);
 
             final List<PriceInfo> mergedLowPriorityPriceInfoList = getDifferenceOfPriceInfoListsByValidityDates(promotionsMatchingWithHighPriorityList, actualHighPriorityList, shouldKeepFutureTimeSlots);
+
             mergedPriceInfoList.addAll(mergedLowPriorityPriceInfoList);
             Collections.sort(mergedPriceInfoList, (o1, o2) -> o1.getValidFrom().isBefore(o2.getValidFrom()) ? -1 : (o1.getValidFrom().isAfter(o2.getValidFrom())) ? 1 : 0);
         } else {
@@ -118,6 +119,8 @@ public class PriceArranger {
     private List<PriceInfo> getDifferenceOfPriceInfoListsByValidityDates(final List<PriceInfo> minuendPriceInfoList, final List<PriceInfo> subtrahendPriceInfoList, final boolean shouldKeepFutureTimeSlots) {
         final List<PeriodOfTime> unpricedTimePeriods = priceValidityDatesHandler.getTimePeriodsWithoutPrices(subtrahendPriceInfoList, shouldKeepFutureTimeSlots);
         final List<PriceInfo> mergedPriceInfoList = slotPriceInfoValidityDatesIntoTimePeriods(minuendPriceInfoList, unpricedTimePeriods);
+
+
         return mergedPriceInfoList;
     }
 
@@ -139,9 +142,9 @@ public class PriceArranger {
         if (nonOverlappingvalidFrom && nonOverlappingvalidTo) {
             return priceInfo;
         }
-        logger.info("Overlapping prices updated in db ");
-        logger.warn(OVERLAPPING_PRICES_FOUND_MESSAGE + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
-                + " " + priceInfo.getValidTo() + " ");
+//        logger.info("Overlapping prices updated in db ");
+//        logger.warn(OVERLAPPING_PRICES_FOUND_MESSAGE + priceInfo.getConditionTypeSap() + PRICE_INFO_MESSAGE + priceInfo.getValidFrom()
+//                + " " + priceInfo.getValidTo() + " ");
         return null;
     }
 
