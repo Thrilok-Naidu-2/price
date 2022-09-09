@@ -24,7 +24,7 @@ dependencies {
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
     acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
-    acceptanceTestImplementation "com.marksandspencer:common-utils:1.6.2"
+    acceptanceTestImplementation "com.marksandspencer:common-utils:1.5.1"
     
 }
 bootRun {
