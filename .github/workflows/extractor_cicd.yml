@@ -7,6 +7,7 @@ on:
       - 'extractor/**'
       - '!extractor/deployed-versions/**'
       - '!extractor/src/acceptance/**'
+      - '!extractor/src/integration/**'
       - '!extractor/src/test/**'
 
 
