@@ -65,7 +65,7 @@ public class PriceFullDocEventPullQuery {
                                                     obj1 -> obj1.getString(PRODUCT_ID),
                                                     Collectors
                                                             .toList())));
-        } catch (ExecutionException | InterruptedException e) {
+        } catch (Exception e) {
             logger.error("Event recon failed", e);
         }
         logger.info("streamDataMap size:" + streamDataMap.size());
