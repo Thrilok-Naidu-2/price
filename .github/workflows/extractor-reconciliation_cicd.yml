@@ -6,8 +6,7 @@ on:
     paths:
       - 'extractor-reconciliation/**'
       - '!extractor-reconciliation/deployed-versions/**'
-      - '!extractor-reconciliation/acceptance/**'
-      - '!extractor-reconciliation/src/test/**'
+      - '!extractor-reconciliation/src/acceptance/**'
 
 
 env:
