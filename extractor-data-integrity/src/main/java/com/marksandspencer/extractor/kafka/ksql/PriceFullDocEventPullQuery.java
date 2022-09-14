@@ -15,7 +15,6 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 @Component
@@ -65,7 +64,7 @@ public class PriceFullDocEventPullQuery {
                                                     obj1 -> obj1.getString(PRODUCT_ID),
                                                     Collectors
                                                             .toList())));
-        } catch (ExecutionException | InterruptedException e) {
+        } catch (Exception e) {
             logger.error("Event recon failed", e);
         }
         logger.info("streamDataMap size:" + streamDataMap.size());

@@ -5,6 +5,6 @@
 # trigger_count=0
 #
 # Previous tag:
-# 2.0.26
+# 2.0.27
 # Deploy tag:
-2.0.27
+2.0.28

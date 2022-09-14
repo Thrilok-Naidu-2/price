@@ -64,7 +64,7 @@ ksqlDB:
   executeQuery:
     maxResultRows: 1000000
   i0020i0165EventStream: RETAIL_PRICE_FULL_DOC_EVENTS_STREAM
-  i0036EventStream: STORE_PRICE_FULL_DOC_EVENTS_STREAM
+  i0036EventStream: WHOLESALE_PRICE_FULL_DOC_EVENTS_STREAM
   eventWindowInHours: 12
 server:
   port: 8080
