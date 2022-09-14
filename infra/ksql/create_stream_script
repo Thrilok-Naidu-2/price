@@ -43,7 +43,7 @@ CREATE STREAM WHOLESALE_PRICE_EVENTS (
  FROM WHOLESALE_PRICE_EVENTS PE
  EMIT CHANGES;
  //Above stream got created in prod with
-//WITH (KAFKA_TOPIC='pksqlc-pjrx2WHOLESALE_PRICE_FULL_DOC_EVENTS_STREAM', PARTITIONS=1, REPLICAS=3) 
+//WITH 
 //to reduce the volume of data in the stream the retention period of this topic needs to be reduced.
 
  
