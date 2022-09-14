@@ -251,3 +251,4 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","webservic
     acceptanceTest.finalizedBy(cleanDerefFiles)
     jar.dependsOn derefSchema
 }
+
