@@ -8,7 +8,7 @@ repositories {
             username repoManagerUsername
             password repoManagerUsername
         }
-        url "${repoManagerUrl}/repository/maven-public/"
+        url "${repoManagerUrl}/DigitalInnovation/service-whisks/"
     }
 }
 
