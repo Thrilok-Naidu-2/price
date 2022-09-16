@@ -9,7 +9,7 @@ on:
 
 env:
   SERVICE_NAME: price
-  APP_NAME: mongowatcher
+  APP_NAME: mongowatcher-i0020-retail
   APP_TYPE: mongowatcher
   TAG_PREFIX: MONGOWATCHER
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_MONGOWATCHER}}
