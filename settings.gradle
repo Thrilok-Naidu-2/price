@@ -2,10 +2,28 @@ pluginManagement {
     repositories {
         maven {
             credentials {
-                username nexusUsername
-                password nexusPassword
+                username repoManagerUsername
+                password repoManagerPassword
             }
-            url "${nexusUrl}/repository/maven-public/"
+            url "${repoManagerUrl}/DigitalInnovation/mands-gradle-integration-test"
+        }
+
+        maven {
+            credentials {
+                username repoManagerUsername
+                password repoManagerPassword
+            }
+            url "${repoManagerUrl}/DigitalInnovation/mands-gradle-acceptance-test"
+        }
+        maven {
+            credentials {
+                username repoManagerUsername
+                password repoManagerPassword
+            }
+            url "${repoManagerUrl}/DigitalInnovation/mands-gradle-backward-compatibility-test"
+        }
+        maven {
+            url "https://plugins.gradle.org/m2/"
         }
     }
 }
@@ -22,5 +40,3 @@ include 'extractor-reconciliation'
 include 'extractor-metadata'
 include 'event-generator-all'
 rootProject.name = 'price-service'
-
-
