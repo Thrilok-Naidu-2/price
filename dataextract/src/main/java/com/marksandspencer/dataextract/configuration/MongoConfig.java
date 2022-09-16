@@ -8,6 +8,7 @@ import com.mongodb.client.MongoClients;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import static com.marksandspencer.dataextract.configuration.DatabaseConfig.READ_WRITE_CONCERN;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Configuration
@@ -16,7 +17,7 @@ public class MongoConfig {
     @Bean
     public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
         return MongoClientSettings
-                .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+                .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri() + "&" + READ_WRITE_CONCERN))
                 .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
                 .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
                         databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))

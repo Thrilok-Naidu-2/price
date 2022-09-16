@@ -5,10 +5,10 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.ContainerResource;
-import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
+import com.marksandspencer.utils.serverless.domain.SecurityContext;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
-import io.kubernetes.client.openapi.models.V1PodSecurityContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -162,7 +162,7 @@ public class ParallelDataextractServiceTest {
         when(statusHelper.setExtractionStatusByUrl(any(), any(), anyString(), any())).thenReturn(dataExtractStatus);
         when(statusHelper.setExtractionStatusByUrl(any(), any(), any(DataExtractStatus.class), any())).thenReturn(dataExtractStatus);
         dataExtractStatus.setId(statusId);
-        when(dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), transactionId)).thenReturn(new DataExtractVariables());
+        when(dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), X_TRANSACTION_ID, transactionId)).thenReturn(new DynamicPodAppProperties());
     }
 
     private void mockKubernetesParameters() {
@@ -174,7 +174,7 @@ public class ParallelDataextractServiceTest {
         when(kubernetesParameters.getConfigFileLocation()).thenReturn("");
         when(kubernetesParameters.getResourceRequest()).thenReturn(new ContainerResource("", ""));
         when(kubernetesParameters.getResourceLimit()).thenReturn(new ContainerResource("", ""));
-        when(kubernetesParameters.getV1PodSecurityContext()).thenReturn(new V1PodSecurityContext());
+        when(kubernetesParameters.getSecurityContext()).thenReturn(new SecurityContext());
 
 
     }
@@ -199,12 +199,12 @@ public class ParallelDataextractServiceTest {
 
     private void thenAssertNewExtractIsStartedAndKubernetesContainerIsInvoked() {
         verify(statusHelper, times(1)).setExtractionStatusByUrl(any(), any(), any(String.class), any());
-        verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any());
+        verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any(), any());
     }
 
     private void thenAssertKubernetesContainerIsNotInvoked() {
         verify(statusHelper, never()).setExtractionStatusByUrl(ExtractStatus.STARTED, priceRequest.getUrl(), transactionId, statusId);
-        verify(kubernetesPodService, never()).createKubernetesPod(any(), any());
+        verify(kubernetesPodService, never()).createKubernetesPod(any(), any(), any());
         assertEquals(dataExtractStatus.getExtractStatus(), IN_PROGRESS);
     }
 
@@ -216,7 +216,7 @@ public class ParallelDataextractServiceTest {
 
     private void thenAssertExtractIsRestarted() {
         verify(statusHelper, times(1)).setExtractionStatusByUrl(any(), any(), any(DataExtractStatus.class), any());
-        verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any());
+        verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any(), any());
         assertEquals(dataExtractStatus.getExtractStatus(), RESTARTED);
     }
 
