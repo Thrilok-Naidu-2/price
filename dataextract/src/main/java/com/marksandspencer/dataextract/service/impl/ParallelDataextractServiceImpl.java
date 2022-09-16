@@ -2,21 +2,22 @@ package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.helper.DataExtractDynamicPodMonitor;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
-import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 
-import java.time.Instant;
+import java.util.Arrays;
 import java.util.concurrent.Executor;
-import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
@@ -94,26 +95,12 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
 
     public void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
-        logger.info("Starting azure client");
-        DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
+        DynamicPodAppProperties dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), appUuidKey, dataExtractStatus.getTransactionId());
         KubernetesParameters customisedKubeParameters = getCustomisedKubeParameter(priceRequest);
-        kubernetesPodService.createKubernetesPod(dataExtractVariables, customisedKubeParameters);
-        executor.execute(() -> {
-            try {
-                logger.info("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
-                TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
-                logger.info("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
-            } catch (InterruptedException exception) {
-                logger.error("Exception while waiting for " + exception.getMessage(), exception);
-                Thread.currentThread().interrupt();
-            }
-            DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
-            if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
-                statusHelper.logErrorMessage("DataExtract pod is not responding", dataExtractStatus);
-            } else {
-                logger.info("DataExtract pods is Running");
-            }
-        });
+        kubernetesPodService.createKubernetesPod(dataExtractVariables, customisedKubeParameters, Arrays.asList(this.appUuidKey));
+        var dataExtractDynamicPodMonitor = new DataExtractDynamicPodMonitor(
+                statusHelper, dataExtractStatus, dataExtractStatusCheckInterval, appUuidKey, MDC.get(appUuidKey));
+        executor.execute(dataExtractDynamicPodMonitor);
     }
 
     private KubernetesParameters getCustomisedKubeParameter(PriceRequest priceRequest) {
@@ -125,7 +112,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
                 this.kubernetesParameters.getConfigFileLocation(),
                 this.kubernetesParameters.getResourceRequest(),
                 this.kubernetesParameters.getResourceLimit(),
-                this.kubernetesParameters.getV1PodSecurityContext());
+                this.kubernetesParameters.getSecurityContext());
     }
 
 }
