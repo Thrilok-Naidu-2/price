@@ -1,0 +1,309 @@
+name: price-service-event-generator-all-cicd
+on:
+  push:
+    branches:
+      - MFS-6377-1
+    paths:
+      - 'event-generator-all/**'
+      - '!event-generator-all/deployed-versions/**'
+      - '!event-generator-all/src/acceptance/**'
+      - '!event-generator-all/src/test/**'
+
+
+env:
+  APP_NAME: event-generator-all
+  APP_TYPE: extractor
+  SERVICE_NAME: price
+  TAG_PREFIX: EVENT-GENERATOR-ALL
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EVENT_GENERATOR_ALL}}
+jobs:
+  initialize:
+    runs-on: ubuntu-latest
+    outputs:
+      CURRENT_VERSION: ${{steps.get-current-version.outputs.current_version}}
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          ref: refs/heads/version-${{env.APP_NAME}}
+          token: ${{secrets.PAT_GITHUB}}
+
+      - name: get current version
+        id: get-current-version
+        run: |
+          cat ./version
+          echo "::set-output name=current_version::$(cat ./version)"
+  unit-and-acceptance-test:
+    runs-on: ubuntu-latest
+    needs: [initialize]
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
+
+      - name: run Unit and Acceptance Test Prep
+        run: |
+          echo "Triggering unit and acceptance test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
+          echo ""
+          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
+          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
+          echo ""
+      - name: ========== Run Unit and Acceptance Test Using Composite workflow ==========
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
+        with:
+          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_name: gradlew
+          build_tool: gradle
+          jdk_version: 11
+          settings_file_path: .
+          settings_file_name: settings.gradle
+          build_phases: test acceptanceTest
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{secrets.ACR_PASSWORD}}
+        env:
+          ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
+          GRADLE_USER_HOME: ../git-repo/.gradle
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+      - name: get test reports if the unit or acceptance test fails
+        if: ${{ failure() }}
+        run: |
+          tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-ut-at-reports.tar git-repo/${{env.APP_NAME}}/build/reports
+      - uses: actions/upload-artifact@v2
+        if: ${{ failure() }}
+        with:
+          name: ${{env.SERVICE_NAME}}-${{env.APP_NAME}}-ut-at-reports-${{ github.workflow }}-run-no-${{ github.run_number }}
+          path: |
+            ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-ut-at-reports.tar
+  # #==========================================================================================
+
+  integration-test:
+    runs-on: ubuntu-latest
+    needs: [unit-and-acceptance-test]
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
+
+      - name: run Integration Test Prep
+        run: |
+          echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
+          echo ""
+          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
+          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
+      - name: ========== Run Integration Test Using Composite workflow ==========
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
+        with:
+          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_name: gradlew
+          build_tool: gradle
+          jdk_version: 11
+          settings_file_path: .
+          settings_file_name: settings.gradle
+          build_phases: integrationTest
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
+        env:
+          GRADLE_USER_HOME: ../git-repo/.gradle
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+
+      - name: get test reports if the integration test fails
+        if: ${{ failure() }}
+        run: |
+          tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar git-repo/${{env.APP_NAME}}/build/reports
+      - uses: actions/upload-artifact@v2
+        if: ${{ failure() }}
+        with:
+          name: ${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports-${{ github.workflow }}-run-no-${{ github.run_number }}
+          path: |
+            ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar
+  #  #==========================================================================================
+  sonar-quality-gates:
+    runs-on: ubuntu-latest
+    needs: [initialize, integration-test]
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
+      - name: ========== Run Sonar quality gates ==========
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/codequality@latest
+        with:
+          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_name: gradlew
+          build_tool: gradle
+          jdk_version: 11
+          settings_file_path: .
+          settings_file_name: settings.gradle
+          cq_host_url: https://sonarcloud.io
+          cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
+          cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
+          cq_token: ${{ secrets.SONAR_TOKEN }}
+          cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
+        env:
+          GRADLE_USER_HOME: ../git-repo/.gradle
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          APP_VERSION: ${{ github.sha }}
+          GITHUB_TOKEN: ${{secrets.SONAR_GITHUB_TOKEN }}
+  #  #==========================================================================================
+
+  build-and-push-image:
+    runs-on: ubuntu-latest
+    needs: [initialize, integration-test]
+    outputs:
+      LATEST_VERSION: ${{steps.bump-version-file.outputs.bumped_version}}
+
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          ref: refs/heads/version-${{env.APP_NAME}}
+          token: ${{secrets.PAT_GITHUB}}
+      - run: |
+          git config user.email "Y3344667@mnscorp.net"
+          git config --global user.name "Y3344667"
+      - name: Bump version
+        id: bump-version-file
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI/bump_version@main
+        with:
+          version_file: ./version
+        env:
+          GITHUB_TOKEN: ${{ secrets.PAT_GITHUB }}
+
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
+      - run: ls -lart
+      - name: ========== Build and push image to Containder Registry ==========
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
+        with:
+          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_name: gradlew
+          build_tool: gradle
+          jdk_version: 11
+          settings_file_path: .
+          settings_file_name: settings.gradle
+          build_phases: jib
+          build_arguments: -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET -Pregistry=$DOCKER_REGISTRY_URL
+          run_code_quality_analysis: false
+        env:
+          GRADLE_USER_HOME: ../git-repo/.gradle
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          DOCKER_REGISTRY_URL: ${{secrets.GH_REGISTRY_URL}}
+          DOCKER_REGISTRY_USERNAME: ${{secrets.GH_REGISTRY_USER}}
+          DOCKER_REGISTRY_PASSWORD: ${{secrets.GH_REGISTRY_PASS}}
+          APP_VERSION: ${{steps.bump-version-file.outputs.bumped_version}}
+
+      - name: Revert version bump on jib task failure
+        if: ${{ failure() }}
+        run: |
+          echo $REVERT_VERSION > ./version
+          git config user.email "Y3344667@mnscorp.net"
+          git config --global user.name "Y3344667"
+          git add ./version
+          git commit -m "Reverting version on jib task failure"
+          git push origin version-${{env.APP_NAME}}
+        env:
+          REVERT_VERSION: ${{needs.initialize.outputs.CURRENT_VERSION}}
+
+      - name: tag commit
+        run: |
+          cd git-repo
+          git config user.email "Y3344667@mnscorp.net"
+          git config --global user.name "Y3344667"
+          git tag ${{env.TAG_PREFIX}}-$APP_VERSION
+          git push origin --tags ${{env.TAG_PREFIX}}-$APP_VERSION
+        env:
+          APP_VERSION: ${{steps.bump-version-file.outputs.bumped_version}}
+
+  #  #==========================================================================================
+
+  run-app-sec-scans:
+    needs: [initialize, build-and-push-image]
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v1
+      - uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
+        with:
+          application_name: ${{env.APP_NAME}}
+          run_dependency_scan: false
+          dependency_scan_token: ${{ secrets.SNYK_TOKEN }}
+
+          run_sast_scan: false
+          sast_release_id: ${{ secrets.FOD_RELEASE_ID }}
+          sast_api_key: ${{ secrets.FOD_API_KEY}}
+
+          sast_api_secret: ${{ secrets.FOD_API_SECRET}}
+          download_sast_scan_result: true
+
+          run_container_scan: true
+          container_scan_url: https://europe-west3.cloud.twistlock.com/eu-2-143543845
+          container_scan_user: ${{secrets.PRISMA_USER}}
+          container_scan_password: ${{ secrets.PRISMA_PASSWORD }}
+          image_name: ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
+          image_tag: ${{needs.build-and-push-image.outputs.LATEST_VERSION}}
+          registry_server: ${{secrets.GH_REGISTRY_URL}}
+          registry_username: ${{secrets.GH_REGISTRY_USER}}
+          registry_password: ${{secrets.GH_REGISTRY_PASS}}
+
+  #==========================================================================================
+
+  deploy-to-kube-dev:
+    runs-on: ubuntu-latest
+    needs: [initialize, build-and-push-image]
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
+      - name: Check out git-whisks-repo repo  get:git-whisks-repo
+        uses: actions/checkout@v2
+        with:
+          repository: DigitalInnovation/service-whisks
+          path: git-whisks-repo
+          ref: refs/heads/master
+          token: ${{secrets.PAT_GITHUB}}
+      - run: ls -lart
+
+      - name: Install JAVA 11
+        uses: actions/setup-java@v2
+        with:
+          distribution: 'adopt' # See 'Supported distributions' for available options
+          java-version: '11'
+
+      - name: Install YQ
+        uses: carlosperate/download-file-action@v1
+        with:
+          file-url: 'https://github.com/mikefarah/yq/releases/download/v4.19.1/yq_linux_386.tar.gz'
+          file-name: 'yq-linux.tar.gz'
+          location: './yq_install'
+      - run: |
+          pwd
+          tar -xzf ./yq_install/yq-linux.tar.gz --directory ./yq_install
+          mv $GITHUB_WORKSPACE/yq_install/yq_linux_386 $GITHUB_WORKSPACE/yq_install/yq
+          echo "$GITHUB_WORKSPACE/yq_install" >> $GITHUB_PATH
+      - name: Install HELM V3
+        uses: carlosperate/download-file-action@v1
+        with:
+          file-url: 'https://get.helm.sh/helm-v3.2.0-linux-amd64.tar.gz'
+          location: /tmp/helm
+      - run: |
+          tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
+          && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
+          && rm -rf /tmp/helm/
+      - name: Deployment to DEV environment
+        run: |
+          echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
+          echo $APP_VERSION > /tmp/release
+          cat /tmp/release
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
+        env:
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_ESI_DEV}}
+          APP_VERSION: ${{needs.build-and-push-image.outputs.LATEST_VERSION}}
+
+
+  #==============================================END OF WORKFLOW ===================================================================#
