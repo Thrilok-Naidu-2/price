@@ -41,7 +41,7 @@
 			"type": "object",
 			"properties": {
 				"productId": {
-					"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo or I0036 AssortmentList/ArticleNo",
+					"description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. This is taken from the I0020 AssortmentList/ArticleNo or I0165 Pricing/ArticleNo",
 					"type": "string",
 					"maxLength": 18
 				},
@@ -59,7 +59,7 @@
 					"type": "object",
 					"properties": {
 						"level": {
-							"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo or I0036 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
+							"description": "Location where the price is active - store/website, PriceList or Sales Org. This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table. Z200 = organisation, Z2** is price list, no Z prefix is a store",
 							"type": "string",
 							"enum": [
 								"ORGANISATION",
@@ -69,7 +69,7 @@
 							]
 						},
 						"nodeID": {
-							"description": "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo or I0036 AssortmentList/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table and defined the appropriate ID. With no Z prefix then the siteNo is used to calculate the GLN",
+							"description": "Location where the price is active - store/website, PriceList or Sales Org.This is based on the field I0020 AssortmentList/SiteNo or I0165 Pricing/Article/SiteNo. If the SiteNo starts with a Z then it is either a price List or Organisation, and this needs to be identified by the lookup table and defined the appropriate ID. With no Z prefix then the siteNo is used to calculate the GLN",
 							"type": "string",
 							"maxLength": 13
 						},
@@ -85,7 +85,7 @@
 								"type": "object",
 								"properties": {
 									"currency": {
-										"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey or I0165 Pricing/Article/UOM/Promotion/Price/CurrencyCode or I0036 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey",
+										"description": "ISO currency definitions 3 digit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/CurrencyKey or I0165 Pricing/Article/UOM/Promotion/Price/CurrencyCode",
 										"type": "string",
 										"maxLength": 3
 									},
@@ -96,22 +96,22 @@
 											"type": "object",
 											"properties": {
 												"validFrom": {
-													"description": "Valid From Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate or I0165 Pricing/Article/UOM/Promotion/ValidFromDate or I0036 AssortmentList/UoM/UoMCondition/ValidFromDate",
+													"description": "Valid From Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate or I0165 Pricing/Article/UOM/Promotion/ValidFromDate",
 													"type": "string",
 													"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 												},
 												"validTo": {
-													"description": "Valid To Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate or I0165 Pricing/Article/UOM/Promotion/ValidToDate or I0036 AssortmentList/UoM/UoMCondition/ValidToDate",
+													"description": "Valid To Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate or I0165 Pricing/Article/UOM/Promotion/ValidToDate",
 													"type": "string",
 													"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 												},
 												"amount": {
-													"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency or I0036 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount",
+													"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency",
 													"type": "string",
 													"maxLength": 20
 												},
 												"unitQty": {
-													"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit for the currency or I0036 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity",
+													"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit for the currency",
 													"type": "integer"
 												},
 												"averageAmount": {
@@ -124,7 +124,7 @@
 													"maxLength": 13
 												},
 												"unitOfPrice": {
-													"description": "If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM or I0036 AssortmentList/UoM/UoM",
+													"description": "If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM",
 													"type": "string",
 													"enum": [
 														"KGM",
@@ -134,7 +134,7 @@
 													]
 												},
 												"markdownIndicator": {
-													"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd or I0165 Pricing/Article/UOM/Promotion/MarkdownInd or I0036 AssortmentList/UoM/UoMCondition/MarkDownInd. True implies the price is a markown",
+													"description": "Defines whether this is a markdown price used in clearance sales. This is taken from the I0020 AssortmentList/UoM/UoMCondition/MarkDownInd or I0165 Pricing/Article/UOM/Promotion/MarkdownInd. True implies the price is a markown",
 													"type": "boolean"
 												},
 												"promotion": {
@@ -154,7 +154,7 @@
 													"type": "string"
 												},
 												"conditionType": {
-													"description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType or I0165 Pricing/Article/UOM/Promotion/ConditionType or I0036 AssortmentList/UoM/UoMCondition/CondType and mapped to VKA0 is TPR, ZMSP is MinPrice and VKP0 is Retail",
+													"description": "Price condition type - Retail, TPR. This is taken from the I0020 AssortmentList/UoM/UoMCondition/CondType or I0165 Pricing/Article/UOM/Promotion/ConditionType and mapped to VKA0 is TPR, ZMSP is MinPrice and VKP0 is Retail",
 													"type": "string",
 													"enum": [
 														"Retail",
@@ -192,26 +192,26 @@
 											"type": "object",
 											"properties": {
 												"validFrom": {
-													"description": "Valid From Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate or I0165 Pricing/Article/UOM/Promotion/ValidFromDate or I0036 AssortmentList/UoM/UoMCondition/ValidFromDate",
+													"description": "Valid From Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidFromDate or I0165 Pricing/Article/UOM/Promotion/ValidFromDate",
 													"type": "string",
 													"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 												},
 												"validTo": {
-													"description": "Valid To Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate or I0165 Pricing/Article/UOM/Promotion/ValidToDate or I0036 AssortmentList/UoM/UoMCondition/ValidToDate",
+													"description": "Valid To Date This is taken from the I0020 AssortmentList/UoM/UoMCondition/ValidToDate or I0165 Pricing/Article/UOM/Promotion/ValidToDate",
 													"type": "string",
 													"pattern": "^[0-9]{4}-[0-1][0-9]-[0-3][0-9]"
 												},
 												"amount": {
-													"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency or I0036 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount",
+													"description": "Monetary amount based on PriceUnit. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Amount or I0165 Pricing/Article/UOM/Promotion/Price/SellingPrice for the currency",
 													"type": "string",
 													"maxLength": 20
 												},
 												"unitQty": {
-													"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit or I0036 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity for the currency",
+													"description": "This is the quantity of price units that the price is associated with i.e. price per 1 KG, price per 10 eaches. Used in promotions more than retail prices. This is taken from the I0020 AssortmentList/UoM/UoMCondition/UoMConditionValue/Quantity or I0165 Pricing/Article/UOM/Promotion/Price/ConditionPricingUnit for the currency",
 													"type": "integer"
 												},
 												"unitOfPrice": {
-													"description": "If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM or I0036 AssortmentList/UoM/UoM",
+													"description": "If where the productID in the product service cache defines catchweightType = Catchweight' then KGM, else I0020 AssortmentList/BaseUoM or I0165 Pricing/Article/BaseUOM",
 													"type": "string",
 													"enum": [
 														"KGM",

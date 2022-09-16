@@ -54,11 +54,6 @@ public class I0165Message implements PriceMessage {
 		@XStreamAlias("UnitTypeCode")
 		public String unitTypeCode;
 
-		@XStreamAlias("AssortmentTypeInd")
-		public String assortmentTypeInd;
-
-
-
 		public String getSiteNo() {
 			return siteNo;
 		}
@@ -80,11 +75,7 @@ public class I0165Message implements PriceMessage {
 		}
 
 		public String getAssortmentListType() {
-			return assortmentTypeInd;
-		}
-
-		public void setAssortmentTypeInd(String assortmentTypeInd) {
-			this.assortmentTypeInd = assortmentTypeInd;
+			return null;
 		}
 
 		public void setUom(final List<Uom> uom) {

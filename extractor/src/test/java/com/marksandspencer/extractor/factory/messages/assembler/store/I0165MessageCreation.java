@@ -13,8 +13,6 @@ public class I0165MessageCreation {
 
 	public static final String CURRENCY_EURO = "EUR";
 
-	private static final String FOODS = "B";
-
 	private List<I0165Message.Price> createPrices(final String amount, final String currency, final String quantity) {
 		List<I0165Message.Price> pricesList  = new ArrayList<>();
 		final I0165Message.Price price = new I0165Message.Price();
@@ -90,7 +88,6 @@ public class I0165MessageCreation {
 		articleList.setSiteNo(siteNo);
 		articleList.setBaseUom(baseUom.toString());
 		articleList.setUom(uomList);
-		articleList.setAssortmentTypeInd(FOODS);
 		assortmentLists.add(articleList);
 		return assortmentLists;
 	}

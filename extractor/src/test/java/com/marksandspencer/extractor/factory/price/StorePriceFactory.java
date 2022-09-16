@@ -17,8 +17,6 @@ public class StorePriceFactory extends AbstractPriceFactory {
 
 	public static final String AVERAGE_AMOUNT = PriceValues.AVERAGE_AMOUNT;
 
-	private static final PriceEnums.AssortmentListType FOODS = PriceEnums.AssortmentListType.Foods;
-
 	public static Price buildPrice() {
 		final PriceHierarchy priceHierarchy = PriceHierarchyFactory.buildStorePriceHierarchy(PriceValues.STORE_ID, PriceValues.GLN, PriceValues.CREATED_TIMESTAMP_START_OF_2018, new PriceInfoBuilder().isStorePrice().isTpr().idocNumber(null).build());
 		return buildPriceForStore(PriceValues.CREATED_TIMESTAMP_START_OF_2018, PriceValues.ARTICLE_NUMBER, priceHierarchy);
@@ -75,7 +73,6 @@ public class StorePriceFactory extends AbstractPriceFactory {
 		final Price price = new Price();
 		price.setCreatedTimeStamp(createdTimestamp);
 		price.setProductId(productId);
-		price.setAssortmentListType(FOODS);
 		price.setPriceHierarchies(Arrays.asList(priceHierarchies));
 		price.setLastUpdatedNodeId(PriceValues.GLN);
 		return price;
