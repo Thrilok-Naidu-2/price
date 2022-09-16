@@ -28,10 +28,10 @@ subprojects {
         }
         maven{
             credentials {
-                username repoManagerUsername
-                password repoManagerPassword
+                username nexusUsername
+                password nexusPassword
             }
-            url  "${repoManagerUrl}/DigitalInnovation/service-whisks/"
+            url  "${nexusUrl}/repository/maven-releases/"
         }
     }
 }
@@ -144,7 +144,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
             image = 'gcr.io/distroless/java-debian10:11'
         }
         to {
-            image = "${registry}/${rootProject.name}-${name}"
+            image = "${registry}/${group}/${rootProject.name}-${name}"
             tags = ["${project.version}"]
             auth {
                 username = lookupDockerRegistryUser()
@@ -251,4 +251,3 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract","webservic
     acceptanceTest.finalizedBy(cleanDerefFiles)
     jar.dependsOn derefSchema
 }
-

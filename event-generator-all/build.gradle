@@ -24,7 +24,7 @@ dependencies {
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
 
-    implementation "com.marksandspencer:common-utils:1.9.2"
+    implementation "com.marksandspencer:common-utils:1.4.2"
     implementation "com.thoughtworks.xstream:xstream:1.4.15"
 
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
