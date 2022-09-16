@@ -1,9 +1,11 @@
 package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.component.PriceAssembler;
+import com.marksandspencer.extractor.component.PriceConstants;
 import com.marksandspencer.extractor.component.PriceHelper;
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.component.PriceValidationHandler;
+import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
@@ -32,6 +34,9 @@ public class PriceUpdateProcessor {
 
 	@Value("${event.topic:}")
 	private String eventTopicName;
+
+	@Value("${isEventsEnabledForCandh}")
+	private boolean isEventsEnabledForCandh;
 
 	@Autowired
 	private PriceValidationHandler priceValidationHandler;
@@ -112,6 +117,9 @@ public class PriceUpdateProcessor {
 				} else {
 					updateExistingPrice(mergedPrice, existingPrice);
 				}
+				if (StringUtils.isNotBlank(this.eventTopicName) && shouldGenerateEvent(newPrice)) {
+					this.priceEventProcessor.publishEvent(newPrice.getProductId());
+				}
 			} else {
 				logger.warn("ProductId out of sequence*****");
 				if (shouldProcessOutOfSequencePrices) {
@@ -121,15 +129,20 @@ public class PriceUpdateProcessor {
 				}
 
 			}
-			if (StringUtils.isNotBlank(this.eventTopicName)) {
-				this.priceEventProcessor.publishEvent(newPrice.getProductId());
-			}
-			
+
 		} catch (Exception exception) {
 			logger.error("Exception while saving or updating Price", exception);
 
 		}
 	}
+
+	private boolean shouldGenerateEvent(Price price){
+		if(price.getAssortmentListType().equals(PriceEnums.AssortmentListType.ClothingAndHome)){
+			return isEventsEnabledForCandh;
+		}
+		return true;
+	}
+
 
 	private void updateExistingPrice(final Price updatedNewPrice, final Price existingPrice) {
 		List<PriceHierarchy> priceHierarchies = priceHelper.filterExistingPriceByNodeId(existingPrice, updatedNewPrice);
