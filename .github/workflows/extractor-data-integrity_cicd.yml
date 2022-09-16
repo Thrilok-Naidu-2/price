@@ -2,7 +2,7 @@ name: price-service-extractor-data-integrity-cicd
 on:
   push:
     branches:
-      - MFS-6377-1
+      - master
     paths:
       - 'extractor-data-integrity/**'
       - '!extractor-data-integrity/deployed-versions/**'

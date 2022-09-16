@@ -2,7 +2,7 @@ name: price-service-dataextract-cicd
 on:
   push:
     branches:
-      - MFS-6377-1
+      - master
     paths:
       - 'dataextract/**'
       - '!dataextract/deployed-versions/**'

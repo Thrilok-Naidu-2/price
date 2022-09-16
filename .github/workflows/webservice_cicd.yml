@@ -2,7 +2,7 @@ name: price-service-webservice-cicd
 on:
   push:
     branches:
-      - MFS-6377-1
+      - master
     paths:
       - 'webservice/**'
       - '!webservice/deployed-versions/**'

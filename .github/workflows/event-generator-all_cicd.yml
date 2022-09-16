@@ -2,7 +2,7 @@ name: price-service-event-generator-all-cicd
 on:
   push:
     branches:
-      - MFS-6377-1
+      - master
     paths:
       - 'event-generator-all/**'
       - '!event-generator-all/deployed-versions/**'
