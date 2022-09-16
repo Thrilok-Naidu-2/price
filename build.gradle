@@ -28,10 +28,10 @@ subprojects {
         }
         maven{
             credentials {
-                username nexusUsername
-                password nexusPassword
+                username repoManagerUsername
+                password repoManagerPassword
             }
-            url  "${nexusUrl}/repository/maven-releases/"
+            url  "${repoManagerUrl}/DigitalInnovation/service-whisks/"
         }
     }
 }
@@ -105,12 +105,12 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 
 configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity","extractor-update-event","extractor-reconciliation","extractor-metadata","webservice","webservice-meta","dataextract","extractor-wholesaleprice","outofsequence-processor","extractor-average-price-event", "event-generator-all"]}){
 
-        // not stack
+    // not stack
     apply plugin: "com.google.cloud.tools.jib"
     // these are across all the java apps since concourse will call the tests even if there are none in the project
     apply plugin: "com.marksandspencer.integration-test"
     apply plugin: "com.marksandspencer.acceptance-test"
-    
+
     repositories {
         maven {
             url "https://repository-master.mulesoft.org/nexus/content/repositories/releases"
@@ -133,10 +133,10 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
 
     }
 
-        // not stack
-        group = "services"
-        project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-        def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
+    // not stack
+    group = "services"
+    project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
 
     // not stack
     jib {
@@ -144,7 +144,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
             image = 'gcr.io/distroless/java-debian10:11'
         }
         to {
-            image = "${registry}/${group}/${rootProject.name}-${name}"
+            image = "${registry}/${rootProject.name}-${name}"
             tags = ["${project.version}"]
             auth {
                 username = lookupDockerRegistryUser()
