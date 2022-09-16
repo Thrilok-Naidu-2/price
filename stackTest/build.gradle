@@ -5,10 +5,10 @@ repositories {
     }
     maven {
         credentials {
-            username repoManagerUsername
-            password repoManagerUsername
+            username nexusUsername
+            password nexusPassword
         }
-        url "${repoManagerUrl}/DigitalInnovation/service-whisks/"
+        url "${nexusUrl}/repository/maven-public/"
     }
 }
 
