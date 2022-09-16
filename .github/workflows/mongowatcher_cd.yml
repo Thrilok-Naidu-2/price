@@ -2,7 +2,7 @@ name: price-service-mongowatcher-cd
 on:
   push:
     branches:
-      - MFS-6956
+      - master
     paths:
       - 'mongowatcher/deployed-versions/dev.txt'
 
