@@ -18,7 +18,7 @@ jar {
 dependencies {
     implementation "ch.qos.logback:logback-access"
     implementation "io.springfox:springfox-boot-starter:3.0.0"
-    implementation "com.marksandspencer:common-utils:1.4.2"
+    implementation "com.marksandspencer:common-utils:1.9.2"
     implementation "javax.xml.bind:jaxb-api:2.3.0"
     implementation "com.github.java-json-tools:json-schema-validator:2.2.14"
 
