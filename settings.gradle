@@ -1,0 +1,26 @@
+pluginManagement {
+    repositories {
+        maven {
+            credentials {
+                username nexusUsername
+                password nexusPassword
+            }
+            url "${nexusUrl}/repository/maven-public/"
+        }
+    }
+}
+
+include 'extractor'
+include 'webservice'
+include 'dataextract'
+include 'stackTest'
+include 'webservice-meta'
+include 'extractor-data-integrity'
+include 'extractor-update-event'
+include 'extractor-average-price-event'
+include 'extractor-reconciliation'
+include 'extractor-metadata'
+include 'event-generator-all'
+rootProject.name = 'price-service'
+
+
