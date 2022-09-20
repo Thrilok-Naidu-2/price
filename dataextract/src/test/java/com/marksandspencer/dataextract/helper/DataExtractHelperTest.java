@@ -180,7 +180,7 @@ public class DataExtractHelperTest {
         when(kafkaConfig.getConcurrency()).thenReturn(concurrency);
         when(kafkaConfig.getEventsTopic()).thenReturn(eventsTopic);
 
-        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(priceRequest , "1001", transactionId);
+        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(priceRequest , "1001", "x-transaction-id", transactionId);
     }
 
 

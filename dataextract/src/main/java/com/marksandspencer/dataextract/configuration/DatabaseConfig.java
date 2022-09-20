@@ -17,6 +17,8 @@ import static com.marksandspencer.dataextract.domain.PriceEnums.Group.COSTPRICE;
 @Configuration
 public class DatabaseConfig {
 
+    public static final String READ_WRITE_CONCERN = "readconcernlevel=linearizable&w=majority&maxTimeMS=5000";
+
     @Value("${spring.data.mongodb.retailCollectionName}")
     private String retailCollectionName;
 

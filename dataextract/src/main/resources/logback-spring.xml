@@ -8,7 +8,7 @@
                 <message>msg</message>
                 <version>[ignore]</version>
                 <levelValue>[ignore]</levelValue>
-                <thread>[ignore]</thread>
+                <thread>thread</thread>
             </fieldNames>
             <customFields>{"app": "price-dataextract-service-aop"}</customFields>
         </encoder>

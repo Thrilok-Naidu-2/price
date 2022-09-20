@@ -8,13 +8,15 @@ import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
-import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import javax.annotation.Resource;
 import java.util.HashMap;
 import java.util.Map;
+
+import static com.marksandspencer.utils.logging.LoggingConstants.SELECTED_MDC_KEYS_FOR_THREADS;
 
 public class DataExtractHelper {
 
@@ -50,9 +52,9 @@ public class DataExtractHelper {
      * @param statusId MongoId of parallel price dataextractstatus.
      * @return DataExtractVariables
      */
-    public DataExtractVariables populateDataExtractVariables(final PriceRequest priceRequest, final String statusId, final String transactionId) {
-        final DataExtractVariables dxVariables = new DataExtractVariables();
-        dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(priceRequest, statusId, transactionId));
+    public DynamicPodAppProperties populateDataExtractVariables(final PriceRequest priceRequest, final String statusId, final String transactionIdKey, final String transactionId) {
+        final DynamicPodAppProperties dxVariables = new DynamicPodAppProperties();
+        dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(priceRequest, statusId, transactionIdKey, transactionId));
         return dxVariables;
     }
 
@@ -61,7 +63,7 @@ public class DataExtractHelper {
      * @param statusId MongoId of parallel price dataextractstatus.
      * @return Map of K8s Enviroment variable.
      */
-    public Map<String, String> populateDataExtractEnvironmentVariables(final PriceRequest priceRequest , final String statusId, final String transactionId) {
+    public Map<String, String> populateDataExtractEnvironmentVariables(final PriceRequest priceRequest , final String statusId, final String transactionIdKey, final String transactionId) {
         final Map<String, String> kubeEnvironmentVariable = new HashMap<>();
         final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(priceRequest.getUrl());
         final String collectionName = getCollection(priceRequest.getGroup());
@@ -93,10 +95,12 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
         kubeEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
         kubeEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
-
+        kubeEnvironmentVariable.put("loggingAppName", "price-dataextract-function-app");
         kubeEnvironmentVariable.put("statusId", statusId);
-        kubeEnvironmentVariable.put("transactionId", transactionId);
-        logger.info("dex_transactionId : {}", transactionId);
+
+        kubeEnvironmentVariable.put(SELECTED_MDC_KEYS_FOR_THREADS, transactionIdKey);
+        kubeEnvironmentVariable.put(transactionIdKey, transactionId);
+
         kubeEnvironmentVariable.put("query", priceRequest.getDbQuery());
         kubeEnvironmentVariable.put("allowDiskUse", priceRequest.getAllowDiskUse());
 
