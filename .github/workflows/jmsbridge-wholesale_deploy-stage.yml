@@ -1,4 +1,4 @@
-name: price-service-jmsbridge-deploy-stage
+name: price-service-jmsbridge-wholesale-deploy-stage
 on:
   push:
     branches:
@@ -10,10 +10,10 @@ on:
 env:
   SERVICE_NAME: price
   SERVICE_TYPE: jmsbridge
-  APP_NAME: jmsbridge
+  APP_NAME: jmsbridge-wholesale
   APP_TYPE: jmsbridge
-  NEWRELIC_APP_NAME: price-service-jmsbridge-n-stage
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_JMSBRIDGE}}
+  NEWRELIC_APP_NAME: price-service-jmsbridge-wholesale-n-stage
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_JMSBRIDGE_WHOLESALE}}
 
 jobs:
   deploy-to-kube-stage:
