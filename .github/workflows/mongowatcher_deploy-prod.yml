@@ -11,7 +11,7 @@ env:
   SERVICE_NAME: price
   APP_NAME: mongowatcher
   APP_TYPE: mongowatcher
-  NEWRELIC_APP_NAME: price-service-mongowatcher-n-prod
+  NEWRELIC_APP_NAME: price-service-retail-mongowatcher-n-prod
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_MONGOWATCHER}}
 
 jobs:
