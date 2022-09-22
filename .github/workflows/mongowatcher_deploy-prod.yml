@@ -82,7 +82,7 @@ jobs:
         env:
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
           KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_PROD_PRIMARY}}
-          APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
+          APP_VERSION: ${{steps.get-deploy-version.outputs.current_version}}
 
       - name: Deployment to Secondary/DR region of PRODUCTION environment
         run: |
