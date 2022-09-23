@@ -11,7 +11,7 @@ env:
   SERVICE_NAME: price
   APP_NAME: extractor-reconciliation
   APP_TYPE: extractor
-  NEWRELIC_APP_NAME: price-service-extractor-recon-i0020
+  NEWRELIC_APP_NAME: price-service-extractor-reconciliation-1
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_RECONCILIATION}}
 
 jobs:
