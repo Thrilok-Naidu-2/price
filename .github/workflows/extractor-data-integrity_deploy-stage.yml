@@ -11,7 +11,7 @@ env:
   SERVICE_NAME: price
   APP_NAME: extractor-data-integrity
   APP_TYPE: extractor-data-integrity
-  NEWRELIC_APP_NAME: price-service-extractor-data-integrity-n-stage
+  NEWRELIC_APP_NAME: price-service-extractor-data-integrity-i0020-n-stage
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_DATA_INTEGRITY}}
 
 jobs:
