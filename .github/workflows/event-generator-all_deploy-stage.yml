@@ -11,7 +11,6 @@ env:
   SERVICE_NAME: price
   APP_NAME: event-generator-all
   APP_TYPE: extractor
-  NEWRELIC_APP_NAME: price-service-event-generator-v1-i0020-n-stage
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EVENT_GENERATOR_ALL}}
 
 
@@ -96,12 +95,12 @@ jobs:
     continue-on-error: true
     environment: stage
     steps:
-      - name: Get Application ID
-        id: get_nr_app_id
+      - name: Get Application ID For I0020
+        id: get_nr_app_id_i0020
         run: |
-          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{secrets.NEWRELIC_API_KEY}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
+          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{secrets.NEWRELIC_API_KEY}}" -d "filter[name]=price-service-event-generator-v1-i0020-n-stage" | jq '.applications[0].id')
           echo  "App Id:"$appId
-          echo "::set-output name=nr_app_id::$appId"
+          echo "::set-output name=nr_app_id_i0020::$appId"
 
       - name: New Relic deployment marker
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/observability@latest
@@ -109,11 +108,28 @@ jobs:
           set_newRelic_Deployment_marker: true
           newRelic_key: ${{secrets.NEWRELIC_API_KEY}}
           newRelic_accountId: ${{secrets.NEWRELIC_ACCOUNT_ID}}
-          newRelic_applicationId: ${{steps.get_nr_app_id.outputs.nr_app_id}}
+          newRelic_applicationId: ${{steps.get_nr_app_id_i0020.outputs.nr_app_id_i0020}}
           newRelic_user: ${{ github.actor }}
           git_commit_id: ${{ github.sha }}
           comment: "${{github.job}}-${{ github.run_number}}"
 
+      - name: Get Application ID For I0036
+        id: get_nr_app_id_i0036
+        run: |
+          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{secrets.NEWRELIC_API_KEY}}" -d "filter[name]=price-service-event-generator-v1-i0036-n-stage" | jq '.applications[0].id')
+          echo  "App Id:"$appId
+          echo "::set-output name=nr_app_id_i0036::$appId"
+
+      - name: New Relic deployment marker
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/observability@latest
+        with:
+          set_newRelic_Deployment_marker: true
+          newRelic_key: ${{secrets.NEWRELIC_API_KEY}}
+          newRelic_accountId: ${{secrets.NEWRELIC_ACCOUNT_ID}}
+          newRelic_applicationId: ${{steps.get_nr_app_id_i0036.outputs.nr_app_id_i0036}}
+          newRelic_user: ${{ github.actor }}
+          git_commit_id: ${{ github.sha }}
+          comment: "${{github.job}}-${{ github.run_number}}"
 #==============================================END OF WORKFLOW ===================================================================#
 
 
