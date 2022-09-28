@@ -61,7 +61,7 @@ kafka:
   timeout: 10000
   max-poll-records: 1
   consumer:
-    auto-offset-reset: earliest
+    auto-offset-reset: latest
   topic:
     i0020: I0020
     i2789: I2789

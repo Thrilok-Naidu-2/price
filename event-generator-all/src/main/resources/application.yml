@@ -39,6 +39,8 @@ kafka:
   maxrequest-size: "25000000"
   handler:
     baseProductUrl: price-service-local.dev.platform.mnscorp.net
+  consumer:
+    auto-offset-reset: latest
   priceType: retailPrice
 messageFilters:
   excludedPriceLists: NONE
