@@ -9,8 +9,8 @@ on:
 
 env:
   SERVICE_NAME: price
-  APP_NAME: jmsbridge
-  APP_TYPE: jmsbridge-wholesale
+  APP_NAME: jmsbridge-wholesale
+  APP_TYPE: jmsbridge
   NEWRELIC_APP_NAME: price-service-jmsbridge-wholesale-n-prod
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_JMSBRIDGE_WHOLESALE}}
 
