@@ -76,7 +76,7 @@ jobs:
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}} to Primary region
           echo $APP_VERSION > /tmp/release
           cat /tmp/release
-          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release  -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-blue -c common-helm \
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release  -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v prod -e prod \
                         -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-prod
@@ -88,7 +88,7 @@ jobs:
       - name: Deployment to Secondary/DR region of PRODUCTION environment
         run: |
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}} to DR region
-          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release  -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-blue -c common-helm \
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release  -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v prod -e prod \
                         -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l dr -n esi-prod
