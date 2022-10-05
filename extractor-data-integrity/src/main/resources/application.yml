@@ -54,6 +54,7 @@ logging.level.com.marksandspencer: info
 logging.level.extractor-dataintegrity-service-aop: OFF
 interfaceFilters: I0020,I0165,I0036,I2789
 interfaceFiltersForEvents: I0020,I0165
+isEventsEnabledForCandh: false
 kafka:
   timeout: 10000
   group: gts-es-ds-price_data_integrity-consumer
