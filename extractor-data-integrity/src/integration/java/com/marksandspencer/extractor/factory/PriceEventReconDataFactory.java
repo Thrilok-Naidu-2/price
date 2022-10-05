@@ -35,11 +35,14 @@ public class PriceEventReconDataFactory {
 
     private static final String TEST_IDOC2_PDT3 = "000000000020001212";
 
+
     private static final List<String> IDOC2_PDT_IDS = new ArrayList<>(List.of(TEST_IDOC2_PDT1, TEST_IDOC2_PDT2, TEST_IDOC2_PDT3 ));
 
     private static final List<String> TEST_IDOC2_MISSING_PDTS = new ArrayList<>(List.of(TEST_IDOC2_PDT3));
 
     private static final String TEST_NODE_ID = "12";
+
+    private static final String TEST_ASSORTMENT_LIST_TYPE = "Foods";
 
     public static final String PRICE_IDOC = "IDOC";
 
@@ -47,21 +50,22 @@ public class PriceEventReconDataFactory {
 
     public static final Instant lastUpdated = Instant.now().truncatedTo(ChronoUnit.DAYS);
 
-    public static PriceReconciliationData createReconciliationData(String idoc, List<String> productIds, String nodeId) {
+    public static PriceReconciliationData createReconciliationData(String idoc, List<String> productIds, String nodeId, String assortmentListType) {
         PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
         priceReconciliationData.setIdocNumber(idoc);
-        priceReconciliationData.setAssortmentList(getAssortmentList(productIds, nodeId));
+        priceReconciliationData.setAssortmentList(getAssortmentList(productIds, nodeId, assortmentListType));
         priceReconciliationData.setMessageId("807877a855cd11e9a8ea00001a7619ba");
         priceReconciliationData.setCreatedTimeStamp(lastUpdated);
         return priceReconciliationData;
     }
 
-    private static List<Assortment> getAssortmentList(List<String> productIds, String nodeId) {
+    private static List<Assortment> getAssortmentList(List<String> productIds, String nodeId, String assortmentListType) {
         List<Assortment> assortmentList = new ArrayList<>();
         productIds.forEach( p -> {
             Assortment assortment = new Assortment();
             assortment.setArticleNo(p);
             assortment.setNodeId(nodeId);
+            assortment.setAssortmentListType(assortmentListType);
             assortmentList.add(assortment);
         });
         return assortmentList;
@@ -100,8 +104,8 @@ public class PriceEventReconDataFactory {
     }
 
     public static List<PriceReconciliationData> getPriceReconData() {
-        PriceReconciliationData testPrice1 = createReconciliationData(TEST_IDOC1, IDOC1_PDT_IDS, TEST_NODE_ID);
-        PriceReconciliationData testPrice2 = createReconciliationData(TEST_IDOC2, IDOC2_PDT_IDS, TEST_NODE_ID);
+        PriceReconciliationData testPrice1 = createReconciliationData(TEST_IDOC1, IDOC1_PDT_IDS, TEST_NODE_ID, TEST_ASSORTMENT_LIST_TYPE);
+        PriceReconciliationData testPrice2 = createReconciliationData(TEST_IDOC2, IDOC2_PDT_IDS, TEST_NODE_ID, TEST_ASSORTMENT_LIST_TYPE);
         return new ArrayList<>(List.of(testPrice1, testPrice2));
     }
 }
