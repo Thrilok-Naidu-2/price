@@ -180,7 +180,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 logger.info("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
                 Map<String, List<String>> streamDataMap = priceFullDocEventPullQuery.getRetailPriceFullDocEvents(mdInterface.getInterfaceName());
                 priceQueryResultSetListRecon.stream().filter(eventCandidate -> {
-                    if (PriceEnums.AssortmentListType.ClothingAndHome.equals(eventCandidate.getAssortmentListType().get(0))) {
+                    if (!CollectionUtils.isEmpty(eventCandidate.getAssortmentListType()) && PriceEnums.AssortmentListType.ClothingAndHome.equals(eventCandidate.getAssortmentListType().get(0))) {
                         return isEventsEnabledForCandh;
                     }
                     return true;
