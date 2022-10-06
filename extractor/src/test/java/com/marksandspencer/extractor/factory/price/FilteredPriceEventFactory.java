@@ -28,7 +28,7 @@ public class FilteredPriceEventFactory {
     public static FilteredPriceEvents buildFilteredPriceEventsForEmptyPriceInfo() {
         FilteredPriceEvents filteredPriceEvents = new FilteredPriceEvents();
         List<Assortment> assortmentList = new ArrayList<>();
-        assortmentList.add(getAssortment(PriceValues.ARTICLE_NUMBER, PriceValues.PRODUCT_MISSING_PRICE_INFO,PriceValues.SITE_REFERENCE_ORGANISATION, PriceValues.NODE_ID_ORGANISATION));
+        assortmentList.add(getAssortment(PriceValues.ARTICLE_NUMBER, PriceValues.PRODUCT_MISSING_PRICE_INFO, PriceValues.SITE_REFERENCE_ORGANISATION, PriceValues.NODE_ID_ORGANISATION));
         filteredPriceEvents.setAssortmentList(assortmentList);
         filteredPriceEvents.setMessageId(PriceValues.MESSAGE_ID);
         filteredPriceEvents.setIdocNumber(PriceValues.IDOC_NUMBER);
@@ -70,7 +70,7 @@ public class FilteredPriceEventFactory {
         Assortment assortment = new Assortment();
         assortment.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
         assortment.setFilteredReason(filteredReason);
-        if(siteNo != null) {
+        if (siteNo != null) {
             assortment.setSiteNo(siteNo);
         }
         assortment.setArticleNo(productId);
