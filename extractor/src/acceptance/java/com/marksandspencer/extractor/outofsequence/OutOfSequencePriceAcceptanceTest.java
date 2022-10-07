@@ -6,19 +6,17 @@ import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
 import com.marksandspencer.extractor.factory.price.FilteredPriceEventFactory;
-import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.processor.PriceEventProcessor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.TestPropertySource;
 
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.test.context.TestPropertySource;
 
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true"})
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "shouldSaveFilteredPrices=true"})
 public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private static final String BASE_DIRECTORY = "outOfSequence";
