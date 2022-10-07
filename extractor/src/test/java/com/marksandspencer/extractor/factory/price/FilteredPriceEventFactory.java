@@ -43,9 +43,9 @@ public class FilteredPriceEventFactory {
         List<Assortment> assortmentList = new ArrayList<>();
         assortmentList.add(getAssortment(PriceValues.ARTICLE_NUMBER, PriceValues.OOS_MESSAGE, null, PriceValues.NODE_ID_PRICE_LIST));
         filteredPriceEvents.setAssortmentList(assortmentList);
-        filteredPriceEvents.setMessageId(PriceValues.MESSAGE_ID);
+        //filteredPriceEvents.setMessageId(PriceValues.MESSAGE_ID);
         filteredPriceEvents.setIdocNumber(PriceValues.IDOC_NUMBER);
-        filteredPriceEvents.setLastUpdatedSource(PriceValues.CREATED_TIMESTAMP_START_OF_2018);
+        filteredPriceEvents.setLastUpdatedSource(PriceValues.CREATED_TIMESTAMP1);
         return filteredPriceEvents;
 
     }

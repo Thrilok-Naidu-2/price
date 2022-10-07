@@ -466,10 +466,10 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST);
 		processMessages();
 		expect(OutOfSequencePriceFactory.getPriceListPrice());
+		assertActualIsExpected();
 		FilteredPriceEvents expected = FilteredPriceEventFactory.buildFilteredPriceEventsForOosPrice();
 		assertForFilteredEvents(PriceValues.IDOC_NUMBER, expected);
 
-		assertActualIsExpected();
 	}
 
 	@Test
