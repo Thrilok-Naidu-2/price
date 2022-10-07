@@ -97,18 +97,24 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     public void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
         DynamicPodAppProperties dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), appUuidKey, dataExtractStatus.getTransactionId());
         KubernetesParameters customisedKubeParameters = getCustomisedKubeParameter(priceRequest);
-        kubernetesPodService.createKubernetesPod(dataExtractVariables, customisedKubeParameters, Arrays.asList(this.appUuidKey));
+        kubernetesPodService.createKubernetesPod(dataExtractVariables, customisedKubeParameters, Arrays.asList(this.appUuidKey), this.appUuidKey);
         var dataExtractDynamicPodMonitor = new DataExtractDynamicPodMonitor(
                 statusHelper, dataExtractStatus, dataExtractStatusCheckInterval, appUuidKey, MDC.get(appUuidKey));
         executor.execute(dataExtractDynamicPodMonitor);
     }
 
     private KubernetesParameters getCustomisedKubeParameter(PriceRequest priceRequest) {
+        StringBuilder podNameBuilder = new StringBuilder();
+        podNameBuilder.append(this.kubernetesParameters.getPodName()).append("-n")
+                .append(StringUtils.toRootLowerCase(priceRequest.getNodeId()));
+        podNameBuilder.append(priceRequest.getUrl().contains("delta") ? "-delta" : "-full");
+        podNameBuilder.append(priceRequest.isStorePrice() ? "-wsp" : "-wosp");
         return new KubernetesParameters(this.kubernetesParameters.getConfigFileName(),
-                this.kubernetesParameters.getPodName() + "-n" + StringUtils.toRootLowerCase(priceRequest.getNodeId()),
+                podNameBuilder.toString(),
                 this.kubernetesParameters.getNamespace(),
                 this.kubernetesParameters.getService(),
                 this.kubernetesParameters.getImage(),
+                this.kubernetesParameters.getImagePullSecrets(),
                 this.kubernetesParameters.getConfigFileLocation(),
                 this.kubernetesParameters.getResourceRequest(),
                 this.kubernetesParameters.getResourceLimit(),

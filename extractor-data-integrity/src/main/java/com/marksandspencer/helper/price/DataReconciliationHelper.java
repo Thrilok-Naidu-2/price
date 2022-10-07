@@ -93,6 +93,7 @@ public class DataReconciliationHelper {
 				project().and("$idocNumber").as("idocNumber")
 						.and("$createdTimeStamp").as("lastUpdated")
 						.and("$assortmentList.nodeId").as("nodeId")
+						.and("$assortmentList.assortmentListType").as("assortmentListType")
 						.and("$assortmentList.articleNo").as("productId")
 		);
 		return agg;

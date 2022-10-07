@@ -60,6 +60,8 @@ kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
   max-poll-records: 1
+  consumer:
+    auto-offset-reset: latest
   topic:
     i0020: I0020
     i2789: I2789
@@ -72,6 +74,7 @@ kafka:
     baseProductUrl: price-service.devk8s.mnsdigital.io
 shouldProcessOutOfSequencePrices: false
 shouldSaveFilteredPrices: false
+isEventsEnabledForCandh: false
 messageFilters:
   excludedPriceLists: NONE
 
@@ -101,7 +104,7 @@ security:
   azureConn: true
 
 kafka:
-  bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
   timeout: 10000
   #group: dev_priceextractor_15
   handler:

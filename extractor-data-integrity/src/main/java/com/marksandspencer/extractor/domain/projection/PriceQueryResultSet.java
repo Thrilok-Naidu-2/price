@@ -10,6 +10,8 @@ public class PriceQueryResultSet {
 
     private LocalDate lastUpdated;
 
+    private List<String> assortmentListType;
+
     private List<String> nodeId;
 
     private  List<String> changeId;
@@ -64,5 +66,13 @@ public class PriceQueryResultSet {
 
     public void setFilteredReason(List<String> filteredReason) {
         this.filteredReason = filteredReason;
+    }
+
+    public List<String> getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(List<String> assortmentListType) {
+        this.assortmentListType = assortmentListType;
     }
 }

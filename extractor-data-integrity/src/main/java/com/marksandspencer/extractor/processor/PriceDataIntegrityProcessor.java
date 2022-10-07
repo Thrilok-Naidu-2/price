@@ -6,6 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.price.Assortment;
 import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent;
 import com.marksandspencer.extractor.domain.persistence.price.JsonMetaData;
+import com.marksandspencer.extractor.domain.persistence.price.PriceEnums;
 import com.marksandspencer.extractor.domain.projection.FilteredEventsQueryResultSet;
 import com.marksandspencer.extractor.domain.projection.PriceQueryResultSet;
 import com.marksandspencer.extractor.kafka.ksql.PriceFullDocEventPullQuery;
@@ -58,6 +59,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
     @Value("${price.dataintegrity.shouldEnableEventStreamRecon:false}")
     private boolean shouldEnableEventStreamRecon;
+
+    @Value("${isEventsEnabledForCandh}")
+    private boolean isEventsEnabledForCandh;
 
     public static final String PRICE_IDOC = "priceIdoc";
 
@@ -175,7 +179,12 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 Map<String, List<Assortment>> finalFilteredEventIdocs = filteredEventIdocs;
                 logger.info("finalFilteredEventIdocs size:" + finalFilteredEventIdocs.size());
                 Map<String, List<String>> streamDataMap = priceFullDocEventPullQuery.getRetailPriceFullDocEvents(mdInterface.getInterfaceName());
-                priceQueryResultSetListRecon.stream().forEach(eventCandidate -> {
+                priceQueryResultSetListRecon.stream().filter(eventCandidate -> {
+                    if (!CollectionUtils.isEmpty(eventCandidate.getAssortmentListType()) && PriceEnums.AssortmentListType.ClothingAndHome.equals(eventCandidate.getAssortmentListType().get(0))) {
+                        return isEventsEnabledForCandh;
+                    }
+                    return true;
+                }).forEach(eventCandidate -> {
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
                     List<String> filteredProducts = new ArrayList<>();
                     List<Assortment> filteredAssortmentList = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber());
