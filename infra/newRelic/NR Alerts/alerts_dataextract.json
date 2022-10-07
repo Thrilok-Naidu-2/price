@@ -1,0 +1,144 @@
+{
+  "nrql_conditions": [
+    {
+      "id": 22481859,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjI0ODE4NTk",
+      "type": "static",
+      "name": "ERROR at Dataextract",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 1800,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) where app='price-dataextract-service-aop' AND namespace_name='esi-prod' AND level='ERROR' AND message NOT LIKE '%restarting%' AND message NOT LIKE '%API Exception%' AND stack_trace NOT LIKE '%HttpRequestMethodNotSupportedException%' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "ERROR at Dataextract"
+    },
+    {
+      "id": 22481860,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjI0ODE4NjA",
+      "type": "static",
+      "name": "Dataextract upload failed",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 1800,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) where app='price-dataextract-service-aop' AND namespace_name='esi-prod' AND (message LIKE '%Exception while uploading the json file%' OR message LIKE '%Exception while uploading the zipped json file%') "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "Dataextract upload failed"
+    },
+    {
+      "id": 24407714,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjQ0MDc3MTQ",
+      "type": "static",
+      "name": "RESTART at Dataextract",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 1800,
+      "terms": [
+        {
+          "duration": "10",
+          "operator": "above",
+          "threshold": "1.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) where app='price-dataextract-service-aop' AND namespace_name='esi-prod' AND level='ERROR' AND message LIKE '%restarting%' "
+      },
+      "signal": {
+        "aggregation_window": "600",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 600,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "RESTART at Dataextract"
+    },
+    {
+      "id": 24407715,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjQ0MDc3MTU",
+      "type": "static",
+      "name": "APIException at Dataextract",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 1800,
+      "terms": [
+        {
+          "duration": "10",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) where app='price-dataextract-service-aop' AND namespace_name='esi-prod' AND level='ERROR' AND message LIKE '%API Exception%' "
+      },
+      "signal": {
+        "aggregation_window": "600",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 600,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "APIException at Dataextract"
+    }
+  ]
+}

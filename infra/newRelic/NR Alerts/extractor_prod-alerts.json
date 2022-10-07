@@ -1,0 +1,39 @@
+{
+  "nrql_conditions": [
+    {
+      "id": 25961182,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjU5NjExODI",
+      "type": "static",
+      "name": "Missing Price Info",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 2592000,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) WHERE labels.app LIKE 'price-service-extractor%' AND namespace_name='esi-prod' AND level='WARN' AND message LIKE '%Failing attribute%' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "Missing Price Info"
+    }
+  ]
+}

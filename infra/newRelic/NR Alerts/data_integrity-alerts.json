@@ -1,0 +1,31 @@
+{
+  "nrql_conditions": [
+    {
+      "id": 26979256,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjY5NzkyNTY",
+      "type": "static",
+      "name": "Missing Price IDocs or Events",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 1800,
+      "terms": [
+        {
+          "duration": "1",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "SELECT count(*) from Log where namespace_name='esi-prod' and labels.app like 'price-service-extractor-data-integrity' and level='WARN' and message like '%Missing%'"
+      },
+      "signal": {
+        "aggregation_window": "60",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 120,
+        "fill_option": "none"
+      }
+    }
+  ]
+}
