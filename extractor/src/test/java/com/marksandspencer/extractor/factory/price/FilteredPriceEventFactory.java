@@ -15,7 +15,7 @@ public class FilteredPriceEventFactory {
         FilteredPriceEvents filteredPriceEvents = new FilteredPriceEvents();
 
         List<Assortment> assortmentList = new ArrayList<>();
-        assortmentList.add(getAssortment(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, PriceValues.NO_ACTIVE_UOM));
+        assortmentList.add(getAssortment(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, PriceValues.NO_ACTIVE_UOM, PriceValues.SITE_REFERENCE_ORGANISATION, PriceValues.NODE_ID_ORGANISATION));
         filteredPriceEvents.setAssortmentList(assortmentList);
         filteredPriceEvents.setMessageId(PriceValues.MESSAGE_ID);
         filteredPriceEvents.setIdocNumber(PriceValues.IDOC_NUMBER);
@@ -28,12 +28,24 @@ public class FilteredPriceEventFactory {
     public static FilteredPriceEvents buildFilteredPriceEventsForEmptyPriceInfo() {
         FilteredPriceEvents filteredPriceEvents = new FilteredPriceEvents();
         List<Assortment> assortmentList = new ArrayList<>();
-        assortmentList.add(getAssortment(PriceValues.ARTICLE_NUMBER, PriceValues.PRODUCT_MISSING_PRICE_INFO));
+        assortmentList.add(getAssortment(PriceValues.ARTICLE_NUMBER, PriceValues.PRODUCT_MISSING_PRICE_INFO, PriceValues.SITE_REFERENCE_ORGANISATION, PriceValues.NODE_ID_ORGANISATION));
         filteredPriceEvents.setAssortmentList(assortmentList);
         filteredPriceEvents.setMessageId(PriceValues.MESSAGE_ID);
         filteredPriceEvents.setIdocNumber(PriceValues.IDOC_NUMBER);
         filteredPriceEvents.setTopic(PriceValues.I0020_TOPIC);
         filteredPriceEvents.setLastUpdatedSource(PriceValues.CREATED_TIMESTAMP_START_OF_2018);
+        return filteredPriceEvents;
+
+    }
+
+    public static FilteredPriceEvents buildFilteredPriceEventsForOosPrice() {
+        FilteredPriceEvents filteredPriceEvents = new FilteredPriceEvents();
+        List<Assortment> assortmentList = new ArrayList<>();
+        assortmentList.add(getAssortment(PriceValues.ARTICLE_NUMBER, PriceValues.OOS_MESSAGE, null, PriceValues.NODE_ID_PRICE_LIST));
+        filteredPriceEvents.setAssortmentList(assortmentList);
+        //filteredPriceEvents.setMessageId(PriceValues.MESSAGE_ID);
+        filteredPriceEvents.setIdocNumber(PriceValues.IDOC_NUMBER);
+        filteredPriceEvents.setLastUpdatedSource(PriceValues.CREATED_TIMESTAMP1);
         return filteredPriceEvents;
 
     }
@@ -42,8 +54,8 @@ public class FilteredPriceEventFactory {
         FilteredPriceEvents filteredPriceEvents = new FilteredPriceEvents();
 
         List<Assortment> assortmentList = new ArrayList<>();
-        assortmentList.add((getAssortment(PriceValues.ARTICLE_NUMBER, PriceValues.PRODUCT_MISSING_PRICE_INFO)));
-        assortmentList.add((getAssortment(PriceValues.ARTICLE_NUMBER1, PriceValues.PRODUCT_MISSING_PRICE_INFO)));
+        assortmentList.add((getAssortment(PriceValues.ARTICLE_NUMBER, PriceValues.PRODUCT_MISSING_PRICE_INFO, PriceValues.SITE_REFERENCE_ORGANISATION, PriceValues.NODE_ID_ORGANISATION)));
+        assortmentList.add((getAssortment(PriceValues.ARTICLE_NUMBER1, PriceValues.PRODUCT_MISSING_PRICE_INFO, PriceValues.SITE_REFERENCE_ORGANISATION, PriceValues.NODE_ID_ORGANISATION)));
 
         filteredPriceEvents.setAssortmentList(assortmentList);
         filteredPriceEvents.setMessageId(PriceValues.MESSAGE_ID);
@@ -54,13 +66,15 @@ public class FilteredPriceEventFactory {
 
     }
 
-    private static Assortment getAssortment(String productId, String filteredReason) {
+    private static Assortment getAssortment(String productId, String filteredReason, String siteNo, String nodeId) {
         Assortment assortment = new Assortment();
         assortment.setAssortmentListType(PriceEnums.AssortmentListType.ClothingAndHome);
         assortment.setFilteredReason(filteredReason);
-        assortment.setSiteNo(PriceValues.SITE_REFERENCE_ORGANISATION);
+        if (siteNo != null) {
+            assortment.setSiteNo(siteNo);
+        }
         assortment.setArticleNo(productId);
-        assortment.setNodeId(PriceValues.NODE_ID_ORGANISATION);
+        assortment.setNodeId(nodeId);
         return assortment;
     }
 

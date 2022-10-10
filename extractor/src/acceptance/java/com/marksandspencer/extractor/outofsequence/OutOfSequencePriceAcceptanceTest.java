@@ -1,13 +1,22 @@
 package com.marksandspencer.extractor.outofsequence;
 
 import com.marksandspencer.extractor.AbstractPriceAcceptanceTest;
+import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
 import com.marksandspencer.extractor.domain.persistence.Price;
+import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
+import com.marksandspencer.extractor.factory.price.FilteredPriceEventFactory;
+import com.marksandspencer.extractor.processor.PriceEventProcessor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.test.context.TestPropertySource;
 
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true"})
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "shouldSaveFilteredPrices=true"})
 public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private static final String BASE_DIRECTORY = "outOfSequence";
@@ -60,6 +69,8 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	private static final String FILENAME_PRICES_OUT_OF_SEQUENCE_OVERLAPPING_VKA0_PERIOD = BASE_DIRECTORY + "/sample-price-out-of-sequence-overlapping-vka0-period.xml";
 
+	@MockBean
+	private PriceEventProcessor priceEventProcessor;
 
 	/*
 	All the tests use the existing price with the below sample data:
@@ -448,6 +459,26 @@ public class OutOfSequencePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		processMessages();
 		expect(OutOfSequencePriceFactory.getPriceListForMultipleHierarchies());
 		assertActualIsExpected();
+	}
+
+	@Test
+	public void shouldSaveFilteredPriceForOosPrice() throws Exception {
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+		processMessages();
+		expect(OutOfSequencePriceFactory.getPriceListPrice());
+		assertActualIsExpected();
+		FilteredPriceEvents expected = FilteredPriceEventFactory.buildFilteredPriceEventsForOosPrice();
+		assertForFilteredEvents(PriceValues.IDOC_NUMBER, expected);
+
+	}
+
+	@Test
+	public void shouldNotSendEventForOosPrice() throws Exception {
+		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_OUT_OF_SEQUENCE_PRICELIST);
+		processMessages();
+		expect(OutOfSequencePriceFactory.getPriceListPrice());
+		assertActualIsExpected();
+		verify(priceEventProcessor, times(0)).publishEvent(anyString());
 	}
 
 	private void mockPriceData() {

@@ -188,25 +188,12 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
 
 
         final String activeUom = getActiveUom(pricedArticle, isCatchweightProduct);
-//        logger.info("active uom " + activeUom);
         final List<PriceByUnitOfPrice> priceByUnitOfPriceList = uoms.stream()
                 .filter(this::isPricedUom)
                 .map(uom -> createPriceByUnitOfPrice(uom, activeUom, reconciliationData, isCatchweightProduct))
                 .filter(this::isPriceByUnitOfPriceWithPriceInfos)
                 .collect(Collectors.toList());
-//        logger.info("active uom after" + activeUom);
-//
-//        final List<PriceByUnitOfPrice> filteredUnitOfPriceList = priceByUnitOfPriceList.stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
-//       logger.info("filteredUnitOfPriceList "+ filteredUnitOfPriceList);
-//        if (filteredUnitOfPriceList.isEmpty()) {
-//            logger.info(NO_ACTIVE_UOM);
-//            Assortment assortment = new Assortment();
-//            assortment.setNodeId(nodeId);
-//            assortment.setArticleNo(pricedArticle.getArticleNo());
-//            assortment.setFilteredReason(NO_ACTIVE_UOM);
-//            assortment.setSiteNo(pricedArticle.getSiteNo());
-//            assortmentList.add(assortment);
-//        }
+
         priceHierarchy.setPriceByUnitOfPriceList(priceByUnitOfPriceList);
 
         priceHierarchies.add(priceHierarchy);

@@ -194,9 +194,14 @@ public final class PriceValues {
 
     public static final String PRODUCT_MISSING_PRICE_INFO = "Product missing price info";
 
+    public static final String OOS_MESSAGE = "Message is out of sequence";
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public static final String NO_ACTIVE_UOM = "No active uom";
+
+    public static final Instant CREATED_TIMESTAMP1 = InstantUtils.fromIsoDateTime("2018-02-24T07:01:13Z");
+
 
 
 
