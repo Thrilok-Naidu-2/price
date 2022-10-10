@@ -157,7 +157,7 @@ public class EventCreationHandler {
                 if (!rawPriceInfos.isEmpty()) {
                     int size = rawPriceInfos.size();
                     PriceInfo lastPriceInfo = rawPriceInfos.get(size - 1);
-                    if(lastPriceInfo.getReconciliationData().getLastUpdated().equals(price.getCreatedTimeStamp())) {
+                    if (lastPriceInfo.getReconciliationData().getLastUpdated().equals(price.getCreatedTimeStamp())) {
                         triggeredIdoc = lastPriceInfo.getReconciliationData().getIdocNumber();
                     }
                     List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
