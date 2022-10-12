@@ -24,6 +24,8 @@ import static org.mockito.Mockito.when;
 @ExtendWith(MockitoExtension.class)
 public class ProcessorUtilsTest {
 
+    public static final String SINGLE = "Single";
+
     @Mock
     private MessageFilteringConfig configuration;
 
@@ -44,7 +46,7 @@ public class ProcessorUtilsTest {
 
     @Test
     public void shouldNotProcessExcludedPriceLists() {
-        PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.ORGANISATION, "1000", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false, PriceFactory.CREATED_TIMESTAMP);
+        PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.ORGANISATION, "1000", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false, SINGLE, PriceFactory.CREATED_TIMESTAMP);
         final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy);
         logger.info("shouldProcessMEssage" + shouldProcessMessage);
         assertFalse(shouldProcessMessage);
@@ -52,7 +54,7 @@ public class ProcessorUtilsTest {
 
     @Test
     public void shouldProcessOtherRandomPriceLists() {
-        PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.PRICELIST, "01", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false, PriceFactory.CREATED_TIMESTAMP);
+        PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.PRICELIST, "01", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false, SINGLE, PriceFactory.CREATED_TIMESTAMP);
         final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy);
         assertTrue(shouldProcessMessage);
     }

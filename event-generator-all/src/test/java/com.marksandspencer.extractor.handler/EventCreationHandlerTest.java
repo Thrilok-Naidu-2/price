@@ -43,6 +43,8 @@ public class EventCreationHandlerTest {
 
     private static RawPriceEvent RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES = new RawPriceEvent();
 
+    private static RawPriceEvent RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES_NO_IDOC = new RawPriceEvent();
+
     private static final PriceEvent PRICE_EVENT = PriceFactory.buildPriceEvent();
 
     private static final String DEFAULT_PRODUCT_ID = "000000000060194916";
@@ -76,6 +78,7 @@ public class EventCreationHandlerTest {
         RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         RAW_PRICE_EVENT_WITHOUT_PRICEINFO = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKA0, false, true);
         RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES = PriceFactory.buildRawPriceEventWithMultipleCurrencies(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
+        RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES_NO_IDOC = PriceFactory.buildRawPriceEventWithMultipleCurrenciesWithoutIdoc(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
 
     }
 
@@ -108,6 +111,7 @@ public class EventCreationHandlerTest {
         assertEquals(IDOC_NO, priceEvent.getIdoc());
     }
 
+    @Test
     public void testIfEventAttributesAreValidForMultipleCurrencies() throws Exception {
         logger.info("rawpriceevent " + RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES.toString());
         final List<PriceEvent> priceEvents = eventCreationHandler.buildEvents(RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES);
@@ -116,6 +120,17 @@ public class EventCreationHandlerTest {
         assertNotNull(priceEvent.getData());
         assertEquals(DEFAULT_PRODUCT_ID, priceEvent.getData().getProductId());
         assertEquals(IDOC_NO, priceEvent.getIdoc());
+    }
+
+    @Test
+    public void testIfNoIdocIsSetWhenNoneOfTheCurrencyMatches() throws Exception {
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES_NO_IDOC.toString());
+        final List<PriceEvent> priceEvents = eventCreationHandler.buildEvents(RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES_NO_IDOC);
+        PriceEvent priceEvent = priceEvents.get(0);
+        assertEquals(ID + "-" + NODE_ID, priceEvent.getId());
+        assertNotNull(priceEvent.getData());
+        assertEquals(DEFAULT_PRODUCT_ID, priceEvent.getData().getProductId());
+        assertEquals("", priceEvent.getIdoc());
     }
 
 

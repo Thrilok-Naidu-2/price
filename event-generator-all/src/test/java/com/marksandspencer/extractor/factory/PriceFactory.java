@@ -47,7 +47,7 @@ public class PriceFactory {
 
     public static final String CREATED_TIMESTAMP1 = "2021-04-01T07:01:14Z";
 
-    public static final Instant LAST_UPDATED = InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP);
+    public static final String LAST_UPDATED = "2021-04-01T07:01:10Z";
 
     public static final PriceEnums.Level ORGANISATION = PriceEnums.Level.ORGANISATION;
 
@@ -61,6 +61,38 @@ public class PriceFactory {
 
 
     public static RawPriceEvent buildRawPriceEvent(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
+        RawPriceEvent rawPriceEvent = getRawPriceEvent();
+
+        Price fullDocument = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, SINGLE, CREATED_TIMESTAMP);
+        rawPriceEvent.setFullDocument(fullDocument);
+
+
+        return rawPriceEvent;
+    }
+
+    private static Price buildFullDocument(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr, String type, String lastUpdated) {
+        final Price price = new Price();
+        price.setCreatedTimeStamp(InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP));
+        price.setId(DEFAULT_PRODUCT_ID);
+        price.setLastUpdatedNodeId("1000");
+        List<PriceHierarchy> priceHierarchies = new ArrayList<>();
+        PriceHierarchy priceHierarchy = getPriceHierarchy(ORGANISATION, "1000", conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, SINGLE, lastUpdated);
+        priceHierarchies.add(priceHierarchy);
+        price.setPriceHierarchies(priceHierarchies);
+        return price;
+    }
+
+    public static RawPriceEvent buildRawPriceEventWithMultipleCurrencies(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
+        RawPriceEvent rawPriceEvent = getRawPriceEvent();
+
+        Price fullDocument = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, MULTI, CREATED_TIMESTAMP);
+        rawPriceEvent.setFullDocument(fullDocument);
+
+
+        return rawPriceEvent;
+    }
+
+    private static RawPriceEvent getRawPriceEvent() {
         RawPriceEvent rawPriceEvent = new RawPriceEvent();
         RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
         RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
@@ -70,10 +102,6 @@ public class PriceFactory {
         RawPriceEvent.DocumentKey documentKey = new RawPriceEvent.DocumentKey();
         documentKey.setId(DEFAULT_PRODUCT_ID);
         rawPriceEvent.setDocumentKey(documentKey);
-
-        Price fullDocument = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, SINGLE);
-        rawPriceEvent.setFullDocument(fullDocument);
-
         RawPriceEvent.IdData idData = new RawPriceEvent.IdData();
         idData.setData(DATA);
         rawPriceEvent.setId(idData);
@@ -81,36 +109,13 @@ public class PriceFactory {
         return rawPriceEvent;
     }
 
-    private static Price buildFullDocument(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr, String type) {
-        final Price price = new Price();
-        price.setCreatedTimeStamp(InstantUtils.fromIsoDateTime(CREATED_TIMESTAMP));
-        price.setId(DEFAULT_PRODUCT_ID);
-        price.setLastUpdatedNodeId("1000");
-        List<PriceHierarchy> priceHierarchies = new ArrayList<>();
-        PriceHierarchy priceHierarchy = getPriceHierarchy(ORGANISATION, "1000", conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, SINGLE);
-        priceHierarchies.add(priceHierarchy);
-        price.setPriceHierarchies(priceHierarchies);
-        return price;
-    }
+    public static RawPriceEvent buildRawPriceEventWithMultipleCurrenciesWithoutIdoc(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
+        RawPriceEvent rawPriceEvent = getRawPriceEvent();
 
-    public static RawPriceEvent buildRawPriceEventWithMultipleCurrencies(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
-        RawPriceEvent rawPriceEvent = new RawPriceEvent();
-        RawPriceEvent.ClusterTime clusterTime = new RawPriceEvent.ClusterTime();
-        RawPriceEvent.ClusterTimeStamp clusterTimeStamp = new RawPriceEvent.ClusterTimeStamp();
-        clusterTimeStamp.setT(1612447509L);
-        clusterTime.setClusterTimeStamp(clusterTimeStamp);
-        rawPriceEvent.setClusterTime(clusterTime);
-        RawPriceEvent.DocumentKey documentKey = new RawPriceEvent.DocumentKey();
-        documentKey.setId(DEFAULT_PRODUCT_ID);
-        rawPriceEvent.setDocumentKey(documentKey);
-
-        Price fullDocument = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, MULTI);
+        Price fullDocument = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, MULTI, LAST_UPDATED);
         rawPriceEvent.setFullDocument(fullDocument);
 
-        RawPriceEvent.IdData idData = new RawPriceEvent.IdData();
-        idData.setData(DATA);
-        rawPriceEvent.setId(idData);
-        rawPriceEvent.setOperationType(OPERATION_TYPE);
+
         return rawPriceEvent;
     }
 
@@ -159,9 +164,9 @@ public class PriceFactory {
         return priceByCurrency;
     }
 
-    public static PriceHierarchy getPriceHierarchy(PriceEnums.Level level, String nodeId, PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr, String type) {
+    public static PriceHierarchy getPriceHierarchy(PriceEnums.Level level, String nodeId, PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr, String type, String lastUpdated) {
         PriceHierarchy priceHierarchy = new PriceHierarchy();
-        priceHierarchy.setLastUpdated(LAST_UPDATED);
+        priceHierarchy.setLastUpdated(InstantUtils.fromIsoDateTime(lastUpdated));
         priceHierarchy.setLevel(level);
         priceHierarchy.setNodeId(nodeId);
         List<PriceByUnitOfPrice> priceByUnitOfPrices = new ArrayList<>();
