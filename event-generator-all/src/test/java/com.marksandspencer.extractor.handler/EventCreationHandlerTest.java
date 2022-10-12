@@ -3,9 +3,9 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
+import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import com.marksandspencer.extractor.processor.ProcessorUtils;
-import com.marksandspencer.extractor.factory.PriceFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,16 +21,13 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.verify;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
-
+import static org.mockito.Mockito.when;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -43,6 +40,10 @@ public class EventCreationHandlerTest {
     private static RawPriceEvent RAW_PRICE_EVENT = new RawPriceEvent();
 
     private static RawPriceEvent RAW_PRICE_EVENT_WITHOUT_PRICEINFO = new RawPriceEvent();
+
+    private static RawPriceEvent RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES = new RawPriceEvent();
+
+    private static RawPriceEvent RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES_NO_IDOC = new RawPriceEvent();
 
     private static final PriceEvent PRICE_EVENT = PriceFactory.buildPriceEvent();
 
@@ -76,6 +77,8 @@ public class EventCreationHandlerTest {
         when(processorUtils.isPriceListNotToExclude(any())).thenReturn(true);
         RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         RAW_PRICE_EVENT_WITHOUT_PRICEINFO = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKA0, false, true);
+        RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES = PriceFactory.buildRawPriceEventWithMultipleCurrencies(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
+        RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES_NO_IDOC = PriceFactory.buildRawPriceEventWithMultipleCurrenciesWithoutIdoc(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
 
     }
 
@@ -106,6 +109,28 @@ public class EventCreationHandlerTest {
         assertNotNull(priceEvent.getData());
         assertEquals(DEFAULT_PRODUCT_ID, priceEvent.getData().getProductId());
         assertEquals(IDOC_NO, priceEvent.getIdoc());
+    }
+
+    @Test
+    public void testIfEventAttributesAreValidForMultipleCurrencies() throws Exception {
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES.toString());
+        final List<PriceEvent> priceEvents = eventCreationHandler.buildEvents(RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES);
+        PriceEvent priceEvent = priceEvents.get(0);
+        assertEquals(ID + "-" + NODE_ID, priceEvent.getId());
+        assertNotNull(priceEvent.getData());
+        assertEquals(DEFAULT_PRODUCT_ID, priceEvent.getData().getProductId());
+        assertEquals(IDOC_NO, priceEvent.getIdoc());
+    }
+
+    @Test
+    public void testIfNoIdocIsSetWhenNoneOfTheCurrencyMatches() throws Exception {
+        logger.info("rawpriceevent " + RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES_NO_IDOC.toString());
+        final List<PriceEvent> priceEvents = eventCreationHandler.buildEvents(RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES_NO_IDOC);
+        PriceEvent priceEvent = priceEvents.get(0);
+        assertEquals(ID + "-" + NODE_ID, priceEvent.getId());
+        assertNotNull(priceEvent.getData());
+        assertEquals(DEFAULT_PRODUCT_ID, priceEvent.getData().getProductId());
+        assertEquals("", priceEvent.getIdoc());
     }
 
 
