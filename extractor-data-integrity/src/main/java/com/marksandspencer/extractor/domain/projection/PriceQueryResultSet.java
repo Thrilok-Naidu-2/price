@@ -1,6 +1,8 @@
 package com.marksandspencer.extractor.domain.projection;
 
 
+import com.marksandspencer.extractor.domain.persistence.price.PriceEnums;
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -10,7 +12,7 @@ public class PriceQueryResultSet {
 
     private LocalDate lastUpdated;
 
-    private List<String> assortmentListType;
+    private List<PriceEnums.AssortmentListType> assortmentListType;
 
     private List<String> nodeId;
 
@@ -68,11 +70,11 @@ public class PriceQueryResultSet {
         this.filteredReason = filteredReason;
     }
 
-    public List<String> getAssortmentListType() {
+    public List<PriceEnums.AssortmentListType> getAssortmentListType() {
         return assortmentListType;
     }
 
-    public void setAssortmentListType(List<String> assortmentListType) {
+    public void setAssortmentListType(List<PriceEnums.AssortmentListType> assortmentListType) {
         this.assortmentListType = assortmentListType;
     }
 }
