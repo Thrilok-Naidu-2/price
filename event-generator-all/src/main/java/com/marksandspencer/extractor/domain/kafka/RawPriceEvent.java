@@ -13,6 +13,8 @@ public class RawPriceEvent {
 	private IdData id;
 
 	private Price fullDocument;
+	
+	//TODO: updateDescription field from mongowatcher
 
 	private String operationType;
 
