@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
 import com.marksandspencer.extractor.domain.persistence.price.Assortment;
+import com.marksandspencer.extractor.domain.persistence.price.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.price.PriceReconciliationData;
 import com.marksandspencer.extractor.domain.projection.FilteredEventsQueryResultSet;
 import io.confluent.ksql.api.client.KsqlObject;
@@ -42,7 +43,7 @@ public class PriceEventReconDataFactory {
 
     private static final String TEST_NODE_ID = "12";
 
-    private static final String TEST_ASSORTMENT_LIST_TYPE = "Foods";
+    private static final PriceEnums.AssortmentListType TEST_ASSORTMENT_LIST_TYPE = PriceEnums.AssortmentListType.Foods;
 
     public static final String PRICE_IDOC = "IDOC";
 
@@ -50,7 +51,7 @@ public class PriceEventReconDataFactory {
 
     public static final Instant lastUpdated = Instant.now().truncatedTo(ChronoUnit.DAYS);
 
-    public static PriceReconciliationData createReconciliationData(String idoc, List<String> productIds, String nodeId, String assortmentListType) {
+    public static PriceReconciliationData createReconciliationData(String idoc, List<String> productIds, String nodeId, PriceEnums.AssortmentListType assortmentListType) {
         PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
         priceReconciliationData.setIdocNumber(idoc);
         priceReconciliationData.setAssortmentList(getAssortmentList(productIds, nodeId, assortmentListType));
@@ -59,7 +60,7 @@ public class PriceEventReconDataFactory {
         return priceReconciliationData;
     }
 
-    private static List<Assortment> getAssortmentList(List<String> productIds, String nodeId, String assortmentListType) {
+    private static List<Assortment> getAssortmentList(List<String> productIds, String nodeId, PriceEnums.AssortmentListType assortmentListType) {
         List<Assortment> assortmentList = new ArrayList<>();
         productIds.forEach( p -> {
             Assortment assortment = new Assortment();
