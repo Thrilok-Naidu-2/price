@@ -1,0 +1,39 @@
+{
+  "nrql_conditions": [
+    {
+      "id": 23390568,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjMzOTA1Njg",
+      "type": "static",
+      "name": "ERROR at event-generator-all",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 2592000,
+      "terms": [
+        {
+          "duration": "2",
+          "operator": "above",
+          "threshold": "0.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) where app='price-service-event-generator-all' AND namespace_name='esi-prod' AND level='ERROR' "
+      },
+      "signal": {
+        "aggregation_window": "120",
+        "aggregation_method": "CADENCE",
+        "aggregation_delay": 0,
+        "fill_option": "static",
+        "fill_value": "0.0",
+        "slide_by": 60
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "ERROR at event-generator-all"
+    }
+  ]
+}
