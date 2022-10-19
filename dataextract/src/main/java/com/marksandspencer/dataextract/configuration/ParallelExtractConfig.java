@@ -12,6 +12,7 @@ import com.marksandspencer.dataextract.service.impl.ParallelDataextractServiceIm
 import com.marksandspencer.utils.serverless.domain.ContainerResource;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.domain.SecurityContext;
+import com.marksandspencer.utils.serverless.domain.Toleration;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.apache.commons.lang3.StringUtils;
@@ -21,6 +22,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -82,6 +87,28 @@ public class ParallelExtractConfig {
     }
 
     @Bean
+    public List<Toleration> tolerations(@Value("${dataextract.kubernetes.setToleration.key:}") final String key, @Value("${dataextract.kubernetes.setToleration.value:}") final String value,
+                                        @Value("${dataextract.kubernetes.setToleration.operator:}") final String operator, @Value("${dataextract.kubernetes.setToleration.effect:}") final String effect) {
+        List<Toleration> tolerationList = new ArrayList<>();
+        Toleration toleration = new Toleration();
+        toleration.setKey(key);
+        toleration.setValue(value);
+        toleration.setOperator(toleration.getOperator());
+        toleration.setEffect(effect);
+        tolerationList.add(toleration);
+        return tolerationList;
+    }
+
+    @Bean
+    public Map<String, String> nodeSelector(@Value("${dataextract.kubernetes.setNodeSelector.key:}") final String key, @Value("${dataextract.kubernetes.setNodeSelector.value:}") final String value) {
+        Map<String, String> nodeSelector = new HashMap<>();
+        if (key != null) {
+            nodeSelector.put(key, value);
+        }
+        return nodeSelector;
+    }
+
+    @Bean
     public ParallelDataextractService parallelDataextractService(
             @Qualifier("parallelExtractDataExtractStatusHelper") final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
             final KubernetesPodService kubernetesPodService, final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters,
@@ -95,9 +122,10 @@ public class ParallelExtractConfig {
                                                      @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
                                                      @Value("${dataextract.kubernetes.image}") final String image, @Value("${dataextract.kubernetes.imagePullSecrets}") final String imagePullSecrets,
                                                      @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation,
-                                                     final ContainerResource resourceRequest, final ContainerResource resourceLimit, final SecurityContext securityContext) {
+                                                     final ContainerResource resourceRequest, final ContainerResource resourceLimit, final SecurityContext securityContext,
+                                                     final Map<String, String> nodeSelector, final List<Toleration> tolerations) {
         String[] imagePullSecretsArray = StringUtils.split(imagePullSecrets, ",");
-        return new KubernetesParameters(configFileName, podName, namespace, service, image, Arrays.asList(imagePullSecretsArray), configFileLocation, resourceRequest, resourceLimit,  securityContext);
+        return new KubernetesParameters(configFileName, podName, namespace, service, image, Arrays.asList(imagePullSecretsArray), configFileLocation, resourceRequest, resourceLimit,  securityContext, nodeSelector, tolerations);
     }
 
 
