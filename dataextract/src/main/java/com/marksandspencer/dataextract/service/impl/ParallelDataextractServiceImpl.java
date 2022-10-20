@@ -118,7 +118,9 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
                 this.kubernetesParameters.getConfigFileLocation(),
                 this.kubernetesParameters.getResourceRequest(),
                 this.kubernetesParameters.getResourceLimit(),
-                this.kubernetesParameters.getSecurityContext());
+                this.kubernetesParameters.getSecurityContext(),
+                this.kubernetesParameters.getNodeSelector(),
+                this.kubernetesParameters.getTolerations());
     }
 
 }
