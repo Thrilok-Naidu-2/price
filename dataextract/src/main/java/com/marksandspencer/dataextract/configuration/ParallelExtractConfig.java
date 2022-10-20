@@ -87,8 +87,8 @@ public class ParallelExtractConfig {
     }
 
     @Bean
-    public List<Toleration> tolerations(@Value("${dataextract.kubernetes.setToleration.key:}") final String key, @Value("${dataextract.kubernetes.setToleration.value:}") final String value,
-                                        @Value("${dataextract.kubernetes.setToleration.operator:}") final String operator, @Value("${dataextract.kubernetes.setToleration.effect:}") final String effect) {
+    public List<Toleration> tolerations(@Value("${dataextract.kubernetes.podToleration.key:}") final String key, @Value("${dataextract.kubernetes.podToleration.value:}") final String value,
+                                        @Value("${dataextract.kubernetes.podToleration.operator:}") final String operator, @Value("${dataextract.kubernetes.podToleration.effect:}") final String effect) {
         List<Toleration> tolerationList = new ArrayList<>();
         Toleration toleration = new Toleration();
         toleration.setKey(key);
@@ -100,7 +100,7 @@ public class ParallelExtractConfig {
     }
 
     @Bean
-    public Map<String, String> nodeSelector(@Value("${dataextract.kubernetes.setNodeSelector.key:}") final String key, @Value("${dataextract.kubernetes.setNodeSelector.value:}") final String value) {
+    public Map<String, String> nodeSelector(@Value("${dataextract.kubernetes.nodeSelector.key:}") final String key, @Value("${dataextract.kubernetes.nodeSelector.value:}") final String value) {
         Map<String, String> nodeSelector = new HashMap<>();
         if (key != null) {
             nodeSelector.put(key, value);
