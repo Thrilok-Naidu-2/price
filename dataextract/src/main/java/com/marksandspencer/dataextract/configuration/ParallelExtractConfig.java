@@ -24,6 +24,8 @@ import org.springframework.context.annotation.Configuration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -87,7 +89,7 @@ public class ParallelExtractConfig {
     @Bean
     public List<Toleration> tolerations(@Value("${dataextract.kubernetes.podToleration.key:}") final String key, @Value("${dataextract.kubernetes.podToleration.value:}") final String value,
                                         @Value("${dataextract.kubernetes.podToleration.operator:}") final String operator, @Value("${dataextract.kubernetes.podToleration.effect:}") final String effect) {
-        List<Toleration> tolerationList = null;
+        List<Toleration> tolerationList = new ArrayList<>();
         if (!key.isEmpty() && !value.isEmpty() && !operator.isEmpty() && !effect.isEmpty()) {
             Toleration toleration = new Toleration();
             toleration.setKey(key);
@@ -101,7 +103,7 @@ public class ParallelExtractConfig {
 
     @Bean
     public Map<String, String> nodeSelector(@Value("${dataextract.kubernetes.nodeSelector.key:}") final String key, @Value("${dataextract.kubernetes.nodeSelector.value:}") final String value) {
-        Map<String, String> nodeSelector = null;
+        Map<String, String> nodeSelector = new HashMap<>();
         if (!key.isEmpty() && !value.isEmpty()) {
             nodeSelector.put(key, value);
         }
