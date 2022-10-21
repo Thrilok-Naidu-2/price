@@ -89,20 +89,22 @@ public class ParallelExtractConfig {
     @Bean
     public List<Toleration> tolerations(@Value("${dataextract.kubernetes.podToleration.key:}") final String key, @Value("${dataextract.kubernetes.podToleration.value:}") final String value,
                                         @Value("${dataextract.kubernetes.podToleration.operator:}") final String operator, @Value("${dataextract.kubernetes.podToleration.effect:}") final String effect) {
-        List<Toleration> tolerationList = new ArrayList<>();
-        Toleration toleration = new Toleration();
-        toleration.setKey(key);
-        toleration.setValue(value);
-        toleration.setOperator(toleration.getOperator());
-        toleration.setEffect(effect);
-        tolerationList.add(toleration);
+        List<Toleration> tolerationList = null;
+        if (!key.isEmpty() && !value.isEmpty() && !operator.isEmpty() && !effect.isEmpty()) {
+            Toleration toleration = new Toleration();
+            toleration.setKey(key);
+            toleration.setValue(value);
+            toleration.setOperator(toleration.getOperator());
+            toleration.setEffect(effect);
+            tolerationList.add(toleration);
+        }
         return tolerationList;
     }
 
     @Bean
     public Map<String, String> nodeSelector(@Value("${dataextract.kubernetes.nodeSelector.key:}") final String key, @Value("${dataextract.kubernetes.nodeSelector.value:}") final String value) {
-        Map<String, String> nodeSelector = new HashMap<>();
-        if (key != null) {
+        Map<String, String> nodeSelector = null;
+        if (!key.isEmpty() && !value.isEmpty()) {
             nodeSelector.put(key, value);
         }
         return nodeSelector;
