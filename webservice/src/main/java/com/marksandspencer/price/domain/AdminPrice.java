@@ -81,6 +81,7 @@ public class AdminPrice {
 	public enum LabelType {
 		J("J"),
 		N("N"),
+		M("M"),
 		EMPTY("");
 
 		private final String value;
