@@ -1,4 +1,4 @@
-name: price-service-jmsbridge-wholesale-cd
+name: price-service-jmsbridge-wholesale-deploy-dev
 on:
   push:
     branches:
@@ -70,12 +70,22 @@ jobs:
           tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
           && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
           && rm -rf /tmp/helm/
-      - name: Deployment to DEV environment
+      - name: Deployment of eun1 to DEV environment
         run: |
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
           echo $APP_VERSION > /tmp/release
           cat /tmp/release
-          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-eun1 -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -g eun1 -p eun1 -n esi-dev
+        env:
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_ESI_DEV}}
+          APP_VERSION: ${{steps.get-deploy-version.outputs.current_version}}
+      - name: Deployment of eun2 to DEV environment
+        run: |
+          echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
+          echo $APP_VERSION > /tmp/release
+          cat /tmp/release
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-eun2 -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -g eun2 -p eun2 -n esi-dev
         env:
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
           KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_ESI_DEV}}
