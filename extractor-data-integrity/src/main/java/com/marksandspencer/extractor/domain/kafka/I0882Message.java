@@ -26,6 +26,9 @@ public class I0882Message {
 		@XStreamAlias("MessageId")
 		private String messageId;
 
+		@XStreamAlias(("CorrelationId"))
+		private String correlationId;
+
 		@XStreamAlias("IntegrationExtension")
 		private IntegrationExtension integrationExtension;
 
@@ -43,6 +46,14 @@ public class I0882Message {
 
 		public void setMessageId(final String messageId) {
 			this.messageId = messageId;
+		}
+
+		public String getCorrelationId() {
+			return correlationId;
+		}
+
+		public void setCorrelationId(String correlationId) {
+			this.correlationId = correlationId;
 		}
 
 		public IntegrationExtension getIntegrationExtension() {
