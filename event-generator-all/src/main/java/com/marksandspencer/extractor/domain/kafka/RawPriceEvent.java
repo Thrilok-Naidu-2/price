@@ -6,6 +6,8 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
+import java.util.List;
+
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 public class RawPriceEvent {
 
@@ -13,8 +15,8 @@ public class RawPriceEvent {
 	private IdData id;
 
 	private Price fullDocument;
-	
-	//TODO: updateDescription field from mongowatcher
+
+	private UpdateDescription updateDescription;
 
 	private String operationType;
 
@@ -44,6 +46,14 @@ public class RawPriceEvent {
 
 	public void setFullDocument(final Price fullDocument) {
 		this.fullDocument = fullDocument;
+	}
+
+	public UpdateDescription getUpdateDescription() {
+		return updateDescription;
+	}
+
+	public void setUpdateDescription(UpdateDescription updateDescription) {
+		this.updateDescription = updateDescription;
 	}
 
 	public String getOperationType() {
@@ -269,5 +279,61 @@ public class RawPriceEvent {
 		}
 	}
 
+	@JsonInclude(JsonInclude.Include.NON_EMPTY)
+	public static class UpdateDescription {
+
+		private List<String> removedFields;
+
+		private Price updatedFields;
+
+		public List<String> getRemovedFields() {
+			return removedFields;
+		}
+
+		public void setRemovedFields(List<String> removedFields) {
+			this.removedFields = removedFields;
+		}
+
+		public Price getUpdatedFields() {
+			return updatedFields;
+		}
+
+		public void setUpdatedFields(Price updatedFields) {
+			this.updatedFields = updatedFields;
+		}
+
+		@Override
+		public int hashCode() {
+			return new HashCodeBuilder(17, 37)
+					.append(removedFields)
+					.append(updatedFields)
+					.toHashCode();
+		}
+
+		@Override
+		public boolean equals(Object o) {
+			{
+				if (this == o) {
+					return true;
+				}
+				if (o == null || getClass() != o.getClass()) {
+					return false;
+				}
+				UpdateDescription that = (UpdateDescription) o;
+				return new EqualsBuilder()
+						.append(removedFields, that.removedFields)
+						.append(updatedFields, that.updatedFields)
+						.isEquals();
+			}
+		}
+
+		@Override
+		public String toString() {
+			return new ToStringBuilder(this)
+					.append("removedFields", removedFields)
+					.append("updatedFields", updatedFields)
+					.toString();
+		}
+	}
 }
 

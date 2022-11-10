@@ -26,6 +26,8 @@ public class PriceFactory {
 
     private static final String OPERATION_TYPE = "replace";
 
+    private static final String OPERATION_TYPE_UPDATE = "update";
+
     private static final String DEFAULT_PRODUCT_ID = "000000000060194916";
 
     public static final String IDOC_NO = "0000001973424154";
@@ -197,6 +199,16 @@ public class PriceFactory {
         com.marksandspencer.extractor.domain.event.Price price = new com.marksandspencer.extractor.domain.event.Price();
         priceEvent.setData(price);
         return priceEvent;
+    }
+
+    public static RawPriceEvent buildRawPriceEventForUpdate(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
+        RawPriceEvent rawPriceEvent = getRawPriceEvent();
+        rawPriceEvent.setOperationType(OPERATION_TYPE_UPDATE);
+        Price updateFields = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, SINGLE, CREATED_TIMESTAMP);
+        RawPriceEvent.UpdateDescription updateDescription = new RawPriceEvent.UpdateDescription();
+        updateDescription.setUpdatedFields(updateFields);
+        rawPriceEvent.setUpdateDescription(updateDescription);
+        return rawPriceEvent;
     }
 }
 
