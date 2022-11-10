@@ -220,14 +220,13 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         System.out.println("missingIdocsInMongo.." + missingIdocsInMongo.size());
         dataIntegrityResult.setiDocCountInMongo(idocsListFromMongo.size());
         dataIntegrityResult.setiDocCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getIdocCount()));
-        if(mdInterface.getMdPriceStatusList()!=null){
+        if (mdInterface.getMdPriceStatusList() != null) {
             dataIntegrityResult.setChangeIndicatorInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getChangeIndicator()).collect(Collectors.toList()));
             dataIntegrityResult.setChangeIndicatorInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getChangeIndicator()).distinct().collect(Collectors.toList()));
             dataIntegrityResult.setSiteNumInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getPricingSiteNum()).distinct().collect(Collectors.toList()));
             dataIntegrityResult.setConditionTypeInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getConditionType()).distinct().collect(Collectors.toList()));
             dataIntegrityResult.setUomInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getUom()).distinct().collect(Collectors.toList()));
-        }
-        else {
+        } else {
             logger.info("Z1MD_PRICE_STATS : missing in the manifest file with CorrelationId - " + MDC.get("correlationid"));
         }
         MDC.remove("correlationid");
