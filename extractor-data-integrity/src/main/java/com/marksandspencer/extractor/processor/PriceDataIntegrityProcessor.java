@@ -227,7 +227,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
             dataIntegrityResult.setConditionTypeInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getConditionType()).distinct().collect(Collectors.toList()));
             dataIntegrityResult.setUomInSap(mdInterface.getMdPriceStatusList().stream().map(item -> item.getUom()).distinct().collect(Collectors.toList()));
         } else {
-            logger.info("Z1MD_PRICE_STATS : missing in the manifest file with CorrelationId - " + MDC.get("correlationid"));
+            logger.warn("Z1MD_PRICE_STATS : missing in the manifest file with CorrelationId - " + MDC.get("correlationid"));
         }
         MDC.remove("correlationid");
         dataIntegrityResult.setPrcDircCountInSap(DataReconciliationHelper.getLongForString(mdInterface.getPriceDirectCount()));
