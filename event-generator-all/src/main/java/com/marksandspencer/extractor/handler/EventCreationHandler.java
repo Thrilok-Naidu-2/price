@@ -83,15 +83,18 @@ public class EventCreationHandler {
     public List<PriceEvent> buildEvents(RawPriceEvent rawPriceEvent) {
         List<PriceEvent> priceEventList = new ArrayList<>();
         RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
-        //TODO: if operationType = insert 
-        Price price = rawPriceEvent.getFullDocument();
-        //TODO: else price = rawPriceEvent.getUpdateDescription(); comment lines from 89 to 93
-        List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = getFilteredHierarchies(price);
-        if (filteredHierarchies.isEmpty()) {
-            logger.info("None of the hierarchy's timestamp matches the article's timestamp");
+        Price price;
+        if (rawPriceEvent.getOperationType().equals("update")) {
+            price = rawPriceEvent.getUpdateDescription().getUpdatedFields();
+            price.getPriceHierarchies().forEach(priceHierarchy -> processHierarchies(rawPriceEvent, priceEventList, documentKey, price, priceHierarchy));
+        } else {
+            price = rawPriceEvent.getFullDocument();
+            List<com.marksandspencer.extractor.domain.kafka.PriceHierarchy> filteredHierarchies = getFilteredHierarchies(price);
+            if (filteredHierarchies.isEmpty()) {
+                logger.info("None of the hierarchy's timestamp matches the article's timestamp");
+            }
+            filteredHierarchies.forEach(priceHierarchy -> processHierarchies(rawPriceEvent, priceEventList, documentKey, price, priceHierarchy));
         }
-        filteredHierarchies.forEach(priceHierarchy -> processHierarchies(rawPriceEvent, priceEventList, documentKey, price, priceHierarchy));
-        //TODO: price.getHierarchies().forEach(priceHierarchy -> processHierarchies(rawPriceEvent, priceEventList, documentKey, price, priceHierarchy));
         return priceEventList;
     }
 
@@ -239,3 +242,4 @@ public class EventCreationHandler {
 
 
 }
+
