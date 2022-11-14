@@ -30,8 +30,9 @@ public class KafkaMessageParser {
 			//logger.info("Reading message from Kafka");
 			rawPriceEvent = objectMapper.readValue(record.value().toString(), RawPriceEvent.class);
 			MDC.put("ResumeToken", rawPriceEvent.getId().getData());
-			MDC.put("Product Id", rawPriceEvent.getFullDocument().getId());
-			MDC.put("NodeId", rawPriceEvent.getFullDocument().getLastUpdatedNodeId());
+			MDC.put("Product Id", rawPriceEvent.getDocumentKey().getId());
+			MDC.put("NodeId", rawPriceEvent.getUpdateDescription() == null ? rawPriceEvent.getFullDocument().getLastUpdatedNodeId()
+					: rawPriceEvent.getUpdateDescription().getUpdatedFields().getLastUpdatedNodeId());
 			//logger.info("Message successfully read from Kafka");
 		} catch (Exception e) {
 			logger.error("Message unsuccessfully read from Kafka due to invalid json.", e);
