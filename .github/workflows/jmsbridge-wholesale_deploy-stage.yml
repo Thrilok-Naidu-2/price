@@ -71,15 +71,28 @@ jobs:
           tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
           && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
           && rm -rf /tmp/helm/
-      - name: Deployment to STAGE environment
+      - name: Deployment of eun1 to STAGE environment
         run: |
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
           echo $APP_VERSION > /tmp/release
           cat /tmp/release
-          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-stage -c common-helm \
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-stage-eun1 -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v stage -e staging \
                         -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
-                        -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-stage
+                        -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -g eun1 -p stage-eun1 -n esi-stage
+        env:
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_V2}}
+          APP_VERSION: ${{steps.get-deploy-version.outputs.current_version}}
+      - name: Deployment of eun2 to STAGE environment
+        run: |
+          echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
+          echo $APP_VERSION > /tmp/release
+          cat /tmp/release
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-stage-eun2 -c common-helm \
+                                  -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v stage -e staging \
+                                  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
+                                  -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -g eun2 -p stage-eun2 -n esi-stage
         env:
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
           KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_V2}}
