@@ -34,6 +34,8 @@ public class I0882Parser {
 
 	private static final String INTERFACE_TYPE = "interfaceType";
 
+	private static final String CORRELATIONID = "correlationid";
+
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
@@ -97,6 +99,7 @@ public class I0882Parser {
 		try {
 			if (InterfaceType.I0020.value().equals(mdInterface.getInterfaceName())
                     || (InterfaceType.I0165.value().equals(mdInterface.getInterfaceName())) || (InterfaceType.I0036.value().equals(mdInterface.getInterfaceName())) ) {
+				MDC.put(CORRELATIONID, message.getHeader().getCorrelationId());
 				dataIntegrityResult = shouldProcessXmlMessages ? priceDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime) : priceDataIntegrityProcessor.getDataIntegrityJsonResult(mdInterface, startTime, endTime);
 				MDC.put(LOGGING_FIELD_START_TIME, startTime.toString());
 				MDC.put(LOGGING_FIELD_END_TIME, endTime.toString().toString());
