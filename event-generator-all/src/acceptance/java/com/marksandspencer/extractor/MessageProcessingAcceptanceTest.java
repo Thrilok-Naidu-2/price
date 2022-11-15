@@ -51,6 +51,8 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
 
+    private static final String SAMPLE_INPUT_EVENT_FOR_UPDATE = "raw-event-sample-for-update.json";
+
     private static final String SAMPLE_INPUT_EVENT_NO_PRICEINFOLIST = "raw-event-sample-with-empty-priceinfo-list.json";
 
     private static final String SAMPLE_INPUT_EVENT_WITH_MULTIPLE_HIER_UPDATED = "raw-event-sample-multiple-hier.json";
@@ -136,6 +138,37 @@ public class MessageProcessingAcceptanceTest {
         consumer.close();
     }
 
+    @Test
+    public void shouldSendPriceEventForUpdate() throws Exception {
+
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+
+        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE);
+        putMessageOnKafka(topic, priceInputEvent);
+        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
+
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+            if (receivedPriceEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
+                }
+            }
+            assertEquals(receivedPriceEvent.isEmpty(), false);
+            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+
+            consumer.commitAsync();
+
+        }
+        consumer.close();
+    }
 
     @Test
     public void shouldSendPriceEventWithoutPriceInfo() throws Exception {

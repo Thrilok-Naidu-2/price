@@ -39,6 +39,8 @@ public class EventCreationHandlerTest {
 
     private static RawPriceEvent RAW_PRICE_EVENT = new RawPriceEvent();
 
+    private static RawPriceEvent RAW_PRICE_EVENT_FOR_UPDATE = new RawPriceEvent();
+
     private static RawPriceEvent RAW_PRICE_EVENT_WITHOUT_PRICEINFO = new RawPriceEvent();
 
     private static RawPriceEvent RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES = new RawPriceEvent();
@@ -76,6 +78,7 @@ public class EventCreationHandlerTest {
     public void setUp() {
         when(processorUtils.isPriceListNotToExclude(any())).thenReturn(true);
         RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
+        RAW_PRICE_EVENT_FOR_UPDATE = PriceFactory.buildRawPriceEventForUpdate(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         RAW_PRICE_EVENT_WITHOUT_PRICEINFO = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKA0, false, true);
         RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES = PriceFactory.buildRawPriceEventWithMultipleCurrencies(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         RAW_PRICE_EVENT_WITH_MULTIPLE_CURRENCIES_NO_IDOC = PriceFactory.buildRawPriceEventWithMultipleCurrenciesWithoutIdoc(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
@@ -86,6 +89,12 @@ public class EventCreationHandlerTest {
     @Test
     public void testIfPriceEventIsBuiltFromRawEvent() throws Exception {
         eventCreationHandler.process(RAW_PRICE_EVENT);
+        verify(kafkaMessageSender, times(1)).sendMessage(any());
+    }
+
+    @Test
+    public void testIfPriceEventIsBuiltFromRawEventForUpdate() throws Exception {
+        eventCreationHandler.process(RAW_PRICE_EVENT_FOR_UPDATE);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
 
