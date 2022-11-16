@@ -90,6 +90,12 @@ public class DownstreamIntegrationTest {
 
 	private String currentServiceUri = "currentRetailPrice/";
 
+	private String currentServiceWithoutDateUri = "retail-prices/products/";
+
+	private String nodeValue = "/nodes/";
+
+	private String currentPrice = "/current-price";
+
 	private String wholesalePriceUri = "wholesalePrice/";
 
 	private String currentPriceDate = "?" + "date=" + "2017-04-08";
@@ -268,6 +274,14 @@ public class DownstreamIntegrationTest {
 	@Test
 	public void getCurrentPrice() {
 		given().config(relaxedValidationConfig).get(path + V1 + currentServiceUri + PRODUCT_ID + "/" + TEST_NODE_ID + currentPriceDate)
+				.then()
+				.statusCode(200)
+				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
+	}
+
+	@Test
+	public void getCurrentPriceWithoutDate() {
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceWithoutDateUri + PRODUCT_ID + nodeValue + TEST_NODE_ID + currentPrice)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));

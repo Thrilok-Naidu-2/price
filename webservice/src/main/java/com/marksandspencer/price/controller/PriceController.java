@@ -40,6 +40,8 @@ public class PriceController {
 
 	private final PriceService priceService;
 
+	private static final String NODE_ID = "NodeID " ;
+
 	@Value("${price.postArticleRequestLimit}")
 	private int postArticleRequestLimit;
 
@@ -75,7 +77,7 @@ public class PriceController {
 																									@RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
 		validateSearchRequest(productIds);
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
-			return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+			return new ResponseEntity(new MessageResponse(NODE_ID + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 
 
@@ -96,7 +98,7 @@ public class PriceController {
 																					 @RequestParam(value = "startDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate startDate,
 																					 @RequestParam(value = "endDate", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate endDate) {
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
-			return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+			return new ResponseEntity(new MessageResponse(NODE_ID + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 		return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
@@ -110,7 +112,7 @@ public class PriceController {
 													 @RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
 
 		if (!priceService.isValidNodeId(nodeId, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)) {
-			return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a store ID"), HttpStatus.BAD_REQUEST);
+			return new ResponseEntity(new MessageResponse(NODE_ID + nodeId + " is not a store ID"), HttpStatus.BAD_REQUEST);
 		}
 
 		LocalDate dateForPrice = date;
@@ -140,7 +142,6 @@ public class PriceController {
 		DateUtility.validateDateRangeForPriceLevel(startDate, endDate, level);
 		return new ResponseEntity<>(priceService.getPrice(productId, level, nodeId, startDate, endDate), HttpStatus.OK);
 	}
-
 
 	// new endpoint for price listing by validfrom date
 
@@ -202,7 +203,7 @@ public class PriceController {
 														@RequestParam(value = "lastRetailPrice", required = false) final Boolean lastRetailPrice) {
 		validateSearchRequest(productIds);
 		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
-			return new ResponseEntity(new MessageResponse("NodeID " + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+			return new ResponseEntity(new MessageResponse(NODE_ID + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
 		}
 
 
@@ -230,5 +231,14 @@ public class PriceController {
 		}
 	}
 
-
+	@Operation(summary = "Returns currentRetailPrice of a product - The nodeID should be a store ID.")
+	@RequestMapping(value = "/v1/retail-prices/products/{productId}/nodes/{nodeId}/current-price", method = RequestMethod.GET)
+	public ResponseEntity<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPriceByProductIdWithoutDate(@PathVariable final String productId,
+																															   @PathVariable final String nodeId) {
+		if (!priceService.isValidNodeId(nodeId, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)) {
+			return new ResponseEntity(new MessageResponse(NODE_ID + nodeId + " is not a store ID"), HttpStatus.BAD_REQUEST);
+		}
+		LocalDate dateForPrice = LocalDate.now();
+		return new ResponseEntity<>(priceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
+	}
 }

@@ -82,9 +82,19 @@ public class AcceptanceTest {
 
 	private String currentServiceUri = "currentRetailPrice/";
 
+	private String currentServiceWithoutDateUri = "retail-prices/products/";
+
+	private String currentPrice = "/current-price";
+
+	private String nodesValue = "/nodes/";
+
 	private String currentPricePath = "";
 
+	private String currentPricePathWithoutDate = "";
+
 	private String priceListPath = "";
+
+	private String priceListPathWithoutDate = "";
 
 	private String priceListByLastUpdatedDatePath = "";
 
@@ -167,6 +177,7 @@ public class AcceptanceTest {
 		path = baseUrl + port + priceServiceUri + productId;
 		currentPricePath = baseUrl + port + priceServiceUri + currentServiceUri + productId + slash + nodeId;
 		priceListPath = baseUrl + port + priceServiceUri + priceListUri + level  + NODEID_21 + "?startDate=" + VALIDFROMDATE + "&endDate=" + VALIDTODATE + "&page=1&size=2";
+		currentPricePathWithoutDate = baseUrl + port + priceServiceUri + currentServiceWithoutDateUri + productId + nodesValue + nodeId + currentPrice;
 		when(mockPriceService.isValidNodeId(anyString(), any(PriceEnums.Level.class), anyString())).thenReturn(true);
 	}
 
@@ -241,6 +252,15 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
+	}
+
+	@Test
+	public void shouldGetCurrentPriceWithoutDate() {
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeId), today));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(currentPricePathWithoutDate).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
