@@ -33,6 +33,8 @@ import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.time.Instant;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -125,8 +127,9 @@ public class DownstreamIntegrationTest {
 
 	private final String PRODUCT_ID = "214234234";
 
-	private final String PRODUCT_ID_WITH_EMPTY_STORE_PRICE = "000000000060513927";
+	private final String PRODUCT_ID_1 = "000000000060513926";
 
+	private final String PRODUCT_ID_WITH_EMPTY_STORE_PRICE = "000000000060513927";
 
 	static final String CURRENT_PRICE_PRODUCT_ID = "000000000060513928";
 
@@ -144,18 +147,22 @@ public class DownstreamIntegrationTest {
 
 	private final String minPriceNodeId = "A9";
 
-	private final String PRODUCT_ID_1 = "123400";
-
 	private final String NODE_ID = Constant.whiteListPriceLists[0];
 
 	private static final String message = "message";
 
 	private static final String MESSAGE_PRICE_NOT_FOUND = "Price for product with id 000000000060513927 was not found for date 2017-04-08";
 
-
+	private RetailPrice retailPriceWithCurrentDate = buildRetailPriceWithCurrentDate();
 
 	private RetailPrice buildRetailPrice() {
 		return PriceFactory.getPrice();
+	}
+
+	private RetailPrice buildRetailPriceWithCurrentDate() {
+		RetailPrice retailPrice = PriceFactory.getStorePrice(PRODUCT_ID_1, TEST_NODE_ID);
+		retailPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).setValidTo(Instant.ofEpochMilli(253402214400000L).atZone(ZoneId.systemDefault()).toLocalDate());
+	    return  retailPrice;
 	}
 
 	private RetailPrice buildRetailPriceWhenValidToMatchesToday() {
@@ -210,6 +217,8 @@ public class DownstreamIntegrationTest {
 		newlyCreatedWholesalePrices = new ArrayList<>();
 		initialData = (int) priceRepository.count();
 		priceRepository.save(retailPrice);
+		priceRepository.save(retailPriceWithCurrentDate);
+		newlyCreatedPrices.add(retailPriceWithCurrentDate);
 		newlyCreatedPrices.add(retailPrice);
 		priceRepository.save(storePrice);
 		newlyCreatedPrices.add(storePrice);
@@ -281,7 +290,7 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getCurrentPriceWithoutDate() {
-		given().config(relaxedValidationConfig).get(path + V1 + currentServiceWithoutDateUri + PRODUCT_ID + nodeValue + TEST_NODE_ID + currentPrice)
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceWithoutDateUri + PRODUCT_ID_1 + nodeValue + TEST_NODE_ID + currentPrice)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
