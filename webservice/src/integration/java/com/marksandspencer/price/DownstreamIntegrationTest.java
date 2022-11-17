@@ -163,7 +163,7 @@ public class DownstreamIntegrationTest {
 
 	private RetailPrice buildRetailPriceWithCurrentDate() {
 		RetailPrice retailPrice = PriceFactory.getStorePrice(PRODUCT_ID_2, TEST_NODE_ID);
-		retailPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).setValidTo(Instant.ofEpochMilli(253402214400000L).atZone(ZoneId.systemDefault()).toLocalDate());
+		retailPrice.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getPriceInfoList().get(1).setValidTo(Instant.ofEpochMilli(253398437395000L).atZone(ZoneId.systemDefault()).toLocalDate());
 	    return  retailPrice;
 	}
 
@@ -464,4 +464,5 @@ public class DownstreamIntegrationTest {
 	}
 
 }
+
 
