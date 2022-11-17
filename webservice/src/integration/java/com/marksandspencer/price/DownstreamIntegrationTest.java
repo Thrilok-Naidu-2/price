@@ -127,7 +127,9 @@ public class DownstreamIntegrationTest {
 
 	private final String PRODUCT_ID = "214234234";
 
-	private final String PRODUCT_ID_1 = "000000000060513926";
+	private final String PRODUCT_ID_1 = "123400";
+
+	private final String PRODUCT_ID_2 = "000000000060513926";
 
 	private final String PRODUCT_ID_WITH_EMPTY_STORE_PRICE = "000000000060513927";
 
@@ -290,7 +292,7 @@ public class DownstreamIntegrationTest {
 
 	@Test
 	public void getCurrentPriceWithoutDate() {
-		given().config(relaxedValidationConfig).get(path + V1 + currentServiceWithoutDateUri + PRODUCT_ID_1 + nodeValue + TEST_NODE_ID + currentPrice)
+		given().config(relaxedValidationConfig).get(path + V1 + currentServiceWithoutDateUri + PRODUCT_ID_2 + nodeValue + TEST_NODE_ID + currentPrice)
 				.then()
 				.statusCode(200)
 				.body(matchesJsonSchemaInClasspath("contract/raml/responses/get-current-price-200.schema.json"));
