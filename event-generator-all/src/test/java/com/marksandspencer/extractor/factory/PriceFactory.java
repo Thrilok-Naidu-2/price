@@ -204,9 +204,10 @@ public class PriceFactory {
     public static RawPriceEvent buildRawPriceEventForUpdate(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
         RawPriceEvent rawPriceEvent = getRawPriceEvent();
         rawPriceEvent.setOperationType(OPERATION_TYPE_UPDATE);
-        Price updateFields = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, SINGLE, CREATED_TIMESTAMP);
+        Price fullDoc = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, SINGLE, CREATED_TIMESTAMP);
+        rawPriceEvent.setFullDocument(fullDoc);
         RawPriceEvent.UpdateDescription updateDescription = new RawPriceEvent.UpdateDescription();
-        updateDescription.setUpdatedFields(updateFields);
+        updateDescription.setUpdatedFields(fullDoc);
         rawPriceEvent.setUpdateDescription(updateDescription);
         return rawPriceEvent;
     }

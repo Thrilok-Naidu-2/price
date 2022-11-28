@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
@@ -59,6 +60,8 @@ public class EventCreationHandlerTest {
 
     private final KafkaMessageSender kafkaMessageSender = mock(KafkaMessageSender.class);
 
+    private final ApplicationConfig applicationConfig = mock(ApplicationConfig.class);
+
     private final ProcessorUtils processorUtils = mock(ProcessorUtils.class);
 
     @InjectMocks
@@ -94,6 +97,7 @@ public class EventCreationHandlerTest {
 
     @Test
     public void testIfPriceEventIsBuiltFromRawEventForUpdate() throws Exception {
+        when(applicationConfig.isIncludeFullDocOnUpdate()).thenReturn(true);
         eventCreationHandler.process(RAW_PRICE_EVENT_FOR_UPDATE);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }

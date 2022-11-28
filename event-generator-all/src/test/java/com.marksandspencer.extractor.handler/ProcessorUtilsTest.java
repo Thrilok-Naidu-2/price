@@ -47,7 +47,7 @@ public class ProcessorUtilsTest {
     @Test
     public void shouldNotProcessExcludedPriceLists() {
         PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.ORGANISATION, "1000", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false, SINGLE, PriceFactory.CREATED_TIMESTAMP);
-        final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy);
+        final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy.getNodeId());
         logger.info("shouldProcessMEssage" + shouldProcessMessage);
         assertFalse(shouldProcessMessage);
     }
@@ -55,7 +55,7 @@ public class ProcessorUtilsTest {
     @Test
     public void shouldProcessOtherRandomPriceLists() {
         PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.PRICELIST, "01", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false, SINGLE, PriceFactory.CREATED_TIMESTAMP);
-        final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy);
+        final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy.getNodeId());
         assertTrue(shouldProcessMessage);
     }
 
