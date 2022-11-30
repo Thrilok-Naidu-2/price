@@ -72,10 +72,10 @@ jobs:
           && rm -rf /tmp/helm/
       - name: Deployment to DEV environment
         run: |
-          echo deploying verion $APP_VERSION of ${{env.APP_NAME}}-i0036-wholesale
+          echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
           echo $APP_VERSION > /tmp/release
           cat /tmp/release
-          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-i0036-wholesale-dev -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}-i0036-wholesale' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-i0036-wholesale -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}-i0036-wholesale/deployment.yaml)" -l v2 -n esi-dev
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-dev -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
         env:
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
           KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_ESI_DEV}}
