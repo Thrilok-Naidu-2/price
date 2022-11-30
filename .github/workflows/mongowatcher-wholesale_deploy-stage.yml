@@ -1,0 +1,89 @@
+name: price-service-mongowatcher-wholesale-deploy-stage
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'mongowatcher-wholesale/deployed-versions/stage.txt'
+
+
+env:
+  SERVICE_NAME: price
+  SERVICE_TYPE: mongowatcher
+  APP_NAME: mongowatcher-wholesale
+  APP_TYPE: mongowatcher
+  NEWRELIC_APP_NAME: price-service-mongowatcher-wholesale-n-stage
+  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_MONGOWATCHER_WHOLESALE}}
+
+jobs:
+  deploy-to-kube-stage:
+    runs-on: ubuntu-latest
+    environment: stage
+    outputs:
+      VERSION_TO_DEPLOY: ${{steps.get-deploy-version.outputs.current_version}}
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+
+      - name: get deploy version
+        id: get-deploy-version
+        run: |
+          cat ./${{env.APP_NAME}}/deployed-versions/stage.txt
+          DOCKER_TAG_NAME=$(cat ./${{env.APP_NAME}}/deployed-versions/stage.txt | grep -v -e '^[[:space:]]*$' -e '^#' )
+          #$(grep -v \"^$\" ./${{env.APP_NAME}}/deployed-versions/stage.txt | tail -n 1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")
+          echo current stage version to deploy is $DOCKER_TAG_NAME
+          echo "::set-output name=current_version::$DOCKER_TAG_NAME"
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
+      - name: Check out git-whisks-repo repo  get:git-whisks-repo
+        uses: actions/checkout@v2
+        with:
+          repository: DigitalInnovation/service-whisks
+          path: git-whisks-repo
+          ref: refs/heads/master
+          token: ${{secrets.PAT_GITHUB}}
+
+      - name: Install JAVA 11
+        uses: actions/setup-java@v2
+        with:
+          distribution: 'adopt' # See 'Supported distributions' for available options
+          java-version: '11'
+
+      - name: Install YQ
+        uses: carlosperate/download-file-action@v1
+        with:
+          file-url: 'https://github.com/mikefarah/yq/releases/download/v4.19.1/yq_linux_386.tar.gz'
+          file-name: 'yq-linux.tar.gz'
+          location: './yq_install'
+      - run: |
+          pwd
+          tar -xzf ./yq_install/yq-linux.tar.gz --directory ./yq_install
+          mv $GITHUB_WORKSPACE/yq_install/yq_linux_386 $GITHUB_WORKSPACE/yq_install/yq
+          echo "$GITHUB_WORKSPACE/yq_install" >> $GITHUB_PATH
+      - name: Install HELM V3
+        uses: carlosperate/download-file-action@v1
+        with:
+          file-url: 'https://get.helm.sh/helm-v3.2.0-linux-amd64.tar.gz'
+          location: /tmp/helm
+      - run: |
+          tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
+          && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
+          && rm -rf /tmp/helm/
+      - name: Deployment to STAGE environment
+        run: |
+          echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
+          echo $APP_VERSION > /tmp/release
+          cat /tmp/release
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-i0036-wholesale-stage -c common-helm \
+                        -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}-i0036-wholesale' -v stage -e staging \
+                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-i0036-wholesale -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
+                        -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}-i0036-wholesale/deployment.yaml)" -l v2 -n esi-stage
+        env:
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_V2}}
+          APP_VERSION: ${{steps.get-deploy-version.outputs.current_version}}
+
+
+#==============================================END OF WORKFLOW ===================================================================#
