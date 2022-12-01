@@ -103,8 +103,11 @@ public class EventCreationHandler {
                 price.setLastUpdatedNodeId(lastUpdatedNodeId);
             } else {
                 //getting price from db as updateDescription wont have assortmentListType since it does not change during updates
+                logger.info("Fetching price from repo for productId: " + rawPriceEvent.getDocumentKey().getId()
+                        + " and nodeId: " + rawPriceEvent.getUpdateDescription().getUpdatedFields().getLastUpdatedNodeId());
                 com.marksandspencer.extractor.domain.Price priceFromRepo = priceRepository.findByProductIdAndHierarchyType(rawPriceEvent.getDocumentKey().getId(),
                         rawPriceEvent.getUpdateDescription().getUpdatedFields().getLastUpdatedNodeId());
+                logger.debug("priceFromRepo: " + priceFromRepo);
                 processUpdatedHierarchy(rawPriceEvent, priceEventList, priceFromRepo);
                 return priceEventList;
             }
