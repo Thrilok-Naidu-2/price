@@ -17,6 +17,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.util.CollectionUtils;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -165,7 +166,7 @@ public class EventCreationHandler {
             priceHierarchy.setNodeId(lastUpdatedHierarchy.getNodeId());
             priceHierarchy.setSapSiteCode(lastUpdatedHierarchy.getSapSiteCode());
             final List<com.marksandspencer.extractor.domain.PriceByUnitOfPrice> updatedUnitOfPriceList = lastUpdatedHierarchy.getPriceByUnitOfPriceList().stream().filter(priceByUnitOfPrice -> null != priceByUnitOfPrice.isActive() && priceByUnitOfPrice.isActive()).collect(Collectors.toList());
-            if (!updatedUnitOfPriceList.isEmpty()) {
+            if (!CollectionUtils.isEmpty(updatedUnitOfPriceList)) {
                 com.marksandspencer.extractor.domain.PriceByUnitOfPrice updatedUnitOfPrice = updatedUnitOfPriceList.get(0);
                 List<com.marksandspencer.extractor.domain.PriceByCurrency> priceByCurrencyList = updatedUnitOfPrice.getPriceByCurrency();
                 List<com.marksandspencer.extractor.domain.event.PriceByCurrency> priceByCurrencies = new ArrayList<>();
@@ -174,7 +175,7 @@ public class EventCreationHandler {
                     updatedPriceByCurrency.setCurrency(priceByCurrency.getCurrency());
                     List<com.marksandspencer.extractor.domain.PriceInfo> updatedPriceInfos = priceByCurrency.getPriceInfoList();
                     List<com.marksandspencer.extractor.domain.PriceInfo> deactivatedTprList = priceByCurrency.getDeactivatedTprList();
-                    if (!updatedPriceInfos.isEmpty()) {
+                    if (!CollectionUtils.isEmpty(updatedPriceInfos)) {
                         int size = updatedPriceInfos.size();
                         com.marksandspencer.extractor.domain.PriceInfo lastPriceInfo = updatedPriceInfos.get(size - 1);
                         if (lastPriceInfo.getReconciliationData().getLastUpdated().equals(lastUpdatedHierarchy.getLastUpdated())) {
@@ -202,7 +203,7 @@ public class EventCreationHandler {
                         }
                         updatedPriceByCurrency.setPriceInfoList(priceInfos);
                     } else {
-                        if (!deactivatedTprList.isEmpty()) {
+                        if (!CollectionUtils.isEmpty(deactivatedTprList)) {
                             com.marksandspencer.extractor.domain.PriceInfo lastDeactivatedTpr = deactivatedTprList.get(deactivatedTprList.size() - 1);
                             triggeredIdoc = lastDeactivatedTpr.getReconciliationData().getIdocNumber();
                         }
