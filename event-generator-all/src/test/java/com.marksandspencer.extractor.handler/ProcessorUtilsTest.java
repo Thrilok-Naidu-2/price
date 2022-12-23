@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
 import com.marksandspencer.extractor.processor.ProcessorUtils;
 import com.marksandspencer.extractor.factory.PriceFactory;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -17,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import java.util.Arrays;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
@@ -38,14 +38,9 @@ public class ProcessorUtilsTest {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-
-    @BeforeEach
-    public void setUp() {
-        mockPriceListToExclude(PRICE_LIST_EXCLUDED);
-    }
-
     @Test
     public void shouldNotProcessExcludedPriceLists() {
+        mockPriceListToExclude(PRICE_LIST_EXCLUDED);
         PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.ORGANISATION, "1000", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false, SINGLE, PriceFactory.CREATED_TIMESTAMP);
         final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy.getNodeId());
         logger.info("shouldProcessMEssage" + shouldProcessMessage);
@@ -54,6 +49,7 @@ public class ProcessorUtilsTest {
 
     @Test
     public void shouldProcessOtherRandomPriceLists() {
+        mockPriceListToExclude(PRICE_LIST_EXCLUDED);
         PriceHierarchy filteredPriceHierarchy = PriceFactory.getPriceHierarchy(PriceEnums.Level.PRICELIST, "01", PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false, SINGLE, PriceFactory.CREATED_TIMESTAMP);
         final boolean shouldProcessMessage = processorUtils.isPriceListNotToExclude(filteredPriceHierarchy.getNodeId());
         assertTrue(shouldProcessMessage);
@@ -62,6 +58,13 @@ public class ProcessorUtilsTest {
     private void mockPriceListToExclude(final String topic) {
         final List<String> priceListsToExclude = Arrays.asList(topic);
         when(configuration.getExcludedPriceLists()).thenReturn(priceListsToExclude);
+    }
+
+    @Test
+    public void testGetLastUpdatedNodeIdFromUpdatedFields() {
+        String lastUpdatedNodeId = processorUtils.getLastUpdatedNodeIdFromUpdatedFields(PriceFactory.getDocument());
+        assertEquals(PRICE_LIST_EXCLUDED, lastUpdatedNodeId);
+
     }
 
 }

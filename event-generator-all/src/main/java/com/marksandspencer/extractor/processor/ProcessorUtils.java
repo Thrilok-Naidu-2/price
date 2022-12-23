@@ -1,10 +1,13 @@
 package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.configuration.MessageFilteringConfig;
+import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import java.util.Optional;
 
 @Component
 public class ProcessorUtils {
@@ -21,6 +24,19 @@ public class ProcessorUtils {
         logger.info("configuration.getExcludedPriceLists().first elem" + configuration.getExcludedPriceLists().get(0));
         logger.info("configuration.getExcludedPriceLists().contains(filteredPriceHierarchy.getNodeId())" + configuration.getExcludedPriceLists().contains(nodeId));
         return !configuration.getExcludedPriceLists().contains(nodeId);
+    }
+
+    public String getLastUpdatedNodeIdFromUpdatedFields(Document updatedFields) {
+        String lastUpdatedNodeId = null;
+        Optional<String> updatedHierarchyElement = updatedFields.keySet().stream().filter(str -> str.startsWith("priceHierarchies")).findFirst();
+        if (updatedHierarchyElement.isPresent()) {
+            Document doc = (Document) updatedFields.get(updatedHierarchyElement.get());
+            lastUpdatedNodeId =  doc.getString("nodeId");
+        }
+        if (lastUpdatedNodeId == null) {
+            logger.error("No price hierarchy found in update description.");
+        }
+        return lastUpdatedNodeId;
     }
 
 }

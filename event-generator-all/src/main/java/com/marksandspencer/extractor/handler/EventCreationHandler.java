@@ -97,7 +97,8 @@ public class EventCreationHandler {
         RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
         Price price;
         if (rawPriceEvent.getOperationType().equals("update")) {
-            String lastUpdatedNodeId = rawPriceEvent.getUpdateDescription().getUpdatedFields().getLastUpdatedNodeId();
+            //get lastUpdatedNodeId from priceHierarchies in updateDescription
+            String lastUpdatedNodeId = processorUtils.getLastUpdatedNodeIdFromUpdatedFields(rawPriceEvent.getUpdateDescription().getUpdatedFields());
             if (this.applicationConfig.isIncludeFullDocOnUpdate()) {
                 price = rawPriceEvent.getFullDocument();
                 logger.info("Setting lastUpdatedNodeId from updateDescription: " + lastUpdatedNodeId);
@@ -105,11 +106,11 @@ public class EventCreationHandler {
             } else {
                 //getting price from db as updateDescription wont have assortmentListType since it does not change during updates
                 logger.info("Fetching price from repo for productId: " + rawPriceEvent.getDocumentKey().getId()
-                        + " and nodeId: " + rawPriceEvent.getUpdateDescription().getUpdatedFields().getLastUpdatedNodeId());
-                com.marksandspencer.extractor.domain.Price priceFromRepo = priceRepository.findByProductIdAndHierarchyType(rawPriceEvent.getDocumentKey().getId(),
-                        rawPriceEvent.getUpdateDescription().getUpdatedFields().getLastUpdatedNodeId());
+                        + " and nodeId: " + lastUpdatedNodeId);
+                com.marksandspencer.extractor.domain.Price priceFromRepo = priceRepository.findByProductIdAndNodeId(rawPriceEvent.getDocumentKey().getId(),
+                        lastUpdatedNodeId);
                 logger.debug("priceFromRepo: " + priceFromRepo);
-                processUpdatedHierarchy(rawPriceEvent, priceEventList, priceFromRepo);
+                processUpdatedHierarchy(lastUpdatedNodeId, rawPriceEvent, priceEventList, priceFromRepo);
                 return priceEventList;
             }
         } else {
@@ -123,8 +124,8 @@ public class EventCreationHandler {
         return priceEventList;
     }
 
-    private void processUpdatedHierarchy(RawPriceEvent rawPriceEvent, List<PriceEvent> priceEventList, com.marksandspencer.extractor.domain.Price priceFromRepo) {
-        final String lastUpdatedNodeId = rawPriceEvent.getUpdateDescription().getUpdatedFields().getLastUpdatedNodeId();
+    private void processUpdatedHierarchy(final String lastUpdatedNodeId, RawPriceEvent rawPriceEvent, List<PriceEvent> priceEventList, com.marksandspencer.extractor.domain.Price priceFromRepo) {
+
         boolean isPriceListNotToExclude = processorUtils.isPriceListNotToExclude(lastUpdatedNodeId);
         logger.info("processUpdatedHierarchy isPriceListNotToExclude" + isPriceListNotToExclude);
         if (isPriceListNotToExclude) {

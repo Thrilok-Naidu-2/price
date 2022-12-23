@@ -80,6 +80,7 @@ public class EventCreationHandlerTest {
     @BeforeEach
     public void setUp() {
         when(processorUtils.isPriceListNotToExclude(any())).thenReturn(true);
+        when(processorUtils.getLastUpdatedNodeIdFromUpdatedFields(any())).thenReturn(NODE_ID);
         RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         RAW_PRICE_EVENT_FOR_UPDATE = PriceFactory.buildRawPriceEventForUpdate(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         RAW_PRICE_EVENT_WITHOUT_PRICEINFO = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKA0, false, true);
@@ -145,6 +146,5 @@ public class EventCreationHandlerTest {
         assertEquals(DEFAULT_PRODUCT_ID, priceEvent.getData().getProductId());
         assertEquals("", priceEvent.getIdoc());
     }
-
 
 }
