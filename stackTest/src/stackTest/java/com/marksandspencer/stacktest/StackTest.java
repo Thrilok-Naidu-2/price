@@ -1,10 +1,10 @@
 package com.marksandspencer.stacktest;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stacktest.configuration.ApplicationConfig;
 import com.marksandspencer.stacktest.configuration.DatabaseConfig;
-import com.marksandspencer.stacktest.configuration.MongoConfig;
-import com.marksandspencer.stacktest.configuration.SecurityConfig;
+import com.marksandspencer.stacktest.configuration.MqPrimaryConfig;
 import com.marksandspencer.stacktest.domain.PricePlaceholder;
 import com.marksandspencer.stacktest.domain.WholesalePricePlaceholder;
 import com.marksandspencer.stacktest.helper.HttpUtils;
@@ -21,6 +21,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
@@ -44,7 +45,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Tests for the MQ -> Webservice API connection.
  */
 @ExtendWith(SpringExtension.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
+@DirtiesContext
+@SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class, DatabaseConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -68,23 +70,23 @@ public class StackTest {
     @Value("${wait.time}")
     private int waitTime;
 
-    @Value("${mq.wholesalequeue}")
-    private String wholesaleMqQueue;
-
-    @Value("${mq.queue}")
-    private String mqQueue;
-
     @Autowired
     private ApplicationConfig applicationConfig;
 
     @Autowired
-    private JmsTemplate jmsTemplate;
+    private JmsTemplate jmsTemplate1;
+
+    @Autowired
+    private JmsTemplate jmsTemplate2;
 
     @Autowired
     private PriceRepository priceRepository;
 
     @Autowired
     private WholesalePriceRepository wholesaleRepository;
+
+    @Autowired
+    private MQQueueConnectionFactory mqQueueConnectionFactory;
 
     @Autowired
     private HttpUtils httpUtils;
@@ -148,14 +150,12 @@ public class StackTest {
 
     private void sendToMq() throws TransformerException {
         final String message = serialize(document);
-        jmsTemplate.setDefaultDestinationName(mqQueue);
-        jmsTemplate.send(session -> session.createTextMessage(message));
+        jmsTemplate1.send(session -> session.createTextMessage(message));
     }
 
     private void sendToWholeSaleMq() throws TransformerException {
         final String message = serialize(document);
-        jmsTemplate.setDefaultDestinationName(wholesaleMqQueue);
-        jmsTemplate.send(session -> session.createTextMessage(message));
+        jmsTemplate2.send(session -> session.createTextMessage(message));
     }
 
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {

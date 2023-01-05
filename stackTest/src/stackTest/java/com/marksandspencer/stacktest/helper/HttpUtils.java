@@ -1,53 +1,52 @@
 package com.marksandspencer.stacktest.helper;
 
-import com.marksandspencer.stacktest.configuration.SecurityConfig;
+import com.marksandspencer.stacktest.configuration.ApplicationConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.apache.http.auth.UsernamePasswordCredentials;
 import org.apache.http.client.HttpClient;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpUriRequest;
+import org.apache.http.conn.ssl.NoopHostnameVerifier;
 import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
 import org.apache.http.impl.auth.BasicScheme;
+import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClientBuilder;
+import org.apache.http.impl.client.HttpClients;
 import org.apache.http.protocol.BasicHttpContext;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import javax.net.ssl.SSLContext;
 import java.io.IOException;
 
 public class HttpUtils {
 
     @Autowired
-    private SecurityConfig securityConfig;
+    private SSLContext sslContext;
 
     @Autowired
-    private SSLConnectionSocketFactory sslSocketFactory;
+    private ApplicationConfig applicationConfig;
 
     public HttpUtils() {}
 
     public HttpResponse sendRequest(final String url) throws AuthenticationException, IOException {
         final HttpUriRequest request = buildRequest(url);
-        final HttpClient client = buildClient();
+        final CloseableHttpClient client = buildClient();
         return client.execute(request);
     }
 
     private HttpUriRequest buildRequest(final String url) throws AuthenticationException {
         final HttpUriRequest request = new HttpGet(url);
-        request.addHeader(new BasicScheme().authenticate(getCredentials(), request, new BasicHttpContext()));
+        request.addHeader("x-api-key", applicationConfig.getApiKey());
         return request;
     }
 
-    private HttpClient buildClient() {
-        return HttpClientBuilder.create()
-                .setSSLSocketFactory(sslSocketFactory)
-                .build();
-    }
-
-    private UsernamePasswordCredentials getCredentials() {
-        final SecurityConfig.User user = securityConfig.getUser();
-        final UsernamePasswordCredentials creds = new UsernamePasswordCredentials(
-                user.getName(), user.getPassword());
-        return creds;
+    private CloseableHttpClient buildClient() {
+        SSLConnectionSocketFactory sslConSocFactory = new SSLConnectionSocketFactory(sslContext, new NoopHostnameVerifier());
+        HttpClientBuilder clientbuilder = HttpClients.custom();
+        clientbuilder = clientbuilder.setSSLSocketFactory(sslConSocFactory);
+        CloseableHttpClient httpclient = clientbuilder.build();
+        return httpclient;
     }
 
 }

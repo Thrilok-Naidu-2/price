@@ -1,39 +1,34 @@
 package com.marksandspencer.stacktest.configuration;
 
-import com.ibm.mq.jms.MQConnectionFactory;
-import com.ibm.msg.client.wmq.WMQConstants;
-import com.marksandspencer.stacktest.helper.HttpUtils;
-import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
-import org.apache.http.conn.ssl.SSLContexts;
-import org.apache.http.conn.ssl.TrustSelfSignedStrategy;
+import com.mongodb.ConnectionString;
+import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoClients;
+import nl.altindag.ssl.SSLFactory;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.jms.core.JmsTemplate;
+import org.springframework.data.mongodb.config.EnableMongoAuditing;
+import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
+import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
-import javax.jms.ConnectionFactory;
-import javax.jms.JMSException;
 import javax.net.ssl.SSLContext;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStream;
 import java.net.URI;
-import java.net.URL;
-import java.security.KeyStore;
+import java.nio.file.Paths;
 
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
+
+
+@EnableWebMvc
+@EnableCaching
+@EnableAutoConfiguration
+@EnableMongoRepositories(basePackages = "com.marksandspencer.stacktest.repository")
+@EnableMongoAuditing
 @Configuration
-@EnableConfigurationProperties
-@ConfigurationProperties(prefix = "price")
 public class ApplicationConfig {
-
-    private static final String FILENAME_KEYSTORE = "keystore.jks";
-
-    @Value("${keystore.password}")
-    private String keystorePasswd;
 
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
@@ -41,23 +36,20 @@ public class ApplicationConfig {
     @Value("${spring.data.mongodb.wholesalePriceCollectionName}")
     private String wholesaleCollectionName;
 
-    @Value("${mq.broker}")
-    private String defaultBrokerUrl;
+    @Value("${mq.receive-timeout}")
+    private long receiveTimeout;
 
-    @Value("${mq.queue}")
-    private String mqQueue;
-
-    @Value("${mq.queueManager}")
-    private String mqQueueMgr;
-
-    @Value("${mq.channel}")
-    private String mqChannel;
-
-    @NotNull
+    @Value("${price.endpoint}")
     private String endpoint;
 
-    @NotBlank
+    @Value("${price.x-api-key}")
     private String apiKey;
+
+    @Value("${price.ssl.keystorePassword}")
+    private String keystorePassword;
+
+    @Value("${price.ssl.truststorePassword}")
+    private String truststorePassword;
 
     public void setEndpoint(final String endpoint) {
         this.endpoint = endpoint;
@@ -92,50 +84,34 @@ public class ApplicationConfig {
     }
 
     @Bean
-    public ConnectionFactory connectionFactory() throws JMSException {
-        final MQConnectionFactory connectionFactory = new MQConnectionFactory();
-        connectionFactory.setTransportType(WMQConstants.WMQ_CM_CLIENT);
-        connectionFactory.setHostName(defaultBrokerUrl);
-        connectionFactory.setPort(9414);
-        connectionFactory.setChannel(mqChannel);
-        connectionFactory.setQueueManager(mqQueueMgr);
-        return connectionFactory;
-    }
-
-    @Bean
-    public JmsTemplate jmsTemplate() throws JMSException {
-        final JmsTemplate template = new JmsTemplate();
-        template.setConnectionFactory(connectionFactory());
-        template.setDefaultDestinationName(mqQueue);
-        return template;
-    }
-
-    @Bean
-    public HttpUtils httpUtils() {
-        return new HttpUtils();
-    }
-
-    @Bean
-    public SSLConnectionSocketFactory sslConnectionSocketFactory() {
-        SSLConnectionSocketFactory sslsf = null;
-        try {
-            final KeyStore keyStore = KeyStore.getInstance(KeyStore.getDefaultType());
-            final URL keyStoreUrl = ApplicationConfig.class.getClassLoader().getResource(FILENAME_KEYSTORE);
-            final InputStream keyStoreInput = new FileInputStream(new File(keyStoreUrl.getFile()));
-            keyStore.load(keyStoreInput, keystorePasswd.toCharArray());
-            // Trust own CA and all self-signed certs
-            final SSLContext sslcontext = SSLContexts.custom()
-                    .loadTrustMaterial(keyStore,
-                            new TrustSelfSignedStrategy())
-                    .build();
-            sslsf = new SSLConnectionSocketFactory(
-                    sslcontext,
-                    null,
-                    null,
-                    SSLConnectionSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
-        } catch (Exception e) {
-            e.printStackTrace();
+    public SSLContext sslContext() throws Exception {
+        String keystorePath = System.getenv("JAVAX_NET_SSL_KEYSTORE_PATH");
+        String truststorePath = System.getenv("JAVAX_NET_SSL_TRUSTSTORE_PATH");
+        var sslFactorBuilder = SSLFactory.builder();
+        if (StringUtils.isNotBlank(keystorePath) && StringUtils.isNotBlank(keystorePassword)) {
+            sslFactorBuilder.withIdentityMaterial(Paths.get(keystorePath), keystorePassword.toCharArray(), "jks");
         }
-        return sslsf;
+        sslFactorBuilder.withDefaultTrustMaterial();
+        if (StringUtils.isNotBlank(truststorePath) && StringUtils.isNotBlank(truststorePassword)) {
+            sslFactorBuilder.withTrustMaterial(Paths.get(truststorePath), truststorePassword.toCharArray(), "jks");
+        }
+        sslFactorBuilder.withProtocols("TLSv1.2");
+        return sslFactorBuilder.build().getSslContext();
+    }
+
+
+    @Bean
+    public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
+        return MongoClientSettings
+                .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
+                .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
+                .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
+                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+                .build();
+    }
+
+    @Bean
+    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+        return MongoClients.create(mongoClientSettings(databaseConfig));
     }
 }

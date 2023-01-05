@@ -9,11 +9,16 @@ spring:
 price:
   apiKey: DummyKey
 mq:
-  broker: 10.105.116.25
-  queueManager: AZMQES01
-  channel: CONNECT.SVRCONN
+  host: a2esa101-dev.ets.apps.mnscorpdev.net
+  queue-manager: A2ESA101
+  channel: ETS.APP.SVRCONN
+  receive-timeout: 10000
+  port: 9414
+  username: admin
 wait:
-  time: 15
+  time: 60
+security:
+  azureConn: true
 ---
 spring:
   profiles: dev
@@ -21,17 +26,19 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: botman
+      username: esdevuser
       database: dev-es-0001
       authentication-database: admin
-      collectionName: Price_v25
+      collectionName: retail-price-v6
       wholesalePriceCollectionName: Price_Wholesale_v20
       port: 27017
 price:
-  endpoint: https://price-service.dev.platform.mnscorp.net
+  endpoint: https://price-service-eun.ies.apps.mnscorpdev.net
 mq:
   queue: MS_AZ.PRODPRC_CDF_I020.ERQ
   wholesalequeue: MS_AZ.WHLSL_PRC_CDF_I0036.ERQ
+security:
+  azureConn: true
 ---
 spring:
   profiles: stage
