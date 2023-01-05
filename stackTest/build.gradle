@@ -51,4 +51,5 @@ task stackTest(type: Test) {
 
 stackTest {
     systemProperties = System.properties
+    useJUnitPlatform()
 }
