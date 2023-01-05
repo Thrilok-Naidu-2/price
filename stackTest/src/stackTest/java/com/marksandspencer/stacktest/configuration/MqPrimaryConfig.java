@@ -29,7 +29,7 @@ public class MqPrimaryConfig {
     @Value("${mq.queue}")
     private String retail;
 
-    @Value("${mq.queue.wholesalequeue}")
+    @Value("${mq.wholesalequeue}")
     private String wholesale;
 
     @Value("${mq.queue-manager}")
