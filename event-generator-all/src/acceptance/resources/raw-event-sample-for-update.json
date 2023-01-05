@@ -5,24 +5,23 @@
     "coll": "Price_v8_Clean"
   },
   "documentKey": {
-    "_id": "000000000060569254"
+    "_id": "000000022555310010"
   },
   "clusterTime": {
     "$timestamp": {
-      "t": 1666970046,
+      "t": 1668403117,
       "i": 0
     }
   },
   "updateDescription": {
     "removedFields": [],
     "updatedFields": {
-      "createdTimeStamp": 1666973642000,
-      "lastUpdatedNodeId": "28",
-      "priceHierarchies.2": {
-        "level": "PRICELIST",
-        "nodeId": "28",
-        "lastUpdated": 1666973642000,
-        "lastUpdatedEs": 1666970046760,
+      "lastUpdatedNodeId": "1000",
+      "priceHierarchies.0": {
+        "level": "ORGANISATION",
+        "nodeId": "1000",
+        "lastUpdated": 1668403113000,
+        "lastUpdatedEs": 1668403117790,
         "priceByUnitOfPriceList": [
           {
             "active": true,
@@ -32,91 +31,35 @@
                 "currency": "GBP",
                 "vkp0PriceInfoList": [
                   {
-                    "validFrom": 1651708800000,
-                    "validTo": 1656892800000,
+                    "validFrom": 1668297600000,
+                    "validTo": 253402214400000,
                     "reconciliationData": {
-                      "lastUpdated": 1656604906000,
-                      "messageId": "8fc5724bf88511eccbe500001a7602af",
-                      "idocNumber": "0000004170435074"
+                      "lastUpdated": 1668403113000,
+                      "messageId": "c8ebddff63db11ed9f4600001a761956",
+                      "idocNumber": "0000004421785141"
                     },
                     "conditionType": "RETAIL",
                     "markdownIndicator": false,
                     "conditionTypeSap": "VKP0",
                     "unitQty": 1,
-                    "amount": "18.00"
-                  },
-                  {
-                    "validFrom": 1656979200000,
-                    "validTo": 1661299200000,
-                    "reconciliationData": {
-                      "lastUpdated": 1661350806000,
-                      "messageId": "7829bfed23af11ed8e8b00001a760312",
-                      "idocNumber": "0000004270541057"
-                    },
-                    "conditionType": "RETAIL",
-                    "markdownIndicator": false,
-                    "conditionTypeSap": "VKP0",
-                    "unitQty": 1,
-                    "amount": "15.00"
-                  },
-                  {
-                    "validFrom": 1661385600000,
-                    "validTo": 1675123200000,
-                    "reconciliationData": {
-                      "lastUpdated": 1666973642000,
-                      "messageId": "2774baf856d311edb43f00001a760314",
-                      "idocNumber": "0000004389018236"
-                    },
-                    "conditionType": "RETAIL",
-                    "markdownIndicator": false,
-                    "conditionTypeSap": "VKP0",
-                    "unitQty": 1,
-                    "amount": "15.00"
+                    "amount": "40.00"
                   }
                 ],
                 "vka0PriceInfoList": [],
                 "mergedPriceInfoList": [
                   {
-                    "validFrom": 1651708800000,
-                    "validTo": 1656892800000,
+                    "validFrom": 1668297600000,
+                    "validTo": 253402214400000,
                     "reconciliationData": {
-                      "lastUpdated": 1656604906000,
-                      "messageId": "8fc5724bf88511eccbe500001a7602af",
-                      "idocNumber": "0000004170435074"
+                      "lastUpdated": 1668403113000,
+                      "messageId": "c8ebddff63db11ed9f4600001a761956",
+                      "idocNumber": "0000004421785141"
                     },
                     "conditionType": "RETAIL",
                     "markdownIndicator": false,
                     "conditionTypeSap": "VKP0",
                     "unitQty": 1,
-                    "amount": "18.00"
-                  },
-                  {
-                    "validFrom": 1656979200000,
-                    "validTo": 1661299200000,
-                    "reconciliationData": {
-                      "lastUpdated": 1661350806000,
-                      "messageId": "7829bfed23af11ed8e8b00001a760312",
-                      "idocNumber": "0000004270541057"
-                    },
-                    "conditionType": "RETAIL",
-                    "markdownIndicator": false,
-                    "conditionTypeSap": "VKP0",
-                    "unitQty": 1,
-                    "amount": "15.00"
-                  },
-                  {
-                    "validFrom": 1661385600000,
-                    "validTo": 1675123200000,
-                    "reconciliationData": {
-                      "lastUpdated": 1666973642000,
-                      "messageId": "2774baf856d311edb43f00001a760314",
-                      "idocNumber": "0000004389018236"
-                    },
-                    "conditionType": "RETAIL",
-                    "markdownIndicator": false,
-                    "conditionTypeSap": "VKP0",
-                    "unitQty": 1,
-                    "amount": "15.00"
+                    "amount": "40.00"
                   }
                 ],
                 "deactivatedTprList": []
@@ -128,6 +71,6 @@
     }
   },
   "_id": {
-    "_data": "82635BF1BE0000006A2B022C0100296E5A10046E0D231CCCDB435BA47ADF957A380C4B463C5F6964003C303030303030303030303630353639323534000004"
+    "_data": "826371CFAD000000662B022C0100296E5A10046E0D231CCCDB435BA47ADF957A380C4B463C5F6964003C303030303030303232353535333130303130000004"
   }
 }

@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.parser;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
+import com.marksandspencer.extractor.processor.ProcessorUtils;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -19,6 +20,9 @@ public class KafkaMessageParser {
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	@Autowired
+	private ProcessorUtils processorUtils;
+
+	@Autowired
 	public KafkaMessageParser(final ObjectMapper objectMapper) {
 		this.objectMapper = objectMapper;
 	}
@@ -32,7 +36,7 @@ public class KafkaMessageParser {
 			MDC.put("ResumeToken", rawPriceEvent.getId().getData());
 			MDC.put("Product Id", rawPriceEvent.getDocumentKey().getId());
 			MDC.put("NodeId", rawPriceEvent.getUpdateDescription() == null ? rawPriceEvent.getFullDocument().getLastUpdatedNodeId()
-					: rawPriceEvent.getUpdateDescription().getUpdatedFields().getLastUpdatedNodeId());
+					: processorUtils.getLastUpdatedNodeIdFromUpdatedFields(rawPriceEvent.getUpdateDescription().getUpdatedFields()));
 			//logger.info("Message successfully read from Kafka");
 		} catch (Exception e) {
 			logger.error("Message unsuccessfully read from Kafka due to invalid json.", e);
@@ -40,4 +44,5 @@ public class KafkaMessageParser {
 		return rawPriceEvent;
 
 	}
+
 }

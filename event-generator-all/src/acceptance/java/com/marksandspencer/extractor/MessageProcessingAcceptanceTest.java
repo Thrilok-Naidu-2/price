@@ -1,13 +1,18 @@
 package com.marksandspencer.extractor;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.Price;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 import com.marksandspencer.extractor.factory.PriceEventFactory;
+import com.marksandspencer.extractor.factory.PriceFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
@@ -75,8 +80,19 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String PRICELIST_NODE = "02";
 
+    private static final String UPDATED_PRICELIST_NODE = "1000";
+
+    private static final String UPDATED_ID = "826371CFAD000000662B022C0100296E5A10046E0D231CCCDB435BA47ADF957A380C4B463C5F6964003C303030303030303232353535333130303130000004";
+
+    private static final String EXPECTED_UPDATED_PRODUCT_ID = "000000022555310010";
+
+    private static final String EXPECTED_UPDATED_IDOC_NO = "0000004421785141";
+
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_EXTENSION = new MongoContainerExtension();
 
     @Value("${kafka.source-event-topic}")
     private String topic;
@@ -93,12 +109,16 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private Listener priceListener;
 
+    @Autowired
+    protected PriceRepository priceRepository;
+
     private final List<RawPriceEvent> messages = new ArrayList<>();
 
 
     @BeforeAll
     public static void doFirst() {
         System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
     }
 
     @BeforeEach
@@ -141,9 +161,10 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldSendPriceEventForUpdate() throws Exception {
 
+
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
-
+        createTestPriceData();
         final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE);
         putMessageOnKafka(topic, priceInputEvent);
         priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -162,12 +183,18 @@ public class MessageProcessingAcceptanceTest {
                 }
             }
             assertEquals(receivedPriceEvent.isEmpty(), false);
-            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+            pollKafkaTopicAndAssertUpdateEventData(receivedPriceEvent);
 
             consumer.commitAsync();
 
         }
         consumer.close();
+        priceRepository.deleteAll();
+    }
+
+    private void createTestPriceData() throws JsonProcessingException {
+        Price testPrice = PriceFactory.getPriceRepoData();
+        priceRepository.save(testPrice);
     }
 
     @Test
@@ -279,26 +306,34 @@ public class MessageProcessingAcceptanceTest {
         //Assert event is sent when the new message is received
         assertNotNull(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0), "Product Event not sent");
         PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
-        assertEventData(priceEvent, PRICELIST_NODE);
+        assertEventData(priceEvent, PRICELIST_NODE, ID, EXPECTED_PRODUCT_ID, EXPECTED_IDOC_NO);
+
+    }
+
+    private void pollKafkaTopicAndAssertUpdateEventData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
+        //Assert event is sent when the new message is received
+        assertNotNull(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0), "Product Event not sent");
+        PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
+        assertEventData(priceEvent, UPDATED_PRICELIST_NODE, UPDATED_ID, EXPECTED_UPDATED_PRODUCT_ID, EXPECTED_UPDATED_IDOC_NO);
 
     }
 
 
     private void pollKafkaTopicAndAssertEventsData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
         PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
-        assertEventData(priceEvent, PRICELIST_NODE);
+        assertEventData(priceEvent, PRICELIST_NODE, ID, EXPECTED_PRODUCT_ID, EXPECTED_IDOC_NO);
         PriceEvent priceEvent1 = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(1).value(), PriceEvent.class);
-        assertEventData(priceEvent, PRICELIST_NODE);
+        assertEventData(priceEvent, PRICELIST_NODE, ID, EXPECTED_PRODUCT_ID, EXPECTED_IDOC_NO);
         assertEventDataForAnotherHier(priceEvent1);
     }
 
 
-    private void assertEventData(PriceEvent priceEvent, String node) {
+    private void assertEventData(PriceEvent priceEvent, String node, String id, String productId, String iDocNumber) {
         testOutputEventSchema(priceEvent);
-        assertEquals(ID + "-" + node, priceEvent.getId());
+        assertEquals(id + "-" + node, priceEvent.getId());
         assertNotNull(priceEvent.getData());
-        assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getProductId());
-        assertEquals(EXPECTED_IDOC_NO, priceEvent.getIdoc());
+        assertEquals(productId, priceEvent.getData().getProductId());
+        assertEquals(iDocNumber, priceEvent.getIdoc());
     }
 
     private void assertEventDataForAnotherHier(PriceEvent priceEvent) {

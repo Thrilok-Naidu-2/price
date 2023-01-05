@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.bson.Document;
 
 import java.util.List;
 
@@ -284,7 +285,7 @@ public class RawPriceEvent {
 
 		private List<String> removedFields;
 
-		private Price updatedFields;
+		private Document updatedFields;
 
 		public List<String> getRemovedFields() {
 			return removedFields;
@@ -294,11 +295,11 @@ public class RawPriceEvent {
 			this.removedFields = removedFields;
 		}
 
-		public Price getUpdatedFields() {
+		public Document getUpdatedFields() {
 			return updatedFields;
 		}
 
-		public void setUpdatedFields(Price updatedFields) {
+		public void setUpdatedFields(Document updatedFields) {
 			this.updatedFields = updatedFields;
 		}
 

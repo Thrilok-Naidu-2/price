@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.PriceEnums;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
@@ -59,6 +60,8 @@ public class EventCreationHandlerTest {
 
     private final KafkaMessageSender kafkaMessageSender = mock(KafkaMessageSender.class);
 
+    private final ApplicationConfig applicationConfig = mock(ApplicationConfig.class);
+
     private final ProcessorUtils processorUtils = mock(ProcessorUtils.class);
 
     @InjectMocks
@@ -77,6 +80,7 @@ public class EventCreationHandlerTest {
     @BeforeEach
     public void setUp() {
         when(processorUtils.isPriceListNotToExclude(any())).thenReturn(true);
+        when(processorUtils.getLastUpdatedNodeIdFromUpdatedFields(any())).thenReturn(NODE_ID);
         RAW_PRICE_EVENT = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         RAW_PRICE_EVENT_FOR_UPDATE = PriceFactory.buildRawPriceEventForUpdate(PriceEnums.ConditionType.RETAIL, PriceEnums.ConditionTypeSap.VKP0, true, false);
         RAW_PRICE_EVENT_WITHOUT_PRICEINFO = PriceFactory.buildRawPriceEvent(PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKA0, false, true);
@@ -94,6 +98,7 @@ public class EventCreationHandlerTest {
 
     @Test
     public void testIfPriceEventIsBuiltFromRawEventForUpdate() throws Exception {
+        when(applicationConfig.isIncludeFullDocOnUpdate()).thenReturn(true);
         eventCreationHandler.process(RAW_PRICE_EVENT_FOR_UPDATE);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
@@ -141,6 +146,5 @@ public class EventCreationHandlerTest {
         assertEquals(DEFAULT_PRODUCT_ID, priceEvent.getData().getProductId());
         assertEquals("", priceEvent.getIdoc());
     }
-
 
 }

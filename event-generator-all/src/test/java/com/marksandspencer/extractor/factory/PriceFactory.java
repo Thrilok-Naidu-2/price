@@ -12,6 +12,8 @@ import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 
 import com.marksandspencer.utils.datetime.InstantUtils;
+import com.marksandspencer.utils.files.FileUtils;
+import org.bson.Document;
 
 
 import java.time.Instant;
@@ -204,11 +206,17 @@ public class PriceFactory {
     public static RawPriceEvent buildRawPriceEventForUpdate(PriceEnums.ConditionType conditionType, PriceEnums.ConditionTypeSap conditionTypeSap, boolean isPriceInfo, boolean isDeactivatedTpr) {
         RawPriceEvent rawPriceEvent = getRawPriceEvent();
         rawPriceEvent.setOperationType(OPERATION_TYPE_UPDATE);
-        Price updateFields = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, SINGLE, CREATED_TIMESTAMP);
+        Price fullDoc = buildFullDocument(conditionType, conditionTypeSap, isPriceInfo, isDeactivatedTpr, SINGLE, CREATED_TIMESTAMP);
+        rawPriceEvent.setFullDocument(fullDoc);
         RawPriceEvent.UpdateDescription updateDescription = new RawPriceEvent.UpdateDescription();
-        updateDescription.setUpdatedFields(updateFields);
+        updateDescription.setUpdatedFields(getDocument());
         rawPriceEvent.setUpdateDescription(updateDescription);
         return rawPriceEvent;
+    }
+
+    public static Document getDocument() {
+        Document doc = Document.parse(FileUtils.readFile("updated_fields.json"));
+        return doc;
     }
 }
 

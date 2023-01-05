@@ -3,6 +3,12 @@ product:
   endpoint: http://localhost
 
 spring:
+  data:
+    mongodb:
+      host: localhost:27017
+      database: regDB
+      collectionName: Price_v11
+      maxConnectionIdleTimeInMs: 1740000
   main:
     allow-bean-definition-overriding: true
   config:
@@ -97,6 +103,15 @@ spring:
   config:
     activate:
       on-profile: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaset: dev-es-azure-eun-0001-shard-0
+      username: esdevuser
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: retail-price-v6
+      port: 27017
 
 security:
   azureConn: true
