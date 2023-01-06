@@ -111,6 +111,8 @@ public class ApplicationConfig {
                 .build();
 
     }
+
+    @Bean
     public HttpUtils httpUtils() {
         return new HttpUtils();
     }
