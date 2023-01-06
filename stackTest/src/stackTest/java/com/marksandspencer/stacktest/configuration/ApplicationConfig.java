@@ -23,9 +23,7 @@ import java.nio.file.Paths;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 
-@EnableWebMvc
-@EnableCaching
-@EnableAutoConfiguration
+
 @EnableMongoRepositories(basePackages = "com.marksandspencer.stacktest.repository")
 @EnableMongoAuditing
 @Configuration

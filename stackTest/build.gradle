@@ -27,7 +27,7 @@ dependencies {
     stackTestImplementation group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5.6'
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     stackTestImplementation "org.springframework:spring-jms"
-    stackTestImplementation "org.junit.jupiter:junit-jupiter-engine:5.6.2"
+    stackTestImplementation "org.junit.jupiter:junit-jupiter-engine"
     stackTestImplementation "javax.jms:jms-api:1.1-rev-1"
     stackTestImplementation "com.ibm.mq:com.ibm.mq.allclient:9.2.5.0"
     stackTestImplementation "org.skyscreamer:jsonassert:1.5.0"

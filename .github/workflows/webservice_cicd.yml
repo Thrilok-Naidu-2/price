@@ -313,7 +313,7 @@ jobs:
 
   stackTest:
     runs-on: es-selfhosted
-    needs: [ initialize, build-and-push-image ]
+    needs: [ deploy-to-kube-dev ]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v
