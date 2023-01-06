@@ -305,5 +305,51 @@ jobs:
           KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_ESI_DEV}}
           APP_VERSION: ${{needs.build-and-push-image.outputs.LATEST_VERSION}}
 
+  #==========================================================================================
 
+  stackTest:
+    runs-on: es-selfhosted
+    needs: [ initialize, build-and-push-image ]
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
+      - name: Stack test prep
+        run: |
+          echo "${{env.SSL_KEYSTORE}}" | base64 --decode > /tmp/keystore.jks
+          echo "${{env.SSL_KEYSTORE}}" | base64 --decode > /tmp/truststore.jks
+          echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
+          echo "======================="
+          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
+          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
+          echo "======================="
+      - name: ========== Run StackTest Using Composite workflow ==========
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
+        with:
+          build_file_path: ./git-repo
+          build_file_name: gradlew
+          build_tool: gradle
+          jdk_version: 11
+          settings_file_path: .
+          settings_file_name: settings.gradle
+          build_phases: stackTest
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dcom.ibm.mq.cfg.useIBMCipherMappings=false -Dspring.profiles.active=dev -Dmq.sSLCipherSuite=TLS_RSA_WITH_AES_256_CBC_SHA256
+        env:
+          GRADLE_USER_HOME: ../git-repo/.gradle
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          GRADLE_OPTS: -Dorg.gradle.native=false
+          JAVAX_NET_SSL_TRUSTSTORE_PATH: /tmp/keystore.jks
+          JAVAX_NET_SSL_KEYSTORE_PATH: /tmp/truststore.jks
+      - name: get test reports if any of the Stack tests fails
+        if: ${{ failure() }}
+        run: |
+          tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-stackTest-reports.tar git-repo/${{env.APP_NAME}}/build/reports
+      - uses: actions/upload-artifact@v2
+        if: ${{ failure() }}
+        with:
+          name: stackTest-reports-for-${{ github.workflow }}-run-no-${{ github.run_number }}
+          path: |
+            ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-stackTest-reports.tar
   #==============================================END OF WORKFLOW ===================================================================#
