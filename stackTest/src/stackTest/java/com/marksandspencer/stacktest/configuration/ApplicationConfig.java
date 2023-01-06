@@ -9,12 +9,10 @@ import nl.altindag.ssl.SSLFactory;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
-import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 import javax.net.ssl.SSLContext;
 import java.net.URI;
@@ -24,6 +22,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 
 
+@EnableAutoConfiguration
 @EnableMongoRepositories(basePackages = "com.marksandspencer.stacktest.repository")
 @EnableMongoAuditing
 @Configuration
