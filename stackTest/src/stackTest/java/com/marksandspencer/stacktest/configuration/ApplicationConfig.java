@@ -1,5 +1,6 @@
 package com.marksandspencer.stacktest.configuration;
 
+import com.marksandspencer.stacktest.helper.HttpUtils;
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
 import com.mongodb.client.MongoClient;
@@ -108,7 +109,12 @@ public class ApplicationConfig {
                 .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
                         databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
                 .build();
+
     }
+    public HttpUtils httpUtils() {
+        return new HttpUtils();
+    }
+
 
     @Bean
     public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
