@@ -27,7 +27,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaset: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
+      username: esuser
       database: dev-es-0001
       authentication-database: admin
       collectionName: retail-price-v6
