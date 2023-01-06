@@ -15,7 +15,7 @@ mq:
   receive-timeout: 10000
   port: 9414
   username: admin
-  maxConnectionIdleTimeInMs: 1740000
+  sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
 wait:
   time: 60
 security:
