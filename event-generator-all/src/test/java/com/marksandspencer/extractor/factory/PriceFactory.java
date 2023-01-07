@@ -12,13 +12,13 @@ import com.marksandspencer.extractor.domain.kafka.PriceHierarchy;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
 
 import com.marksandspencer.utils.datetime.InstantUtils;
-import com.marksandspencer.utils.files.FileUtils;
 import org.bson.Document;
 
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 
@@ -215,7 +215,9 @@ public class PriceFactory {
     }
 
     public static Document getDocument() {
-        Document doc = Document.parse(FileUtils.readFile("updated_fields.json"));
+        LinkedHashMap hierarchy =  new LinkedHashMap();
+        hierarchy.put("nodeId", "1000");
+        Document doc = new Document().append("priceHierarchies.6", hierarchy);
         return doc;
     }
 }

@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.LinkedHashMap;
 import java.util.Optional;
 
 @Component
@@ -30,8 +31,8 @@ public class ProcessorUtils {
         String lastUpdatedNodeId = null;
         Optional<String> updatedHierarchyElement = updatedFields.keySet().stream().filter(str -> str.startsWith("priceHierarchies")).findFirst();
         if (updatedHierarchyElement.isPresent()) {
-            Document doc = (Document) updatedFields.get(updatedHierarchyElement.get());
-            lastUpdatedNodeId =  doc.getString("nodeId");
+            LinkedHashMap doc = (LinkedHashMap) updatedFields.get(updatedHierarchyElement.get());
+            lastUpdatedNodeId =  (String) doc.get("nodeId");
         }
         if (lastUpdatedNodeId == null) {
             logger.error("No price hierarchy found in update description.");
