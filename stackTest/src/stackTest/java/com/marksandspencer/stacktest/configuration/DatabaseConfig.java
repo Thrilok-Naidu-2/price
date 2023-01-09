@@ -12,10 +12,7 @@ import javax.validation.constraints.NotNull;
 /**
  * Created by 1556292 on 10/18/2018.
  */
-@EnableSpringDataWebSupport
-@EnableWebMvc
-@ComponentScan
-@Configuration
+@Configuration("DatabaseConfig")
 public class DatabaseConfig {
 
     @Value("${spring.data.mongodb.host}")
