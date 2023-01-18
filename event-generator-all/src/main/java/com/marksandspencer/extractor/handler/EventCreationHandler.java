@@ -97,7 +97,7 @@ public class EventCreationHandler {
         RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
         Price price;
         if (rawPriceEvent.getOperationType().equals("update")) {
-            //get lastUpdatedNodeId from priceHierarchies in updateDescription
+            //get lastUpdatedNodeId from updatedFields or from priceHierarchies in updateDescription
             String lastUpdatedNodeId = processorUtils.getLastUpdatedNodeIdFromUpdatedFields(rawPriceEvent.getUpdateDescription().getUpdatedFields());
             if (this.applicationConfig.isIncludeFullDocOnUpdate()) {
                 price = rawPriceEvent.getFullDocument();

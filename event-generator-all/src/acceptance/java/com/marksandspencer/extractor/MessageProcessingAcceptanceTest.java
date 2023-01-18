@@ -19,7 +19,6 @@ import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -56,7 +55,9 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
 
-    private static final String SAMPLE_INPUT_EVENT_FOR_UPDATE = "raw-event-sample-for-update.json";
+    private static final String SAMPLE_INPUT_EVENT_FOR_UPDATE_SAME_LASTUPDATEDNODEID = "raw-event-sample-for-update-same-lastupatednodeid.json";
+
+    private static final String SAMPLE_INPUT_EVENT_FOR_UPDATE_ADDTOSET_NEW_NODEID = "raw-event-sample-for-update-addtoset-new-nodeid.json";
 
     private static final String SAMPLE_INPUT_EVENT_NO_PRICEINFOLIST = "raw-event-sample-with-empty-priceinfo-list.json";
 
@@ -159,13 +160,47 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldSendPriceEventForUpdate() throws Exception {
+    public void shouldSendPriceEventForUpdateExistingNodeId() throws Exception {
 
 
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
         createTestPriceData();
-        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE);
+        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE_SAME_LASTUPDATEDNODEID);
+        putMessageOnKafka(topic, priceInputEvent);
+        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
+
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+            if (receivedPriceEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+                    continue;
+                }
+            }
+            assertEquals(receivedPriceEvent.isEmpty(), false);
+            pollKafkaTopicAndAssertUpdateEventData(receivedPriceEvent);
+
+            consumer.commitAsync();
+
+        }
+        consumer.close();
+        priceRepository.deleteAll();
+    }
+
+    @Test
+    public void shouldSendPriceEventForUpdateNewNodeIdAddition() throws Exception {
+
+
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+        createTestPriceData();
+        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE_ADDTOSET_NEW_NODEID);
         putMessageOnKafka(topic, priceInputEvent);
         priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
