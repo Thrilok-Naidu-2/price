@@ -220,5 +220,17 @@ public class PriceFactory {
         Document doc = new Document().append("priceHierarchies.6", hierarchy);
         return doc;
     }
+
+    public static Document getDocumentForNewNodeId() {
+        LinkedHashMap hierarchy1 =  new LinkedHashMap();
+        hierarchy1.put("nodeId", "1000");
+        LinkedHashMap hierarchy2 =  new LinkedHashMap();
+        hierarchy2.put("nodeId", "11");
+        ArrayList<LinkedHashMap> hierarchies = new ArrayList<>();
+        hierarchies.add(hierarchy1);
+        hierarchies.add(hierarchy2);
+        Document doc = new Document().append("lastUpdatedNodeId", "11").append("priceHierarchies", hierarchies);
+        return doc;
+    }
 }
 

@@ -32,7 +32,7 @@ public class ProcessorUtilsTest {
     @InjectMocks
     private ProcessorUtils processorUtils;
 
-    private static final String OTHER_RANDOM_PRICE_LIST = "Z250";
+    private static final String NEWLY_ADDED_NODEID = "11";
 
     private static final String PRICE_LIST_EXCLUDED = "1000";
 
@@ -64,6 +64,13 @@ public class ProcessorUtilsTest {
     public void testGetLastUpdatedNodeIdFromUpdatedFields() {
         String lastUpdatedNodeId = processorUtils.getLastUpdatedNodeIdFromUpdatedFields(PriceFactory.getDocument());
         assertEquals(PRICE_LIST_EXCLUDED, lastUpdatedNodeId);
+
+    }
+
+    @Test
+    public void testGetLastUpdatedNodeIdForNewNodeId() {
+        String lastUpdatedNodeId = processorUtils.getLastUpdatedNodeIdFromUpdatedFields(PriceFactory.getDocumentForNewNodeId());
+        assertEquals(NEWLY_ADDED_NODEID, lastUpdatedNodeId);
 
     }
 

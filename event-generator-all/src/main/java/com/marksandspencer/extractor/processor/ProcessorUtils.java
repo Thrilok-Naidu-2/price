@@ -28,11 +28,13 @@ public class ProcessorUtils {
     }
 
     public String getLastUpdatedNodeIdFromUpdatedFields(Document updatedFields) {
-        String lastUpdatedNodeId = null;
-        Optional<String> updatedHierarchyElement = updatedFields.keySet().stream().filter(str -> str.startsWith("priceHierarchies")).findFirst();
-        if (updatedHierarchyElement.isPresent()) {
-            LinkedHashMap doc = (LinkedHashMap) updatedFields.get(updatedHierarchyElement.get());
-            lastUpdatedNodeId =  (String) doc.get("nodeId");
+        String lastUpdatedNodeId = updatedFields.getString("lastUpdatedNodeId");
+        if (lastUpdatedNodeId == null) {
+            Optional<String> updatedHierarchyElement = updatedFields.keySet().stream().filter(str -> str.startsWith("priceHierarchies")).findFirst();
+            if (updatedHierarchyElement.isPresent()) {
+                LinkedHashMap doc = (LinkedHashMap) updatedFields.get(updatedHierarchyElement.get());
+                lastUpdatedNodeId =  (String) doc.get("nodeId");
+            }
         }
         if (lastUpdatedNodeId == null) {
             logger.error("No price hierarchy found in update description.");

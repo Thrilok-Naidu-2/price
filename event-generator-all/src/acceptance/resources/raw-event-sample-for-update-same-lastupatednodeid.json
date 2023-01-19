@@ -16,7 +16,6 @@
   "updateDescription": {
     "removedFields": [],
     "updatedFields": {
-      "lastUpdatedNodeId": "1000",
       "priceHierarchies.0": {
         "level": "ORGANISATION",
         "nodeId": "1000",
