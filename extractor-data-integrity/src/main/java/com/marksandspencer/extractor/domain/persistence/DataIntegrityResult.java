@@ -61,12 +61,6 @@ public class DataIntegrityResult {
 	private List<String> additionalIDocsInMongo;
 
 	@JsonProperty
-	private  List<FilteredEventsQueryResultSet> eventsSkippedDueToNoPriceInfo;
-
-	@JsonProperty
-	private  List<FilteredEventsQueryResultSet> eventsSkippedDueToNoActiveUom;
-
-	@JsonProperty
 	private  List<FilteredEventsQueryResultSet> missingEventsinEs;
 
 	@JsonProperty
@@ -313,22 +307,6 @@ public class DataIntegrityResult {
 		this.iDocCountPerUomPerNodeIdInMongo = iDocCountPerUomPerNodeIdInMongo;
 	}
 
-	public List<FilteredEventsQueryResultSet> getEventsSkippedDueToNoActiveUom() {
-		return eventsSkippedDueToNoActiveUom;
-	}
-
-	public void setEventsSkippedDueToNoActiveUom(List<FilteredEventsQueryResultSet> eventsSkippedDueToNoActiveUom) {
-		this.eventsSkippedDueToNoActiveUom = eventsSkippedDueToNoActiveUom;
-	}
-
-	public List<FilteredEventsQueryResultSet> getEventsSkippedDueToNoPriceInfo() {
-		return eventsSkippedDueToNoPriceInfo;
-	}
-
-	public void setEventsSkippedDueToNoPriceInfo(List<FilteredEventsQueryResultSet> eventsSkippedDueToNoPriceInfo) {
-		this.eventsSkippedDueToNoPriceInfo = eventsSkippedDueToNoPriceInfo;
-	}
-
 	public List<FilteredEventsQueryResultSet> getMissingEventsinEs() {
 		return missingEventsinEs;
 	}
@@ -350,8 +328,6 @@ public class DataIntegrityResult {
 				+ ", missingIdocsInEs='" + missingIdocsInEs + '\''
 				+ ", missingMessagesInEs=" + missingMessagesInEs
 				+ ", additionalIDocsInMongo=" + additionalIDocsInMongo
-				+ ", eventsSkippedDueToNoPriceInfo='" + eventsSkippedDueToNoPriceInfo + '\''
-				+ ", eventsSkippedDueToNoActiveUom='" + eventsSkippedDueToNoActiveUom + '\''
 				+ ", missingEventsinEs='" + missingEventsinEs + '\''
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
