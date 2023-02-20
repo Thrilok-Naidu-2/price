@@ -137,8 +137,6 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         Map<String, Map<String, String>> idocNumberPerUomPerSiteInMongoMap = new HashMap();
         List<String> idocsPresentInSapNotInMongo = new ArrayList<>();
         List<String> idocsListFromMongo = new ArrayList<>();
-        List<FilteredEventsQueryResultSet> idocsListForNoPriceFound = new ArrayList<>();
-        List<FilteredEventsQueryResultSet> idocsListForNoActiveUom = new ArrayList<>();
         List<FilteredEventsQueryResultSet> missingRetailPriceEvents = new ArrayList<>();
 
         List<String> idocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
@@ -161,16 +159,6 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         if (!filteredeventsQueryResultSetList.isEmpty()) {
             filteredEventIdocs = filteredeventsQueryResultSetList.stream().collect(Collectors.toMap(FilteredPriceEvent::getIdocNumber, FilteredPriceEvent::getAssortmentList));
             logger.info("filteredEventIdocs size: " + filteredEventIdocs.size());
-            filteredeventsQueryResultSetList.stream().forEach(filteredPriceEvent -> {
-                for (Assortment assortment : filteredPriceEvent.getAssortmentList()) {
-                    if (assortment.getFilteredReason().equals(PRODUCT_MISSING_PRICE_INFO)) {
-                        idocsListForNoPriceFound.add(getFilteredEventsQueryResultSet(filteredPriceEvent, assortment));
-                    }
-                    if (assortment.getFilteredReason().equals(NO_ACTIVE_UOM)) {
-                        idocsListForNoActiveUom.add(getFilteredEventsQueryResultSet(filteredPriceEvent, assortment));
-                    }
-                }
-            });
         }
 
         if (shouldEnableEventStreamRecon && interfaceFiltersForEvents.contains(mdInterface.getInterfaceName())) {
@@ -239,8 +227,6 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         priceQueryResultSetListRecon.stream().forEach(result -> putDataIniDocNumberPerSiteNumInMongoMap(result, idocNumberPerNodeIdInMongoMap, idocNumberPerUomPerSiteInMongoMap));
         dataIntegrityResult.setiDocNumberPerNodeIdInMongo(sortByValue(idocNumberPerNodeIdInMongoMap));
 
-        dataIntegrityResult.setEventsSkippedDueToNoActiveUom(idocsListForNoActiveUom);
-        dataIntegrityResult.setEventsSkippedDueToNoPriceInfo(idocsListForNoPriceFound);
         dataIntegrityResult.setMissingEventsinEs(missingRetailPriceEvents);
     }
 
