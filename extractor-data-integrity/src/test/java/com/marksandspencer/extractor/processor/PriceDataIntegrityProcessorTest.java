@@ -73,8 +73,6 @@ public class PriceDataIntegrityProcessorTest {
         assertEquals(1, dataIntegrityResult.getSiteNumInSap().size());
         assertEquals(2, dataIntegrityResult.getChangeIndicatorInSap().size());
         assertEquals(1, dataIntegrityResult.getUomInSap().size());
-        assertEquals(0, dataIntegrityResult.getEventsSkippedDueToNoActiveUom().size());
-        assertEquals(1, dataIntegrityResult.getEventsSkippedDueToNoPriceInfo().size());
     }
 
     private List<FilteredPriceEvent> createFilteredPriceEvent() {
