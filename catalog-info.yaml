@@ -47,7 +47,8 @@ spec:
   providesApis:
     - price-webservice
     # - price-dataextract-openapi
-    - price-events
+    - retail-price-events
+    - wholesale-price-events
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -68,14 +69,29 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
-  name: price-events
-  description: Definitions, schema and onboarding for Price change events.
+  name: retail-price-events
+  description: Definitions, schema and onboarding for Retail Price change events.
   tags:
-    - events-schema
+    - retailprice-events-schema
 spec:
   type: asyncapi
   lifecycle: production
   owner: Data-Services
   system: price
   definition:
-    $text: https://github.com/DigitalInnovation/price-service/blob/openapi-docs/stage/events-async.yaml
+    $text: https://github.com/DigitalInnovation/price-service/blob/openapi-docs/stage/retail-price-events.yml
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: wholesale-price-events
+  description: Definitions, schema and onboarding for Wholesale Price change events.
+  tags:
+    - wholesaleprice-events-schema
+spec:
+  type: asyncapi
+  lifecycle: production
+  owner: Data-Services
+  system: price
+  definition:
+    $text: https://github.com/DigitalInnovation/price-service/blob/openapi-docs/stage/wholesale-price-events.yml
