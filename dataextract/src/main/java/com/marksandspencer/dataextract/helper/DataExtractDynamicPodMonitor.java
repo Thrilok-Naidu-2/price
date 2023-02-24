@@ -49,6 +49,7 @@ public class DataExtractDynamicPodMonitor implements Runnable {
         /** Thread to asynchronously monitor the creation of pod and act accordingly **/
         try {
             MDC.put(this.transactionIdKey, this.transactionId);
+            MDC.put("ExtractUrl", dataExtractStatus.getExtractUrl());
             logger.info("BeforeSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
             try {
                 TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
