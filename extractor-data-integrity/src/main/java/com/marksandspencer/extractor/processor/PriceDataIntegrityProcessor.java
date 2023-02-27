@@ -203,7 +203,10 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                         if (!CollectionUtils.isEmpty(missingEventProductIds)) {
                             wrapper.actualEventCount += expectedEventCount - missingEventProductIds.size();
                             missingRetailPriceEvents.addAll(getMissingEventInfo(eventCandidate, missingEventProductIds));
+                        } else {
+                            wrapper.actualEventCount += expectedEventCount ;
                         }
+
                     }
                     MDC.remove(PRICE_IDOC);
                 });
