@@ -138,7 +138,8 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         List<String> idocsPresentInSapNotInMongo = new ArrayList<>();
         List<String> idocsListFromMongo = new ArrayList<>();
         List<FilteredEventsQueryResultSet> missingRetailPriceEvents = new ArrayList<>();
-        var wrapper = new Object(){ long actualEventCount = 0; };
+        var wrapper = new Object()
+        { long actualEventCount = 0; };
         List<String> idocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
         idocsListFromSap.sort(null);
         List<PriceQueryResultSet> priceQueryResultSetListRecon = new ArrayList<>();
