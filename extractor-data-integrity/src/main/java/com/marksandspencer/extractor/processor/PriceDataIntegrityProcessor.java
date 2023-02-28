@@ -138,13 +138,15 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         List<String> idocsPresentInSapNotInMongo = new ArrayList<>();
         List<String> idocsListFromMongo = new ArrayList<>();
         List<FilteredEventsQueryResultSet> missingRetailPriceEvents = new ArrayList<>();
-
+        var wrapper = new Object()
+        { long actualEventCount = 0; };
         List<String> idocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
         idocsListFromSap.sort(null);
         List<PriceQueryResultSet> priceQueryResultSetListRecon = new ArrayList<>();
         List<FilteredPriceEvent> filteredeventsQueryResultSetList = new ArrayList<>();
 
         if (interfaceFilters.contains(mdInterface.getInterfaceName())) {
+
             priceQueryResultSetListRecon = priceReconRepository.getPriceReconDataUpdatedBetweenDatesQuery(startTime, endTime, idocsListFromSap);
             filteredeventsQueryResultSetList = filteredPriceEventsRepository.getFilteredPriceEventsQuery(idocsListFromSap);
         }
@@ -173,6 +175,8 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                     }
                     return true;
                 }).forEach(eventCandidate -> {
+
+                    long expectedEventCount;
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
                     List<String> filteredProducts = new ArrayList<>();
                     List<Assortment> filteredAssortmentList = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber());
@@ -184,7 +188,10 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                     logger.debug("filteredProducts for the price idoc:" + filteredProducts);
                     List<String> missingEventProductIds = new ArrayList<>(eventCandidate.getProductId());
                     missingEventProductIds.removeAll(filteredProducts);
+                    //At this point missingEventProductIds contains legitimate event candidates[event candidate takes from recon collection - article's filtered in the extractor]
+
                     if (!CollectionUtils.isEmpty(missingEventProductIds)) {
+                        expectedEventCount = missingEventProductIds.size();
                         if (!CollectionUtils.isEmpty(streamDataMap)) {
                             List<String> streamProductIds = streamDataMap.get(eventCandidate.getIdocNumber());
                             if (!CollectionUtils.isEmpty(streamProductIds)) {
@@ -192,9 +199,14 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                             }
                         }
                         logger.debug("missingEventProductIds for the price idoc:" + missingEventProductIds);
+
                         if (!CollectionUtils.isEmpty(missingEventProductIds)) {
+                            wrapper.actualEventCount += expectedEventCount - missingEventProductIds.size();
                             missingRetailPriceEvents.addAll(getMissingEventInfo(eventCandidate, missingEventProductIds));
+                        } else {
+                            wrapper.actualEventCount += expectedEventCount ;
                         }
+
                     }
                     MDC.remove(PRICE_IDOC);
                 });
@@ -228,6 +240,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         dataIntegrityResult.setiDocNumberPerNodeIdInMongo(sortByValue(idocNumberPerNodeIdInMongoMap));
 
         dataIntegrityResult.setMissingEventsinEs(missingRetailPriceEvents);
+        dataIntegrityResult.setEventCountInEs(wrapper.actualEventCount);
     }
 
     private List<FilteredEventsQueryResultSet> getMissingEventInfo(PriceQueryResultSet eventCandidate, List<String> missingEventProductIds) {

@@ -70,6 +70,9 @@ public class DataIntegrityResult {
 	private long priceModifiedCountInSap;
 
 	@JsonProperty
+	private long eventCountInEs;
+
+	@JsonProperty
 	private List<String> siteNumInSap;
 
 	@JsonProperty
@@ -179,6 +182,14 @@ public class DataIntegrityResult {
 
 	public String getOffset() {
 		return offset;
+	}
+
+	public long getEventCountInEs() {
+		return eventCountInEs;
+	}
+
+	public void setEventCountInEs(long eventCountInEs) {
+		this.eventCountInEs = eventCountInEs;
 	}
 
 	public void setOffset(final String offset) {
@@ -323,6 +334,7 @@ public class DataIntegrityResult {
 				+ ", sourceTransactionId='" + sourceTransactionId + '\''
 				+ ", offset='" + offset + '\''
 				+ ", interfaceType=" + interfaceType
+				+ ", eventCountInEs=" + eventCountInEs
 				+ ", iDocCountInMongo='" + iDocCountInMongo + '\''
 				+ ", iDocCountInSap='" + iDocCountInSap + '\''
 				+ ", missingIdocsInEs='" + missingIdocsInEs + '\''
