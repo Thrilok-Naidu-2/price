@@ -84,6 +84,8 @@ management:
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled
       exposure:
         include: prometheus, health
+scheduler:
+  timezone: Europe/London
 
 ---
 spring:
@@ -141,8 +143,6 @@ spring:
         protocol: SASL_SSL
       sasl:
         mechanism: PLAIN
-        jaas:
-          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 
 
 security:
