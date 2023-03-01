@@ -19,8 +19,8 @@ CREATE STREAM PRICE_EVENTS (
 //Can be confirmed by looking at the persistent queries tab in confluent ksql UI.
 //to reduce the volume of data in the stream the retention period of this topic needs to be reduced.
 
-//DDL for streams created for mongo retail price event recon
-CREATE STREAM MONGO_RETAIL_PRICE_EVENTS (
+//DDL for streams created for mongo retail price event recon**Begin**
+CREATE STREAM RETAIL_PRICE_MONGO_EVENTS (
     id VARCHAR,
     idoc VARCHAR,
         data STRUCT<productId VARCHAR,
@@ -32,9 +32,26 @@ CREATE STREAM MONGO_RETAIL_PRICE_EVENTS (
    PE.ID ID,
    PE.IDOC IDOC,
    PE.DATA->PRODUCTID PRODUCTID
- FROM MONGO_RETAIL_PRICE_EVENTS PE
+ FROM RETAIL_PRICE_MONGO_EVENTS PE
  EMIT CHANGES;
-//
+//**End**
+
+//Comparison stream for extractor event flow and mongo watcher event flow**Begin**
+
+CREATE STREAM RETAIL_PRICE_MONGO_EVENTS_STR AS SELECT
+  PTE.ID ID,
+  CONCAT(PTE.IDOC, '-', PTE.DATA->PRODUCTID, '-', PTE.DATA->PRICEHIERARCHY->NODEID) IDOCARTPL
+FROM RETAIL_PRICE_MONGO_EVENTS PTE
+EMIT CHANGES;
+
+CREATE STREAM MISSING_PRICE_MONGO_EVENTS AS SELECT PEDS.*
+FROM PRICE_EVENTS_DTD_STR PEDS
+LEFT OUTER JOIN RETAIL_PRICE_MONGO_EVENTS_STR PTES WITHIN 30 MINUTES GRACE PERIOD 30 MINUTES ON ((PEDS.IDOCARTPL = PTES.IDOCARTPL))
+WHERE (PTES.ID IS NULL)
+EMIT CHANGES;
+
+//**End**
+
 //Streams for test cases (IF NEEDED) using dev stream for integration test currently
 CREATE STREAM PRICE_FULL_DOC_EVENTS_TEST_STREAM (ID VARCHAR, IDOC VARCHAR, PRODUCTID VARCHAR)
   WITH (KAFKA_TOPIC = 'price_events_test_topic',
