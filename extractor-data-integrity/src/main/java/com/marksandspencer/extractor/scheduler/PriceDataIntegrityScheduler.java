@@ -17,7 +17,7 @@ import java.time.ZoneOffset;
 import java.util.List;
 
 @Component
-public class PriceScheduler {
+public class PriceDataIntegrityScheduler {
 
     @Autowired
     DataIntegrityRepository dataIntegrityRepository;
@@ -25,14 +25,17 @@ public class PriceScheduler {
     @Value("${scheduler.timezone}")
     private String timeZone;
 
+    @Value("${scheduler.retentionPeriod}")
+    private long retentionPeriod;
+
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     //(second minutes hours dayofthemonth month dayoftheweek)
     //@Scheduled(cron = "0 0/1 * * * *") // 24 hours format
     @Scheduled(cron = "0 30 10 * * ?")
     public void removeDataIntegrityDocument() {
-        LocalDateTime today = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(90);
-        Instant date = today.toInstant(ZoneOffset.UTC);
+        LocalDateTime purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod);
+        Instant date = purgeLimit.toInstant(ZoneOffset.UTC);
 
         List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(date);
         if (!CollectionUtils.isEmpty(dataIntegrityResults)) {
