@@ -108,7 +108,6 @@ public class PriceDataIntegrityAcceptanceTest {
     @Test
     public void testDataIntegrityScheduler() {
         List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
-        System.out.println("Current Date : "+ LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
         assertEquals(1, dataIntegrityResultsList.size());
     }
 
@@ -188,11 +187,10 @@ public class PriceDataIntegrityAcceptanceTest {
     }
 
 
-    private DataIntegrityResult createDataIntegrityResultForScheduler() {
+    private static DataIntegrityResult createDataIntegrityResultForScheduler() {
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
-        dataIntegrityResult.setSourceTransactionId("WBBDLD09" + "_" + "0000001261206555");
-        dataIntegrityResult.setLastUpdatedSource(LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
-        System.out.println("from add : " + LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
+        dataIntegrityResult.setSourceTransactionId("WBBDLD05" + "_" + "0000001261206555");
+        dataIntegrityResult.setLastUpdatedSource(lastUpdated);
 
         return dataIntegrityResult;
 
