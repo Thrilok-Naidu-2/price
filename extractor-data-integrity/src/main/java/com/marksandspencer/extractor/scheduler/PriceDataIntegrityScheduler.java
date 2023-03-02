@@ -40,9 +40,9 @@ public class PriceDataIntegrityScheduler {
         List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(date);
         if (!CollectionUtils.isEmpty(dataIntegrityResults)) {
             dataIntegrityRepository.deleteAll(dataIntegrityResults);
-            logger.info("List of deleted data integrity document by scheduler: " + dataIntegrityResults);
+            logger.debug("List of deleted data integrity document by scheduler: " + dataIntegrityResults);
         } else {
-            logger.info("There is no document to delete for scheduler : " + dataIntegrityResults);
+            logger.debug("There is no document to delete for scheduler : " + dataIntegrityResults);
         }
     }
 

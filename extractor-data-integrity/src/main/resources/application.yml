@@ -117,7 +117,9 @@ ksqlDB:
   eventWindowInHours: 1
 mocked:
   data: false
-
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
 ---
 
 spring:
