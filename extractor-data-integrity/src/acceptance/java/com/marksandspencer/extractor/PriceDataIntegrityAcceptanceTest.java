@@ -111,6 +111,8 @@ public class PriceDataIntegrityAcceptanceTest {
        // assertEquals(1, dataIntegrityResultsList.size());
         List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(DataReconciliationHelper.getInstantForDateTime("05.08.2018 00:00:00", "dd.MM.yyyy HH:mm:ss"));
         System.out.println("List : "+ dataIntegrityResults);
+        System.out.println("Date : "+ DataReconciliationHelper.getInstantForDateTime("05.08.2018 00:00:00", "dd.MM.yyyy HH:mm:ss"));
+        System.out.println("Set Date : "+ DataReconciliationHelper.getInstantForDateTime("05.07.2018 00:00:00", "dd.MM.yyyy HH:mm:ss"));
         assertEquals(1, dataIntegrityResults.size());
     }
 
