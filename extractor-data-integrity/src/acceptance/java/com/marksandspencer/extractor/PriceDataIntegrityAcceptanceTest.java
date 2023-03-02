@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.domain.enums.InterfaceType;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.price.Assortment;
 import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent;
@@ -190,6 +191,7 @@ public class PriceDataIntegrityAcceptanceTest {
     private static DataIntegrityResult createDataIntegrityResultForScheduler() {
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
         dataIntegrityResult.setSourceTransactionId("WBBDLD05" + "_" + "0000001261206555");
+        dataIntegrityResult.setInterfaceType(InterfaceType.I0020);
         dataIntegrityResult.setLastUpdatedSource(lastUpdated);
 
         return dataIntegrityResult;
