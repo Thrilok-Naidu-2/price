@@ -108,9 +108,7 @@ public class PriceDataIntegrityAcceptanceTest {
     @Test
     public void testDataIntegrityScheduler() {
         List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
-       // assertEquals(1, dataIntegrityResultsList.size());
-        //List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(DataReconciliationHelper.getInstantForDateTime("05.08.2018 00:00:00", "dd.MM.yyyy HH:mm:ss"));
-        System.out.println("Current Time : "+ LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
+        System.out.println("Current Date : "+ LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
         assertEquals(1, dataIntegrityResultsList.size());
     }
 
@@ -190,10 +188,11 @@ public class PriceDataIntegrityAcceptanceTest {
     }
 
 
-    private static DataIntegrityResult createDataIntegrityResultForScheduler() {
+    private DataIntegrityResult createDataIntegrityResultForScheduler() {
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
-        dataIntegrityResult.setLastUpdatedSource(DataReconciliationHelper.getInstantForDateTime("05.07.2018 00:00:00", "dd.MM.yyyy HH:mm:ss"));
         dataIntegrityResult.setSourceTransactionId("WBBDLD09" + "_" + "0000001261206555");
+        dataIntegrityResult.setLastUpdatedSource(LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
+        System.out.println("from add : " + LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
 
         return dataIntegrityResult;
 
