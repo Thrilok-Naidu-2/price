@@ -109,8 +109,8 @@ public class PriceDataIntegrityAcceptanceTest {
     public void testDataIntegrityScheduler() {
        // List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
        // assertEquals(1, dataIntegrityResultsList.size());
-        List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(DataReconciliationHelper.getInstantForDateTime("05.05.2018 00:00:00", "dd.MM.yyyy HH:mm:ss"));
-        assertEquals(0, dataIntegrityResults.size());
+        List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(DataReconciliationHelper.getInstantForDateTime("05.08.2018 00:00:00", "dd.MM.yyyy HH:mm:ss"));
+        assertEquals(1, dataIntegrityResults.size());
     }
 
     private Price populatePrice() {
