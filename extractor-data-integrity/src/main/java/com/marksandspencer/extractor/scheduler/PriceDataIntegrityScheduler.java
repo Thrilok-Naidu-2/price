@@ -31,18 +31,18 @@ public class PriceDataIntegrityScheduler {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     //(second minutes hours dayofthemonth month dayoftheweek)
-    @Scheduled(cron = "0 0/1 * * * *") // 24 hours format
-    //@Scheduled(cron = "0 30 10 * * ?")
+    //@Scheduled(cron = "0 0/1 * * * *") // 24 hours format
+    @Scheduled(cron = "0 30 10 * * ?")
     public void removeDataIntegrityDocument() {
         LocalDateTime purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod);
         Instant date = purgeLimit.toInstant(ZoneOffset.UTC);
 
-        List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(date);
+        List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findByLastUpdatedSourceLessThan(date);
         if (!CollectionUtils.isEmpty(dataIntegrityResults)) {
-           // dataIntegrityRepository.deleteAll(dataIntegrityResults);
-            logger.info("List of deleted data integrity document by scheduler: " + dataIntegrityResults);
+            dataIntegrityRepository.deleteAll(dataIntegrityResults);
+            logger.debug("List of deleted data integrity document by scheduler: " + dataIntegrityResults);
         } else {
-            logger.info("There is no document to delete for scheduler : " + dataIntegrityResults);
+            logger.debug("There is no document to delete for scheduler : " + dataIntegrityResults);
         }
     }
 

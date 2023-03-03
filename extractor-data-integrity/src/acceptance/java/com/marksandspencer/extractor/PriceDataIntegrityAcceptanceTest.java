@@ -72,8 +72,6 @@ public class PriceDataIntegrityAcceptanceTest {
 
     public static final Instant lastUpdated = DataReconciliationHelper.getInstantForDateTime("12.10.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
 
-    public static final Instant lastUpdatedOne = DataReconciliationHelper.getInstantForDateTime("12.11.2018 08:36:03", "dd.MM.yyyy HH:mm:ss");
-
     public static final String idocNumber = "0000001643171631";
 
     public static final String messageId = "f9549a97909011e880d400001a7619bc";
@@ -112,7 +110,7 @@ public class PriceDataIntegrityAcceptanceTest {
     public void testDataIntegrityScheduler() {
         LocalDateTime purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod);
         Instant date = purgeLimit.toInstant(ZoneOffset.UTC);
-        List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(lastUpdatedOne);
+        List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findByLastUpdatedLessThan(date);
         assertEquals(1, dataIntegrityResultsList.size());
     }
 
@@ -196,7 +194,7 @@ public class PriceDataIntegrityAcceptanceTest {
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
         dataIntegrityResult.setSourceTransactionId("WBBDLD05" + "_" + "0000001261206555");
         dataIntegrityResult.setInterfaceType(InterfaceType.I0020);
-        dataIntegrityResult.setLastUpdatedSource(lastUpdated);
+        dataIntegrityResult.setLastUpdated(lastUpdated);
 
         return dataIntegrityResult;
 
