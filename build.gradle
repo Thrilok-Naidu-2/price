@@ -141,7 +141,7 @@ configure(subprojects.findAll {it.name in ["extractor","extractor-data-integrity
     // not stack
     jib {
         from {
-            image = 'gcr.io/distroless/java-debian10:11'
+            image = 'gcr.io/distroless/java11-debian11:latest'
         }
         to {
             image = "${registry}/${rootProject.name}-${name}"
