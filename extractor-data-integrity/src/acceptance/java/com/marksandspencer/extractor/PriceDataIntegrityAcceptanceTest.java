@@ -106,11 +106,13 @@ public class PriceDataIntegrityAcceptanceTest {
         assertEquals(filteredEventsResultSetList.get(0).getAssortmentList().get(0).getFilteredReason(),"Product missing price info");
     }
 
-    /*@Test
+    @Test
     public void testDataIntegrityScheduler() {
-        List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC));
+        LocalDateTime purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod);
+        Instant date = purgeLimit.toInstant(ZoneOffset.UTC);
+        List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findDataIntegrityResultByLastUpdatedSourceLessThan(date);
         assertEquals(1, dataIntegrityResultsList.size());
-    }*/
+    }
 
     private Price populatePrice() {
         Price price = new Price();
