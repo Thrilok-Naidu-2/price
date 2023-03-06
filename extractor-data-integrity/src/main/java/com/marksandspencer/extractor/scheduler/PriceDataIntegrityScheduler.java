@@ -34,10 +34,9 @@ public class PriceDataIntegrityScheduler {
     //@Scheduled(cron = "0 0/1 * * * *") // 24 hours format
     @Scheduled(cron = "0 30 10 * * ?")
     public void removeDataIntegrityDocument() {
-        LocalDateTime purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod);
-        Instant date = purgeLimit.toInstant(ZoneOffset.UTC);
+        Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
 
-        List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findByLastUpdatedSourceLessThan(date);
+        List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findByLastUpdatedSourceLessThan(purgeLimit);
         if (!CollectionUtils.isEmpty(dataIntegrityResults)) {
             dataIntegrityRepository.deleteAll(dataIntegrityResults);
             logger.debug("List of deleted data integrity document by scheduler: " + dataIntegrityResults);

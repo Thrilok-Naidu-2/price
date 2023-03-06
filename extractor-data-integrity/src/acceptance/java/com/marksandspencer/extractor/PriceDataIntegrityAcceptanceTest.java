@@ -108,9 +108,9 @@ public class PriceDataIntegrityAcceptanceTest {
 
     @Test
     public void testDataIntegrityScheduler() {
-        LocalDateTime purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod);
-        Instant date = purgeLimit.toInstant(ZoneOffset.UTC);
-        List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findByLastUpdatedLessThan(date);
+        Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
+
+        List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findByLastUpdatedLessThan(purgeLimit);
         assertEquals(1, dataIntegrityResultsList.size());
     }
 
@@ -195,9 +195,7 @@ public class PriceDataIntegrityAcceptanceTest {
         dataIntegrityResult.setSourceTransactionId("WBBDLD05" + "_" + "0000001261206555");
         dataIntegrityResult.setInterfaceType(InterfaceType.I0020);
         dataIntegrityResult.setLastUpdated(lastUpdated);
-
         return dataIntegrityResult;
-
     }
 
 }
