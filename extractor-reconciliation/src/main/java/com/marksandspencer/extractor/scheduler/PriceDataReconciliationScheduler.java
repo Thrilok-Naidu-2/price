@@ -35,10 +35,10 @@ public class PriceDataReconciliationScheduler {
     public void removeDataReconciliationDocument() {
         Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
 
-        List<PriceReconciliationData> priceReconciliationData = priceDataIntegrityRepository.findByCreatedTimeStampLessThan(purgeLimit);
+        List<PriceReconciliationData> priceReconciliationData = priceDataIntegrityRepository.findByLastUpdatedEsLessThan(purgeLimit);
         if (!CollectionUtils.isEmpty(priceReconciliationData)) {
             priceDataIntegrityRepository.deleteAll(priceReconciliationData);
-            logger.debug("List of deleted data integrity document by scheduler: " + priceReconciliationData);
+            logger.debug("List of deleted data reconciliation document by scheduler: " + priceReconciliationData);
         } else {
             logger.debug("There is no document to delete for scheduler");
         }

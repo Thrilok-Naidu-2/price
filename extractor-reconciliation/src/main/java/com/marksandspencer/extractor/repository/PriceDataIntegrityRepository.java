@@ -14,6 +14,6 @@ public interface PriceDataIntegrityRepository extends MongoRepository<PriceRecon
 
     PriceReconciliationData findByIdocNumber(String idocNumber);
 
-    @Query("{createdTimeStamp : {$lt : ?0} }")
-    List<PriceReconciliationData> findByCreatedTimeStampLessThan(Instant createdTimeStamp);
+    @Query("{lastUpdatedEs : {$lt : ?0} }")
+    List<PriceReconciliationData> findByLastUpdatedEsLessThan(Instant lastUpdatedEs);
 }

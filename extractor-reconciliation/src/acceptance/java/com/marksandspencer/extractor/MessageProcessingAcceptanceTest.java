@@ -134,7 +134,7 @@ public class MessageProcessingAcceptanceTest {
         createTestPriceReconciliationSchedulerData();
         Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
 
-        List<PriceReconciliationData> priceReconciliationData = priceDataIntegrityRepository.findByCreatedTimeStampLessThan(purgeLimit);
+        List<PriceReconciliationData> priceReconciliationData = priceDataIntegrityRepository.findByLastUpdatedEsLessThan(purgeLimit);
         assertEquals(1, priceReconciliationData.size());
     }
 
@@ -159,7 +159,7 @@ public class MessageProcessingAcceptanceTest {
         PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
         priceReconciliationData.setIdocNumber(IDOC_NUM);
         priceReconciliationData.setMessageId("807877a855cd11e9a8ea00001a7619ba");
-        priceReconciliationData.setCreatedTimeStamp(date);
+        priceReconciliationData.setLastUpdatedEs(date);
 
         priceDataIntegrityRepository.save(priceReconciliationData);
     }

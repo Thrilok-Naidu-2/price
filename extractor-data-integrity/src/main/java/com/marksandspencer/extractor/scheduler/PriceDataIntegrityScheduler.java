@@ -36,12 +36,12 @@ public class PriceDataIntegrityScheduler {
     public void removeDataIntegrityDocument() {
         Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
 
-        List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findByLastUpdatedSourceLessThan(purgeLimit);
+        List<DataIntegrityResult> dataIntegrityResults = dataIntegrityRepository.findByLastUpdatedLessThan(purgeLimit);
         if (!CollectionUtils.isEmpty(dataIntegrityResults)) {
             dataIntegrityRepository.deleteAll(dataIntegrityResults);
-            logger.debug("List of deleted data integrity document by scheduler: " + dataIntegrityResults);
+            logger.debug("List of deleted data integrity document by scheduler : " + dataIntegrityResults);
         } else {
-            logger.debug("There is no document to delete for scheduler : " + dataIntegrityResults);
+            logger.debug("There is no document to delete for scheduler");
         }
     }
 

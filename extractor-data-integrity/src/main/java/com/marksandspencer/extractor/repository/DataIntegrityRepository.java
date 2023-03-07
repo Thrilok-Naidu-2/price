@@ -19,9 +19,6 @@ public interface DataIntegrityRepository extends MongoRepository<DataIntegrityRe
 
     DataIntegrityResult findBySourceTransactionId(String sourceTransactionId);
 
-    @Query("{lastUpdatedSource : {$lt : ?0} }")
-    List<DataIntegrityResult> findByLastUpdatedSourceLessThan(Instant lastUpdatedSource);
-
     @Query("{lastUpdated : {$lt : ?0} }")
     List<DataIntegrityResult> findByLastUpdatedLessThan(Instant lastUpdated);
 
