@@ -23,6 +23,11 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 
@@ -53,6 +58,12 @@ public class MessageProcessingAcceptanceTest {
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
+
+    @Value("${scheduler.timezone}")
+    private String timeZone;
+
+    @Value("${scheduler.retentionPeriod}")
+    private long retentionPeriod;
 
     @Autowired
     private PriceDataIntegrityRepository priceDataIntegrityRepository;
@@ -118,6 +129,14 @@ public class MessageProcessingAcceptanceTest {
         assertPriceUpdateData();
     }
 
+    @Test
+    public void testPriceReconciliationScheduler() {
+        createTestPriceReconciliationSchedulerData();
+        Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
+
+        List<PriceReconciliationData> priceReconciliationData = priceDataIntegrityRepository.findByCreatedTimeStampLessThan(purgeLimit);
+        assertEquals(1, priceReconciliationData.size());
+    }
 
 
     private  void createTestPriceReconciliationData() {
@@ -135,6 +154,14 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(priceReconciliationData.getMessageId(), MSG_ID);
     }
 
+    private void createTestPriceReconciliationSchedulerData() {
+        Instant date = LocalDateTime.of(2018, 10, 12, 8, 36, 3).toInstant(ZoneOffset.UTC);
+        PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
+        priceReconciliationData.setIdocNumber(IDOC_NUM);
+        priceReconciliationData.setMessageId("807877a855cd11e9a8ea00001a7619ba");
+        priceReconciliationData.setCreatedTimeStamp(date);
 
+        priceDataIntegrityRepository.save(priceReconciliationData);
+    }
 
 }
