@@ -54,6 +54,9 @@ public class EventCreationHandler {
     @Value("${kafka.priceType}")
     private String priceType;
 
+    @Value("${mongoEventFlow.isEnabled}")
+    private Boolean isMongoEventFlowEnabled;
+
     @Autowired
     private ProcessorUtils processorUtils;
 
@@ -97,7 +100,8 @@ public class EventCreationHandler {
         List<PriceEvent> priceEventList = new ArrayList<>();
         RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
         Price price;
-        if (rawPriceEvent.getOperationType().equals("update")) {
+        //This flag is used to generate events using update description or full document events based on the need
+        if (rawPriceEvent.getOperationType().equals("update") && isMongoEventFlowEnabled.booleanValue()) {
             //get lastUpdatedNodeId from updatedFields or from priceHierarchies in updateDescription
             String lastUpdatedNodeId = processorUtils.getLastUpdatedNodeIdFromUpdatedFields(rawPriceEvent.getUpdateDescription().getUpdatedFields());
             if (this.applicationConfig.isIncludeFullDocOnUpdate()) {
