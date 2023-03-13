@@ -38,6 +38,7 @@ public class EventCreationHandler {
 
     private static final String SUBJECT = "/api/prices/v1/";
 
+    private static final String IDOC = "";
 
     private static final String SPEC_VERSION = "1.0";
 
@@ -203,11 +204,11 @@ public class EventCreationHandler {
                             priceInfos.add(updatedPriceInfo);
                         }
                         updatedPriceByCurrency.setPriceInfoList(priceInfos);
-                    } else {
-                        if (!CollectionUtils.isEmpty(deactivatedTprList)) {
-                            com.marksandspencer.extractor.domain.PriceInfo lastDeactivatedTpr = deactivatedTprList.get(deactivatedTprList.size() - 1);
-                            triggeredIdoc = lastDeactivatedTpr.getReconciliationData().getIdocNumber();
-                        }
+                    }
+                    //This condition covers a scenario  when price  update happens only to the deactivated TPR and not to the price list info
+                    if (IDOC.equals(triggeredIdoc) && !CollectionUtils.isEmpty(deactivatedTprList)) {
+                        com.marksandspencer.extractor.domain.PriceInfo lastDeactivatedTpr = deactivatedTprList.get(deactivatedTprList.size() - 1);
+                        triggeredIdoc = lastDeactivatedTpr.getReconciliationData().getIdocNumber();
                     }
 
                     List<com.marksandspencer.extractor.domain.event.PriceInfo> deactivatedTprs = new ArrayList<>();
