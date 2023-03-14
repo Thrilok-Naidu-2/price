@@ -98,26 +98,22 @@ public class EventCreationHandler {
         RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
         Price price ;
         //This flag is used to generate events using update description or full document events based on the need.
-        if ( this.applicationConfig.isMongoEventFlowEnabled()) {
-            if (rawPriceEvent.getOperationType().equals("update")) {
-                //get lastUpdatedNodeId from updatedFields or from priceHierarchies in updateDescription
-                String lastUpdatedNodeId = processorUtils.getLastUpdatedNodeIdFromUpdatedFields(rawPriceEvent.getUpdateDescription().getUpdatedFields());
-                if (this.applicationConfig.isIncludeFullDocOnUpdate()) {
-                    price = rawPriceEvent.getFullDocument();
-                    logger.info("Setting lastUpdatedNodeId from updateDescription: " + lastUpdatedNodeId);
-                    price.setLastUpdatedNodeId(lastUpdatedNodeId);
-                } else {
-                    //getting price from db as updateDescription wont have assortmentListType since it does not change during updates
-                    logger.info("Fetching price from repo for productId: " + rawPriceEvent.getDocumentKey().getId()
-                            + " and nodeId: " + lastUpdatedNodeId);
-                    com.marksandspencer.extractor.domain.Price priceFromRepo = priceRepository.findByProductIdAndNodeId(rawPriceEvent.getDocumentKey().getId(),
-                            lastUpdatedNodeId);
-                    logger.debug("priceFromRepo: " + priceFromRepo);
-                    processUpdatedHierarchy(lastUpdatedNodeId, rawPriceEvent, priceEventList, priceFromRepo);
-                    return priceEventList;
-                }
-            } else {
+        if (this.applicationConfig.isMongoEventFlowEnabled() && rawPriceEvent.getOperationType().equals("update")) {
+            //get lastUpdatedNodeId from updatedFields or from priceHierarchies in updateDescription
+            String lastUpdatedNodeId = processorUtils.getLastUpdatedNodeIdFromUpdatedFields(rawPriceEvent.getUpdateDescription().getUpdatedFields());
+            if (this.applicationConfig.isIncludeFullDocOnUpdate()) {
                 price = rawPriceEvent.getFullDocument();
+                logger.info("Setting lastUpdatedNodeId from updateDescription: " + lastUpdatedNodeId);
+                price.setLastUpdatedNodeId(lastUpdatedNodeId);
+            } else {
+                //getting price from db as updateDescription wont have assortmentListType since it does not change during updates
+                logger.info("Fetching price from repo for productId: " + rawPriceEvent.getDocumentKey().getId()
+                        + " and nodeId: " + lastUpdatedNodeId);
+                com.marksandspencer.extractor.domain.Price priceFromRepo = priceRepository.findByProductIdAndNodeId(rawPriceEvent.getDocumentKey().getId(),
+                        lastUpdatedNodeId);
+                logger.debug("priceFromRepo: " + priceFromRepo);
+                processUpdatedHierarchy(lastUpdatedNodeId, rawPriceEvent, priceEventList, priceFromRepo);
+                return priceEventList;
             }
         } else {
             price = rawPriceEvent.getFullDocument();
