@@ -4,3 +4,4 @@
 * triggering stage deployment
 * Triggering new build
 * Trigger for ESS-1676
+* Trigger for MFS-7579
