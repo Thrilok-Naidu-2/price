@@ -36,6 +36,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${security.azureConn:false}")
 	boolean azureConn;
 
+	@Value("${mongoEventFlow.isEnabled}")
+	private Boolean isMongoEventFlowEnabled;
+
 	@Value("${include-full-doc-on-update:false}")
 	private boolean includeFullDocOnUpdate;
 
@@ -47,6 +50,10 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	public boolean isIncludeFullDocOnUpdate() {
 		return includeFullDocOnUpdate;
+	}
+
+	public Boolean isMongoEventFlowEnabled() {
+		return isMongoEventFlowEnabled;
 	}
 
 	@Override

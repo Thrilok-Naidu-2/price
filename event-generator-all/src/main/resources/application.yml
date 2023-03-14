@@ -55,6 +55,9 @@ messageFilters:
 server:
   port: 8080
 
+mongoEventFlow:
+  isEnabled: false
+
 management:
   endpoint:
     prometheus:
