@@ -56,7 +56,7 @@ server:
   port: 8080
 
 mongoEventFlow:
-  isEnabled: true
+  isEnabled: false
 
 management:
   endpoint:

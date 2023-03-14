@@ -73,7 +73,6 @@ public class EventCreationHandlerTest {
 
     private static final String OPERATION_TYPE = "replace";
 
-
     @Value("${kafka.nodeId}")
     private String nodeId;
 
@@ -99,6 +98,7 @@ public class EventCreationHandlerTest {
     @Test
     public void testIfPriceEventIsBuiltFromRawEventForUpdate() throws Exception {
         when(applicationConfig.isIncludeFullDocOnUpdate()).thenReturn(true);
+        when(applicationConfig.isMongoEventFlowEnabled()).thenReturn(true);
         eventCreationHandler.process(RAW_PRICE_EVENT_FOR_UPDATE);
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
