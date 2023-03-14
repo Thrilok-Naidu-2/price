@@ -1,7 +1,10 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.domain.enums.InterfaceType;
+import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.price.Assortment;
 import com.marksandspencer.extractor.domain.persistence.price.FilteredPriceEvent;
+import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
@@ -21,14 +24,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.math.BigDecimal;
-import java.time.Instant;
-import java.time.LocalDate;
+import java.time.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -47,6 +50,15 @@ public class PriceDataIntegrityAcceptanceTest {
 
     @Autowired
     FilteredPriceEventsRepository filteredPriceEventsRepository;
+
+    @Autowired
+    DataIntegrityRepository dataIntegrityRepository;
+
+    @Value("${scheduler.timezone}")
+    private String timeZone;
+
+    @Value("${scheduler.retentionPeriod}")
+    private long retentionPeriod;
 
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
@@ -71,6 +83,7 @@ public class PriceDataIntegrityAcceptanceTest {
     public void setup() throws Exception {
         priceRepository.save(populatePrice());
         filteredPriceEventsRepository.save(populateFilteredEvents());
+        dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
     }
 
     @BeforeAll
@@ -91,6 +104,14 @@ public class PriceDataIntegrityAcceptanceTest {
         List<FilteredPriceEvent> filteredEventsResultSetList = filteredPriceEventsRepository.getFilteredPriceEventsQuery(IDOCS_LIST_FROM_SAP);
         assertEquals(filteredEventsResultSetList.get(0).getIdocNumber(), idocNumber);
         assertEquals(filteredEventsResultSetList.get(0).getAssortmentList().get(0).getFilteredReason(),"Product missing price info");
+    }
+
+    @Test
+    public void testDataIntegrityScheduler() {
+        Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
+
+        List<DataIntegrityResult> dataIntegrityResultsList = dataIntegrityRepository.findByLastUpdatedLessThan(purgeLimit);
+        assertEquals(1, dataIntegrityResultsList.size());
     }
 
     private Price populatePrice() {
@@ -169,7 +190,12 @@ public class PriceDataIntegrityAcceptanceTest {
     }
 
 
-
-
+    private static DataIntegrityResult createDataIntegrityResultForScheduler() {
+        DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+        dataIntegrityResult.setSourceTransactionId("WBBDLD05" + "_" + "0000001261206555");
+        dataIntegrityResult.setInterfaceType(InterfaceType.I0020);
+        dataIntegrityResult.setLastUpdated(lastUpdated);
+        return dataIntegrityResult;
+    }
 
 }

@@ -1,11 +1,13 @@
 package com.marksandspencer.extractor.repository;
 
 
-
-
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
+
+import java.time.Instant;
+import java.util.List;
 
 
 /**
@@ -15,5 +17,9 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface DataIntegrityRepository extends MongoRepository<DataIntegrityResult, String> {
 
-	DataIntegrityResult findBySourceTransactionId(String sourceTransactionId);
+    DataIntegrityResult findBySourceTransactionId(String sourceTransactionId);
+
+    @Query("{lastUpdated : {$lt : ?0} }")
+    List<DataIntegrityResult> findByLastUpdatedLessThan(Instant lastUpdated);
+
 }
