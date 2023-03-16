@@ -114,6 +114,14 @@ public class PriceDataIntegrityAcceptanceTest {
         assertEquals(1, dataIntegrityResultsList.size());
     }
 
+    @Test
+    public void testFilterScheduler() {
+        Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
+
+        List<FilteredPriceEvent> filteredPriceEventList = filteredPriceEventsRepository.findByLastUpdatedEsLessThan(purgeLimit);
+        assertEquals(1, filteredPriceEventList.size());
+    }
+
     private Price populatePrice() {
         Price price = new Price();
         price.setProductId("000000022492453111");
@@ -186,6 +194,7 @@ public class PriceDataIntegrityAcceptanceTest {
         assortment.setFilteredReason("Product missing price info");
         assortmentList.add(assortment);
         filteredPriceEvent.setAssortmentList(assortmentList);
+        filteredPriceEvent.setLastUpdatedEs(lastUpdated);
         return filteredPriceEvent;
     }
 

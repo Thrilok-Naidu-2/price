@@ -22,6 +22,11 @@ public class PriceDataReconciliationScheduler {
     @Autowired
     PriceDataIntegrityRepository priceDataIntegrityRepository;
 
+    private static final String DATA_RECON_DOCUMENT_PRESENT = "List of deleted data recon document by scheduler : ";
+
+    private static final String DOCUMENT_NOT_PRESENT = "There is no document to delete for scheduler ";
+
+
     @Value("${scheduler.timezone}")
     private String timeZone;
 
@@ -38,9 +43,9 @@ public class PriceDataReconciliationScheduler {
         List<PriceReconciliationData> priceReconciliationData = priceDataIntegrityRepository.findByLastUpdatedEsLessThan(purgeLimit);
         if (!CollectionUtils.isEmpty(priceReconciliationData)) {
             priceDataIntegrityRepository.deleteAll(priceReconciliationData);
-            logger.debug("List of deleted data reconciliation document by scheduler: " + priceReconciliationData);
+            logger.debug(DATA_RECON_DOCUMENT_PRESENT + priceReconciliationData);
         } else {
-            logger.debug("There is no document to delete for scheduler");
+            logger.debug(DOCUMENT_NOT_PRESENT);
         }
     }
 
