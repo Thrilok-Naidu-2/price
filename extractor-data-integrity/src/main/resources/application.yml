@@ -50,6 +50,7 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: info
+logging.level.com.marksandspencer.extractor.scheduler: debug
 #To disable set to OFF
 logging.level.extractor-dataintegrity-service-aop: OFF
 interfaceFilters: I0020,I0165,I0036,I2789
