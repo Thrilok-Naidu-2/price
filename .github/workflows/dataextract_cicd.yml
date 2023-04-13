@@ -146,7 +146,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           cq_host_url: https://sonarcloud.io
-          cq_project_key: DigitalInnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
+          cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_project_name: ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_token: ${{ secrets.SONAR_TOKEN }}
           cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
