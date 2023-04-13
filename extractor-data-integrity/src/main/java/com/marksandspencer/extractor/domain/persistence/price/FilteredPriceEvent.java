@@ -30,6 +30,9 @@ public class FilteredPriceEvent {
     @JsonProperty
     private List<Assortment> assortmentList;
 
+    @JsonProperty
+    private Instant lastUpdatedEs;
+
     public String getIdocNumber() {
         return idocNumber;
     }
@@ -54,6 +57,14 @@ public class FilteredPriceEvent {
         this.assortmentList = assortmentList;
     }
 
+    public Instant getLastUpdatedEs() {
+        return lastUpdatedEs;
+    }
+
+    public void setLastUpdatedEs(Instant lastUpdatedEs) {
+        this.lastUpdatedEs = lastUpdatedEs;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -63,6 +74,7 @@ public class FilteredPriceEvent {
                 .append(idocNumber, priceReconciliationData.idocNumber)
                 .append(lastUpdatedSource, priceReconciliationData.lastUpdatedSource)
                 .append(assortmentList, priceReconciliationData.assortmentList)
+                .append(lastUpdatedEs, priceReconciliationData.lastUpdatedEs)
                 .isEquals();
     }
 
@@ -72,6 +84,7 @@ public class FilteredPriceEvent {
                 .append(idocNumber)
                 .append(lastUpdatedSource)
                 .append(assortmentList)
+                .append(lastUpdatedEs)
                 .toHashCode();
     }
 
@@ -82,6 +95,7 @@ public class FilteredPriceEvent {
                 + "idocNumber='" + idocNumber + '\''
                 + " lastUpdatedSource=" + lastUpdatedSource +  '\''
                 + " assortmentList=" + assortmentList.toString() + '\''
+                + " lastUpdatedEs=" + lastUpdatedEs.toString() + '\''
                 + '}';
     }
 }
