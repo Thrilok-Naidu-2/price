@@ -18,6 +18,8 @@ env:
   APP_TYPE: webservice
   TAG_PREFIX: WEBSERVICE
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_WEBSERVICE}}
+  STACKTEST_APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_STACKTEST}}
+  SSL_KEYSTORE: ${{secrets.STACKTEST_KEYSTORE}}
 
 jobs:
   initialize:
@@ -316,7 +318,7 @@ jobs:
     needs: [ deploy-to-kube-dev ]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v
+        uses: actions/checkout@v2
         with:
           path: git-repo
       - name: Stack test prep
@@ -325,7 +327,7 @@ jobs:
           echo "${{env.SSL_KEYSTORE}}" | base64 --decode > /tmp/truststore.jks
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          echo "${{env.STACKTEST_APP_CREDENTIALS}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
@@ -346,14 +348,15 @@ jobs:
           GRADLE_OPTS: -Dorg.gradle.native=false
           JAVAX_NET_SSL_TRUSTSTORE_PATH: /tmp/keystore.jks
           JAVAX_NET_SSL_KEYSTORE_PATH: /tmp/truststore.jks
+          STACKTEST_APP_NAME: stackTest
       - name: get test reports if any of the Stack tests fails
         if: ${{ failure() }}
         run: |
-          tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-stackTest-reports.tar git-repo/${{env.APP_NAME}}/build/reports
+          tar -cf ./${{env.SERVICE_NAME}}-${{env.STACKTEST_APP_NAME}}-stackTest-reports.tar git-repo/${{env.STACKTEST_APP_NAME}}/build/reports
       - uses: actions/upload-artifact@v2
         if: ${{ failure() }}
         with:
           name: stackTest-reports-for-${{ github.workflow }}-run-no-${{ github.run_number }}
           path: |
-            ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-stackTest-reports.tar
+            ./${{env.SERVICE_NAME}}-${{env.STACKTEST_APP_NAME}}-stackTest-reports.tar
   #==============================================END OF WORKFLOW ===================================================================#
