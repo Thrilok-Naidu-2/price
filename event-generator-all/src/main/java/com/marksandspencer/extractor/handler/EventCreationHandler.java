@@ -343,15 +343,15 @@ public class EventCreationHandler {
 
                     }
                     updatedPriceByCurrency.setPriceInfoList(priceInfos);
-                } else {
-                    if (!deactivatedTprList.isEmpty()) {
-                        PriceInfo lastDeactivatedTpr = deactivatedTprList.get(deactivatedTprList.size() - 1);
-                        triggeredIdoc = lastDeactivatedTpr.getReconciliationData().getIdocNumber();
-                    }
                 }
 
                 List<com.marksandspencer.extractor.domain.event.PriceInfo> deactivatedTprs = new ArrayList<>();
-                if (deactivatedTprList != null) {
+                //This block sets the idoc value if the update came only for Deactivated TPR's
+                if (deactivatedTprList != null && !deactivatedTprList.isEmpty()) {
+
+                    PriceInfo lastDeactivatedTpr = deactivatedTprList.get(deactivatedTprList.size() - 1);
+                    triggeredIdoc = lastDeactivatedTpr.getReconciliationData().getIdocNumber();
+
                     for (PriceInfo priceInfo : priceByCurrency.getDeactivatedTprList()) {
                         com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
                         updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
