@@ -348,10 +348,10 @@ public class EventCreationHandler {
                 List<com.marksandspencer.extractor.domain.event.PriceInfo> deactivatedTprs = new ArrayList<>();
                 //This block sets the idoc value if the update came only for Deactivated TPR's
                 if (deactivatedTprList != null && !deactivatedTprList.isEmpty()) {
-
-                    PriceInfo lastDeactivatedTpr = deactivatedTprList.get(deactivatedTprList.size() - 1);
-                    triggeredIdoc = lastDeactivatedTpr.getReconciliationData().getIdocNumber();
-
+                    if (IDOC.equals(triggeredIdoc)) {
+                        PriceInfo lastDeactivatedTpr = deactivatedTprList.get(deactivatedTprList.size() - 1);
+                        triggeredIdoc = lastDeactivatedTpr.getReconciliationData().getIdocNumber();
+                    }
                     for (PriceInfo priceInfo : priceByCurrency.getDeactivatedTprList()) {
                         com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
                         updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
