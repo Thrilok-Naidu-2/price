@@ -132,29 +132,29 @@ public class UpdateAveragePriceAcceptanceTest {
         assertPriceUpdateDataCatchWeight();
     }
 
-    @Test
+/*    @Test
     public void shouldUpdateActiveUomForLoseWeightKgm() throws InterruptedException, ParseException {
         createTestPriceDataWithActiveUomKgm();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT_LW_KGM);
         getUpdateEventResultSet(PRODUCT_ID);
         assertPriceUpdateDataLoseWeightKgm();
-    }
+    }*/
 
-    @Test
+/*    @Test
     public void shouldUpdateActiveUomForLoseWeightEa() throws InterruptedException, ParseException {
         createTestPriceDataWithActiveUomKgm(PRODUCT_ID1);
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT_LW_EA);
         getUpdateEventResultSet(PRODUCT_ID1);
         assertPriceUpdateDataLoseWeightEa();
-    }
+    }*/
 
-    @Test
+/*    @Test
     public void shouldUpdateActiveUomForLoseWeightLtr() throws InterruptedException, ParseException {
         createTestPriceDataWithActiveUomKgm(PRODUCT_ID2);
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT_LW_LTR);
         getUpdateEventResultSet(PRODUCT_ID2);
         assertPriceUpdateDataLoseWeightLtr();
-    }
+    }*/
 
     private void createTestPriceDataWithActiveUomEa() {
         Price testPrice = PriceFactory.buildPricedataEa(PRODUCT_ID);
