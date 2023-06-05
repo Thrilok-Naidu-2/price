@@ -51,6 +51,15 @@ public class DataIntegrityResult {
 	private long iDocCountInSap;
 
 	@JsonProperty
+	private long countOfFoodsUpdate;
+
+	@JsonProperty
+	private long countOfCandHUpdate;
+
+	@JsonProperty
+	private long countOfOutletUpdate;
+
+	@JsonProperty
 	private List<String> missingIdocsInEs;
 
 	@JsonProperty
@@ -324,6 +333,30 @@ public class DataIntegrityResult {
 		this.missingEventsinEs = missingEventsinEs;
 	}
 
+	public long getCountOfFoodsUpdate() {
+		return countOfFoodsUpdate;
+	}
+
+	public void setCountOfFoodsUpdate(long countOfFoodsUpdate) {
+		this.countOfFoodsUpdate = countOfFoodsUpdate;
+	}
+
+	public long getCountOfCandHUpdate() {
+		return countOfCandHUpdate;
+	}
+
+	public void setCountOfCandHUpdate(long countOfCandHUpdate) {
+		this.countOfCandHUpdate = countOfCandHUpdate;
+	}
+
+	public long getCountOfOutletUpdate() {
+		return countOfOutletUpdate;
+	}
+
+	public void setCountOfOutletUpdate(long countOfOutletUpdate) {
+		this.countOfOutletUpdate = countOfOutletUpdate;
+	}
+
 	@Override
 	public String toString() {
 		return "DataIntegrityResult{"
@@ -339,6 +372,9 @@ public class DataIntegrityResult {
 				+ ", missingMessagesInEs=" + missingMessagesInEs
 				+ ", additionalIDocsInMongo=" + additionalIDocsInMongo
 				+ ", missingEventsinEs='" + missingEventsinEs + '\''
+				+ ", countOfFoodsUpdate=" + countOfFoodsUpdate
+				+ ", countOfCandHUpdate=" + countOfCandHUpdate
+				+ ", countOfOutletUpdate=" + countOfOutletUpdate
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ '}';

@@ -140,7 +140,12 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         List<String> idocsListFromMongo = new ArrayList<>();
         List<FilteredEventsQueryResultSet> missingRetailPriceEvents = new ArrayList<>();
         var wrapper = new Object()
-        { long actualEventCount = 0; };
+        {
+            long actualEventCount = 0;
+            long countOfFoodsUpdate = 0;
+            long countOfCandHUpdate = 0;
+            long countOfOutletUpdate = 0;
+        };
         List<String> idocsListFromSap = mdInterface.getMdInterfaceItems().stream().map(item -> item.getiDocNum()).distinct().collect(Collectors.toList());
         idocsListFromSap.sort(null);
         List<PriceQueryResultSet> priceQueryResultSetListRecon = new ArrayList<>();
@@ -165,7 +170,6 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
         }
 
         if (shouldEnableEventStreamRecon && interfaceFiltersForEvents.contains(mdInterface.getInterfaceName())) {
-            logger.info("INSIDE THE MAIN IF BLOCK");
             if (!CollectionUtils.isEmpty(priceQueryResultSetListRecon)) {
                 logger.info("shouldEnableEventStreamRecon- priceQueryResultSetListRecon size: " + priceQueryResultSetListRecon.size());
                 Map<String, List<Assortment>> finalFilteredEventIdocs = filteredEventIdocs;
@@ -173,38 +177,47 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                 Map<String, List<String>> streamDataMap = priceFullDocEventPullQuery.getRetailPriceFullDocEvents(mdInterface.getInterfaceName());
                 priceQueryResultSetListRecon.stream().forEach(eventCandidate -> {
 
-                    //These 2 List will come in place if isEventsEnabledForCandh value set to false
-                    List<Integer> indexValueOfCandHUpdates = new ArrayList<>();
-                    List<String> productIdsOfTypeCandH = new ArrayList<>();
-
-                    if (isEventsEnabledForCandh) {
-
-                        /**Since we are converting the data fetched from our recon collection to PriceQueryResultSet
-                         * we have to find the index of CandH updates from the assortmentListType of recon result
-                         * and post that we can use the index of CandH updates to find the product Id's of assortmentListType CandH
-                         * we will remove the  list of productId's from our legitimate event candidates
-                         **/
-                        eventCandidate.getAssortmentListType().stream()
-                                .forEach(assortmentListType -> {
-                                    if (assortmentListType.equals(PriceEnums.AssortmentListType.ClothingAndHome)) {
-                                        Integer indexValue = eventCandidate.getAssortmentListType().indexOf(assortmentListType);
-                                        indexValueOfCandHUpdates.add(indexValue);
-                                    }
-                                });
-                        logger.info("List of index of type assortmentListType CandH");
-                        indexValueOfCandHUpdates.stream().forEach(x -> System.out.println(x));
-
-                        eventCandidate.getProductId().stream()
-                                .forEach(productId -> {
-                                    if (indexValueOfCandHUpdates.contains(eventCandidate.getProductId().indexOf(productId))) {
-                                        productIdsOfTypeCandH.add(productId);
-                                        indexValueOfCandHUpdates.remove(eventCandidate.getProductId().indexOf(productId));
-                                    }
-                                });
-                        logger.info("List of productid's of type CandH ");
-                        productIdsOfTypeCandH.stream().forEach(x -> System.out.println(x));
-                    }
                     long expectedEventCount;
+                    List<String> differences;
+                    List<Integer> indexValueOfCandHUpdates = new ArrayList<>();
+                    List<Integer> indexValueOfFoodsUpdate = new ArrayList<>();
+                    List<Integer> indexValueOfOutletUpdates = new ArrayList<>();
+                    List<String> productIdsOfTypeCandH = new ArrayList<>();
+                    List<String> productIdsOfTypeFoods = new ArrayList<>();
+                    List<String> productIdsOfTypeOutlet = new ArrayList<>();
+
+
+                    /**
+                     * Since we are converting the data fetched from our recon collection to PriceQueryResultSet
+                     * we have to find the index of CandH updates from the assortmentListType of recon result
+                     * and post that we can use the index of CandH updates to find the product Id's of assortmentListType CandH
+                     * we will remove the  list of productId's from our legitimate event candidates
+                     **/
+
+                    //Have to get the count of foods,CandH and Outlet
+                    eventCandidate.getAssortmentListType().stream()
+                            .forEach(assortmentListType -> {
+                                if (assortmentListType.equals(PriceEnums.AssortmentListType.ClothingAndHome)) {
+                                    Integer indexValue = eventCandidate.getAssortmentListType().indexOf(assortmentListType);
+                                    indexValueOfCandHUpdates.add(indexValue);
+                                } else if (assortmentListType.equals(PriceEnums.AssortmentListType.Foods)) {
+                                    Integer indexValue = eventCandidate.getAssortmentListType().indexOf(assortmentListType);
+                                    indexValueOfFoodsUpdate.add(indexValue);
+                                } else if (assortmentListType.equals(PriceEnums.AssortmentListType.Outlet)) {
+                                    Integer indexValue = eventCandidate.getAssortmentListType().indexOf(assortmentListType);
+                                    indexValueOfOutletUpdates.add(indexValue);
+                                }
+                            });
+                    eventCandidate.getProductId().stream()
+                            .forEach(productId -> {
+                                if (indexValueOfCandHUpdates.contains(eventCandidate.getProductId().indexOf(productId))) {
+                                    productIdsOfTypeCandH.add(productId);
+                                } else if (indexValueOfFoodsUpdate.contains(eventCandidate.getProductId().indexOf(productId))) {
+                                    productIdsOfTypeFoods.add(productId);
+                                } else if (indexValueOfOutletUpdates.contains(eventCandidate.getProductId().indexOf(productId))) {
+                                    productIdsOfTypeOutlet.add(productId);
+                                }
+                            });
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
                     List<String> filteredProducts = new ArrayList<>();
                     List<Assortment> filteredAssortmentList = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber());
@@ -216,18 +229,28 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                     logger.debug("filteredProducts for the price idoc:" + filteredProducts);
                     List<String> missingEventProductIds = new ArrayList<>(eventCandidate.getProductId());
                     missingEventProductIds.removeAll(filteredProducts);
-                    //Here we are removing productId's of type CandH from the legitimate event candidates
-                    logger.info("Removing the CandH productId's from the legitimate event candidate list ");
-                    missingEventProductIds.removeAll(productIdsOfTypeCandH);
-                    productIdsOfTypeCandH.clear();
-                    //At this point missingEventProductIds contains legitimate event candidates[event candidate takes from recon collection - article's filtered in the extractor]
 
+                    //Here we are removing productId's of type CandH from the legitimate event candidates
+                    if (!isEventsEnabledForCandh) {
+                        logger.info("Removing the CandH productId's of count {} from the legitimate event candidate list", productIdsOfTypeCandH.size());
+                        missingEventProductIds.removeAll(productIdsOfTypeCandH);
+                    }
+
+                    //At this point missingEventProductIds contains legitimate event candidates[event candidate takes from recon collection - article's filtered in the extractor]
                     if (!CollectionUtils.isEmpty(missingEventProductIds)) {
                         expectedEventCount = missingEventProductIds.size();
                         if (!CollectionUtils.isEmpty(streamDataMap)) {
                             List<String> streamProductIds = streamDataMap.get(eventCandidate.getIdocNumber());
                             if (!CollectionUtils.isEmpty(streamProductIds)) {
                                 missingEventProductIds.removeAll(streamProductIds);
+
+                                //Here we are filtering out the product id's that are present in the stream to update the count of events generated for the each type
+                                differences = productIdsOfTypeFoods.stream().filter(element -> ! streamProductIds.contains(element)).collect(Collectors.toList());
+                                wrapper.countOfFoodsUpdate += (productIdsOfTypeFoods.size() - differences.size());
+                                differences = productIdsOfTypeCandH.stream().filter(element -> ! streamProductIds.contains(element)).collect(Collectors.toList());
+                                wrapper.countOfCandHUpdate += (productIdsOfTypeCandH.size() - differences.size());
+                                differences = productIdsOfTypeOutlet.stream().filter(element -> ! streamProductIds.contains(element)).collect(Collectors.toList());
+                                wrapper.countOfOutletUpdate += (productIdsOfTypeOutlet.size() - differences.size());
                             }
                         }
                         logger.debug("missingEventProductIds for the price idoc:" + missingEventProductIds);
@@ -273,6 +296,9 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
         dataIntegrityResult.setMissingEventsinEs(missingRetailPriceEvents);
         dataIntegrityResult.setEventCountInEs(wrapper.actualEventCount);
+        dataIntegrityResult.setCountOfFoodsUpdate(wrapper.countOfFoodsUpdate);
+        dataIntegrityResult.setCountOfCandHUpdate(wrapper.countOfCandHUpdate);
+        dataIntegrityResult.setCountOfOutletUpdate(wrapper.countOfOutletUpdate);
     }
 
     private List<FilteredEventsQueryResultSet> getMissingEventInfo(PriceQueryResultSet eventCandidate, List<String> missingEventProductIds) {
