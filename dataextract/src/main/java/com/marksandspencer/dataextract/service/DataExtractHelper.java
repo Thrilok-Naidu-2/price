@@ -53,9 +53,9 @@ public class DataExtractHelper {
      * @return DataExtractVariables
      */
     public DynamicPodAppProperties populateDataExtractVariables(final PriceRequest priceRequest, final String statusId, final String transactionIdKey, final String transactionId) {
-        final DynamicPodAppProperties dxVariables = new DynamicPodAppProperties();
-        dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(priceRequest, statusId, transactionIdKey, transactionId));
-        return dxVariables;
+        final DynamicPodAppProperties dynamicPodAppProperties = new DynamicPodAppProperties();
+        dynamicPodAppProperties.setEnvironmentVariables(populateDataExtractEnvironmentVariables(priceRequest, statusId, transactionIdKey, transactionId));
+        return dynamicPodAppProperties;
     }
 
     /** Populates a map of Kubernetes Pod environment variable.

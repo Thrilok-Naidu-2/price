@@ -16,29 +16,22 @@ pluginManagement {
             url "${repoManagerUrl}/DigitalInnovation/mands-gradle-acceptance-test"
         }
         maven {
-            credentials {
-                username repoManagerUsername
-                password repoManagerPassword
-            }
-            url "${repoManagerUrl}/DigitalInnovation/mands-gradle-backward-compatibility-test"
-        }
-        maven {
             url "https://plugins.gradle.org/m2/"
         }
     }
 }
 
-include 'extractor'
-include 'webservice'
 include 'dataextract'
-include 'stackTest'
-include 'webservice-meta'
-include 'extractor-data-integrity'
-include 'extractor-update-event'
-include 'extractor-average-price-event'
-include 'extractor-reconciliation'
-include 'extractor-metadata'
-include 'event-generator-all'
+//include 'extractor'
+//include 'webservice'
+//include 'stackTest'
+//include 'webservice-meta'
+//include 'extractor-data-integrity'
+//include 'extractor-update-event'//
+//include 'extractor-average-price-event'//
+//include 'extractor-reconciliation'
+//include 'extractor-metadata'
+//include 'event-generator-all'
 rootProject.name = 'price-service'
 
 
