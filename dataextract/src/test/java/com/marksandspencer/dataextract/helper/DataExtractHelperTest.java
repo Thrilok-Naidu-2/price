@@ -163,11 +163,11 @@ public class DataExtractHelperTest {
         when(parallelDataExtractUtils.getSharedAccessUrl(blobName)).thenReturn("https://" + blobName);
         when(parallelDataExtractUtils.getSharedAccessUrl(zippedBlobName)).thenReturn("https://" + blobName);
 
-        when(eventHubConfig.getEventHubName()).thenReturn(eventHubName);
-        when(eventHubConfig.getNameSpaceName()).thenReturn(namespaceName);
-        when(eventHubConfig.getSasKey()).thenReturn(sasKey);
-        when(eventHubConfig.getSasKeyName()).thenReturn(sasKeyName);
-        when(eventHubConfig.getCompletionEventConsumerGroup()).thenReturn(eventConsumerGroupName);
+//        when(eventHubConfig.getEventHubName()).thenReturn(eventHubName);
+//        when(eventHubConfig.getNameSpaceName()).thenReturn(namespaceName);
+//        when(eventHubConfig.getSasKey()).thenReturn(sasKey);
+//        when(eventHubConfig.getSasKeyName()).thenReturn(sasKeyName);
+//        when(eventHubConfig.getCompletionEventConsumerGroup()).thenReturn(eventConsumerGroupName);
 
         when(databaseConfig.getDbUsername()).thenReturn(dbUsername);
         when(databaseConfig.getDbName()).thenReturn(dbName);

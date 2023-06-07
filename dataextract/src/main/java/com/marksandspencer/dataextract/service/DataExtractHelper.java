@@ -90,11 +90,11 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("zippedBlobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
         kubeEnvironmentVariable.put("sizeTolerance", parallelDataExtractUtils.getSizeTolerance());
 
-        kubeEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
-        kubeEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
-        kubeEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
-        kubeEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
-        kubeEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
+//        kubeEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
+//        kubeEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
+//        kubeEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
+//        kubeEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
+//        kubeEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
         kubeEnvironmentVariable.put("loggingAppName", "price-dataextract-function-app");
         kubeEnvironmentVariable.put("statusId", statusId);
 

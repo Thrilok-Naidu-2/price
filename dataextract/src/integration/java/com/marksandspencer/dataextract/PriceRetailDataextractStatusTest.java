@@ -69,7 +69,6 @@ public class PriceRetailDataextractStatusTest {
     public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
-        parallelPriceIntegrationTestHelper.setAuthentication();
         ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
         logger.addAppender(appender);
     }

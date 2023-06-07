@@ -60,7 +60,6 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
     public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         requestUrl = getPath();
-        parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture();
     }
 

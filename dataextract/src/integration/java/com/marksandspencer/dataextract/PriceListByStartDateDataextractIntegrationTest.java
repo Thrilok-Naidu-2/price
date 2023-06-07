@@ -71,7 +71,6 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
     public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
-        parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture(nodeId);
     }
 

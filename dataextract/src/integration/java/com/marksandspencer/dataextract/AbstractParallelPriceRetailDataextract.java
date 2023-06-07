@@ -138,7 +138,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         storePriceRequestUrl = getStorePricePath();
         storeOrganizationPriceRequestUrl = getStoreOrganizationPriceRequestUrlPricePath();
         basePriceUrl = getBasePricePath();
-        parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture(nodeId);
         populateCacheCollection();
         ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);

@@ -58,7 +58,6 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
     public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         minPriceRequestUrl = getPath();
-        parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture(nodeId);
     }
 
