@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
-import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
@@ -26,8 +25,6 @@ public class DataExtractHelper {
 
     private DatabaseConfig databaseConfig;
 
-    private EventHubConfig eventHubConfig;
-
     private ParallelDataExtractUtils parallelDataExtractUtils;
 
     @Resource(name = "collections")
@@ -37,12 +34,11 @@ public class DataExtractHelper {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
+    public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                              final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
         this.statusHelper = statusHelper ;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
-        this.eventHubConfig = eventHubConfig;
         this.parallelDataExtractUtils = parallelDataExtractUtils;
         this.kafkaConfig = kafkaConfig;
     }

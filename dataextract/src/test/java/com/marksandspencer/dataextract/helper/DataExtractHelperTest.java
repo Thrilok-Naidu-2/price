@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
-import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.PriceConstants;
 import com.marksandspencer.dataextract.domain.PriceEnums;
@@ -37,9 +36,6 @@ public class DataExtractHelperTest {
 
     @Mock
     private DatabaseConfig databaseConfig;
-
-    @Mock
-    private EventHubConfig eventHubConfig;
 
     @Mock
     private ParallelDataExtractUtils parallelDataExtractUtils;
