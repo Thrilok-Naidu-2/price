@@ -66,15 +66,6 @@ management:
       exposure:
         include: prometheus, health
 
-#springfox:
-#  documentation:
-#    swaggerUi:
-#      enabled: false
-#      baseUrl: /api/prices/dex/v1
-#    openApi:
-#      v3:
-#        path: /api/prices/dex/v1/api-docs
-
 logging:
   level:
     root: ERROR
@@ -106,13 +97,6 @@ storage:
         blobName: priceextract.json
         blobNameZipped: priceextract.json.gz
 
-#eventhub:
-#  sasKeyName: es
-#  storageAccountName: es-dev-eventhub
-#  nameSpaceName: es-eventhub
-#  eventHubName: es-eventhub
-#  consumerGroup:
-#    completion: es-dataextractcompletion-consumergroup
 
 dataextract:
   kubernetes:
