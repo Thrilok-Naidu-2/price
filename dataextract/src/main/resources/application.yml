@@ -31,7 +31,8 @@ spring:
     properties:
       security:
         protocol: SASL_SSL
-      sasl: PLAIN
+      sasl:
+        mechanism: PLAIN
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
