@@ -28,12 +28,6 @@ spring:
       maxrequest-size: 1048576
     listener:
       concurrency: 1
-    properties:
-      sasl:
-        jaas:
-          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='VLLMJXP3Q7NIKYMN' password='GGPZ7ZOpqbEYoAdzXwJxSlsZEjZdgq8SFb3HCsHa+hCf5Z3+GiuLWx/38ce/FOe3';
-
-
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -170,11 +164,6 @@ spring:
       authentication-database: admin
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       port: 27017
-  kafka:
-    properties:
-      sasl:
-        jaas:
-          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='VLLMJXP3Q7NIKYMN' password='GGPZ7ZOpqbEYoAdzXwJxSlsZEjZdgq8SFb3HCsHa+hCf5Z3+GiuLWx/38ce/FOe3';
 
 security:
   azureConn: true
