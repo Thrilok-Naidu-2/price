@@ -197,14 +197,12 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                     //Have to get the count of foods,CandH and Outlet
                     eventCandidate.getAssortmentListType().stream()
                             .forEach(assortmentListType -> {
+                                Integer indexValue = eventCandidate.getAssortmentListType().indexOf(assortmentListType);
                                 if (assortmentListType.equals(PriceEnums.AssortmentListType.ClothingAndHome)) {
-                                    Integer indexValue = eventCandidate.getAssortmentListType().indexOf(assortmentListType);
                                     indexValueOfCandHUpdates.add(indexValue);
                                 } else if (assortmentListType.equals(PriceEnums.AssortmentListType.Foods)) {
-                                    Integer indexValue = eventCandidate.getAssortmentListType().indexOf(assortmentListType);
                                     indexValueOfFoodsUpdate.add(indexValue);
                                 } else if (assortmentListType.equals(PriceEnums.AssortmentListType.Outlet)) {
-                                    Integer indexValue = eventCandidate.getAssortmentListType().indexOf(assortmentListType);
                                     indexValueOfOutletUpdates.add(indexValue);
                                 }
                             });
@@ -236,7 +234,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
                         missingEventProductIds.removeAll(productIdsOfTypeCandH);
                     }
 
-                    //At this point missingEventProductIds contains legitimate event candidates[event candidate takes from recon collection - article's filtered in the extractor]
+                    //At this point missingEventProductIds contains legitimate event candidates[event candidate taken from recon collection - articles filtered in the extractor]
                     if (!CollectionUtils.isEmpty(missingEventProductIds)) {
                         expectedEventCount = missingEventProductIds.size();
                         if (!CollectionUtils.isEmpty(streamDataMap)) {
