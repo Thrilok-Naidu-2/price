@@ -9,23 +9,39 @@ on:
 env:
   SERVICE_NAME: price
   APP_NAME: dataextract
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_DATAEXTRACT}}}
 
 
 jobs:
   test-pr:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
           path: git-repo
-
-      - name: run unit  test prep
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: data-extract-credentials
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: pat-github
+      - name: run unit test prep
         run: |
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          echo "${{env.data-extract-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
@@ -47,19 +63,37 @@ jobs:
 
       #==========================================================================================
   integration-test:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [ test-pr ]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
           path: git-repo
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: data-extract-credentials
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
 
       - name: run Integration Test Prep
         run: |
           echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          echo "${{env.data-extract-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
@@ -67,7 +101,7 @@ jobs:
           echo "$DEV_KUBECONFIG" > /tmp/kubeconfig/dev-esi-kubeconfig.yaml
           echo "======================="
         env:
-          DEV_KUBECONFIG: ${{secrets.KUBE_CONFIG_ESI_DEV}}
+          DEV_KUBECONFIG: ${{env.aks-kubeconfig-dev0001-esi-dev}}
 
       - name: ========== Run Integration Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
@@ -82,7 +116,7 @@ jobs:
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Ddataextract.kubernetes.configFileLocation=/tmp/kubeconfig/ -Dprocessing.parallel-price-extract.estimatedTimeToCreateInSec=600
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
 
 
       - name: get test reports if the integration test fails

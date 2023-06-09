@@ -1,8 +1,4 @@
 price:
-  uuid:
-    key: 'x-transaction-id'
-  apiKey: DummyKey
-  endpoint: http://localhost
   dataExtractStatusCheckInterval: 180
   numberOfThreads: 50
 security:
@@ -105,16 +101,6 @@ dataextract:
     namespace:  esi-dev
     configFileName: esi-dev-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
-
-#kafka:
-#  maxrequest-size: 1048576
-#  acks: 1
-#  concurrency: 1
-#  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
-#  events-topic: gts-es-ds-price-dex_fn_events
-#  securityProtocol: SASL_SSL
-#  saslMechanism: PLAIN
-#  jaasConfig: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 
 
 ---
