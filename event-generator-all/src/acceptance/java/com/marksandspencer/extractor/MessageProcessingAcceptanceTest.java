@@ -17,7 +17,6 @@ import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -95,13 +94,13 @@ public class MessageProcessingAcceptanceTest {
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_EXTENSION = new MongoContainerExtension();
 
-    @Value("${kafka.source-event-topic}")
+    @Value("${spring.kafka.source-event-topic}")
     private String topic;
 
     @Value("${kafka.timeout:10000}")
     private int kafkaTimeout;
 
-    @Value("${kafka.dest-event-topic}")
+    @Value("${spring.kafka.dest-event-topic}")
     private String priceOutputEventTopic;
 
     @Autowired
@@ -115,12 +114,6 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<RawPriceEvent> messages = new ArrayList<>();
 
-
-    @BeforeAll
-    public static void doFirst() {
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
-        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
-    }
 
     @BeforeEach
     public void setUp() {
