@@ -18,6 +18,9 @@ public class ApplicationConfig {
 	@Value("${include-full-doc-on-update:false}")
 	private boolean includeFullDocOnUpdate;
 
+	@Value("${spring.data.mongodb.collectionName}")
+	private String collectionName;
+
 	public boolean isIncludeFullDocOnUpdate() {
 		return includeFullDocOnUpdate;
 	}
@@ -45,5 +48,9 @@ public class ApplicationConfig {
 //
 //		return mongoTemplate;
 //	}
+
+	public String getCollectionName() {
+		return collectionName;
+	}
 
 }
