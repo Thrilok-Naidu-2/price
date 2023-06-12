@@ -34,21 +34,6 @@ public class ApplicationConfig {
 		return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
 	}
 
-//	@Bean
-//	public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
-//									   EnumToStringConverter enumToStringConverter,
-//									   EnumConverterFactory converterFactory) {
-//
-//		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-//
-//		mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, converterFactory)));
-//
-//		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
-//		mappingMongoConverter.afterPropertiesSet();
-//
-//		return mongoTemplate;
-//	}
-
 	public String getCollectionName() {
 		return collectionName;
 	}
