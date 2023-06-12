@@ -184,6 +184,7 @@ public class MessageProcessingAcceptanceTest {
 
         }
         consumer.close();
+        Thread.sleep(5000);
         priceRepository.deleteAll();
     }
 
@@ -218,6 +219,7 @@ public class MessageProcessingAcceptanceTest {
 
         }
         consumer.close();
+        Thread.sleep(5000);
         priceRepository.deleteAll();
     }
 
@@ -257,6 +259,7 @@ public class MessageProcessingAcceptanceTest {
         }
 
         consumer.close();
+        Thread.sleep(5000);
     }
 
 
@@ -291,6 +294,7 @@ public class MessageProcessingAcceptanceTest {
         }
 
         consumer.close();
+        Thread.sleep(5000);
     }
 
     @Test
@@ -322,6 +326,7 @@ public class MessageProcessingAcceptanceTest {
         }
 
         consumer.close();
+        Thread.sleep(5000);
     }
 
 
