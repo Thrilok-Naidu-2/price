@@ -22,6 +22,7 @@ pluginManagement {
 }
 
 include 'dataextract'
+include 'event-generator-all'
 //include 'extractor'
 //include 'webservice'
 //include 'stackTest'

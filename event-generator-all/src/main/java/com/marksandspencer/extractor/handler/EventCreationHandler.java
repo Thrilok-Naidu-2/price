@@ -51,7 +51,7 @@ public class EventCreationHandler {
     private static final String SEPARATOR = "/";
 
 
-    @Value("${kafka.priceType}")
+    @Value("${spring.kafka.priceType}")
     private String priceType;
 
     @Autowired

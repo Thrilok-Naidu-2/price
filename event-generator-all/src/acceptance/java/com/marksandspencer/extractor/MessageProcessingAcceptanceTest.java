@@ -98,7 +98,7 @@ public class MessageProcessingAcceptanceTest {
     @Value("${kafka.source-event-topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:10000}")
     private int kafkaTimeout;
 
     @Value("${kafka.dest-event-topic}")
@@ -157,6 +157,7 @@ public class MessageProcessingAcceptanceTest {
 
         }
         consumer.close();
+        Thread.sleep(5000);
     }
 
     @Test
