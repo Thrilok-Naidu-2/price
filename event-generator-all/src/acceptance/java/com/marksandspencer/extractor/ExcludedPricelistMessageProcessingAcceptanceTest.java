@@ -35,7 +35,6 @@ import java.util.concurrent.TimeUnit;
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -116,9 +115,7 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
                     continue;
                 }
             }
-
-           consumer.commitAsync();
-
+            consumer.commitAsync();
         }
 
         consumer.close();
