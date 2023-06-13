@@ -8,7 +8,7 @@ import org.springframework.test.context.TestPropertySource;
 
 @Disabled
 @TestPropertySource(properties = {
-		"kafka.listeningInterface=i2789"
+		"spring.kafka.listeningInterface=i2789"
 		})
 public class MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 

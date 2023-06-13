@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
 
 @TestPropertySource(properties = {
-        "kafka.listeningInterface=i0036"
+        "spring.kafka.listeningInterface=i0036"
         })
 public class I0036PriceIntegrationTest extends AbstractPriceIntegrationTest {
 

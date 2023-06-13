@@ -48,7 +48,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 @ActiveProfiles("integrationTest")
 @EmbeddedKafka
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "shouldProcessOutOfSequencePrices=true"})
+@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}", "shouldProcessOutOfSequencePrices=true"})
 public class OutOfSequencePriceIntegrationTest {
     @Autowired
     private Listener listener;

@@ -11,7 +11,7 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
 @Disabled
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "spring.kafka.listeningInterface=i2789"})
 public class OutOfSequenceUomPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 

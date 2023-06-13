@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.TestPropertySource;
 
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "spring.kafka.listeningInterface=i2789"})
 @Disabled
 public class DeactivatedTprOosProcessingAcceptanceTest extends AbstractPriceAcceptanceTest {
     private static final String BASE_DIRECTORY = "json/";

@@ -15,7 +15,7 @@ import static org.mockito.Mockito.when;
 
 @Disabled
 @TestPropertySource(properties = {
-        "kafka.listeningInterface=i2789"
+        "spring.kafka.listeningInterface=i2789"
         })
 public class FilteredPriceListAcceptanceTest extends AbstractPriceAcceptanceTest {
 

@@ -20,7 +20,7 @@ import static org.mockito.Mockito.verify;
 
 @Disabled
 @TestPropertySource(properties = {
-		"kafka.listeningInterface=i2789"
+		"spring.kafka.listeningInterface=i2789"
 		})
 public class NotOutOfSequenceScenariosTest extends AbstractPriceAcceptanceTest {
 

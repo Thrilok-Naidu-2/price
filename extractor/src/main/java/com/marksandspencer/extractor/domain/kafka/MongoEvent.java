@@ -2,7 +2,7 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.bson.Document;
-import org.springframework.data.annotation.PersistenceConstructor;
+import org.springframework.data.annotation.PersistenceCreator;
 
 public class MongoEvent {
 
@@ -21,7 +21,7 @@ public class MongoEvent {
 
     private ClusterTime clusterTime;
 
-    @PersistenceConstructor
+    @PersistenceCreator
     public MongoEvent(Id id, String operationType, Document fullDocument, Namespace ns, DocumentKey documentKey, ClusterTime clusterTime) {
         this.id = id;
         this.operationType = operationType;
