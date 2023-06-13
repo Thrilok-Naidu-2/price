@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.configuration;
 
+import com.marksandspencer.extractor.domain.kafka.GenericPriceMessage;
 import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.kafka.I0036Message;
 import com.marksandspencer.extractor.domain.kafka.I0165Message;
@@ -33,6 +34,14 @@ public class TestXStreamConfig {
         XStream xStream = XStreamFactory.buildXStream(I0036Message.class);
         xStream.addPermission(NoTypePermission.NONE); //forbid everything
         xStream.allowTypes(new Class[] {I0036Message.class});
+        return xStream;
+    }
+
+    @Bean
+    public XStream genericPriceMessage() {
+        XStream xStream = XStreamFactory.buildXStream(GenericPriceMessage.class);
+        xStream.addPermission(NoTypePermission.NONE); //forbid everything
+        xStream.allowTypes(new Class[] {GenericPriceMessage.class});
         return xStream;
     }
 }
