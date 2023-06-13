@@ -147,7 +147,7 @@ jobs:
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{secrets.pat-github}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
 
       - name: get test reports if the integration test fails
         if: ${{ failure() }}
