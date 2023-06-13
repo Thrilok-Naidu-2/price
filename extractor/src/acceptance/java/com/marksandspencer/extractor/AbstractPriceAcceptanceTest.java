@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.configuration.TestXStreamConfig;
 import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
 import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
@@ -33,6 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -54,6 +56,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
+@Import(TestXStreamConfig.class)
 @ActiveProfiles("acceptanceTest")
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
