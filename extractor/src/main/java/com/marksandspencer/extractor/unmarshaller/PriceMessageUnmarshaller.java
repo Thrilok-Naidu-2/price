@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.I2789Message;
 import com.marksandspencer.extractor.exception.PriceHandlerException;
-import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -20,9 +19,12 @@ public class PriceMessageUnmarshaller {
 
 	ObjectMapper objectMapper;
 
+	private  XStream xStream;
+
 	@Autowired
-	public PriceMessageUnmarshaller(final ObjectMapper objectMapper) {
+	public PriceMessageUnmarshaller(final ObjectMapper objectMapper, final XStream xStream) {
 		this.objectMapper = objectMapper;
+		this.xStream = xStream;
 	}
 
 
@@ -39,7 +41,7 @@ public class PriceMessageUnmarshaller {
 				throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid json.", e);
 			}
 		} else {
-			final XStream xStream = XStreamFactory.buildXStream(messageClass);
+			//xStream = XStreamFactory.buildXStream(messageClass);
 			return (BasePriceMessage) xStream.fromXML(message);
 		}
 
