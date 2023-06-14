@@ -1,10 +1,13 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.configuration.TestXStreamConfig;
 import com.marksandspencer.extractor.factory.price.OrganisationPriceFactory;
 import com.marksandspencer.extractor.factory.price.PriceFactory;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.springframework.context.annotation.Import;
 
+@Import(TestXStreamConfig.class)
 public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private final String MESSAGE_WITH_DEACTIVATED_TPR = "sample-price-org-deactivated-tpr.xml";
