@@ -91,6 +91,14 @@ public class ApplicationConfig  {
         return xStream;
     }
 
+    @Bean
+    public XStream i0165Message() {
+        XStream xStream = XStreamFactory.buildXStream(I0165Message.class);
+        xStream.addPermission(NoTypePermission.NONE); //forbid everything
+        xStream.allowTypes(new Class[] {I0165Message.class, I0165Message.Article.class, I0165Message.Uom.class, I0165Message.Promotion.class, I0165Message.Price.class});
+        return xStream;
+    }
+
 
 
 }
