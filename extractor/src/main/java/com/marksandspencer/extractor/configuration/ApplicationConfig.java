@@ -49,45 +49,12 @@ public class ApplicationConfig  {
         return new ValidationJsonUtils("resource:/contract/raml/responses/product.schema.json#/properties/product");
     }
 
-//    @Bean
-//    public XStream i0020XStream() {
-//        XStream xStream = XStreamFactory.buildXStream(I0020Message.class);
-//        xStream.addPermission(NoTypePermission.NONE); //forbid everything
-//        xStream.allowTypes(new Class[] {I0020Message.class});
-//        return xStream;
-//    }
-//
-//    @Bean
-//    public XStream i0165XStream() {
-//        XStream xStream = XStreamFactory.buildXStream(I0165Message.class);
-//        xStream.addPermission(NoTypePermission.NONE); //forbid everything
-//        xStream.allowTypes(new Class[] {I0165Message.class});
-//        return xStream;
-//    }
-//
-//    @Bean
-//    public XStream i0036XStream() {
-//        XStream xStream = XStreamFactory.buildXStream(I0036Message.class);
-//        xStream.addPermission(NoTypePermission.NONE); //forbid everything
-//        xStream.allowTypes(new Class[] {I0036Message.class});
-//        return xStream;
-//    }
-
-//    @Bean
-//    public XStream genericPriceMessage() {
-//        XStream xStream = XStreamFactory.buildXStream(GenericPriceMessage.class);
-//        xStream.addPermission(NoTypePermission.NONE); //forbid everything
-//        xStream.allowTypes(new Class[] {GenericPriceMessage.class});
-//        return xStream;
-//    }
-
     @Bean
     public XStream genericPriceMessage() {
         XStream xStream = XStreamFactory.buildXStream(GenericPriceMessage.class);
         xStream.addPermission(NoTypePermission.NONE); //forbid everything
         xStream.allowTypes(new Class[] {GenericPriceMessage.class, GenericPriceMessage.AssortmentList.class, GenericPriceMessage.Uom.class,
-                                        GenericPriceMessage.Condition.class, GenericPriceMessage.ConditionValue.class, I0020Message.class, I0036Message.class,
-                                        I0165Message.class, I0165Message.Article.class, I0165Message.Uom.class, I0165Message.Promotion.class, I0165Message.Price.class });
+                                        GenericPriceMessage.Condition.class, GenericPriceMessage.ConditionValue.class, I0020Message.class, I0036Message.class});
         return xStream;
     }
 

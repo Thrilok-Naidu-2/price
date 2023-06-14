@@ -37,7 +37,6 @@ public class PriceMessageUnmarshaller {
 
 		if (messageClass.getName().equals("com.marksandspencer.extractor.domain.kafka.I2789Message")) {
 			try {
-				//   String content = ((String) record.value()).toString();
 				BasePriceMessage basePriceMessage = objectMapper.readValue(message, I2789Message.class);
 				return basePriceMessage;
 			} catch (Exception e) {
@@ -46,7 +45,6 @@ public class PriceMessageUnmarshaller {
 		} else if (messageClass.getName().equals("com.marksandspencer.extractor.domain.kafka.I0165Message")) {
 			return (BasePriceMessage) xStreamI0165.fromXML(message);
 		} else {
-			//xStream = XStreamFactory.buildXStream(messageClass);
 			return (BasePriceMessage) xStream.fromXML(message);
 		}
 
