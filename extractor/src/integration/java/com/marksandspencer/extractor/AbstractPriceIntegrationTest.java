@@ -97,7 +97,7 @@ public abstract class AbstractPriceIntegrationTest {
 	@Value("#{'${spring.kafka.topic.i0036}'.split(',')}")
 	protected List<String> i0036Topics;
 
-	@Value("${kafka.timeout:600000}")
+	@Value("${kafka.timeout:10000}")
 	private int kafkaTimeout;
 
 	@Autowired

@@ -78,7 +78,7 @@ public class OutOfSequenceJsonPriceIntegrationTest {
     @Value("#{'${spring.kafka.topic.i2789}'.split(',')}")
     private List<String> i2789Topics;
 
-    @Value("${kafka.timeout:600000}")
+    @Value("${kafka.timeout:10000}")
     private int kafkaTimeout;
 
     private static KafkaTemplate<Price, String> template;
