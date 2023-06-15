@@ -44,7 +44,7 @@ logging.level.extractor-update-event-service-aop: OFF
 kafka:
   topic: gts-es-ds-catchweight-events-pvt
   group: gts-es-ds-average_price_extractor-consumer_1ocal
-  timeout: 10000
+  timeout: 600000
   concurrency: 2
 
 server:
