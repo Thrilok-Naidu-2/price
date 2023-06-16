@@ -1,11 +1,10 @@
 name: price-service-extractor-average-price-event-test-pr
 on:
-  push:
-    branches:
-      - MFS-7832AVG
-#    paths:
-#      - 'extractor-average-price-event/**'
-#      - '!extractor-average-price-event/deployed-versions/**'
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'extractor-average-price-event/**'
+      - '!extractor-average-price-event/deployed-versions/**'
 
 env:
   SERVICE_NAME: price
