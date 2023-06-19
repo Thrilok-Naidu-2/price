@@ -45,8 +45,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("test")
-@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = {"listeners=PLAINTEXT://localhost:9092", "port=9092"})
+@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 @DirtiesContext
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class PriceEventReconIntegrationTest {
@@ -65,7 +65,7 @@ public class PriceEventReconIntegrationTest {
     @Autowired
     private Listener listener;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Value("${kafka.topic}")
@@ -99,7 +99,7 @@ public class PriceEventReconIntegrationTest {
         setupPriceReconData();
     }
 
-    private void setupPriceReconData() throws Exception{
+    private void setupPriceReconData() throws Exception {
         List<PriceReconciliationData> testPrices = PriceEventReconDataFactory.getPriceReconData();
         priceReconRepository.saveAll(testPrices);
         getPriceReconDataList();

@@ -5,6 +5,9 @@ import com.marksandspencer.helper.price.ParserUtils;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.security.NoTypePermission;
+
+import java.util.Objects;
 
 public class I0882MessageCreator {
 
@@ -20,6 +23,12 @@ public class I0882MessageCreator {
 	private static final String FILE_NAME_PRICE_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0020-daterange-exceeds-maximum.xml";
 
 	public static XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
+
+	static {
+		//Setting the permission type for xstream security library
+		xStream.addPermission(NoTypePermission.NONE); //forbid everything
+		xStream.allowTypes(new Class[] {I0882Message.class});
+	}
 
 	public static I0882Message createBareMinimumI0882MessageForI0020() {
 		String xml = FileUtils.readFile(FILE_NAME_PRICE);
@@ -51,6 +60,6 @@ public class I0882MessageCreator {
 	}
 
 	public static I0882Message.MdInterface getMdInterface(final I0882Message productMessage, final int index) {
-		return ParserUtils.getMdHeaderFromI0882Message(productMessage).getMdInterfaces().get(index);
+		return Objects.requireNonNull(ParserUtils.getMdHeaderFromI0882Message(productMessage)).getMdInterfaces().get(index);
 	}
 }

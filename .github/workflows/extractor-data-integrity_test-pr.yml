@@ -76,3 +76,47 @@ jobs:
           path: |
             ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-test-pr-reports.tar
 #==========================================================================================
+  integration-test:
+    runs-on: ubuntu-latest
+    needs: [ test-pr ]
+    steps:
+      - name: ============ Checkout the repository Code ========== same as git-repo (get)
+        uses: actions/checkout@v2
+        with:
+          path: git-repo
+
+      - name: run Integration Test Prep
+        run: |
+          echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
+          echo "======================="
+          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
+          cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
+          echo "======================="
+
+      - name: ========== Run Integration Test Using Composite workflow ==========
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
+        with:
+          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_name: gradlew
+          build_tool: gradle
+          jdk_version: 11
+          settings_file_path: .
+          settings_file_name: settings.gradle
+          build_phases: integrationTest
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
+        env:
+          GRADLE_USER_HOME: ../git-repo/.gradle
+          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+
+
+      - name: get test reports if the integration test fails
+        if: ${{ failure() }}
+        run: |
+          tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar git-repo/${{env.APP_NAME}}/build/reports
+      - uses: actions/upload-artifact@v2
+        if: ${{ failure() }}
+        with:
+          name: ${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports-${{ github.workflow }}-run-no-${{ github.run_number }}
+          path: |
+            ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar
