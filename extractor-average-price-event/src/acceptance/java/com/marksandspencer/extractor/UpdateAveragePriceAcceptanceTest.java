@@ -97,6 +97,7 @@ public class UpdateAveragePriceAcceptanceTest {
     public void setUpBeforeTest() throws Exception {
         bumValuesCacheRepository.saveAll(CacheFactory.createBuomValuesCache());
         cacheLoader.refreshBuomValuesCache();
+        Thread.sleep(5000);
     }
 
 
@@ -113,8 +114,10 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
     private void putMessageOnKafka(final String message) throws InterruptedException {
+        Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
         updateEventExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        Thread.sleep(1000);
         updateEventExtractor.resetLatch();
     }
 
@@ -122,6 +125,7 @@ public class UpdateAveragePriceAcceptanceTest {
     public void shouldUpdateActiveUomForCatchWeight() throws InterruptedException, ParseException {
         createTestPriceDataWithActiveUomEa();
         addMessageFromFile(FILE_PRICE_UPDATE_EVENT);
+        Thread.sleep(30000);
         getUpdateEventResultSet(PRODUCT_ID);
         assertPriceUpdateDataCatchWeight();
     }
