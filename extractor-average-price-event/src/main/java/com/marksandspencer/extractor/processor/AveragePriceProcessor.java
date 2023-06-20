@@ -32,7 +32,7 @@ public class AveragePriceProcessor {
         priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVkp0PriceInfoList()));
         priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVka0PriceInfoList()));
         priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getMergedPriceInfoList()));
-        priceInfoList.forEach(priceInfos -> priceInfos.forEach(priceInfo -> setAverageAmountNull(priceInfo)));
+        priceInfoList.forEach(priceInfos -> priceInfos.forEach(AveragePriceProcessor::setAverageAmountNull));
     }
 
     public static PriceInfo setAverageAmountForCatchweightProduct(final PriceEnums.UnitOfPrice uom, final PriceInfo priceInfo, String productId, List<BuomValuesCache> buomList) {
@@ -40,8 +40,8 @@ public class AveragePriceProcessor {
             BuomValues buomValue = UomHelper.getUomNumandDenValues(buomList, productId);
             if (!StringUtil.isNullOrEmpty(buomValue.getbUomDenomenator(), buomValue.getbUomNumerator()) && null != priceInfo.getAmount()) {
                 double amount = priceInfo.getAmount().doubleValue();
-                double uomNumValue = Double.valueOf(buomValue.getbUomNumerator());
-                double uomDenValue = Double.valueOf(buomValue.getbUomDenomenator());
+                double uomNumValue = Double.parseDouble(buomValue.getbUomNumerator());
+                double uomDenValue = Double.parseDouble(buomValue.getbUomDenomenator());
                 double averageAmount = (amount / uomNumValue) * uomDenValue;
                 BigDecimal roundedAmount = BigDecimal.valueOf(averageAmount).setScale(2, RoundingMode.HALF_EVEN);
                 priceInfo.setAverageAmount(roundedAmount.toString());

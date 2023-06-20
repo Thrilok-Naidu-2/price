@@ -24,15 +24,13 @@ pluginManagement {
 include 'dataextract'
 include 'event-generator-all'
 include 'extractor'
+include 'extractor-data-integrity'
+include 'extractor-average-price-event'
 //include 'webservice'
 //include 'stackTest'
 //include 'webservice-meta'
-include 'extractor-data-integrity'
 //include 'extractor-update-event'//
-//include 'extractor-average-price-event'//
 //include 'extractor-reconciliation'
-//include 'extractor-metadata'
-//include 'event-generator-all'
 rootProject.name = 'price-service'
 
 

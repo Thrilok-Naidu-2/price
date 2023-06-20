@@ -25,7 +25,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Profile;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.Instant;
@@ -37,7 +36,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 @Profile("acceptanceTest")
 public class UpdateAveragePriceAcceptanceTest {
@@ -58,8 +56,6 @@ public class UpdateAveragePriceAcceptanceTest {
 
     private static final String PRODUCT_ID2 = "000000000000000003";
 
-    private static final String EVENT_TIME = "2018-09-05T08:42:21Z";
-
     private static final String MULTI_NODE = "MULTI";
 
     private Price price = new Price();
@@ -67,7 +63,7 @@ public class UpdateAveragePriceAcceptanceTest {
     @Value("${kafka.topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Autowired
@@ -93,8 +89,6 @@ public class UpdateAveragePriceAcceptanceTest {
 
     @BeforeAll
     public static void setUpBeforeClass() throws Exception {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
         System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
     }
@@ -175,7 +169,7 @@ public class UpdateAveragePriceAcceptanceTest {
         price  = priceRepository.findByProductId(ProductId);
     }
 
-    private void assertPriceUpdateDataCatchWeight() throws InterruptedException {
+    private void assertPriceUpdateDataCatchWeight() {
         assertEquals(price.getProductId(), PRODUCT_ID);
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertEquals(price.getLastUpdatedNodeId(), MULTI_NODE);
@@ -187,7 +181,7 @@ public class UpdateAveragePriceAcceptanceTest {
     }
 
 
-    private void assertPriceUpdateDataLoseWeightKgm() throws InterruptedException {
+    private void assertPriceUpdateDataLoseWeightKgm() {
         assertEquals(price.getProductId(), PRODUCT_ID);
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertEquals(price.getLastUpdatedNodeId(), MULTI_NODE);
@@ -199,7 +193,7 @@ public class UpdateAveragePriceAcceptanceTest {
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), null);
     }
 
-    private void assertPriceUpdateDataLoseWeightLtr() throws InterruptedException {
+    private void assertPriceUpdateDataLoseWeightLtr() {
         assertEquals(price.getProductId(), PRODUCT_ID2);
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertEquals(price.getLastUpdatedNodeId(), MULTI_NODE);
@@ -212,7 +206,7 @@ public class UpdateAveragePriceAcceptanceTest {
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(2).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), null);
     }
 
-    private void assertPriceUpdateDataLoseWeightEa() throws InterruptedException {
+    private void assertPriceUpdateDataLoseWeightEa() {
         assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
         assertNotEquals(price.getCreatedTimeStamp(), CREATED_TIMESTAMP);
         assertEquals(price.getLastUpdatedNodeId(), MULTI_NODE);
