@@ -179,43 +179,25 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
                     long expectedEventCount;
                     List<String> differences;
-                    List<Integer> indexValueOfCandHUpdates = new ArrayList<>();
-                    List<Integer> indexValueOfFoodsUpdate = new ArrayList<>();
-                    List<Integer> indexValueOfOutletUpdates = new ArrayList<>();
                     List<String> productIdsOfTypeCandH = new ArrayList<>();
                     List<String> productIdsOfTypeFoods = new ArrayList<>();
                     List<String> productIdsOfTypeOutlet = new ArrayList<>();
-
-
                     /**
                      * Since we are converting the data fetched from our recon collection to PriceQueryResultSet
-                     * we have to find the index of CandH updates from the assortmentListType of recon result
-                     * and post that we can use the index of CandH updates to find the product Id's of assortmentListType CandH
-                     * we will remove the  list of productId's from our legitimate event candidates
+                     * we are getting the index of the productId at a given point and for the given index we fetch
+                     * the data from the assortmentListType in this way can segregate the productId's for their corresponding
+                     * assortmentListType
                      **/
-
-                    //Have to get the count of foods,CandH and Outlet
-                    eventCandidate.getAssortmentListType().stream()
-                            .forEach(assortmentListType -> {
-                                Integer indexValue = eventCandidate.getAssortmentListType().indexOf(assortmentListType);
-                                if (assortmentListType.equals(PriceEnums.AssortmentListType.ClothingAndHome)) {
-                                    indexValueOfCandHUpdates.add(indexValue);
-                                } else if (assortmentListType.equals(PriceEnums.AssortmentListType.Foods)) {
-                                    indexValueOfFoodsUpdate.add(indexValue);
-                                } else if (assortmentListType.equals(PriceEnums.AssortmentListType.Outlet)) {
-                                    indexValueOfOutletUpdates.add(indexValue);
-                                }
-                            });
-                    eventCandidate.getProductId().stream()
-                            .forEach(productId -> {
-                                if (indexValueOfCandHUpdates.contains(eventCandidate.getProductId().indexOf(productId))) {
-                                    productIdsOfTypeCandH.add(productId);
-                                } else if (indexValueOfFoodsUpdate.contains(eventCandidate.getProductId().indexOf(productId))) {
-                                    productIdsOfTypeFoods.add(productId);
-                                } else if (indexValueOfOutletUpdates.contains(eventCandidate.getProductId().indexOf(productId))) {
-                                    productIdsOfTypeOutlet.add(productId);
-                                }
-                            });
+                    eventCandidate.getProductId().forEach(productId -> {
+                        PriceEnums.AssortmentListType assortmentListType = eventCandidate.getAssortmentListType().get(eventCandidate.getProductId().indexOf(productId));
+                        if (PriceEnums.AssortmentListType.ClothingAndHome.equals(assortmentListType)) {
+                            productIdsOfTypeCandH.add(productId);
+                        } else if (PriceEnums.AssortmentListType.Foods.equals(assortmentListType)) {
+                            productIdsOfTypeFoods.add(productId);
+                        } else if (PriceEnums.AssortmentListType.Outlet.equals(assortmentListType)) {
+                            productIdsOfTypeOutlet.add(productId);
+                        }
+                    });
                     MDC.put(PRICE_IDOC, eventCandidate.getIdocNumber());
                     List<String> filteredProducts = new ArrayList<>();
                     List<Assortment> filteredAssortmentList = finalFilteredEventIdocs.get(eventCandidate.getIdocNumber());
@@ -230,7 +212,7 @@ public class PriceDataIntegrityProcessor implements DataIntegrityProcessor {
 
                     //Here we are removing productId's of type CandH from the legitimate event candidates
                     if (!isEventsEnabledForCandh) {
-                        logger.info("Removing the CandH productId's of count {} from the legitimate event candidate list", productIdsOfTypeCandH.size());
+                        logger.debug("Removing the CandH productId's of count {} from the legitimate event candidate list", productIdsOfTypeCandH.size());
                         missingEventProductIds.removeAll(productIdsOfTypeCandH);
                     }
 
