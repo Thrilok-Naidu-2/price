@@ -53,10 +53,10 @@ public class MessageProcessingAcceptanceTest {
 
     private PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
 
-    @Value("${kafka.topic.i0020}")
+    @Value("${spring.kafka.topic.i0020}")
     private String topic;
 
-    @Value("${kafka.timeout:60000}")
+    @Value("${spring.kafka.timeout:60000}")
     private int kafkaTimeout;
 
     @Value("${scheduler.timezone}")
