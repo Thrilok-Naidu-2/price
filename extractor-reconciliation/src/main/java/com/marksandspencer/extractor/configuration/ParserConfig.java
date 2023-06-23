@@ -14,13 +14,13 @@ import java.util.Map;
 @Configuration
 public class ParserConfig {
 
-    @Value("#{'${kafka.topic.i0020}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i0020}'.split(',')}")
     private List<String> i0020Topics;
 
-    @Value("#{'${kafka.topic.i0165}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i0165}'.split(',')}")
     private List<String> i0165Topics;
 
-    @Value("#{'${kafka.topic.i0036}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i0036}'.split(',')}")
     private List<String> i0036Topics;
 
     @Bean

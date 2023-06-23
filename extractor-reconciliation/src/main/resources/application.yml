@@ -1,30 +1,43 @@
 ################################################
 # Many properties now stored in Service Whisks #
 ################################################
-price:
-  apiKey: DummyKey
-  endpoint: http://localhost
 security:
-  azureConn: false
   ignored: /metrics
   spring.profiles.include: 'credentials'
 spring:
   main:
     allow-bean-definition-overriding: true
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       priceDataIntegrityCollectionName: Price_Reconciliation
-      maxConnectionIdleTimeInMs: 1740000
-      nativeMongo: true
-      auto-index-creation: true
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      properties:
+        enable.auto.commit: false
+        max.poll.records: 10
+        security:
+          protocol: SASL_SSL
+        sasl:
+          mechanism: PLAIN
+    listener:
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
+    timeout: 10000
+    topic:
+      i0020: I0020
+      i0165: I0165
+      i0036: I0036
+    topics: I0020,I0165,I0036
+    listeningInterface: i0020
+    group: local_priceextractor_04
+    handler:
+      baseProductUrl: price-service.devk8s.mnsdigital.io
   log4j.category.org.springframework.data.document.mongodb: debug
 # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -38,23 +51,12 @@ spring:
 mocked:
   data: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: DEBUG
+  level:
+    root: ERROR
+    com.marksandspencer: DEBUG
 #To disable set to OFF
-logging.level.price-service-extractor-reconciliation-aop: TRACE
+    price-service-extractor-reconciliation-aop: TRACE
 
-kafka:
-  bootstrap-server: localhost:9092
-  timeout: 10000
-  topic:
-    i0020: I0020
-    i0165: I0165
-    i0036: I0036
-  topics: I0020,I0165,I0036
-  listeningInterface: i0020
-  group: local_priceextractor_04
-  handler:
-    baseProductUrl: price-service.devk8s.mnsdigital.io
 shouldProcessOutOfSequencePrices: false
 messageFilters:
   excludedPriceLists: NONE
@@ -88,47 +90,17 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       priceDataIntegrityCollectionName: Price_Reconciliation
-      port: 27017
-
-
-security:
-  azureConn: true
-
-kafka:
-  #bootstrap-server: 10.105.116.31:9092,10.105.116.32:9092,10.105.116.33:9092
-  properties:
-    security:
-      protocol: SASL_SSL
-    sasl:
-      mechanism: PLAIN
-      jaas:
-        config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
-
-  timeout: 10000
-  #group: dev_priceextractor_15
-  handler:
-    baseProductUrl: price-service.dev.platform.mnscorp.net
-  #topic:
-    #i0020: I0020_V1
+  kafka:
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+    timeout: 10000
+    handler:
+      baseProductUrl: price-service.dev.platform.mnscorp.net
 
 mocked:
   data: false
----
-spring:
-  config:
-    activate:
-      on-profile: test
-  data:
-    mongodb:
-      host: localhost
-  mongodb:
-    embedded:
-    #  features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-    #  version: 4.0.2
 ---
