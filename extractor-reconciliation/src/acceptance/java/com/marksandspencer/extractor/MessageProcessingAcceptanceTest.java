@@ -56,7 +56,7 @@ public class MessageProcessingAcceptanceTest {
     @Value("${spring.kafka.topic.i0020}")
     private String topic;
 
-    @Value("${spring.kafka.timeout:60000}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Value("${scheduler.timezone}")

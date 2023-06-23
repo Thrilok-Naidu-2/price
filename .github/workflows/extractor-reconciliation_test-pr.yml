@@ -9,7 +9,6 @@ on:
 env:
   SERVICE_NAME: price
   APP_NAME: extractor-reconciliation
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_RECONCILIATION}}
 
 jobs:
   test-pr:

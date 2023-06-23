@@ -29,12 +29,13 @@ dependencies {
 
     acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
+    acceptanceTestImplementation "org.springframework.kafka:spring-kafka-test"
     
 }
 
-//springBoot {
-//    mainClass.set('com.marksandspencer.extractor.ExtractorApplication')
-//}
+springBoot {
+    mainClass.set('com.marksandspencer.extractor.ExtractorApplication')
+}
 
 bootJar {
     enabled = false
