@@ -38,7 +38,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
-@ActiveProfiles("acceptanceTest")
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRICE = "sample-I0020.xml";
