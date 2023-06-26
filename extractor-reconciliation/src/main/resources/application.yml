@@ -21,10 +21,6 @@ spring:
       properties:
         enable.auto.commit: false
         max.poll.records: 10
-        security:
-          protocol: SASL_SSL
-        sasl:
-          mechanism: PLAIN
     listener:
       ack-mode: MANUAL_IMMEDIATE
       poll-timeout: 10000
