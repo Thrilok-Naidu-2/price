@@ -5,6 +5,7 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.ConversionFailedException;
+import org.springframework.http.MediaType;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 
 import com.marksandspencer.price.exception.ServerException;
@@ -81,7 +82,8 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
     @Override
     protected ResponseEntity<Object> handleHttpMessageNotReadable(HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
         String infoRef = logInfo(ex);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + infoRef ), HttpStatus.BAD_REQUEST);
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + infoRef ), headers, HttpStatus.BAD_REQUEST);
     }
 
     private String logError(Exception ex) {
@@ -108,6 +110,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
         if (HttpStatus.INTERNAL_SERVER_ERROR.equals(status)) {
             request.setAttribute(WebUtils.ERROR_EXCEPTION_ATTRIBUTE, ex, WebRequest.SCOPE_REQUEST);
         }
+        headers.setContentType(MediaType.APPLICATION_JSON);
         String errorRef = logError(ex);
         return new ResponseEntity<Object>(new MessageResponse(status.getReasonPhrase() + COLON + errorRef), headers, status);
     }
@@ -115,7 +118,16 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
     @Override
     protected ResponseEntity<Object> handleHttpRequestMethodNotSupported(HttpRequestMethodNotSupportedException ex, HttpHeaders headers, HttpStatus status, WebRequest request) {
         String infoRef = logInfo(ex);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), HttpStatus.BAD_REQUEST);
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
     }
+
+//    @Override
+//    protected ResponseEntity<Object> handleAsyncRequestTimeoutException(AsyncRequestTimeoutException ex, HttpHeaders headers, HttpStatus status, WebRequest webRequest) {
+//        String infoRef = logInfo(ex);
+//        headers.setContentType(MediaType.APPLICATION_JSON);
+//        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, status);
+//        //return super.handleAsyncRequestTimeoutException(ex, headers, status, webRequest);
+//    }
 }
 
