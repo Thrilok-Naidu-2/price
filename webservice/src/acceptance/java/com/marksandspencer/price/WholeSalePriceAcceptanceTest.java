@@ -20,7 +20,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -59,11 +59,11 @@ public class WholeSalePriceAcceptanceTest {
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
-    private String baseUrl = "http://localhost:";
+    private final String baseUrl = "http://localhost:";
 
-    private String priceServiceUri = "/api/prices/v1/";
+    private final String priceServiceUri = "/api/prices/v1/";
 
-    private String wholesaleServiceUri = "wholesalePrice/";
+    private final String wholesaleServiceUri = "wholesalePrice/";
 
     private String wholeSalePricePath = "";
 
@@ -114,7 +114,7 @@ public class WholeSalePriceAcceptanceTest {
      */
 
     @BeforeAll
-    public static void setUpEnvVars() throws Exception {
+    public static void setUpEnvVars() {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
     }
 
