@@ -19,7 +19,7 @@ public class CacheController {
 	}
 
 	@Operation(summary = "This endpoint allows to refresh the cache")
-	@RequestMapping(value = "/refresh", method = RequestMethod.PUT)
+	@RequestMapping(value = "/refresh", method = RequestMethod.PUT, produces = "application/json")
 	public void refresh() {
 		cacheLoader.refresh();
 	}

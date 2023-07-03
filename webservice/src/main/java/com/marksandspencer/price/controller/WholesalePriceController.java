@@ -57,7 +57,7 @@ public class WholesalePriceController {
     }
 
     @Operation(summary = "This endpoint returns wholesalePrice of items with productId, level and nodeId as input")
-    @RequestMapping(value = "/v1/wholesalePrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
+    @RequestMapping(value = "/v1/wholesalePrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET, produces = "application/json")
     public ResponseEntity<Price> getWholesalePriceByProductIdAndNodeId(@PathVariable final String productId,
                                                                 @PathVariable final PriceEnums.Level level,
                                                                 @PathVariable final String nodeId,
@@ -71,7 +71,7 @@ public class WholesalePriceController {
     }
 
     @Operation(summary = "Returns wholesalePrice with level and nodeId as input")
-    @RequestMapping(value = "/v1/wholesalePrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
+    @RequestMapping(value = "/v1/wholesalePrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"}, produces = "application/json")
     public ResponseEntity<List<Price>> getWholesalePriceByProductIdsAndNodeId(@PathVariable final PriceEnums.Level level,
                                                                               @PathVariable final String nodeId,
                                                                               @RequestBody final ProductIds productIds,
