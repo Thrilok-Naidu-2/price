@@ -13,7 +13,7 @@ on:
 env:
   SERVICE_NAME: price
   APP_NAME: extractor-average-price-event
-  APP_TYPE: extractor-average-price-event
+  APP_TYPE: extractor
   TAG_PREFIX: EXTRACTOR-AVERAGE-PRICE-EVENT
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_AVERAGE_PRICE_EVENT}}
 
@@ -222,7 +222,7 @@ jobs:
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
-          ref: refs/heads/MFS-7832AVG
+          ref: refs/heads/master
           token: ${{secrets.PAT_GITHUB}}
       - run: ls -lart
 
