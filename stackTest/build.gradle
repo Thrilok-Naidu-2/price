@@ -1,8 +1,4 @@
 repositories {
-    
-    flatDir {
-        dirs "./gradle/dependencies/mq"
-    }
     maven {
         credentials {
             username repoManagerUsername
@@ -24,20 +20,20 @@ configurations {
 }
 
 dependencies {
-    stackTestImplementation group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5.6'
-    stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
-    stackTestImplementation "org.springframework:spring-jms"
-    stackTestImplementation "org.junit.jupiter:junit-jupiter-engine"
-    stackTestImplementation "javax.jms:jms-api:1.1-rev-1"
-    stackTestImplementation "com.ibm.mq:com.ibm.mq.allclient:9.2.5.0"
-    stackTestImplementation "org.skyscreamer:jsonassert:1.5.0"
-    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:7.2.0"
-    stackTestImplementation "org.apache.commons:commons-lang3"
-    stackTestImplementation "com.marksandspencer:common-utils:1.3.2"
     stackTestImplementation "io.rest-assured:json-schema-validator"
-
-    stackTestImplementation "org.springframework.boot:spring-boot-starter-test"
+    stackTestImplementation "org.apache.commons:commons-lang3"
+    stackTestImplementation "org.springframework:spring-jms"
+    stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-web"
+
+    stackTestImplementation "com.ibm.mq:com.ibm.mq.allclient:9.3.2.1"
+    stackTestImplementation "com.marksandspencer:common-utils:2.7.9"
+    stackTestImplementation "io.github.hakky54:sslcontext-kickstart:7.4.11"
+    stackTestImplementation "org.apache.httpcomponents:httpclient:4.5.6"
+
+    //stackTestImplementation "org.apache.httpcomponents.client5:httpclient5:5.2.1"
+    //stackTestImplementation "javax.jms:jms-api:1.1-rev-1"
+    //stackTestImplementation "org.skyscreamer:jsonassert:1.5.0"
 }
 
 task stackTest(type: Test) {

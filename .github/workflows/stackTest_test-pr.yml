@@ -8,7 +8,7 @@ on:
 env:
   SERVICE_NAME: price
   APP_NAME: stackTest
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_STACKTEST}}
+  APP_CREDENTIALS: ${{secrets.STACKTEST_CRED}}
   SSL_KEYSTORE: ${{secrets.STACKTEST_KEYSTORE}}
 jobs:
   test-pr:
@@ -39,7 +39,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: stackTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dcom.ibm.mq.cfg.useIBMCipherMappings=false -Dspring.profiles.active=dev -Dmq.sSLCipherSuite=TLS_RSA_WITH_AES_256_CBC_SHA256
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}

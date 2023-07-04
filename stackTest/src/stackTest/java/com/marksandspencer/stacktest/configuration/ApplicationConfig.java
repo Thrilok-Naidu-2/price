@@ -1,10 +1,6 @@
 package com.marksandspencer.stacktest.configuration;
 
 import com.marksandspencer.stacktest.helper.HttpUtils;
-import com.mongodb.ConnectionString;
-import com.mongodb.MongoClientSettings;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
 import nl.altindag.ssl.SSLFactory;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,8 +13,6 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 import javax.net.ssl.SSLContext;
 import java.net.URI;
 import java.nio.file.Paths;
-
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 
 
@@ -97,26 +91,9 @@ public class ApplicationConfig {
         return sslFactorBuilder.build().getSslContext();
     }
 
-
-    @Bean
-    public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
-        return MongoClientSettings
-                .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
-                .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
-                .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
-                .build();
-
-    }
-
     @Bean
     public HttpUtils httpUtils() {
         return new HttpUtils();
     }
 
-
-    @Bean
-    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-        return MongoClients.create(mongoClientSettings(databaseConfig));
-    }
 }
