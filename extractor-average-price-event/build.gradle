@@ -23,8 +23,8 @@ dependencies {
     implementation "com.marksandspencer:common-extractor-events:1.0.25"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.marksandspencer:common-utils:1.9.6"
-    runtimeOnly "io.micrometer:micrometer-registry-prometheus:1.8.4"
 
+    runtimeOnly "io.micrometer:micrometer-registry-prometheus:1.8.4"
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
     acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
