@@ -19,7 +19,6 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
-import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import org.springframework.web.util.WebUtils;
@@ -55,7 +54,9 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<MessageResponse> illegalArgumentExceptionHandler(final IllegalArgumentException ex) {
         String errorRef = logInfo(ex);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.BAD_REQUEST);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), headers, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(ValidationException.class)
@@ -125,14 +126,6 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
         String infoRef = logInfo(ex);
         headers.setContentType(MediaType.APPLICATION_JSON);
         return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
-    }
-
-    @Override
-    protected ResponseEntity<Object> handleAsyncRequestTimeoutException(AsyncRequestTimeoutException ex, HttpHeaders headers, HttpStatus status, WebRequest webRequest) {
-        String infoRef = logInfo(ex);
-        headers.setContentType(MediaType.APPLICATION_JSON);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, status);
-        //return super.handleAsyncRequestTimeoutException(ex, headers, status, webRequest);
     }
 }
 
