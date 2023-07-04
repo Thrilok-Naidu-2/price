@@ -2,12 +2,12 @@ name: price-service-extractor-average-price-event-cicd
 on:
   push:
     branches:
-      - MFS-7832AVG
-#    paths:
-#      - 'extractor-average-price-event/**'
-#      - '!extractor-average-price-event/deployed-versions/**'
-#      - '!extractor-average-price-event/src/acceptance/**'
-#      - '!extractor-average-price-event/src/test/**'
+      - master
+    paths:
+      - 'extractor-average-price-event/**'
+      - '!extractor-average-price-event/deployed-versions/**'
+      - '!extractor-average-price-event/src/acceptance/**'
+      - '!extractor-average-price-event/src/test/**'
 
 
 env:
