@@ -93,7 +93,7 @@ jobs:
 #==========================================================================================
 
   integration-test:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [test-pr]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
