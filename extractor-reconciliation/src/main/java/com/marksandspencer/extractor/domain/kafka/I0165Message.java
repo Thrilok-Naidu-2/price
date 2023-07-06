@@ -61,7 +61,8 @@ public class I0165Message implements PriceMessage {
 		}
 
 		public String getAssortmentListType() {
-			return null;
+			//i0165 has only assortmentListChangeIndicator field coming as opposed to AssortListType in i0020
+			return assortmentListChangeIndicator;
 		}
 
 		public String getAssortmentListChangeIndicator() {
