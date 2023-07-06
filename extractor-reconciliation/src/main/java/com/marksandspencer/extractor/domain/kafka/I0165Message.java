@@ -61,7 +61,7 @@ public class I0165Message implements PriceMessage {
 		}
 
 		public String getAssortmentListType() {
-			//Since we are using generic parser we are returning assortmentListChangeIndicator for AssortmentListType
+			//i0165 has only assortmentListChangeIndicator field coming as opposed to AssortListType in i0020
 			return assortmentListChangeIndicator;
 		}
 
