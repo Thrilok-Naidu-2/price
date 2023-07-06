@@ -45,6 +45,9 @@ public class I0165Message implements PriceMessage {
 		@XStreamAlias("AssortListChangeInd")
 		private String assortmentListChangeIndicator;
 
+		@XStreamAlias("AssortmentTypeInd")
+		private String assortmentListType;
+
 		public String getSiteNo() {
 			return siteNo; }
 
@@ -61,8 +64,11 @@ public class I0165Message implements PriceMessage {
 		}
 
 		public String getAssortmentListType() {
-			//i0165 has only assortmentListChangeIndicator field coming as opposed to AssortListType in i0020
-			return assortmentListChangeIndicator;
+			return assortmentListType;
+		}
+
+		public void setAssortmentListType(String assortmentListType) {
+			this.assortmentListType = assortmentListType;
 		}
 
 		public String getAssortmentListChangeIndicator() {
