@@ -5,3 +5,4 @@
 * Triggering new build
 * Trigger for ESS-1676
 * Trigger for MFS-7579
+* Trigger for MFS-8064
