@@ -61,7 +61,8 @@ public class I0165Message implements PriceMessage {
 		}
 
 		public String getAssortmentListType() {
-			return null;
+			//Since we are using generic parser we are returning assortmentListChangeIndicator for AssortmentListType
+			return assortmentListChangeIndicator;
 		}
 
 		public String getAssortmentListChangeIndicator() {
