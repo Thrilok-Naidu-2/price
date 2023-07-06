@@ -53,7 +53,7 @@ public abstract class GenericPriceParser<T extends PriceMessage> {
 			Assortment assortment = new Assortment();
 			String nodeId = null;
 			assortment.setArticleNo(pricedArticle.getArticleNo());
-			assortment.setAssortmentListType(parseAssortmentListType(pricedArticle.getAssortmentListChangeIndicator()));
+			assortment.setAssortmentListType(parseAssortmentListType(pricedArticle.getAssortmentListType()));
 			assortment.setSiteNo(pricedArticle.getSiteNo());
 			try {
 				nodeId = getNodeId(pricedArticle.getSiteNo());
