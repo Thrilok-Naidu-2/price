@@ -5,6 +5,7 @@ import com.marksandspencer.price.domain.response.MessageResponse;
 import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.exception.ConversionFailedException;
+import com.mongodb.MongoException;
 import org.springframework.http.MediaType;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 
@@ -70,19 +71,33 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
     @ExceptionHandler(ConversionFailedException.class)
     public ResponseEntity<MessageResponse> conversionFailedExceptionHandler(final ConversionFailedException ex) {
         String infoRef = logInfo(ex);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), HttpStatus.BAD_REQUEST);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<MessageResponse> methodArgumentTypeMismatchExceptionHandler(final MethodArgumentTypeMismatchException ex) {
         String infoRef = logInfo(ex);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), HttpStatus.BAD_REQUEST);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + infoRef), headers, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(ServerException.class)
     public ResponseEntity<MessageResponse> serverExceptionHandler(final ServerException ex) {
         String errorRef = logError(ex);
-        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.INTERNAL_SERVER_ERROR);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), headers, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(MongoException.class)
+    public ResponseEntity<MessageResponse> InternalServerErrorForDbDownExceptionHandler(final MongoException ex) {
+        String errorRef = logError(ex);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), headers, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @Override

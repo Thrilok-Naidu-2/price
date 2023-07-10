@@ -2,6 +2,8 @@
 
 package com.marksandspencer.price;
 
+import com.marksandspencer.price.exception.ConversionFailedException;
+import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
@@ -296,7 +298,7 @@ public class AcceptanceTest {
 
 	@Test
 	public void shouldThrowDateFormatException() {
-		when(mockPriceService.getPrice(productId)).thenThrow(new NoPriceFoundException(errorMessage));
+		when(mockPriceService.getPrice(productId)).thenThrow(new DateFormatException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_NOT_FOUND)
@@ -313,6 +315,17 @@ public class AcceptanceTest {
 				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_NOT_FOUND)
 				.body(message, containsString(errorMessage));
 		verify(mockPriceService, times(1)).getPrice(anyString());
+	}
+
+	@Test
+	public void shouldThrowConversionFailedException() {
+		when(mockPriceService.getPrice(productId)).thenThrow(new ConversionFailedException(errorMessage));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
+				.body(message, containsString(errorMessage));
+		verify(mockPriceService, times(1)).getPrice(anyString());
+
 	}
 
 	@Test
