@@ -130,7 +130,7 @@ public class WholeSalePriceAcceptanceTest {
         when(mockWholesalePriceService.getWholesalePrice(productId, PriceEnums.Level.PRICELIST, nodeId, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getWholesalePrice()));
 
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-                .get(wholeSalePricePath).then().statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
+                .get(wholeSalePricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body("productId", equalTo(productId));
         verify(mockWholesalePriceService, times(1)).getWholesalePrice(productId, PriceEnums.Level.PRICELIST, nodeId, null, null);
     }
 
@@ -140,7 +140,7 @@ public class WholeSalePriceAcceptanceTest {
         when(mockWholesalePriceService.getWholesalePrice(InvalidProductId, PriceEnums.Level.PRICELIST, nodeId, null, null)).thenThrow(new NoPriceFoundException(errorMessage));
 
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-                .get(wholeSalePricePath1).then().statusCode(HttpStatus.SC_NOT_FOUND)
+                .get(wholeSalePricePath1).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_NOT_FOUND)
                 .body(message, containsString(errorMessage));
         verify(mockWholesalePriceService, times(1)).getWholesalePrice(InvalidProductId, PriceEnums.Level.PRICELIST, nodeId, null, null);
     }
@@ -155,6 +155,7 @@ public class WholeSalePriceAcceptanceTest {
                 .body(POST_PRODUCT_IDS)
                 .post(path)
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
                 .body("get(0).productId", equalTo(PRODUCT_1))
                 .body("get(1).productId", equalTo(PRODUCT_2));
@@ -173,6 +174,7 @@ public class WholeSalePriceAcceptanceTest {
                 .body(POST_PRODUCT_IDS)
                 .post(path)
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
                 .body("get(0).productId", equalTo(PRODUCT_1))
                 .body("get(1).productId", equalTo(PRODUCT_2));
@@ -190,6 +192,7 @@ public class WholeSalePriceAcceptanceTest {
                 .body(POST_PRODUCT_IDS)
                 .post(path)
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
                 .body("get(0).productId", equalTo(PRODUCT_1))
                 .body("get(1).productId", equalTo(PRODUCT_2));
@@ -207,6 +210,7 @@ public class WholeSalePriceAcceptanceTest {
                 .body(POST_PRODUCT_IDS)
                 .post(path)
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_OK)
                 .body("get(0).productId", equalTo(PRODUCT_1))
                 .body("get(1).productId", equalTo(PRODUCT_2));
