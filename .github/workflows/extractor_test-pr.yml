@@ -19,6 +19,7 @@ jobs:
         uses: actions/checkout@v2
         with:
           path: git-repo
+
       - name: Azure Key Vault Secrets For Price service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -45,16 +46,7 @@ jobs:
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo ""
-          echo "$JAVAX_NET_SSL_KEYSTORE" | base64 -d > /tmp/keystore.jks
-          echo "$JAVAX_NET_SSL_TRUSTSTORE" | base64 -d > /tmp/truststore.jks
-        env:
-          APPLICATION_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR}}
-          JAVAX_NET_SSL_KEYSTORE_PATH: /tmp/keystore.jks
-          JAVAX_NET_SSL_KEYSTORE: ${{secrets.DEV_QM_KEYSTORE}}
-          JAVAX_NET_SSL_KEYSTOREPASSWORD: ${{secrets.DEV_QM_KEYSTORE_PASSWORD}}
-          JAVAX_NET_SSL_TRUSTSTORE_PATH: /tmp/truststore.jks
-          JAVAX_NET_SSL_TRUSTSTORE: ${{secrets.DEV_QM_TRUSTSTORE}}
-          JAVAX_NET_SSL_TRUSTSTOREPASSWORD:  ${{secrets.DEV_QM_TRUSTSTORE_PASSWORD}}
+
       - name: ========== Run Unit Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
@@ -88,7 +80,7 @@ jobs:
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
 
       - name: get test reports if any of the PR unit/acceptance tests fails
@@ -101,6 +93,7 @@ jobs:
           name: test-reports-for-${{ github.workflow }}-run-no-${{ github.run_number }}
           path: |
             ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-test-pr-reports.tar
+#==========================================================================================
   integration-test:
     runs-on: es-selfhosted
     needs: [ test-pr ]

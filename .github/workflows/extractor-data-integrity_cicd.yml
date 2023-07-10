@@ -16,19 +16,27 @@ env:
   APP_NAME: extractor-data-integrity
   APP_TYPE: extractor-data-integrity
   TAG_PREFIX: EXTRACTOR-DATA-INTEGRITY
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_DATA_INTEGRITY}}
 
 jobs:
   initialize:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     outputs:
       CURRENT_VERSION: ${{steps.get-current-version.outputs.current_version}}
     steps:
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
           ref: refs/heads/version-${{env.APP_NAME}}
-          token: ${{secrets.PAT_GITHUB}}
+          token: ${{env.pat-github}}
 
       - name: get current version
         id: get-current-version
@@ -37,19 +45,36 @@ jobs:
           echo "::set-output name=current_version::$(cat ./version)"
 
   unit-and-acceptance-test:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [initialize]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
           path: git-repo
-
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: extractor-data-integrity-credentials
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: pat-github,acr-password
       - name: run Unit and Acceptance Test Prep
         run: |
           echo "Triggering unit and acceptance test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          echo "${{env.extractor-data-integrity-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
@@ -64,11 +89,11 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: test acceptanceTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{secrets.ACR_PASSWORD}}
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{env.acr-password}}
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
       - name: get test reports if the unit or acceptance test fails
         if: ${{ failure() }}
         run: |
@@ -83,19 +108,36 @@ jobs:
   # #==========================================================================================
 
   integration-test:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [unit-and-acceptance-test]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
           path: git-repo
-
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: extractor-data-integrity-credentials
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: pat-github
       - name: run Integration Test Prep
         run: |
           echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          echo "${{env.extractor-data-integrity-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
@@ -113,7 +155,7 @@ jobs:
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
 
 
       - name: get test reports if the integration test fails
@@ -130,13 +172,22 @@ jobs:
 
   #  #==========================================================================================
   sonar-quality-gates:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [initialize, integration-test]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
           path: git-repo
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: pat-github,sonar-token,sonar-github-token
       - name: ========== Run Sonar quality gates ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/codequality@latest
         with:
@@ -149,27 +200,45 @@ jobs:
           cq_host_url: https://sonarcloud.io
           cq_project_key: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           cq_project_name: digitalinnovation_${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
-          cq_token: ${{ secrets.SONAR_TOKEN }}
+          cq_token: ${{ env.sonar-token }}
           cq_scan_arguments: -Dsonar.organization=digitalinnovation -PprojVersion=$APP_VERSION -PrepoManagerPassword=$REPO_MANAGER_SECRET
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
           APP_VERSION: ${{ github.sha }}
-          GITHUB_TOKEN: ${{secrets.SONAR_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{env.sonar-github-token }}
   #  #==========================================================================================
 
   build-and-push-image:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [initialize, integration-test]
     outputs:
       LATEST_VERSION: ${{steps.bump-version-file.outputs.bumped_version}}
 
     steps:
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: gh-registry-url
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: pat-github,gh-registry-pass,gh-registry-user
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
           ref: refs/heads/version-${{env.APP_NAME}}
-          token: ${{secrets.PAT_GITHUB}}
+          token: ${{env.pat-github}}
       - run: |
           git config user.email "Y3344667@mnscorp.net"
           git config --global user.name "Y3344667"
@@ -179,7 +248,7 @@ jobs:
         with:
           version_file: ./version
         env:
-          GITHUB_TOKEN: ${{ secrets.PAT_GITHUB }}
+          GITHUB_TOKEN: ${{ env.pat-github }}
 
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
@@ -200,10 +269,10 @@ jobs:
           run_code_quality_analysis: false
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          DOCKER_REGISTRY_URL: ${{secrets.GH_REGISTRY_URL}}
-          DOCKER_REGISTRY_USERNAME: ${{secrets.GH_REGISTRY_USER}}
-          DOCKER_REGISTRY_PASSWORD: ${{secrets.GH_REGISTRY_PASS}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          DOCKER_REGISTRY_URL: ${{env.gh-registry-url}}
+          DOCKER_REGISTRY_USERNAME: ${{env.gh-registry-user}}
+          DOCKER_REGISTRY_PASSWORD: ${{env.gh-registry-pass}}
           APP_VERSION: ${{steps.bump-version-file.outputs.bumped_version}}
 
       - name: Revert version bump on jib task failure
@@ -232,49 +301,85 @@ jobs:
 
   run-app-sec-scans:
     needs: [initialize, build-and-push-image]
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     continue-on-error: true
     steps:
       - uses: actions/checkout@v1
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: gh-registry-url
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user,gh-registry-pass,gh-registry-user
       - uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
         with:
           application_name: ${{env.APP_NAME}}
           run_dependency_scan: false
-          dependency_scan_token: ${{ secrets.SNYK_TOKEN }}
+          dependency_scan_token: ${{ env.snyk-token }}
 
           run_sast_scan: false
-          sast_release_id: ${{ secrets.FOD_RELEASE_ID }}
-          sast_api_key: ${{ secrets.FOD_API_KEY}}
-          sast_api_secret: ${{ secrets.FOD_API_SECRET}}
+          sast_release_id: ${{ env.fod-release-id }}
+          sast_api_key: ${{ env.fod-api-key}}
+          sast_api_secret: ${{ env.fod-api-secret}}
           download_sast_scan_result: true
 
           run_container_scan: true
           container_scan_url: https://europe-west3.cloud.twistlock.com/eu-2-143543845
-          container_scan_user: ${{secrets.PRISMA_USER}}
-          container_scan_password: ${{ secrets.PRISMA_PASSWORD }}
+          container_scan_user: ${{env.prisma-user}}
+          container_scan_password: ${{ env.prisma-password }}
           image_name: ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}
           image_tag: ${{needs.build-and-push-image.outputs.LATEST_VERSION}}
-          registry_server: ${{secrets.GH_REGISTRY_URL}}
-          registry_username: ${{secrets.GH_REGISTRY_USER}}
-          registry_password: ${{secrets.GH_REGISTRY_PASS}}
+          registry_server: ${{env.gh-registry-url}}
+          registry_username: ${{env.gh-registry-user}}
+          registry_password: ${{env.gh-registry-pass}}
 
   #==========================================================================================
 
   deploy-to-kube-dev:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [initialize, build-and-push-image]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
           path: git-repo
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: extractor-data-integrity-credentials
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
       - name: Check out git-whisks-repo repo  get:git-whisks-repo
         uses: actions/checkout@v2
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
           ref: refs/heads/master
-          token: ${{secrets.PAT_GITHUB}}
+          token: ${{env.pat-github}}
       - run: ls -lart
 
       - name: Install JAVA 11
@@ -302,7 +407,7 @@ jobs:
           location: /tmp/helm
       - run: |
           tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
-          && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
+          && sudo mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
           && rm -rf /tmp/helm/
 
       - name: Deployment to DEV environment
@@ -310,10 +415,10 @@ jobs:
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}}
           echo $APP_VERSION > /tmp/release
           cat /tmp/release
-          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
+          git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -c common-helm -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v  dev -e dev  -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.extractor-data-integrity-credentials}}" -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-dev
         env:
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_ESI_DEV}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-dev0001-esi-dev}}
           APP_VERSION: ${{needs.build-and-push-image.outputs.LATEST_VERSION}}
 
 
