@@ -301,7 +301,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId)).thenThrow(new DateFormatException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_NOT_FOUND)
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
 				.body(message, containsString(errorMessage))
 				.and().body(message, containsString(infoReference));
 		verify(mockPriceService, times(1)).getPrice(anyString());
