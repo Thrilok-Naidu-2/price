@@ -93,7 +93,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
     }
 
     @ExceptionHandler(MongoException.class)
-    public ResponseEntity<MessageResponse> InternalServerErrorForDbDownExceptionHandler(final MongoException ex) {
+    public ResponseEntity<MessageResponse> internalServerErrorForDbDownExceptionHandler(final MongoException ex) {
         String errorRef = logError(ex);
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
