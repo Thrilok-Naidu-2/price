@@ -10,7 +10,7 @@ on:
 env:
   SERVICE_NAME: price
   APP_NAME: extractor-average-price-event
-  APP_TYPE: extractor-average-price-event
+  APP_TYPE: extractor
   NEWRELIC_APP_NAME: price-service-extractor-average-price-event-n-prodz
 
 jobs:
