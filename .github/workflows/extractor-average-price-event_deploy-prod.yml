@@ -108,7 +108,7 @@ jobs:
           set_newRelic_Deployment_marker: true
           newRelic_key: ${{secrets.NEWRELIC_API_KEY}}
           newRelic_accountId: ${{secrets.NEWRELIC_ACCOUNT_ID}}
-          newRelic_applicationId: ${{steps.get_nr_app_id_i0036.outputs.nr_app_id_i0036}}
+          newRelic_applicationId: ${{steps.get_nr_app_id.outputs.nr_app_id}}
           newRelic_user: ${{ github.actor }}
           git_commit_id: ${{ github.sha }}
           comment: "${{github.job}}-${{ github.run_number}}"
