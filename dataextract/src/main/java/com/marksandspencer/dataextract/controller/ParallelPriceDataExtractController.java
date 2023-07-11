@@ -16,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -176,7 +177,9 @@ public class ParallelPriceDataExtractController {
         final UUID uuid = UUID.randomUUID();
         logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
         final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
-        return new ResponseEntity<>(dataExtractResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(dataExtractResponse, headers, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
     @ExceptionHandler(MissingServletRequestParameterException.class)
@@ -184,7 +187,9 @@ public class ParallelPriceDataExtractController {
         final UUID uuid = UUID.randomUUID();
         logger.info("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
         final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(BAD_REQUEST_ERROR_MESSAGE + uuid);
-        return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        return new ResponseEntity<>(dataExtractResponse, headers, HttpStatus.BAD_REQUEST);
     }
 
     private String getRequestUrl(final HttpServletRequest request) {
