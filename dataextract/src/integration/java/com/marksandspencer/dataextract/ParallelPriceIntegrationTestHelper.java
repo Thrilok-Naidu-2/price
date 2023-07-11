@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingCo
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
@@ -85,6 +86,7 @@ public class ParallelPriceIntegrationTestHelper {
                 when()
                         .get(requestUrl)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(STARTED.name()));
@@ -96,6 +98,7 @@ public class ParallelPriceIntegrationTestHelper {
                 .when()
                         .get(requestUrl)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(IN_PROGRESS.name()));
@@ -106,6 +109,7 @@ public class ParallelPriceIntegrationTestHelper {
                 when()
                         .get(requestUrl)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(COMPLETED.name()));
@@ -117,6 +121,7 @@ public class ParallelPriceIntegrationTestHelper {
                 when()
                         .get(requestUrl)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_CREATED)
                         .body(STATUS_FIELD, is(COMPLETED.name()));
         return completedMessage;
@@ -187,6 +192,7 @@ public class ParallelPriceIntegrationTestHelper {
                 when()
                         .get(sasUri)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_OK).body(JsonSchemaValidator.matchesJsonSchemaInClasspath(ParallelPriceIntegrationTestHelper.EXTRACT_CONTENT_SCHEMA_JSON));
         return blobContent;
     }
@@ -201,6 +207,7 @@ public class ParallelPriceIntegrationTestHelper {
                 when()
                         .get(sasUri)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_OK).body(JsonSchemaValidator.matchesJsonSchemaInClasspath(ParallelPriceIntegrationTestHelper.EXTRACT_PRICELISTBYSTARTDATE_CONTENT_SCHEMA_JSON));;
         return blobContent;
     }

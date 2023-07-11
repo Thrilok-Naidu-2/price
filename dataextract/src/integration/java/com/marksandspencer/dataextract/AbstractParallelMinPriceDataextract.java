@@ -3,6 +3,7 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 
@@ -101,6 +102,7 @@ public abstract class AbstractParallelMinPriceDataextract extends AbstractParall
                 when()
                         .get(zippedSasUri)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);

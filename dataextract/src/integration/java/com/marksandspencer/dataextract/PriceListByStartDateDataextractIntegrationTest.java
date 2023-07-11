@@ -9,6 +9,7 @@ import com.marksandspencer.dataextract.domain.mapper.objects.PriceListByStartDat
 import com.marksandspencer.dataextract.helper.FileUtils;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
+import io.restassured.http.ContentType;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
@@ -16,7 +17,7 @@ import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.time.LocalDate;
@@ -80,8 +81,6 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
         parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
     }
 
-
-
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
         ValidatableResponse blobContent = parallelPriceIntegrationTestHelper.getBlobContentForCompletedPriceListByStartDateMessage(extractName, retailRequestUrl);
@@ -99,6 +98,7 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
                 when()
                         .get(zippedSasUri)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipPriceListByStartDateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);

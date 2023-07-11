@@ -15,6 +15,7 @@ import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.repository.GlnToOrganisationCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
+import io.restassured.http.ContentType;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
@@ -271,6 +272,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                 when()
                         .get(zippedSasUri)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertActualIsExpected(blobContent);
@@ -301,6 +303,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                 when()
                         .get(zippedSasUri)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);
@@ -320,6 +323,7 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                 when()
                         .get(zippedSasUri)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertTprContentValues(blobContent);
