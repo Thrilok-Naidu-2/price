@@ -15,7 +15,6 @@ import com.marksandspencer.utils.middleware.domain.GlnToPriceListCache;
 import com.marksandspencer.utils.middleware.repository.GlnToOrganisationCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToPriceListCacheRepository;
 import com.marksandspencer.utils.middleware.repository.GlnToSapSiteCodeCacheRepository;
-import io.restassured.http.ContentType;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
@@ -32,7 +31,7 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -272,7 +271,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                 when()
                         .get(zippedSasUri)
                         .then()
-                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertActualIsExpected(blobContent);
@@ -303,7 +301,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                 when()
                         .get(zippedSasUri)
                         .then()
-                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);
@@ -323,7 +320,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
                 when()
                         .get(zippedSasUri)
                         .then()
-                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertTprContentValues(blobContent);

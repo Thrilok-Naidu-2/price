@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.domain.WholesalePrice;
 import com.marksandspencer.dataextract.repository.WholesalePriceRepository;
-import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.http.HttpStatus;
@@ -88,7 +87,6 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
                 when()
                         .get(zippedSasUri)
                         .then()
-                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipValidateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);

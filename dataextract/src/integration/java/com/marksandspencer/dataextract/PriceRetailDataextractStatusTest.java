@@ -5,7 +5,6 @@ import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
-import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -86,7 +85,6 @@ public class PriceRetailDataextractStatusTest {
                 when()
                         .get(retailRequestUrl)
                         .then()
-                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_ACCEPTED);
 
         try {

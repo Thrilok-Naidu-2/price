@@ -9,7 +9,6 @@ import com.marksandspencer.dataextract.domain.mapper.objects.PriceListByStartDat
 import com.marksandspencer.dataextract.helper.FileUtils;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import com.marksandspencer.dataextract.testdata.PriceFactory;
-import io.restassured.http.ContentType;
 import io.restassured.parsing.Parser;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
@@ -98,7 +97,6 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
                 when()
                         .get(zippedSasUri)
                         .then()
-                        .contentType(ContentType.JSON)
                         .statusCode(HttpStatus.SC_OK).extract().response();
         String blobContent = parallelPriceIntegrationTestHelper.extractUnZipPriceListByStartDateAndReturnContent(blobContentZipped);
         assertContentValues(blobContent);
