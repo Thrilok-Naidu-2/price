@@ -11,7 +11,7 @@ env:
   SERVICE_NAME: price
   APP_NAME: extractor-average-price-event
   APP_TYPE: extractor
-  NEWRELIC_APP_NAME: price-service-extractor-average-price-event-n-prodz
+  NEWRELIC_APP_NAME: price-service-extractor-average-price-event-n-prod
   APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_EXTRACTOR_AVERAGE_PRICE_EVENT}}
 
 jobs:
