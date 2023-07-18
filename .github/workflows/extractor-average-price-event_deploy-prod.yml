@@ -4,7 +4,7 @@ on:
     branches:
       - master
     paths:
-      - 'extractor-average-price-event/deployed-versions/deployed-versions/prod.txt'
+      - 'extractor-average-price-event/deployed-versions/prod.txt'
 
 
 env:
