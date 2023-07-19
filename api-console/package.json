@@ -1,9 +1,0 @@
-{
-  "name": "price-api-console",
-  "version": "1.0.0",
-  "dependencies": {
-    "json-schema-deref": "0.5.0",
-    "file-system": "2.2.2",
-    "require-all": "3.0.0"
-  }
-}
