@@ -31,7 +31,7 @@ dependencies {
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.google.code.gson:gson"
     implementation "com.google.guava:guava:31.1-jre"
-    implementation "com.marksandspencer:common-utils:2.7.9"
+    implementation "com.marksandspencer:common-utils:2.7.13"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
 
     implementation ("io.confluent.ksql:ksqldb-api-client:7.3.3") {
@@ -43,8 +43,8 @@ dependencies {
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
     integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
-    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
 }
 
 bootJar {
