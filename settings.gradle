@@ -23,7 +23,7 @@ pluginManagement {
 
 //include 'dataextract'
 //include 'event-generator-all'
-//include 'extractor'
+include 'extractor'
 //include 'extractor-data-integrity'
 //include 'extractor-average-price-event'
 //include 'extractor-reconciliation'
