@@ -9,6 +9,7 @@ spring:
     allow-circular-references: true
   data:
     mongodb:
+      database: regDB
       collectionName: Price_v11
       filteredPriceEventsCollectionName: price-filtered-events-v1
   kafka:
@@ -94,6 +95,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
+      database: dev-es-0001
       collectionName: Price_v17
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
@@ -116,6 +118,7 @@ spring:
       on-profile: integrationTest
   data:
     mongodb:
+      database: dev-es-0001
       collectionName: Price_Test
 
 ---
