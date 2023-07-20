@@ -118,7 +118,7 @@ spring:
       on-profile: integrationTest
   data:
     mongodb:
-      database: dev-es-0001
+      database: dev-es-0001-mock
       collectionName: Price_Test
 
 ---
