@@ -4,14 +4,14 @@ on:
     branches:
       - master
     paths:
-      - 'extractor-average-price-event/deployed-versions/deployed-versions/prod.txt'
+      - 'extractor-average-price-event/deployed-versions/prod.txt'
 
 
 env:
   SERVICE_NAME: price
   APP_NAME: extractor-average-price-event
   APP_TYPE: extractor
-  NEWRELIC_APP_NAME: price-service-extractor-average-price-event-n-prodz
+  NEWRELIC_APP_NAME: price-service-extractor-average-price-event-n-prod
 
 jobs:
   deploy-to-kube-prod:
