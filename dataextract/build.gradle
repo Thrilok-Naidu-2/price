@@ -21,7 +21,7 @@ dependencies {
 
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.boot:spring-boot-starter-web"
-    implementation "com.marksandspencer:common-utils:2.7.9"
+    implementation "com.marksandspencer:common-utils:2.7.13"
     implementation "com.marksandspencer:blob-framework:1.0.8"
     implementation "ch.qos.logback:logback-access"
 
@@ -30,7 +30,7 @@ dependencies {
 
     integrationTestImplementation "io.rest-assured:json-schema-validator"
     integrationTestImplementation "io.rest-assured:rest-assured"
-    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
     integrationTestImplementation "org.json:json:20210307"
 
 }
