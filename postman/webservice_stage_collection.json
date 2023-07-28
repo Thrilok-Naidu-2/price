@@ -1,0 +1,527 @@
+{
+  "info": {
+    "_postman_id": "f3b7ef74-9886-419b-8fb0-830d9e7ce9e3",
+    "name": "ES_Price_Service_Webservice_Stage",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET_getPriceByProductId",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/000000000020001212",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "000000000020001212"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST_getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productIds\": [\"000000000021007189\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/retailPrice/PRICELIST/26",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "retailPrice",
+            "PRICELIST",
+            "26"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET_getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/retailPrice/000000000021007189/PRICELIST/26",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "retailPrice",
+            "000000000021007189",
+            "PRICELIST",
+            "26"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET_getCurrentPriceByProductId",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/currentRetailPrice/000000000021002476/3748?date=2023-01-28",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "currentRetailPrice",
+            "000000000021002476",
+            "3748"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2023-01-28"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST_getLastRetailPriceByProductId",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productIds\": [\"000000000021002476\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/currentRetailPrice/PRICELIST/20",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "currentRetailPrice",
+            "PRICELIST",
+            "20"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET_getCurrentPriceByProductIdWithoutDate",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/retail-prices/products/000000000021002476/nodes/3748/current-price?date=2023-01-28",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "retail-prices",
+            "products",
+            "000000000021002476",
+            "nodes",
+            "3748",
+            "current-price"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2023-01-28"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET_getMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/minPrice/000000000021007189/ORGANISATION/1000",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "minPrice",
+            "000000000021007189",
+            "ORGANISATION",
+            "1000"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET_getPriceListByStartDate",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/priceListByStartDate/ORGANISATION/1000?startDate=2022-07-01&endDate=2022-07-12",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "priceListByStartDate",
+            "ORGANISATION",
+            "1000"
+          ],
+          "query": [
+            {
+              "key": "startDate",
+              "value": "2022-07-01"
+            },
+            {
+              "key": "endDate",
+              "value": "2022-07-12"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET_getWholesalePriceByProductIdAndNodeId",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/wholesalePrice/000000000020001212/PRICELIST/85",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "wholesalePrice",
+            "000000000020001212",
+            "PRICELIST",
+            "85"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST_getWholesalePriceByProductIdsAndNodeId",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productIds\": [\"000000000020001212\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/wholesalePrice/PRICELIST/85",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "wholesalePrice",
+            "PRICELIST",
+            "85"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET_getCurrentPriceByProductIdWithoutDate",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/retail-prices/products/000000000021023456/nodes/5012068021434/current-price",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "retail-prices",
+            "products",
+            "000000000021023456",
+            "nodes",
+            "5012068021434",
+            "current-price"
+          ],
+          "query": [
+            {
+              "key": "date",
+              "value": "2023-01-28",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET_ getAdminPriceByProductId",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/admin/000000022491221002",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "admin",
+            "000000022491221002"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST_updateLabelType",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "************************************",
+            "type": "default"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"labelType\": \"N\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/admin/labelType/000000060156335002",
+          "protocol": "https",
+          "host": [
+            "price-service-stage-eun",
+            "ies",
+            "apps",
+            "mnscorpdev",
+            "net"
+          ],
+          "path": [
+            "api",
+            "prices",
+            "v1",
+            "admin",
+            "labelType",
+            "000000060156335002"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
