@@ -142,7 +142,7 @@ public class MessageProcessingAcceptanceTest {
 
         int pollTryCount = 0;
         while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
@@ -196,7 +196,7 @@ public class MessageProcessingAcceptanceTest {
 
         int pollTryCount = 0;
         while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
