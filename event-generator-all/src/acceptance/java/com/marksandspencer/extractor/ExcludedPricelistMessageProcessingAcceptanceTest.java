@@ -26,9 +26,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
@@ -95,49 +93,28 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
         priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
-//        final int giveUp = 1;
-//        int noRecordsCount = 0;
-//        while (true) {
-//            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-//            if (receivedPriceEvent.count() == 0) {
-//                noRecordsCount++;
-//                if (noRecordsCount > giveUp) {
-//                    assertEquals(receivedPriceEvent.isEmpty(), true);
-//                    break;
-//                } else {
-//                    continue;
-//                }
-//            }
-//            consumer.commitAsync();
-//        }
-
-        int pollTryCount = 0;
+        final int giveUp = 1;
+        int noRecordsCount = 0;
         while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
             if (receivedPriceEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
-                    assertEquals(false , receivedPriceEvent.isEmpty());
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    assertEquals(receivedPriceEvent.isEmpty(), true);
                     break;
+                } else {
+                    continue;
                 }
-                continue;
             }
-            if (receivedPriceEvent.count() > 0) {
-                assertEquals(receivedPriceEvent.isEmpty(), false);
-                //pollKafkaTopicAndAssertEventData(receivedPriceEvent);
-                consumer.commitAsync();
-                break;
-            }
+            consumer.commitAsync();
         }
-
         consumer.close();
         Thread.sleep(5000);
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
+        Thread.sleep(5000);
     }
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {

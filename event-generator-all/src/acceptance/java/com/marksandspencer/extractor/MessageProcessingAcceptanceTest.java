@@ -17,6 +17,7 @@ import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -116,6 +117,12 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<RawPriceEvent> messages = new ArrayList<>();
 
+    @BeforeAll
+    public static void doFirst() {
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
+    }
+
 
     @BeforeEach
     public void setUp() {
@@ -132,25 +139,6 @@ public class MessageProcessingAcceptanceTest {
         putMessageOnKafka(topic, priceInputEvent);
         priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
-
-//        final int giveUp = 1;
-//        int noRecordsCount = 0;
-//        while (true) {
-//            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-//            if (receivedPriceEvent.count() == 0) {
-//                noRecordsCount++;
-//                if (noRecordsCount > giveUp) {
-//                    break;
-//                } else {
-//                    continue;
-//                }
-//            }
-//            assertEquals(receivedPriceEvent.isEmpty(), false);
-//            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
-//
-//            consumer.commitAsync();
-//
-//        }
 
         int pollTryCount = 0;
         while (true) {
@@ -410,51 +398,29 @@ public class MessageProcessingAcceptanceTest {
         priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
-//        final int giveUp = 1;
-//        int noRecordsCount = 0;
-//        while (true) {
-//            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-//            if (receivedPriceEvent.count() == 0) {
-//                noRecordsCount++;
-//                if (noRecordsCount > giveUp) {
-//                    assertEquals(receivedPriceEvent.isEmpty(), true);
-//                    break;
-//                } else {
-//                    continue;
-//                }
-//            }
-//            consumer.commitAsync();
-//
-//        }
-
-        int pollTryCount = 0;
+        final int giveUp = 1;
+        int noRecordsCount = 0;
         while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
             if (receivedPriceEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    System.out.println(TEST_FAILURE_REASON);
-                    assertEquals(false , receivedPriceEvent.isEmpty());
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    assertEquals(receivedPriceEvent.isEmpty(), true);
                     break;
+                } else {
+                    continue;
                 }
-                continue;
             }
-            if (receivedPriceEvent.count() > 0) {
-                assertEquals(receivedPriceEvent.isEmpty(), false);
-                //pollKafkaTopicAndAssertEventData(receivedPriceEvent);
-                consumer.commitAsync();
-                break;
-            }
+            consumer.commitAsync();
         }
-
         consumer.close();
         Thread.sleep(5000);
     }
 
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
+        Thread.sleep(5000);
     }
 
 

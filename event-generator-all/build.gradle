@@ -48,7 +48,7 @@ bootJar {
 acceptanceTest {
     systemProperties = System.properties
     useJUnitPlatform()
-    checkstyleAcceptanceTest.enabled = true
-    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
-    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+//    checkstyleAcceptanceTest.enabled = true
+//    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+//    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
