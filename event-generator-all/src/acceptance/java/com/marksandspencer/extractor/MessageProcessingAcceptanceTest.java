@@ -88,6 +88,8 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String EXPECTED_UPDATED_IDOC_NO = "0000004421785141";
 
+    private static final String TEST_FAILURE_REASON = "Failing the testcase as there are no records polled from consumer";
+
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
@@ -131,23 +133,43 @@ public class MessageProcessingAcceptanceTest {
         priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
-        final int giveUp = 1;
-        int noRecordsCount = 0;
+//        final int giveUp = 1;
+//        int noRecordsCount = 0;
+//        while (true) {
+//            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+//            if (receivedPriceEvent.count() == 0) {
+//                noRecordsCount++;
+//                if (noRecordsCount > giveUp) {
+//                    break;
+//                } else {
+//                    continue;
+//                }
+//            }
+//            assertEquals(receivedPriceEvent.isEmpty(), false);
+//            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+//
+//            consumer.commitAsync();
+//
+//        }
+
+        int pollTryCount = 0;
         while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
             if (receivedPriceEvent.count() == 0) {
-                noRecordsCount++;
-                if (noRecordsCount > giveUp) {
+                pollTryCount++;
+                if (pollTryCount > 5) {
+                    System.out.println(TEST_FAILURE_REASON);
+                    assertEquals(false , receivedPriceEvent.isEmpty());
                     break;
-                } else {
-                    continue;
                 }
+                continue;
             }
-            assertEquals(receivedPriceEvent.isEmpty(), false);
-            pollKafkaTopicAndAssertEventData(receivedPriceEvent);
-
-            consumer.commitAsync();
-
+            if (receivedPriceEvent.count() > 0) {
+                assertEquals(receivedPriceEvent.isEmpty(), false);
+                pollKafkaTopicAndAssertEventData(receivedPriceEvent);
+                consumer.commitAsync();
+                break;
+            }
         }
         consumer.close();
         Thread.sleep(5000);
@@ -190,7 +212,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    System.out.println(TEST_FAILURE_REASON);
                     assertEquals(false , receivedPriceEvent.isEmpty());
                     break;
                 }
@@ -245,7 +267,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    System.out.println(TEST_FAILURE_REASON);
                     assertEquals(false , receivedPriceEvent.isEmpty());
                     break;
                 }
@@ -304,7 +326,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    System.out.println(TEST_FAILURE_REASON);
                     assertEquals(false , receivedPriceEvent.isEmpty());
                     break;
                 }
@@ -359,7 +381,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    System.out.println(TEST_FAILURE_REASON);
                     assertEquals(false , receivedPriceEvent.isEmpty());
                     break;
                 }
@@ -411,7 +433,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    System.out.println(TEST_FAILURE_REASON);
                     assertEquals(false , receivedPriceEvent.isEmpty());
                     break;
                 }
