@@ -67,8 +67,10 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
                 if (statusHelper.isDataExtractFailed(dataExtractStatus)) {
+                    MDC.put("extractUrl", priceRequest.getUrl());
                     logger.info(" ExtractTime and Heartbeat time are stale or null");
                     logger.error("Data extract has failed for " + priceRequest.getNodeId() + "; restarting.");
+                    MDC.remove("extractUrl");
                     dataExtractStatus = restartDataExtract(priceRequest, dataExtractStatus);
                     dataExtractStatus.setExtractStatus(RESTARTED);
                 } else {
