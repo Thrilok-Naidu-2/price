@@ -84,8 +84,11 @@ spring:
   config:
     activate:
       on-profile: acceptanceTest
-  artemis:
-    mode: embedded
+
+mongoEventFlow:
+  isEnabled: true
+
+include-full-doc-on-update: false
 
 ---
 
