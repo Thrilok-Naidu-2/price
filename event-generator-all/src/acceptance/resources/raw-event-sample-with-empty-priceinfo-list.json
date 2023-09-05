@@ -3,7 +3,7 @@
   "fullDocument": {
     "_id": "000000020026058001",
     "assortmentListType": "Foods",
-    "lastUpdatedNodeId": "02",
+    "lastUpdatedNodeId": "5012068007704",
     "createdTimeStamp": 1626278091000,
     "priceHierarchies": [
       {
@@ -24,10 +24,10 @@
                 "mergedPriceInfoList" : [],
                 "deactivatedTprList" : [
                   {
-                    "validFrom" : ISODate("2018-01-01T00:00:00.000Z"),
-                    "validTo" : ISODate("2018-05-01T00:00:00.000Z"),
+                    "validFrom" : 1514764800000,
+                    "validTo" : 1525132800000,
                     "reconciliationData" : {
-                      "lastUpdated" : ISODate("2018-01-01T00:00:00.000Z"),
+                      "lastUpdated" : 1514764800000,
                       "messageId" : "059e2cc936d011e78a8900001a7618f4",
                       "idocNumber" : "0000001688445950"
                     },
