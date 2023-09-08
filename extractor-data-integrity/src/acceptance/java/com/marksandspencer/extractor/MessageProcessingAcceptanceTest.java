@@ -14,6 +14,8 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -69,16 +71,18 @@ public class MessageProcessingAcceptanceTest {
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
 	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+		System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
 	}
 
     @AfterEach
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
-		System.err.println("Ids are " + ids);
+		logger.info("Ids are " + ids);
 		for (String id : ids) {
 			dataIntegrityRepository.deleteById(id);
 		}

@@ -27,10 +27,6 @@ public class PriceArranger {
 
     private static final String PRICE_INFO_MESSAGE = " PriceInfo :";
 
-    @Autowired
-    private PriceHelper priceHelper;
-
-
     public PriceArranger(PriceValidityDatesHandler priceValidityDatesHandler) {
         this.priceValidityDatesHandler = priceValidityDatesHandler;
     }

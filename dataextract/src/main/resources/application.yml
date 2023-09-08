@@ -65,7 +65,7 @@ logging:
   level:
     root: ERROR
     com.marksandspencer: INFO
-    price-dataextract-service-aop: off
+    price-dataextract-service-aop: OFF
 
 processing:
   parallelpriceextract:

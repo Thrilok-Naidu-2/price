@@ -90,7 +90,7 @@ public class PriceDataIntegrityAcceptanceTest {
 
     @BeforeAll
     public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
     }
 

@@ -21,6 +21,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -99,6 +101,8 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<RawPriceEvent> messages = new ArrayList<>();
 
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     @BeforeAll
     public static void doFirst() {
         System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
@@ -127,7 +131,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println(TEST_FAILURE_REASON);
+                    logger.info(TEST_FAILURE_REASON);
                     assertEquals(false, receivedPriceEvent.isEmpty());
                     break;
                 }
@@ -162,7 +166,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println(TEST_FAILURE_REASON);
+                    logger.info(TEST_FAILURE_REASON);
                     assertEquals(false, receivedPriceEvent.isEmpty());
                     break;
                 }
@@ -197,7 +201,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println(TEST_FAILURE_REASON);
+                    logger.info(TEST_FAILURE_REASON);
                     assertEquals(false, receivedPriceEvent.isEmpty());
                     break;
                 }
@@ -232,7 +236,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println(TEST_FAILURE_REASON);
+                    logger.info(TEST_FAILURE_REASON);
                     assertEquals(false, receivedPriceEvent.isEmpty());
                     break;
                 }
@@ -266,7 +270,7 @@ public class MessageProcessingAcceptanceTest {
             if (receivedPriceEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println(TEST_FAILURE_REASON);
+                    logger.info(TEST_FAILURE_REASON);
                     assertEquals(false, receivedPriceEvent.isEmpty());
                     break;
                 }

@@ -119,32 +119,5 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
         Thread.sleep(5000);
     }
 
-    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
-        //Assert event is sent when the new message is received
-        assertNotNull(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0), "Product Event not sent");
-        PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
-        assertEventData(priceEvent);
-
-    }
-
-
-    private void assertEventData(PriceEvent priceEvent) {
-        testOutputEventSchema(priceEvent);
-        assertEquals(ID + "-" + "02", priceEvent.getId());
-        assertNotNull(priceEvent.getData());
-        assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getProductId());
-        assertEquals(EXPECTED_IDOC_NO, priceEvent.getIdoc());
-    }
-
-    private void testOutputEventSchema(PriceEvent priceEvent) {
-
-        final JsonNode eventOutputJson = getJsonNodeFromObject(priceEvent);
-
-        PriceEvent expectedPriceEvent = PriceEventFactory.buildPriceEvent();
-        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedPriceEvent);
-        assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
-
-    }
-
 
 }

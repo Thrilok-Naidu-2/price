@@ -26,9 +26,6 @@ import java.util.stream.Collectors;
 public class PriceHelper {
 
     @Autowired
-    private PriceRepository priceRepository;
-
-    @Autowired
     private PriceArranger priceArranger;
 
     private static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");

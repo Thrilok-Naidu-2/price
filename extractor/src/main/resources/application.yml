@@ -6,7 +6,6 @@ spring:
     import: optional:classpath:application-credentials.yml
   main:
     allow-bean-definition-overriding: true
-    allow-circular-references: true
   data:
     mongodb:
       database: regDB

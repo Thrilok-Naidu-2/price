@@ -27,7 +27,7 @@ dependencies {
     implementation "ch.qos.logback:logback-access"
 
     implementation "commons-io:commons-io:2.5"
-    testImplementation "joda-time:joda-time:2.10.10"
+    testImplementation "joda-time:joda-time:2.12.5"
 
     integrationTestImplementation "io.rest-assured:json-schema-validator"
     integrationTestImplementation "io.rest-assured:rest-assured"
