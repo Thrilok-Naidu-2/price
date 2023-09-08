@@ -1,17 +1,12 @@
 package com.marksandspencer.extractor;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
-import com.marksandspencer.extractor.factory.PriceEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
-import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -24,18 +19,13 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 

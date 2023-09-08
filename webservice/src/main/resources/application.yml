@@ -11,7 +11,7 @@ spring:
     import: optional:classpath:application-credentials.yml
   main:
     allow-bean-definition-overriding: true
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
@@ -20,11 +20,12 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+
 logging:
-  level: DEBUG
+  level:
+    root: ERROR
     org.springframework: INFO
-#To disable set to OFF
-    price-service-webservice-aop: INFO
+    price-service-extractor-aop: INFO
 
 cache:
   collectionName:
