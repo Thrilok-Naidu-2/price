@@ -24,7 +24,9 @@ public class PriceFullDocEventPullQuery {
 
     public static final String PULL_QUERY_SQL_2 = " WHERE ROWTIME > ";
 
-    public static final String PULL_QUERY_SQL_3 = ";";
+    public static final String PULL_QUERY_SQL_3 = " AND IDOC IS NOT NULL";
+
+    public static final String PULL_QUERY_SQL_4 = ";";
 
     public static final String PRICE_IDOC = "IDOC";
 
@@ -50,7 +52,8 @@ public class PriceFullDocEventPullQuery {
         String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1)
                 .append(InterfaceType.I0036.value().equals(interfaceName) ? i0036EventStream : i0020i0165EventStream)
                 .append(PULL_QUERY_SQL_2).append(startTime)
-                .append(PULL_QUERY_SQL_3).toString();
+                .append(PULL_QUERY_SQL_3)
+                .append(PULL_QUERY_SQL_4).toString();
         Map<String, List<String>> streamDataMap = new HashMap<>();
         try {
             Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
