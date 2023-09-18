@@ -37,7 +37,7 @@ public class PriceEventReconDataFactory {
     private static final String TEST_IDOC2_PDT3 = "000000000020001212";
 
 
-    private static final List<String> IDOC2_PDT_IDS = new ArrayList<>(List.of(TEST_IDOC2_PDT1, TEST_IDOC2_PDT2, TEST_IDOC2_PDT3 ));
+    private static final List<String> IDOC2_PDT_IDS = new ArrayList<>(List.of(TEST_IDOC2_PDT1, TEST_IDOC2_PDT2, TEST_IDOC2_PDT3));
 
     private static final List<String> TEST_IDOC2_MISSING_PDTS = new ArrayList<>(List.of(TEST_IDOC2_PDT3));
 
@@ -62,7 +62,7 @@ public class PriceEventReconDataFactory {
 
     private static List<Assortment> getAssortmentList(List<String> productIds, String nodeId, PriceEnums.AssortmentListType assortmentListType) {
         List<Assortment> assortmentList = new ArrayList<>();
-        productIds.forEach( p -> {
+        productIds.forEach(p -> {
             Assortment assortment = new Assortment();
             assortment.setArticleNo(p);
             assortment.setNodeId(nodeId);
@@ -83,19 +83,19 @@ public class PriceEventReconDataFactory {
 
     private static List<FilteredEventsQueryResultSet> createMissingEventData(String testIdoc, List<String> testIdocMissingPdts) {
         List<FilteredEventsQueryResultSet> missingEvents = new ArrayList<>();
-        testIdocMissingPdts.forEach( p -> {
+        testIdocMissingPdts.forEach(p -> {
             FilteredEventsQueryResultSet missingEvent = new FilteredEventsQueryResultSet();
             missingEvent.setProductId(p);
             missingEvent.setIdocNumber(testIdoc);
             missingEvent.setNodeId(TEST_NODE_ID);
             missingEvent.setLastUpdated(lastUpdated);
             missingEvents.add(missingEvent);
-        } );
+        });
         return missingEvents;
     }
 
     public static List<KsqlObject> getStreamData() {
-         return Arrays.asList(
+        return Arrays.asList(
                 new KsqlObject().put(PRICE_IDOC, TEST_IDOC1)
                         .put(PRODUCT_ID, TEST_IDOC1_PDT1),
                 new KsqlObject().put(PRICE_IDOC, TEST_IDOC2)
