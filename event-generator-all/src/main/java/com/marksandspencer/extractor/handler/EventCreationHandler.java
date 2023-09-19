@@ -186,6 +186,11 @@ public class EventCreationHandler {
                         }
                         List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
                         for (com.marksandspencer.extractor.domain.PriceInfo priceInfo : updatedPriceInfos) {
+                            /* This case has been added to set the  IDOC value for cases where last index of merged priceListInfo's lastUpdated doesn't
+                               match with reconciliation lastUpdated value */
+                            if (priceInfo.getReconciliationData().getLastUpdated().equals(lastUpdatedHierarchy.getLastUpdated())) {
+                                triggeredIdoc = priceInfo.getReconciliationData().getIdocNumber();
+                            }
                             com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
                             updatedPriceInfo.setUnitOfPrice(updatedUnitOfPrice.getUnitOfPrice());
                             updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
@@ -323,6 +328,11 @@ public class EventCreationHandler {
                     }
                     List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
                     for (PriceInfo priceInfo : rawPriceInfos) {
+                        /* This case has been added to set the  IDOC value for cases where last index of merged priceListInfo's lastUpdated doesn't
+                        match with reconciliation lastUpdated value */
+                        if (priceInfo.getReconciliationData().getLastUpdated().equals(filteredHierarchy.getLastUpdated())) {
+                            triggeredIdoc = priceInfo.getReconciliationData().getIdocNumber();
+                        }
                         com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
                         updatedPriceInfo.setUnitOfPrice(filteredUnitOfPrice.getUnitOfPrice());
                         updatedPriceInfo.setValidFrom(priceInfo.getValidFrom());
