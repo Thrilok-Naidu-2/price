@@ -179,16 +179,11 @@ public class EventCreationHandler {
                     List<com.marksandspencer.extractor.domain.PriceInfo> updatedPriceInfos = priceByCurrency.getPriceInfoList();
                     List<com.marksandspencer.extractor.domain.PriceInfo> deactivatedTprList = priceByCurrency.getDeactivatedTprList();
                     if (!CollectionUtils.isEmpty(updatedPriceInfos)) {
-                        int size = updatedPriceInfos.size();
-                        com.marksandspencer.extractor.domain.PriceInfo lastPriceInfo = updatedPriceInfos.get(size - 1);
-                        if (lastPriceInfo.getReconciliationData().getLastUpdated().equals(lastUpdatedHierarchy.getLastUpdated())) {
-                            triggeredIdoc = lastPriceInfo.getReconciliationData().getIdocNumber();
-                        }
                         List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
                         for (com.marksandspencer.extractor.domain.PriceInfo priceInfo : updatedPriceInfos) {
                             /* This case has been added to set the  IDOC value for cases where last index of merged priceListInfo's lastUpdated doesn't
                                match with reconciliation lastUpdated value */
-                            if (priceInfo.getReconciliationData().getLastUpdated().equals(lastUpdatedHierarchy.getLastUpdated())) {
+                            if (priceInfo.getReconciliationData() != null && lastUpdatedHierarchy.getLastUpdated().equals(priceInfo.getReconciliationData().getLastUpdated())) {
                                 triggeredIdoc = priceInfo.getReconciliationData().getIdocNumber();
                             }
                             com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
@@ -321,16 +316,11 @@ public class EventCreationHandler {
                 List<PriceInfo> rawPriceInfos = priceByCurrency.getPriceInfoList();
                 List<PriceInfo> deactivatedTprList = priceByCurrency.getDeactivatedTprList();
                 if (!rawPriceInfos.isEmpty()) {
-                    int size = rawPriceInfos.size();
-                    PriceInfo lastPriceInfo = rawPriceInfos.get(size - 1);
-                    if (lastPriceInfo.getReconciliationData().getLastUpdated().equals(filteredHierarchy.getLastUpdated())) {
-                        triggeredIdoc = lastPriceInfo.getReconciliationData().getIdocNumber();
-                    }
                     List<com.marksandspencer.extractor.domain.event.PriceInfo> priceInfos = new ArrayList<>();
                     for (PriceInfo priceInfo : rawPriceInfos) {
                         /* This case has been added to set the  IDOC value for cases where last index of merged priceListInfo's lastUpdated doesn't
                         match with reconciliation lastUpdated value */
-                        if (priceInfo.getReconciliationData().getLastUpdated().equals(filteredHierarchy.getLastUpdated())) {
+                        if (priceInfo.getReconciliationData()!= null  &&  filteredHierarchy.getLastUpdated().equals(priceInfo.getReconciliationData().getLastUpdated())) {
                             triggeredIdoc = priceInfo.getReconciliationData().getIdocNumber();
                         }
                         com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
