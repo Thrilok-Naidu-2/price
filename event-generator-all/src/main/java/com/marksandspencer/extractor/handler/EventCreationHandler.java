@@ -47,7 +47,7 @@ public class EventCreationHandler {
     private static final String MULTI_NODE = "MULTI";
 
     private static final String NODE_NA = "NA";
-    
+
     private static final String SEPARATOR = "/";
 
 
@@ -96,7 +96,7 @@ public class EventCreationHandler {
     public List<PriceEvent> buildEvents(RawPriceEvent rawPriceEvent) {
         List<PriceEvent> priceEventList = new ArrayList<>();
         RawPriceEvent.DocumentKey documentKey = rawPriceEvent.getDocumentKey();
-        Price price ;
+        Price price;
         //This flag is used to generate events using update description or full document events based on the need.
         if (this.applicationConfig.isMongoEventFlowEnabled() && rawPriceEvent.getOperationType().equals("update")) {
             //get lastUpdatedNodeId from updatedFields or from priceHierarchies in updateDescription
@@ -134,7 +134,7 @@ public class EventCreationHandler {
             PriceEvent priceEvent = getNewPriceEvent(rawPriceEvent);
 
             RawPriceEvent.IdData idData = rawPriceEvent.getId();
-            com.marksandspencer.extractor.domain.event.Price fullPrice = mapPriceFromRepo(priceFromRepo,  lastUpdatedNodeId);
+            com.marksandspencer.extractor.domain.event.Price fullPrice = mapPriceFromRepo(priceFromRepo, lastUpdatedNodeId);
 
             if (fullPrice != null) {
                 String nodeId = fullPrice.getPriceHierarchy().getNodeId();
@@ -268,7 +268,7 @@ public class EventCreationHandler {
         if (isPriceListNotToExclude) {
             PriceEvent priceEvent = getNewPriceEvent(rawPriceEvent);
             RawPriceEvent.IdData idData = rawPriceEvent.getId();
-            com.marksandspencer.extractor.domain.event.Price fullPrice = mapPrice(price,  priceHierarchy);
+            com.marksandspencer.extractor.domain.event.Price fullPrice = mapPrice(price, priceHierarchy);
 
             if (fullPrice != null) {
                 String nodeId = fullPrice.getPriceHierarchy().getNodeId();
@@ -320,7 +320,7 @@ public class EventCreationHandler {
                     for (PriceInfo priceInfo : rawPriceInfos) {
                         /* This case has been added to set the  IDOC value for cases where last index of merged priceListInfo's lastUpdated doesn't
                         match with reconciliation lastUpdated value */
-                        if (priceInfo.getReconciliationData()!= null  &&  filteredHierarchy.getLastUpdated().equals(priceInfo.getReconciliationData().getLastUpdated())) {
+                        if (priceInfo.getReconciliationData() != null && filteredHierarchy.getLastUpdated().equals(priceInfo.getReconciliationData().getLastUpdated())) {
                             triggeredIdoc = priceInfo.getReconciliationData().getIdocNumber();
                         }
                         com.marksandspencer.extractor.domain.event.PriceInfo updatedPriceInfo = new com.marksandspencer.extractor.domain.event.PriceInfo();
