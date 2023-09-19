@@ -7,9 +7,11 @@ import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
+import org.springframework.stereotype.Component;
 
 import java.util.concurrent.CountDownLatch;
 
+@Component
 public class Listener {
 
     @Autowired
@@ -28,7 +30,7 @@ public class Listener {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "#{kafkaTopics.getTopics()}")
+    @KafkaListener(topics = "#{kafkaTopics.getTopics()}", groupId = "${spring.kafka.group}")
     public void consumeMessage(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             priceMessageHandler.handleMessage(record);

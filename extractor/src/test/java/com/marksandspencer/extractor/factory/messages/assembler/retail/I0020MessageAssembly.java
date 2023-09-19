@@ -4,7 +4,7 @@ import com.marksandspencer.extractor.domain.kafka.I0020Message;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.factory.PriceValues;
 import com.marksandspencer.extractor.factory.messages.ConditionFactory;
-import org.apache.commons.collections.ListUtils;
+import org.apache.commons.collections4.ListUtils;
 
 import java.util.Arrays;
 import java.util.List;

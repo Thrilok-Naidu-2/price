@@ -1,18 +1,19 @@
-//price-Service-gradle
-
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.acceptance-test"
+    id "org.sonarqube"
 }
 
-mainClassName = "com.marksandspencer.extractor.UpdateAveragePriceExtractorApplication"
+application {
+    mainClass = "com.marksandspencer.extractor.UpdateAveragePriceExtractorApplication"
+}
 
 jar {
     enabled = true
-    archiveBaseName = 'price-service-extractor-average-price-event'
+    archiveBaseName = "price-service-extractor-average-price-event"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'price-service-average-price-event',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "price-service-average-price-event",
+                "Implementation-Version": archiveVersion
     }
 }
 
@@ -20,28 +21,24 @@ dependencies {
 
     implementation "org.apache.commons:commons-lang3"
     implementation "com.google.code.gson:gson"
-    implementation "com.marksandspencer:common-extractor-events:1.0.25"
+    implementation "com.marksandspencer:common-extractor-events:1.0.28"
     implementation "org.springframework.kafka:spring-kafka"
-    implementation "com.marksandspencer:common-utils:1.9.6"
-
-    runtimeOnly "io.micrometer:micrometer-registry-prometheus:1.8.4"
-    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
+    implementation "com.marksandspencer:common-utils:2.7.15"
+    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
+    runtimeOnly "org.aspectj:aspectjweaver:1.9.19"
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.15"
     
-}
-bootRun {
-    systemProperties = System.properties
-}
-
-test{
-    systemProperties = System.properties
 }
 
 acceptanceTest{
     systemProperties = System.properties
+    useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
-integrationTest {
-    systemProperties = System.properties
-}

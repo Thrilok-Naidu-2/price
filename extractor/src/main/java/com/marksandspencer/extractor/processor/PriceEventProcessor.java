@@ -5,7 +5,6 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSerializer;
 import com.marksandspencer.extractor.configuration.ApplicationConfig;
-import com.marksandspencer.extractor.configuration.DatabaseConfig;
 
 import com.marksandspencer.extractor.domain.kafka.ClusterTime;
 import com.marksandspencer.extractor.domain.kafka.DocumentKey;
@@ -40,9 +39,6 @@ public class PriceEventProcessor {
     private ApplicationConfig applicationConfig;
 
     @Autowired
-    private DatabaseConfig databaseConfig;
-
-    @Autowired
     private KafkaMessageSender kafkaMessageSender;
 
     private Gson gson = new GsonBuilder().registerTypeAdapter(Instant.class, (JsonSerializer<Instant>) (instant, type, context) ->
@@ -57,7 +53,7 @@ public class PriceEventProcessor {
         try {
             String priceJson = gson.toJson(price);
             MongoEvent mongoEvent = new MongoEvent(new Id(eventId), "update", Document.parse(priceJson),
-                    new Namespace(databaseConfig.getDatabase(), applicationConfig.getCollectionName()), new DocumentKey(productId), new ClusterTime(new Timestamp(System.currentTimeMillis() / 1000, 0)));
+                    new Namespace(applicationConfig.getDatabase(), applicationConfig.getCollectionName()), new DocumentKey(productId), new ClusterTime(new Timestamp(System.currentTimeMillis() / 1000, 0)));
             kafkaMessageSender.sendMessage(mongoEvent);
         } catch (Exception e) {
             logger.error("Exception in generating and producing event ", e);

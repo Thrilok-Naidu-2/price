@@ -12,17 +12,37 @@ env:
   APP_NAME: jmsbridge
   APP_TYPE: jmsbridge
   NEWRELIC_APP_NAME: price-service-jmsbridge-n-prod
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_JMSBRIDGE}}
+
 
 jobs:
   deploy-to-kube-prod:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     environment: prod
     outputs:
       VERSION_TO_DEPLOY: ${{steps.get-current-version.outputs.current_version}}
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
+
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
+          keyvault: ets-price-service-1
+          secret_keys: jmsbridge-credentials
+
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
+          keyvault: ets-p-common-secrets-1
+          secret_keys: aks-kubeconfig-prod0001-esi-prod,aks-kubeconfig-prod0001-esi-dr,pat-github
 
       - name: get current version
         id: get-current-version
@@ -42,7 +62,7 @@ jobs:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
           ref: refs/heads/master
-          token: ${{secrets.PAT_GITHUB}}
+          token: ${{env.pat-github}}
 
       - name: Install JAVA 11
         uses: actions/setup-java@v2
@@ -68,7 +88,7 @@ jobs:
           location: /tmp/helm
       - run: |
           tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
-          && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
+          && sudo mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
           && rm -rf /tmp/helm/
       - name: Deployment to Primary region of PRODUCTION environment
         run: |
@@ -77,11 +97,11 @@ jobs:
           cat /tmp/release
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release  -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-eun -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v prod -e prod \
-                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
+                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.jmsbridge-credentials}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -g eun -p eun -n esi-prod
         env:
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_PROD_PRIMARY}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-prod0001-esi-prod}}
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 
       - name: Deployment to Secondary/DR region of PRODUCTION environment
@@ -89,31 +109,40 @@ jobs:
           echo deploying verion $APP_VERSION of ${{env.APP_NAME}} to DR region
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release  -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-euw -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v prod -e prod \
-                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
+                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.jmsbridge-credentials}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l dr -g euw -p euw -n esi-prod
         env:
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_PROD_DR}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-prod0001-esi-dr}}
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 
   set-nr-deployment-marker:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [deploy-to-kube-prod]
     continue-on-error: true
     environment: prod
     steps:
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
+          keyvault: ets-p-common-secrets-1
+          secret_keys: prod-newrelic-api-key,prod-newrelic-account-id
       - name: Get Application ID
         id: get_nr_app_id
         run: |
-          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{secrets.NEWRELIC_API_KEY}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
+          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{env.prod-newrelic-api-key}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
           echo  "App Id:"$appId
           echo "::set-output name=nr_app_id::$appId"
       - name: New Relic deployment marker
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/observability@latest
         with:
           set_newRelic_Deployment_marker: true
-          newRelic_key: ${{secrets.NEWRELIC_API_KEY}}
-          newRelic_accountId: ${{secrets.NEWRELIC_ACCOUNT_ID}}
+          newRelic_key: ${{env.prod-newrelic-api-key}}
+          newRelic_accountId: ${{env.prod-newrelic-account-id}}
           newRelic_applicationId: ${{steps.get_nr_app_id.outputs.nr_app_id}}
           newRelic_user: ${{ github.actor }}
           git_commit_id: ${{ github.sha }}

@@ -4,39 +4,27 @@ import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.logging.LoggingFilter;
-import com.mongodb.ConnectionString;
-import com.mongodb.MongoClientSettings;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
-import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
-import org.springframework.data.convert.CustomConversions;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.mongodb.MongoDatabaseFactory;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
-import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
-import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
+import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Configuration
 @EnableWebMvc
-@EnableCaching
 @EnableSpringDataWebSupport
 @Order(0)
 @ComponentScan(value = {"com.marksandspencer.utils.middleware", "com.marksandspencer.utils.enumconverters" })
@@ -51,9 +39,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.wholesalePriceCollectionName}")
 	private String wholesalePriceCollectionName;
 
-	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-	private int maxConnectionIdleTimeInMs;
-
 	@Value("${price.uuid.key:x-transaction-id}")
 	private String appUuidKey;
 
@@ -65,24 +50,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	}
 
 	@Bean
-	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
-		return MongoClientSettings
-				.builder().applyConnectionString(new ConnectionString(databaseConfig.getUri()))
-				.applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
-				.applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-						databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
-				.build();
-	}
-
-	@Bean
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-		return MongoClients.create(mongoClientSettings(databaseConfig)) ;
-	}
-
-	@Bean
 	public FilterRegistrationBean<LoggingFilter> filterBean() {
 		final FilterRegistrationBean<LoggingFilter> filterRegBean = new FilterRegistrationBean<>();
-		filterRegBean.setFilter(new LoggingFilter(this.appUuidKey));
+		filterRegBean.setFilter(new LoggingFilter(this.appUuidKey, false));
 		filterRegBean.addUrlPatterns("/api/prices/v1/*");
 		filterRegBean.setEnabled(Boolean.TRUE);
 		filterRegBean.setName("Requestloggingfilter");
@@ -98,19 +68,27 @@ public class ApplicationConfig implements WebMvcConfigurer {
 		return tomcat;
 	}
 
+//	@Bean
+//	public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
+//									   EnumToStringConverter enumToStringConverter,
+//									   EnumConverterFactory converterFactory) {
+//
+//		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
+//
+//		mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, converterFactory)));
+//
+//		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
+//		mappingMongoConverter.afterPropertiesSet();
+//
+//		return mongoTemplate;
+//	}
+
 	@Bean
-	public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
-									   EnumToStringConverter enumToStringConverter,
-									   EnumConverterFactory converterFactory) {
-
-		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-
-		mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, converterFactory)));
-
-		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
-		mappingMongoConverter.afterPropertiesSet();
-
-		return mongoTemplate;
+	public MongoCustomConversions customConversions(EnumToStringConverter enumToStringConverter, EnumConverterFactory enumConverterFactory) {
+		List<Object> converterList = new ArrayList<>(2);
+		converterList.add(enumToStringConverter);
+		converterList.add(enumConverterFactory);
+		return new MongoCustomConversions(converterList);
 	}
 
 	public String getCollectionName() {

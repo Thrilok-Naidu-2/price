@@ -1,13 +1,11 @@
 price:
-  uuid:
-    key: 'x-transaction-id'
-  apiKey: DummyKey
-  endpoint: http://localhost
   dataExtractStatusCheckInterval: 180
   numberOfThreads: 50
 security:
   azureConn: false
 spring:
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       host: localhost:27017
@@ -18,9 +16,19 @@ spring:
       dataExtractStatusCollectionName: DataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
       auto-index-creation: true
-  config:
-    import: optional:classpath:application-credentials.yml
-
+  kafka:
+    bootstrap-servers: localhost:9092
+    events-topic: gts-es-ds-price-dex_fn_events
+    producer:
+      acks: 1
+      maxrequest-size: 1048576
+    listener:
+      concurrency: 1
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -53,20 +61,11 @@ management:
       exposure:
         include: prometheus, health
 
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/prices/dex/v1
-    openApi:
-      v3:
-        path: /api/prices/dex/v1/api-docs
-
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: INFO
-#To disable set to OFF
-logging.level.price-dataextract-service-aop: off
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    price-dataextract-service-aop: OFF
 
 processing:
   parallelpriceextract:
@@ -93,32 +92,15 @@ storage:
         blobName: priceextract.json
         blobNameZipped: priceextract.json.gz
 
-eventhub:
-  sasKeyName: es
-  storageAccountName: es-dev-eventhub
-  nameSpaceName: es-eventhub
-  eventHubName: es-eventhub
-  consumerGroup:
-    completion: es-dataextractcompletion-consumergroup
 
 dataextract:
   kubernetes:
     podName: price-dataextract
-    image:  ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.1.6
+    image: ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.15
     service:  price-service
     namespace:  esi-dev
     configFileName: esi-dev-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
-
-kafka:
-  maxrequest-size: 1048576
-  acks: 1
-  concurrency: 1
-  bootstrap-server: 10.105.116.56:9092,10.105.116.57:9092,10.105.116.58:9092
-  events-topic: gts-es-ds-price-dex_fn_events
-  securityProtocol: SASL_SSL
-  saslMechanism: PLAIN
-  jaasConfig: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
 
 
 ---

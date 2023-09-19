@@ -15,7 +15,7 @@ import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.service.M031Service;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections4.CollectionUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;

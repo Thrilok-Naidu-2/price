@@ -1,7 +1,11 @@
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.integration-test"
+    id "org.sonarqube"
 }
-mainClassName = "com.marksandspencer.dataextract.Application"
+
+application {
+    mainClass = "com.marksandspencer.dataextract.Application"
+}
 
 
 jar {
@@ -15,44 +19,31 @@ jar {
 }
 
 dependencies {
-    implementation "ch.qos.logback:logback-access"
+
+    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "com.marksandspencer:common-utils:2.7.15"
     implementation "com.marksandspencer:blob-framework:1.0.8"
-    implementation "com.marksandspencer:common-utils:1.9.5"
+    implementation "ch.qos.logback:logback-access"
+
     implementation "commons-io:commons-io:2.5"
-    implementation "io.kubernetes:client-java-api:11.0.0"
-    implementation "org.apache.commons:commons-lang3:3.11"
+    testImplementation "joda-time:joda-time:2.12.5"
 
-
-    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
-
-    testImplementation "joda-time:joda-time:2.10.10"
-
-    integrationTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
-    integrationTestImplementation "io.rest-assured:rest-assured:3.3.0"
+    integrationTestImplementation "io.rest-assured:json-schema-validator"
+    integrationTestImplementation "io.rest-assured:rest-assured"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.15"
     integrationTestImplementation "org.json:json:20210307"
 
-}
-
-integrationTest {
-    systemProperties = System.properties
-}
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties = System.properties
 }
 
 bootJar {
     enabled = false
 }
 
-test {
-    useJUnitPlatform()
-}
-
-acceptanceTest {
-    useJUnitPlatform()
-}
-
 integrationTest {
+    systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleIntegrationTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
+    integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
 }

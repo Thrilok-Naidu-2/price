@@ -1,63 +1,71 @@
-////price-Service-extractor-data-integrity-gradle
-
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.acceptance-test"
+    id "com.marksandspencer.integration-test"
+    id "org.sonarqube"
 }
-
-mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
+application {
+    mainClass = "com.marksandspencer.extractor.DataIntegrityExtractorApplication"
+}
 
 jar {
     enabled = true
-    archiveBaseName = 'price-service-extractor-data-integrity'
+    archiveBaseName = "price-service-extractor-data-integrity"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Extractor-data-integrity',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Extractor-data-integrity",
+                "Implementation-Version": archiveVersion
     }
 }
 
 repositories {
-    jcenter()
     maven() {
         url "https://ksqldb-maven.s3.amazonaws.com/maven/"
+    }
+    maven() {
+        url "https://packages.confluent.io/maven/"
     }
 }
 
 dependencies {
     implementation "org.apache.commons:commons-lang3"
+    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.google.code.gson:gson"
-    implementation "com.google.guava:guava:30.1.1-jre"
-    implementation "com.marksandspencer:common-utils:1.9.2"
-    implementation "com.thoughtworks.xstream:xstream:1.4.15"
-    implementation ("io.confluent.ksql:ksqldb-api-client:0.26.0") {
-        exclude group: 'org.slf4j', module: 'slf4j-api'
-        exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
-    implementation ("io.confluent.ksql:ksqldb-udf:0.26.0") {
-        exclude group: 'org.slf4j', module: 'slf4j-api'
-        exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
-    integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
-}
+    implementation "com.google.guava:guava:31.1-jre"
+    implementation "com.marksandspencer:common-utils:2.7.15"
+    implementation "com.thoughtworks.xstream:xstream:1.4.20"
 
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties = System.properties
+    implementation ("io.confluent.ksql:ksqldb-api-client:7.3.3") {
+        exclude group: "org.slf4j", module: "slf4j-api"
+        exclude group: "org.slf4j", module: "slf4j-log4j12" }
+    implementation ("io.confluent.ksql:ksqldb-udf:7.3.3") {
+        exclude group: "org.slf4j", module: "slf4j-api"
+        exclude group: "org.slf4j", module: "slf4j-log4j12" }
+
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
+    integrationTestImplementation "org.springframework.kafka:spring-kafka-test"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.15"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.15"
 }
 
 bootJar {
     enabled = false
 }
 
-test {
-    useJUnitPlatform()
-}
-
 acceptanceTest {
+    systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
 
 integrationTest {
+    systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleIntegrationTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
+    integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
 }
 
 

@@ -6,10 +6,10 @@ import com.marksandspencer.dataextract.helper.DataExtractDynamicPodMonitor;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.ParallelDataextractService;
+import com.marksandspencer.utils.logging.LoggingUtils;
 import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
-import com.marksandspencer.utils.xstream.CommonUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -82,14 +82,14 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     }
 
     private DataExtractStatus startDataExtract(final PriceRequest priceRequest) {
-        final String transactionId = CommonUtils.generateTransactionId(appUuidKey);
+        final String transactionId = LoggingUtils.retrieveTransactionId(appUuidKey);
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), transactionId, priceRequest.getNodeId());
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
     }
 
     private DataExtractStatus restartDataExtract(final PriceRequest priceRequest, final DataExtractStatus previousDataExtractStatus) {
-        final String transactionId = CommonUtils.generateTransactionId(appUuidKey);
+        final String transactionId = LoggingUtils.retrieveTransactionId(appUuidKey);
         final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, priceRequest.getUrl(), previousDataExtractStatus, transactionId);
         triggerDataExtract(priceRequest, dataExtractStatus);
         return dataExtractStatus;
@@ -97,7 +97,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
 
     public void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
-        DynamicPodAppProperties dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), appUuidKey, dataExtractStatus.getTransactionId());
+        DynamicPodAppProperties dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), this.appUuidKey, dataExtractStatus.getTransactionId());
         KubernetesParameters customisedKubeParameters = getCustomisedKubeParameter(priceRequest);
         kubernetesPodService.createKubernetesPod(dataExtractVariables, customisedKubeParameters, Arrays.asList(this.appUuidKey, "extractUrl"), this.appUuidKey);
         var dataExtractDynamicPodMonitor = new DataExtractDynamicPodMonitor(

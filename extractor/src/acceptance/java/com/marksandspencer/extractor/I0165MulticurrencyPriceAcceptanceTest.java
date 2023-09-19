@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.test.context.TestPropertySource;
 
 @TestPropertySource(properties = {
-        "kafka.listeningInterface=i0165"
+        "spring.kafka.listeningInterface=i0165"
         })
 public class I0165MulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 

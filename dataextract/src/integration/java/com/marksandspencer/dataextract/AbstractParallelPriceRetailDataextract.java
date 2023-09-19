@@ -31,7 +31,7 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -138,7 +138,6 @@ public abstract class AbstractParallelPriceRetailDataextract extends AbstractPar
         storePriceRequestUrl = getStorePricePath();
         storeOrganizationPriceRequestUrl = getStoreOrganizationPriceRequestUrlPricePath();
         basePriceUrl = getBasePricePath();
-        parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture(nodeId);
         populateCacheCollection();
         ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);

@@ -14,11 +14,12 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
@@ -33,7 +34,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class MessageProcessingAcceptanceTest {
 
@@ -50,7 +50,7 @@ public class MessageProcessingAcceptanceTest {
 	@Value("${kafka.topic}")
 	private String topic;
 
-	@Value("${kafka.timeout}")
+	@Value("${kafka.timeout:600000}")
 	private int kafkaTimeout;
 
 	@Autowired
@@ -71,17 +71,18 @@ public class MessageProcessingAcceptanceTest {
 
 	private List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
 
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
 	@BeforeAll
 	public static void setUpBeforeClass() throws Exception {
-		System.setProperty("appender", "logstashConsoleAppender");
-		System.setProperty("elasticSearchUrl", "");
-		System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+		System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
 	}
 
     @AfterEach
 	public void tearDown() {
 		final Set<String> ids = getUniqueSourceTransactionIdsFromMessages();
+		logger.info("Ids are " + ids);
 		for (String id : ids) {
 			dataIntegrityRepository.deleteById(id);
 		}

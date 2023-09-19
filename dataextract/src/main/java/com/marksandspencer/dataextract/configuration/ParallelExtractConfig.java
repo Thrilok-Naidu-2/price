@@ -144,9 +144,8 @@ public class ParallelExtractConfig {
     @Bean
     public DataExtractHelper dataExtractHelper(final DataExtractStatusHelper parallelExtractDataExtractStatusHelper,
                                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
-                                               final EventHubConfig eventHubConfig,
                                                final ParallelDataExtractUtils parallelDataExtractUtils,
                                                KafkaConfig kafkaConfig) {
-        return new DataExtractHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, parallelDataExtractUtils, kafkaConfig);
+        return new DataExtractHelper(parallelExtractDataExtractStatusHelper, blobAccountConfig, databaseConfig, parallelDataExtractUtils, kafkaConfig);
     }
 }

@@ -1,22 +1,39 @@
-product:
-  apiKey: DummyKey
-  endpoint: http://localhost
-
 spring:
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       collectionName: Price_v11
-      maxConnectionIdleTimeInMs: 1740000
   main:
     allow-bean-definition-overriding: true
   config:
     import: optional:classpath:application-credentials.yml
-  security:
-    user:
-      name: mfs
-      roles: USER
+  kafka:
+    bootstrap-servers: localhost:9092
+    source-event-topic: gts-es-ds-retail_price-raw_events-pvt
+    group: gts-es-ds-retail_price_event_generator-consumer_1
+    dest-event-topic: gts-es-ds-retail_price-full_doc_events
+    concurrency: 2
+    priceType: retailPrice
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        max.request.size: 25000000
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      heartbeat-interval: 10000
+      max-poll-records: 10
+      properties:
+        max.poll.interval.ms: 10000
+        session.timeout.ms: 30000
+    listener:
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
+
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -31,29 +48,11 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: info
-    price-service-extractor-event-aop: off
+    com.marksandspencer: INFO
+    price-service-extractor-event-aop: OFF
 
-kafka:
-  bootstrap-server: localhost:9092
-  timeout: 10000
-  source-event-topic: gts-es-ds-retail_price-raw_events-pvt
-  group: gts-es-ds-retail_price_event_generator-consumer_1
-  dest-event-topic: gts-es-ds-retail_price-full_doc_events
-  concurrency: 2
-  acks: all
-  maxrequest-size: "25000000"
-  handler:
-    baseProductUrl: price-service-local.dev.platform.mnscorp.net
-  consumer:
-    auto-offset-reset: latest
-  priceType: retailPrice
 messageFilters:
   excludedPriceLists: NONE
-
-
-server:
-  port: 8080
 
 mongoEventFlow:
   isEnabled: false
@@ -79,28 +78,19 @@ management:
       exposure:
         include: prometheus, health
 
-security:
-  azureConn: false
-
 ---
 
 spring:
   config:
     activate:
       on-profile: acceptanceTest
-  artemis:
-    mode: embedded
 
+mongoEventFlow:
+  isEnabled: true
 
----
-spring:
-  profiles: test
-kafka:
-  timeout: 10000
-
+include-full-doc-on-update: false
 
 ---
-
 
 spring:
   config:
@@ -108,31 +98,16 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       collectionName: retail-price-v6
-      port: 27017
-
-security:
-  azureConn: true
-
-kafka:
-  bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-  timeout: 10000
-  concurrency: 2
-  source-event-topic: gts-es-ds-retail_price-raw_events-pvt
-  group: gts-es-ds-retail_price_event_generator-consumer_1
-  dest-event-topic: gts-es-ds-retail_price-full_doc_events
-  properties:
-    security:
-      protocol: SASL_SSL
-    sasl:
-      mechanism: PLAIN
-
-  handler:
-    baseProductUrl: price-service.dev.platform.mnscorp.net
-
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    concurrency: 2
+    source-event-topic: gts-es-ds-retail_price-raw_events-pvt
+    group: gts-es-ds-retail_price_event_generator-consumer_1
+    dest-event-topic: gts-es-ds-retail_price-full_doc_events
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
 ---

@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.factory.PriceInfoFactory;
-import com.marksandspencer.extractor.repository.PriceRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -24,9 +23,6 @@ import java.util.stream.Collectors;
 
 @Component
 public class PriceHelper {
-
-    @Autowired
-    private PriceRepository priceRepository;
 
     @Autowired
     private PriceArranger priceArranger;

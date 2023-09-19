@@ -16,7 +16,6 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 
 import com.marksandspencer.extractor.exception.DataAccessException;
 import com.marksandspencer.extractor.factory.PriceInfoFactory;
-import com.marksandspencer.extractor.repository.PriceRepository;
 import com.marksandspencer.extractor.repository.PriceRepositoryCustom;
 import com.mongodb.BasicDBList;
 import com.mongodb.BasicDBObject;
@@ -54,9 +53,6 @@ public class PriceRepositoryImpl implements PriceRepositoryCustom {
 
 	@Autowired
 	private MongoTemplate mongoTemplate;
-
-	@Autowired
-	private PriceRepository priceRepository;
 
 	final UpdateOptions upsertUpdateOptions = new UpdateOptions().upsert(true);
 

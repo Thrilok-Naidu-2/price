@@ -27,11 +27,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.math.BigDecimal;
-import java.time.*;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -41,7 +44,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @DirtiesContext
 public class PriceDataIntegrityAcceptanceTest {
 
@@ -88,8 +90,7 @@ public class PriceDataIntegrityAcceptanceTest {
 
     @BeforeAll
     public static void setUpBeforeClass() throws Exception {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
     }
 
@@ -103,7 +104,7 @@ public class PriceDataIntegrityAcceptanceTest {
     public void testFilteredEventsDataIntegrityResult() {
         List<FilteredPriceEvent> filteredEventsResultSetList = filteredPriceEventsRepository.getFilteredPriceEventsQuery(IDOCS_LIST_FROM_SAP);
         assertEquals(filteredEventsResultSetList.get(0).getIdocNumber(), idocNumber);
-        assertEquals(filteredEventsResultSetList.get(0).getAssortmentList().get(0).getFilteredReason(),"Product missing price info");
+        assertEquals(filteredEventsResultSetList.get(0).getAssortmentList().get(0).getFilteredReason(), "Product missing price info");
     }
 
     @Test

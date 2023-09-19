@@ -53,10 +53,10 @@ public class MessageProcessingAcceptanceTest {
 
     private PriceReconciliationData priceReconciliationData = new PriceReconciliationData();
 
-    @Value("${kafka.topic.i0020}")
+    @Value("${spring.kafka.topic.i0020}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Value("${scheduler.timezone}")
@@ -80,9 +80,7 @@ public class MessageProcessingAcceptanceTest {
 
     @BeforeAll
     public static void setUpBeforeClass() throws Exception {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
 
     }

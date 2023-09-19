@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
-import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
@@ -26,8 +25,6 @@ public class DataExtractHelper {
 
     private DatabaseConfig databaseConfig;
 
-    private EventHubConfig eventHubConfig;
-
     private ParallelDataExtractUtils parallelDataExtractUtils;
 
     @Resource(name = "collections")
@@ -37,12 +34,11 @@ public class DataExtractHelper {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
+    public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                              final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
         this.statusHelper = statusHelper ;
         this.blobAccountConfig = blobAccountConfig;
         this.databaseConfig = databaseConfig;
-        this.eventHubConfig = eventHubConfig;
         this.parallelDataExtractUtils = parallelDataExtractUtils;
         this.kafkaConfig = kafkaConfig;
     }
@@ -53,9 +49,9 @@ public class DataExtractHelper {
      * @return DataExtractVariables
      */
     public DynamicPodAppProperties populateDataExtractVariables(final PriceRequest priceRequest, final String statusId, final String transactionIdKey, final String transactionId) {
-        final DynamicPodAppProperties dxVariables = new DynamicPodAppProperties();
-        dxVariables.setEnvironmentVariables(populateDataExtractEnvironmentVariables(priceRequest, statusId, transactionIdKey, transactionId));
-        return dxVariables;
+        final DynamicPodAppProperties dynamicPodAppProperties = new DynamicPodAppProperties();
+        dynamicPodAppProperties.setEnvironmentVariables(populateDataExtractEnvironmentVariables(priceRequest, statusId, transactionIdKey, transactionId));
+        return dynamicPodAppProperties;
     }
 
     /** Populates a map of Kubernetes Pod environment variable.
@@ -89,12 +85,7 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("blobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
         kubeEnvironmentVariable.put("zippedBlobUrl", parallelDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
         kubeEnvironmentVariable.put("sizeTolerance", parallelDataExtractUtils.getSizeTolerance());
-
-        kubeEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
-        kubeEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
-        kubeEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
-        kubeEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
-        kubeEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
+        
         kubeEnvironmentVariable.put("loggingAppName", "price-dataextract-function-app");
         kubeEnvironmentVariable.put("statusId", statusId);
         
@@ -104,7 +95,7 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("query", priceRequest.getDbQuery());
         kubeEnvironmentVariable.put("allowDiskUse", priceRequest.getAllowDiskUse());
 
-        kubeEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServer());
+        kubeEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServers());
         kubeEnvironmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
         kubeEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
         kubeEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());

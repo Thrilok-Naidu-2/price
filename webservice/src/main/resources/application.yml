@@ -1,24 +1,17 @@
 price:
-  apiKey: DummyKey
-  endpoint: http://localhost
   #Adding minpricenoid to filter nodeids for Z202,Z203(scottish minimum price for alcohol) pricelist
   minpricenodeid: A9,B1,B8
   postArticleRequestLimit: 200
-security:
-  azureConn: false
 spring:
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       collectionName: Price_v14
       wholesalePriceCollectionName: Price_Wholesale_v12
-      maxConnectionIdleTimeInMs: 1740000
   config:
     import: optional:classpath:application-credentials.yml
   main:
     allow-bean-definition-overriding: true
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
@@ -27,11 +20,12 @@ spring:
   jackson:
     serialization:
       write-dates-as-timestamps: false
+
 logging:
-  level: debug
-logging.level.org.springframework: INFO
-#To disable set to OFF
-logging.level.price-service-webservice-aop: INFO
+  level:
+    root: ERROR
+    org.springframework: INFO
+    price-service-extractor-aop: INFO
 
 cache:
   collectionName:
@@ -53,14 +47,9 @@ management:
       exposure:
         include: prometheus, health
 
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/prices/v1
-    openApi:
-      v3:
-        path: /api/prices/v1/api-docs
+springdoc:
+  api-docs:
+    path: /api/price/v1/api-docs
 
 server:
   shutdown: graceful
@@ -78,34 +67,5 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       collectionName: Price_I0020_foods_testing
       wholesalePriceCollectionName: Price_Wholesale_v20
-      port: 27017
-
-security:
-  azureConn: true
-
-
----
-spring:
-  config:
-    activate:
-      on-profile: backwardcompatibility
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
-      collectionName: Price_I2789_sit4
-      wholesalePriceCollectionName: Price_AveragePrice_Wholesale_v2
-      authentication-database: admin
-      port: 27017
-primary:
-  endpoint: https://price-service.dev.platform.mnscorp.net
----

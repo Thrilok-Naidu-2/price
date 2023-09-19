@@ -2,12 +2,13 @@
 
 package com.marksandspencer.price;
 
+import com.marksandspencer.price.exception.ConversionFailedException;
+import com.marksandspencer.price.exception.DateFormatException;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.price.configuration.Constant;
 import com.marksandspencer.price.domain.FuturePriceListingByStartDate;
 import com.marksandspencer.price.domain.PriceEnums;
 import com.marksandspencer.price.domain.PriceListingByStartDate;
-import com.marksandspencer.price.domain.mapper.objects.Price;
 import com.marksandspencer.price.exception.NoPriceFoundException;
 import com.marksandspencer.price.factory.PriceFactory;
 import com.marksandspencer.price.mapper.PriceMapper;
@@ -29,7 +30,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.test.annotation.DirtiesContext;
@@ -72,9 +73,9 @@ public class AcceptanceTest {
 	@RegisterExtension
 	public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
-	private String baseUrl = "http://localhost:";
+	private final String baseUrl = "http://localhost:";
 
-	private String priceServiceUri = "/api/prices/v1/";
+	private final String priceServiceUri = "/api/prices/v1/";
 
 	private String path = "";
 
@@ -138,11 +139,9 @@ public class AcceptanceTest {
 
 	private static final String LEVEL_STORE = "STORE";
 
-	private static final String validFromDate = "2016-08-07";
+	private static final String infoReference = "Info Reference:";
 
 	private static final String priceListUri = "priceListByStartDate/";
-
-	private static final String priceListByLastUpdatedUri = "priceListByLastUpdatedDate";
 
 	private static final String errorMessage = "test error message that should be output in response body";
 
@@ -167,7 +166,7 @@ public class AcceptanceTest {
 	 */
 
 	@BeforeAll
-	public static void setUpEnvVars() throws Exception {
+	public static void setUpEnvVars() {
 		System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 	}
 
@@ -186,7 +185,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPrice()));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
@@ -198,6 +197,7 @@ public class AcceptanceTest {
 				.contentType(ContentType.JSON)
 				.get(path)
 				.then()
+				.contentType(ContentType.JSON)
 				.statusCode(HttpStatus.SC_OK)
 				.body(PRODUCTID, equalTo(productId))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].promotion", equalTo("0500033780"));
@@ -211,6 +211,7 @@ public class AcceptanceTest {
 				.contentType(ContentType.JSON)
 				.get(path)
 				.then()
+				.contentType(ContentType.JSON)
 				.statusCode(HttpStatus.SC_OK)
 				.body("productId", equalTo(productId))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].averageAmount", equalTo("120.3"));
@@ -221,9 +222,9 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenThrow(new NoPriceFoundException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().statusCode(HttpStatus.SC_NOT_FOUND)
+				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_NOT_FOUND)
 				.body(message, containsString(errorMessage))
-				.and().body(message, containsString("Info Reference:"));
+				.and().body(message, containsString(infoReference));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
@@ -232,7 +233,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getOrganisationPrice(productId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
+				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
@@ -242,7 +243,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, minPriceNodeId, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceWithConditionTypeZmsp(productId)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
@@ -251,7 +252,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
+				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
@@ -260,7 +261,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getStorePrice(DEFAULT_PRICE_ID, nodeId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePathWithoutDate).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
+				.get(currentPricePathWithoutDate).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
@@ -269,7 +270,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getBasicTprPrice(DEFAULT_PRICE_ID, nodeId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("tprType", equalTo("0004"));
+				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId)).body("tprType", equalTo("0004"));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
@@ -279,7 +280,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListTprPrice(productId)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
 				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json")).body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].tprType", equalTo("0004"));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
@@ -290,19 +291,19 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId, PriceEnums.Level.STORE, NODEID_STORE, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListTprPrice(productId)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
 				.body(JsonSchemaValidator.matchesJsonSchemaInClasspath("contract/raml/responses/get-price-200.schema.json")).body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].tprType", equalTo("0004"));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 	@Test
 	public void shouldThrowDateFormatException() {
-		when(mockPriceService.getPrice(productId)).thenThrow(new NoPriceFoundException(errorMessage));
+		when(mockPriceService.getPrice(productId)).thenThrow(new DateFormatException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_NOT_FOUND)
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
 				.body(message, containsString(errorMessage))
-				.and().body(message, containsString("Info Reference:"));
+				.and().body(message, containsString(infoReference));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
 
@@ -311,9 +312,20 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId)).thenThrow(new NoPriceFoundException(errorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_NOT_FOUND)
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_NOT_FOUND)
 				.body(message, containsString(errorMessage));
 		verify(mockPriceService, times(1)).getPrice(anyString());
+	}
+
+	@Test
+	public void shouldThrowConversionFailedException() {
+		when(mockPriceService.getPrice(productId)).thenThrow(new ConversionFailedException(errorMessage));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
+				.body(message, containsString(errorMessage));
+		verify(mockPriceService, times(1)).getPrice(anyString());
+
 	}
 
 	@Test
@@ -321,7 +333,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId)).thenThrow(new MongoException(hiddenErrorMessage));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
 				.body(message, not( containsString(errorMessage)));
 		verify(mockPriceService, times(1)).getPrice(anyString());
 	}
@@ -331,7 +343,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId)).thenThrow(new AsyncRequestTimeoutException());
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_SERVICE_UNAVAILABLE)
 				.body(message, not( containsString(hiddenErrorMessage)))
 				.and().body(message, containsString(org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE.getReasonPhrase()));
 		verify(mockPriceService, times(1)).getPrice(anyString());
@@ -344,9 +356,9 @@ public class AcceptanceTest {
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_INVALID_LABEL_TYPE_JSON)
-				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+				.post(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
 				.body(message, containsString(errorMessage))
-				.and().body(message, containsString("Info Reference:"));
+				.and().body(message, containsString(infoReference));
 		verify(mockAdminPriceService, times(1)).updateLabelType(anyString(), anyString());
 	}
 
@@ -363,7 +375,7 @@ public class AcceptanceTest {
 		int exp = (int) priceList.getTotalElements();
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(priceListPath).then().statusCode(HttpStatus.SC_OK)
+				.get(priceListPath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK)
 				.body("totalElements", equalTo(exp));
 
 		verify(mockPriceService, times(1)).getPricesByStartDate(PriceEnums.Level.PRICELIST, NODEID, VALIDFROMDATE, VALIDTODATE, pageRequest);
@@ -393,7 +405,7 @@ public class AcceptanceTest {
 		int exp = (int) priceList.getTotalElements();
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(futurePriceByStartDateUri).then().statusCode(HttpStatus.SC_OK)
+				.get(futurePriceByStartDateUri).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK)
 				.body("totalElements", equalTo(exp));
 
 		verify(mockPriceService, times(1)).getFuturePriceByStartDate(PriceEnums.AssortmentListTypeTarget.ClothingAndHome, PriceEnums.Level.PRICELIST, NODEID, futureFromDate, futureToDate, pageRequest);
@@ -402,8 +414,8 @@ public class AcceptanceTest {
 
 	//TODO This test needs to be enabled, once the schema and example files in 'resource' directory are made in-sync
 	@Test
-	@Disabled("There are huge number of mismatch between schema used in RAML and example files. Those mismatches have to be fixed " +
-			"separately after which this test case can be enabled")
+	@Disabled("There are huge number of mismatch between schema used in RAML and example files. Those mismatches have to be fixed "
+			+ "separately after which this test case can be enabled")
 	public void shouldValidateRamlForApiConsole() {
 		final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
 		validationResults.forEach(validationResult -> System.out.println(validationResult));
@@ -415,7 +427,7 @@ public class AcceptanceTest {
 		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getFoodsLastRetailPrice(DEFAULT_PRICE_ID, nodeId), today));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(currentPricePath).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId),"foodsLastRetailPrice", equalTo("20"));
+				.get(currentPricePath).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId), "foodsLastRetailPrice", equalTo("20"));
 		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
 	}
 
@@ -425,21 +437,21 @@ public class AcceptanceTest {
 		when(mockPriceService.getPrice(productId, PriceEnums.Level.PRICELIST, NODEID_01, null, null)).thenReturn(PriceMapper.mapPrice(PriceFactory.getPriceListFoodsLastRetailPrice(productId)));
 
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
-				.get(path).then().statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId))
 				.body("priceHierarchies[0].priceByCurrency[0].priceInfoList[0].foodsLastRetailPrice", equalTo("20"));
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
 
 	@Test
-	public void shouldThrowValidationExceptionForInvalidJsonFields(){
+	public void shouldThrowValidationExceptionForInvalidJsonFields() {
 
 		final String path = baseUrl + port + priceServiceUri + "retailPrice" + slash + level + slash + NODEID_01;
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_INVALID_PRODUCTID_JSON)
-				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+				.post(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
 				.body(message, containsString(errorMessageForMalformedJson))
-				.and().body(message, containsString("Info Reference:"));
+				.and().body(message, containsString(infoReference));
 	}
 
 	@Test
@@ -447,9 +459,9 @@ public class AcceptanceTest {
 		final String path = baseUrl + port + priceServiceUri + "currentRetailPrice" + slash  + level + slash + NODEID_01;
 		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
 				.body(BODY_POST_MALFORMED_PRODUCTID_JSON)
-				.post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+				.post(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
 				.body(message, containsString(errorMessageForInvalidJson))
-				.and().body(message, containsString("Info Reference:"));
+				.and().body(message, containsString(infoReference));
 	}
 
 }

@@ -49,7 +49,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @DirtiesContext
 @ActiveProfiles("integrationTest")
 @EmbeddedKafka(topics = {"sample-topic"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}", "shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
+@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}", "shouldProcessOutOfSequencePrices=true", "spring.kafka.listeningInterface=i2789"})
 @Disabled
 public class OutOfSequenceJsonPriceIntegrationTest {
     @Autowired
@@ -75,10 +75,10 @@ public class OutOfSequenceJsonPriceIntegrationTest {
     @Autowired
     public EmbeddedKafkaBroker embeddedKafka;
 
-    @Value("#{'${kafka.topic.i2789}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i2789}'.split(',')}")
     private List<String> i2789Topics;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:10000}")
     private int kafkaTimeout;
 
     private static KafkaTemplate<Price, String> template;

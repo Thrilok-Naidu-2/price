@@ -8,8 +8,7 @@ on:
 env:
   SERVICE_NAME: price
   APP_NAME: stackTest
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_STACKTEST}}
-  SSL_KEYSTORE: ${{secrets.STACKTEST_KEYSTORE}}
+
 jobs:
   test-pr:
     runs-on: es-selfhosted
@@ -18,14 +17,31 @@ jobs:
         uses: actions/checkout@v2
         with:
           path: git-repo
-
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: stacktest-credentials,stacktest-keystore
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: pat-github
       - name: Stack test prep
         run: |
-          echo "${{env.SSL_KEYSTORE}}" | base64 --decode > /tmp/keystore.jks
-          echo "${{env.SSL_KEYSTORE}}" | base64 --decode > /tmp/truststore.jks
+          echo "${{env.stacktest-keystore}}" | base64 --decode > /tmp/keystore.jks
+          echo "${{env.stacktest-keystore}}" | base64 --decode > /tmp/truststore.jks
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
           echo "======================="
-          echo "${{env.APP_CREDENTIALS}}" > /tmp/application-creds.yml
+          echo "${{env.stacktest-credentials}}" > /tmp/application-creds.yml
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
@@ -39,10 +55,10 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: stackTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dcom.ibm.mq.cfg.useIBMCipherMappings=false -Dspring.profiles.active=dev -Dmq.sSLCipherSuite=TLS_RSA_WITH_AES_256_CBC_SHA256
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
           JAVAX_NET_SSL_TRUSTSTORE_PATH: /tmp/keystore.jks
           JAVAX_NET_SSL_KEYSTORE_PATH: /tmp/truststore.jks

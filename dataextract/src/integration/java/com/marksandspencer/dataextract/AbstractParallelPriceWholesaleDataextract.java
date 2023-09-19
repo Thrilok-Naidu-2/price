@@ -8,7 +8,7 @@ import org.apache.http.HttpStatus;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -60,7 +60,6 @@ public abstract class AbstractParallelPriceWholesaleDataextract extends Abstract
     public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         requestUrl = getPath();
-        parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture();
     }
 

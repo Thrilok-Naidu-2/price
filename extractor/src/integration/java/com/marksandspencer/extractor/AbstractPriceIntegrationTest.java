@@ -53,7 +53,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @ActiveProfiles("integrationTest")
 @EmbeddedKafka(topics = {"sample-topic"})
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 @DirtiesContext
 public abstract class AbstractPriceIntegrationTest {
 	@Autowired
@@ -85,19 +85,19 @@ public abstract class AbstractPriceIntegrationTest {
 	private GlnToSapSiteCodeCache glnToSapSiteCodeCache = buildGlnToSapSiteCodeCache();
 
 
-	@Value("#{'${kafka.topic.i0020}'.split(',')}")
+	@Value("#{'${spring.kafka.topic.i0020}'.split(',')}")
 	protected List<String> i0020Topics;
 
-	@Value("#{'${kafka.topic.i2789}'.split(',')}")
+	@Value("#{'${spring.kafka.topic.i2789}'.split(',')}")
 	protected List<String> i2789Topics;
 
-	@Value("#{'${kafka.topic.i0165}'.split(',')}")
+	@Value("#{'${spring.kafka.topic.i0165}'.split(',')}")
 	protected List<String> i0165Topics;
 
-	@Value("#{'${kafka.topic.i0036}'.split(',')}")
+	@Value("#{'${spring.kafka.topic.i0036}'.split(',')}")
 	protected List<String> i0036Topics;
 
-	@Value("${kafka.timeout}")
+	@Value("${kafka.timeout:10000}")
 	private int kafkaTimeout;
 
 	@Autowired

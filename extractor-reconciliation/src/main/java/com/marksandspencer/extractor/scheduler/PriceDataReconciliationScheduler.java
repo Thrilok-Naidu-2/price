@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Component
 public class PriceDataReconciliationScheduler {
@@ -22,7 +23,7 @@ public class PriceDataReconciliationScheduler {
     @Autowired
     PriceDataIntegrityRepository priceDataIntegrityRepository;
 
-    private static final String DATA_RECON_DOCUMENT_PRESENT = "List of deleted data recon document by scheduler : ";
+    private static final String DATA_RECON_DOCUMENT_PRESENT = "List of deleted reconciliation documents by scheduler : ";
 
     private static final String DOCUMENT_NOT_PRESENT = "There is no document to delete for scheduler ";
 
@@ -39,11 +40,11 @@ public class PriceDataReconciliationScheduler {
     @Scheduled(cron = "0 30 10 * * ?")
     public void removeDataReconciliationDocument() {
         Instant purgeLimit = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
-
         List<PriceReconciliationData> priceReconciliationData = priceDataIntegrityRepository.findByLastUpdatedEsLessThan(purgeLimit);
+        List<String> idocNumbers =  priceReconciliationData.stream().map(PriceReconciliationData::getIdocNumber).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(priceReconciliationData)) {
             priceDataIntegrityRepository.deleteAll(priceReconciliationData);
-            logger.debug(DATA_RECON_DOCUMENT_PRESENT + priceReconciliationData);
+            logger.debug(DATA_RECON_DOCUMENT_PRESENT + idocNumbers);
         } else {
             logger.debug(DOCUMENT_NOT_PRESENT);
         }

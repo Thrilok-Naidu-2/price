@@ -1,18 +1,12 @@
 package com.marksandspencer.extractor;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.domain.event.PriceEvent;
 import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
-import com.marksandspencer.extractor.factory.PriceEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
-import org.apache.kafka.common.TopicPartition;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -25,19 +19,13 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -63,13 +51,13 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
-    @Value("${kafka.source-event-topic}")
+    @Value("${spring.kafka.source-event-topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:10000}")
     private int kafkaTimeout;
 
-    @Value("${kafka.dest-event-topic}")
+    @Value("${spring.kafka.dest-event-topic}")
     private String priceOutputEventTopic;
 
     @Autowired
@@ -80,12 +68,6 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
 
 
     private final List<RawPriceEvent> messages = new ArrayList<>();
-
-
-    @BeforeAll
-    public static void doFirst() {
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
-    }
 
     @BeforeEach
     public void setUp() {
@@ -116,44 +98,15 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
                     continue;
                 }
             }
-
-           consumer.commitAsync();
-
+            consumer.commitAsync();
         }
-
         consumer.close();
+        Thread.sleep(5000);
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws Exception {
-        Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
-    }
-
-    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedPriceEvent) throws InterruptedException, IOException {
-        //Assert event is sent when the new message is received
-        assertNotNull(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0), "Product Event not sent");
-        PriceEvent priceEvent = new ObjectMapper().readValue(receivedPriceEvent.records(new TopicPartition(priceOutputEventTopic, 0)).get(0).value(), PriceEvent.class);
-        assertEventData(priceEvent);
-
-    }
-
-
-    private void assertEventData(PriceEvent priceEvent) {
-        testOutputEventSchema(priceEvent);
-        assertEquals(ID + "-" + "02", priceEvent.getId());
-        assertNotNull(priceEvent.getData());
-        assertEquals(EXPECTED_PRODUCT_ID, priceEvent.getData().getProductId());
-        assertEquals(EXPECTED_IDOC_NO, priceEvent.getIdoc());
-    }
-
-    private void testOutputEventSchema(PriceEvent priceEvent) {
-
-        final JsonNode eventOutputJson = getJsonNodeFromObject(priceEvent);
-
-        PriceEvent expectedPriceEvent = PriceEventFactory.buildPriceEvent();
-        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedPriceEvent);
-        assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
-
+        Thread.sleep(5000);
     }
 
 

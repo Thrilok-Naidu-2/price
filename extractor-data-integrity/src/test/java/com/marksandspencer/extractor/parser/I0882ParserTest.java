@@ -34,8 +34,6 @@ public class I0882ParserTest {
 
 	public static I0882Message message;
 
-	public static I0882Message locationMessage;
-
 	public static I0882Message messageWithoutMdInterface;
 
 	public static I0882Message messageWithoutMdHeader;

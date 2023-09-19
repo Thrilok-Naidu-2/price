@@ -22,6 +22,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 
@@ -293,7 +294,7 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     private void assertErrorResponse() throws Exception {
-        mockMvc.perform(get(REST_URL_RETAIL_MERGED_PRICE)).andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR)).andExpect(content().json(asJson(ERROR_RESPONSE)));
+        mockMvc.perform(get(REST_URL_RETAIL_MERGED_PRICE).accept(MediaType.APPLICATION_JSON)).andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR)).andExpect(content().json(asJson(ERROR_RESPONSE)));
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         verify(responseBuilder).createErrorResponse(argument.capture());
         String message = argument.getValue();
@@ -301,7 +302,7 @@ public class ParallelPriceExtractControllerTest  {
     }
 
     private void assertErrorResponseForRetailSalePrice() throws Exception {
-        mockMvc.perform(get(REST_URL_RETAIL_SALE_PRICE)).andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR)).andExpect(content().json(asJson(ERROR_RESPONSE)));
+        mockMvc.perform(get(REST_URL_RETAIL_SALE_PRICE).accept(MediaType.APPLICATION_JSON)).andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR)).andExpect(content().json(asJson(ERROR_RESPONSE)));
         ArgumentCaptor<String> argument = ArgumentCaptor.forClass(String.class);
         verify(responseBuilder).createErrorResponse(argument.capture());
         String message = argument.getValue();
@@ -310,7 +311,7 @@ public class ParallelPriceExtractControllerTest  {
 
     private void assertErrorResponseForCostPrice() throws Exception {
         mockMvc
-                .perform(get(REST_URL_COST_PRICE))
+                .perform(get(REST_URL_COST_PRICE).accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
 

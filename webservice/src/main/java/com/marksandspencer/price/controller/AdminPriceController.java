@@ -26,13 +26,13 @@ public class AdminPriceController {
 	}
 
 	@Operation(summary = "This endpoint returns to adminPrice of given productID")
-	@RequestMapping(value = "/v1/admin/{productId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/admin/{productId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<AdminPrice> getAdminPriceByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(adminPriceService.getAdminPriceByProductId(productId), HttpStatus.OK);
 	}
 
 	@Operation(summary = "This endpoint allows to update Label type of item with given productID")
-	@RequestMapping(value = "/v1/admin/labelType/{productId}", method = RequestMethod.POST)
+	@RequestMapping(value = "/v1/admin/labelType/{productId}", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<MessageResponse> updateLabelType(@PathVariable final String productId, @Valid @RequestBody final LabelTypeWrapper labelType) {
 		return new ResponseEntity<MessageResponse>(adminPriceService.updateLabelType(productId, labelType.getLabelType()), HttpStatus.OK);
 	}

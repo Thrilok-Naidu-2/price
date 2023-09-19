@@ -13,17 +13,37 @@ env:
   APP_NAME: webservice
   APP_TYPE: webservice
   NEWRELIC_APP_NAME: price-service-webservice-n-stage
-  APP_CREDENTIALS: ${{secrets.APPLICATION_CREDENTIALS_WEBSERVICE}}
+
 
 jobs:
   deploy-to-kube-stage:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     environment: stage
     outputs:
       VERSION_TO_DEPLOY: ${{steps.get-deploy-version.outputs.current_version}}
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
+
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: webservice-credentials
+
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: aks-kubeconfig-dev0001-esi-stage,pat-github
 
       - name: get deploy version
         id: get-deploy-version
@@ -43,7 +63,7 @@ jobs:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
           ref: refs/heads/master
-          token: ${{secrets.PAT_GITHUB}}
+          token: ${{env.pat-github}}
 
       - name: Install JAVA 11
         uses: actions/setup-java@v2
@@ -69,7 +89,7 @@ jobs:
           location: /tmp/helm
       - run: |
           tar -zxvf /tmp/helm/helm-v3.2.0-linux-amd64.tar.gz --directory /tmp/helm \
-          && mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
+          && sudo mv /tmp/helm/linux-amd64/helm /usr/local/bin/helm3 \
           && rm -rf /tmp/helm/
       - name: Deployment to STAGE environment
         run: |
@@ -78,32 +98,41 @@ jobs:
           cat /tmp/release
           git-whisks-repo/infra/helm/scripts/helm_common_deploy.sh -i /tmp/release -r ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}}-stage-blue -c common-helm \
                         -s 'subChart/${{env.SERVICE_NAME}}-service' -d 'values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}' -v stage -e staging \
-                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.APP_CREDENTIALS}}" \
+                        -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.webservice-credentials}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-stage
         env:
-          REPO_MANAGER_SECRET: ${{secrets.PAT_GITHUB}}
-          KUBECONFIG_SECRET: ${{secrets.KUBE_CONFIG_V2}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          KUBECONFIG_SECRET: ${{env.aks-kubeconfig-dev0001-esi-stage}}
           APP_VERSION: ${{steps.get-deploy-version.outputs.current_version}}
 
 
   set-nr-deployment-marker:
-    runs-on: ubuntu-latest
+    runs-on: es-selfhosted
     needs: [deploy-to-kube-stage]
     continue-on-error: true
     environment: stage
     steps:
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: stage-newrelic-api-key,stage-newrelic-account-id
       - name: Get Application ID
         id: get_nr_app_id
         run: |
-          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{secrets.NEWRELIC_API_KEY}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
+          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{env.stage-newrelic-api-key}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
           echo  "App Id:"$appId
           echo "::set-output name=nr_app_id::$appId"
       - name: New Relic deployment marker
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/observability@latest
         with:
           set_newRelic_Deployment_marker: true
-          newRelic_key: ${{secrets.NEWRELIC_API_KEY}}
-          newRelic_accountId: ${{secrets.NEWRELIC_ACCOUNT_ID}}
+          newRelic_key: ${{env.stage-newrelic-api-key}}
+          newRelic_accountId: ${{env.stage-newrelic-account-id}}
           newRelic_applicationId: ${{steps.get_nr_app_id.outputs.nr_app_id}}
           newRelic_user: ${{ github.actor }}
           git_commit_id: ${{ github.sha }}
@@ -114,6 +143,24 @@ jobs:
     needs: [deploy-to-kube-stage]
     environment: stage
     steps:
+      - name: Azure Key Vault Secrets For Price service
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0016
+          secret_keys: open-api-stage-API-AUTH
+      - name: Azure Common Key vault secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_NPSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_NPSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
+          keyvault: ets-eun-nprod-keyv-0008
+          secret_keys: pat-github
       - name: Set docker tag
         run: |
           mkdir docker-tag
@@ -126,21 +173,21 @@ jobs:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
           ref: refs/heads/master
-          token: ${{secrets.PAT_GITHUB}}
+          token: ${{env.pat-github}}
       - name: Check out openapi-docs branch
         uses: actions/checkout@v2
         with:
           repository: DigitalInnovation/${{env.SERVICE_NAME}}-service
           path: openapi-docs
           ref: refs/heads/openapi-docs
-          token: ${{secrets.PAT_GITHUB}}
+          token: ${{env.pat-github}}
       - name: Update open api spec
         run: |
           echo Updating open-api '(OAS3)' spec.
           cd git-whisks-repo
           infra/concourse/utils/scripts/update-openapi-docs.sh ${{env.SERVICE_NAME}}-service ${{env.SERVICE_TYPE}} stage
         env:
-          API_AUTH: ${{secrets.OAS3_AUTH}}
+          API_AUTH: ${{env.open-api-stage-API-AUTH}}
       - name: clean up runner
         if: ${{ always() }}
         run: |

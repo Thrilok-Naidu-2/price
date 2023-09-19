@@ -16,7 +16,7 @@ import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.time.LocalDate;
@@ -71,7 +71,6 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
     public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
-        parallelPriceIntegrationTestHelper.setAuthentication();
         buildTestFixture(nodeId);
     }
 
@@ -80,8 +79,6 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
         deleteTestPrices();
         parallelPriceIntegrationTestHelper.ensureStatusEmpty(extractName);
     }
-
-
 
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {

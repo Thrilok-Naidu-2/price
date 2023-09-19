@@ -2,7 +2,6 @@ package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
-import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.PriceConstants;
 import com.marksandspencer.dataextract.domain.PriceEnums;
@@ -37,9 +36,6 @@ public class DataExtractHelperTest {
 
     @Mock
     private DatabaseConfig databaseConfig;
-
-    @Mock
-    private EventHubConfig eventHubConfig;
 
     @Mock
     private ParallelDataExtractUtils parallelDataExtractUtils;
@@ -163,18 +159,12 @@ public class DataExtractHelperTest {
         when(parallelDataExtractUtils.getSharedAccessUrl(blobName)).thenReturn("https://" + blobName);
         when(parallelDataExtractUtils.getSharedAccessUrl(zippedBlobName)).thenReturn("https://" + blobName);
 
-        when(eventHubConfig.getEventHubName()).thenReturn(eventHubName);
-        when(eventHubConfig.getNameSpaceName()).thenReturn(namespaceName);
-        when(eventHubConfig.getSasKey()).thenReturn(sasKey);
-        when(eventHubConfig.getSasKeyName()).thenReturn(sasKeyName);
-        when(eventHubConfig.getCompletionEventConsumerGroup()).thenReturn(eventConsumerGroupName);
-
         when(databaseConfig.getDbUsername()).thenReturn(dbUsername);
         when(databaseConfig.getDbName()).thenReturn(dbName);
         when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
         when(databaseConfig.getDbPassword()).thenReturn(dbPassword);
 
-        when(kafkaConfig.getBootstrapServer()).thenReturn(bootstrapServer);
+        when(kafkaConfig.getBootstrapServers()).thenReturn(bootstrapServer);
         when(kafkaConfig.getMaxRequestSize()).thenReturn(maxRequestSize);
         when(kafkaConfig.getAcknowledgement()).thenReturn(acknowledgement);
         when(kafkaConfig.getConcurrency()).thenReturn(concurrency);

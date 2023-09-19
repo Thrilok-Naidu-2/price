@@ -4,9 +4,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.I2789Message;
 import com.marksandspencer.extractor.exception.PriceHandlerException;
-import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import javax.annotation.Resource;
@@ -20,9 +20,15 @@ public class PriceMessageUnmarshaller {
 
 	ObjectMapper objectMapper;
 
+	private XStream xStream;
+
+	private XStream xStreamI0165;
+
 	@Autowired
-	public PriceMessageUnmarshaller(final ObjectMapper objectMapper) {
+	public PriceMessageUnmarshaller(final ObjectMapper objectMapper, @Qualifier("genericPriceMessage") final  XStream xStream, @Qualifier("i0165Message") final XStream xStreamI0165) {
 		this.objectMapper = objectMapper;
+		this.xStream = xStream;
+		this.xStreamI0165 = xStreamI0165;
 	}
 
 
@@ -31,15 +37,14 @@ public class PriceMessageUnmarshaller {
 
 		if (messageClass.getName().equals("com.marksandspencer.extractor.domain.kafka.I2789Message")) {
 			try {
-
-				//   String content = ((String) record.value()).toString();
 				BasePriceMessage basePriceMessage = objectMapper.readValue(message, I2789Message.class);
 				return basePriceMessage;
 			} catch (Exception e) {
 				throw new PriceHandlerException("Message unsuccessfully read from Kafka due to invalid json.", e);
 			}
+		} else if (messageClass.getName().equals("com.marksandspencer.extractor.domain.kafka.I0165Message")) {
+			return (BasePriceMessage) xStreamI0165.fromXML(message);
 		} else {
-			final XStream xStream = XStreamFactory.buildXStream(messageClass);
 			return (BasePriceMessage) xStream.fromXML(message);
 		}
 

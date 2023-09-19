@@ -13,7 +13,7 @@ import org.springframework.test.context.TestPropertySource;
   these kind of messages
   */
 @Disabled
-@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "kafka.listeningInterface=i2789"})
+@TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true", "spring.kafka.listeningInterface=i2789"})
 public class OosPriceWithAssortmentIndicatorAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private static final String BASE_DIRECTORY = "outOfSequence";

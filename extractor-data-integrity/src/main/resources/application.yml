@@ -1,32 +1,21 @@
 price:
-  apiKey: DummyKey
-  endpoint: http://localhost
   manifest:
     shouldProcessXmlMessages: true
 security:
   ignored: /metrics
-  azureConn: false
 spring:
   #profiles.active: dev
   main:
     allow-bean-definition-overriding: true
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost
-      port: 27017
-      database: regDB
       priceCollectionName: Price_v21
       wholeSalePriceCollectionName: Price_Wholesale_v2
       priceDataIntegrityCollectionName: price-metadata-v1
       priceDataIntegrityResultCollectionName: price-data-integrity-result
       filteredPriceEventsCollectionName: price-filtered-events-v1
-      maxConnectionIdleTimeInMs: 1740000
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -48,16 +37,17 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: info
-logging.level.com.marksandspencer.extractor.scheduler: debug
-#To disable set to OFF
-logging.level.extractor-dataintegrity-service-aop: OFF
+  level:
+    #To disable set to OFF
+    extractor-dataintegrity-service-aop: OFF
+    root: ERROR
+    com.marksandspencer: INFO
+    com.marksandspencer.extractor.scheduler: DEBUG
+
 interfaceFilters: I0020,I0165,I0036,I2789
 interfaceFiltersForEvents: I0020,I0165
 isEventsEnabledForCandh: false
 kafka:
-  timeout: 10000
   group: gts-es-ds-price_data_integrity-consumer
   topic: gts-es-ds-i0882-pvt
 ksqlDB:
@@ -68,8 +58,6 @@ ksqlDB:
   i0020i0165EventStream: RETAIL_PRICE_FULL_DOC_EVENTS_STREAM
   i0036EventStream: WHOLESALE_PRICE_FULL_DOC_EVENTS_STREAM
   eventWindowInHours: 12
-server:
-  port: 8080
 
 management:
   endpoint:
@@ -96,21 +84,11 @@ spring:
       on-profile: test
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001-test
-      authentication-database: admin
       priceCollectionName: Price_Test
-      maxConnectionIdleTimeInMs: 1740000
-      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       priceDataIntegrityCollectionName: Price_Reconciliation_Test
       filteredPriceEventsCollectionName: price-filtered-events-test
       priceDataIntegrityResultCollectionName: price-data-integrity-test
       wholeSalePriceCollectionName: Price_Wholesale_Test
-      port: 27017
-security:
-  azureConn: true
 price:
   dataintegrity:
     shouldEnableEventStreamRecon: true
@@ -129,16 +107,9 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      replicaset: dev-es-azure-eun-0001-shard-0
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       priceCollectionName: retail-price-v6
       priceDataIntegrityResultCollectionName: price-data-integrity-result
       wholeSalePriceCollectionName: Price_Wholesale_v16
-      port: 27017
-      maxConnectionIdleTimeInMs: 1740000
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     topic: gts-es-ds-i0882-pvt
@@ -147,11 +118,6 @@ spring:
         protocol: SASL_SSL
       sasl:
         mechanism: PLAIN
-
-
-security:
-  azureConn: true
-
 kafka:
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-price_data_integrity_local1-consumer

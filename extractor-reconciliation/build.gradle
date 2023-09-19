@@ -1,36 +1,37 @@
-//Price-Service-gradle
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.acceptance-test"
+    id "org.sonarqube"
 }
 
-mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
+application {
+    mainClass = "com.marksandspencer.extractor.ExtractorApplication"
+}
 
 jar {
     enabled = true
-    archiveBaseName = 'price-service-extractor-reconciliation'
+    archiveBaseName = "price-service-extractor-reconciliation"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Extractor-Reconciliation',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Extractor-Reconciliation",
+                "Implementation-Version": archiveVersion
     }
 }
 
 dependencies {
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.google.code.gson:gson"
-    implementation "com.marksandspencer:common-utils:1.9.2"
-    implementation "com.thoughtworks.xstream:xstream:1.4.15"
+    implementation "com.marksandspencer:common-utils:2.7.15"
+    implementation "com.thoughtworks.xstream:xstream:1.4.20"
+    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
 
-    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.15"
+    acceptanceTestImplementation "org.springframework.kafka:spring-kafka-test"
     
-}
-
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties = System.properties
 }
 
 springBoot {
@@ -39,4 +40,12 @@ springBoot {
 
 bootJar {
     enabled = false
+}
+
+acceptanceTest {
+    systemProperties = System.properties
+    useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }

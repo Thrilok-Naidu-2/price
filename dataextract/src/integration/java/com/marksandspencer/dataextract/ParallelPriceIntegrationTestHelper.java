@@ -1,11 +1,9 @@
 package com.marksandspencer.dataextract;
 
 import com.marksandspencer.dataextract.configuration.ParallelExtractProcessingConfig;
-import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
@@ -26,7 +24,6 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.RestAssured.when;
 import static java.time.temporal.ChronoUnit.HOURS;
@@ -70,14 +67,6 @@ public class ParallelPriceIntegrationTestHelper {
 
     @Autowired
     ParallelExtractProcessingConfig processingConfig;
-
-    @Autowired
-    private UserConfig userConfig;
-
-    protected void setAuthentication() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
-    }
 
     protected void givenFirstExtract(String extractName) {
         ensureStatusEmpty(extractName);

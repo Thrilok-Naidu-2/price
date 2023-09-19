@@ -83,19 +83,19 @@ public abstract class AbstractPriceAcceptanceTest {
     @MockBean
     private M032Service m032Service;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
-    @Value("#{'${kafka.topic.i0020}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i0020}'.split(',')}")
     protected List<String> i0020Topics;
 
-    @Value("#{'${kafka.topic.i2789}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i2789}'.split(',')}")
     protected List<String> i2789Topics;
 
-    @Value("#{'${kafka.topic.i0165}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i0165}'.split(',')}")
     protected List<String> i0165Topics;
 
-    @Value("#{'${kafka.topic.i0036}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i0036}'.split(',')}")
     protected List<String> i0036Topics;
 
     private static String articleNo = "000000060121084006";
@@ -122,11 +122,8 @@ public abstract class AbstractPriceAcceptanceTest {
 
     @BeforeAll
     public static void setUpBeforeClass() throws Exception {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
-
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     // Use this when testing in embedded mongo to put values into the lookup collection

@@ -3,7 +3,6 @@ package com.marksandspencer.stacktest;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stacktest.configuration.ApplicationConfig;
-import com.marksandspencer.stacktest.configuration.DatabaseConfig;
 import com.marksandspencer.stacktest.configuration.MqPrimaryConfig;
 import com.marksandspencer.stacktest.domain.PricePlaceholder;
 import com.marksandspencer.stacktest.domain.WholesalePricePlaceholder;
@@ -13,6 +12,7 @@ import com.marksandspencer.stacktest.repository.WholesalePriceRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -46,7 +46,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
-@SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class, DatabaseConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class})
 public class StackTest {
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected_result.json";
@@ -100,6 +100,11 @@ public class StackTest {
     private Document document;
 
     private HttpResponse response;
+
+    @BeforeAll
+    public static void setUpEnvVars() {
+        System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
+    }
 
     @BeforeEach
     public void setup() {

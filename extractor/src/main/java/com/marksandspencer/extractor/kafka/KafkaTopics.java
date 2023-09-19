@@ -12,19 +12,19 @@ import java.util.Map;
 @Component
 public class KafkaTopics {
 
-    @Value("${kafka.listeningInterface}")
+    @Value("${spring.kafka.listeningInterface}")
     private String listeningInterface;
 
-    @Value("#{'${kafka.topic.i0020}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i0020}'.split(',')}")
     private List<String> i0020;
 
-    @Value("#{'${kafka.topic.i2789}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i2789}'.split(',')}")
     private List<String> i2789;
 
-    @Value("#{'${kafka.topic.i0165}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i0165}'.split(',')}")
     private List<String> i0165;
 
-    @Value("#{'${kafka.topic.i0036}'.split(',')}")
+    @Value("#{'${spring.kafka.topic.i0036}'.split(',')}")
     private List<String> i0036;
 
 

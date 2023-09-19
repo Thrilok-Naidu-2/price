@@ -62,13 +62,13 @@ public class PriceController {
 	}
 
 	@Operation(summary = "Returns basic details of product")
-	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/{productId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<Price> getPriceByProductId(@PathVariable final String productId) {
 		return new ResponseEntity<>(priceService.getPrice(productId), HttpStatus.OK);
 	}
 
 	@Operation(summary = "POST endpoint returns Prices details by ProductIds, StartDate And EndDate And PriceHierarchy")
-	@RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"})
+	@RequestMapping(value = "/v1/retailPrice/{level}/{nodeId}", method = RequestMethod.POST, consumes = {"application/json"}, produces = "application/json")
 	public ResponseEntity<List<Price>> getPricesByProductIdsAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final PriceEnums.Level level,
 																									@PathVariable final String nodeId,
 																									@RequestBody final ProductIds productIds,
@@ -91,7 +91,7 @@ public class PriceController {
 	}
 
 	@Operation(summary = "GET endpoint returns Retail Prices details by ProductIds, StartDate And EndDate And PriceHierarchy")
-	@RequestMapping(value = "/v1/retailPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/retailPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<Price> getPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
 																					 @PathVariable final PriceEnums.Level level,
 																					 @PathVariable final String nodeId,
@@ -105,7 +105,7 @@ public class PriceController {
 	}
 
 	@Operation(summary = "Returns currentRetailPrice of a product - The nodeID should be a store ID. If date is specified, will return data for that date else will return current price")
-	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/currentRetailPrice/{productId}/{nodeId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPriceByProductId(@PathVariable final String productId,
 													 @PathVariable final String nodeId,
 													 @RequestParam(value = "date", required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final LocalDate date,
@@ -129,7 +129,7 @@ public class PriceController {
 	}
 
 	@Operation(summary = "Returns Minimum Prices details by ProductIds, StartDate And EndDate And PriceHierarchy")
-	@RequestMapping(value = "/v1/minPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/minPrice/{productId}/{level}/{nodeId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<Price> getMinPriceByProductIdAndStartDateAndEndDateAndPriceHierarchy(@PathVariable final String productId,
 																						@PathVariable final PriceEnums.Level level,
 																						@PathVariable final String nodeId,
@@ -146,7 +146,7 @@ public class PriceController {
 	// new endpoint for price listing by validfrom date
 
 	@Operation(summary = "Returns Prices details by StartDate")
-	@RequestMapping(value = "/v1/priceListByStartDate/{level}/{nodeId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/priceListByStartDate/{level}/{nodeId}", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -167,7 +167,7 @@ public class PriceController {
 	}
 
 	@Operation(summary = "Returns Future Price details by StartDate")
-	@RequestMapping(value = "/v1/futurePriceByStartDate/{assortmentListType}/{level}/{nodeId}", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/futurePriceByStartDate/{assortmentListType}/{level}/{nodeId}", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
 					value = "Results page you want to retrieve (0..N)"),
@@ -195,7 +195,7 @@ public class PriceController {
 	// new endpoint for price listing by lastRetailPrice
 
 	@Operation(summary = "Returns Current Retail Price details for a set of ProductIds")
-	@RequestMapping(value = "/v1/currentRetailPrice/{level}/{nodeId}", method = RequestMethod.POST)
+	@RequestMapping(value = "/v1/currentRetailPrice/{level}/{nodeId}", method = RequestMethod.POST, produces = "application/json")
 	public ResponseEntity<List<com.marksandspencer.price.domain.mapper.objects.current.Price>> getLastRetailPriceByProductId(@PathVariable final PriceEnums.Level level,
 														@PathVariable final String nodeId,
 														@RequestBody final ProductIds productIds,
@@ -232,7 +232,7 @@ public class PriceController {
 	}
 
 	@Operation(summary = "Returns currentRetailPrice of a product - The nodeID should be a store ID.")
-	@RequestMapping(value = "/v1/retail-prices/products/{productId}/nodes/{nodeId}/current-price", method = RequestMethod.GET)
+	@RequestMapping(value = "/v1/retail-prices/products/{productId}/nodes/{nodeId}/current-price", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPriceByProductIdWithoutDate(@PathVariable final String productId,
 																															   @PathVariable final String nodeId) {
 		if (!priceService.isValidNodeId(nodeId, PriceEnums.Level.STORE, Constant.RETAIL_PRICE)) {

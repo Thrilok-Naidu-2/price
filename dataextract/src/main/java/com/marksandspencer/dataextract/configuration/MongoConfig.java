@@ -14,13 +14,15 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 @Configuration
 public class MongoConfig {
 
+    private static final String APPLICATION_NAME = "price-service-dataextract";
+
     @Bean
     public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
         return MongoClientSettings
                 .builder().applyConnectionString(new ConnectionString(databaseConfig.getUri() + "&" + READ_WRITE_CONCERN))
                 .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
                 .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
+                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS)).applicationName(APPLICATION_NAME)
                 .build();
     }
 
