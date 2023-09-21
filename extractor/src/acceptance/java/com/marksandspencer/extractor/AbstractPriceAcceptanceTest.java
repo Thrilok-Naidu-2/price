@@ -172,6 +172,7 @@ public abstract class AbstractPriceAcceptanceTest {
         for (final String topic : messages.keySet()) {
             final List<String> messagesForTopic = messages.get(topic);
             for (String messageFromFile : messagesForTopic) {
+                Thread.sleep(5000);
                 putMessageOnKafka(topic, messageFromFile);
                 listener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
                 listener.resetLatch();
