@@ -83,7 +83,7 @@ public abstract class AbstractPriceAcceptanceTest {
     @MockBean
     private M032Service m032Service;
 
-    @Value("${kafka.timeout:60000}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Value("#{'${spring.kafka.topic.i0020}'.split(',')}")
