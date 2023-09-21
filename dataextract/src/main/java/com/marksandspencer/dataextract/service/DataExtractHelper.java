@@ -88,7 +88,7 @@ public class DataExtractHelper {
         
         kubeEnvironmentVariable.put("loggingAppName", "price-dataextract-function-app");
         kubeEnvironmentVariable.put("statusId", statusId);
-
+        
         kubeEnvironmentVariable.put(SELECTED_MDC_KEYS_FOR_THREADS, transactionIdKey);
         kubeEnvironmentVariable.put(transactionIdKey, transactionId);
 
