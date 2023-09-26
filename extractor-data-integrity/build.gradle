@@ -35,10 +35,10 @@ dependencies {
     implementation "com.marksandspencer:common-utils:2.7.15"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
 
-    implementation ("io.confluent.ksql:ksqldb-api-client:7.3.3") {
+    implementation ("io.confluent.ksql:ksqldb-api-client:7.2.5") {
         exclude group: "org.slf4j", module: "slf4j-api"
         exclude group: "org.slf4j", module: "slf4j-log4j12" }
-    implementation ("io.confluent.ksql:ksqldb-udf:7.3.3") {
+    implementation ("io.confluent.ksql:ksqldb-udf:7.2.5") {
         exclude group: "org.slf4j", module: "slf4j-api"
         exclude group: "org.slf4j", module: "slf4j-log4j12" }
 
