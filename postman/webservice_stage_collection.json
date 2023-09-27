@@ -522,6 +522,50 @@
         }
       },
       "response": []
+    },
+    {
+		  "name": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/futurePriceByStartDate/Foods/ORGANISATION/1000?startDate=2023-09-27&endDate=2023-09-27",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "************************************",
+						"type": "default"
+					}
+				],
+				"url": {
+					"raw": "https://price-service-stage-eun.ies.apps.mnscorpdev.net/api/prices/v1/futurePriceByStartDate/Foods/ORGANISATION/1000?startDate=2023-09-27&endDate=2023-09-27",
+					"protocol": "https",
+					"host": [
+						"price-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"prices",
+						"v1",
+						"futurePriceByStartDate",
+						"Foods",
+						"ORGANISATION",
+						"1000"
+					],
+					"query": [
+						{
+							"key": "startDate",
+							"value": "2023-09-27"
+						},
+						{
+							"key": "endDate",
+							"value": "2023-09-27"
+						}
+					]
+				}
+			},
+			"response": []
     }
   ]
 }
