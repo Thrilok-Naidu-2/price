@@ -1,4 +1,4 @@
-FROM alpine:3.1
+FROM alpine:3.18.3
 
 RUN apk add --update --no-cache libc-dev g++ libxml2-dev
 RUN apk add --update --no-cache libc-dev g++ libxslt-dev
