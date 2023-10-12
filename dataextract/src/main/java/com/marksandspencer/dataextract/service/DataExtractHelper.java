@@ -95,14 +95,16 @@ public class DataExtractHelper {
         kubeEnvironmentVariable.put("query", priceRequest.getDbQuery());
         kubeEnvironmentVariable.put("allowDiskUse", priceRequest.getAllowDiskUse());
 
-        kubeEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServers());
-        kubeEnvironmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
-        kubeEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
-        kubeEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());
-        kubeEnvironmentVariable.put("topic", kafkaConfig.getEventsTopic());
-        kubeEnvironmentVariable.put("securityProtocol", kafkaConfig.getSecurityProtocol());
-        kubeEnvironmentVariable.put("saslMechanism", kafkaConfig.getSaslMechanism());
-        kubeEnvironmentVariable.put("jaasConfig", kafkaConfig.getJaasConfig());
+        kubeEnvironmentVariable.put("spring.kafka.bootstrap-servers", kafkaConfig.getBootstrapServers());
+        kubeEnvironmentVariable.put("spring.kafka.producer.maxrequest-size", kafkaConfig.getMaxRequestSize());
+        kubeEnvironmentVariable.put("spring.kafka.producer.acks", kafkaConfig.getAcknowledgement());
+        kubeEnvironmentVariable.put("spring.kafka.listener.concurrency", kafkaConfig.getConcurrency());
+        kubeEnvironmentVariable.put("kafkaeventhub.kafka.topic", kafkaConfig.getEventsTopic());
+        kubeEnvironmentVariable.put("spring.kafka.properties.security.protocol", kafkaConfig.getSecurityProtocol());
+        kubeEnvironmentVariable.put("spring.kafka.properties.sasl.mechanism", kafkaConfig.getSaslMechanism());
+        kubeEnvironmentVariable.put("spring.kafka.properties.sasl.jaas.config", kafkaConfig.getJaasConfig());
+        kubeEnvironmentVariable.put("spring.kafka.producer.key-serializer", kafkaConfig.getKeySerializer());
+        kubeEnvironmentVariable.put("spring.kafka.producer.value-serializer", kafkaConfig.getValueSerializer());
 
         return kubeEnvironmentVariable;
     }

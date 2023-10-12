@@ -30,6 +30,12 @@ public class KafkaConfig {
     @Value("${spring.kafka.events-topic}")
     private String eventsTopic;
 
+    @Value("${spring.kafka.producer.key-serializer:}")
+    private String keySerializer;
+
+    @Value("${spring.kafka.producer.value-serializer:}")
+    private String valueSerializer;
+
 
     public String getEventsTopic() {
         return eventsTopic;
@@ -61,5 +67,13 @@ public class KafkaConfig {
 
     public String getJaasConfig() {
         return jaasConfig;
+    }
+
+    public String getKeySerializer() {
+        return keySerializer;
+    }
+
+    public String getValueSerializer() {
+        return valueSerializer;
     }
 }
