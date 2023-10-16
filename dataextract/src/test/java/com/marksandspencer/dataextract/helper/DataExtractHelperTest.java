@@ -90,7 +90,7 @@ public class DataExtractHelperTest {
 
     private final String storageAccountName = "es";
 
-    private final String bootstrapServer = "bootstrapServers";
+    private final String bootstrapServers = "bootstrapServers";
 
     private final String maxRequestSize = "maxRequestSize";
 
@@ -164,7 +164,7 @@ public class DataExtractHelperTest {
         when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
         when(databaseConfig.getDbPassword()).thenReturn(dbPassword);
 
-        when(kafkaConfig.getBootstrapServers()).thenReturn(bootstrapServer);
+        when(kafkaConfig.getBootstrapServers()).thenReturn(bootstrapServers);
         when(kafkaConfig.getMaxRequestSize()).thenReturn(maxRequestSize);
         when(kafkaConfig.getAcknowledgement()).thenReturn(acknowledgement);
         when(kafkaConfig.getConcurrency()).thenReturn(concurrency);
@@ -186,6 +186,6 @@ public class DataExtractHelperTest {
         assertThat(map, IsMapContaining.hasEntry("endPointSuffix", endPointSuffix));
         assertThat(map, IsMapContaining.hasEntry("blobName", dataExtractStatus.getBlobName()));
         assertThat(map, IsMapContaining.hasEntry("containerName", containerName));
-        assertThat(map, IsMapContaining.hasEntry("bootstrapServers", bootstrapServer));
+        assertThat(map, IsMapContaining.hasEntry("spring.kafka.bootstrap-servers", bootstrapServers));
     }
 }
