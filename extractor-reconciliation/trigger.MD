@@ -6,3 +6,4 @@
 * Trigger for ESS-1676
 * Trigger for MFS-7579
 * Trigger for MFS-8064
+* Trigger for Re-pointing to new public topic
