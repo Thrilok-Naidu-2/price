@@ -23,14 +23,14 @@ dependencies {
     implementation "com.google.code.gson:gson"
     implementation "com.marksandspencer:common-extractor-events:1.0.28"
     implementation "org.springframework.kafka:spring-kafka"
-    implementation "com.marksandspencer:common-utils:2.7.15"
+    implementation "com.marksandspencer:common-utils:2.7.16"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
     runtimeOnly "org.aspectj:aspectjweaver:1.9.19"
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     acceptanceTestImplementation "com.googlecode.json-simple:json-simple:1.1.1"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.15"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.16"
     
 }
 

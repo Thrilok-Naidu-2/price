@@ -102,7 +102,7 @@ spring:
     handler:
       baseProductUrl: price-service.dev.platform.mnscorp.net
     topic:
-      i0020: gts-es-ds-i0020-pvt
+      i0020: gts-integ-intsvcs-a2645-i0020_retail_price-fromsap
     properties:
       security:
         protocol: SASL_SSL
