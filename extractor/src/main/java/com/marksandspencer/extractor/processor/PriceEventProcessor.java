@@ -19,18 +19,25 @@ import org.bson.Document;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Component
 public class PriceEventProcessor {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    @Value("${spring.kafka.listeningInterface}")
+    private String listeningInterface ;
 
     @Autowired
     private PriceRepository repository;
@@ -41,6 +48,10 @@ public class PriceEventProcessor {
     @Autowired
     private KafkaMessageSender kafkaMessageSender;
 
+    private static final String MULTI_NODE = "MULTI";
+
+    private static final String NODE_NA = "NA";
+
     private Gson gson = new GsonBuilder().registerTypeAdapter(Instant.class, (JsonSerializer<Instant>) (instant, type, context) ->
             new JsonPrimitive(instant.toEpochMilli()))
             .registerTypeAdapter(LocalDate.class, (JsonSerializer<LocalDate>) (localDate, type, context) ->
@@ -49,6 +60,17 @@ public class PriceEventProcessor {
     public void publishEvent(String productId) {
         Price price = repository.findByProductId(productId);
         String eventId = UUID.randomUUID().toString();
+        //Since the size of I0036 message is large we are filtering out the hierarchy to the updated node Id's
+        if(listeningInterface.equals("i0036")) {
+            //Identify the hierarchy that generated the event
+            if (price.getLastUpdatedNodeId().equals(MULTI_NODE)) {
+                price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList()));
+            } else if (price.getLastUpdatedNodeId().equals(NODE_NA)) {
+                price.setPriceHierarchies(new ArrayList<>());
+            } else {
+                price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getNodeId().equals(price.getLastUpdatedNodeId())).collect(Collectors.toList()));
+            }
+        }
 
         try {
             String priceJson = gson.toJson(price);
