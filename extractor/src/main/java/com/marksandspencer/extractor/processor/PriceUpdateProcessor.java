@@ -45,7 +45,7 @@ public class PriceUpdateProcessor {
     @Value("${shouldProcessOutOfSequencePrices}")
     private boolean shouldProcessOutOfSequencePrices;
 
-    @Value("${event.topic}")
+    @Value("${event.topic:}")
     private String eventTopicName;
 
     @Value("${isEventsEnabledForCandh}")
