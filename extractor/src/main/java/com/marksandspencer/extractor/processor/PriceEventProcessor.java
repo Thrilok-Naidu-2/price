@@ -27,7 +27,6 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -61,7 +60,7 @@ public class PriceEventProcessor {
         Price price = repository.findByProductId(productId);
         String eventId = UUID.randomUUID().toString();
         //Since the size of I0036 message is large we are filtering out the hierarchy to the updated node Id's
-        if(listeningInterface.equals("i0036")) {
+        if (listeningInterface.equals("i0036")) {
             //Identify the hierarchy that generated the event
             if (price.getLastUpdatedNodeId().equals(MULTI_NODE)) {
                 price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList()));
