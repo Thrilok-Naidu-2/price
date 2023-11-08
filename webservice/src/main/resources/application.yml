@@ -49,7 +49,7 @@ management:
 
 springdoc:
   api-docs:
-    path: /api/price/v1/api-docs
+    path: /api/prices/v1/api-docs
 
 server:
   shutdown: graceful
