@@ -47,10 +47,6 @@ management:
       exposure:
         include: prometheus, health
 
-springdoc:
-  api-docs:
-    path: /api/prices/v1/api-docs
-
 server:
   shutdown: graceful
 
