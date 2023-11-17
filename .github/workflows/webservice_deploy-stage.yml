@@ -188,6 +188,8 @@ jobs:
           cd git-whisks-repo
           infra/concourse/utils/scripts/update-openapi-docs.sh ${{env.SERVICE_NAME}}-service ${{env.SERVICE_TYPE}} stage
           pwd
+          cd ..
+          pwd
           git push origin openapi-docs
         env:
           API_AUTH: ${{env.open-api-stage-API-AUTH}}
