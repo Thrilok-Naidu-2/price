@@ -187,11 +187,7 @@ jobs:
           echo Updating open-api '(OAS3)' spec.
           cd git-whisks-repo
           infra/concourse/utils/scripts/update-openapi-docs.sh ${{env.SERVICE_NAME}}-service ${{env.SERVICE_TYPE}} stage
-          pwd
-          ls
           cd ../openapi-docs
-          pwd
-          ls
           git push origin openapi-docs
         env:
           API_AUTH: ${{env.open-api-stage-API-AUTH}}
