@@ -166,10 +166,8 @@ jobs:
           mkdir docker-tag
           echo "build version:"$APP_VERSION
           echo $APP_VERSION > docker-tag/version
-          version=`cat ../docker-tag/version`
-          echo "build version:"$version
         env:
-          APP_VERSION: ${{needs.deploy-to-kube-stage.outputs.current_version}}
+          APP_VERSION: ${{needs.deploy-to-kube-stage.outputs.VERSION_TO_DEPLOY}}
       - name: Check out git-whisks-repo repo  get:git-whisks-repo
         uses: actions/checkout@v2
         with:
