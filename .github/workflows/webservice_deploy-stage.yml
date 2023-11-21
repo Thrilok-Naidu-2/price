@@ -52,7 +52,7 @@ jobs:
           DOCKER_TAG_NAME=$(cat ./${{env.APP_NAME}}/deployed-versions/stage.txt | grep -v \"^$\" | tail -n 1 )
           #$(grep -v \"^$\" ./${{env.APP_NAME}}/deployed-versions/stage.txt | tail -n 1 | egrep -o \"[0-9]+.[0-9]+.[0-9]+\")
           echo current stage version to deploy is $DOCKER_TAG_NAME
-          echo "::set-output name=current_version::$DOCKER_TAG_NAME"
+          echo "current_version=$DOCKER_TAG_NAME" >> $GITHUB_OUTPUT
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
         with:
@@ -164,9 +164,10 @@ jobs:
       - name: Set docker tag
         run: |
           mkdir docker-tag
+          echo "build version:"$APP_VERSION
           echo $APP_VERSION > docker-tag/version
         env:
-          APP_VERSION: ${{needs.deploy-to-kube-stage.get-current-version.outputs.current_version}}
+          APP_VERSION: ${{needs.deploy-to-kube-stage.outputs.VERSION_TO_DEPLOY}}
       - name: Check out git-whisks-repo repo  get:git-whisks-repo
         uses: actions/checkout@v2
         with:
@@ -186,6 +187,8 @@ jobs:
           echo Updating open-api '(OAS3)' spec.
           cd git-whisks-repo
           infra/concourse/utils/scripts/update-openapi-docs.sh ${{env.SERVICE_NAME}}-service ${{env.SERVICE_TYPE}} stage
+          cd ../openapi-docs
+          git push origin openapi-docs
         env:
           API_AUTH: ${{env.open-api-stage-API-AUTH}}
       - name: clean up runner
