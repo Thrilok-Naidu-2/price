@@ -38,6 +38,9 @@ public class PriceEventProcessor {
     @Value("${spring.kafka.listeningInterface}")
     private String listeningInterface ;
 
+    @Value("${interfaceFilterForSizeReduction}")
+    private String interfaceFilterForSizeReduction ;
+
     @Autowired
     private PriceRepository repository;
 
@@ -60,7 +63,7 @@ public class PriceEventProcessor {
         Price price = repository.findByProductId(productId);
         String eventId = UUID.randomUUID().toString();
         //Since the size of I0036 message is large we are filtering out the hierarchy to the updated node Id's
-        if (listeningInterface.equals("i0036")) {
+        if (listeningInterface.equalsIgnoreCase(interfaceFilterForSizeReduction)) {
             //Identify the hierarchy that generated the event
             if (price.getLastUpdatedNodeId().equals(MULTI_NODE)) {
                 price.setPriceHierarchies(price.getPriceHierarchies().stream().filter(priceHierarchy1 -> priceHierarchy1.getLastUpdated().equals(price.getCreatedTimeStamp())).collect(Collectors.toList()));

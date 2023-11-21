@@ -78,6 +78,7 @@ management:
 shouldProcessOutOfSequencePrices: false
 shouldSaveFilteredPrices: false
 isEventsEnabledForCandh: false
+interfaceFilterForSizeReduction: i0036
 messageFilters:
   excludedPriceLists: NONE
 
