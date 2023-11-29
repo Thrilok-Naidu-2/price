@@ -17,6 +17,7 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       acks: all
+      compression-type: gzip
       properties:
         max.request.size: 3145728
     consumer:
@@ -77,6 +78,7 @@ management:
 shouldProcessOutOfSequencePrices: false
 shouldSaveFilteredPrices: false
 isEventsEnabledForCandh: false
+interfaceFilterForSizeReduction: i0036
 messageFilters:
   excludedPriceLists: NONE
 
