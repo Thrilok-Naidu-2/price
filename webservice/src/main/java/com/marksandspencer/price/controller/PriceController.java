@@ -241,4 +241,17 @@ public class PriceController {
 		LocalDate dateForPrice = LocalDate.now();
 		return new ResponseEntity<>(priceService.getCurrentPrice(productId, PriceEnums.Level.STORE, nodeId, dateForPrice), HttpStatus.OK);
 	}
+
+
+	@Operation(summary = "Returns currentRetailPrice of a product - The nodeID can be a store ID, Organization ID or PriceList.")
+	@RequestMapping(value = "/v1/retail-prices/products/{productId}/levels/{level}/nodes/{nodeId}/current-price", method = RequestMethod.GET, produces = "application/json")
+	public ResponseEntity<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPriceByProductIdWithoutDateForAllLevels(@PathVariable final String productId,
+																																		   @PathVariable final PriceEnums.Level level,
+																																		   @PathVariable final String nodeId) {
+		if (!priceService.isValidNodeId(nodeId, level, Constant.RETAIL_PRICE)) {
+			return new ResponseEntity(new MessageResponse(NODE_ID + nodeId + " is not a valid retail node ID"), HttpStatus.BAD_REQUEST);
+		}
+		LocalDate dateForPrice = LocalDate.now();
+		return new ResponseEntity<>(priceService.getCurrentPrice(productId, level, nodeId, dateForPrice), HttpStatus.OK);
+	}
 }
