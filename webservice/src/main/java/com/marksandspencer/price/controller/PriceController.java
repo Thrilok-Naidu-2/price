@@ -231,6 +231,7 @@ public class PriceController {
 		}
 	}
 
+	@Deprecated
 	@Operation(summary = "Returns currentRetailPrice of a product - The nodeID should be a store ID.")
 	@RequestMapping(value = "/v1/retail-prices/products/{productId}/nodes/{nodeId}/current-price", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<com.marksandspencer.price.domain.mapper.objects.current.Price> getCurrentPriceByProductIdWithoutDate(@PathVariable final String productId,

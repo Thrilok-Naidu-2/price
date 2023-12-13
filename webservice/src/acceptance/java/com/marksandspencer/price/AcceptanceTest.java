@@ -442,6 +442,16 @@ public class AcceptanceTest {
 		verify(mockPriceService, times(1)).getPrice(anyString(), any(), anyString(), any(), any());
 	}
 
+	@Test
+	public void shouldGetCurrentOrganisationalPriceWithoutDateForAllLevels() {
+		final String path = baseUrl + port + priceServiceUri + "retail-prices/products/" + productId + slash + "levels/" + "ORGANISATION" + slash + "nodes/" + NODEID_01 + "/current-price";
+		when(mockPriceService.getCurrentPrice(productId, PriceEnums.Level.ORGANISATION, NODEID_01, LocalDate.now())).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), today));
+
+		given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+				.get(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_OK).body(PRODUCTID, equalTo(productId));
+		verify(mockPriceService, times(1)).getCurrentPrice(anyString(), any(), anyString(), any());
+	}
+
 
 	@Test
 	public void shouldThrowValidationExceptionForInvalidJsonFields() {
