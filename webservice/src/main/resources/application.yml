@@ -51,6 +51,9 @@ management:
 springdoc:
   api-docs:
     path: /api/prices/v1/api-docs
+  stage:
+    url: https://price-service-stage-eun.ies.apps.mnscorpdev.net:443
+    description: Inferred Url
 
 server:
   shutdown: graceful
@@ -68,5 +71,5 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      collectionName: Price_I0020_foods_testing
+      collectionName: retail-price-v6
       wholesalePriceCollectionName: Price_Wholesale_v20
