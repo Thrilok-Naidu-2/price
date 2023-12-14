@@ -9,8 +9,6 @@ import org.springframework.test.context.TestPropertySource;
 @TestPropertySource(properties = {"shouldProcessOutOfSequencePrices=true"})
 public class OutOfSequenceMulticurrencyPriceAcceptanceTest extends AbstractPriceAcceptanceTest {
 
-	private static final String FILENAME_PRICES_MULTIPLE_PRICES = "sample-price-mainchain-multiple-currencies.xml";
-
 	private static final String FILENAME_PRICES_MULTICURRENCY_DIFFERENT_DATE_RANGE = "sample-price-pricelist-multiple-currencies-different-date-range.xml";
 
 	private static final String FILENAME_PRICES_MIXED_UP_CURRENCIES = "sample-price-pricelist-mixed-up-currencies.xml";

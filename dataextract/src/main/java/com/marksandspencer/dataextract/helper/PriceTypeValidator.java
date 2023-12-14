@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
+import com.marksandspencer.dataextract.exception.PriceRuntimeException;
 import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
@@ -27,7 +28,7 @@ public class PriceTypeValidator {
             case MINIMUM_SELLING_PRICE:
                 return isValidMinimumSellingPriceNodeId(nodeId);
             default:
-                throw new RuntimeException(group + " is not a valid price group");
+                throw new PriceRuntimeException(group + " is not a valid price group");
         }
     }
 

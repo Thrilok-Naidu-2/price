@@ -18,8 +18,6 @@ public class MultipleHierarchiesPriceAcceptanceTest extends AbstractPriceAccepta
 
     private static final String FILENAME_PRICES_ORGANISATION_OLD = "sample-price-organisation-old.xml";
 
-    private static final String FILENAME_PRICES_STORE = "sample-price-store.xml";
-
     private static final String FILENAME_PRICES_ORGANISATION_2017_WITHOUT_ASSORTMENTLISTTYPE_FIELD = "sample-price-organisation-2017-without-assortmentlisttype.xml";
 
     @Test

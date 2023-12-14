@@ -1,6 +1,6 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.domain.kafka.RawPriceEvent;
+import com.marksandspencer.extractor.exception.PriceEventException;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
@@ -20,9 +20,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -37,16 +35,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 public class ExcludedPricelistMessageProcessingAcceptanceTest {
 
     private static final String SAMPLE_INPUT_EVENT = "raw-event-sample.json";
-
-    private static final String ID = "826012B32B000000012B022C0100296E5A1004A786A4820A3A45FA80AB361B7E5B5AD3463C5F6964003C303030303030303630313934363634303231000004";
-
-    private static final String EXPECTED_PRODUCT_ID = "000000020026058001";
-
-    private static final String EXPECTED_IDOC_NO = "0000001973169098";
-
-    private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
-
-    private static final String OUTPUT_EVENT_SCHEMA = "price-event-schema.json";
 
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
@@ -66,9 +54,6 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
     @Autowired
     private Listener priceListener;
 
-
-    private final List<RawPriceEvent> messages = new ArrayList<>();
-
     @BeforeEach
     public void setUp() {
         KAFKA_CONTAINER_EXTENSION.createProducer();
@@ -76,7 +61,6 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
 
     @Test
     public void shouldSendPriceEvent() throws Exception {
-
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
@@ -100,11 +84,12 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
             }
             consumer.commitAsync();
         }
+
         consumer.close();
         Thread.sleep(5000);
     }
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws PriceEventException, InterruptedException {
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
         Thread.sleep(5000);
     }

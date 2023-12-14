@@ -159,7 +159,7 @@ public class PriceUpdateProcessorTest {
 
 
 	@Test
-	@Disabled
+	@Disabled("Disabled test")
 	public void shouldInvokeOosProcessorForOutOfSequenceMessage() {
 		final Price existingPrice = PriceListPriceFactory.buildPrice();
 		final Price newPrice = PriceListPriceFactory.buildPriceWithTprWithoutMergedPriceInfo();

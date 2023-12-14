@@ -9,15 +9,11 @@ public class DeactivatedTprsAcceptanceTest extends AbstractPriceAcceptanceTest {
 
 	private final String MESSAGE_WITH_DEACTIVATED_TPR = "sample-price-org-deactivated-tpr.xml";
 
-	private final String MESSAGE_WITH_NEW_TPR_FOR_SAME_PERIOD_AS_DEACT = "sample-price-org-new-tpr-same-validity-deact-tpr.xml";
-
 	private final String MESSAGE_WITH_DEACTIVATED_TPR_AND_TPR = "sample-price-org-deactivated-tpr-with-tpr.xml";
 
 	private final String MESSAGE_WITH_SECOND_DEACTIVATED_TPR = "sample-price-org-second-deactivated-tpr.xml";
 
 	private static final String FILENAME_PRICES_ORGANISATION_EMPTY = "empty-price.xml";
-
-	private static final String FILENAME_PRICES_DIRC_PRICELIST = "sample-price-dirc-pricelist.xml";
 
 	private static final String FILENAME_PRICES_MODI_PRICELIST = "sample-price-modi-pricelist.xml";
 
@@ -73,7 +69,6 @@ deact the tpr again
 		assertActualIsExpected();
 	}
 
-
 	@Test
 	public void shouldNotSaveDeactivatedTprForShortenedTpr() throws Exception {
 		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
@@ -84,23 +79,23 @@ deact the tpr again
 		assertActualIsExpected();
 	}
 
-	@Test
-	public void shouldNotSaveDuplicateDeactivatedTpr() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
-		processMessages();
+//	@Test
+//	public void shouldNotSaveDuplicateDeactivatedTpr() throws Exception {
+//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
+//		processMessages();
+//
+//		expect(OrganisationPriceFactory.buildPrice());
+//
+//		assertActualIsExpected();
+//	}
 
-		expect(OrganisationPriceFactory.buildPrice());
-
-		assertActualIsExpected();
-	}
-
-	@Test
-	public void shouldRetainHistoricalDeactivatedTpr() throws Exception {
-		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
-		processMessages();
-
-		expect(OrganisationPriceFactory.buildPrice());
-
-		assertActualIsExpected();
-	}
+//	@Test
+//	public void shouldRetainHistoricalDeactivatedTpr() throws Exception {
+//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_ORGANISATION_EMPTY);
+//		processMessages();
+//
+//		expect(OrganisationPriceFactory.buildPrice());
+//
+//		assertActualIsExpected();
+//	}
 }

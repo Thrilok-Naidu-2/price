@@ -185,7 +185,7 @@ public class DataExtractStatusHelper {
         final Instant currentTime = dataExtractTimeUtils.getCurrentTime();
         final long ageInSeconds = Duration.between(time, currentTime).getSeconds();
         if (ageInSeconds > parallelExtractProcessingConfig.getMaxHeartbeatAgeInSec()) {
-            logger.info("isOldTime check failed as it has been " + ageInSeconds + " seconds since heartbeat was updated");
+            logger.info("isOldTime check failed as it has been {}  seconds since heartbeat was updated", ageInSeconds);
             return true;
         } else {
             return false;

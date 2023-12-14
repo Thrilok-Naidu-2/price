@@ -41,6 +41,8 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     @Value("${price.dataExtractStatusCheckInterval}")
     private int dataExtractStatusCheckInterval;
 
+    String Extract_url = "extractUrl";
+
     public void setDataExtractStatusCheckInterval(int dataExtractStatusCheckInterval) {
         this.dataExtractStatusCheckInterval = dataExtractStatusCheckInterval;
     }
@@ -67,10 +69,10 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
                 if (statusHelper.isDataExtractFailed(dataExtractStatus)) {
-                    MDC.put("extractUrl", priceRequest.getUrl());
+                    MDC.put(Extract_url, priceRequest.getUrl());
                     logger.info(" ExtractTime and Heartbeat time are stale or null");
-                    logger.error("Data extract has failed for " + priceRequest.getNodeId() + "; restarting.");
-                    MDC.remove("extractUrl");
+                    logger.error("Data extract has failed for {} ; restarting", priceRequest.getNodeId());
+                    MDC.remove(Extract_url);
                     dataExtractStatus = restartDataExtract(priceRequest, dataExtractStatus);
                     dataExtractStatus.setExtractStatus(RESTARTED);
                 } else {
@@ -99,7 +101,7 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
     public void triggerDataExtract(final PriceRequest priceRequest, final DataExtractStatus dataExtractStatus) {
         DynamicPodAppProperties dataExtractVariables = dataExtractHelper.populateDataExtractVariables(priceRequest, dataExtractStatus.getId(), this.appUuidKey, dataExtractStatus.getTransactionId());
         KubernetesParameters customisedKubeParameters = getCustomisedKubeParameter(priceRequest);
-        kubernetesPodService.createKubernetesPod(dataExtractVariables, customisedKubeParameters, Arrays.asList(this.appUuidKey, "extractUrl"), this.appUuidKey);
+        kubernetesPodService.createKubernetesPod(dataExtractVariables, customisedKubeParameters, Arrays.asList(this.appUuidKey, Extract_url), this.appUuidKey);
         var dataExtractDynamicPodMonitor = new DataExtractDynamicPodMonitor(
                 statusHelper, dataExtractStatus, dataExtractStatusCheckInterval, appUuidKey, MDC.get(appUuidKey));
         executor.execute(dataExtractDynamicPodMonitor);

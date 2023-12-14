@@ -20,10 +20,10 @@ public class ProcessorUtils {
 
 
     public boolean isPriceListNotToExclude(final String nodeId) {
-        logger.info("filteredPriceHierarchy.getNodeId()" + nodeId);
-        logger.info("configuration.getExcludedPriceLists().size" + configuration.getExcludedPriceLists().size());
-        logger.info("configuration.getExcludedPriceLists().first elem" + configuration.getExcludedPriceLists().get(0));
-        logger.info("configuration.getExcludedPriceLists().contains(filteredPriceHierarchy.getNodeId())" + configuration.getExcludedPriceLists().contains(nodeId));
+        logger.info("filteredPriceHierarchy.getNodeId() {}",  nodeId);
+        logger.info("configuration.getExcludedPriceLists().size {}" , configuration.getExcludedPriceLists().size());
+        logger.info("configuration.getExcludedPriceLists().first elem {}" , configuration.getExcludedPriceLists().get(0));
+        logger.info("configuration.getExcludedPriceLists().contains(filteredPriceHierarchy.getNodeId()) {}" , configuration.getExcludedPriceLists().contains(nodeId));
         return !configuration.getExcludedPriceLists().contains(nodeId);
     }
 
@@ -32,7 +32,7 @@ public class ProcessorUtils {
         if (lastUpdatedNodeId == null) {
             Optional<String> updatedHierarchyElement = updatedFields.keySet().stream().filter(str -> str.startsWith("priceHierarchies")).findFirst();
             if (updatedHierarchyElement.isPresent()) {
-                LinkedHashMap doc = (LinkedHashMap) updatedFields.get(updatedHierarchyElement.get());
+                LinkedHashMap<?, ?> doc = (LinkedHashMap) updatedFields.get(updatedHierarchyElement.get());
                 lastUpdatedNodeId =  (String) doc.get("nodeId");
             }
         }

@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.persistence.Price;
@@ -61,7 +62,7 @@ public class ParallelWriteAcceptanceTest {
     private PriceUpdateProcessor priceUpdateProcessor;
 
     @BeforeAll
-    public static void setUpBeforeClass() throws Exception {
+    public static void setUpBeforeClass() throws PriceExtractorException {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
         System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }

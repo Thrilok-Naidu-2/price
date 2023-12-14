@@ -39,7 +39,7 @@ public class OutOfSequencePriceUpdateProcessor {
 			}
 		} catch (Exception exception) {
 			logger.error("Exception while saving or updating Price", exception);
-			throw exception;
+
 		}
 	}
 

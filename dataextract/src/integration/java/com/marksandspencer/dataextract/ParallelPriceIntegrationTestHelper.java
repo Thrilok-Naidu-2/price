@@ -48,9 +48,9 @@ public class ParallelPriceIntegrationTestHelper {
 
     private static final String STATUS_FIELD = "status";
 
-    private static final String blobName = "price.json";
+    private static final String BLOB_NAME = "price.json";
 
-    private static final String zippedBlobName = "price.json.gz";
+    private static final String ZIPPED_BLOB_NAME = "price.json.gz";
 
     private static final  String EXTRACT_NAME = "parallelPriceList";
 
@@ -80,8 +80,8 @@ public class ParallelPriceIntegrationTestHelper {
         }
     }
 
-    protected void sendExtractRequestAndAssertStartedResponse(String requestUrl) {
-        final ValidatableResponse body =
+    protected ValidatableResponse sendExtractRequestAndAssertStartedResponse(String requestUrl) {
+        return
                 when()
                         .get(requestUrl)
                         .then()
@@ -90,8 +90,8 @@ public class ParallelPriceIntegrationTestHelper {
                         .body(STATUS_FIELD, is(STARTED.name()));
     }
 
-    protected void sendExtractRequestAndAssertInProgressResponse(String requestUrl) {
-        final ValidatableResponse body =
+    protected ValidatableResponse sendExtractRequestAndAssertInProgressResponse(String requestUrl) {
+        return
                 given().urlEncodingEnabled(false)
                 .when()
                         .get(requestUrl)
@@ -156,8 +156,8 @@ public class ParallelPriceIntegrationTestHelper {
     protected void givenExtractStarted(String extractName, String requestUrl, String transactionId) {
         ensureStatusEmpty(extractName);
         final DataExtractStatus dataExtractStatus  = new DataExtractStatus(extractName, getCurrentTime(), STARTED, requestUrl, Instant.now(), transactionId);
-        dataExtractStatus.setBlobName(blobName);
-        dataExtractStatus.setZippedBlobName(zippedBlobName);
+        dataExtractStatus.setBlobName(BLOB_NAME);
+        dataExtractStatus.setZippedBlobName(ZIPPED_BLOB_NAME);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 

@@ -25,6 +25,8 @@ public class PriceValidationHandler {
 
 	public static final String OVERLAPPING_PRICES_FOUND_MESSAGE = "Overlapping prices found ";
 
+	private static final String CREATED_TIME = "createdTime";
+	
 	public void validatePrices(Price price) {
 		price.getPriceHierarchies().stream().forEach(priceHierarchy -> validatePriceHierarchy(priceHierarchy));
 	}
@@ -42,15 +44,15 @@ public class PriceValidationHandler {
 			{
 				MDC.put("currency", priceByCurrency.getCurrency());
 				if ( null != priceByCurrency.getVkp0PriceInfoList() && priceByCurrency.getVkp0PriceInfoList().size() > 0) {
-					MDC.put("createdTime", "" + priceByCurrency.getVkp0PriceInfoList().get(0).getReconciliationData().getLastUpdated());
+					MDC.put(CREATED_TIME, "" + priceByCurrency.getVkp0PriceInfoList().get(0).getReconciliationData().getLastUpdated());
 				} else if (null != priceByCurrency.getVka0PriceInfoList() && priceByCurrency.getVka0PriceInfoList().size() > 0) {
-					MDC.put("createdTime", "" + priceByCurrency.getVka0PriceInfoList().get(0).getReconciliationData().getLastUpdated());
+					MDC.put(CREATED_TIME, "" + priceByCurrency.getVka0PriceInfoList().get(0).getReconciliationData().getLastUpdated());
 				}
 				logger.warn("Multiple currencies found");
 			});
 
 			MDC.remove("currency");
-			MDC.remove("createdTime");
+			MDC.remove(CREATED_TIME);
 		}
 
 		priceByUnitOfPrice.getPriceByCurrency().stream().forEach(priceByCurrency ->

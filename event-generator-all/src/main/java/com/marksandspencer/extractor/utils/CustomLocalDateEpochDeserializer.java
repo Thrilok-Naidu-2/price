@@ -14,6 +14,8 @@ import java.time.Instant;
 
 public class CustomLocalDateEpochDeserializer extends JsonDeserializer<LocalDate> {
     public CustomLocalDateEpochDeserializer() {
+        /** constructor
+         **/
     }
 
     public LocalDate deserialize(JsonParser p, DeserializationContext ctxt) throws IOException, JsonProcessingException {

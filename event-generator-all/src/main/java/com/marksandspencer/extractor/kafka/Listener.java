@@ -27,9 +27,9 @@ public class Listener {
     private CountDownLatch latch = new CountDownLatch(1);
 
     @KafkaListener(id = "${spring.kafka.group}", topics = "${spring.kafka.source-event-topic}")
-    public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
+    public void listen(final ConsumerRecord<?, ?> priceRecord, Acknowledgment acknowledgment) {
         try {
-            kafkaMessageHandler.process(record);
+            kafkaMessageHandler.process(priceRecord);
             latch.countDown();
         } catch (Exception e) {
             logger.error("Listener could not process message.", e);

@@ -18,7 +18,7 @@ import java.util.UUID;
 
 @ControllerAdvice
 public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+	private final Logger loggerObj = LoggerFactory.getLogger(this.getClass());
 
 	private static final String COLON = "  :  ";
 
@@ -32,7 +32,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	private String logError(Exception ex) {
 		String errorRef = "Error Reference: " + UUID.randomUUID();
-		logger.error(errorRef, ex);
+		loggerObj.error(errorRef, ex);
 		return errorRef;
 	}
 

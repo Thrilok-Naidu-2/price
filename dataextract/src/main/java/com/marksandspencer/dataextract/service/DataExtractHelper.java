@@ -6,10 +6,9 @@ import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.domain.PriceEnums;
 import com.marksandspencer.dataextract.domain.PriceRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.exception.PriceRuntimeException;
 import com.marksandspencer.dataextract.helper.ParallelDataExtractUtils;
 import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import javax.annotation.Resource;
 import java.util.HashMap;
@@ -31,8 +30,6 @@ public class DataExtractHelper {
     private Map<PriceEnums.Group, String> collections;
 
     private KafkaConfig kafkaConfig;
-
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                              final ParallelDataExtractUtils parallelDataExtractUtils, KafkaConfig kafkaConfig) {
@@ -112,7 +109,7 @@ public class DataExtractHelper {
     private String getCollection(final PriceEnums.Group group) {
         final String collection = collections.get(group);
         if (collection == null) {
-            throw new RuntimeException("Collection for group " + group.toString() + " could not be found.");
+            throw new PriceRuntimeException("Collection for group " + group.toString() + " could not be found.");
         } else {
             return collection;
         }

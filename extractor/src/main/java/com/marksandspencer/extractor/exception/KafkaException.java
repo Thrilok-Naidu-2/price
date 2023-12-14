@@ -4,6 +4,8 @@ public class KafkaException extends RuntimeException {
 
     private String errorCode;
 
+    private Throwable cause;
+
     public KafkaException(){
 
     }
@@ -11,6 +13,7 @@ public class KafkaException extends RuntimeException {
     public KafkaException( final String message, final Throwable cause, String errorCode) {
         super(message);
         this.errorCode = errorCode;
+        this.cause = cause;
     }
 
     public String getErrorCode() {

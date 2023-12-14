@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.Price;
 import com.marksandspencer.extractor.domain.persistence.PriceHierarchy;
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.extractor.factory.M031RecordFactory;
 import com.marksandspencer.extractor.factory.M032RecordFactory;
 import com.marksandspencer.extractor.factory.messages.OutOfSequencePriceFactory;
@@ -110,9 +111,9 @@ public class OutOfSequenceJsonPriceIntegrationTest {
     }
 
     private void prepareM032Service() {
-        M032.M032Record record = M032RecordFactory.buildRecord();
+        M032.M032Record m032Record = M032RecordFactory.buildRecord();
         final List<M032.M032Record> recordList = new ArrayList<>();
-        recordList.add(record);
+        recordList.add(m032Record);
 
         m032Service.save(new ArrayList<M032.M032Record>(recordList));
     }
@@ -134,7 +135,7 @@ public class OutOfSequenceJsonPriceIntegrationTest {
         assertResponseForPriceListPrice();
     }
 
-    private void addMessageFromFile(final String message) throws Exception {
+    private void addMessageFromFile(final String message) throws PriceExtractorException {
         final String messageFromFile = FileUtils.readFile(message);
         priceMessage.add(messageFromFile);
     }

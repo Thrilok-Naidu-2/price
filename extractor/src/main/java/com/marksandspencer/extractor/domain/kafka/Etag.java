@@ -34,7 +34,6 @@ public class Etag {
 		if ((other instanceof Etag) == false) {
 			return false;
 		}
-		Etag rhs = ((Etag) other);
 		return new EqualsBuilder().isEquals();
 	}
 

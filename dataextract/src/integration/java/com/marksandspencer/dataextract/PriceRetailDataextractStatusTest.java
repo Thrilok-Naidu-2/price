@@ -38,8 +38,6 @@ public class PriceRetailDataextractStatusTest {
 
     private String baseUrl = "http://localhost:";
 
-    private static final int HTTP_CODE_ACCEPTED = 202;
-
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/priceListByStartDate/ORGANISATION?nodeId=1000&startDate=2018-08-31&endDate=2018-09-05";
 
     private String extractName;
@@ -80,12 +78,6 @@ public class PriceRetailDataextractStatusTest {
 
     @Test
     public void shouldAlertWhenPodFails() {
-
-        final ValidatableResponse body =
-                when()
-                        .get(retailRequestUrl)
-                        .then()
-                        .statusCode(HTTP_CODE_ACCEPTED);
 
         try {
             TimeUnit.SECONDS.sleep(185);

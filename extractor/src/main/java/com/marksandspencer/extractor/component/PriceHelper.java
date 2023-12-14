@@ -27,8 +27,6 @@ public class PriceHelper {
     @Autowired
     private PriceArranger priceArranger;
 
-    private static final LocalDate END_OF_TIME = LocalDate.parse("9999-12-31");
-
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public static final String EMPTY_STRING = " ";
@@ -57,21 +55,6 @@ public class PriceHelper {
         updatedPriceByCurrency.setDeactivatedTprList(priceByCurrency.getDeactivatedTprList());
         return updatedPriceByCurrency;
     }
-
-//    public List<PriceInfo> createDeactivatedTprList(final List<PriceInfo> vka0PriceInfoList) {
-////         return vka0PriceInfoList.stream().filter(priceInfo -> priceInfo.getPromotionDeactivationIndicator() != null && priceInfo.getPromotionDeactivationIndicator().equals(PriceConstants.PROMOTION_DEACTIVATION_IND)).collect(Collectors.toList());
-//       List<PriceInfo> deActivatedTprList = new ArrayList<>();
-//        for (PriceInfo priceInfo : vka0PriceInfoList) {
-//            String promotionDeactInd = priceInfo.getPromotionDeactivationIndicator();
-//            if (promotionDeactInd != null) {
-//                if (promotionDeactInd.equals(PriceConstants.PROMOTION_DEACTIVATION_IND)) {
-//                    deActivatedTprList.add(priceInfo);
-//                }
-//            }
-//        }
-//            return deActivatedTprList;
-//
-//    }
 
     public List<PriceInfo> mergePriceInfo(final List<PriceInfo> vkp0PriceInfoList, final List<PriceInfo> vka0PriceInfoList) {
         List<PriceInfo> tempVkp0List = new ArrayList<>(vkp0PriceInfoList);
@@ -181,14 +164,6 @@ public class PriceHelper {
         List<PriceInfo> pastDatesList = new ArrayList<>();
 
         for (PriceInfo vka0PriceInfo : vka0PriceInfoList) {
-//            if (isPromotionDeactivated(vka0PriceInfo)) {
-//                if (updatedMergedPriceInfoList.isEmpty()) {
-//
-//                    updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
-//
-//                    updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
-//                }
-//            } else {
             if (!updatedMergedPriceInfoList.isEmpty()) {
 
                 List<PriceInfo> tempMergedList = new ArrayList<>(updatedMergedPriceInfoList);
@@ -207,8 +182,6 @@ public class PriceHelper {
             updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
             updatedMergedPriceInfoList.addAll(pastDatesList);
             updatedMergedPriceInfoList = updatedMergedPriceInfoList.stream().distinct().collect(Collectors.toList());
-//            }
-
         }
         if (vka0PriceInfoList.isEmpty()) {
             updatedMergedPriceInfoList.addAll(mergedPriceInfoList);
@@ -216,15 +189,6 @@ public class PriceHelper {
 
 
         return updatedMergedPriceInfoList;
-    }
-
-    private boolean isPromotionDeactivated(PriceInfo vka0PriceInfo) {
-        String promotionDeactivationInd = vka0PriceInfo.getPromotionDeactivationIndicator();
-        if (promotionDeactivationInd != null) {
-            return promotionDeactivationInd.equals(PriceConstants.PROMOTION_DEACTIVATION_IND);
-        } else {
-            return false;
-        }
     }
 
     private List<PriceInfo> arrangeLayers(final List<PriceInfo> priceInfoList, final PriceInfo newPriceInfo) {
@@ -359,7 +323,7 @@ public class PriceHelper {
                 tempValidFrom = priceInfo.getValidFrom();
                 tempValidTo = priceInfo.getValidTo();
             } else {
-                if (tempValidFrom != null & tempValidTo != null) {
+                if (tempValidFrom != null && tempValidTo != null) {
                     if (priceInfo.getValidFrom().isBefore(tempValidTo)) {
                         priceInfo.setValidFrom(tempValidTo.plus(1, ChronoUnit.DAYS));
                     }

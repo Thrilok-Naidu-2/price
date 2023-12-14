@@ -18,6 +18,7 @@ import com.marksandspencer.extractor.domain.persistence.PriceInfo;
 import com.marksandspencer.extractor.domain.persistence.ReconciliationData;
 import com.marksandspencer.extractor.domain.persistence.PriceByCurrency;
 
+import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.marksandspencer.extractor.processor.FilteredPriceEventUpdateProcessor;
 import com.marksandspencer.utils.middleware.cache.CacheLoader;
 import com.marksandspencer.utils.middleware.domain.ProductCatchweightCache;
@@ -66,7 +67,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         final List<? extends PricedArticle> pricedArticleList = message.getPricedArticles();
         final int articleSize = (pricedArticleList != null ? pricedArticleList.size() : 0);
         int priceMissingProductsCount = 0;
-        logger.info(articleSize + " Product(s) found.");
+        logger.info("{} Product(s) found.", articleSize);
 
         Instant createdTimeStamp = message.getCreatedAt();
         String messageId = message.getMessageId();
@@ -84,7 +85,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
             try {
                 nodeId = getNodeId(pricedArticle.getSiteNo());
             } catch (Exception exception) {
-                throw new RuntimeException("Exception While getting priceList/nodeId from M031 ", exception);
+                throw new PriceRuntimeExtractorException("Exception While getting priceList/nodeId from M031 ", exception);
             }
             if (nodeId != null) {
                 try {
@@ -121,7 +122,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                     }
 
                 } catch (Exception exception) {
-                    logger.error("Exception while creating price or setting price attributes : " + exception.getMessage());
+                    logger.error("Exception while creating price or setting price attributes : {} " , exception.getMessage());
                 }
             }
         }
@@ -162,7 +163,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
     }
 
     private void logWarn(final String articleNumber, final String errorMsg) {
-        logger.warn(errorMsg + articleNumber);
+        logger.warn("{} {}" , errorMsg, articleNumber);
     }
 
     private List<PriceHierarchy> createPriceHierarchy(PricedArticle pricedArticle, String nodeId, final ReconciliationData reconciliationData, boolean isCatchweightProduct, List<Assortment> assortmentList) {
@@ -181,8 +182,6 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
         }
 
         priceHierarchy.setLevel(priceLevel);
-
-        final String baseUom = pricedArticle.getBaseUom();
 
         final List<? extends UnitOfPrice> uoms = pricedArticle.getUoms();
 
@@ -293,7 +292,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                         priceInfo.setPromotionDeactivationIndicator(condition.getPromotionDeactivationIndicator());
                         priceInfo.setTprType(condition.getTprType());
                         if (priceInfo.getConditionType().equals(PriceEnums.ConditionType.TPR) && (priceInfo.getPromotion() == null || priceInfo.getPromotion().isEmpty())) {
-                            logger.warn("Product " + MDC.get("productID") + " has a promotion without promotion ID for node ID " + MDC.get("nodeId") + " in the idoc " + MDC.get("iDocNumber"));
+                            logger.warn("Product {} has a promotion without promotion ID for node ID {} in the idoc ", MDC.get("productID"), MDC.get("nodeId"),  MDC.get("iDocNumber"));
                         }
                         priceInfo.setTprDescription(condition.getTprDescription());
                         if (isCatchweightProduct && uom.getUom().equals(PriceEnums.UnitOfPrice.KGM.value())) {
@@ -310,7 +309,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                 logger.warn("No price conditions found for unit of measure: " + uom.getUom());
             }
         } catch (Exception exception) {
-            throw new RuntimeException("Exception While creating price info from uomCondition : " + exception);
+            throw new PriceRuntimeExtractorException("Exception While creating price info from uomCondition : {} " , exception);
         }
 
         return priceInfoList;
@@ -330,7 +329,7 @@ public abstract class GenericPriceParser<T extends BasePriceMessage> implements 
                 logger.warn("Unable to calculate average amount as one or more of the inputs has null or empty value");
             }
         } catch (Exception exception) {
-            throw new RuntimeException("Exception While setting average amount : " + exception);
+            throw new PriceRuntimeExtractorException("Exception While setting average amount : {} " , exception);
         }
         return priceInfo;
 

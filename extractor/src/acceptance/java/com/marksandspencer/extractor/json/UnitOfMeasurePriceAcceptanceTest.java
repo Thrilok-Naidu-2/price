@@ -181,7 +181,6 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 		modifyCatchweightCache(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, PriceEnums.Catchweight.NOT_DEFINED.value());
 
-		//cacheLoader.refreshProductCatchweightCache();
 		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_EA_UOM_CATCHWEIGHT_PRODUCT_NOT_CW);
 		processMessages();
 
@@ -195,27 +194,6 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 	}
 
-//	@Test
-//	public void shouldMakeKgmActiveWhenProductChangesToNonCatchweightAndCacheNotRefreshed() throws Exception {
-//
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM_CATCHWEIGHT_PRODUCT);
-//		processMessages();
-//
-//		modifyCatchweightCache(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, PriceEnums.Catchweight.NOT_DEFINED.value());
-//
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_EA_UOM_CATCHWEIGHT_PRODUCT);
-//		processMessages();
-//
-//		Instant timestampOfFirstMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
-//		Instant timestampOfSecondMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS);
-//		expect(UnitOfPricePriceFactory.buildPriceForSequenceKgmThenEaUomsForCatchweightArticle(timestampOfFirstMessage, timestampOfSecondMessage, PriceValues.ARTICLE_NUMBER_CATCHWEIGHT));
-//
-//		revertModificationOfCatchweightCache(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT, PriceEnums.Catchweight.CATCHWEIGHT.value());
-//
-//		assertActualIsExpected(PriceValues.ARTICLE_NUMBER_CATCHWEIGHT);
-//
-//	}
-
 	@Test
 	public void shouldSavePricesWithEaAndKgmWhenProductChangesToCatchweight() throws Exception {
 
@@ -223,8 +201,6 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 		processMessages();
 
 		modifyCatchweightCache(PriceValues.ARTICLE_NUMBER1, PriceEnums.Catchweight.CATCHWEIGHT.value());
-
-		//cacheLoader.refreshProductCatchweightCache();
 
 		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_KGM_UOM_NONCW_TO_CW);
 		processMessages();
@@ -239,27 +215,6 @@ public class UnitOfMeasurePriceAcceptanceTest extends AbstractPriceAcceptanceTes
 
 
 	}
-//
-//	@Test
-//	public void shouldMakeEaActiveWhenProductChangesToCatchweightAndCacheNotRefreshed() throws Exception {
-//
-//		addMessageFromFile(i2789Topics.get(0), FILENAME_PRICES_EA_UOM);
-//		processMessages();
-//
-//		modifyCatchweightCache(PriceValues.ARTICLE_NUMBER1, PriceEnums.Catchweight.CATCHWEIGHT.value());
-//		addMessageFromFile(i0020Topics.get(0), FILENAME_PRICES_KGM_UOM);
-//		processMessages();
-//
-//		Instant timestampOfFirstMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018;
-//		Instant timestampOfSecondMessage = PriceValues.CREATED_TIMESTAMP_START_OF_2018.plus(1, ChronoUnit.DAYS);
-//		expect(UnitOfPricePriceFactory.buildPriceForSequenceEaThenKgmUoms(timestampOfFirstMessage, timestampOfSecondMessage));
-//
-//		revertModificationOfCatchweightCache(PriceValues.ARTICLE_NUMBER1, PriceEnums.Catchweight.NOT_DEFINED.value());
-//
-//		assertActualIsExpected(PriceValues.ARTICLE_NUMBER1);
-//
-//
-//	}
 
 
 	@Test

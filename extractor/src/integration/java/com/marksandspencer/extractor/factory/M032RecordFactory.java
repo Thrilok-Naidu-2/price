@@ -4,6 +4,8 @@ import com.marksandspencer.utils.middleware.domain.M032;
 
 public class M032RecordFactory {
 
+    private M032RecordFactory(){}
+
     private static String id = "1000";
 
     private static String companyCode = "Z205";
@@ -11,12 +13,12 @@ public class M032RecordFactory {
     private static String description = "Retail";
 
     public static M032.M032Record buildRecord() {
-        M032.M032Record record = new M032.M032Record();
-        record.setNodeId(id);
-        record.setCompanyCode(companyCode);
-        record.setDescription(description);
+        M032.M032Record m032Record = new M032.M032Record();
+        m032Record.setNodeId(id);
+        m032Record.setCompanyCode(companyCode);
+        m032Record.setDescription(description);
 
-        return record;
+        return m032Record;
     }
 
 }

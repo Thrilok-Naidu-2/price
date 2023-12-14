@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.FilteredPriceEvents;
+import com.marksandspencer.extractor.exception.PriceExtractorException;
 import com.marksandspencer.extractor.repository.FilteredPriceEventsRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
@@ -121,7 +122,7 @@ public abstract class AbstractPriceAcceptanceTest {
     private final String TEST_SAP_SITE_CODE = PriceValues.STORE_ID;
 
     @BeforeAll
-    public static void setUpBeforeClass() throws Exception {
+    public static void setUpBeforeClass() throws PriceExtractorException {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_EXTENSION.getConnectionUrl());
         System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
@@ -161,7 +162,7 @@ public abstract class AbstractPriceAcceptanceTest {
     }
 
 
-    protected void addMessageFromFile(final String topic, final String message) throws Exception {
+    protected void addMessageFromFile(final String topic, final String message) throws PriceExtractorException {
         final String messageFromFile = FileUtils.readFile(message);
         final List<String> topicMessageList = getMessagesToPushForTopic(topic);
         topicMessageList.add(messageFromFile);
@@ -186,7 +187,7 @@ public abstract class AbstractPriceAcceptanceTest {
         return topicMessageList == null ? new ArrayList<>() : topicMessageList;
     }
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws PriceExtractorException, InterruptedException {
         Thread.sleep(2000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
     }

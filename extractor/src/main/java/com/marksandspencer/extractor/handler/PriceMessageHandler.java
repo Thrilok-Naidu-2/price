@@ -11,8 +11,8 @@ public class PriceMessageHandler {
     @Autowired
     private PriceMessageProcessor processor;
 
-    public void handleMessage(final ConsumerRecord<?, ?> record) {
-        processor.processMessage(record);
+    public void handleMessage(final ConsumerRecord<?, ?> priceRecord) {
+        processor.processMessage(priceRecord);
     }
 
 }

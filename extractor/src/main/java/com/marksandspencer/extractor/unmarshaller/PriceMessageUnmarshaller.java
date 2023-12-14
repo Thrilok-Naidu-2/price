@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.BasePriceMessage;
 import com.marksandspencer.extractor.domain.kafka.I2789Message;
 import com.marksandspencer.extractor.exception.PriceHandlerException;
+import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.thoughtworks.xstream.XStream;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -54,7 +55,7 @@ public class PriceMessageUnmarshaller {
 	private Class getMessageClass(final String topic) {
 		final Class messageClass = messageClasses.get(topic);
 		if (messageClass == null) {
-			throw new RuntimeException("Message class could not be found for topic: " + topic);
+			throw new PriceRuntimeExtractorException("Message class could not be found for topic: " + topic);
 		}
 		return messageClass;
 	}

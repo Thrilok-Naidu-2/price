@@ -28,13 +28,13 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 public class PriceListByStartDateDataextractIntegrationTest extends AbstractParallelTest {
 
-    private static final String nodeId = "1000";
+    private static final String NODE_ID = "1000";
 
-    private static final String nodeId1 = "21";
+    private static final String NODE_ID1 = "21";
 
-    private static final String nodeId2 = "05";
+    private static final String NODE_ID2 = "05";
 
-    private String baseUrl = "http://localhost:";
+    private String BASE_URL = "http://localhost:";
 
     private static final int NUM_OF_RETAIL_PRICES = 3;
 
@@ -43,8 +43,6 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
     private static final String RETAIL_ID_BASE = TEST_ID_BASE + "1";
 
     private static final String EXPECTED_RESULT_JSON_FILENAME = "expected-result.json";
-
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
     private static final String DATA_EXTRACT_PATH = "/api/prices/v1/dataextract/priceListByStartDate/ORGANISATION?nodeId=1000&startDate=2018-08-31&endDate=2018-09-04";
 
@@ -64,14 +62,14 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
     private ParallelPriceIntegrationTestHelper parallelPriceIntegrationTestHelper;
 
     protected String getPath() {
-        return baseUrl + port + DATA_EXTRACT_PATH;
+        return BASE_URL + port + DATA_EXTRACT_PATH;
     }
 
     @Override
     public void setupTests() {
         extractName = parallelPriceIntegrationTestHelper.getExtractName();
         retailRequestUrl = getPath();
-        buildTestFixture(nodeId);
+        buildTestFixture(NODE_ID);
     }
 
     @Override
@@ -143,7 +141,6 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
 
     protected void createTestPrices(final int number, final String idBase, String nodeId) {
         LocalDate validFrom = LocalDate.parse("2018-08-31");
-        LocalDate validFrom1 = LocalDate.parse("2018-08-31");
         for (int index = 0; index < number; index++) {
             RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             validFrom = validFrom.plusDays(index);
@@ -152,14 +149,13 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
             retailPriceRepository.save(price);
         }
         for (int index = number; index < number + 3; index++) {
-            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId1, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
+            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), NODE_ID1, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             validFrom = validFrom.plusDays(index);
             price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().get(0).setValidFrom(validFrom);
             retailPriceRepository.save(price);
         }
         for (int index = number + 3; index < number + 3; index++) {
-            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), nodeId2, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
-            validFrom1 = validFrom.plusDays(index);
+            RetailPrice price = PriceFactory.createSinglePriceListPrice(idBase + (index + 1), NODE_ID2, PriceEnums.ConditionType.TPR, PriceEnums.ConditionTypeSap.VKP0);
             price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getVka0PriceInfoList().get(0).setValidFrom(validFrom);
             retailPriceRepository.save(price);
         }

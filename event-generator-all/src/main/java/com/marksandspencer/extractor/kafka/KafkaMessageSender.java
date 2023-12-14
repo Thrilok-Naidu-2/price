@@ -33,13 +33,13 @@ public class KafkaMessageSender {
 		try {
 
 			Price price = priceEvent.getData();
-			logger.info("price " + price);
+			logger.info("price {}" , price);
 			String nodeId = price.getPriceHierarchy().getNodeId();
-			logger.info("nodeId " + nodeId);
+			logger.info("nodeId {}" , nodeId);
 			String assortmentListType = price.getAssortmentListType().value();
-			logger.info("assortmentListType " + assortmentListType);
+			logger.info("assortmentListType {}" , assortmentListType);
 			String level = price.getPriceHierarchy().getLevel().value();
-			logger.info("level " + level);
+			logger.info("level {}" , level);
 
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", priceEvent.getId() , topic);
 			ProducerRecord<String, PriceEvent> producerRecord = new ProducerRecord<>(topic, priceEvent);
@@ -48,13 +48,12 @@ public class KafkaMessageSender {
 			producerRecord.headers().add("assortmentListType", assortmentListType.getBytes());
 			logger.info("producerRecord " + producerRecord);
 			logger.info("producerRecord " + producerRecord.headers());
-			Future<SendResult<String, PriceEvent>> record = kafkaTemplate.send(producerRecord);
-			RecordMetadata metadata = record.get().getRecordMetadata();
+			Future<SendResult<String, PriceEvent>> priceProducerRecord = kafkaTemplate.send(producerRecord);
+			RecordMetadata metadata = priceProducerRecord.get().getRecordMetadata();
 			logger.info("Recording partition: {}, offset: {} , topic: {}",  metadata.partition(), metadata.offset() , metadata.topic());
 			kafkaTemplate.flush();
 		} catch (Exception exception) {
-			logger.error("Kafka processing failed: " + exception.getMessage() + exception + exception.getStackTrace());
-			throw exception;
+			logger.error("Kafka processing failed: {} {} {}",  exception.getMessage(), exception, exception.getStackTrace());
 		}
 		return priceEvent;
 	}

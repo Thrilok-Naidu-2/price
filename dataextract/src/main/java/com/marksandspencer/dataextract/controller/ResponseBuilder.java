@@ -47,8 +47,6 @@ public class ResponseBuilder {
 
     private static final String COMPLETED_STATUS = "COMPLETED";
 
-    private static final String FAILED_STATUS = "FAILED";
-
     public static final String PARALLEL_PRICE = "parallelPriceList";
 
     public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils,
