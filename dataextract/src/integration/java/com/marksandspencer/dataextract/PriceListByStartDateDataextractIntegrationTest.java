@@ -34,7 +34,7 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
 
     private static final String NODE_ID2 = "05";
 
-    private String BASE_URL = "http://localhost:";
+    private String baseUrl = "http://localhost:";
 
     private static final int NUM_OF_RETAIL_PRICES = 3;
 
@@ -62,7 +62,7 @@ public class PriceListByStartDateDataextractIntegrationTest extends AbstractPara
     private ParallelPriceIntegrationTestHelper parallelPriceIntegrationTestHelper;
 
     protected String getPath() {
-        return BASE_URL + port + DATA_EXTRACT_PATH;
+        return baseUrl + port + DATA_EXTRACT_PATH;
     }
 
     @Override

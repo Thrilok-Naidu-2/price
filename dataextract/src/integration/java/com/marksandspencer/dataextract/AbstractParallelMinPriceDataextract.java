@@ -1,7 +1,5 @@
 package com.marksandspencer.dataextract;
 
-
-import com.marksandspencer.dataextract.domain.RetailPrice;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;

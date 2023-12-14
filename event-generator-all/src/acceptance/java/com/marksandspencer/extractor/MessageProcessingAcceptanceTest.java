@@ -295,7 +295,7 @@ public class MessageProcessingAcceptanceTest {
     public void shouldNotSendEventForAdminPriceUpdate() throws Exception {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 
-        try{
+        try {
             consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
             final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_WITH_ADMIN_PRICE_UPDATED);
@@ -318,7 +318,7 @@ public class MessageProcessingAcceptanceTest {
                 }
                 consumer.commitAsync();
             }
-        } catch(PriceEventException e) {
+        } catch (PriceEventException e) {
             logger.info("Exception occured");
         } finally {
             consumer.close();
