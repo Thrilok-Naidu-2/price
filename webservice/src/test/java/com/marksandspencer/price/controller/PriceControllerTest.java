@@ -166,6 +166,8 @@ public class PriceControllerTest {
 
 	private static final String CURRENT_PRICE_PATH = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + OUTLET_NODE_ID;
 
+    private static final String CURRENT_RETAIL_PRICE_PATH = "/api/prices/v1/retail-prices/products/123400/levels/STORE/nodes/05/current-price";
+
 	private static final String INVALID_NODE_ID = "12345";
 
 	private static final String CURRENT_PRICE_PATH_INVALID_NODE_ID = "/api/prices/v1/currentRetailPrice/" + PRODUCT_ID + "/" + INVALID_NODE_ID;
@@ -865,6 +867,21 @@ public class PriceControllerTest {
                 .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
                 .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_COMMON_ERROR_RESPONSE_JSON));
+    }
+
+    @Test
+    public void shouldGetCurrentPriceByProductIdWithoutDateForAllLevels() {
+        LocalDate today = LocalDate.now();
+        when(priceService.getCurrentPrice(PRODUCT_ID, PriceEnums.Level.STORE, OUTLET_NODE_ID, today)).thenReturn(PriceMapper.mapToCurrentPrice(PriceFactory.getPrice(), today));
+
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .get(CURRENT_RETAIL_PRICE_PATH)
+                .then()
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .statusCode(HttpStatus.OK.value())
+                .body(matchesJsonSchemaInClasspath(CONTRACT_RAML_RESPONSES_GET_CURRENT_PRICE_JSON));
     }
 
     private ProductIds returnProductIdsMoreThanLimit(int limit) {
