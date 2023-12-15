@@ -45,6 +45,8 @@ public class ResponseBuilder {
 
     private static final String ONGOING_STATUS = "ONGOING";
 
+    private static final String FAILED_STATUS = "FAILED";
+
     private static final String COMPLETED_STATUS = "COMPLETED";
 
     public static final String PARALLEL_PRICE = "parallelPriceList";
