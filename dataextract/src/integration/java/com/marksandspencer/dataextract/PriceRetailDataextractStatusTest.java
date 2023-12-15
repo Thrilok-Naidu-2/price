@@ -5,6 +5,7 @@ import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.repository.RetailPriceRepository;
+import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,6 +24,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.concurrent.TimeUnit;
 
+import static io.restassured.RestAssured.when;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
@@ -47,6 +49,8 @@ public class PriceRetailDataextractStatusTest {
 
     @Captor
     ArgumentCaptor<ILoggingEvent> captor;
+
+    private static final int HTTP_CODE_ACCEPTED = 202;
 
     @LocalServerPort
     private int port;
@@ -76,6 +80,11 @@ public class PriceRetailDataextractStatusTest {
 
     @Test
     public void shouldAlertWhenPodFails() {
+        final ValidatableResponse body =
+                when()
+                        .get(retailRequestUrl)
+                        .then()
+                        .statusCode(HTTP_CODE_ACCEPTED);
 
         try {
             TimeUnit.SECONDS.sleep(185);
