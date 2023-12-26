@@ -45,12 +45,6 @@ public class ApplicationConfig {
         return new AveragePriceUpdateEventMessage();
     }
 
-    @Bean
-    public String getString() {
-        return new String();
-    }
-
-
     //For testing purpose
     @Bean
     public GenericListener genericListener(MessageHandler updateEventMessageHandler) {

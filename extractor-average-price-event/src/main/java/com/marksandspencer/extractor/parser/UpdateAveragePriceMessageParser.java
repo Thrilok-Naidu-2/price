@@ -63,7 +63,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
             priceServiceImpl.savePrice(price);
             logger.info("After saving");
         } else {
-            logger.info("No price found for productId : " + productId);
+            logger.info("No price found for productId : {} " , productId);
         }
     }
 
@@ -103,7 +103,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
                 priceByUnitOfPrice.setActive(false);
             }
             if (PriceEnums.UnitOfPrice.KGM.equals(priceByUnitOfPrice.getUnitOfPrice())) {
-                AveragePriceProcessor.nullifyPriceInfoAveragePrice(priceByUnitOfPrice, productId, buomList);
+                AveragePriceProcessor.nullifyPriceInfoAveragePrice(priceByUnitOfPrice);
                 logger.info("Modified avg price to null");
             }
         }

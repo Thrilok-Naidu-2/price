@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.BuomValues;
 import com.marksandspencer.extractor.domain.persistence.PriceByUnitOfPrice;
 import com.marksandspencer.extractor.domain.persistence.PriceEnums;
 import com.marksandspencer.extractor.domain.persistence.PriceInfo;
+import com.marksandspencer.extractor.exception.PriceRuntimeExtractorException;
 import com.marksandspencer.extractor.helper.UomHelper;
 import com.marksandspencer.utils.middleware.domain.BuomValuesCache;
 import com.marksandspencer.utils.string.StringUtil;
@@ -17,6 +18,8 @@ import java.util.List;
 
 public class AveragePriceProcessor {
 
+    private AveragePriceProcessor(){}
+
     private static final Logger logger = LoggerFactory.getLogger(AveragePriceProcessor.class);
 
     public static void setPriceInfoAveragePrice(PriceByUnitOfPrice priceByUnitOfPrice, String productId, List<BuomValuesCache> buomList) {
@@ -24,10 +27,10 @@ public class AveragePriceProcessor {
         priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVkp0PriceInfoList()));
         priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVka0PriceInfoList()));
         priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getMergedPriceInfoList()));
-        priceInfoList.forEach(priceInfos -> priceInfos.forEach(priceInfo -> setAverageAmountForCatchweightProduct(priceByUnitOfPrice.getUnitOfPrice(), priceInfo, productId, buomList)));
+        priceInfoList.forEach(priceInfos -> priceInfos.forEach(priceInfo -> setAverageAmountForCatchweightProduct(priceInfo, productId, buomList)));
     }
 
-    public static void nullifyPriceInfoAveragePrice(PriceByUnitOfPrice priceByUnitOfPrice, String productId, List<BuomValuesCache> buomList) {
+    public static void nullifyPriceInfoAveragePrice(PriceByUnitOfPrice priceByUnitOfPrice) {
         List<List<PriceInfo>> priceInfoList = new ArrayList<>();
         priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVkp0PriceInfoList()));
         priceByUnitOfPrice.getPriceByCurrency().forEach(priceInfo -> priceInfoList.add(priceInfo.getVka0PriceInfoList()));
@@ -35,7 +38,7 @@ public class AveragePriceProcessor {
         priceInfoList.forEach(priceInfos -> priceInfos.forEach(AveragePriceProcessor::setAverageAmountNull));
     }
 
-    public static PriceInfo setAverageAmountForCatchweightProduct(final PriceEnums.UnitOfPrice uom, final PriceInfo priceInfo, String productId, List<BuomValuesCache> buomList) {
+    public static PriceInfo setAverageAmountForCatchweightProduct(final PriceInfo priceInfo, String productId, List<BuomValuesCache> buomList) {
         try {
             BuomValues buomValue = UomHelper.getUomNumandDenValues(buomList, productId);
             if (!StringUtil.isNullOrEmpty(buomValue.getbUomDenomenator(), buomValue.getbUomNumerator()) && null != priceInfo.getAmount()) {
@@ -50,7 +53,7 @@ public class AveragePriceProcessor {
                 logger.warn("Unable to calculate average amount as one or more of the inputs has null or empty value");
             }
         } catch (Exception exception) {
-            throw new RuntimeException("Exception While setting average amount : " + exception);
+            throw new PriceRuntimeExtractorException("Exception While setting average amount : " + exception);
         }
         return  priceInfo;
 
@@ -60,7 +63,7 @@ public class AveragePriceProcessor {
         try {
             priceInfo.setAverageAmount(null);
         } catch (Exception exception) {
-            throw new RuntimeException("Exception While setting average amount : " + exception);
+            throw new PriceRuntimeExtractorException("Exception While setting average amount : " + exception);
         }
         return  priceInfo;
 

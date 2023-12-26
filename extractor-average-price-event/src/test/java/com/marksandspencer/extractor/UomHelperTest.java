@@ -10,7 +10,7 @@ public class UomHelperTest {
     @Test
     public void shouldGetBUomValue() {
         String baseUom = UomHelper.getUomBaseValue(CacheFactory.createBuomValuesCache(), "000000000000000001");
-        Assertions.assertEquals(baseUom, "KGM");
+        Assertions.assertEquals("KGM", baseUom);
     }
 
 }

@@ -97,10 +97,10 @@ public class UpdateAveragePriceParserTest {
         when(priceServiceImpl.getPrice("000000000000000001")).thenReturn(price);
         when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
         updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
-        assertEquals(price.getI0016IdocNumber(), I0016_IDOC_NUMBER);
+        assertEquals(I0016_IDOC_NUMBER, price.getI0016IdocNumber());
         assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive(), true);
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount(), "23.00");
+        assertEquals(true, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive());
+        assertEquals("23.00", price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount());
         assertEquals(price.getCreatedTimeStamp(), price.getPriceHierarchies().get(0).getLastUpdated());
     }
 
