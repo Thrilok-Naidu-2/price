@@ -192,7 +192,7 @@ public class MessageProcessingAcceptanceTest {
 
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
-        createTestPriceData(SEND_PRICE_EVENT);
+        createTestPriceData(SEND_PRICE_UPDATE_NEWNODE);
         final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE_ADDTOSET_NEW_NODEID);
         putMessageOnKafka(topic, priceInputEvent);
         priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
@@ -332,6 +332,7 @@ public class MessageProcessingAcceptanceTest {
         } else if (testName.equals(SEND_PRICE_UPDATE_NEWNODE)) {
             testPrice = PriceFactory.getPriceRepoDataTest3();
         }
+        logger.info("Price test data {}", testPrice);
         priceRepository.save(testPrice);
     }
 
