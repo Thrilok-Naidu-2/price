@@ -205,19 +205,19 @@ public class ParallelDataextractServiceTest {
     private void thenAssertKubernetesContainerIsNotInvoked() {
         verify(statusHelper, never()).setExtractionStatusByUrl(ExtractStatus.STARTED, priceRequest.getUrl(), transactionId, statusId);
         verify(kubernetesPodService, never()).createKubernetesPod(any(), any(), any(), any());
-        assertEquals(dataExtractStatus.getExtractStatus(), IN_PROGRESS);
+        assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
     }
 
     private void thenAssertExtractIsInProgress() {
         verify(statusHelper, never()).setExtractionStatusByUrl(ExtractStatus.STARTED, priceRequest.getUrl(), transactionId, statusId);
         verify(kubernetesPodService, never()).createKubernetesPod(any(), any(), any(), any());
-        assertEquals(dataExtractStatus.getExtractStatus(), IN_PROGRESS);
+        assertEquals(IN_PROGRESS, dataExtractStatus.getExtractStatus());
     }
 
     private void thenAssertExtractIsRestarted() {
         verify(statusHelper, times(1)).setExtractionStatusByUrl(any(), any(), any(DataExtractStatus.class), any());
         verify(kubernetesPodService, times(1)).createKubernetesPod(any(), any(), any(), any());
-        assertEquals(dataExtractStatus.getExtractStatus(), RESTARTED);
+        assertEquals(RESTARTED, dataExtractStatus.getExtractStatus());
     }
 
 }

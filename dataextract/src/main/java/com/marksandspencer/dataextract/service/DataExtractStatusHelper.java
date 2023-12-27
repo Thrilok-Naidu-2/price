@@ -193,7 +193,7 @@ public class DataExtractStatusHelper {
     }
 
     public void logErrorMessage(String error, DataExtractStatus dataExtractStatus) {
-        logger.error(error + " Extract Url: " + dataExtractStatus.getExtractUrl());
+        logger.error("{} Extract Url: {}", error, dataExtractStatus.getExtractUrl());
     }
 
 }
