@@ -109,7 +109,7 @@ public class EventCreationHandler {
                 price.setLastUpdatedNodeId(lastUpdatedNodeId);
             } else {
                 //getting price from db as updateDescription wont have assortmentListType since it does not change during updates
-                if(logger.isInfoEnabled()){
+                if (logger.isInfoEnabled()) {
                     logger.info("Fetching price from repo for productId: {} and nodeId: {}" , rawPriceEvent.getDocumentKey().getId(), lastUpdatedNodeId);
                 }
                 com.marksandspencer.extractor.domain.Price priceFromRepo = priceRepository.findByProductIdAndNodeId(rawPriceEvent.getDocumentKey().getId(),

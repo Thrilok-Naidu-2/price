@@ -113,7 +113,7 @@ public class ParallelPriceRetailDeltaDataextractIntegrationTest extends Abstract
 
         List<RetailPrice> retailPrices = retailPriceRepository.findAll();
         com.marksandspencer.dataextract.domain.mapper.objects.RetailPrice mappedPrice = PriceMapper.mapRetailPrice(retailPrices.get(2), PriceEnums.PriceType.MERGED_PRICE);
-        if(logger.isInfoEnabled()){
+        if (logger.isInfoEnabled()) {
             logger.info("prices {}" , prices[0].getPriceHierarchies());
             logger.info("price {}" , mappedPrice.getPriceHierarchies().get(1));
         }
