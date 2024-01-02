@@ -74,9 +74,8 @@ public class PriceTypeValidatorTest {
 
     @Test
     public void shouldThrowExceptionWhenValidatingInvalidGroup() {
-
+        final PriceRequest priceRequest = buildPriceRequest(NODE_ID_RETAIL, null);
         Assertions.assertThrows(RuntimeException.class, () -> {
-            final PriceRequest priceRequest = buildPriceRequest(NODE_ID_RETAIL, null);
             priceTypeValidator.isValidPriceRequest(priceRequest);
         });
 

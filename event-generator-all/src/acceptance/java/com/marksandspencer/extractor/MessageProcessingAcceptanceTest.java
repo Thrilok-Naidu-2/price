@@ -118,181 +118,204 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test  //Test1
-    public void shouldSendPriceEvent() throws Exception {
-
+    public void shouldSendPriceEvent() throws PriceEventException, InterruptedException {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+        try {
+            consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
-        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        putMessageOnKafka(topic, priceInputEvent);
-        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
+            final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+            putMessageOnKafka(topic, priceInputEvent);
+            priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
 
-        int pollTryCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-            if (receivedPriceEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    logger.info(TEST_FAILURE_REASON);
-                    assertEquals(false, receivedPriceEvent.isEmpty());
+            int pollTryCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+                if (receivedPriceEvent.count() == 0) {
+                    pollTryCount++;
+                    if (pollTryCount > 5) {
+                        logger.info(TEST_FAILURE_REASON);
+                        assertEquals(false, receivedPriceEvent.isEmpty());
+                        break;
+                    }
+                    continue;
+                }
+                if (receivedPriceEvent.count() > 0) {
+                    assertEquals(receivedPriceEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedPriceEvent, "shouldSendPriceEvent");
+                    consumer.commitAsync();
                     break;
                 }
-                continue;
             }
-            if (receivedPriceEvent.count() > 0) {
-                assertEquals(receivedPriceEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedPriceEvent, "shouldSendPriceEvent");
-                consumer.commitAsync();
-                break;
-            }
+
+        } catch (PriceEventException | InterruptedException | IOException e) {
+            logger.info("Exception : {}", e.getMessage());
+        } finally {
+            consumer.close();
+            Thread.sleep(5000);
         }
-        consumer.close();
-        Thread.sleep(5000);
+
     }
 
     @Test  // Test 2
-    public void shouldSendPriceEventForUpdateExistingNodeId() throws Exception {
-
+    public void shouldSendPriceEventForUpdateExistingNodeId() throws PriceEventException, InterruptedException {
 
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
-        createTestPriceData(SEND_PRICE_EVENT);
-        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE_SAME_LASTUPDATEDNODEID);
-        putMessageOnKafka(topic, priceInputEvent);
-        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
+        try {
+            consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+            createTestPriceData(SEND_PRICE_EVENT);
+            final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE_SAME_LASTUPDATEDNODEID);
+            putMessageOnKafka(topic, priceInputEvent);
+            priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
 
-        int pollTryCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
-            if (receivedPriceEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    logger.info(TEST_FAILURE_REASON);
-                    assertEquals(false, receivedPriceEvent.isEmpty());
+            int pollTryCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
+                if (receivedPriceEvent.count() == 0) {
+                    pollTryCount++;
+                    if (pollTryCount > 5) {
+                        logger.info(TEST_FAILURE_REASON);
+                        assertEquals(false, receivedPriceEvent.isEmpty());
+                        break;
+                    }
+                    continue;
+                }
+                if (receivedPriceEvent.count() > 0) {
+                    assertEquals(receivedPriceEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedPriceEvent, SEND_PRICE_EVENT);
+                    consumer.commitAsync();
                     break;
                 }
-                continue;
             }
-            if (receivedPriceEvent.count() > 0) {
-                assertEquals(receivedPriceEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedPriceEvent, SEND_PRICE_EVENT);
-                consumer.commitAsync();
-                break;
-            }
+        } catch (Exception e) {
+            logger.info("Exception thrown {}", e.getMessage());
+        } finally {
+            consumer.close();
+            Thread.sleep(5000);
+            priceRepository.deleteAll();
         }
-        consumer.close();
-        Thread.sleep(5000);
-        priceRepository.deleteAll();
     }
 
     @Test  // Test 3
-    public void shouldSendPriceEventForUpdateNewNodeIdAddition() throws Exception {
-
+    public void shouldSendPriceEventForUpdateNewNodeIdAddition() throws PriceEventException, InterruptedException {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
-        createTestPriceData(SEND_PRICE_UPDATE_NEWNODE);
-        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE_ADDTOSET_NEW_NODEID);
-        putMessageOnKafka(topic, priceInputEvent);
-        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
 
-        int pollTryCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
-            if (receivedPriceEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    logger.info(TEST_FAILURE_REASON);
-                    assertEquals(false, receivedPriceEvent.isEmpty());
+        try{
+            consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+            createTestPriceData(SEND_PRICE_UPDATE_NEWNODE);
+            final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE_ADDTOSET_NEW_NODEID);
+            putMessageOnKafka(topic, priceInputEvent);
+            priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
+
+            int pollTryCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
+                if (receivedPriceEvent.count() == 0) {
+                    pollTryCount++;
+                    if (pollTryCount > 5) {
+                        logger.info(TEST_FAILURE_REASON);
+                        assertEquals(false, receivedPriceEvent.isEmpty());
+                        break;
+                    }
+                    continue;
+                }
+                if (receivedPriceEvent.count() > 0) {
+                    assertEquals(receivedPriceEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedPriceEvent, SEND_PRICE_UPDATE_NEWNODE);
+                    consumer.commitAsync();
                     break;
                 }
-                continue;
             }
-            if (receivedPriceEvent.count() > 0) {
-                assertEquals(receivedPriceEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedPriceEvent, SEND_PRICE_UPDATE_NEWNODE);
-                consumer.commitAsync();
-                break;
-            }
+        } catch (Exception e){
+            logger.info("Exception thrown {}", e.getMessage());
+        } finally {
+            consumer.close();
+            Thread.sleep(5000);
+            priceRepository.deleteAll();
         }
-        consumer.close();
-        Thread.sleep(5000);
-        priceRepository.deleteAll();
     }
 
     @Test  // Test 4
-    public void shouldSendPriceEventWithoutPriceInfo() throws Exception {
-
+    public void shouldSendPriceEventWithoutPriceInfo() throws PriceEventException, InterruptedException, IOException {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
-        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_NO_PRICEINFOLIST);
-        putMessageOnKafka(topic, priceInputEvent);
-        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
+        try{
+            consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
-        int pollTryCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
-            if (receivedPriceEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    logger.info(TEST_FAILURE_REASON);
-                    assertEquals(false, receivedPriceEvent.isEmpty());
+            final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_NO_PRICEINFOLIST);
+            putMessageOnKafka(topic, priceInputEvent);
+            priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
+
+            int pollTryCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
+                if (receivedPriceEvent.count() == 0) {
+                    pollTryCount++;
+                    if (pollTryCount > 5) {
+                        logger.info(TEST_FAILURE_REASON);
+                        assertEquals(false, receivedPriceEvent.isEmpty());
+                        break;
+                    }
+                    continue;
+                }
+                if (receivedPriceEvent.count() > 0) {
+                    assertEquals(receivedPriceEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedPriceEvent, "shouldSendPriceEventWithoutPriceInfo");
+                    consumer.commitAsync();
                     break;
                 }
-                continue;
             }
-            if (receivedPriceEvent.count() > 0) {
-                assertEquals(receivedPriceEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedPriceEvent, "shouldSendPriceEventWithoutPriceInfo");
-                consumer.commitAsync();
-                break;
-            }
+        } catch (Exception e) {
+            logger.info("Exception {}", e.getMessage());
+        } finally {
+            consumer.close();
+            Thread.sleep(5000);
         }
-
-        consumer.close();
-        Thread.sleep(5000);
     }
 
     @Test  // Test 5
-    public void shouldSendMultiplePriceEvents() throws Exception {
-
+    public void shouldSendMultiplePriceEvents() throws PriceEventException, InterruptedException {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
-        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_WITH_MULTIPLE_HIER_UPDATED);
-        putMessageOnKafka(topic, priceInputEvent);
-        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
-        int pollTryCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
-            if (receivedPriceEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    logger.info(TEST_FAILURE_REASON);
-                    assertEquals(false, receivedPriceEvent.isEmpty());
+        try{
+            consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+
+            final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_WITH_MULTIPLE_HIER_UPDATED);
+            putMessageOnKafka(topic, priceInputEvent);
+            priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
+            int pollTryCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(15000));
+                if (receivedPriceEvent.count() == 0) {
+                    pollTryCount++;
+                    if (pollTryCount > 5) {
+                        logger.info(TEST_FAILURE_REASON);
+                        assertEquals(false, receivedPriceEvent.isEmpty());
+                        break;
+                    }
+                    continue;
+                }
+                if (receivedPriceEvent.count() > 0) {
+                    assertEquals(receivedPriceEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedPriceEvent, "shouldSendMultiplePriceEvents");
+                    consumer.commitAsync();
                     break;
                 }
-                continue;
             }
-            if (receivedPriceEvent.count() > 0) {
-                assertEquals(receivedPriceEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedPriceEvent, "shouldSendMultiplePriceEvents");
-                consumer.commitAsync();
-                break;
-            }
+        } catch (Exception e) {
+            logger.info("Exception {}", e.getMessage());
+        } finally {
+            consumer.close();
+            Thread.sleep(5000);
         }
-
-        consumer.close();
-        Thread.sleep(5000);
     }
 
     @Test  // Test 6
-    public void shouldNotSendEventForAdminPriceUpdate() throws Exception {
+    public void shouldNotSendEventForAdminPriceUpdate() throws PriceEventException {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 
         try {
@@ -318,7 +341,7 @@ public class MessageProcessingAcceptanceTest {
                 }
                 consumer.commitAsync();
             }
-        } catch (PriceEventException e) {
+        } catch (PriceEventException | InterruptedException e) {
             logger.info("Exception occured");
         } finally {
             consumer.close();

@@ -81,7 +81,9 @@ public class EventCreationHandler {
     private void publishEvent(PriceEvent priceEvent) {
         if (priceEvent != null) {
             try {
-                logger.info("Sending Price Event to Kafka :" + priceEvent.toString());
+                if (logger.isInfoEnabled()) {
+                    logger.info("Sending Price Event to Kafka :{}" , priceEvent);
+                }
                 kafkaMessageSender.sendMessage(priceEvent);
             } catch (Exception e) {
                 logger.error("Error occurred while sending Price Status Event: {} " , e.getStackTrace());
@@ -107,11 +109,12 @@ public class EventCreationHandler {
                 price.setLastUpdatedNodeId(lastUpdatedNodeId);
             } else {
                 //getting price from db as updateDescription wont have assortmentListType since it does not change during updates
-                logger.info("Fetching price from repo for productId: " + rawPriceEvent.getDocumentKey().getId()
-                        + " and nodeId: " + lastUpdatedNodeId);
+                if(logger.isInfoEnabled()){
+                    logger.info("Fetching price from repo for productId: {} and nodeId: {}" , rawPriceEvent.getDocumentKey().getId(), lastUpdatedNodeId);
+                }
                 com.marksandspencer.extractor.domain.Price priceFromRepo = priceRepository.findByProductIdAndNodeId(rawPriceEvent.getDocumentKey().getId(),
                         lastUpdatedNodeId);
-                logger.debug("priceFromRepo: " + priceFromRepo);
+                logger.debug("priceFromRepo: {}" , priceFromRepo);
                 processUpdatedHierarchy(lastUpdatedNodeId, rawPriceEvent, priceEventList, priceFromRepo);
                 return priceEventList;
             }
@@ -287,7 +290,7 @@ public class EventCreationHandler {
             }
 
         } else {
-            logger.warn(" The message contains an excluded price list :" + priceHierarchy.getNodeId());
+            logger.warn(" The message contains an excluded price list :{}" , priceHierarchy.getNodeId());
         }
     }
 

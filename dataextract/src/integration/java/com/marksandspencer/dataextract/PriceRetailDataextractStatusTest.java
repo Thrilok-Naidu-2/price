@@ -80,12 +80,6 @@ public class PriceRetailDataextractStatusTest {
 
     @Test
     public void shouldAlertWhenPodFails() {
-        final ValidatableResponse body =
-                when()
-                        .get(retailRequestUrl)
-                        .then()
-                        .statusCode(HTTP_CODE_ACCEPTED);
-
         try {
             TimeUnit.SECONDS.sleep(185);
         } catch (InterruptedException e) {

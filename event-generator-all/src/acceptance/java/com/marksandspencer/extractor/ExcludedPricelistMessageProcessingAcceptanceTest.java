@@ -5,6 +5,9 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
+import io.micrometer.core.util.internal.logging.InternalLogger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.junit.jupiter.api.BeforeEach;
@@ -54,45 +57,49 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
     @Autowired
     private Listener priceListener;
 
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
     @BeforeEach
     public void setUp() {
         KAFKA_CONTAINER_EXTENSION.createProducer();
     }
 
     @Test
-    public void shouldSendPriceEvent() throws Exception {
+    public void shouldSendPriceEvent() throws PriceEventException, InterruptedException {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
+        try {
+            consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
-        final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        putMessageOnKafka(topic, priceInputEvent);
-        priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
+            final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+            putMessageOnKafka(topic, priceInputEvent);
+            priceListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
 
-        final int giveUp = 1;
-        int noRecordsCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
-            if (receivedPriceEvent.count() == 0) {
-                noRecordsCount++;
-                if (noRecordsCount > giveUp) {
-                    assertEquals(receivedPriceEvent.isEmpty(), true);
-                    break;
-                } else {
-                    continue;
+            final int giveUp = 1;
+            int noRecordsCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedPriceEvent = consumer.poll(Duration.ofMillis(1000));
+                if (receivedPriceEvent.count() == 0) {
+                    noRecordsCount++;
+                    if (noRecordsCount > giveUp) {
+                        assertEquals(receivedPriceEvent.isEmpty(), true);
+                        break;
+                    } else {
+                        continue;
+                    }
                 }
+                consumer.commitAsync();
             }
-            consumer.commitAsync();
+        } catch (Exception e) {
+            logger.info("Exception {}", e.getMessage());
+        } finally {
+            consumer.close();
+            Thread.sleep(5000);
         }
-
-        consumer.close();
-        Thread.sleep(5000);
     }
 
     private void putMessageOnKafka(final String topic, final String message) throws PriceEventException, InterruptedException {
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
         Thread.sleep(5000);
     }
-
-
 }

@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.kafka;
 
 import com.marksandspencer.extractor.domain.event.Price;
 import com.marksandspencer.extractor.domain.event.PriceEvent;
+import com.marksandspencer.extractor.exception.PriceEventException;
 import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.clients.producer.RecordMetadata;
 import org.slf4j.Logger;
@@ -29,7 +30,7 @@ public class KafkaMessageSender {
 		this.kafkaTemplate = kafkaTemplate;
 	}
 
-	public PriceEvent sendMessage(final PriceEvent priceEvent) throws Exception {
+	public PriceEvent sendMessage(final PriceEvent priceEvent) throws PriceEventException {
 		try {
 
 			Price price = priceEvent.getData();
@@ -46,11 +47,15 @@ public class KafkaMessageSender {
 			producerRecord.headers().add("nodeId", nodeId.getBytes());
 			producerRecord.headers().add("level", level.getBytes());
 			producerRecord.headers().add("assortmentListType", assortmentListType.getBytes());
-			logger.info("producerRecord " + producerRecord);
-			logger.info("producerRecord " + producerRecord.headers());
+			if (logger.isInfoEnabled()) {
+				logger.info("producerRecord {}" , producerRecord);
+				logger.info("producerRecord {}" , producerRecord.headers());
+			}
 			Future<SendResult<String, PriceEvent>> priceProducerRecord = kafkaTemplate.send(producerRecord);
 			RecordMetadata metadata = priceProducerRecord.get().getRecordMetadata();
-			logger.info("Recording partition: {}, offset: {} , topic: {}",  metadata.partition(), metadata.offset() , metadata.topic());
+			if (logger.isInfoEnabled()) {
+				logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), metadata.topic());
+			}
 			kafkaTemplate.flush();
 		} catch (Exception exception) {
 			logger.error("Kafka processing failed: {} {} {}",  exception.getMessage(), exception, exception.getStackTrace());

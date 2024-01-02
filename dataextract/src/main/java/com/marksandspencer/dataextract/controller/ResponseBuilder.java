@@ -129,7 +129,6 @@ public class ResponseBuilder {
         OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime();
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
-        final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
             response = (OngoingResponse) getParallelPriceResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , expectedAt, null);
@@ -144,7 +143,6 @@ public class ResponseBuilder {
         CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
         final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus, extractName);
-        final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , PARALLEL_PRICE)) {
             response = (CompletedResponse) getParallelPriceResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , null, expiresAt);

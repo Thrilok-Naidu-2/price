@@ -24,9 +24,9 @@ public class KafkaMessageHandler {
         this.eventCreationHandler = eventCreationHandler;
     }
 
-    public void process(final ConsumerRecord<?, ?> record) {
+    public void process(final ConsumerRecord<?, ?> eventRecord) {
         try {
-            RawPriceEvent rawPriceEvent = kafkaMessageParser.unmarshalPriceMessage(record);
+            RawPriceEvent rawPriceEvent = kafkaMessageParser.unmarshalPriceMessage(eventRecord);
             logger.info("Message Parsed successfully.");
             process(rawPriceEvent);
         } catch (Exception e) {

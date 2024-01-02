@@ -27,12 +27,12 @@ public class KafkaMessageParser {
 		this.objectMapper = objectMapper;
 	}
 
-	public RawPriceEvent unmarshalPriceMessage(final ConsumerRecord<?, ?> record) {
+	public RawPriceEvent unmarshalPriceMessage(final ConsumerRecord<?, ?> eventRecord) {
 		RawPriceEvent rawPriceEvent = null;
 		try {
-			MDC.put("RawTopicOffset", Objects.toString(record.offset()));
+			MDC.put("RawTopicOffset", Objects.toString(eventRecord.offset()));
 			logger.info("Reading message from Kafka");
-			rawPriceEvent = objectMapper.readValue(record.value().toString(), RawPriceEvent.class);
+			rawPriceEvent = objectMapper.readValue(eventRecord.value().toString(), RawPriceEvent.class);
 			MDC.put("ResumeToken", rawPriceEvent.getId().getData());
 			MDC.put("Product Id", rawPriceEvent.getDocumentKey().getId());
 			MDC.put("NodeId", rawPriceEvent.getUpdateDescription() == null ? rawPriceEvent.getFullDocument().getLastUpdatedNodeId()
