@@ -36,7 +36,7 @@ public class ApplicationConfig {
     }
 
     @Bean
-    MessageHandler updateEventMessageHandler(MessageParser parser, KafkaEventMessage kafkaEventMessage) {
+    MessageHandler updateEventMessageHandler(MessageParser<?> parser, KafkaEventMessage kafkaEventMessage) {
         return new MessageHandler(parser, kafkaEventMessage);
     }
 

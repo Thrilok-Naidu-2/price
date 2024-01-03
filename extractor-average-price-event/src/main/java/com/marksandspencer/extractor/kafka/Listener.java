@@ -23,10 +23,10 @@ public class Listener {
 
 
     @KafkaListener(id = "${kafka.group}", topics = "${kafka.topic}")
-    public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
+    public void listen(final ConsumerRecord<?, ?> priceRecord, Acknowledgment acknowledgment) {
         try {
             GenericListener genericListener = new GenericListener(kafkaMessageHandler);
-            genericListener.listen(record, acknowledgment);
+            genericListener.listen(priceRecord, acknowledgment);
         } catch (Exception e) {
             logger.error("Listener could not process message.", e);
         } finally {

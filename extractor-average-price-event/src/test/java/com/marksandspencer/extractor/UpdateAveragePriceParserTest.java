@@ -98,7 +98,7 @@ public class UpdateAveragePriceParserTest {
         when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
         updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
         assertEquals(I0016_IDOC_NUMBER, price.getI0016IdocNumber());
-        assertEquals(price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice(), PriceEnums.UnitOfPrice.KGM);
+        assertEquals(PriceEnums.UnitOfPrice.KGM, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getUnitOfPrice());
         assertEquals(true, price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).isActive());
         assertEquals("23.00", price.getPriceHierarchies().get(0).getPriceByUnitOfPriceList().get(0).getPriceByCurrency().get(0).getMergedPriceInfoList().get(0).getAverageAmount());
         assertEquals(price.getCreatedTimeStamp(), price.getPriceHierarchies().get(0).getLastUpdated());
@@ -106,10 +106,10 @@ public class UpdateAveragePriceParserTest {
 
     @Test
     public void shouldThrowNullPointerException() {
+        when(priceServiceImpl.getPrice("000000000000000004")).thenReturn(price);
+        when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
+        averagePriceUpdateEventMessage.getEventMessages().get(0).setKey("000000000000000004");
         Assertions.assertThrows(NullPointerException.class, () -> {
-            when(priceServiceImpl.getPrice("000000000000000004")).thenReturn(price);
-            when(cacheLoader.getBuomValuesCacheList()).thenReturn(CacheFactory.createBuomValuesCache());
-            averagePriceUpdateEventMessage.getEventMessages().get(0).setKey("000000000000000004");
             updateEventMessageParser.updatePriceRepo(Instant.now(), averagePriceUpdateEventMessage.getEventMessages().get(0) );
         });
     }

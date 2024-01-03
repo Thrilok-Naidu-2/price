@@ -170,8 +170,8 @@ public class UpdateAveragePriceAcceptanceTest {
         priceRepository.save(testPrice);
     }
 
-    private void getUpdateEventResultSet(String ProductId) {
-        price  = priceRepository.findByProductId(ProductId);
+    private void getUpdateEventResultSet(String productId) {
+        price  = priceRepository.findByProductId(productId);
     }
 
     private void assertPriceUpdateDataCatchWeight() {
