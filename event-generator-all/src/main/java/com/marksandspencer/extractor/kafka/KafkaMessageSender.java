@@ -59,6 +59,7 @@ public class KafkaMessageSender {
 			kafkaTemplate.flush();
 		} catch (Exception exception) {
 			logger.error("Kafka processing failed: {} {} {}",  exception.getMessage(), exception, exception.getStackTrace());
+			Thread.currentThread().interrupt();
 		}
 		return priceEvent;
 	}

@@ -32,7 +32,7 @@ public class ProcessorUtils {
         if (lastUpdatedNodeId == null) {
             Optional<String> updatedHierarchyElement = updatedFields.keySet().stream().filter(str -> str.startsWith("priceHierarchies")).findFirst();
             if (updatedHierarchyElement.isPresent()) {
-                LinkedHashMap doc = (LinkedHashMap) updatedFields.get(updatedHierarchyElement.get());
+                LinkedHashMap<? , ?> doc = (LinkedHashMap) updatedFields.get(updatedHierarchyElement.get());
                 lastUpdatedNodeId =  (String) doc.get("nodeId");
             }
         }

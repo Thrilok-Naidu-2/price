@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
-import io.micrometer.core.util.internal.logging.InternalLogger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.apache.kafka.clients.consumer.Consumer;
@@ -92,6 +91,7 @@ public class ExcludedPricelistMessageProcessingAcceptanceTest {
             }
         } catch (Exception e) {
             logger.info("Exception {}", e.getMessage());
+            Thread.currentThread().interrupt();
         } finally {
             consumer.close();
             Thread.sleep(5000);

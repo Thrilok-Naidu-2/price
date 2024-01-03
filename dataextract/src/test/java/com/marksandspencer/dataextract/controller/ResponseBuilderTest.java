@@ -177,8 +177,8 @@ public class ResponseBuilderTest {
 	@Test
 	@Disabled("Response Builder Tests to be updated as part of a larger refactor.")
 	public void selectStatusCodeNotImplementedForFailedStatus() {
-		when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
 		Assertions.assertThrows(NotImplementedException.class, () -> {
+			when(dataExtractStatus.getExtractStatus()).thenReturn(FAILED);
 			responseBuilder.selectStatusCode(dataExtractStatus);
 		});
 	}

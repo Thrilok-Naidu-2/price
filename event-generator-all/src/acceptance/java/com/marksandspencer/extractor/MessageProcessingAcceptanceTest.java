@@ -150,6 +150,7 @@ public class MessageProcessingAcceptanceTest {
 
         } catch (PriceEventException | InterruptedException | IOException e) {
             logger.info("Exception : {}", e.getMessage());
+            Thread.currentThread().interrupt();
         } finally {
             consumer.close();
             Thread.sleep(5000);
@@ -190,6 +191,7 @@ public class MessageProcessingAcceptanceTest {
             }
         } catch (Exception e) {
             logger.info("Exception thrown {}", e.getMessage());
+            Thread.currentThread().interrupt();
         } finally {
             consumer.close();
             Thread.sleep(5000);
@@ -201,7 +203,7 @@ public class MessageProcessingAcceptanceTest {
     public void shouldSendPriceEventForUpdateNewNodeIdAddition() throws PriceEventException, InterruptedException {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 
-        try{
+        try {
             consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
             createTestPriceData(SEND_PRICE_UPDATE_NEWNODE);
             final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_FOR_UPDATE_ADDTOSET_NEW_NODEID);
@@ -228,8 +230,9 @@ public class MessageProcessingAcceptanceTest {
                     break;
                 }
             }
-        } catch (Exception e){
+        } catch (Exception e) {
             logger.info("Exception thrown {}", e.getMessage());
+            Thread.currentThread().interrupt();
         } finally {
             consumer.close();
             Thread.sleep(5000);
@@ -241,7 +244,7 @@ public class MessageProcessingAcceptanceTest {
     public void shouldSendPriceEventWithoutPriceInfo() throws PriceEventException, InterruptedException, IOException {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 
-        try{
+        try {
             consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
             final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_NO_PRICEINFOLIST);
@@ -270,6 +273,7 @@ public class MessageProcessingAcceptanceTest {
             }
         } catch (Exception e) {
             logger.info("Exception {}", e.getMessage());
+            Thread.currentThread().interrupt();
         } finally {
             consumer.close();
             Thread.sleep(5000);
@@ -280,7 +284,7 @@ public class MessageProcessingAcceptanceTest {
     public void shouldSendMultiplePriceEvents() throws PriceEventException, InterruptedException {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 
-        try{
+        try {
             consumer.subscribe(Collections.singletonList(priceOutputEventTopic));
 
             final String priceInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT_WITH_MULTIPLE_HIER_UPDATED);
@@ -308,6 +312,7 @@ public class MessageProcessingAcceptanceTest {
             }
         } catch (Exception e) {
             logger.info("Exception {}", e.getMessage());
+            Thread.currentThread().interrupt();
         } finally {
             consumer.close();
             Thread.sleep(5000);
@@ -343,6 +348,7 @@ public class MessageProcessingAcceptanceTest {
             }
         } catch (PriceEventException | InterruptedException e) {
             logger.info("Exception occured");
+            Thread.currentThread().interrupt();
         } finally {
             consumer.close();
         }

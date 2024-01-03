@@ -71,46 +71,46 @@ public class ParallelPriceDataExtractController {
     }
 
     @RequestMapping(value = "dataextract/retail", method = RequestMethod.GET)
-    public ResponseEntity getRetailDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
+    public ResponseEntity<DataExtractResponse> getRetailDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
                                                        final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/wholesale", method = RequestMethod.GET)
-    public ResponseEntity getWholesaleDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
+    public ResponseEntity<DataExtractResponse> getWholesaleDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/minPrice", method = RequestMethod.GET)
-    public ResponseEntity getMinimumSellingPriceDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
+    public ResponseEntity<DataExtractResponse> getMinimumSellingPriceDataExtract(@RequestParam(value = "nodeId") final String nodeId, final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/retail/deltas", method = RequestMethod.GET)
-    public ResponseEntity getRetailDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
+    public ResponseEntity<DataExtractResponse> getRetailDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId, @RequestParam(value = "includeStorePrice", required = false) final boolean isStorePrice ,
                                                @RequestParam(value = "updatedSince") final String updatedSince, final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.RETAIL, PriceConstants.NODEID, isStorePrice, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/wholesale/deltas", method = RequestMethod.GET)
-    public ResponseEntity getWholeSaleDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId,
+    public ResponseEntity<DataExtractResponse> getWholeSaleDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId,
                                                      @RequestParam(value = "updatedSince") final String updatedSince, final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.WHOLESALE, PriceConstants.NODEID, false, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/minPrice/deltas", method = RequestMethod.GET)
-    public ResponseEntity getMinPriceDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId,
+    public ResponseEntity<DataExtractResponse> getMinPriceDeltasDataExtract(@RequestParam(value = "nodeId") final String nodeId,
                                                      @RequestParam(value = "updatedSince") final String updatedSince, final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, updatedSince, PriceEnums.Group.MINIMUM_SELLING_PRICE, PriceConstants.NODEID, false, PriceEnums.PriceType.MERGED_PRICE, request);
     }
 
     @RequestMapping(value = "dataextract/costPrice", method = RequestMethod.GET)
-    public ResponseEntity getCostPriceDataExtract( final HttpServletRequest request) {
+    public ResponseEntity<DataExtractResponse> getCostPriceDataExtract( final HttpServletRequest request) {
         return getDataExtractWithoutNodeValidation( PriceEnums.Group.COSTPRICE, PriceConstants.COSTPRICE, request);
     }
 
     @RequestMapping(value = "dataextract/priceListByStartDate/{level}", method = RequestMethod.GET)
-    public ResponseEntity getPriceListByStartDate(@PathVariable final String level, @RequestParam(value = "nodeId") final String nodeId,
+    public ResponseEntity<DataExtractResponse> getPriceListByStartDate(@PathVariable final String level, @RequestParam(value = "nodeId") final String nodeId,
                                                   @RequestParam(value = "startDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final String startDate,
                                                   @RequestParam(value = "endDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) final String endDate, final HttpServletRequest request) {
 
@@ -125,12 +125,12 @@ public class ParallelPriceDataExtractController {
     }
 
     @RequestMapping(value = "dataextract/retail/basePrices", method = RequestMethod.GET)
-    public ResponseEntity getRetailVkp0PriceDataExtract(@RequestParam(value = "nodeId") final String nodeId,
+    public ResponseEntity<DataExtractResponse> getRetailVkp0PriceDataExtract(@RequestParam(value = "nodeId") final String nodeId,
                                                final HttpServletRequest request) {
         return getDataExtractWithNodeValidation(nodeId, null, PriceEnums.Group.RETAIL, PriceConstants.NODEID, false, PriceEnums.PriceType.BASE_PRICE, request);
     }
 
-    private ResponseEntity getDataExtractWithoutNodeValidation(PriceEnums.Group group, String queryType, HttpServletRequest request) {
+    private ResponseEntity<DataExtractResponse> getDataExtractWithoutNodeValidation(PriceEnums.Group group, String queryType, HttpServletRequest request) {
         final PriceRequest costPriceRequest =  new PriceRequestBuilder(this.parallelPriceQueryHelper, this.priceProcessorHelper).group(group)
                 .queryType(queryType)
                 .url(getRequestUrl(request))
@@ -175,7 +175,7 @@ public class ParallelPriceDataExtractController {
     @ExceptionHandler(Throwable.class)
     public ResponseEntity<DataExtractResponse> genericExceptionHandler(final Throwable throwable) {
         final UUID uuid = UUID.randomUUID();
-        logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
+        logger.error("Caught by generic exception handler. Reference: {} {}" , uuid, throwable);
         final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -185,7 +185,7 @@ public class ParallelPriceDataExtractController {
     @ExceptionHandler(MissingServletRequestParameterException.class)
     public ResponseEntity<DataExtractResponse> requiredParamExceptionHandler(final MissingServletRequestParameterException exception) {
         final UUID uuid = UUID.randomUUID();
-        logger.info("Caught by missing request parameter exception handler. Reference: " + uuid, exception);
+        logger.info("Caught by missing request parameter exception handler. Reference: {} {}" , uuid, exception);
         final DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(BAD_REQUEST_ERROR_MESSAGE + uuid);
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_JSON);
