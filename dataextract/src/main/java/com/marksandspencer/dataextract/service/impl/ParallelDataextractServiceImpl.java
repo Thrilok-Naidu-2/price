@@ -109,8 +109,9 @@ public class ParallelDataextractServiceImpl implements ParallelDataextractServic
 
     private KubernetesParameters getCustomisedKubeParameter(PriceRequest priceRequest) {
         StringBuilder podNameBuilder = new StringBuilder();
-        podNameBuilder.append(this.kubernetesParameters.getPodName()).append("-n")
-                .append(StringUtils.toRootLowerCase(priceRequest.getNodeId()));
+        podNameBuilder.append(this.kubernetesParameters.getPodName());
+        podNameBuilder.append(priceRequest.getNodeId().isEmpty() ?
+                "" : "-n" + StringUtils.toRootLowerCase(priceRequest.getNodeId()));
         podNameBuilder.append(priceRequest.getUrl().contains("delta") ? "-delta" : "-full");
         podNameBuilder.append(priceRequest.isStorePrice() ? "-wsp" : "-wosp");
         return new KubernetesParameters(this.kubernetesParameters.getConfigFileName(),

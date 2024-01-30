@@ -40,7 +40,7 @@ public class UpdateAveragePriceMessageParser implements MessageParser<AveragePri
 
     @Override
     public void parseAndSaveEventMessage(AveragePriceUpdateEventMessage averagePriceUpdateEventMessage) {
-        logger.info("Parsing message with eventId: " + averagePriceUpdateEventMessage.getEventId());
+        logger.info("Parsing message with eventId: {}" , averagePriceUpdateEventMessage.getEventId());
         averagePriceUpdateEventMessage.getEventMessages().forEach(eventMessage -> updatePriceRepo(averagePriceUpdateEventMessage.getEventTime(), eventMessage));
     }
 
